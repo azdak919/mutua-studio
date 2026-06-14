@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Générateur de Charte - Coopérative de Solidarité (COOP-OS, Québec)</title>
+    <title>Générateur de Statuts Constitutifs — Coopérative (Québec) | COOP-OS</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <style>
@@ -41,16 +41,16 @@
 
         <div class="bg-white rounded-3xl shadow-sm border border-[#d4b896]/60 p-8 mb-8">
             <div class="max-w-2xl">
-                <h2 class="text-2xl font-semibold tracking-tight">Générateur de charte pour coopérative de solidarité</h2>
+                <h2 class="text-2xl font-semibold tracking-tight">Générateur de statuts constitutifs pour coopérative — Québec</h2>
                 <p class="mt-2 text-[#6b6259]">
-                    Répondez au sondage ci-dessous pour générer des <strong>statuts constitutifs</strong> (charte) alignés sur le cadre COOP-OS pour le Québec.
+                    Répondez au sondage ci-dessous pour générer des <strong>statuts constitutifs</strong> alignés sur le cadre COOP-OS pour le Québec.
                     Le document final sera au format <strong>.odt</strong> (compatible LibreOffice / OnlyOffice).
-                    <span class="text-xs">Actuellement optimisé pour les coopératives de solidarité (le type le plus flexible au Québec). Autres types (travailleurs, consommateurs, etc.) : utilisez comme base et adaptez selon la Loi C-67.2.</span>
+                    Le cadre COOP-OS s'applique à tous les types de coopératives reconnus au Québec. Les principes fondateurs sont intégrés lorsque vous acceptez les termes.
                 </p>
                 <div class="mt-4 flex items-center gap-2 text-xs">
                     <div class="px-3 py-1 bg-[#8b6f4e]/10 text-[#8b6f4e] rounded-full font-medium">Open source</div>
                     <div class="px-3 py-1 bg-[#8b6f4e]/10 text-[#8b6f4e] rounded-full font-medium">100% client-side</div>
-                    <div class="px-3 py-1 bg-[#8b6f4e]/10 text-[#8b6f4e] rounded-full font-medium">Basé sur STATUTS_TYPE.md + CORE</div>
+                    <div class="px-3 py-1 bg-[#8b6f4e]/10 text-[#8b6f4e] rounded-full font-medium">Module Québec • Bots de concordance</div>
                 </div>
             </div>
         </div>
@@ -59,7 +59,7 @@
         <div class="mb-6">
             <div class="flex items-center justify-between text-sm mb-2 px-1">
                 <span class="font-medium">Progression du sondage</span>
-                <span id="progress-text" class="font-mono text-[#8b6f4e]">0 / 6</span>
+                <span id="progress-text" class="font-mono text-[#8b6f4e]">0 / 7</span>
             </div>
             <div class="h-2 bg-[#e5d9c8] rounded-full overflow-hidden">
                 <div id="progress-bar" class="survey-progress h-2 w-0 transition-all" style="--progress: 0%"></div>
@@ -78,24 +78,28 @@
                     <div>
                         <label class="block text-sm font-medium mb-1.5">Type de coopérative (Québec) *</label>
                         <select id="coop-type" required class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm bg-white">
-                            <option value="solidarite">Coopérative de solidarité (le plus flexible et recommandé pour débuter)</option>
+                            <option value="solidarite">Coopérative de solidarité</option>
                             <option value="travailleurs">Coopérative de travailleurs</option>
                             <option value="consommateurs">Coopérative de consommateurs</option>
                         </select>
-                        <p class="text-[10px] text-[#8b6f4e] mt-1">Les bots d'automatisation maintiennent les concordances légales pour tous les types via surveillance des changements de loi au Québec.</p>
+                        <p class="text-[10px] text-[#8b6f4e] mt-1">Le cadre COOP-OS et les bots de concordance du module Québec supportent tous les types sans préférence. Choisissez selon votre projet.</p>
                     </div>
                     <div>
                         <label class="block text-sm font-medium mb-1.5">Nom de la coopérative *</label>
-                        <input type="text" id="coop-name" required class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm" placeholder="Ex: Coopérative de solidarité Les Racines">
-                        <p class="text-[10px] text-[#8b6f4e] mt-1">Pour le type solidarité, le nom doit inclure « coopérative de solidarité » (art. 226.2). Adaptez pour les autres types.</p>
+                        <input type="text" id="coop-name" required class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm" placeholder="Ex: Les Racines du Plateau ou ULaVoile Coop">
+                        <p class="text-[10px] text-[#8b6f4e] mt-1">Selon le type choisi, le nom doit respecter les exigences de la Loi C-67.2 (ex. « coopérative de solidarité » pour ce type).</p>
                     </div>
                     <div>
-                        <label class="block text-sm font-medium mb-1.5">Siège social (municipalité) *</label>
-                        <input type="text" id="siege" required class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm" placeholder="Ex: Montréal, Québec">
+                        <label class="block text-sm font-medium mb-1.5">Ville du siège social (Québec) *</label>
+                        <div class="flex gap-2">
+                            <input type="text" id="siege-ville" required class="form-input flex-1 border border-[#d4b896] rounded-2xl px-4 py-3 text-sm" placeholder="Ex: Québec, Montréal, Sherbrooke...">
+                            <button type="button" onclick="lookupCity()" class="px-3 py-2 text-xs border border-[#8b6f4e] text-[#8b6f4e] rounded-2xl hover:bg-[#8b6f4e] hover:text-white whitespace-nowrap">Rechercher (OpenStreetMap)</button>
+                        </div>
+                        <p class="text-[10px] text-[#6b6259] mt-1">Utilisez la recherche libre pour les bonnes municipalités (OpenStreetMap Nominatim). Province : Québec.</p>
                     </div>
                     <div>
-                        <label class="block text-sm font-medium mb-1.5">Territoire d'opérations *</label>
-                        <input type="text" id="territoire" required class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm" placeholder="Ex: Région de Montréal et environs">
+                        <label class="block text-sm font-medium mb-1.5">Territoire / région d'opérations *</label>
+                        <input type="text" id="territoire" required class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm" placeholder="Ex: Ville de Québec et environs, ou toute la province">
                     </div>
                     <div>
                         <label class="block text-sm font-medium mb-1.5">Type d'activité principale *</label>
@@ -108,28 +112,25 @@
             <div class="section mb-8 bg-white rounded-3xl border border-[#d4b896]/60 p-8">
                 <div class="flex items-center gap-3 mb-6">
                     <div class="w-8 h-8 bg-[#8b6f4e] text-white rounded-2xl flex items-center justify-center text-sm font-semibold">2</div>
-                    <h3 class="text-xl font-semibold">Mission et objet (Core COOP-OS)</h3>
+                    <h3 class="text-xl font-semibold">Mission, Vision et objet (Core COOP-OS)</h3>
                 </div>
 
                 <div class="space-y-6">
                     <div>
-                        <label class="block text-sm font-medium mb-1.5">Mission de la coopérative (inspirée du Core) *</label>
-                        <textarea id="mission" required rows="4" class="form-input w-full border border-[#d4b896] rounded-3xl px-4 py-3 text-sm" placeholder="La coopérative existe pour [décrire l'impact collectif visé, ex: permettre à des familles à faible revenu d'accéder à des aliments sains et locaux tout en créant des emplois dignes pour ses membres travailleurs]"></textarea>
-                        <p class="text-[10px] mt-1.5 text-[#6b6259]">Cet objet doit refléter le principe de mission unique du COOP-OS (00_CORE/MISSION_AND_PRINCIPLES.md). Il sera utilisé dans l'Article 3 des statuts.</p>
+                        <label class="block text-sm font-medium mb-1.5">Mission / Objet de la coopérative (inspirée du Core) *</label>
+                        <textarea id="mission" required rows="3" class="form-input w-full border border-[#d4b896] rounded-3xl px-4 py-3 text-sm" placeholder="Ex: Permettre aux résident·e·s d'accéder à des aliments sains et locaux tout en créant des emplois dignes et en renforçant la résilience alimentaire collective. (Principe de mission unique COOP-OS)"></textarea>
+                        <p class="text-[10px] mt-1.5 text-[#6b6259]">Formulation légale de l'objet (art. 3, 222, 226.1). Reflète le principe de mission unique du COOP-OS. Court et précis.</p>
                     </div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div>
-                            <label class="block text-sm font-medium mb-1.5">Nature des services offerts *</label>
-                            <input type="text" id="services" required class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm" placeholder="biens et services alimentaires, formation, emplois">
-                        </div>
-                        <div>
-                            <label class="block text-sm font-medium mb-1.5">Adoption du Core COOP-OS *</label>
-                            <select id="adopt-core" required class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm bg-white">
-                                <option value="oui">Oui — Nous adoptons le Constitutional Charter et les principes du COOP-OS</option>
-                                <option value="non">Non (non recommandé — le cadre COOP-OS est conçu pour cela)</option>
-                            </select>
-                        </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-1.5">Vision de la coopérative (inspirée de chartes réelles d'organisations)</label>
+                        <textarea id="vision" rows="4" class="form-input w-full border border-[#d4b896] rounded-3xl px-4 py-3 text-sm" placeholder="Ex: Devenir un pôle dynamique favorisant l'accessibilité, le développement des compétences, les activités éducatives et sociales, les partenariats durables et la promotion de [culture locale / résilience / équité]. Rassembler les membres autour d'activités sportives/éducatives/sociales/enviro et créer une communauté active."></textarea>
+                        <p class="text-[10px] mt-1.5 text-[#6b6259]">La vision complète l'objet. Inspirée de structures de chartes réelles (définitions, objectifs à long terme, engagements sociaux). Sera mise en évidence dans les statuts.</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-1.5">Nature des services offerts *</label>
+                        <input type="text" id="services" required class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm" placeholder="biens et services alimentaires, formation, emplois, voile / sport étudiant">
                     </div>
                 </div>
             </div>
@@ -141,7 +142,7 @@
                     <h3 class="text-xl font-semibold">Catégories de membres (art. 226.1)</h3>
                 </div>
 
-                <p class="text-sm text-[#6b6259] mb-4">Une coopérative de solidarité doit comporter au moins deux des trois catégories. Cochez celles qui s'appliquent à votre projet.</p>
+                <p class="text-sm text-[#6b6259] mb-4">Cochez les catégories de membres qui s'appliquent (selon le type choisi et la Loi C-67.2). Pour une coopérative de solidarité, au moins deux catégories sont requises.</p>
 
                 <div class="space-y-4">
                     <div class="flex items-start gap-3 p-4 border border-[#d4b896]/40 rounded-2xl">
@@ -182,40 +183,40 @@
                 </div>
             </div>
 
-            <!-- Section 4: Gouvernance -->
+            <!-- Section 4: Gouvernance & Acceptation COOP-OS (simplifié) -->
             <div class="section mb-8 bg-white rounded-3xl border border-[#d4b896]/60 p-8">
                 <div class="flex items-center gap-3 mb-6">
                     <div class="w-8 h-8 bg-[#8b6f4e] text-white rounded-2xl flex items-center justify-center text-sm font-semibold">4</div>
-                    <h3 class="text-xl font-semibold">Gouvernance &amp; COOP-OS</h3>
+                    <h3 class="text-xl font-semibold">Gouvernance &amp; Cadre COOP-OS</h3>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
                         <label class="block text-sm font-medium mb-1.5">Nombre d'administrateurs au CA *</label>
-                        <input type="number" id="nb-admin" value="5" min="3" class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm">
+                        <input type="number" id="nb-admin" value="5" min="3" class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm" placeholder="5">
                     </div>
                     <div>
                         <label class="block text-sm font-medium mb-1.5">Durée du mandat des administrateurs (années) *</label>
-                        <input type="number" id="mandat-annees" value="3" min="1" class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm">
+                        <input type="number" id="mandat-annees" value="3" min="1" class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm" placeholder="3">
                     </div>
                 </div>
 
-                <div class="mt-6">
-                    <label class="block text-sm font-medium mb-3">Intégration du cadre COOP-OS (obligatoire pour ce générateur)</label>
-                    <div class="space-y-3">
-                        <div class="flex gap-3 items-start">
-                            <input type="checkbox" id="adopt-72h" checked class="mt-1 accent-[#8b6f4e]">
-                            <label for="adopt-72h" class="text-sm">Adopter la période de réflexion de 72 heures pour les décisions majeures (Constitutional Charter)</label>
-                        </div>
-                        <div class="flex gap-3 items-start">
-                            <input type="checkbox" id="adopt-neutralite" checked class="mt-1 accent-[#8b6f4e]">
-                            <label for="adopt-neutralite" class="text-sm">Respecter la neutralité institutionnelle (pas de positions externes à la mission)</label>
-                        </div>
-                        <div class="flex gap-3 items-start">
-                            <input type="checkbox" id="adopt-evidence" checked class="mt-1 accent-[#8b6f4e]">
-                            <label for="adopt-evidence" class="text-sm">Pratiquer la prise de décision fondée sur des preuves (Evidence-Based Decision-Making)</label>
-                        </div>
+                <div class="mt-6 p-4 bg-[#f8f3eb] rounded-2xl border border-[#d4b896]/40">
+                    <div class="text-sm mb-2">
+                        <strong>Principes Fondamentaux et Charte Constitutionnelle du COOP-OS</strong>
                     </div>
+                    <p class="text-sm text-[#6b6259] mb-2">
+                        En utilisant ce générateur, vous appliquez les principes fondateurs du COOP-OS (mission unique, décision fondée sur des preuves, neutralité institutionnelle, gouvernance rationnelle, processus délibératif avec période de réflexion, responsabilité économique avec réserves indivisibles).
+                    </p>
+                    <p class="text-sm mb-3">
+                        <a href="web/coop-os-viewer.html" target="_blank" class="text-[#8b6f4e] underline">Consulter les textes détaillés des Principes et de la Charte (dans l'explorateur de documents)</a>
+                    </p>
+
+                    <label class="flex items-start gap-2 text-sm font-medium cursor-pointer">
+                        <input type="checkbox" id="accept-coopos" checked class="mt-1 accent-[#8b6f4e]">
+                        <span>J'accepte les termes et conditions du cadre COOP-OS (Principes Fondamentaux + Charte Constitutionnelle). Ces principes seront intégrés dans les annexes des statuts générés.</span>
+                    </label>
+                    <p class="text-[10px] mt-1 text-[#8b6f4e]">Cochez pour inclure le texte complet des annexes dans le document .odt final. C'est la façon recommandée et évidente d'utiliser cet outil pour une coopérative alignée COOP-OS.</p>
                 </div>
             </div>
 
@@ -243,23 +244,48 @@
                 </div>
             </div>
 
-            <!-- Section 6: Revue -->
+            <!-- Section 5b: Finances de base & engagements (inspiré structures chartes réelles) -->
             <div class="section mb-8 bg-white rounded-3xl border border-[#d4b896]/60 p-8">
                 <div class="flex items-center gap-3 mb-6">
                     <div class="w-8 h-8 bg-[#8b6f4e] text-white rounded-2xl flex items-center justify-center text-sm font-semibold">6</div>
+                    <h3 class="text-xl font-semibold">Finances de base &amp; engagements (optionnel mais recommandé)</h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium mb-1.5">Fin de l'exercice financier</label>
+                        <input type="text" id="exercice-fin" value="31 décembre" class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm" placeholder="31 décembre">
+                        <p class="text-[10px] text-[#6b6259] mt-1">Ex: 31 décembre ou 31 mars. Utilisé pour l'article sur l'exercice (voir STATUTS_TYPE.md art. 11).</p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-1.5">Valeur d'une part sociale de qualification (exemple)</label>
+                        <input type="text" id="valeur-part" value="10" class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm" placeholder="10">
+                        <p class="text-[10px] text-[#6b6259] mt-1">$ par part. Détails complets dans le Règlement de régie interne.</p>
+                    </div>
+                </div>
+                <div class="mt-6">
+                    <label class="block text-sm font-medium mb-1.5">Engagements sociaux, environnementaux ou communautaires (optionnel)</label>
+                    <textarea id="engagements" rows="2" class="form-input w-full border border-[#d4b896] rounded-3xl px-4 py-3 text-sm" placeholder="Ex: Promouvoir la culture et l'histoire nautique locale ; créer une communauté active ; favoriser l'accessibilité et des pratiques écoresponsables ; organiser des événements éducatifs et sociaux ouverts. (Inspiré de chartes d'associations étudiantes / clubs)"></textarea>
+                    <p class="text-[10px] mt-1 text-[#6b6259]">Ces éléments peuvent enrichir la vision et être repris dans le Règlement ou les pratiques. La neutralité institutionnelle COOP-OS s'applique (pas de positions hors mission).</p>
+                </div>
+            </div>
+
+            <!-- Section 6: Revue -->
+            <div class="section mb-8 bg-white rounded-3xl border border-[#d4b896]/60 p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-8 h-8 bg-[#8b6f4e] text-white rounded-2xl flex items-center justify-center text-sm font-semibold">7</div>
                     <h3 class="text-xl font-semibold">Revue et génération</h3>
                 </div>
 
                 <div class="bg-[#f8f3eb] rounded-2xl p-5 mb-6">
                     <h4 class="font-medium mb-2">Aperçu du document qui sera généré</h4>
                     <ul class="text-sm space-y-1 text-[#6b6259]">
-                        <li>• Statuts constitutifs (basés sur STATUTS_TYPE.md pour coopérative de solidarité)</li>
-                        <li>• Intégration des principes du Constitutional Charter (COOP-OS)</li>
-                        <li>• Références aux articles de la Loi C-67.2</li>
-                        <li>• Catégories de membres et règles de gouvernance COOP-OS</li>
-                        <li>• Clause d'adoption du cadre COOP-OS</li>
+                        <li>• Statuts constitutifs structurés (TITRE I–IV + 17 articles, inspiré des chartes professionnelles + STATUTS_TYPE.md)</li>
+                        <li>• Définitions + Vision + Engagements (optionnels)</li>
+                        <li>• Articles complets : réserve générale, ristournes, exercice, liquidation, parts, CA, conformité</li>
+                        <li>• Intégration pleine des Principes Fondamentaux + Charte Constitutionnelle COOP-OS (annexes, texte intégré sans liens)</li>
+                        <li>• Références aux articles de la Loi C-67.2 + correspondance COOP-OS</li>
                     </ul>
-                    <p class="text-xs mt-3 text-amber-700"><strong>Avertissement :</strong> Ce document est un modèle généré automatiquement. Il doit être validé par un juriste spécialisé en droit coopératif avant tout dépôt au Registraire des entreprises du Québec.</p>
+                    <p class="text-xs mt-3 text-amber-700"><strong>Avertissement :</strong> Ce document est un modèle généré automatiquement. Il doit être validé par un juriste spécialisé en droit coopératif avant tout dépôt au Registraire des entreprises du Québec. Tout en français si la langue française est choisie.</p>
                 </div>
 
                 <div class="flex items-center gap-4">
@@ -336,17 +362,51 @@
             setTimeout(updateProgress, 300);
         }
 
+        // Simple city lookup using free OpenStreetMap Nominatim (client-side, for Quebec accuracy)
+        // Helps user get proper municipalité name for siège social without guessing spelling.
+        async function lookupCity() {
+            const cityInput = document.getElementById('siege-ville');
+            let q = cityInput.value.trim();
+            if (!q) {
+                q = prompt('Entrez le nom d\'une ville ou municipalité au Québec :');
+                if (!q) return;
+                cityInput.value = q;
+            }
+            try {
+                const url = `https://nominatim.openstreetmap.org/search?format=json&countrycodes=ca&limit=5&q=${encodeURIComponent(q + ', Québec')}`;
+                const res = await fetch(url, { headers: { 'User-Agent': 'COOP-OS-Generator/1.0 (charter tool)' } });
+                const results = await res.json();
+                if (results && results.length > 0) {
+                    // Prefer any result mentioning Québec
+                    const best = results.find(r => (r.display_name || '').toLowerCase().includes('québec')) || results[0];
+                    const name = best.name || (best.display_name || '').split(',')[0];
+                    cityInput.value = name.trim();
+                    // Helpful: pre-suggest territory if empty
+                    const terr = document.getElementById('territoire');
+                    if (terr && !terr.value.trim()) {
+                        terr.value = `Région de ${name}`;
+                    }
+                } else {
+                    alert('Aucun résultat trouvé. Corrigez le nom de la ville manuellement.');
+                }
+            } catch (err) {
+                console.warn('OSM lookup failed (possible network/CORS):', err);
+                alert('Recherche temporairement indisponible. Veuillez entrer le nom de la ville manuellement (ex: Québec, Montréal).');
+            }
+        }
+
         // Collect survey data
         function collectData() {
             return {
                 coopName: document.getElementById('coop-name').value.trim() || '[NOM DE LA COOPÉRATIVE]',
                 coopType: document.getElementById('coop-type').value || 'solidarite',
-                siege: document.getElementById('siege').value.trim() || '[Municipalité]',
+                siege: (document.getElementById('siege-ville').value.trim() || '[Ville]') + ', Québec',
                 territoire: document.getElementById('territoire').value.trim() || '[Territoire]',
                 domaine: document.getElementById('domaine').value.trim() || '[DOMAINE D\'ACTIVITÉ]',
                 mission: document.getElementById('mission').value.trim() || 'Exploiter une entreprise en vue de fournir des biens et services alignés sur les principes du Système d\'exploitation coopératif.',
+                vision: document.getElementById('vision').value.trim() || '',
                 services: document.getElementById('services').value.trim() || 'biens et services',
-                adoptCore: document.getElementById('adopt-core').value,
+                acceptCoopOS: document.getElementById('accept-coopos').checked,
                 membresUtilisateurs: document.getElementById('membres-utilisateurs').checked,
                 membresTravailleurs: document.getElementById('membres-travailleurs').checked,
                 membresSoutien: document.getElementById('membres-soutien').checked,
@@ -354,21 +414,21 @@
                 essaiMois: document.getElementById('essai-mois').value || '',
                 nbAdmin: document.getElementById('nb-admin').value || '5',
                 mandatAnnees: document.getElementById('mandat-annees').value || '3',
-                adopt72h: document.getElementById('adopt-72h').checked,
-                adoptNeutralite: document.getElementById('adopt-neutralite').checked,
-                adoptEvidence: document.getElementById('adopt-evidence').checked,
                 langue: document.getElementById('langue').value,
                 conformiteLangue: document.getElementById('conformite-langue').checked,
+                exerciceFin: document.getElementById('exercice-fin').value.trim() || '31 décembre',
+                valeurPart: document.getElementById('valeur-part').value.trim() || '10',
+                engagements: document.getElementById('engagements').value.trim() || '',
             };
         }
 
         // Generate the document text (Markdown style for preview + ODT)
         // IMPORTANT: The OUTPUT (this string) must be 100% French for Quebec use.
         // English is only for tool code simplicity (variables, etc.).
-        // The content of the core .md files (MISSION_AND_PRINCIPLES.md and CONSTITUTIONAL_CHARTER.md)
-        // is INTEGRATED here as French text (translated/adapted from the reference English versions
-        // to match the French STATUTS and REGLEMENT in the QC module).
-        // No bare .md filenames appear in the final user document.
+        // The content of the two core reference documents is fully INTEGRATED here as French text.
+        // No bare filenames or links to source files appear in the final user document.
+        // Output structured with TITRE / sections inspired by professional charters (definitions, vision, finances, social)
+        // while remaining fully aligned with the QC module sources + Loi C-67.2 for a coop.
         function buildDocumentText(data) {
             const today = new Date().toLocaleDateString('fr-CA');
             
@@ -384,13 +444,36 @@
             if (data.coopType === 'travailleurs') typeLabel = 'de travailleurs';
             if (data.coopType === 'consommateurs') typeLabel = 'de consommateurs';
 
+            const mandatLabel = `${data.mandatAnnees} an${parseInt(data.mandatAnnees || '1', 10) > 1 ? 's' : ''}`;
+            const essaiLabel = data.essaiMois ? `Une période d'essai de ${data.essaiMois} mois s'applique aux membres travailleurs.` : '';
+
             let coreIntegration = '';
-            if (data.adoptCore === 'oui') {
-                coreIntegration = `La coopérative adopte pleinement le cadre du Système d'exploitation coopératif (COOP-OS), y compris les Principes Fondamentaux et la Charte Constitutionnelle, dont le texte est intégré ci-après.`;
+            if (data.acceptCoopOS) {
+                coreIntegration = `La coopérative accepte et intègre les Principes Fondamentaux et la Charte Constitutionnelle du cadre COOP-OS (termes et conditions reconnus par le membre). Le texte complet est reproduit en annexe.`;
             }
 
-            // French integrated content from 00_CORE/MISSION_AND_PRINCIPLES.md and CONSTITUTIONAL_CHARTER.md
-            // (adapted/translated for the French Quebec charter output; English cores are the reference for the framework)
+            const visionSection = data.vision ? `
+## Vision
+
+${data.vision}
+
+${data.engagements ? `La coopérative s'engage notamment à : ${data.engagements}` : ''}
+` : '';
+
+            const definitions = `
+## Définitions (dispositions générales)
+
+Dans les présents statuts, à moins que le contexte n'y oppose :
+- « Coopérative » : la Coopérative ${typeLabel} ${data.coopName}.
+- « Loi » : la Loi sur les coopératives (RLRQ, c. C-67.2).
+- « Membre » : toute personne ou société admise selon les catégories de l'article 5.
+- « Conseil » ou « CA » : le conseil d'administration.
+- « Assemblée » : l'assemblée générale des membres.
+- « COOP-OS » ou « Cadre COOP-OS » : le Système d'exploitation coopératif (Principes Fondamentaux + Charte Constitutionnelle intégrés aux annexes).
+- « Réserves indivisibles » : la réserve générale impartageable conformément à la loi et au principe de responsabilité économique du COOP-OS.
+`;
+
+            // French integrated content from 00_CORE/... (full text, no filenames in output)
             const principesFondamentaux = `
 ## Principes Fondamentaux du COOP-OS
 
@@ -474,15 +557,24 @@ Les membres reconnaissent que :
 Les membres acceptent que :
 
 - L'autorité au sein de l'organisation n'est pas un droit inhérent à l'adhésion. Elle est une fonction de contribution vérifiée, attribuée par le processus de progression défini dans le Cadre de Gouvernance.
-- Tout désaccord avec une décision prise par le processus établi [Processus de décision] doit être exprimé par le biais d'une RFC formelle. Le processus de gouvernance est le seul canal légitime pour contester les décisions organisationnelles.
+- Tout désaccord avec une décision prise par le processus établi doit être exprimé par le biais d'une RFC formelle. Le processus de gouvernance est le seul canal légitime pour contester les décisions organisationnelles.
 
 *En adhérant à l'organisation, le membre reconnaît avoir lu et accepté cette Charte, les Principes Fondamentaux et la COSL-1.0.*
 `;
 
+            // Richer document: TITRE style + more articles from STATUTS_TYPE (parts, reserve, ristournes, exercice, liquidation)
+            // + Definitions + Vision for charter-like feel (inspired by real org charters structure while coop-legal)
             return `# Statuts constitutifs — Coopérative ${typeLabel} ${data.coopName}
 
-**Date de génération :** ${today}
-**Cadre de référence :** COOP-OS (version 1.0-brouillon) + Loi sur les coopératives (RLRQ, c. C-67.2)
+**Date de génération :** ${today}  
+**Cadre de référence :** COOP-OS (version 1.0-brouillon) + Loi sur les coopératives (RLRQ, c. C-67.2)  
+**Note :** Modèle aligné sur STATUTS_TYPE.md et REGLEMENT_REGIE_INTERNE.md du module Québec. Structure inspirée de chartes professionnelles d'organisations (définitions, vision, engagements) adaptée au contexte coopératif. Document client-side, 100 % en français lorsque cette langue est choisie.
+
+---
+
+## TITRE I — DISPOSITIONS GÉNÉRALES
+
+${definitions}
 
 ---
 
@@ -528,13 +620,17 @@ Les opérations de la coopérative s'exercent :
 
 ---
 
+${visionSection ? `## Vision\n\n${data.vision}\n\n${data.engagements ? `Engagements associés : ${data.engagements}\n\n` : ''}---\n\n` : ''}
+
+## TITRE II — MEMBRES
+
 ## Article 5 — Catégories de membres
 
 La coopérative regroupe les catégories de membres suivantes :
 
 ${data.membresUtilisateurs ? `### 5.1 Membres utilisateurs\nPersonnes ou sociétés qui utilisent les services offerts par la coopérative.\n` : ''}
 ${data.membresTravailleurs ? `### 5.2 Membres travailleurs\nPersonnes physiques œuvrant au sein de la coopérative.\n` : ''}
-${data.membresSoutien ? `### 5.3 Membres de soutien\nToute autre personne ou société qui a un intérêt économique, social ou culturel dans l'atteinte de l'objet de la coopérative.\n` : ''}
+${data.membresSoutien ? `### 5.3 Membres de soutien\nToute autre personne ou société qui a un intérêt économique, social ou culturel dans l'atteinte de l'objet de la coopérative. (Note : pas de droit à la ristourne ; minoritaires parmi les fondateurs le cas échéant.)\n` : ''}
 
 *(Réf. : art. 226.1)*
 
@@ -545,34 +641,102 @@ ${data.membresSoutien ? `### 5.3 Membres de soutien\nToute autre personne ou soc
 Pour être admis comme membre, toute personne ou société doit :
 1. satisfaire aux conditions d'admissibilité de sa catégorie ;
 2. présenter une demande d'adhésion au conseil d'administration ;
-3. souscrire et payer le nombre de **${data.partsSociales}** part(s) sociale(s) de qualification ;
+3. souscrire et payer le nombre de **${data.partsSociales}** part(s) sociale(s) de qualification (valeur unitaire indicative : ${data.valeurPart} $) ;
 4. accepter les termes de la Charte Constitutionnelle du COOP-OS.
 
-${data.essaiMois ? `Une période d'essai de ${data.essaiMois} mois s'applique aux membres travailleurs.\n` : ''}
+${essaiLabel}
 
 *(Réf. : art. 51, 38.3 + Principes Fondamentaux du COOP-OS)*
 
 ---
 
+## TITRE III — GOUVERNANCE ET CAPITAL
+
 ## Article 7 — Conseil d'administration
 
-Le conseil d'administration est composé de **${data.nbAdmin}** administrateurs élus pour un mandat de **${data.mandatAnnees}** ans.
+Le conseil d'administration est composé de **${data.nbAdmin}** administrateurs élus pour un mandat de **${mandatLabel}**.
 
-Les administrateurs exercent leur autorité conformément au COOP-OS (Mainteneur Principal / Mainteneurs de Domaine) et aux articles 89–96 de la Loi.
-
----
-
-## Article 8 — Intégration du COOP-OS
-
-La coopérative adopte le Système d'exploitation coopératif (COOP-OS) comme cadre de gouvernance.
-
-${data.adopt72h ? '• Période de réflexion de 72 heures obligatoire pour les décisions majeures.\n' : ''}
-${data.adoptNeutralite ? '• Maintien de la neutralité institutionnelle (pas de positions hors mission).\n' : ''}
-${data.adoptEvidence ? '• Toutes les décisions sont fondées sur des preuves et un raisonnement structuré.\n' : ''}
+Les administrateurs exercent leur autorité conformément au COOP-OS (Mainteneur Principal / Mainteneurs de Domaine) et aux articles 89–96 de la Loi. La composition reflète la diversité des catégories de membres ; les administrateurs issus des membres de soutien ne peuvent excéder le tiers.
 
 ---
 
-## Article 9 — Conformité linguistique
+## Article 8 — Parts sociales et responsabilité économique
+
+Chaque membre souscrit et paie le nombre minimum de parts sociales de qualification fixé par le présent article ou le règlement de régie interne.
+
+Valeur indicative d'une part : **${data.valeurPart} $**.
+
+Les modalités détaillées (paiement échelonné, parts privilégiées, responsabilité proportionnelle pour les rôles de Maintainer) sont précisées dans le Règlement de régie interne.
+
+*(Réf. : art. 38.3, 40, 46 + Principe de responsabilité économique COOP-OS)*
+
+---
+
+## Article 9 — Réserve générale (réserves indivisibles)
+
+La coopérative constitue et maintient une réserve générale conformément à la loi :
+
+1. Au minimum 10 % des trop-perçus ou excédents de chaque exercice sont affectés à la réserve.
+2. Un pourcentage additionnel de 10 % est affecté à la réserve ou attribué en ristournes sous forme de parts, tant que l'avoir de la coopérative n'atteint pas 40 % de ses dettes.
+3. La portion des excédents provenant d'opérations avec des non-membres est obligatoirement versée à la réserve.
+4. La réserve est impartageable entre les membres, tant en cours d'opération qu'en cas de liquidation.
+
+*(Réf. : art. 146, 149 + Principe des réserves indivisibles du COOP-OS, Section 6)*
+
+---
+
+## Article 10 — Ristournes
+
+Les trop-perçus ou excédents, après affectation à la réserve, peuvent être attribués en ristournes aux membres utilisateurs et aux membres travailleurs, au prorata des opérations effectuées entre chacun d'eux et la coopérative.
+
+Les membres de soutien n'ont pas droit à la ristourne.
+
+*(Réf. : art. 4 par. 5, art. 143–146, art. 226.1)*
+
+---
+
+## TITRE IV — DISPOSITIONS FINANCIÈRES ET FINALES
+
+## Article 11 — Exercice financier
+
+L'exercice financier de la coopérative se termine le **${data.exerciceFin}**.
+
+*(Réf. : art. 130)*
+
+---
+
+## Article 12 — Liquidation et dévolution
+
+En cas de liquidation, après le paiement des dettes et le remboursement des parts :
+
+1. Le solde de la réserve est dévolu à une fédération de coopératives, à une autre coopérative ou au mouvement coopératif, conformément à la loi.
+2. Aucune portion de la réserve ne peut être distribuée aux membres.
+
+*(Réf. : art. 185, 188, 257+ + Clause de nullité de la démutualisation de la Charte Constitutionnelle COOP-OS §5)*
+
+---
+
+## Article 13 — Règlement de régie interne
+
+Les modalités de fonctionnement de la coopérative, incluant les processus de gouvernance du COOP-OS (délibération avec période de réflexion de 72 heures, consentement, progression des contributeurs, contribution économique proportionnelle, code de conduite), sont définies dans le règlement de régie interne adopté par l'assemblée générale.
+
+*(Réf. : art. 45)*
+
+---
+
+## Article 14 — Cadre opérationnel COOP-OS et conformité
+
+La coopérative adopte le Système d'exploitation coopératif (COOP-OS) comme cadre opérationnel de gouvernance, dans le respect de la loi applicable et des présents statuts.
+
+## Article 15 — Intégration du cadre COOP-OS
+
+La coopérative accepte les termes et conditions du cadre COOP-OS. Les Principes Fondamentaux et la Charte Constitutionnelle s'appliquent (texte intégral en annexe lorsque l'acceptation est confirmée dans le sondage).
+
+Les règles concrètes (72h de réflexion, neutralité, décision fondée sur preuves, réserves indivisibles, etc.) sont décrites dans les annexes et le Règlement de régie interne.
+
+---
+
+## Article 16 — Conformité linguistique
 
 La coopérative s'engage à respecter la Charte de la langue française et les obligations linguistiques applicables aux coopératives au Québec.
 
@@ -580,11 +744,11 @@ Langue principale : **${data.langue}**
 
 ---
 
-## Article 10 — Dispositions finales
+## Article 17 — Dispositions finales
 
 Les présents statuts sont complétés par le Règlement de régie interne.
 
-La coopérative adopte et intègre pleinement les Principes Fondamentaux et la Charte Constitutionnelle du COOP-OS, dont le texte est reproduit intégralement ci-après pour adoption par les membres.
+${data.acceptCoopOS ? `La coopérative a reconnu et accepté les termes et conditions du cadre COOP-OS. Les Principes Fondamentaux et la Charte Constitutionnelle sont intégrés ci-après (annexes) et font partie des statuts pour l'adoption par les membres.
 
 ### Annexe A — Principes Fondamentaux du COOP-OS
 
@@ -592,15 +756,15 @@ ${principesFondamentaux}
 
 ### Annexe B — Charte Constitutionnelle du COOP-OS
 
-${charteConstitutionnelle}
+${charteConstitutionnelle}` : 'Le cadre COOP-OS n\'a pas été explicitement accepté dans le sondage. Les statuts font référence au Règlement de régie interne pour les règles de gouvernance.'}
 
-Tout amendement aux présents statuts doit respecter le processus d'amendement de la Charte Constitutionnelle (Section 4) en plus des exigences de la Loi.
+Tout amendement aux présents statuts doit respecter les exigences de la Loi sur les coopératives.
 
 ---
 
-*Ce document a été généré automatiquement à partir du cadre COOP-OS (basé sur STATUTS_TYPE.md, REGLEMENT_REGIE_INTERNE.md et les documents du 00_CORE). Il constitue un modèle et doit être validé par un conseiller juridique avant dépôt auprès du Registraire des entreprises du Québec.*
+*Ce document a été généré automatiquement à partir du cadre COOP-OS (documents du module Québec + Principes Fondamentaux et Charte Constitutionnelle intégrés). Il constitue un modèle et doit être validé par un conseiller juridique spécialisé en droit coopératif avant tout dépôt auprès du Registraire des entreprises du Québec.*
 
-**Version générée :** ${today}
+**Version générée :** ${today}  
 **Type de coopérative :** ${data.coopType || 'solidarite'}
 `;
         }
@@ -662,7 +826,7 @@ Tout amendement aux présents statuts doit respecter le processus d'amendement d
 <office:document-meta xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:meta="urn:oasis:names:tc:opendocument:xmlns:meta:1.0" office:version="1.2">
   <office:meta>
     <meta:generator>COOP-OS Charter Generator (open source)</meta:generator>
-    <meta:title>Statuts constitutifs - Coopérative de solidarité ${data.coopName}</meta:title>
+    <meta:title>Statuts constitutifs - ${data.coopName}</meta:title>
     <meta:creation-date>${new Date().toISOString()}</meta:creation-date>
   </office:meta>
 </office:document-meta>`);
@@ -678,22 +842,28 @@ Tout amendement aux présents statuts doit respecter le processus d'amendement d
   </office:styles>
 </office:document-styles>`);
 
-            // content.xml - the actual document (very basic but functional)
+            // content.xml - improved mapper for better structure in LibreOffice (headings, basic lists, paragraphs)
             const contentXml = `<?xml version="1.0" encoding="UTF-8"?>
 <office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" office:version="1.2">
   <office:body>
     <office:text>
       ${documentText.split('\n').map(line => {
+        const t = line.trim();
         if (line.startsWith('# ')) {
           return `<text:h text:outline-level="1">${line.substring(2)}</text:h>`;
         } else if (line.startsWith('## ')) {
           return `<text:h text:outline-level="2">${line.substring(3)}</text:h>`;
         } else if (line.startsWith('### ')) {
           return `<text:h text:outline-level="3">${line.substring(4)}</text:h>`;
-        } else if (line.trim() === '---') {
+        } else if (t === '---' || t === '') {
           return '';
-        } else if (line.trim()) {
-          return `<text:p>${line.replace(/\*\*(.+?)\*\*/g, '<text:span text:style-name="Strong">$1</text:span>')}</text:p>`;
+        } else if (t.startsWith('- ') || t.startsWith('• ')) {
+          // simple bullet as plain para for minimal ODT validity
+          const clean = t.replace(/^[-•]\s*/, '').replace(/\*\*(.+?)\*\*/g, '<text:span text:style-name="Strong">$1</text:span>');
+          return `<text:p>• ${clean}</text:p>`;
+        } else if (t) {
+          const clean = line.replace(/\*\*(.+?)\*\*/g, '<text:span text:style-name="Strong">$1</text:span>');
+          return `<text:p>${clean}</text:p>`;
         }
         return '<text:p/>';
       }).join('\n')}
@@ -728,19 +898,10 @@ Tout amendement aux présents statuts doit respecter le processus d'amendement d
             initTailwind();
             attachProgressListeners();
 
-            // Pre-fill some example values for quick testing (Quebec coop example)
-            setTimeout(() => {
-                const nameField = document.getElementById('coop-name');
-                if (!nameField.value) {
-                    nameField.value = "Les Racines du Plateau";
-                    document.getElementById('siege').value = "Montréal (Plateau-Mont-Royal)";
-                    document.getElementById('territoire').value = "Territoire de la ville de Montréal";
-                    document.getElementById('domaine').value = "agriculture urbaine, transformation alimentaire et éducation";
-                    document.getElementById('mission').value = "Permettre aux résident·e·s du quartier d'accéder à des aliments sains et locaux tout en créant des emplois dignes et en renforçant la résilience alimentaire collective.";
-                    document.getElementById('services').value = "biens alimentaires, paniers bio et ateliers éducatifs";
-                }
-                updateProgress();
-            }, 800);
+            // No aggressive pre-fills. Use gray placeholders only (see HTML placeholder attributes).
+            // Optional helper: user can click to load a neutral example if they want inspiration.
+            // setTimeout(updateProgress, 300); // already called via listeners
+            console.log('%c[COOP-OS QC] Placeholders ready (gray examples in fields). No pre-filled content.', 'color:#8b6f4e');
 
             console.log('%c[COOP-OS Charter Generator] Survey page ready. Open source (Tailwind CDN + JSZip). Generates .odt client-side.', 'color:#8b6f4e');
         }
