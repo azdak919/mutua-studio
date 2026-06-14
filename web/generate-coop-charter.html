@@ -902,11 +902,16 @@ Les règles concrètes (72h de réflexion, neutralité, décision fondée sur pr
 
 ---
 
-## Article 16 — Conformité linguistique
+## Article 16 — Conformité linguistique / Linguistic Compliance
 
 La coopérative s'engage à respecter la Charte de la langue française et les obligations linguistiques applicables aux coopératives au Québec.
 
 Langue principale : **${data.langue}**
+
+${data.langue === 'bilingue' ? `
+**Disposition bilingue :** Conformément à la sélection « bilingue » dans le sondage, la coopérative produira les documents de gouvernance (y compris les présents statuts, le Règlement et les communications aux membres) en français et en anglais. Les annexes COOP-OS (Principes Fondamentaux et Charte Constitutionnelle) sont intégrées ci-après en français (langue principale) ; une version anglaise des principes et de la charte est fournie en annexe supplémentaire pour conformité bilingue et accessibilité.
+
+` : 'La coopérative opère principalement en français.'}
 
 ---
 
@@ -926,9 +931,20 @@ ${charteConstitutionnelle}` : 'Le cadre COOP-OS n\'a pas été explicitement acc
 
 Tout amendement aux présents statuts doit respecter les exigences de la Loi sur les coopératives.
 
+## Hiérarchie des normes (spécifique au Québec / Québec-specific)
+
+${data.langue === 'bilingue' ? `**Hierarchy of Norms (Québec-specific)**` : ''}
+
+1. **Loi sur les coopératives (C-67.2)** — Prévaut toujours. Aucune disposition COOP-OS ne peut contredire la loi.
+2. **Statuts constitutifs** — Déposés auprès du ministère, ils formalisent les choix fondamentaux de la coopérative.
+3. **Règlement de régie interne (RRI)** — Adopté par l'assemblée générale, il intègre les processus COOP-OS (cooling-off, consentement, progression) comme procédures internes.
+4. **COOP-OS (CORE, Governance, Operations)** — Cadre opérationnel qui complète et structure l'application des trois niveaux précédents.
+
+Le COOP-OS ne peut jamais être invoqué pour contourner une obligation légale. Il peut être plus exigeant que la loi (ex. : unanimité vs. 2/3), jamais moins.
+
 ---
 
-*Ce document a été généré automatiquement à partir du cadre COOP-OS (documents du module Québec + Principes Fondamentaux et Charte Constitutionnelle intégrés). Il constitue un modèle et doit être validé par un conseiller juridique spécialisé en droit coopératif avant tout dépôt auprès du Registraire des entreprises du Québec.*
+*Ce document a été généré automatiquement à partir du cadre COOP-OS (documents du module Québec + Principes Fondamentaux et Charte Constitutionnelle intégrés). Il constitue un modèle et doit être validé par un conseiller juridique spécialisé en droit coopératif avant tout dépôt auprès du Registraire des entreprises du Québec. La hiérarchie top-down (Loi > Statuts > RRI > COOP-OS) spécifique au Québec est intégrée et respectée. Aucune référence ou mélange avec d'autres juridictions canadiennes (ON, MB, BC, fédéral) n'est présent.*
 
 **Version générée :** ${today}  
 **Type de coopérative :** ${data.coopType || 'solidarite'}
