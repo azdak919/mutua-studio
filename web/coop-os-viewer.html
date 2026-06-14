@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COOP-OS • Navigator</title>
+<style>
+  :root {
+    --bg: #f5f0eb;
+    --text: #2c2824;
+    --accent: #8b6f4e;
+    --border: #d4b896;
+    --light: #e8d9c8;
+  }
+  body { margin: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #fff; color: var(--text); display: flex; height: 100vh; overflow: hidden; }
+  .sidebar { width: 300px; min-width: 260px; border-right: 1px solid var(--border); background: var(--bg); padding: 12px; overflow: auto; flex-shrink: 0; display: flex; flex-direction: column; }
+  .main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .header { padding: 8px 16px; border-bottom: 1px solid var(--border); background: #fff; display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+  .tabs { display: flex; gap: 4px; }
+  .tab { padding: 6px 14px; background: #fff; border: 1px solid var(--border); cursor: pointer; font-size: 13px; border-radius: 4px; }
+  .tab.active { background: var(--accent); color: white; border-color: var(--accent); }
+  .content { flex: 1; padding: 16px; overflow: auto; }
+  .pdf-area { display: none; padding: 16px; }
+  .pdf-area.active { display: block; }
+  h1 { font-size: 20px; margin: 0 0 8px; color: var(--accent); }
+  .tree { list-style: none; padding: 0; margin: 0; font-size: 13px; }
+  .tree li { margin: 1px 0; }
+  .tree .folder { font-weight: 600; cursor: pointer; user-select: none; padding: 2px 4px; }
+  .tree .folder:hover { background: var(--light); }
+  .tree ul { list-style: none; padding-left: 14px; margin: 0; }
+  .tree a { color: var(--text); text-decoration: none; display: block; padding: 2px 4px; border-radius: 3px; }
+  .tree a:hover, .tree a.active { background: var(--light); }
+  .search { margin-bottom: 8px; }
+  .search input { width: 100%; padding: 6px 8px; border: 1px solid var(--border); border-radius: 4px; font-size: 13px; }
+  .doc { background: var(--bg); padding: 16px; border-radius: 6px; line-height: 1.55; }
+  .doc h1, .doc h2, .doc h3 { color: var(--accent); margin-top: 1.2em; }
+  .doc pre, .doc code { background: #e8d9c8; padding: 2px 4px; border-radius: 3px; font-family: ui-monospace, monospace; }
+  .doc pre { padding: 8px; overflow: auto; }
+  #pdf-container { border: 1px solid var(--border); background: #fafafa; min-height: 480px; padding: 8px; }
+  .controls { margin-bottom: 8px; display: flex; gap: 8px; }
+  .controls input { flex: 1; padding: 6px; border: 1px solid var(--border); border-radius: 4px; }
+  .status { font-size: 12px; color: #666; margin-left: auto; }
+  .note { font-size: 12px; color: #666; margin-top: 12px; }
+  button { background: var(--accent); color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 13px; }
+  button:hover { opacity: 0.9; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+<div class="sidebar">
+  <h1>COOP-OS</h1>
+  <div class="status">Governance navigator • Minimal & functional</div>
+  <div class="search"><input type="text" id="search" placeholder="Filter files..." oninput="filterTree()"></div>
+  <ul class="tree" id="tree"></ul>
+  <div class="note">Serve from repo root: <code>python -m http.server</code><br>Then open <code>web/coop-os-viewer.html</code></div>
+</div>
+
+<div class="main">
+  <div class="header">
+    <div class="tabs">
+      <button class="tab active" onclick="showTab('doc')">Document</button>
+      <button class="tab" onclick="showTab('pdf')">PDF Viewer</button>
+    </div>
+    <span id="current-path" style="margin-left:12px; color:#666; font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"></span>
+  </div>
+
+  <div id="doc-pane" class="content">
+    <div id="doc-content" style="background:#f8f3eb; padding:20px; border-radius:6px; min-height:200px;">
+      Select a document from the sidebar.<br>
+      Markdown will render here.
+    </div>
+  </div>
+
+  <div id="pdf-pane" class="pdf-area content">
+    <div class="controls">
+      <input type="text" id="pdf-url" placeholder="PDF URL (relative or absolute, e.g. path/to/release.pdf)">
+      <button onclick="loadPDF()">Load / Render PDF</button>
+    </div>
+    <div id="pdf-container" style="width:100%; height:520px; overflow:auto; border:1px solid var(--border); background:white;"></div>
+    <div class="note">Prepared for future generated PDFs (see 05_OPERATIONS/DOCUMENT_GENERATION.md). Use PDF.js for rendering.</div>
+  </div>
+</div>
+
+<script>
+// Full structure based on TREE.md + key files for navigation
+const STRUCTURE = [
+  { name: "00_CORE", open: true, children: [
+    { name: "MISSION_AND_PRINCIPLES.md", path: "00_CORE/MISSION_AND_PRINCIPLES.md" },
+    { name: "CONSTITUTIONAL_CHARTER.md", path: "00_CORE/CONSTITUTIONAL_CHARTER.md" }
+  ]},
+  { name: "01_GOVERNANCE", open: true, children: [
+    { name: "GOVERNANCE_FRAMEWORK.md", path: "01_GOVERNANCE/GOVERNANCE_FRAMEWORK.md" },
+    { name: "DECISION_PROCESS.md", path: "01_GOVERNANCE/DECISION_PROCESS.md" },
+    { name: "ROLES.md", path: "01_GOVERNANCE/ROLES.md" },
+    { name: "CONTRIBUTION_GUIDELINES.md", path: "01_GOVERNANCE/CONTRIBUTION_GUIDELINES.md" }
+  ]},
+  { name: "03_JURISDICTIONS / CA / QC", open: true, children: [
+    { name: "CONCORDANCE.md", path: "03_JURISDICTIONS/CA/QC/CONCORDANCE.md" },
+    { name: "CONCORDANCE_BOT.md", path: "03_JURISDICTIONS/CA/QC/CONCORDANCE_BOT.md" },
+    { name: "CONFORMITE_LINGUISTIQUE.md", path: "03_JURISDICTIONS/CA/QC/CONFORMITE_LINGUISTIQUE.md" },
+    { name: "LANGUAGE_COMPLIANCE_BOT.md", path: "03_JURISDICTIONS/CA/QC/LANGUAGE_COMPLIANCE_BOT.md" },
+    { name: "LEXIQUE.md", path: "03_JURISDICTIONS/CA/QC/LEXIQUE.md" },
+    { name: "REFERENCE_LEGALE.md", path: "03_JURISDICTIONS/CA/QC/REFERENCE_LEGALE.md" },
+    { name: "STATUTS_TYPE.md", path: "03_JURISDICTIONS/CA/QC/STATUTS_TYPE.md" },
+    { name: "REGLEMENT_REGIE_INTERNE.md", path: "03_JURISDICTIONS/CA/QC/REGLEMENT_REGIE_INTERNE.md" },
+    { name: "RELEASE_BOT.md", path: "03_JURISDICTIONS/CA/QC/RELEASE_BOT.md" }
+  ]},
+  { name: "04_RFC", open: false, children: [
+    { name: "RFC_TEMPLATE.md", path: "04_RFC/RFC_TEMPLATE.md" }
+  ]},
+  { name: "05_OPERATIONS", open: false, children: [
+    { name: "TOOLBOX / SOFTWARE_RECOMMENDATIONS.md", path: "05_OPERATIONS/TOOLBOX/SOFTWARE_RECOMMENDATIONS.md" },
+    { name: "EXAMPLES / LES_ERABLES_QC", path: "05_OPERATIONS/EXAMPLES/LES_ERABLES_QC/README.md" }
+  ]},
+  { name: "AGENTS.md (AI instructions)", path: "AGENTS.md" },
+  { name: "README.md", path: "README.md" },
+  { name: "TREE.md", path: "TREE.md" },
+  { name: "LICENSE.md", path: "LICENSE.md" }
+];
+
+function buildTree(items, container) {
+  const ul = document.createElement('ul');
+  ul.style.margin = '0';
+  ul.style.paddingLeft = '0';
+  items.forEach(item => {
+    const li = document.createElement('li');
+    if (item.children) {
+      const details = document.createElement('details');
+      if (item.open) details.open = true;
+      const summary = document.createElement('summary');
+      summary.textContent = item.name;
+      summary.style.cursor = 'pointer';
+      summary.style.fontWeight = '600';
+      details.appendChild(summary);
+      const sub = document.createElement('ul');
+      sub.style.listStyle = 'none';
+      sub.style.paddingLeft = '14px';
+      buildTree(item.children, sub);
+      details.appendChild(sub);
+      li.appendChild(details);
+    } else {
+      const a = document.createElement('a');
+      a.href = '#';
+      a.textContent = item.name;
+      a.dataset.path = item.path;
+      a.onclick = (e) => {
+        e.preventDefault();
+        document.querySelectorAll('.tree a').forEach(el => el.classList.remove('active'));
+        a.classList.add('active');
+        loadDocument(item.path, item.name);
+      };
+      li.appendChild(a);
+    }
+    ul.appendChild(li);
+  });
+  container.appendChild(ul);
+}
+
+function filterTree() {
+  const q = document.getElementById('search').value.toLowerCase().trim();
+  document.querySelectorAll('#tree a').forEach(a => {
+    const match = a.textContent.toLowerCase().includes(q);
+    a.style.display = (q === '' || match) ? '' : 'none';
+    // simple: show parent if child matches (basic)
+    let p = a.parentElement;
+    while (p && p.tagName === 'LI') {
+      if (match) p.style.display = '';
+      p = p.parentElement;
+    }
+  });
+}
+
+async function loadDocument(path, displayName) {
+  const content = document.getElementById('doc-content');
+  document.getElementById('current-path').textContent = path;
+  content.innerHTML = '<em>Loading ' + path + '...</em>';
+  try {
+    const res = await fetch('../' + path);
+    if (!res.ok) throw new Error(res.status + ' ' + res.statusText);
+    const text = await res.text();
+    if (window.marked && marked.parse) {
+      content.innerHTML = marked.parse(text);
+    } else {
+      // Fallback basic
+      let html = text.replace(/^### (.*$)/gm, '<h3>$1</h3>')
+                     .replace(/^## (.*$)/gm, '<h2>$1</h2>')
+                     .replace(/^# (.*$)/gm, '<h1>$1</h1>')
+                     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+                     .replace(/`([^`]+)`/g, '<code>$1</code>')
+                     .replace(/\n\n/g, '</p><p>')
+                     .replace(/\n/g, '<br>');
+      content.innerHTML = '<div class="doc"><p>' + html + '</p></div>';
+    }
+    // style the rendered content
+    content.querySelectorAll('h1,h2,h3').forEach(h => h.style.color = 'var(--accent)');
+    content.querySelectorAll('code,pre').forEach(c => c.style.background = 'var(--light)');
+  } catch (e) {
+    content.innerHTML = `<div style="color:#c33">Failed to load ${path}: ${e.message}<br><br>Make sure you are serving from the repo root with a web server (python -m http.server) so relative fetches work. Direct file:// may be blocked.</div>`;
+  }
+}
+
+function showTab(tab) {
+  const docP = document.getElementById('doc-pane');
+  const pdfP = document.getElementById('pdf-pane');
+  const tabs = document.querySelectorAll('.tab');
+  if (tab === 'doc') {
+    docP.style.display = 'block';
+    pdfP.style.display = 'none';
+    tabs[0].classList.add('active');
+    tabs[1].classList.remove('active');
+  } else {
+    docP.style.display = 'none';
+    pdfP.style.display = 'block';
+    tabs[0].classList.remove('active');
+    tabs[1].classList.add('active');
+    if (!window.pdfJsReady) initPdfJs();
+  }
+}
+
+let pdfDoc = null;
+async function loadPDF() {
+  const urlInput = document.getElementById('pdf-url').value.trim();
+  if (!urlInput) { alert('Enter a PDF path or URL'); return; }
+  const container = document.getElementById('pdf-container');
+  container.innerHTML = 'Loading PDF...';
+  try {
+    if (typeof pdfjsLib === 'undefined') await initPdfJs();
+    const task = pdfjsLib.getDocument({ url: urlInput });
+    pdfDoc = await task.promise;
+    container.innerHTML = '';
+    const pageNum = 1;
+    const page = await pdfDoc.getPage(pageNum);
+    const scale = 1.4;
+    const viewport = page.getViewport({ scale });
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d', { alpha: false });
+    canvas.height = viewport.height;
+    canvas.width = viewport.width;
+    container.appendChild(canvas);
+    await page.render({ canvasContext: ctx, viewport }).promise;
+    const info = document.createElement('div');
+    info.style.marginTop = '8px';
+    info.style.fontSize = '12px';
+    info.textContent = `Page ${pageNum} of ${pdfDoc.numPages} • ${urlInput}`;
+    container.appendChild(info);
+  } catch (e) {
+    container.innerHTML = `<div style="color:#c33">Could not render PDF with PDF.js: ${e.message}.<br>Try a direct browser link or check CORS if remote.</div>`;
+    // Fallback
+    const obj = document.createElement('object');
+    obj.data = urlInput;
+    obj.type = 'application/pdf';
+    obj.style.width = '100%';
+    obj.style.height = '480px';
+    container.appendChild(obj);
+  }
+}
+
+function initPdfJs() {
+  return new Promise((resolve) => {
+    if (typeof pdfjsLib !== 'undefined') { window.pdfJsReady = true; resolve(); return; }
+    const s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+    s.onload = () => {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      window.pdfJsReady = true;
+      resolve();
+    };
+    document.head.appendChild(s);
+  });
+}
+
+function initTree() {
+  const treeEl = document.getElementById('tree');
+  buildTree(STRUCTURE, treeEl);
+  // Auto-load first doc
+  setTimeout(() => {
+    const first = document.querySelector('#tree a');
+    if (first) {
+      first.classList.add('active');
+      loadDocument(first.dataset.path, first.textContent);
+    }
+  }, 50);
+}
+
+function init() {
+  initTree();
+  // Keyboard: / focuses search
+  document.addEventListener('keydown', e => {
+    if (e.key === '/' && document.activeElement.tagName === 'BODY') {
+      e.preventDefault();
+      document.getElementById('search').focus();
+    }
+  });
+  console.log('%c[COOP-OS Viewer] Ready. Functional, minimal navigation + PDF support.', 'color:#666');
+}
+
+window.onload = init;
+</script>
+</body>
+</html>
