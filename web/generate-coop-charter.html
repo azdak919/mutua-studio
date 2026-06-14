@@ -45,6 +45,7 @@
                 <p class="mt-2 text-[#6b6259]">
                     Répondez au sondage ci-dessous pour générer des <strong>statuts constitutifs</strong> (charte) alignés sur le cadre COOP-OS pour le Québec.
                     Le document final sera au format <strong>.odt</strong> (compatible LibreOffice / OnlyOffice).
+                    <span class="text-xs">Actuellement optimisé pour les coopératives de solidarité (le type le plus flexible au Québec). Autres types (travailleurs, consommateurs, etc.) : utilisez comme base et adaptez selon la Loi C-67.2.</span>
                 </p>
                 <div class="mt-4 flex items-center gap-2 text-xs">
                     <div class="px-3 py-1 bg-[#8b6f4e]/10 text-[#8b6f4e] rounded-full font-medium">Open source</div>
@@ -75,9 +76,18 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
+                        <label class="block text-sm font-medium mb-1.5">Type de coopérative (Québec) *</label>
+                        <select id="coop-type" required class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm bg-white">
+                            <option value="solidarite">Coopérative de solidarité (le plus flexible et recommandé pour débuter)</option>
+                            <option value="travailleurs">Coopérative de travailleurs</option>
+                            <option value="consommateurs">Coopérative de consommateurs</option>
+                        </select>
+                        <p class="text-[10px] text-[#8b6f4e] mt-1">Les bots d'automatisation maintiennent les concordances légales pour tous les types via surveillance des changements de loi au Québec.</p>
+                    </div>
+                    <div>
                         <label class="block text-sm font-medium mb-1.5">Nom de la coopérative *</label>
                         <input type="text" id="coop-name" required class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm" placeholder="Ex: Coopérative de solidarité Les Racines">
-                        <p class="text-[10px] text-[#8b6f4e] mt-1">Le nom doit inclure « coopérative de solidarité » (art. 226.2)</p>
+                        <p class="text-[10px] text-[#8b6f4e] mt-1">Pour le type solidarité, le nom doit inclure « coopérative de solidarité » (art. 226.2). Adaptez pour les autres types.</p>
                     </div>
                     <div>
                         <label class="block text-sm font-medium mb-1.5">Siège social (municipalité) *</label>
