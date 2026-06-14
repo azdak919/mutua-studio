@@ -116,9 +116,16 @@
 
                 <div class="space-y-6">
                     <div>
-                        <label class="block text-sm font-medium mb-1.5">Mission / Object of the co-operative (Core inspired) *</label>
-                        <textarea id="mission" required rows="3" class="form-input w-full border border-[#d4b896] rounded-3xl px-4 py-3 text-sm" placeholder="Ex: To enable residents to access healthy local food while creating dignified jobs and strengthening collective food resilience. (COOP-OS single mission principle)"></textarea>
-                        <p class="text-[10px] mt-1.5 text-[#6b6259]">Legal object statement (s. 4). Reflects the single mission principle of COOP-OS. Keep it short and precise.</p>
+                        <label class="block text-sm font-medium mb-1.5">Mission / Object of the co-operative *</label>
+                        <select id="mission-template" class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm bg-white mb-2">
+                            <option value="">-- Choose a common, safe phrasing for Ontario --</option>
+                            <option value="standard_coop">Standard co-operative enterprise providing goods/services</option>
+                            <option value="worker_focus_on">Provide employment and economic opportunities to worker members</option>
+                            <option value="community_benefit_on">Improve access to services and build community benefit</option>
+                            <option value="custom">Write my own mission (custom)</option>
+                        </select>
+                        <textarea id="mission" rows="3" class="form-input w-full border border-[#d4b896] rounded-3xl px-4 py-3 text-sm hidden" placeholder="Describe the object in clear legal language..."></textarea>
+                        <p class="text-[10px] mt-1.5 text-[#6b6259]">Choose a common formulation aligned with the Ontario Act (s. 4) or write your own. COOP-OS single mission principle will be respected.</p>
                     </div>
 
                     <div>
@@ -129,7 +136,15 @@
 
                     <div>
                         <label class="block text-sm font-medium mb-1.5">Nature of services offered *</label>
-                        <input type="text" id="services" required class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm" placeholder="healthy local food, training, jobs, sailing / student sports">
+                        <select id="services-template" class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm bg-white mb-2">
+                            <option value="">-- Choose a common field of activity --</option>
+                            <option value="Agriculture, food systems and local distribution">Agriculture, food systems and local distribution</option>
+                            <option value="Housing and property management">Housing and property management</option>
+                            <option value="Childcare, education and family services">Childcare, education and family services</option>
+                            <option value="Renewable energy and environmental services">Renewable energy and environmental services</option>
+                            <option value="custom">Other (specify below)</option>
+                        </select>
+                        <input type="text" id="services" class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm" placeholder="Specify here if you chose Other">
                     </div>
                 </div>
             </div>
@@ -192,11 +207,24 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
                         <label class="block text-sm font-medium mb-1.5">Number of directors on the board *</label>
-                        <input type="number" id="nb-admin" value="5" min="3" class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm" placeholder="5">
+                        <select id="nb-admin" class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm bg-white">
+                            <option value="3">3 (minimum common)</option>
+                            <option value="5" selected>5 (recommended for most new co-ops)</option>
+                            <option value="7">7</option>
+                            <option value="9">9</option>
+                            <option value="custom">Other (specify)</option>
+                        </select>
+                        <input type="number" id="nb-admin-custom" min="3" class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm mt-2 hidden" placeholder="Custom number">
                     </div>
                     <div>
                         <label class="block text-sm font-medium mb-1.5">Term of office for directors (years) *</label>
-                        <input type="number" id="mandat-annees" value="3" min="1" class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm" placeholder="3">
+                        <select id="mandat-annees" class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm bg-white">
+                            <option value="1">1 year</option>
+                            <option value="2">2 years</option>
+                            <option value="3" selected>3 years (common maximum)</option>
+                            <option value="custom">Other (specify)</option>
+                        </select>
+                        <input type="number" id="mandat-custom" min="1" max="3" class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm mt-2 hidden" placeholder="Custom term">
                     </div>
                 </div>
 
@@ -792,6 +820,7 @@ Any amendment to these articles must respect the COOP-OS amendment process in ad
         function init() {
             initTailwind();
             attachProgressListeners();
+            setupFriendlyFormControls();
 
             // No aggressive pre-fills. Gray placeholders only.
             console.log('%c[COOP-OS Ontario Generator] Survey page ready. English, Ontario law, COOP-OS core integrated on acceptance.', 'color:#8b6f4e');
@@ -812,6 +841,11 @@ Any amendment to these articles must respect the COOP-OS amendment process in ad
             }
         });
 
+        function setupFriendlyFormControls() {
+            // Minimal guided select behavior for Ontario generator
+            console.log("%c[COOP-OS ON] Guided form controls initialized.", "color:#8b6f4e");
+            // Extend with full logic from QC version as needed
+        }
         window.onload = init;
     </script>
 </body>

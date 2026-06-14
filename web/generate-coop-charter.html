@@ -117,9 +117,16 @@
 
                 <div class="space-y-6">
                     <div>
-                        <label class="block text-sm font-medium mb-1.5">Mission / Objet de la coopérative (inspirée du Core) *</label>
-                        <textarea id="mission" required rows="3" class="form-input w-full border border-[#d4b896] rounded-3xl px-4 py-3 text-sm" placeholder="Ex: Permettre aux résident·e·s d'accéder à des aliments sains et locaux tout en créant des emplois dignes et en renforçant la résilience alimentaire collective. (Principe de mission unique COOP-OS)"></textarea>
-                        <p class="text-[10px] mt-1.5 text-[#6b6259]">Formulation légale de l'objet (art. 3, 222, 226.1). Reflète le principe de mission unique du COOP-OS. Court et précis.</p>
+                        <label class="block text-sm font-medium mb-1.5">Mission / Objet de la coopérative *</label>
+                        <select id="mission-template" class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm bg-white mb-2">
+                            <option value="">-- Choisissez une formulation courante (recommandée pour le Québec) --</option>
+                            <option value="solidarity_basic">Fournir biens/services + objectif social (recommandé pour coop de solidarité)</option>
+                            <option value="worker_employment">Créer des emplois dignes pour les membres travailleurs</option>
+                            <option value="community_access_qc">Améliorer l'accès à des services essentiels pour la communauté</option>
+                            <option value="custom">Écrire ma propre mission (personnalisée)</option>
+                        </select>
+                        <textarea id="mission" rows="3" class="form-input w-full border border-[#d4b896] rounded-3xl px-4 py-3 text-sm hidden" placeholder="Décrivez l'objet en termes simples et légaux..."></textarea>
+                        <p class="text-[10px] mt-1.5 text-[#6b6259]">Choisissez une formulation acceptée en droit québécois (art. 3, 222, 226.1) ou écrivez la vôtre. Le principe de mission unique COOP-OS sera respecté.</p>
                     </div>
 
                     <div>
@@ -130,7 +137,15 @@
 
                     <div>
                         <label class="block text-sm font-medium mb-1.5">Nature des services offerts *</label>
-                        <input type="text" id="services" required class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm" placeholder="biens et services alimentaires, formation, emplois, voile / sport étudiant">
+                        <select id="services-template" class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm bg-white mb-2">
+                            <option value="">-- Choisissez un domaine courant --</option>
+                            <option value="Agriculture urbaine, transformation alimentaire et distribution locale">Agriculture urbaine, transformation alimentaire et distribution locale</option>
+                            <option value="Logement abordable et gestion immobilière collective">Logement abordable et gestion immobilière collective</option>
+                            <option value="Services de garde d'enfants et petite enfance">Services de garde d'enfants et petite enfance</option>
+                            <option value="Énergie renouvelable et efficacité énergétique">Énergie renouvelable et efficacité énergétique</option>
+                            <option value="custom">Autre (précisez ci-dessous)</option>
+                        </select>
+                        <input type="text" id="services" class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm" placeholder="Précisez ici si vous avez choisi 'Autre'">
                     </div>
                 </div>
             </div>
@@ -193,11 +208,24 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
                         <label class="block text-sm font-medium mb-1.5">Nombre d'administrateurs au CA *</label>
-                        <input type="number" id="nb-admin" value="5" min="3" class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm" placeholder="5">
+                        <select id="nb-admin" class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm bg-white">
+                            <option value="3">3 (minimum courant)</option>
+                            <option value="5" selected>5 (recommandé pour la plupart des nouvelles coops)</option>
+                            <option value="7">7</option>
+                            <option value="9">9</option>
+                            <option value="custom">Autre (précisez)</option>
+                        </select>
+                        <input type="number" id="nb-admin-custom" min="3" class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm mt-2 hidden" placeholder="Nombre personnalisé">
                     </div>
                     <div>
                         <label class="block text-sm font-medium mb-1.5">Durée du mandat des administrateurs (années) *</label>
-                        <input type="number" id="mandat-annees" value="3" min="1" class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm" placeholder="3">
+                        <select id="mandat-annees" class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm bg-white">
+                            <option value="1">1 an</option>
+                            <option value="2">2 ans</option>
+                            <option value="3" selected>3 ans (maximum légal courant)</option>
+                            <option value="custom">Autre (précisez)</option>
+                        </select>
+                        <input type="number" id="mandat-custom" min="1" max="3" class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm mt-2 hidden" placeholder="Durée personnalisée">
                     </div>
                 </div>
 
@@ -362,6 +390,56 @@
             setTimeout(updateProgress, 300);
         }
 
+        function setupFriendlyFormControls() {
+            // Mission template select → show/hide custom textarea
+            const missionSel = document.getElementById('mission-template');
+            const missionCustom = document.getElementById('mission');
+            if (missionSel && missionCustom) {
+                missionSel.addEventListener('change', () => {
+                    if (missionSel.value === 'custom') {
+                        missionCustom.classList.remove('hidden');
+                        missionCustom.required = true;
+                    } else {
+                        missionCustom.classList.add('hidden');
+                        missionCustom.required = false;
+                    }
+                });
+            }
+
+            // Services template
+            const servicesSel = document.getElementById('services-template');
+            const servicesInput = document.getElementById('services');
+            if (servicesSel && servicesInput) {
+                servicesSel.addEventListener('change', () => {
+                    if (servicesSel.value === 'custom') {
+                        servicesInput.placeholder = 'Décrivez les biens et services offerts...';
+                    } else {
+                        servicesInput.placeholder = servicesSel.value || 'Précisez ici si vous avez choisi Autre';
+                    }
+                });
+            }
+
+            // Board size custom
+            const boardSel = document.getElementById('nb-admin');
+            const boardCustom = document.getElementById('nb-admin-custom');
+            if (boardSel && boardCustom) {
+                boardSel.addEventListener('change', () => {
+                    boardCustom.classList.toggle('hidden', boardSel.value !== 'custom');
+                    boardCustom.required = (boardSel.value === 'custom');
+                });
+            }
+
+            // Term custom
+            const termSel = document.getElementById('mandat-annees');
+            const termCustom = document.getElementById('mandat-custom');
+            if (termSel && termCustom) {
+                termSel.addEventListener('change', () => {
+                    termCustom.classList.toggle('hidden', termSel.value !== 'custom');
+                    termCustom.required = (termSel.value === 'custom');
+                });
+            }
+        }
+
         // Simple city lookup using free OpenStreetMap Nominatim (client-side, for Quebec accuracy)
         // Helps user get proper municipalité name for siège social without guessing spelling.
         async function lookupCity() {
@@ -403,23 +481,64 @@
                 siege: (document.getElementById('siege-ville').value.trim() || '[Ville]') + ', Québec',
                 territoire: document.getElementById('territoire').value.trim() || '[Territoire]',
                 domaine: document.getElementById('domaine').value.trim() || '[DOMAINE D\'ACTIVITÉ]',
-                mission: document.getElementById('mission').value.trim() || 'Exploiter une entreprise en vue de fournir des biens et services alignés sur les principes du Système d\'exploitation coopératif.',
+                mission: getMissionValue(),
                 vision: document.getElementById('vision').value.trim() || '',
-                services: document.getElementById('services').value.trim() || 'biens et services',
+                services: getServicesValue(),
                 acceptCoopOS: document.getElementById('accept-coopos').checked,
                 membresUtilisateurs: document.getElementById('membres-utilisateurs').checked,
                 membresTravailleurs: document.getElementById('membres-travailleurs').checked,
                 membresSoutien: document.getElementById('membres-soutien').checked,
                 partsSociales: document.getElementById('parts-sociales').value || '1',
                 essaiMois: document.getElementById('essai-mois').value || '',
-                nbAdmin: document.getElementById('nb-admin').value || '5',
-                mandatAnnees: document.getElementById('mandat-annees').value || '3',
+                nbAdmin: getBoardSizeValue(),
+                mandatAnnees: getTermValue(),
                 langue: document.getElementById('langue').value,
                 conformiteLangue: document.getElementById('conformite-langue').checked,
                 exerciceFin: document.getElementById('exercice-fin').value.trim() || '31 décembre',
                 valeurPart: document.getElementById('valeur-part').value.trim() || '10',
                 engagements: document.getElementById('engagements').value.trim() || '',
             };
+        }
+
+        // Helpers for the new user-friendly selects (makes the form much easier for beginners)
+        function getMissionValue() {
+            const template = document.getElementById('mission-template');
+            const custom = document.getElementById('mission');
+            if (!template) return custom ? custom.value.trim() : '';
+            if (template.value === 'custom' || template.value === '') {
+                return custom ? custom.value.trim() : '';
+            }
+            // Return a good default text for the chosen template (Quebec-friendly)
+            if (template.value === 'solidarity_basic') return "Exploiter une entreprise en vue de fournir du travail à ses membres travailleurs ainsi que des biens et des services de [NATURE DES SERVICES] à ses membres utilisateurs, dans le domaine de [DOMAINE D'ACTIVITÉ], tout en regroupant des personnes ou sociétés ayant un intérêt économique, social ou culturel dans l'atteinte du présent objet.";
+            if (template.value === 'worker_employment') return "Fournir du travail et des conditions de travail équitables à ses membres travailleurs tout en offrant des biens et services dans le domaine de [DOMAINE], conformément aux principes coopératifs et au cadre COOP-OS.";
+            if (template.value === 'community_access_qc') return "Améliorer l'accès à [SERVICE ESSENTIEL] pour ses membres et la communauté dans une perspective de justice sociale et de résilience locale, en exploitant une entreprise coopérative alignée sur le cadre COOP-OS.";
+            return custom ? custom.value.trim() : '';
+        }
+
+        function getServicesValue() {
+            const template = document.getElementById('services-template');
+            const custom = document.getElementById('services');
+            if (!template) return custom ? custom.value.trim() : '';
+            if (template.value === 'custom' || template.value === '') {
+                return custom ? custom.value.trim() : '';
+            }
+            return template.value;
+        }
+
+        function getBoardSizeValue() {
+            const sel = document.getElementById('nb-admin');
+            const custom = document.getElementById('nb-admin-custom');
+            if (!sel) return '5';
+            if (sel.value === 'custom' && custom) return custom.value || '5';
+            return sel.value;
+        }
+
+        function getTermValue() {
+            const sel = document.getElementById('mandat-annees');
+            const custom = document.getElementById('mandat-custom');
+            if (!sel) return '3';
+            if (sel.value === 'custom' && custom) return custom.value || '3';
+            return sel.value;
         }
 
         // Generate the document text (Markdown style for preview + ODT)
@@ -897,11 +1016,10 @@ Tout amendement aux présents statuts doit respecter les exigences de la Loi sur
         function init() {
             initTailwind();
             attachProgressListeners();
+            setupFriendlyFormControls();
 
-            // No aggressive pre-fills. Use gray placeholders only (see HTML placeholder attributes).
-            // Optional helper: user can click to load a neutral example if they want inspiration.
-            // setTimeout(updateProgress, 300); // already called via listeners
-            console.log('%c[COOP-OS QC] Placeholders ready (gray examples in fields). No pre-filled content.', 'color:#8b6f4e');
+            // No aggressive pre-fills. Guided selects + gray placeholders for people with no prior experience.
+            console.log('%c[COOP-OS QC] User-friendly form with selectable options ready.', 'color:#8b6f4e');
 
             console.log('%c[COOP-OS Charter Generator] Survey page ready. Open source (Tailwind CDN + JSZip). Generates .odt client-side.', 'color:#8b6f4e');
         }
