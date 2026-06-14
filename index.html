@@ -57,7 +57,7 @@
   <!-- Jur selector -->
   <div>
     <div class="text-sm font-medium mb-3 text-[#6b6259]">Choisissez la juridiction intégrée à Coop-OS pour commencer</div>
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" id="jur-cards">
+    <div class="grid grid-cols-1 sm:grid-cols-4 gap-4" id="jur-cards">
       <div class="jur-card cursor-pointer bg-white border border-[#d4b896]/60 rounded-3xl p-5" data-jur="qc" onclick="selectJur('qc')">
         <div class="flex items-center gap-2 mb-1">
           <div class="text-[#8b6f4e] text-xl">🇨🇦</div>
@@ -84,6 +84,15 @@
         <div class="text-sm text-[#6b6259]">Full support • Survey available</div>
         <div class="mt-2 text-[10px] text-[#8b6f4e]">The Cooperatives Act (Manitoba) • COOP-OS aligned</div>
       </div>
+
+      <div class="jur-card cursor-pointer bg-white border border-[#d4b896]/60 rounded-3xl p-5" data-jur="bc" onclick="selectJur('bc')">
+        <div class="flex items-center gap-2 mb-1">
+          <div class="text-[#8b6f4e] text-xl">🇨🇦</div>
+          <div class="font-semibold">British Columbia (CA/BC)</div>
+        </div>
+        <div class="text-sm text-[#6b6259]">Full support • Survey available</div>
+        <div class="mt-2 text-[10px] text-[#8b6f4e]">Cooperative Association Act (SBC 1999, c 28) • COOP-OS aligned</div>
+      </div>
     </div>
   </div>
 
@@ -105,6 +114,8 @@
   <div class="mt-6 flex flex-wrap gap-x-4 gap-y-1 text-sm justify-center text-[#8b6f4e]">
     <a href="web/generate-coop-charter.html" target="_blank" class="hover:underline">Québec generator (full screen)</a>
     <a href="web/generate-coop-charter-on.html" target="_blank" class="hover:underline">Ontario generator (full screen)</a>
+    <a href="web/generate-coop-charter-mb.html" target="_blank" class="hover:underline">Manitoba generator (full screen)</a>
+    <a href="web/generate-coop-charter-bc.html" target="_blank" class="hover:underline">British Columbia generator (full screen)</a>
     <a href="web/coop-os-viewer.html" class="hover:underline">Document explorer (tree + PDF)</a>
     <a href="README.md" class="hover:underline">README</a>
     <a href="AGENTS.md" class="hover:underline">For tools / AI</a>
@@ -187,6 +198,18 @@ function selectJur(jur) {
         </div>
         <iframe src="web/generate-coop-charter-mb.html" style="width:100%; height:820px; border:1px solid #d4b896; border-radius:16px; background:#fff;" title="Manitoba Co-operative Articles Generator"></iframe>
         <p class="text-[10px] text-center text-[#8b6f4e] mt-2">${t('Questionnaire optimisé pour le Manitoba. Annexes COOP-OS intégrées. Options guidées pour débutants.', 'Survey optimized for Manitoba. COOP-OS annexes embedded. Guided options for beginners.')}</p>
+      </div>
+    `;
+  } else if (jur === 'bc') {
+    titleEl.textContent = t('Générateur de statuts — Colombie-Britannique (CA/BC)', 'Articles generator — British Columbia (CA/BC)');
+    content.innerHTML = `
+      <div class="px-4 pt-2">
+        <p class="text-sm text-[#6b6259]">${t('Le sondage complet pour générer les articles d\'incorporation d\'une coopérative en Colombie-Britannique apparaît ci-dessous. Répondez aux questions — le fichier .odt est produit dans votre navigateur.', 'The full survey to generate the articles of incorporation for a British Columbia co-operative appears below. Answer the questions — the .odt file is produced in your browser.')}</p>
+        <div class="my-3">
+          <a href="web/generate-coop-charter-bc.html" target="_blank" class="inline-block text-sm px-4 py-2 bg-[#8b6f4e] text-white rounded-2xl hover:bg-[#6f523a]">${t('Ouvrir le générateur en plein écran (nouvel onglet)', 'Open full generator in new tab')}</a>
+        </div>
+        <iframe src="web/generate-coop-charter-bc.html" style="width:100%; height:820px; border:1px solid #d4b896; border-radius:16px; background:#fff;" title="British Columbia Co-operative Articles Generator"></iframe>
+        <p class="text-[10px] text-center text-[#8b6f4e] mt-2">${t('Questionnaire optimisé pour la C.-B. Annexes COOP-OS intégrées. Options guidées pour débutants.', 'Survey optimized for British Columbia. COOP-OS annexes embedded. Guided options for beginners.')}</p>
       </div>
     `;
   }
