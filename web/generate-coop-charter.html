@@ -340,10 +340,11 @@
         function collectData() {
             return {
                 coopName: document.getElementById('coop-name').value.trim() || '[NOM DE LA COOPÉRATIVE]',
+                coopType: document.getElementById('coop-type').value || 'solidarite',
                 siege: document.getElementById('siege').value.trim() || '[Municipalité]',
                 territoire: document.getElementById('territoire').value.trim() || '[Territoire]',
                 domaine: document.getElementById('domaine').value.trim() || '[DOMAINE D\'ACTIVITÉ]',
-                mission: document.getElementById('mission').value.trim() || 'Exploiter une entreprise en vue de fournir des biens et services alignés sur les principes du Cooperative OS.',
+                mission: document.getElementById('mission').value.trim() || 'Exploiter une entreprise en vue de fournir des biens et services alignés sur les principes du Système d\'exploitation coopératif.',
                 services: document.getElementById('services').value.trim() || 'biens et services',
                 adoptCore: document.getElementById('adopt-core').value,
                 membresUtilisateurs: document.getElementById('membres-utilisateurs').checked,
@@ -362,6 +363,12 @@
         }
 
         // Generate the document text (Markdown style for preview + ODT)
+        // IMPORTANT: The OUTPUT (this string) must be 100% French for Quebec use.
+        // English is only for tool code simplicity (variables, etc.).
+        // The content of the core .md files (MISSION_AND_PRINCIPLES.md and CONSTITUTIONAL_CHARTER.md)
+        // is INTEGRATED here as French text (translated/adapted from the reference English versions
+        // to match the French STATUTS and REGLEMENT in the QC module).
+        // No bare .md filenames appear in the final user document.
         function buildDocumentText(data) {
             const today = new Date().toLocaleDateString('fr-CA');
             
@@ -372,15 +379,110 @@
 
             const membresText = membres.join(', ') || 'Membres utilisateurs et travailleurs';
 
-            let coreText = '';
+            // Dynamic type for title
+            let typeLabel = 'de solidarité';
+            if (data.coopType === 'travailleurs') typeLabel = 'de travailleurs';
+            if (data.coopType === 'consommateurs') typeLabel = 'de consommateurs';
+
+            let coreIntegration = '';
             if (data.adoptCore === 'oui') {
-                coreText = `La coopérative adopte le cadre du Cooperative Operating System (COOP-OS), y compris le Constitutional Charter et les principes de mission unique, prise de décision fondée sur des preuves, neutralité institutionnelle et période de réflexion de 72 heures pour les décisions majeures.`;
+                coreIntegration = `La coopérative adopte pleinement le cadre du Système d'exploitation coopératif (COOP-OS), y compris les Principes Fondamentaux et la Charte Constitutionnelle, dont le texte est intégré ci-après.`;
             }
 
-            return `# Statuts constitutifs — Coopérative de solidarité ${data.coopName}
+            // French integrated content from 00_CORE/MISSION_AND_PRINCIPLES.md and CONSTITUTIONAL_CHARTER.md
+            // (adapted/translated for the French Quebec charter output; English cores are the reference for the framework)
+            const principesFondamentaux = `
+## Principes Fondamentaux du COOP-OS
+
+### 1. Mission
+La coopérative existe pour remplir un objectif unique et clairement défini :
+
+> ${data.mission}
+
+Toutes les ressources, activités et décisions doivent servir cette mission. La mission est le principe organisateur de l'ensemble du système — pas la tradition, pas la politique interne, pas les pressions externes.
+
+Les activités qui ne contribuent pas à la mission doivent être identifiées et reconsidérées par le processus de gouvernance.
+
+### 2. Prise de décision fondée sur des preuves
+L'organisation s'engage à fonder ses décisions sur un raisonnement structuré et des preuves vérifiables :
+
+1. **Analyser** — Décomposer les problèmes en leurs composantes fondamentales. Identifier ce qui est connu, ce qui est supposé et ce qui est inconnu.
+2. **Construire à partir de preuves** — Concevoir des solutions basées sur des faits, des données et des principes éprouvés plutôt que sur la seule convention.
+3. **Évaluer en continu** — Toute règle, processus ou structure qui ne peut démontrer une contribution positive à la mission est sujette à examen et révision.
+
+Cela ne signifie pas que l'expérience, le contexte ou les apports qualitatifs sont écartés. Cela signifie que tous les apports — quantitatifs et qualitatifs — doivent être examinés de manière critique et pesés selon leurs mérites.
+
+### 3. Neutralité institutionnelle
+Pour préserver la cohésion et protéger l'orientation de la mission de l'organisation, la coopérative maintient la neutralité institutionnelle :
+
+- **Questions externes** — L'organisation ne prend pas de positions officielles, n'alloue pas de ressources et ne prête pas son nom à des causes politiques, sociales ou religieuses en dehors du champ de sa mission définie.
+- **Environnement interne** — Les canaux officiels et les espaces de gouvernance sont réservés aux activités liées à la mission. Cela n'est pas une restriction sur les croyances ou l'expression individuelles — c'est une limite au champ d'action organisationnel.
+- **Garantie structurelle** — La neutralité sert de garantie contre la redirection progressive de l'objet de l'organisation par des factions internes ou des influences externes.
+
+### 4. Gouvernance rationnelle
+La gouvernance au sein du système est guidée par la raison, la responsabilité et la discipline institutionnelle :
+
+- **Primauté de la délibération raisonnée** — Les décisions sont prises par une analyse structurée et un raisonnement collectif. Les arguments sont évalués sur la force de leurs preuves et de leur logique, indépendamment de qui les présente.
+- **Autorité basée sur la compétence** — La responsabilité et le pouvoir de décision sont attribués sur la base de capacités démontrées et d'alignement avec la mission, pas sur l'ancienneté, le statut ou l'ancienneté seuls.
+- **Discipline du champ d'action** — L'organisation concentre son énergie sur ce qu'elle peut directement contrôler : la qualité de ses opérations, l'intégrité de sa gouvernance et l'accomplissement de sa mission.
+
+### 5. Processus délibératif
+L'organisation s'engage à prendre des décisions à partir d'une position de clarté, pas d'urgence :
+
+- **Protocole de réflexion** — Aucune décision stratégique majeure ou motion contestée ne peut être finalisée moins de 72 heures après avoir été formellement proposée. Cette période de réflexion obligatoire garantit que les décisions ne sont pas motivées par la pression, la fatigue ou l'impulsion réactive.
+- **Rôle en tant que fonction** — Les postes au sein de l'organisation sont des instruments du système, pas des droits personnels. Occuper un rôle est un acte de service et de responsabilité, pas une source de pouvoir individuel.
+- **Vérification plutôt que supposition** — Lorsque l'intuition ou la croyance entre en conflit avec des preuves observables, les preuves priment. Les suppositions doivent être testées avant d'informer la politique.
+
+### 6. Responsabilité économique
+L'intégrité structurelle à long terme est maintenue par des liens économiques significatifs entre les membres et l'organisation :
+
+- **Réserves indivisibles** — Une partie définie de l'excédent de la coopérative doit être allouée à des réserves qui sont verrouillées de manière permanente et ne peuvent être distribuées aux membres individuels. Cela protège l'organisation contre l'extraction à court terme, les prises de contrôle hostiles ou la démutualisation.
+- **Responsabilité proportionnelle** — Les membres et les dirigeants ayant une plus grande autorité décisionnelle doivent assumer une responsabilité économique proportionnellement plus grande. L'autorité et le risque doivent être alignés.
+`;
+
+            const charteConstitutionnelle = `
+## Charte Constitutionnelle du COOP-OS
+
+### 1. Nature de l'accord
+La présente Charte constitue un accord contraignant entre l'organisation et ses membres. En adhérant, chaque membre accepte le Système d'exploitation coopératif (COOP-OS) comme cadre de gouvernance de l'entité et s'engage à fonctionner dans le respect de ses principes et processus.
+
+### 2. Suprématie du Noyau
+En cas de conflit entre une préférence individuelle, une pression externe ou les tendances dominantes et les principes fondamentaux définis dans les Principes Fondamentaux, les Principes Fondamentaux priment.
+
+Aucune décision, motion ou initiative ne peut passer outre le Noyau à moins qu'elle ne suive le processus d'amendement défini à la Section 4.
+
+### 3. Code de conduite des membres
+Pour maintenir l'intégrité de la gouvernance et des opérations, les membres s'engagent à :
+
+- **Honnêteté intellectuelle** — Reconnaître l'erreur lorsqu'ils sont confrontés à des preuves contraires crédibles. Les positions doivent être révisables face à de meilleures informations.
+- **Discipline de communication** — Les canaux officiels et les espaces de gouvernance sont réservés aux activités liées à la mission. Les membres sont censés garder les communications organisationnelles ciblées, pertinentes et constructives.
+- **Conduite délibérative** — Respecter la période de réflexion de 72 heures sur les décisions majeures. Les lobbyings basés sur l'urgence, les campagnes de pression et les attaques personnelles sont incompatibles avec cette Charte.
+
+### 4. Garanties d'intégrité de la mission
+Pour protéger l'organisation contre l'expansion progressive du champ d'action ou la redirection de son objet fondateur :
+
+- **Seuil d'amendement du champ d'action** — Toute proposition de modification, d'élargissement ou de redéfinition de la mission de l'organisation (Noyau, Section 1) nécessite le consentement unanime de tous les Mainteneurs de Domaine et une période de délibération obligatoire de 30 jours. Ce seuil est intentionnellement élevé pour garantir que les changements de mission reflètent un consensus véritable et réfléchi plutôt qu'un élan temporaire.
+- **Application de la neutralité** — L'utilisation persistante des ressources, des canaux ou de l'autorité de l'organisation pour des activités de plaidoyer en dehors du champ de la mission définie constitue une violation de la neutralité institutionnelle et est un motif de révocation de l'adhésion selon le processus défini dans le Cadre de Gouvernance.
+
+### 5. Engagement économique
+Les membres reconnaissent que :
+
+- Les **réserves indivisibles** de l'organisation sont un actif collectif permanent dédié à la mission. Elles ne peuvent être distribuées aux membres individuels en aucune circonstance.
+- Toute motion visant à démutualiser, à liquider pour distribution privée ou à rediriger ces réserves pour un gain individuel est **nulle et non avenue** dès l'origine (*ab initio*).
+
+### 6. Autorité et contestation
+Les membres acceptent que :
+
+- L'autorité au sein de l'organisation n'est pas un droit inhérent à l'adhésion. Elle est une fonction de contribution vérifiée, attribuée par le processus de progression défini dans le Cadre de Gouvernance.
+- Tout désaccord avec une décision prise par le processus établi [Processus de décision] doit être exprimé par le biais d'une RFC formelle. Le processus de gouvernance est le seul canal légitime pour contester les décisions organisationnelles.
+
+*En adhérant à l'organisation, le membre reconnaît avoir lu et accepté cette Charte, les Principes Fondamentaux et la COSL-1.0.*
+`;
+
+            return `# Statuts constitutifs — Coopérative ${typeLabel} ${data.coopName}
 
 **Date de génération :** ${today}
-**Cadre de référence :** COOP-OS (version 1.0-draft) + Loi sur les coopératives (RLRQ, c. C-67.2)
+**Cadre de référence :** COOP-OS (version 1.0-brouillon) + Loi sur les coopératives (RLRQ, c. C-67.2)
 
 ---
 
@@ -388,9 +490,9 @@
 
 La coopérative est constituée sous le nom de :
 
-**Coopérative de solidarité ${data.coopName}**
+**Coopérative ${typeLabel} ${data.coopName}**
 
-Le nom inclut l'expression « coopérative de solidarité » conformément à l'article 226.2 de la loi.
+Le nom inclut l'expression appropriée conformément à la loi applicable (art. 226.2 pour le type solidarité).
 
 ---
 
@@ -410,9 +512,9 @@ La coopérative a pour objet :
 
 Exploiter une entreprise en vue de fournir du travail à ses membres travailleurs ainsi que des biens et des services de **${data.services}** à ses membres utilisateurs, dans le domaine de **${data.domaine}**, tout en regroupant des personnes ou sociétés ayant un intérêt économique, social ou culturel dans l'atteinte du présent objet.
 
-${coreText ? '\n' + coreText : ''}
+${coreIntegration ? '\n' + coreIntegration : ''}
 
-*(Réf. : art. 3, 222, 226.1 — Formulation recommandée par le Ministère. Aligné sur le Core COOP-OS, Section 1 Mission)*
+*(Réf. : art. 3, 222, 226.1 — Formulation recommandée par le Ministère. Aligné sur les Principes Fondamentaux du COOP-OS, Section 1 Mission)*
 
 ---
 
@@ -444,11 +546,11 @@ Pour être admis comme membre, toute personne ou société doit :
 1. satisfaire aux conditions d'admissibilité de sa catégorie ;
 2. présenter une demande d'adhésion au conseil d'administration ;
 3. souscrire et payer le nombre de **${data.partsSociales}** part(s) sociale(s) de qualification ;
-4. accepter les termes de la Constitutional Charter du Cooperative OS.
+4. accepter les termes de la Charte Constitutionnelle du COOP-OS.
 
 ${data.essaiMois ? `Une période d'essai de ${data.essaiMois} mois s'applique aux membres travailleurs.\n` : ''}
 
-*(Réf. : art. 51, 38.3 + COOP-OS Core)*
+*(Réf. : art. 51, 38.3 + Principes Fondamentaux du COOP-OS)*
 
 ---
 
@@ -456,13 +558,13 @@ ${data.essaiMois ? `Une période d'essai de ${data.essaiMois} mois s'applique au
 
 Le conseil d'administration est composé de **${data.nbAdmin}** administrateurs élus pour un mandat de **${data.mandatAnnees}** ans.
 
-Les administrateurs exercent leur autorité conformément au COOP-OS (Lead Maintainer / Domain Maintainers) et aux articles 89–96 de la Loi.
+Les administrateurs exercent leur autorité conformément au COOP-OS (Mainteneur Principal / Mainteneurs de Domaine) et aux articles 89–96 de la Loi.
 
 ---
 
 ## Article 8 — Intégration du COOP-OS
 
-La coopérative adopte le Cooperative Operating System (COOP-OS) comme cadre de gouvernance.
+La coopérative adopte le Système d'exploitation coopératif (COOP-OS) comme cadre de gouvernance.
 
 ${data.adopt72h ? '• Période de réflexion de 72 heures obligatoire pour les décisions majeures.\n' : ''}
 ${data.adoptNeutralite ? '• Maintien de la neutralité institutionnelle (pas de positions hors mission).\n' : ''}
@@ -480,15 +582,26 @@ Langue principale : **${data.langue}**
 
 ## Article 10 — Dispositions finales
 
-Les présents statuts sont complétés par le Règlement de régie interne et les documents COOP-OS (MISSION_AND_PRINCIPLES.md et CONSTITUTIONAL_CHARTER.md).
+Les présents statuts sont complétés par le Règlement de régie interne.
 
-Tout amendement aux présents statuts doit respecter le processus d'amendement du Constitutional Charter (Section 4) en plus des exigences de la Loi.
+La coopérative adopte et intègre pleinement les Principes Fondamentaux et la Charte Constitutionnelle du COOP-OS, dont le texte est reproduit intégralement ci-après pour adoption par les membres.
+
+### Annexe A — Principes Fondamentaux du COOP-OS
+
+${principesFondamentaux}
+
+### Annexe B — Charte Constitutionnelle du COOP-OS
+
+${charteConstitutionnelle}
+
+Tout amendement aux présents statuts doit respecter le processus d'amendement de la Charte Constitutionnelle (Section 4) en plus des exigences de la Loi.
 
 ---
 
-*Ce document a été généré automatiquement à partir du cadre COOP-OS (basé sur STATUTS_TYPE.md, REGLEMENT_REGIE_INTERNE.md et 00_CORE). Il constitue un modèle et doit être validé par un conseiller juridique avant dépôt auprès du Registraire des entreprises du Québec.*
+*Ce document a été généré automatiquement à partir du cadre COOP-OS (basé sur STATUTS_TYPE.md, REGLEMENT_REGIE_INTERNE.md et les documents du 00_CORE). Il constitue un modèle et doit être validé par un conseiller juridique avant dépôt auprès du Registraire des entreprises du Québec.*
 
 **Version générée :** ${today}
+**Type de coopérative :** ${data.coopType || 'solidarite'}
 `;
         }
 
