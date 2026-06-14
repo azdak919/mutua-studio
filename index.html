@@ -1,71 +1,53 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>COOP-OS Platform</title>
+<title>COOP-OS • Démarrez votre coopérative au Québec</title>
 <style>
-  body { font-family: system-ui, sans-serif; margin: 0; background: #f5f0eb; color: #2c2824; line-height: 1.5; }
-  .container { max-width: 900px; margin: 0 auto; padding: 2rem; }
-  header { text-align: center; margin-bottom: 2rem; }
-  h1 { color: #8b6f4e; margin: 0; font-size: 2.5rem; }
-  .subtitle { color: #6b6259; font-size: 1.1rem; margin-top: 0.5rem; }
-  .card { background: white; border: 1px solid #d4b896; border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem; }
-  .nav-button { display: inline-block; background: #8b6f4e; color: white; padding: 0.75rem 1.5rem; text-decoration: none; border-radius: 6px; font-weight: 500; margin: 1rem 0; }
-  .nav-button:hover { opacity: 0.9; }
-  ul { padding-left: 1.25rem; }
-  li { margin-bottom: 0.25rem; }
-  .section { margin-bottom: 2rem; }
-  .footer { text-align: center; font-size: 0.85rem; color: #6b6259; margin-top: 3rem; }
-  code { background: #e8d9c8; padding: 2px 4px; border-radius: 3px; font-family: ui-monospace, monospace; }
+  :root { --accent: #8b6f4e; }
+  body { margin:0; font-family: system-ui, -apple-system, sans-serif; background: #f5f0eb; color: #2c2824; line-height: 1.6; }
+  .container { max-width: 720px; margin: 0 auto; padding: 40px 20px; text-align: center; }
+  h1 { font-size: 42px; font-weight: 700; margin: 0 0 12px; letter-spacing: -1px; }
+  .tagline { font-size: 20px; color: #6b6259; margin-bottom: 40px; }
+  .cta { display: inline-block; background: #8b6f4e; color: white; padding: 18px 48px; font-size: 20px; font-weight: 600; text-decoration: none; border-radius: 9999px; margin: 20px 0; transition: transform .2s, box-shadow .2s; }
+  .cta:hover { transform: translateY(-2px); box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1); }
+  .trust { margin: 40px 0; font-size: 14px; color: #6b6259; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  .trust span { background: white; padding: 4px 14px; border-radius: 9999px; border: 1px solid #d4b896; }
+  .links { margin-top: 60px; font-size: 14px; }
+  .links a { color: #8b6f4e; margin: 0 12px; text-decoration: none; }
+  .links a:hover { text-decoration: underline; }
+  .note { margin-top: 80px; font-size: 12px; color: #8a7f6e; max-width: 480px; margin-left: auto; margin-right: auto; }
 </style>
 </head>
 <body>
-<div class="container">
-  <header>
+  <div class="container">
     <h1>COOP-OS</h1>
-    <p class="subtitle">Cooperative Operating System • Governance Framework</p>
-  </header>
+    <p class="tagline">Le cadre de gouvernance simple et solide<br>pour lancer votre coopérative au Québec.</p>
 
-  <div class="card">
-    <h2>Navigate the Platform</h2>
-    <p>Use the web-based navigator for browsing all governance documents, RFCs, legal references, and examples in a clean, functional interface.</p>
-    <a href="web/coop-os-viewer.html" class="nav-button">Launch Web Navigator →</a>
-    <p><strong>How to use:</strong> From this directory, run <code>python -m http.server</code> (or any static server), then open <code>http://localhost:8000/</code> or directly the navigator.</p>
-  </div>
+    <a href="web/generate-coop-charter.html" class="cta">Générer ma charte maintenant (5 min)</a>
 
-  <div class="section">
-    <h2>Quick Structure</h2>
-    <ul>
-      <li><strong>00_CORE/</strong> — Foundational Mission, Principles &amp; Constitutional Charter</li>
-      <li><strong>01_GOVERNANCE/</strong> — Roles, Decision Process, Contribution Guidelines</li>
-      <li><strong>03_JURISDICTIONS/CA/QC/</strong> — Quebec-specific legal concordance, statutes, language compliance</li>
-      <li><strong>04_RFC/</strong> — Requests for Comments and proposals</li>
-      <li><strong>05_OPERATIONS/</strong> — Templates and examples (e.g. Les Érables QC)</li>
-      <li><strong>07_AUTOMATION/</strong> — Maintenance bots and workflows (supporting tools only)</li>
-      <li><strong>AGENTS.md</strong> — Instructions for AI/tools (read first if contributing)</li>
-    </ul>
-  </div>
+    <div class="trust">
+      <span>Basé sur la loi québécoise (C-67.2)</span>
+      <span>Aligné COOP-OS</span>
+      <span>Mis à jour par des bots automatiques</span>
+    </div>
 
-  <div class="card">
-    <h2>PDFs &amp; Document Viewing</h2>
-    <p>The Web Navigator includes an integrated PDF viewer tab (powered by PDF.js). Use it for generated PDFs from the document pipeline (see 05_OPERATIONS/DOCUMENT_GENERATION.md when available).</p>
-    <p>Currently, view Markdown documents in the navigator for the full browsable experience.</p>
-  </div>
+    <p style="max-width: 520px; margin: 0 auto 40px; color: #6b6259;">
+      Répondez à un court sondage. Obtenez vos statuts constitutifs (charte) en .odt, 
+      prêts pour le Registraire des entreprises. Conçus pour les coopératives de solidarité au Québec.
+    </p>
 
-  <div class="section">
-    <h2>Getting Started</h2>
-    <ol>
-      <li>Read <a href="README.md">README.md</a> and <a href="AGENTS.md">AGENTS.md</a></li>
-      <li>Browse using the Web Navigator above</li>
-      <li>For local full experience: <code>python -m http.server</code> then use the navigator</li>
-    </ol>
-  </div>
+    <div class="links">
+      <a href="web/coop-os-viewer.html">Explorer tout le cadre</a>
+      <a href="README.md">Comment ça marche</a>
+      <a href="https://github.com/azdak919/coop-os-draft">Voir le code (open)</a>
+    </div>
 
-  <div class="footer">
-    <p>COOP-OS — Governed under COSL-1.0 • Critical system • Functional &amp; simple by design</p>
-    <p><a href="web/coop-os-viewer.html">Direct link to Navigator</a></p>
+    <div class="note">
+      Outils 100 % open source et client-side. Les templates sont maintenus automatiquement par nos bots qui surveillent les changements de loi au Québec. 
+      Ce n’est pas un avis juridique — faites valider par un professionnel.
+    </div>
   </div>
-</div>
 </body>
 </html>
