@@ -440,6 +440,53 @@
             }
         }
 
+        // Load jurisdiction-specific form options from JSON to make selects dynamic (step toward fully config-driven single generator)
+        async function loadAndApplyFormOptions() {
+            try {
+                // For QC generator, load local options
+                const res = await fetch('REF/form_options.json');  // relative when served from QC? Adjust in practice; for now the structure supports per-jur loading
+                if (!res.ok) return;
+                const opts = await res.json();
+
+                // Example: populate mission templates if present
+                const missionSel = document.getElementById('mission-template');
+                if (missionSel && opts.object_templates) {
+                    // Keep the first "choose" option, then add from JSON
+                    missionSel.innerHTML = '<option value="">-- Choisissez une formulation courante --</option>';
+                    opts.object_templates.forEach(t => {
+                        const o = document.createElement('option');
+                        o.value = t.id;
+                        o.textContent = t.label;
+                        missionSel.appendChild(o);
+                    });
+                    const customOpt = document.createElement('option');
+                    customOpt.value = 'custom';
+                    customOpt.textContent = 'Écrire ma propre mission (personnalisée)';
+                    missionSel.appendChild(customOpt);
+                }
+
+                // Similar for common_activities into services
+                const servicesSel = document.getElementById('services-template');
+                if (servicesSel && opts.common_activities) {
+                    servicesSel.innerHTML = '<option value="">-- Choisissez un domaine courant --</option>';
+                    opts.common_activities.forEach(act => {
+                        const o = document.createElement('option');
+                        o.value = act;
+                        o.textContent = act;
+                        servicesSel.appendChild(o);
+                    });
+                    const c = document.createElement('option');
+                    c.value = 'custom';
+                    c.textContent = 'Autre (précisez)';
+                    servicesSel.appendChild(c);
+                }
+
+                console.log('%c[COOP-OS] form_options.json loaded and applied for guided selects.', 'color:#8b6f4e');
+            } catch (e) {
+                // Silent fallback to the static options already in HTML (still very usable)
+            }
+        }
+
         // Simple city lookup using free OpenStreetMap Nominatim (client-side, for Quebec accuracy)
         // Helps user get proper municipalité name for siège social without guessing spelling.
         async function lookupCity() {
@@ -1017,6 +1064,7 @@ Tout amendement aux présents statuts doit respecter les exigences de la Loi sur
             initTailwind();
             attachProgressListeners();
             setupFriendlyFormControls();
+            loadAndApplyFormOptions();
 
             // No aggressive pre-fills. Guided selects + gray placeholders for people with no prior experience.
             console.log('%c[COOP-OS QC] User-friendly form with selectable options ready.', 'color:#8b6f4e');
