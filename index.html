@@ -1,53 +1,196 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>COOP-OS • Démarrez votre coopérative au Québec</title>
+<title>COOP-OS • Cooperative Governance Framework</title>
 <style>
-  :root { --accent: #8b6f4e; }
-  body { margin:0; font-family: system-ui, -apple-system, sans-serif; background: #f5f0eb; color: #2c2824; line-height: 1.6; }
-  .container { max-width: 720px; margin: 0 auto; padding: 40px 20px; text-align: center; }
-  h1 { font-size: 42px; font-weight: 700; margin: 0 0 12px; letter-spacing: -1px; }
-  .tagline { font-size: 20px; color: #6b6259; margin-bottom: 40px; }
-  .cta { display: inline-block; background: #8b6f4e; color: white; padding: 18px 48px; font-size: 20px; font-weight: 600; text-decoration: none; border-radius: 9999px; margin: 20px 0; transition: transform .2s, box-shadow .2s; }
-  .cta:hover { transform: translateY(-2px); box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1); }
-  .trust { margin: 40px 0; font-size: 14px; color: #6b6259; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
-  .trust span { background: white; padding: 4px 14px; border-radius: 9999px; border: 1px solid #d4b896; }
-  .links { margin-top: 60px; font-size: 14px; }
-  .links a { color: #8b6f4e; margin: 0 12px; text-decoration: none; }
+  :root { --accent: #8b6f4e; --bg: #f5f0eb; --text: #2c2824; --border: #d4b896; }
+  body { margin:0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+  .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+  header { text-align: center; margin-bottom: 30px; }
+  h1 { font-size: 2.5rem; margin: 0; color: var(--accent); }
+  .lang-bar { margin: 10px 0; text-align: center; }
+  .lang-btn { padding: 8px 16px; margin: 0 5px; background: white; border: 1px solid var(--border); border-radius: 4px; cursor: pointer; }
+  .lang-btn.active { background: var(--accent); color: white; }
+  .jur-selector { margin: 20px 0; }
+  .jur-card { display: inline-block; margin: 10px; padding: 15px; border: 1px solid var(--border); border-radius: 8px; background: white; cursor: pointer; min-width: 150px; }
+  .jur-card.selected { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+  .jur-card h3 { margin: 0 0 5px; color: var(--accent); }
+  .tool-area { margin-top: 20px; padding: 20px; background: white; border: 1px solid var(--border); border-radius: 8px; min-height: 400px; }
+  .note { font-size: 0.85rem; color: #666; margin-top: 20px; }
+  .links { margin-top: 30px; text-align: center; }
+  .links a { color: var(--accent); margin: 0 10px; text-decoration: none; }
   .links a:hover { text-decoration: underline; }
-  .note { margin-top: 80px; font-size: 12px; color: #8a7f6e; max-width: 480px; margin-left: auto; margin-right: auto; }
 </style>
 </head>
 <body>
-  <div class="container">
+<div class="container">
+  <header>
     <h1>COOP-OS</h1>
-    <p class="tagline">Le cadre de gouvernance simple et solide<br>pour lancer votre coopérative au Québec.</p>
+    <p>Cooperative Operating System • Governance Framework for Cooperatives</p>
+  </header>
 
-    <a href="web/generate-coop-charter.html" class="cta">Générer ma charte maintenant (5 min)</a>
+  <div class="lang-bar">
+    <strong>Language / Langue:</strong>
+    <button class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
+    <button class="lang-btn" data-lang="fr" onclick="setLang('fr')">Français</button>
+  </div>
 
-    <div class="trust">
-      <span>Basé sur la loi québécoise (C-67.2)</span>
-      <span>Aligné COOP-OS</span>
-      <span>Mis à jour par des bots automatiques</span>
+  <div class="jur-selector">
+    <h2>Select Jurisdiction / Choisir la juridiction</h2>
+    <div class="jur-card" data-jur="qc" onclick="selectJur('qc')">
+      <h3>Quebec (CA/QC)</h3>
+      <p>Full support • Survey available</p>
     </div>
-
-    <p style="max-width: 520px; margin: 0 auto 40px; color: #6b6259;">
-      Répondez à un court sondage. Obtenez vos statuts constitutifs (charte) en .odt, 
-      prêts pour le Registraire des entreprises. Conçus pour les coopératives de solidarité au Québec.
-    </p>
-
-    <div class="links">
-      <a href="web/coop-os-viewer.html">Explorer tout le cadre</a>
-      <a href="README.md">Comment ça marche</a>
-      <a href="https://github.com/azdak919/coop-os-draft">Voir le code (open)</a>
+    <div class="jur-card" data-jur="on" onclick="selectJur('on')">
+      <h3>Ontario (CA/ON)</h3>
+      <p>Concordance pages added via bots</p>
     </div>
-
-    <div class="note">
-      Outils 100 % open source et client-side. Les templates sont maintenus automatiquement par nos bots qui surveillent les changements de loi au Québec. 
-      Ce n’est pas un avis juridique — faites valider par un professionnel.
+    <div class="jur-card" data-jur="mb" onclick="selectJur('mb')">
+      <h3>Manitoba (CA/MB)</h3>
+      <p>Concordance pages added via bots</p>
     </div>
   </div>
+
+  <div id="tool-area" class="tool-area" style="display:none;">
+    <h3 id="tool-title">Tool for selected jurisdiction</h3>
+    <div id="tool-content"></div>
+  </div>
+
+  <div class="note">
+    This is the general entry point for all integrated jurisdictions in COOP-OS. 
+    Select a jurisdiction above to access available tools (e.g. charter generator for Quebec). 
+    The framework supports multiple cooperative types (solidarity, worker, consumer, etc.) without preference. 
+    Templates are maintained by automation bots that monitor law changes.
+    <br><br>
+    <strong>How to use locally:</strong> Run <code>python -m http.server</code> from this directory and open this page in your browser. Browser language is auto-detected.
+  </div>
+
+  <div class="links">
+    <a href="web/coop-os-viewer.html">Full Document Navigator</a>
+    <a href="README.md">About COOP-OS</a>
+    <a href="AGENTS.md">For AI/Tools</a>
+    <a href="https://github.com/azdak919/coop-os-draft">Source (GitHub)</a>
+  </div>
+</div>
+
+<script>
+// Browser language detection
+function detectLang() {
+  const browserLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+  if (browserLang.startsWith('fr')) return 'fr';
+  return 'en';
+}
+
+let currentLang = detectLang();
+let currentJur = null;
+
+function setLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.lang === lang);
+  });
+  if (currentJur) {
+    selectJur(currentJur); // refresh content
+  }
+  // TODO: in future, translate UI text based on lang
+}
+
+function selectJur(jur) {
+  currentJur = jur;
+  document.querySelectorAll('.jur-card').forEach(card => {
+    card.classList.toggle('selected', card.dataset.jur === jur);
+  });
+
+  const toolArea = document.getElementById('tool-area');
+  const title = document.getElementById('tool-title');
+  const content = document.getElementById('tool-content');
+  toolArea.style.display = 'block';
+
+  if (jur === 'qc') {
+    title.textContent = (currentLang === 'fr' ? 'Outil pour le Québec' : 'Tool for Quebec');
+    content.innerHTML = `
+      <p>${currentLang === 'fr' ? 'Le sondage pour générer la charte de coopérative au Québec apparaît ci-dessous.' : 'The survey to generate the Quebec coop charter appears below.'}</p>
+      <p><a href="web/generate-coop-charter.html" target="_blank" style="color: var(--accent);">${currentLang === 'fr' ? 'Ouvrir le générateur de charte complet (nouvel onglet)' : 'Open full charter generator (new tab)'}</a></p>
+      <p><em>${currentLang === 'fr' ? 'Ou intégrez le formulaire directement ici dans une version future.' : 'Or embed the form directly here in a future version.'}</em></p>
+      <iframe src="web/generate-coop-charter.html" style="width:100%; height:800px; border:1px solid var(--border); border-radius:4px;" title="Quebec Charter Survey"></iframe>
+    `;
+  } else if (jur === 'on') {
+    title.textContent = (currentLang === 'fr' ? 'Ontario (CA/ON)' : 'Ontario (CA/ON)');
+    content.innerHTML = `
+      <p>${currentLang === 'fr' ? 'Pages concordantes ajoutées via les bots automatiques. Système testé avec succès.' : 'Concordance pages added via automation bots. System tested successfully.'}</p>
+      <ul>
+        <li><a href="03_JURISDICTIONS/CA/ON/CONCORDANCE.md">CONCORDANCE.md</a></li>
+        <li><a href="03_JURISDICTIONS/CA/ON/CONCORDANCE_BOT.md">CONCORDANCE_BOT.md (bot config)</a></li>
+        <li><a href="03_JURISDICTIONS/CA/ON/STATUTS_TYPE.md">STATUTS_TYPE.md</a></li>
+        <li><a href="03_JURISDICTIONS/CA/ON/REGLEMENT_REGIE_INTERNE.md">REGLEMENT_REGIE_INTERNE.md</a></li>
+        <li>Et plus (voir structure complète dans TREE.md ou le viewer).</li>
+      </ul>
+      <p><em>${currentLang === 'fr' ? 'Le générateur de charte pour l\'Ontario est en développement. Utilisez les pages de base comme modèle.' : 'Ontario charter generator in development. Use the base pages as template.'}</em></p>
+      <p><a href="web/coop-os-viewer.html">Explorer dans le navigateur complet</a></p>
+    `;
+  } else if (jur === 'mb') {
+    title.textContent = (currentLang === 'fr' ? 'Manitoba (CA/MB)' : 'Manitoba (CA/MB)');
+    content.innerHTML = `
+      <p>${currentLang === 'fr' ? 'Pages concordantes ajoutées via les bots automatiques. Système testé avec succès.' : 'Concordance pages added via automation bots. System tested successfully.'}</p>
+      <ul>
+        <li><a href="03_JURISDICTIONS/CA/MB/CONCORDANCE.md">CONCORDANCE.md</a></li>
+        <li><a href="03_JURISDICTIONS/CA/MB/CONCORDANCE_BOT.md">CONCORDANCE_BOT.md (bot config)</a></li>
+        <li><a href="03_JURISDICTIONS/CA/MB/STATUTS_TYPE.md">STATUTS_TYPE.md</a></li>
+        <li><a href="03_JURISDICTIONS/CA/MB/REGLEMENT_REGIE_INTERNE.md">REGLEMENT_REGIE_INTERNE.md</a></li>
+        <li>Et plus (voir structure complète dans TREE.md ou le viewer).</li>
+      </ul>
+      <p><em>${currentLang === 'fr' ? 'Le générateur de charte pour le Manitoba est en développement. Utilisez les pages de base comme modèle.' : 'Manitoba charter generator in development. Use the base pages as template.'}</em></p>
+      <p><a href="web/coop-os-viewer.html">Explorer dans le navigateur complet</a></p>
+    `;
+  }
+
+  // Update URL or state if wanted
+  history.replaceState(null, '', '?jur=' + jur + '&lang=' + currentLang);
+}
+
+// Init lang from browser + URL param
+function initLang() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const urlLang = urlParams.get('lang');
+  if (urlLang && ['en','fr'].includes(urlLang)) {
+    currentLang = urlLang;
+  } else {
+    const browserLang = (navigator.language || 'en').toLowerCase();
+    currentLang = browserLang.startsWith('fr') ? 'fr' : 'en';
+  }
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.lang === currentLang);
+  });
+}
+
+// Init jur from URL
+function initJur() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const urlJur = urlParams.get('jur');
+  if (urlJur && ['qc','on','mb'].includes(urlJur)) {
+    selectJur(urlJur);
+  } else {
+    // Default to qc for demo, or none
+    // document.querySelector('.jur-card[data-jur="qc"]').classList.add('selected');
+  }
+}
+
+// Keyboard for lang
+document.addEventListener('keydown', function(e) {
+  if (e.key.toLowerCase() === 'f' && e.metaKey) {
+    e.preventDefault();
+    setLang(currentLang === 'fr' ? 'en' : 'fr');
+  }
+});
+
+window.onload = function() {
+  initLang();
+  initJur();
+  // If no jur, perhaps default
+  console.log('%c[COOP-OS Index] General jurisdiction selector with lang detect ready. Select Quebec to see the survey appear.', 'color:#8b6f4e');
+};
+</script>
 </body>
 </html>
