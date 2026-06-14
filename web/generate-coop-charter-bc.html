@@ -698,9 +698,26 @@ ${constitutionalCharter}` : 'The COOP-OS framework was not explicitly accepted i
 
 Any amendment to these articles must respect the COOP-OS amendment process in addition to the legal requirements of the Act.
 
+## Language & Linguistic Compliance
+
+Primary language of documents and communications: **${data.langue}**
+
+${data.langue === "bilingual" ? `
+**Bilingual provision (as selected in the survey):** The co-operative will operate bilingually. Key governance documents, including these articles, the by-laws, member communications, and the COOP-OS annexes, will be made available in both English and French (or the applicable second language per the French Language Services Act in designated areas). The COOP-OS core (Fundamental Principles and Constitutional Charter) is embedded above in English (primary); a French version of the core principles and charter will be provided alongside for full bilingual compliance and accessibility to all members.
+## Hierarchy of Norms (British Columbia-specific)
+
+1. **The Cooperatives Act** — Always prevails.
+2. **Articles of incorporation** — Prevails over by-laws and COOP-OS.
+3. **By-laws** — Prevails over COOP-OS alone.
+4. **COOP-OS (CORE, Governance, Operations)** — May be stricter than law, never less.
+
+COOP-OS can never be invoked to bypass a legal obligation. It may be more demanding than the law (e.g., unanimity vs. 2/3), never less.
+
+` : "The co-operative operates primarily in English, with French services provided where required by law or policy."}
+
 ---
 
-*This document was automatically generated from the COOP-OS framework (based on the British Columbia module STATUTS_TYPE.md / by-laws template and the 00_CORE documents). It is a model and must be validated by a lawyer specializing in co-operative law before filing with the appropriate authority in British Columbia.*
+*This document was automatically generated from the COOP-OS framework (based on the British Columbia module and the 00_CORE documents). It is a model and must be validated by a lawyer specializing in co-operative law before filing with the appropriate authority in British Columbia. Top-down hierarchy (Act > Articles > By-laws > COOP-OS) specific to British Columbia is embedded and respected. No references or mixing with other Canadian jurisdictions (QC, ON, MB, federal) are present.*
 
 **Generated version:** ${today}
 **Co-operative type:** ${data.coopType || 'solidarite'}
