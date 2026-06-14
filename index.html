@@ -72,8 +72,8 @@
           <div class="text-[#8b6f4e] text-xl">🇨🇦</div>
           <div class="font-semibold">Ontario (CA/ON)</div>
         </div>
-        <div class="text-sm text-[#6b6259]">Pages de concordance ajoutées par les bots automatiques • Générateur en développement</div>
-        <div class="mt-2 text-[10px] text-[#8b6f4e]">Co-operative Corporations Act • Système testé</div>
+        <div class="text-sm text-[#6b6259]">Full support • Survey available</div>
+        <div class="mt-2 text-[10px] text-[#8b6f4e]">Co-operative Corporations Act (RSO 1990, c C.35) • COOP-OS aligned</div>
       </div>
 
       <div class="jur-card cursor-pointer bg-white border border-[#d4b896]/60 rounded-3xl p-5" data-jur="mb" onclick="selectJur('mb')">
@@ -103,11 +103,12 @@
   </div>
 
   <div class="mt-6 flex flex-wrap gap-x-4 gap-y-1 text-sm justify-center text-[#8b6f4e]">
-    <a href="web/generate-coop-charter.html" target="_blank" class="hover:underline">Ouvrir le générateur Québec en plein écran</a>
-    <a href="web/coop-os-viewer.html" class="hover:underline">Explorateur de documents (arborescence + PDF)</a>
+    <a href="web/generate-coop-charter.html" target="_blank" class="hover:underline">Québec generator (full screen)</a>
+    <a href="web/generate-coop-charter-on.html" target="_blank" class="hover:underline">Ontario generator (full screen)</a>
+    <a href="web/coop-os-viewer.html" class="hover:underline">Document explorer (tree + PDF)</a>
     <a href="README.md" class="hover:underline">README</a>
-    <a href="AGENTS.md" class="hover:underline">Pour les outils / IA</a>
-    <a href="https://github.com/azdak919/coop-os-draft" class="hover:underline">Code source (GitHub)</a>
+    <a href="AGENTS.md" class="hover:underline">For tools / AI</a>
+    <a href="https://github.com/azdak919/coop-os-draft" class="hover:underline">Source (GitHub)</a>
   </div>
 </div>
 
@@ -165,18 +166,15 @@ function selectJur(jur) {
       </div>
     `;
   } else if (jur === 'on') {
-    titleEl.textContent = t('Ontario (CA/ON) — Pages concordantes', 'Ontario (CA/ON) — Concordance pages');
+    titleEl.textContent = t('Générateur de statuts — Ontario (CA/ON)', 'Articles generator — Ontario (CA/ON)');
     content.innerHTML = `
-      <div class="px-5 py-3 text-sm">
-        <p>${t('Pages de concordance et modèles de base ajoutés automatiquement par les bots (système testé).', 'Concordance pages and base templates added automatically by the bots (system tested successfully).')}</p>
-        <ul class="mt-3 space-y-1 list-disc pl-5 text-sm">
-          <li><a class="underline" href="03_JURISDICTIONS/CA/ON/CONCORDANCE.md">CONCORDANCE.md</a></li>
-          <li><a class="underline" href="03_JURISDICTIONS/CA/ON/STATUTS_TYPE.md">STATUTS_TYPE.md</a></li>
-          <li><a class="underline" href="03_JURISDICTIONS/CA/ON/REGLEMENT_REGIE_INTERNE.md">REGLEMENT_REGIE_INTERNE.md</a></li>
-          <li><a class="underline" href="03_JURISDICTIONS/CA/ON/CONCORDANCE_BOT.md">Configuration bot</a></li>
-        </ul>
-        <p class="mt-3 text-xs italic">${t('Le générateur interactif pour l\'Ontario est en développement. Utilisez les pages comme base légale.', 'The interactive generator for Ontario is in development. Use the pages as the legal base.')}</p>
-        <div class="mt-3"><a href="web/coop-os-viewer.html" class="text-sm underline">${t('Explorer tous les documents dans le navigateur complet', 'Explore all documents in the full navigator')}</a></div>
+      <div class="px-4 pt-2">
+        <p class="text-sm text-[#6b6259]">${t('Le sondage complet pour générer les articles d\'incorporation (statuts) d\'une coopérative en Ontario apparaît ci-dessous. Répondez aux questions — le fichier .odt est produit dans votre navigateur (anglais principal, conforme à la loi ontarienne).', 'The full survey to generate the articles of incorporation for an Ontario co-operative appears below. Answer the questions — the .odt file is produced in your browser (English primary, aligned with Ontario law).')}</p>
+        <div class="my-3">
+          <a href="web/generate-coop-charter-on.html" target="_blank" class="inline-block text-sm px-4 py-2 bg-[#8b6f4e] text-white rounded-2xl hover:bg-[#6f523a]">${t('Ouvrir le générateur en plein écran (nouvel onglet)', 'Open full generator in new tab')}</a>
+        </div>
+        <iframe src="web/generate-coop-charter-on.html" style="width:100%; height:820px; border:1px solid #d4b896; border-radius:16px; background:#fff;" title="Ontario Co-operative Articles Generator"></iframe>
+        <p class="text-[10px] text-center text-[#8b6f4e] mt-2">${t('Questionnaire optimisé pour l\'Ontario (Co-operative Corporations Act). Sélectionnez le type de coop. Annexes COOP-OS intégrées.', 'Survey optimized for Ontario (Co-operative Corporations Act). Pick coop type. COOP-OS annexes embedded.')}</p>
       </div>
     `;
   } else if (jur === 'mb') {
