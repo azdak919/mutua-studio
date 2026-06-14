@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COOP-OS • Articles of Incorporation Generator — British Columbia Co-operative</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+        body { font-family: 'Inter', system_ui, sans-serif; }
+        .title-font { font-family: 'Space Grotesk', 'Inter', sans-serif; }
+        .section { scroll-margin-top: 80px; }
+        .form-input { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+        .form-input:focus { outline: none; box-shadow: 0 0 0 3px rgba(139, 111, 78, 0.1); }
+        .survey-progress { height: 4px; background: linear-gradient(to right, #8b6f4e var(--progress), #e5d9c8 var(--progress)); }
+        .doc-preview { font-family: ui-serif, Georgia, serif; line-height: 1.7; }
+    </style>
+</head>
+<body class="bg-[#f8f3eb] text-[#2c2824]">
+    <div class="max-w-5xl mx-auto px-6 py-8">
+        <!-- Header -->
+        <div class="flex items-center justify-between mb-8">
+            <div>
+                <div class="flex items-center gap-x-3">
+                    <div class="w-10 h-10 bg-[#8b6f4e] rounded-2xl flex items-center justify-center">
+                        <span class="text-white text-2xl font-bold">C</span>
+                    </div>
+                    <div>
+                        <h1 class="text-3xl font-semibold tracking-tighter title-font">COOP-OS</h1>
+                        <p class="text-[#6b6259] text-sm -mt-1">Articles Generator • British Columbia</p>
+                    </div>
+                </div>
+            </div>
+            <div class="text-right text-sm">
+                <div class="text-[#6b6259]">Based on the COOP-OS framework</div>
+                <div class="font-medium">Co-operative Corporations Act (RSO 1990, c C.35)</div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-3xl shadow-sm border border-[#d4b896]/60 p-8 mb-8">
+            <div class="max-w-2xl">
+                <h2 class="text-2xl font-semibold tracking-tight">Articles of Incorporation Generator — British Columbia Co-operative</h2>
+                <p class="mt-2 text-[#6b6259]">
+                    Complete the survey below to generate <strong>articles of incorporation</strong> aligned with the COOP-OS framework for British Columbia.
+                    The final document will be in <strong>.odt</strong> format (compatible with LibreOffice / OnlyOffice).
+                    The COOP-OS framework applies to all types of co-operatives in British Columbia. The founding principles are integrated when you accept the terms.
+                </p>
+                <div class="mt-4 flex items-center gap-2 text-xs">
+                    <div class="px-3 py-1 bg-[#8b6f4e]/10 text-[#8b6f4e] rounded-full font-medium">Open source</div>
+                    <div class="px-3 py-1 bg-[#8b6f4e]/10 text-[#8b6f4e] rounded-full font-medium">100% client-side</div>
+                    <div class="px-3 py-1 bg-[#8b6f4e]/10 text-[#8b6f4e] rounded-full font-medium">British Columbia module • Concordance bots</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress -->
+        <div class="mb-6">
+            <div class="flex items-center justify-between text-sm mb-2 px-1">
+                <span class="font-medium">Survey progress</span>
+                <span id="progress-text" class="font-mono text-[#8b6f4e]">0 / 7</span>
+            </div>
+            <div class="h-2 bg-[#e5d9c8] rounded-full overflow-hidden">
+                <div id="progress-bar" class="survey-progress h-2 w-0 transition-all" style="--progress: 0%"></div>
+            </div>
+        </div>
+
+        <form id="survey-form" onsubmit="event.preventDefault(); generateCharter();">
+            <!-- Section 1: Identification -->
+            <div class="section mb-8 bg-white rounded-3xl border border-[#d4b896]/60 p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-8 h-8 bg-[#8b6f4e] text-white rounded-2xl flex items-center justify-center text-sm font-semibold">1</div>
+                    <h3 class="text-xl font-semibold">Identification of the co-operative</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium mb-1.5">Type of co-operative (British Columbia) *</label>
+                        <select id="coop-type" required class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm bg-white">
+                            <option value="solidarite">Solidarity co-operative</option>
+                            <option value="travailleurs">Worker co-operative</option>
+                            <option value="consommateurs">Consumer co-operative</option>
+                        </select>
+                        <p class="text-[10px] text-[#8b6f4e] mt-1">The COOP-OS framework and British Columbia concordance bots support all types with no preference. Choose based on your project.</p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-1.5">Name of the co-operative *</label>
+                        <input type="text" id="coop-name" required class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm" placeholder="Ex: Roots Co-operative or British Columbia Solar Co-op">
+                        <p class="text-[10px] text-[#8b6f4e] mt-1">Name must comply with the Co-operative Corporations Act (e.g. include "Co-operative Inc." or equivalent).</p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-1.5">City of registered office (British Columbia) *</label>
+                        <div class="flex gap-2">
+                            <input type="text" id="siege-ville" required class="form-input flex-1 border border-[#d4b896] rounded-2xl px-4 py-3 text-sm" placeholder="Ex: Toronto, Ottawa, Hamilton...">
+                            <button type="button" onclick="lookupCity()" class="px-3 py-2 text-xs border border-[#8b6f4e] text-[#8b6f4e] rounded-2xl hover:bg-[#8b6f4e] hover:text-white whitespace-nowrap">Lookup (OpenStreetMap)</button>
+                        </div>
+                        <p class="text-[10px] text-[#6b6259] mt-1">Use free search for accurate British Columbia municipalities (OpenStreetMap Nominatim). Province: British Columbia.</p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-1.5">Territory / region of operations *</label>
+                        <input type="text" id="territoire" required class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm" placeholder="Ex: Greater Toronto Area, or Province of British Columbia">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-1.5">Main field of activity *</label>
+                        <input type="text" id="domaine" required class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm" placeholder="Ex: Urban agriculture and food distribution">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: Mission & Object -->
+            <div class="section mb-8 bg-white rounded-3xl border border-[#d4b896]/60 p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-8 h-8 bg-[#8b6f4e] text-white rounded-2xl flex items-center justify-center text-sm font-semibold">2</div>
+                    <h3 class="text-xl font-semibold">Mission, Vision and Object (COOP-OS Core)</h3>
+                </div>
+
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium mb-1.5">Mission / Object of the co-operative *</label>
+                        <select id="mission-template" class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm bg-white mb-2">
+                            <option value="">-- Choose a common, safe phrasing for British Columbia --</option>
+                            <option value="standard_coop">Standard co-operative enterprise providing goods/services</option>
+                            <option value="worker_focus_on">Provide employment and economic opportunities to worker members</option>
+                            <option value="community_benefit_on">Improve access to services and build community benefit</option>
+                            <option value="custom">Write my own mission (custom)</option>
+                        </select>
+                        <textarea id="mission" rows="3" class="form-input w-full border border-[#d4b896] rounded-3xl px-4 py-3 text-sm hidden" placeholder="Describe the object in clear legal language..."></textarea>
+                        <p class="text-[10px] mt-1.5 text-[#6b6259]">Choose a common formulation aligned with the British Columbia Act (s. 4) or write your own. COOP-OS single mission principle will be respected.</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-1.5">Vision of the co-operative (inspired by real organization charters)</label>
+                        <textarea id="vision" rows="4" class="form-input w-full border border-[#d4b896] rounded-3xl px-4 py-3 text-sm" placeholder="Ex: To become a dynamic hub promoting accessibility, skills development, educational and social activities, sustainable partnerships and the promotion of [local culture / resilience / equity]. Bring members together around sports/educational/social/environmental activities and build an active community."></textarea>
+                        <p class="text-[10px] mt-1.5 text-[#6b6259]">The vision complements the object. Inspired by real charter structures (definitions, long-term goals, social commitments). Will be highlighted in the articles.</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium mb-1.5">Nature of services offered *</label>
+                        <select id="services-template" class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm bg-white mb-2">
+                            <option value="">-- Choose a common field of activity --</option>
+                            <option value="Agriculture, food systems and local distribution">Agriculture, food systems and local distribution</option>
+                            <option value="Housing and property management">Housing and property management</option>
+                            <option value="Childcare, education and family services">Childcare, education and family services</option>
+                            <option value="Renewable energy and environmental services">Renewable energy and environmental services</option>
+                            <option value="custom">Other (specify below)</option>
+                        </select>
+                        <input type="text" id="services" class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm" placeholder="Specify here if you chose Other">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 3: Members -->
+            <div class="section mb-8 bg-white rounded-3xl border border-[#d4b896]/60 p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-8 h-8 bg-[#8b6f4e] text-white rounded-2xl flex items-center justify-center text-sm font-semibold">3</div>
+                    <h3 class="text-xl font-semibold">Categories of members</h3>
+                </div>
+
+                <p class="text-sm text-[#6b6259] mb-4">Check the member categories that apply (according to the chosen type and the British Columbia Act). A co-operative must have the appropriate categories for its type.</p>
+
+                <div class="space-y-4">
+                    <div class="flex items-start gap-3 p-4 border border-[#d4b896]/40 rounded-2xl">
+                        <input type="checkbox" id="membres-utilisateurs" checked class="mt-1 accent-[#8b6f4e]">
+                        <div class="flex-1">
+                            <label for="membres-utilisateurs" class="font-medium cursor-pointer">User members</label>
+                            <p class="text-sm text-[#6b6259]">Persons or corporations that use the services offered by the co-operative.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3 p-4 border border-[#d4b896]/40 rounded-2xl">
+                        <input type="checkbox" id="membres-travailleurs" checked class="mt-1 accent-[#8b6f4e]">
+                        <div class="flex-1">
+                            <label for="membres-travailleurs" class="font-medium cursor-pointer">Worker members</label>
+                            <p class="text-sm text-[#6b6259]">Natural persons working within the co-operative.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-3 p-4 border border-[#d4b896]/40 rounded-2xl">
+                        <input type="checkbox" id="membres-soutien" checked class="mt-1 accent-[#8b6f4e]">
+                        <div class="flex-1">
+                            <label for="membres-soutien" class="font-medium cursor-pointer">Supporting members</label>
+                            <p class="text-sm text-[#6b6259]">Persons or corporations having an economic, social or cultural interest in achieving the object.</p>
+                            <p class="text-[10px] mt-1 text-amber-600">Note: Supporting members may have limited rights depending on the co-operative type.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium mb-1.5">Minimum number of qualifying shares</label>
+                        <input type="number" id="parts-sociales" value="1" min="1" class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-1.5">Probation period for worker members (months, optional)</label>
+                        <input type="number" id="essai-mois" value="6" class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 4: Governance & COOP-OS Acceptance (simplified) -->
+            <div class="section mb-8 bg-white rounded-3xl border border-[#d4b896]/60 p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-8 h-8 bg-[#8b6f4e] text-white rounded-2xl flex items-center justify-center text-sm font-semibold">4</div>
+                    <h3 class="text-xl font-semibold">Governance &amp; COOP-OS Framework</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium mb-1.5">Number of directors on the board *</label>
+                        <select id="nb-admin" class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm bg-white">
+                            <option value="3">3 (minimum common)</option>
+                            <option value="5" selected>5 (recommended for most new co-ops)</option>
+                            <option value="7">7</option>
+                            <option value="9">9</option>
+                            <option value="custom">Other (specify)</option>
+                        </select>
+                        <input type="number" id="nb-admin-custom" min="3" class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm mt-2 hidden" placeholder="Custom number">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-1.5">Term of office for directors (years) *</label>
+                        <select id="mandat-annees" class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm bg-white">
+                            <option value="1">1 year</option>
+                            <option value="2">2 years</option>
+                            <option value="3" selected>3 years (common maximum)</option>
+                            <option value="custom">Other (specify)</option>
+                        </select>
+                        <input type="number" id="mandat-custom" min="1" max="3" class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm mt-2 hidden" placeholder="Custom term">
+                    </div>
+                </div>
+
+                <div class="mt-6 p-4 bg-[#f8f3eb] rounded-2xl border border-[#d4b896]/40">
+                    <div class="text-sm mb-2">
+                        <strong>Fundamental Principles and Constitutional Charter of COOP-OS</strong>
+                    </div>
+                    <p class="text-sm text-[#6b6259] mb-2">
+                        By using this generator, you are applying the founding principles of COOP-OS (single mission, evidence-based decision making, institutional neutrality, rational governance, deliberative process with cooling-off period, economic accountability with indivisible reserves).
+                    </p>
+                    <p class="text-sm mb-3">
+                        <a href="web/coop-os-viewer.html" target="_blank" class="text-[#8b6f4e] underline">Consult the detailed texts of the Principles and the Charter (in the document explorer)</a>
+                    </p>
+
+                    <label class="flex items-start gap-2 text-sm font-medium cursor-pointer">
+                        <input type="checkbox" id="accept-coopos" checked class="mt-1 accent-[#8b6f4e]">
+                        <span>I accept the terms and conditions of the COOP-OS framework (Fundamental Principles + Constitutional Charter). These principles will be integrated into the annexes of the generated articles.</span>
+                    </label>
+                    <p class="text-[10px] mt-1 text-[#8b6f4e]">Check to include the full text of the annexes in the final .odt. This is the recommended and obvious way to use this tool for a COOP-OS aligned co-operative.</p>
+                </div>
+            </div>
+
+            <!-- Section 5: Language & Compliance -->
+            <div class="section mb-8 bg-white rounded-3xl border border-[#d4b896]/60 p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-8 h-8 bg-[#8b6f4e] text-white rounded-2xl flex items-center justify-center text-sm font-semibold">5</div>
+                    <h3 class="text-xl font-semibold">Language &amp; Compliance (British Columbia)</h3>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium mb-1.5">Primary language of documents and communications *</label>
+                    <select id="langue" required class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm bg-white">
+                        <option value="english">English (primary under British Columbia law)</option>
+                        <option value="bilingual">Bilingual (English + French where required by the French Language Services Act)</option>
+                    </select>
+                    <p class="text-xs text-[#6b6259] mt-1.5">In accordance with the French Language Services Act for designated areas and the COOP-OS British Columbia module.</p>
+                </div>
+
+                <div class="mt-4">
+                    <label class="flex items-start gap-2 text-sm">
+                        <input type="checkbox" id="conformite-langue" checked class="mt-1 accent-[#8b6f4e]">
+                        <span>I commit to respecting applicable language obligations (French Language Services Act for designated services + co-operative law).</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Section 6: Basic finances & commitments (optional but recommended) -->
+            <div class="section mb-8 bg-white rounded-3xl border border-[#d4b896]/60 p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-8 h-8 bg-[#8b6f4e] text-white rounded-2xl flex items-center justify-center text-sm font-semibold">6</div>
+                    <h3 class="text-xl font-semibold">Basic finances &amp; commitments (optional but recommended)</h3>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium mb-1.5">End of fiscal year</label>
+                        <input type="text" id="exercice-fin" value="31 December" class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm" placeholder="31 December">
+                        <p class="text-[10px] text-[#6b6259] mt-1">Ex: 31 December or 31 March. Used for the fiscal year article.</p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-1.5">Value of one qualifying share (example)</label>
+                        <input type="text" id="valeur-part" value="10" class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm" placeholder="10">
+                        <p class="text-[10px] text-[#6b6259] mt-1">$ per share. Full details in the by-laws.</p>
+                    </div>
+                </div>
+                <div class="mt-6">
+                    <label class="block text-sm font-medium mb-1.5">Social, environmental or community commitments (optional)</label>
+                    <textarea id="engagements" rows="2" class="form-input w-full border border-[#d4b896] rounded-3xl px-4 py-3 text-sm" placeholder="Ex: Promote local culture and history; build an active community; promote accessibility and eco-responsible practices; organize open educational and social events."></textarea>
+                    <p class="text-[10px] mt-1 text-[#6b6259]">These elements can enrich the vision and be reflected in the by-laws or practices. COOP-OS institutional neutrality applies (no positions outside the mission).</p>
+                </div>
+            </div>
+
+            <!-- Section 7: Review & Generation -->
+            <div class="section mb-8 bg-white rounded-3xl border border-[#d4b896]/60 p-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-8 h-8 bg-[#8b6f4e] text-white rounded-2xl flex items-center justify-center text-sm font-semibold">7</div>
+                    <h3 class="text-xl font-semibold">Review &amp; Generation</h3>
+                </div>
+
+                <div class="bg-[#f8f3eb] rounded-2xl p-5 mb-6">
+                    <h4 class="font-medium mb-2">Preview of the document to be generated</h4>
+                    <ul class="text-sm space-y-1 text-[#6b6259]">
+                        <li>• Structured articles of incorporation (Articles 1-9 + annexes, inspired by professional charters + STATUTS_TYPE.md)</li>
+                        <li>• Definitions + Vision + Commitments (optional)</li>
+                        <li>• Complete articles: board, qualifying shares, COOP-OS integration, final provisions</li>
+                        <li>• Full integration of Fundamental Principles + Constitutional Charter of COOP-OS (annexes, text embedded with no links)</li>
+                        <li>• References to sections of the Co-operative Corporations Act + COOP-OS concordance</li>
+                    </ul>
+                    <p class="text-xs mt-3 text-amber-700"><strong>Disclaimer:</strong> This document is an automatically generated template. It must be validated by a lawyer specializing in co-operative law before filing with the appropriate British Columbia authority. English primary, with French where required.</p>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <button type="button" onclick="previewDocument()" 
+                            class="px-6 py-3 rounded-2xl border border-[#8b6f4e] text-[#8b6f4e] hover:bg-[#8b6f4e] hover:text-white transition-colors font-medium">
+                        Preview text
+                    </button>
+                    <button type="submit" 
+                            class="px-8 py-3 bg-[#8b6f4e] hover:bg-[#6f523a] transition-colors text-white rounded-2xl font-medium flex items-center gap-x-2">
+                        <span>Generate .odt file</span>
+                    </button>
+                </div>
+                <p class="text-[10px] text-center text-[#8b6f4e] mt-3">The .odt file will be generated entirely in your browser (no data sent anywhere).</p>
+            </div>
+        </form>
+
+        <!-- Preview Modal -->
+        <div id="preview-modal" onclick="if (event.target.id === 'preview-modal') closePreview()" class="hidden fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
+            <div onclick="event.stopImmediatePropagation()" class="bg-white rounded-3xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-xl">
+                <div class="px-6 py-4 border-b flex items-center justify-between">
+                    <div>
+                        <h3 class="font-semibold">Preview of generated articles</h3>
+                        <p class="text-xs text-[#6b6259]">Based on your responses + British Columbia module + COOP-OS Core</p>
+                    </div>
+                    <button onclick="closePreview()" class="text-xl leading-none px-3 py-1 text-[#8b6f4e]">&times;</button>
+                </div>
+                <div id="preview-content" class="doc-preview p-8 overflow-auto flex-1 text-sm"></div>
+                <div class="p-4 border-t flex justify-end gap-3 bg-[#f8f3eb] rounded-b-3xl">
+                    <button onclick="closePreview()" class="px-5 py-2 text-sm rounded-2xl border">Close</button>
+                    <button onclick="generateCharter(); closePreview()" class="px-6 py-2 bg-[#8b6f4e] text-white text-sm rounded-2xl">Generate the .odt now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function initTailwind() {
+            const style = document.createElement('style');
+            style.innerHTML = `
+                .form-input { font-size: 0.95rem; }
+            `;
+            document.head.appendChild(style);
+        }
+
+        function updateProgress() {
+            const form = document.getElementById('survey-form');
+            const inputs = form.querySelectorAll('input[required], select[required], textarea[required]');
+            let filled = 0;
+            inputs.forEach(input => {
+                if (input.type === 'checkbox') {
+                    if (input.checked) filled++;
+                } else if (input.value && input.value.trim() !== '') {
+                    filled++;
+                }
+            });
+
+            const total = inputs.length;
+            const percent = Math.round((filled / total) * 100);
+            
+            document.getElementById('progress-bar').style.setProperty('--progress', percent + '%');
+            document.getElementById('progress-text').textContent = `${filled} / ${total}`;
+        }
+
+        function attachProgressListeners() {
+            const form = document.getElementById('survey-form');
+            form.addEventListener('input', updateProgress);
+            form.addEventListener('change', updateProgress);
+            
+            setTimeout(updateProgress, 300);
+        }
+
+        // Simple city lookup using free OpenStreetMap Nominatim (client-side, works for British Columbia cities)
+        async function lookupCity() {
+            const cityInput = document.getElementById('siege-ville');
+            let q = cityInput.value.trim();
+            if (!q) {
+                q = prompt('Enter an British Columbia city or municipality name:');
+                if (!q) return;
+                cityInput.value = q;
+            }
+            try {
+                const url = `https://nominatim.openstreetmap.org/search?format=json&countrycodes=ca&limit=5&q=${encodeURIComponent(q + ', British Columbia')}`;
+                const res = await fetch(url, { headers: { 'User-Agent': 'COOP-OS-Generator/1.0 (charter tool)' } });
+                const results = await res.json();
+                if (results && results.length > 0) {
+                    const best = results.find(r => (r.display_name || '').toLowerCase().includes('ontario')) || results[0];
+                    const name = best.name || (best.display_name || '').split(',')[0];
+                    cityInput.value = name.trim();
+                    const terr = document.getElementById('territoire');
+                    if (terr && !terr.value.trim()) {
+                        terr.value = `Region of ${name}`;
+                    }
+                } else {
+                    alert('No results found. Please correct the city name manually.');
+                }
+            } catch (err) {
+                console.warn('OSM lookup failed (possible network/CORS):', err);
+                alert('Search temporarily unavailable. Please enter the city name manually (e.g. Toronto, Ottawa).');
+            }
+        }
+
+        function collectData() {
+            return {
+                coopName: document.getElementById('coop-name').value.trim() || '[CO-OPERATIVE NAME]',
+                coopType: document.getElementById('coop-type').value || 'solidarite',
+                siege: (document.getElementById('siege-ville').value.trim() || '[City]') + ', British Columbia',
+                territoire: document.getElementById('territoire').value.trim() || '[Territory]',
+                domaine: document.getElementById('domaine').value.trim() || '[FIELD OF ACTIVITY]',
+                mission: document.getElementById('mission').value.trim() || 'To carry on a co-operative enterprise providing goods and services aligned with COOP-OS principles.',
+                vision: document.getElementById('vision').value.trim() || '',
+                services: document.getElementById('services').value.trim() || 'goods and services',
+                acceptCoopOS: document.getElementById('accept-coopos').checked,
+                membresUtilisateurs: document.getElementById('membres-utilisateurs').checked,
+                membresTravailleurs: document.getElementById('membres-travailleurs').checked,
+                membresSoutien: document.getElementById('membres-soutien').checked,
+                partsSociales: document.getElementById('parts-sociales').value || '1',
+                essaiMois: document.getElementById('essai-mois').value || '',
+                nbAdmin: document.getElementById('nb-admin').value || '5',
+                mandatAnnees: document.getElementById('mandat-annees').value || '3',
+                langue: document.getElementById('langue').value,
+                conformiteLangue: document.getElementById('conformite-langue').checked,
+                exerciceFin: document.getElementById('exercice-fin').value.trim() || '31 December',
+                valeurPart: document.getElementById('valeur-part').value.trim() || '10',
+                engagements: document.getElementById('engagements').value.trim() || '',
+            };
+        }
+
+        function buildDocumentText(data) {
+            const today = new Date().toLocaleDateString('en-CA');
+            
+            let membres = [];
+            if (data.membresUtilisateurs) membres.push('User members');
+            if (data.membresTravailleurs) membres.push('Worker members');
+            if (data.membresSoutien) membres.push('Supporting members');
+
+            const membresText = membres.join(', ') || 'User and worker members';
+
+            let typeLabel = '';
+            if (data.coopType === 'solidarite') typeLabel = 'Solidarity';
+            else if (data.coopType === 'travailleurs') typeLabel = 'Worker';
+            else if (data.coopType === 'consommateurs') typeLabel = 'Consumer';
+
+            const mandatLabel = `${data.mandatAnnees} year${parseInt(data.mandatAnnees || '1', 10) > 1 ? 's' : ''}`;
+            const essaiLabel = data.essaiMois ? `A probation period of ${data.essaiMois} months applies to worker members.` : '';
+
+            let coreIntegration = '';
+            if (data.acceptCoopOS) {
+                coreIntegration = `The co-operative accepts and integrates the Fundamental Principles and Constitutional Charter of the COOP-OS framework (terms and conditions acknowledged by the member). The full text is reproduced in the annexes.`;
+            }
+
+            const visionSection = data.vision ? `
+## Vision
+
+${data.vision}
+
+${data.engagements ? `The co-operative commits in particular to: ${data.engagements}` : ''}
+` : '';
+
+            const definitions = `
+## Definitions
+
+In these articles, unless the context otherwise requires:
+- “Co-operative” : the ${typeLabel ? typeLabel + ' ' : ''}Co-operative ${data.coopName} Inc.
+- “Act” : the Co-operative Corporations Act (R.S.O. 1990, c. C.35) and amendments.
+- “Member” : any person or corporation admitted as a member according to the categories in Article 5.
+- “Board” : the board of directors of the co-operative.
+- “Meeting” : the general meeting of the members (annual or special).
+- “COOP-OS” : the Cooperative Operating System, the governance operational framework adopted by the co-operative.
+- “Indivisible reserves” : the general reserve that is permanently locked and may not be distributed to individual members, in accordance with COOP-OS economic accountability.
+`;
+
+            const fundamentalPrinciples = `
+## Fundamental Principles of COOP-OS
+
+### 1. Mission
+The co-operative exists to fulfill a single, clearly defined purpose:
+
+> ${data.mission}
+
+All resources, activities, and decisions must serve this mission. The mission is the organizing principle of the entire system — not tradition, not internal politics, not external pressure.
+
+Activities that do not contribute to the mission should be identified and reconsidered through the governance process.
+
+### 2. Evidence-Based Decision-Making
+The organization commits to grounding its decisions in structured reasoning and verifiable evidence:
+
+1. **Analyze** — Break problems down to their fundamental components. Identify what is known, what is assumed, and what is unknown.
+2. **Build from evidence** — Design solutions based on facts, data, and tested principles rather than convention alone.
+3. **Evaluate continuously** — Any rule, process, or structure that cannot demonstrate a positive contribution to the mission is subject to review and revision.
+
+This does not mean that experience, context, or qualitative input are dismissed. It means that all inputs — quantitative and qualitative — must be examined critically and weighed on their merits.
+
+### 3. Institutional Neutrality
+To preserve cohesion and protect the organization's mission focus, the co-operative maintains institutional neutrality:
+
+- **External matters** — The organization does not take official positions, allocate resources, or lend its name to political, social, or religious causes outside the scope of its defined mission.
+- **Internal environment** — Official channels and governance spaces are reserved for mission-related activity. This is not a restriction on individual belief or expression — it is a boundary on organizational scope.
+- **Structural safeguard** — Neutrality serves as a safeguard against the gradual redirection of the organization's purpose by internal factions or external influence.
+
+### 4. Rational Governance
+Governance within the system is guided by reason, accountability, and institutional discipline:
+
+- **Primacy of reasoned deliberation** — Decisions are reached through structured analysis and collective reasoning. Arguments are evaluated on the strength of their evidence and logic, regardless of who presents them.
+- **Competence-based authority** — Responsibility and decision-making power are assigned based on demonstrated capability and alignment with the mission, not on seniority, status, or tenure alone.
+- **Scope discipline** — The organization focuses its energy on what it can directly control: the quality of its operations, the integrity of its governance, and the fulfillment of its mission.
+
+### 5. Deliberative Process
+The organization commits to making decisions from a position of clarity, not urgency:
+
+- **Cooling-off protocol** — No major strategic decision or contested motion may be finalized fewer than 72 hours after it is formally proposed. This mandatory reflection period ensures that decisions are not driven by pressure, fatigue, or reactive impulse.
+- **Role as function** — Positions within the organization are instruments of the system, not personal entitlements. Holding a role is an act of service and accountability, not a source of individual power.
+- **Verification over assumption** — When intuition or belief conflicts with observable evidence, the evidence takes precedence. Assumptions must be tested before they inform policy.
+
+### 6. Economic Accountability
+Long-term structural integrity is maintained through meaningful economic ties between members and the organization:
+
+- **Indivisible reserves** — A defined portion of the co-operative's surplus must be allocated to reserves that are permanently locked and cannot be distributed to individual members. This protects the organization against short-term extraction, hostile takeover, or demutualization.
+- **Proportional responsibility** — Members and officers with greater decision-making authority must bear correspondingly greater economic responsibility. Authority and risk must be aligned.
+`;
+
+            const constitutionalCharter = `
+## Constitutional Charter of COOP-OS
+
+### 1. Nature of the Agreement
+This Charter constitutes a binding agreement between the organization and its members. By joining, every member accepts the Cooperative OS as the governing framework of the entity and commits to operating within its principles and processes.
+
+### 2. Supremacy of the Core
+In any conflict between individual preference, external pressure, or prevailing trends and the foundational principles defined in the Fundamental Principles, the Core Principles prevail.
+
+No decision, motion, or initiative may override the Core unless it follows the amendment process defined in Section 4.
+
+### 3. Member Code of Conduct
+To maintain the integrity of governance and operations, members commit to:
+
+- **Intellectual honesty** — Acknowledging error when presented with credible contrary evidence. Positions must be revisable in the face of better information.
+- **Communication discipline** — Official channels and governance spaces are reserved for mission-related activity. Members are expected to keep organizational communications focused, relevant, and constructive.
+- **Deliberative conduct** — Respecting the 72-hour cooling-off period on major decisions. Urgency-based lobbying, pressure campaigns, and personal attacks are incompatible with this Charter.
+
+### 4. Mission Integrity Safeguards
+To protect the organization against gradual scope expansion or redirection of its founding purpose:
+
+- **Scope amendment threshold** — Any proposal to modify, broaden, or redefine the organization's mission (Core, Section 1) requires unanimous consent of all Domain Maintainers and a mandatory 30-day deliberation period. This threshold is intentionally high to ensure that mission changes reflect genuine, considered consensus rather than temporary momentum.
+- **Neutrality enforcement** — Persistent use of the organization's resources, channels, or authority for advocacy outside the defined mission scope constitutes a breach of institutional neutrality and is grounds for revocation of membership through the process defined in the Governance Framework.
+
+### 5. Economic Commitment
+Members acknowledge that:
+
+- The organization's **indivisible reserves** are a permanent collective asset dedicated to the mission. They may not be distributed to individual members under any circumstance.
+- Any motion to demutualize, liquidate for private distribution, or otherwise redirect these reserves for individual gain is **null and void** from inception (*ab initio*).
+
+### 6. Authority and Contestation
+Members accept that:
+
+- Authority within the organization is not an entitlement of membership. It is a function of verified contribution, assigned through the progression process defined in the Governance Framework.
+- Disagreement with a decision reached through the established decision process must be expressed through a formal RFC. The governance process is the sole legitimate channel for contesting organizational decisions.
+
+*By joining the organization, the member acknowledges having read and accepted this Charter, the Fundamental Principles, and the COSL-1.0.*
+`;
+
+            return `# Articles of Incorporation — ${typeLabel ? typeLabel + ' ' : ''}Co-operative ${data.coopName}
+
+**Date of generation:** ${today}
+**Reference framework:** COOP-OS (version 1.0-draft) + Co-operative Corporations Act (R.S.O. 1990, c. C.35)
+**Note:** Template aligned with STATUTS_TYPE.md and by-laws template for British Columbia. Structure includes definitions and vision for usability while remaining aligned with British Columbia law and the COOP-OS framework. Generated client-side.
+
+---
+
+## PART I — GENERAL PROVISIONS
+
+${definitions}
+
+---
+
+## Article 1 — Name
+
+The co-operative is incorporated under the name of:
+
+**${data.coopName} Co-operative Inc.**
+
+The name complies with the requirements of the Act.
+
+---
+
+## Article 2 — Registered Office
+
+The registered office of the co-operative is located in:
+
+**${data.siege}**
+
+*(Ref.: s. 4, 12)*
+
+---
+
+## Article 3 — Object
+
+The co-operative has as its object:
+
+To carry on a co-operative enterprise for the purpose of providing **${data.services}** to its members in the field of **${data.domaine}**, while bringing together persons or corporations having an economic, social or cultural interest in achieving the present object, in accordance with co-operative principles and the COOP-OS framework.
+
+${coreIntegration ? '\n' + coreIntegration : ''}
+
+*(Ref.: s. 4 — Formulation aligned with COOP-OS Core, Section 1 Mission)*
+
+---
+
+## Article 4 — Territory
+
+The operations of the co-operative are carried on in:
+
+**${data.territoire}**
+
+*(Ref.: s. 12)*
+
+---
+
+${visionSection ? `## Vision\n\n${data.vision}\n\n${data.engagements ? `Associated commitments: ${data.engagements}\n\n` : ''}---\n\n` : ''}
+
+## PART II — MEMBERS
+
+## Article 5 — Categories of members
+
+The co-operative groups the following categories of members:
+
+${data.membresUtilisateurs ? `### 5.1 User members\nPersons or corporations that use the services offered by the co-operative.\n` : ''}
+${data.membresTravailleurs ? `### 5.2 Worker members\nNatural persons working within the co-operative.\n` : ''}
+${data.membresSoutien ? `### 5.3 Supporting members\nAny other person or corporation that has an economic, social or cultural interest in achieving the object of the co-operative.\n` : ''}
+
+*(Ref.: s. 1, 25)*
+
+---
+
+## Article 6 — Conditions of admission
+
+To be admitted as a member, any person or corporation must:
+1. satisfy the eligibility conditions of their category;
+2. submit an application for admission to the board of directors;
+3. subscribe and pay the number of **${data.partsSociales}** qualifying share(s) (indicative unit value: ${data.valeurPart} $);
+4. accept the terms of the COOP-OS Constitutional Charter.
+
+${essaiLabel}
+
+*(Ref.: s. 25, 51 + COOP-OS Core)*
+
+---
+
+## PART III — GOVERNANCE AND CAPITAL
+
+## Article 7 — Board of Directors
+
+The board of directors is composed of **${data.nbAdmin}** directors elected for a term of **${mandatLabel}**.
+
+The directors exercise their authority in accordance with COOP-OS (Lead Maintainer / Domain Maintainers) and the provisions of the Act (s. 74+). The composition reflects the diversity of member categories.
+
+---
+
+## Article 8 — Qualifying shares and economic responsibility
+
+Each member subscribes and pays the minimum number of qualifying shares set by this article or the by-laws.
+
+Indicative value of one share: **${data.valeurPart} $**.
+
+Detailed terms (staggered payment, preferred shares, proportional responsibility for Maintainer roles) are set out in the by-laws.
+
+*(Ref.: s. 25 + COOP-OS economic accountability principle)*
+
+---
+
+## Article 9 — Final provisions and COOP-OS integration
+
+These articles are supplemented by the by-laws of the co-operative.
+
+The co-operative adopts the Cooperative Operating System (COOP-OS) as its operational governance framework, in compliance with the Act and these articles.
+
+${data.acceptCoopOS ? `The co-operative has acknowledged and accepted the terms and conditions of the COOP-OS framework. The Fundamental Principles and Constitutional Charter are integrated in the annexes below and form part of the articles for adoption by the members.
+
+### Annex A — Fundamental Principles of COOP-OS
+
+${fundamentalPrinciples}
+
+### Annex B — Constitutional Charter of COOP-OS
+
+${constitutionalCharter}` : 'The COOP-OS framework was not explicitly accepted in the survey. Governance rules are referenced to the by-laws.'}
+
+Any amendment to these articles must respect the COOP-OS amendment process in addition to the legal requirements of the Act.
+
+---
+
+*This document was automatically generated from the COOP-OS framework (based on the British Columbia module STATUTS_TYPE.md / by-laws template and the 00_CORE documents). It is a model and must be validated by a lawyer specializing in co-operative law before filing with the appropriate authority in British Columbia.*
+
+**Generated version:** ${today}
+**Co-operative type:** ${data.coopType || 'solidarite'}
+`;
+        }
+
+        function previewDocument() {
+            const data = collectData();
+            const text = buildDocumentText(data);
+            
+            const modal = document.getElementById('preview-modal');
+            const content = document.getElementById('preview-content');
+            
+            let html = text
+                .replace(/^# (.*$)/gm, '<h1 class="text-2xl font-semibold mb-4">$1</h1>')
+                .replace(/^## (.*$)/gm, '<h2 class="text-xl font-semibold mt-6 mb-2">$1</h2>')
+                .replace(/^### (.*$)/gm, '<h3 class="font-medium mt-4 mb-1">$1</h3>')
+                .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\n/g, '<br>');
+            
+            content.innerHTML = `<div class="doc-preview">${html}</div>`;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closePreview() {
+            const modal = document.getElementById('preview-modal');
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }
+
+        async function generateCharter() {
+            const data = collectData();
+            const documentText = buildDocumentText(data);
+
+            if (!window.JSZip) {
+                alert("JSZip could not be loaded. Please refresh the page.");
+                return;
+            }
+
+            const zip = new JSZip();
+
+            zip.file("mimetype", "application/vnd.oasis.opendocument.text");
+
+            zip.file("META-INF/manifest.xml", `<?xml version="1.0" encoding="UTF-8"?>
+<manifest:manifest xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0" manifest:version="1.2">
+ <manifest:file-entry manifest:media-type="application/vnd.oasis.opendocument.text" manifest:full-path="/"/>
+ <manifest:file-entry manifest:media-type="text/xml" manifest:full-path="content.xml"/>
+ <manifest:file-entry manifest:media-type="text/xml" manifest:full-path="styles.xml"/>
+ <manifest:file-entry manifest:media-type="text/xml" manifest:full-path="meta.xml"/>
+</manifest:manifest>`);
+
+            zip.file("meta.xml", `<?xml version="1.0" encoding="UTF-8"?>
+<office:document-meta xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:meta="urn:oasis:names:tc:opendocument:xmlns:meta:1.0" office:version="1.2">
+  <office:meta>
+    <meta:generator>COOP-OS British Columbia Charter Generator (open source)</meta:generator>
+    <meta:title>Articles of Incorporation - ${data.coopName}</meta:title>
+    <meta:creation-date>${new Date().toISOString()}</meta:creation-date>
+  </office:meta>
+</office:document-meta>`);
+
+            zip.file("styles.xml", `<?xml version="1.0" encoding="UTF-8"?>
+<office:document-styles xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" office:version="1.2">
+  <office:styles>
+    <style:style style:name="Standard" style:family="paragraph"/>
+    <style:style style:name="Heading" style:family="paragraph" style:parent-style-name="Standard">
+      <style:text-properties style:font-size-asian="14pt" style:font-weight="bold"/>
+    </style:style>
+  </office:styles>
+</office:document-styles>`);
+
+            const contentXml = `<?xml version="1.0" encoding="UTF-8"?>
+<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" office:version="1.2">
+  <office:body>
+    <office:text>
+      ${documentText.split('\n').map(line => {
+        if (line.startsWith('# ')) {
+          return `<text:h text:outline-level="1">${line.substring(2)}</text:h>`;
+        } else if (line.startsWith('## ')) {
+          return `<text:h text:outline-level="2">${line.substring(3)}</text:h>`;
+        } else if (line.startsWith('### ')) {
+          return `<text:h text:outline-level="3">${line.substring(4)}</text:h>`;
+        } else if (line.trim() === '---') {
+          return '';
+        } else if (line.trim().startsWith('- ') || line.trim().startsWith('• ')) {
+          const clean = line.trim().replace(/^[-•]\s*/, '').replace(/\*\*(.+?)\*\*/g, '<text:span text:style-name="Strong">$1</text:span>');
+          return `<text:p>• ${clean}</text:p>`;
+        } else if (line.trim()) {
+          return `<text:p>${line.replace(/\*\*(.+?)\*\*/g, '<text:span text:style-name="Strong">$1</text:span>')}</text:p>`;
+        }
+        return '<text:p/>';
+      }).join('\n')}
+    </office:text>
+  </office:body>
+</office:document-content>`;
+
+            zip.file("content.xml", contentXml);
+
+            try {
+                const blob = await zip.generateAsync({ type: "blob" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `articles-${data.coopName.toLowerCase().replace(/\s+/g, '-')}.odt`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+
+                alert("File .odt generated successfully! Open it with LibreOffice or OnlyOffice to format it.");
+            } catch (err) {
+                alert("Error generating ODT file: " + err.message);
+                console.error(err);
+            }
+        }
+
+        function init() {
+            initTailwind();
+            attachProgressListeners();
+            setupFriendlyFormControls();
+
+            // No aggressive pre-fills. Gray placeholders only.
+            console.log('%c[COOP-OS British Columbia Generator] Survey page ready. English, British Columbia law, COOP-OS core integrated on acceptance.', 'color:#8b6f4e');
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === '/' && document.activeElement.tagName === 'BODY') {
+                e.preventDefault();
+                const firstInput = document.querySelector('#survey-form input');
+                if (firstInput) firstInput.focus();
+            }
+            if (e.metaKey && e.key === "Enter") {
+                const form = document.getElementById('survey-form');
+                if (form) {
+                    e.preventDefault();
+                    generateCharter();
+                }
+            }
+        });
+
+        function setupFriendlyFormControls() {
+            // Minimal guided select behavior for British Columbia generator
+            console.log("%c[COOP-OS ON] Guided form controls initialized.", "color:#8b6f4e");
+            // Extend with full logic from QC version as needed
+        }
+        window.onload = init;
+    </script>
+</body>
+</html>
