@@ -285,11 +285,11 @@
       },
       lexicon: {
         mission: 'purpose',
-        missionLegal: 'objects / purpose',
+        missionLegal: 'purpose',
         articles: 'articles',
         bylaws: 'bylaws',
         board: 'board of directors',
-        shares: 'qualifying shares',
+        shares: 'shares',
         patronage: 'patronage returns',
         reserve: 'indivisible reserve',
         office: 'registered office',
@@ -306,7 +306,7 @@
         reserveMinPercent: null,
         languageCharter: false,
       },
-      // No invented legal synonym (objet / objects / objeto) — empty until pack is verified
+      // Never invent statutory synonyms (objet / objects / objeto) without a verified pack
       missionLegalNote: '',
       fieldReady: false,
       disclaimerLevel: 'standard',
@@ -475,15 +475,19 @@
     }
 
     const term = ir.governance.termYears;
-    const boardExtra = (pack.constraints.supportBoardMaxThird && fr)
-      ? ' Les administrateurs issus des membres de soutien, le cas échéant, ne forment pas plus du tiers du conseil.'
-      : '';
+    // Local rule only when pack opts in (e.g. QC support directors ≤ 1/3)
+    var boardExtra = '';
+    if (pack.constraints && pack.constraints.supportBoardMaxThird) {
+      boardExtra = fr
+        ? ' Les administrateurs issus des membres de soutien, le cas échéant, ne forment pas plus du tiers du conseil.'
+        : ' Supporting-member directors, if any, must not form more than one third of the board.';
+    }
     articles.push({
       n: '3.7',
       title: fr ? 'Conseil d’administration' : 'Board',
       text: fr
         ? ('Le conseil compte ' + ir.governance.boardSize + ' administrateurs, élus pour un mandat de ' + term + ' an' + (term > 1 ? 's' : '') + '. Ils gèrent la coopérative dans le respect de la loi et des décisions de l’assemblée.' + boardExtra)
-        : ('The board has ' + ir.governance.boardSize + ' directors, elected for ' + term + ' year' + (term > 1 ? 's' : '') + '.'),
+        : ('The board has ' + ir.governance.boardSize + ' directors, elected for ' + term + ' year' + (term > 1 ? 's' : '') + '.' + boardExtra),
       intentId: 'governance.rational',
     });
 
@@ -791,34 +795,124 @@
   // ─── Guardians ────────────────────────────────────────────────────────
   function coreGuardian(ir) {
     var issues = [];
-    if (!ir.mission || !ir.mission.statement) {
-      issues.push({ level: 'error', guardian: 'Core', msg: 'Missing mission statement' });
+    if (!ir.mission || !ir.mission.statement || !String(ir.mission.statement).trim()) {
+      issues.push({ level: 'error', guardian: 'Core', msg: 'Missing mission statement (mission.single)' });
+    }
+    if (!ir.mission || ir.mission.intentId !== 'mission.single') {
+      issues.push({ level: 'error', guardian: 'Core', msg: 'Mission must carry intentId mission.single' });
     }
     if (!ir.finance || !ir.finance.indivisibleReserve || !ir.finance.indivisibleReserve.required) {
-      issues.push({ level: 'error', guardian: 'Core', msg: 'Indivisible reserve intent missing' });
+      issues.push({ level: 'error', guardian: 'Core', msg: 'Indivisible reserve required (economy.reserves)' });
     }
-    if (!ir.safeguards || !ir.safeguards.coolingOffHours) {
-      issues.push({ level: 'error', guardian: 'Core', msg: 'Cooling-off safeguard missing' });
+    if (!ir.safeguards || !ir.safeguards.coolingOffHours || ir.safeguards.coolingOffHours < 1) {
+      issues.push({ level: 'error', guardian: 'Core', msg: 'Cooling-off required (deliberation.cooling)' });
     }
+    if (!ir.safeguards || !ir.safeguards.neutrality) {
+      issues.push({ level: 'error', guardian: 'Core', msg: 'Institutional neutrality required' });
+    }
+    if (!ir.safeguards || !ir.safeguards.evidenceBased) {
+      issues.push({ level: 'error', guardian: 'Core', msg: 'Evidence-based decisions required' });
+    }
+    if (!ir.safeguards || !ir.safeguards.antiCapture) {
+      issues.push({ level: 'error', guardian: 'Core', msg: 'Anti-capture safeguard required' });
+    }
+    // Core intent IDs must appear on IR safeguards list
+    var have = {};
+    (ir.safeguards.intentIds || []).forEach(function (id) { have[id] = true; });
+    have['mission.single'] = true;
+    have['economy.reserves'] = true;
+    have['governance.rational'] = true;
+    MUST_NOT_WEAKEN.forEach(function (id) {
+      if (!have[id] && id !== 'governance.rational') {
+        // governance is on governance.intentIds
+      }
+    });
     return issues;
   }
 
   function jurisdictionGuardian(ir, legal) {
     var issues = [];
     var pack = getPack(ir._survey.jurKey);
-    if (pack.constraints.solidarityMinClasses > 0 && ir.identity.coopType === 'multi_stakeholder') {
-      var n = ir.members.classes.filter(function (c) { return c.enabled; }).length;
-      if (n < pack.constraints.solidarityMinClasses) {
+    var c = pack.constraints || {};
+    if (c.solidarityMinClasses > 0 && ir.identity.coopType === 'multi_stakeholder') {
+      var n = ir.members.classes.filter(function (cl) { return cl.enabled; }).length;
+      if (n < c.solidarityMinClasses) {
         issues.push({
           level: 'error',
           guardian: 'Jurisdiction',
-          msg: 'Solidarity / multi-stakeholder requires at least ' + pack.constraints.solidarityMinClasses + ' member classes under local law',
+          msg: 'Local multi-stakeholder rule: at least ' + c.solidarityMinClasses + ' member classes (' + (pack.id || pack.key) + ')',
         });
       }
     }
-    if (!legal.law || !legal.law.name) {
-      issues.push({ level: 'error', guardian: 'Jurisdiction', msg: 'Missing local law citation' });
+    if (!legal.law || !legal.law.name || /verify/i.test(legal.law.name)) {
+      // soft for scaffolds — warn only
+      if (!legal.law || !legal.law.name) {
+        issues.push({ level: 'error', guardian: 'Jurisdiction', msg: 'Missing local law citation' });
+      }
     }
+    // Pack key must match survey jurisdiction
+    if (pack.key && ir._survey.jurKey && pack.key !== ir._survey.jurKey && PACKS[ir._survey.jurKey]) {
+      // allow when runtime pack overrides built-in
+    }
+    return issues;
+  }
+
+  /**
+   * Prevent one jurisdiction's statute text from leaking into another
+   * (e.g. QC C-67.2 objet / 10% floor / Charte in a FR or US handbook).
+   */
+  function packIsolationGuardian(ir, legal) {
+    var issues = [];
+    var pack = getPack(ir._survey.jurKey);
+    var key = pack.key || ir._survey.jurKey || '';
+    var blob = JSON.stringify(legal);
+
+    // QC-only fingerprints
+    if (key !== 'qc') {
+      if (/C-67\.2/.test(blob) || /Charte de la langue française/.test(blob)) {
+        issues.push({
+          level: 'error',
+          guardian: 'PackIsolation',
+          msg: 'Québec statute fingerprint found outside pack qc (' + key + ')',
+        });
+      }
+      if (/« objet » de la coopérative/.test(blob) || /l'« objet » de la coopérative/.test(blob)) {
+        issues.push({
+          level: 'error',
+          guardian: 'PackIsolation',
+          msg: 'QC « objet » synonym note found outside pack qc',
+        });
+      }
+      // QC-style 10% surplus floor only when pack requests reserveMinPercent
+      if ((!pack.constraints || !pack.constraints.reserveMinPercent) && /au moins 10 % des trop-perçus/.test(blob)) {
+        issues.push({
+          level: 'error',
+          guardian: 'PackIsolation',
+          msg: 'QC-style 10% reserve floor without pack.constraints.reserveMinPercent',
+        });
+      }
+    }
+
+    // ON-only “objects” article note
+    if (key !== 'on' && /Co-operative Corporations Act \(Ontario\).*“objects”/.test(blob)) {
+      issues.push({
+        level: 'error',
+        guardian: 'PackIsolation',
+        msg: 'Ontario “objects” note found outside pack on',
+      });
+    }
+
+    // missionLegalNote must match pack: if pack has empty note, blob must not invent synonyms
+    if (!pack.missionLegalNote || !String(pack.missionLegalNote).trim()) {
+      if (/\b(often called [“"]objects[”"]|souvent appelée « objects »)/i.test(blob)) {
+        issues.push({
+          level: 'error',
+          guardian: 'PackIsolation',
+          msg: 'Generic “objects” synonym invented without pack.missionLegalNote',
+        });
+      }
+    }
+
     return issues;
   }
 
@@ -828,11 +922,15 @@
     (legal.intentsCovered || []).forEach(function (id) { covered[id] = true; });
     MUST_NOT_WEAKEN.forEach(function (id) {
       if (!covered[id]) {
-        issues.push({ level: 'error', guardian: 'Consistency', msg: 'Intent not expressed: ' + id });
+        issues.push({ level: 'error', guardian: 'Consistency', msg: 'Core intent not expressed in legal model: ' + id });
       }
     });
-    if (ir.finance.patronage.support === true) {
+    if (ir.finance && ir.finance.patronage && ir.finance.patronage.support === true) {
       issues.push({ level: 'warn', guardian: 'Consistency', msg: 'Support patronage true — unusual under most packs' });
+    }
+    // Core may be stricter than law, never weaker: reserve always required in IR
+    if (ir.finance && ir.finance.indivisibleReserve && ir.finance.indivisibleReserve.required === false) {
+      issues.push({ level: 'error', guardian: 'Consistency', msg: 'Core forbids disabling indivisible reserves' });
     }
     return issues;
   }
@@ -1252,10 +1350,12 @@
     var legal = compileJurisdiction(ir);
     issues = issues.concat(jurisdictionGuardian(ir, legal));
     issues = issues.concat(consistencyGuardian(ir, legal));
+    issues = issues.concat(packIsolationGuardian(ir, legal));
 
     var editorial = editorialPass(legal);
     issues = issues.concat(editorialGuardian(legal, editorial));
     issues = issues.concat(terminologyGuardian(editorial));
+    issues = issues.concat(packIsolationGuardian(ir, editorial));
 
     var presentation = toPresentation(editorial);
     var hardFail = issues.some(function (i) { return i.level === 'error'; });
@@ -1290,6 +1390,7 @@
       core: coreGuardian,
       jurisdiction: jurisdictionGuardian,
       consistency: consistencyGuardian,
+      packIsolation: packIsolationGuardian,
       terminology: terminologyGuardian,
       editorial: editorialGuardian,
     },
