@@ -1961,3 +1961,174 @@ body.coop-os-app {
   border-bottom: 1px solid var(--border);
 }
 .wizard-mode .brand-text span { font-size: 11px; }
+
+/* ── Page translation control (from radios-etudiantes-qc / Radar) ── */
+.translate-control {
+  position: relative;
+  flex-shrink: 0;
+  overflow: visible;
+  z-index: auto;
+}
+.translate-toggle {
+  font-family: var(--font-sans);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 5px 10px 5px 8px;
+  min-height: 36px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-full);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  max-width: min(100%, 42vw);
+  transition: border-color var(--dur) var(--ease), color var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+.translate-toggle:hover,
+.translate-toggle[aria-expanded="true"] {
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
+  color: var(--accent);
+  background: var(--accent-softer);
+}
+.translate-toggle:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+.translate-toggle__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+.translate-toggle__label {
+  line-height: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.translate-toggle__chev {
+  flex-shrink: 0;
+  opacity: 0.7;
+  transition: transform 0.2s ease;
+}
+.translate-toggle[aria-expanded="true"] .translate-toggle__chev {
+  transform: rotate(180deg);
+}
+.translate-menu {
+  position: fixed;
+  z-index: 120;
+  box-sizing: border-box;
+  min-width: 240px;
+  width: max-content;
+  max-width: min(320px, calc(100% - 24px), calc(100dvw - 24px));
+  max-height: min(75vh, 560px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  top: 0;
+  left: 0;
+}
+.translate-menu[hidden] {
+  display: none !important;
+}
+.translate-menu__sep {
+  margin: 6px 4px 2px;
+  padding: 4px 6px 2px;
+  border-top: 1px solid var(--border);
+}
+.translate-menu__sep:first-child {
+  border-top: 0;
+  margin-top: 2px;
+}
+.translate-menu__sep-label {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.translate-menu__opt {
+  font-family: var(--font-sans);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  width: 100%;
+  margin: 0;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: var(--r-md);
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: background 120ms ease;
+}
+.translate-menu__opt:hover {
+  background: var(--surface-2);
+}
+.translate-menu__opt.is-active {
+  background: var(--accent-soft);
+}
+.translate-menu__opt.is-unavailable {
+  opacity: 0.55;
+  cursor: help;
+}
+.translate-menu__opt.is-unavailable:hover {
+  background: var(--surface-3);
+}
+.translate-menu__name {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.translate-menu__hint {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 500;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+[data-theme="dark"] .translate-menu {
+  box-shadow: 0 12px 36px -8px rgba(0, 0, 0, 0.55);
+}
+html[data-translate-busy="1"] .translate-toggle {
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+/* Classic typewriter handbook preview */
+.handbook-preview,
+pre.handbook-preview {
+  font-family: "IBM Plex Mono", ui-monospace, "Cascadia Mono", "Courier New", monospace;
+  font-size: 12px;
+  line-height: 1.45;
+  white-space: pre;
+  overflow: auto;
+  margin: 0;
+  padding: var(--s-4);
+  background: var(--surface-2);
+  color: var(--ink);
+  border-radius: var(--r-md);
+  max-height: min(70vh, 640px);
+}
+[data-theme="dark"] .handbook-preview {
+  background: #0e0c0a;
+  color: #e8e0d4;
+}

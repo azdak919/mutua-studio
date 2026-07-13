@@ -1,17 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Articles · Ontario | COOP-OS</title>
-    <link rel="stylesheet" href="assets/coop-os-ui.css">
-    <script src="assets/coop-os-ui.js" defer></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Co-op handbook · Ontario | COOP-OS</title>
+  <link rel="stylesheet" href="assets/coop-os-ui.css">
+  <script src="assets/coop-os-ui.js" defer></script>
+  <script src="assets/translate.js" defer></script>
+  <script src="assets/coop-generator.js" defer></script>
 </head>
 <body class="coop-os-app wizard-mode">
 <div class="app-shell">
   <header class="topnav" role="banner">
-    <a class="topnav__brand" href="../index.html">
+    <a class="topnav__brand notranslate" translate="no" href="../index.html">
       <div class="brand-mark" aria-hidden="true">C</div>
       <div class="brand-text">
         <strong>COOP-OS</strong>
@@ -19,8 +20,18 @@
       </div>
     </a>
     <div class="topnav__actions">
-      <a class="btn btn--ghost btn--sm" href="../index.html">← Jurisdictions</a>
-      <button type="button" class="btn btn--ghost btn--icon" data-theme-toggle aria-label="Toggle theme">
+      <a class="btn btn--ghost btn--sm" href="../index.html">← Home</a>
+      <div class="translate-control notranslate" id="translate-control" translate="no">
+        <button type="button" id="translate-toggle" class="translate-toggle" aria-haspopup="listbox" aria-expanded="false" aria-controls="translate-menu" data-mode="original" title="Langue d’affichage / Display language">
+          <span class="translate-toggle__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7 1.62-4.33L19.12 17h-3.24z"/></svg>
+          </span>
+          <span id="translate-label" class="translate-toggle__label">Language</span>
+          <svg class="translate-toggle__chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div id="translate-menu" class="translate-menu" role="listbox" aria-label="Langue" hidden></div>
+      </div>
+      <button type="button" class="btn btn--ghost btn--icon" data-theme-toggle aria-label="Thème">
         <span data-theme-icon>☾</span>
       </button>
     </div>
@@ -29,788 +40,208 @@
   <main class="app-main">
     <div class="wizard-toolbar">
       <div class="progress-meta">
-        <strong id="wizard-step-label">1 / 7</strong>
-        <span id="progress-text">1 / 7</span>
+        <strong id="wizard-step-label">Step 1 of 4</strong>
+        <span id="progress-text">1 / 4</span>
       </div>
       <div class="progress-track">
-        <div id="progress-bar" class="survey-progress" style="--progress: 14%"></div>
+        <div id="progress-bar" class="survey-progress" style="--progress: 25%"></div>
       </div>
     </div>
 
-<form id="survey-form" onsubmit="event.preventDefault(); generateCharter();">
-            <!-- Section 1: Identification -->
-            <div id="s1" class="section section-card wizard-step is-active-step">
-                <div class="section-head"><div class="step-index">1</div><h3>Identification</h3></div>
-
-                <div class="form-grid form-grid--2">
-                    <div>
-                        <label class="field-label">Type *</label>
-                        <select id="coop-type" required class="form-input select">
-                            <option value="solidarite">Solidarity co-operative</option>
-                            <option value="travailleurs">Worker co-operative</option>
-                            <option value="consommateurs">Consumer co-operative</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="field-label">Name *</label>
-                        <input type="text" id="coop-name" required class="form-input input" placeholder="Co-op name">
-                    </div>
-                    <div>
-                        <label class="field-label">City *</label>
-                        <div class="field-row">
-                            <input type="text" id="siege-ville" required class="form-input input" placeholder="City">
-                            <button type="button" onclick="lookupCity()" class="btn btn--secondary btn--sm shrink-0">Lookup</button>
-                        </div>
-                    </div>
-                    <div>
-                        <label class="field-label">Territory *</label>
-                        <input type="text" id="territoire" required class="form-input input" placeholder="Ex: Greater Toronto Area, or Province of Ontario">
-                    </div>
-                    <div>
-                        <label class="field-label">Main field of activity *</label>
-                        <input type="text" id="domaine" required class="form-input input" placeholder="Ex: Urban agriculture and food distribution">
-                    </div>
-                </div>
+    <form id="survey-form">
+      <div id="s1" class="section section-card wizard-step is-active-step">
+        <div class="section-head"><h3>Your project</h3></div>
+        <p class="text-sm text-muted" style="margin:0 0 var(--s-4)">Fill what you know. Bottom right: <strong>Continue</strong>.</p>
+        <div class="form-grid form-grid--2">
+          <div>
+            <label class="field-label">Co-op type *</label>
+            <select id="coop-type" required class="form-input select">
+              <option value="">— Choose one —</option>
+              <option value="travailleurs">Worker (members work in the co-op)</option>
+              <option value="consommateurs">Consumer (members use goods or services)</option>
+              <option value="solidarite">Multi-stakeholder (more than one member class)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">Co-op name *</label>
+            <input type="text" id="coop-name" required class="form-input input" placeholder="e.g. Lakeside Worker Co-op">
+          </div>
+          <div>
+            <label class="field-label">City of office *</label>
+            <div class="field-row">
+              <input type="text" id="siege-ville" required class="form-input input" placeholder="e.g. Thunder Bay, Brandon…">
+              <button type="button" onclick="lookupCity()" class="btn btn--secondary btn--sm shrink-0" title="Fix city name if needed">Fix name</button>
             </div>
-
-            <!-- Section 2: Mission & Object -->
-            <div id="s2" class="section section-card wizard-step">
-                <div class="section-head"><div class="step-index">2</div><h3>Mission</h3></div>
-
-                <div class="stack-5">
+          </div>
+          
                     <div>
-                        <label class="field-label">Mission *</label>
-                        <select id="mission-template" class="form-input select mb-2">
-                            <option value="">-- Choose a common, safe phrasing for Ontario --</option>
-                            <option value="standard_coop">Standard co-operative enterprise providing goods/services</option>
-                            <option value="worker_focus_on">Provide employment and economic opportunities to worker members</option>
-                            <option value="community_benefit_on">Improve access to services and build community benefit</option>
-                            <option value="custom">Write my own mission (custom)</option>
-                        </select>
-                        <textarea id="mission" rows="2" class="form-input textarea hidden" placeholder="Objet de la coopérative"></textarea>
+                        <label class="field-label">Region *</label>
+                        <input type="text" id="region-admin" class="form-input input" placeholder="e.g. Northern Ontario" list="region-hints">
+                        <datalist id="region-hints"><option value="Northern Ontario"><option value="Eastern Ontario"><option value="Southwestern Ontario"><option value="Central Ontario"><option value="Greater Toronto Area"><option value="Ottawa"></datalist>
                     </div>
-
-                    <div>
-                        <label class="field-label">Vision (optional)</label>
-                        <textarea id="vision" rows="2" class="form-input textarea" placeholder="…"></textarea>
-                    </div>
-
-                    <div>
-                        <label class="field-label">Services *</label>
-                        <select id="services-template" class="form-input select mb-2">
-                            <option value="">-- Choose a common field of activity --</option>
-                            <option value="Agriculture, food systems and local distribution">Agriculture, food systems and local distribution</option>
-                            <option value="Housing and property management">Housing and property management</option>
-                            <option value="Childcare, education and family services">Childcare, education and family services</option>
-                            <option value="Renewable energy and environmental services">Renewable energy and environmental services</option>
-                            <option value="custom">Other (specify below)</option>
-                        </select>
-                        <input type="text" id="services" class="form-input input" placeholder="Specify here if you chose Other">
-                    </div>
-                </div>
-            </div>
-
-            <!-- Section 3: Members -->
-            <div id="s3" class="section section-card wizard-step">
-                <div class="section-head"><div class="step-index">3</div><h3>Members</h3></div>
-
-                
-
-                <div class="stack-3">
-                    <div class="checkbox-card">
-                        <input type="checkbox" id="membres-utilisateurs" checked class="mt-1">
-                        <div class="flex-1">
-                            <label for="membres-utilisateurs" class="fw-600" style="cursor:pointer">User members</label>
-                        </div>
-                    </div>
-
-                    <div class="checkbox-card">
-                        <input type="checkbox" id="membres-travailleurs" checked class="mt-1">
-                        <div class="flex-1">
-                            <label for="membres-travailleurs" class="fw-600" style="cursor:pointer">Worker members</label>
-                        </div>
-                    </div>
-
-                    <div class="checkbox-card">
-                        <input type="checkbox" id="membres-soutien" checked class="mt-1">
-                        <div class="flex-1">
-                            <label for="membres-soutien" class="fw-600" style="cursor:pointer">Supporting members</label>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="form-grid form-grid--2 mt-6">
-                    <div>
-                        <label class="field-label">Min. shares</label>
-                        <input type="number" id="parts-sociales" value="1" min="1" class="form-input input">
-                    </div>
-                    <div>
-                        <label class="field-label">Worker trial (months)</label>
-                        <input type="number" id="essai-mois" value="6" class="form-input input">
-                    </div>
-                </div>
-            </div>
-
-            <!-- Section 4: Governance & COOP-OS Acceptance (simplified) -->
-            <div id="s4" class="section section-card wizard-step">
-                <div class="section-head"><div class="step-index">4</div><h3>Governance</h3></div>
-
-                <div class="form-grid form-grid--2">
-                    <div>
-                        <label class="field-label">Directors *</label>
-                        <select id="nb-admin" class="form-input select">
-                            <option value="3">3 (minimum common)</option>
-                            <option value="5" selected>5 (recommended)</option>
-                            <option value="7">7</option>
-                            <option value="9">9</option>
-                            <option value="custom">Other (specify)</option>
-                        </select>
-                        <input type="number" id="nb-admin-custom" min="3" class="form-input input mt-2 hidden" placeholder="Custom number">
-                    </div>
-                    <div>
-                        <label class="field-label">Term of office for directors (years) *</label>
-                        <select id="mandat-annees" class="form-input select">
-                            <option value="1">1 year</option>
-                            <option value="2">2 years</option>
-                            <option value="3" selected>3 years (common maximum)</option>
-                            <option value="custom">Other (specify)</option>
-                        </select>
-                        <input type="number" id="mandat-custom" min="1" max="3" class="form-input input mt-2 hidden" placeholder="Custom term">
-                    </div>
-                </div>
-
-                <label class="checkbox-card mt-4">
-                        <input type="checkbox" id="accept-coopos" checked class="mt-1">
-                        <div class="flex-1"><span class="fw-600">COOP-OS annexes</span></div>
-                    </label>
-            </div>
-
-            <!-- Section 5: Language & Compliance -->
-            <div id="s5" class="section section-card wizard-step">
-                <div class="section-head"><div class="step-index">5</div><h3>Language &amp; Compliance (Ontario)</h3></div>
-
-                <div>
-                    <label class="field-label">Document language *</label>
-                    <select id="langue" required class="form-input select">
-                        <option value="english">English (primary under Ontario law)</option>
-                        <option value="bilingual">Bilingual (English + French where required by the French Language Services Act)</option>
-                    </select>
-                </div>
-
-                <div class="mt-4">
-                    <label class="flex items-start gap-2 text-sm">
-                        <input type="checkbox" id="conformite-langue" checked class="mt-1">
-                        <span>Language compliance acknowledged.</span>
-                    </label>
-                </div>
-            </div>
-
-            <!-- Section 6: Basic finances & commitments (optional but recommended) -->
-            <div id="s6" class="section section-card wizard-step">
-                <div class="section-head"><div class="step-index">6</div><h3>Finances</h3></div>
-                <div class="form-grid form-grid--2">
-                    <div>
-                        <label class="field-label">Fiscal year end</label>
-                        <input type="text" id="exercice-fin" value="31 December" class="form-input input" placeholder="31 December">
-                    </div>
-                    <div>
-                        <label class="field-label">Share value ($)</label>
-                        <input type="text" id="valeur-part" value="10" class="form-input input" placeholder="10">
-                    </div>
-                </div>
-                <div class="mt-6">
-                    <label class="field-label">Commitments (optional)</label>
-                    <textarea id="engagements" rows="2" class="form-input textarea" placeholder="Optionnel / Optional"></textarea>
-                </div>
-            </div>
-
-            <!-- Section 7: Review & Generation -->
-            <div id="s7" class="section section-card wizard-step">
-                <div class="section-head"><div class="step-index">7</div><h3>Generate</h3></div>
-                <p class="callout callout--warning" style="margin:0 0 var(--s-4)">Auto-generated draft — have a lawyer review before filing.</p>
-                <div class="generator-sticky-actions">
-                    <button type="button" onclick="previewDocument()" 
-                            class="btn btn--secondary">
-                        Preview
-                    </button>
-                    <button type="submit" 
-                            class="btn btn--primary btn--lg">
-                        <span>Download .odt</span>
-                    </button>
-                </div>
-            </div>
-        </form>
-
-<div id="preview-modal" onclick="if (event.target.id === 'preview-modal') closePreview()" class="modal-backdrop hidden">
-            <div onclick="event.stopImmediatePropagation()" class="modal">
-                <div class="modal__head">
-                    <div>
-                        <h3 class="h4">Preview</h3>
-                        <p class="meta">Based on your responses + Ontario module + COOP-OS Core</p>
-                    </div>
-                    <button onclick="closePreview()" class="btn btn--ghost btn--icon">&times;</button>
-                </div>
-                <div id="preview-content" class="modal__body doc-preview"></div>
-                <div class="modal__foot">
-                    <button onclick="closePreview()" class="btn btn--ghost">Close</button>
-                    <button onclick="generateCharter(); closePreview()" class="btn btn--primary">Download .odt</button>
-                </div>
-            </div>
+          <div style="grid-column:1/-1">
+            <label class="field-label">What kind of work? *</label>
+            <select id="secteur-scian" required class="form-input select">
+                        <option value="">— Closest match —</option>
+                        <option value="11|Agriculture, forestry, fishing">Agriculture, forestry, fishing</option>
+                        <option value="311|Food & beverage manufacturing">Food & beverage manufacturing</option>
+                        <option value="23|Construction">Construction</option>
+                        <option value="44|Retail trade">Retail trade</option>
+                        <option value="48|Transportation & warehousing">Transportation & warehousing</option>
+                        <option value="51|Information & culture">Information & culture</option>
+                        <option value="52|Finance & insurance">Finance & insurance</option>
+                        <option value="53|Real estate">Real estate</option>
+                        <option value="54|Professional services">Professional services</option>
+                        <option value="61|Educational services">Educational services</option>
+                        <option value="62|Health care & social assistance">Health care & social assistance</option>
+                        <option value="71|Arts, entertainment, recreation">Arts, entertainment, recreation</option>
+                        <option value="72|Accommodation & food services">Accommodation & food services</option>
+                        <option value="81|Other services">Other services</option>
+                        <option value="other|Other / multi-sector">Other / multi-sector</option>
+            </select>
+          </div>
+          <div style="grid-column:1/-1">
+            <label class="field-label">In one line: what do you do? *</label>
+            <input type="text" id="domaine" required class="form-input input" placeholder="e.g. vegetable farming and local sales">
+          </div>
+          <div style="grid-column:1/-1">
+            <label class="field-label">Expected size</label>
+            <select id="taille-prevue" class="form-input select">
+                            <option value="startup">Just starting (1–4 people)</option>
+                            <option value="micro" selected>Small team (5–19)</option>
+                            <option value="petite">Growing (20–49)</option>
+                            <option value="moyenne">Established (50–99)</option>
+                            <option value="grande">100+ people</option>
+            </select>
+          </div>
         </div>
+      </div>
+
+      <div id="s2" class="section section-card wizard-step">
+        <div class="section-head"><h3>Members</h3></div>
+        <p class="text-sm text-muted" style="margin:0 0 var(--s-4)" id="membres-hint">Who belongs. Boxes follow the type you chose.</p>
+        <div class="stack-3">
+          <label class="checkbox-card">
+            <input type="checkbox" id="membres-utilisateurs" class="mt-1">
+            <div class="flex-1"><span class="fw-600">User members</span>
+            <p class="text-sm text-muted" style="margin:2px 0 0">They use the goods or services.</p></div>
+          </label>
+          <label class="checkbox-card">
+            <input type="checkbox" id="membres-travailleurs" class="mt-1" checked>
+            <div class="flex-1"><span class="fw-600">Worker members</span>
+            <p class="text-sm text-muted" style="margin:2px 0 0">They work in the co-op.</p></div>
+          </label>
+          <label class="checkbox-card">
+            <input type="checkbox" id="membres-soutien" class="mt-1">
+            <div class="flex-1"><span class="fw-600">Supporting members</span>
+            <p class="text-sm text-muted" style="margin:2px 0 0">They support the project (often no patronage return).</p></div>
+          </label>
+        </div>
+        <div class="form-grid form-grid--2 mt-4">
+          <div>
+            <label class="field-label">Number of shares</label>
+            <input type="number" id="parts-sociales" value="1" min="1" class="form-input input">
+          </div>
+          <div>
+            <label class="field-label">Share value ($)</label>
+            <input type="text" id="valeur-part" value="10" class="form-input input">
+          </div>
+          <div>
+            <label class="field-label">Trial months (workers)</label>
+            <input type="number" id="essai-mois" value="6" min="0" class="form-input input">
+          </div>
+        </div>
+      </div>
+
+      <div id="s3" class="section section-card wizard-step">
+        <div class="section-head"><h3>Organization</h3></div>
+        <div class="form-grid form-grid--2">
+          <div>
+            <label class="field-label">Directors</label>
+            <select id="nb-admin" class="form-input select">
+              <option value="3">3</option>
+              <option value="5" selected>5</option>
+              <option value="7">7</option>
+              <option value="9">9</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">Term length</label>
+            <select id="mandat-annees" class="form-input select">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3" selected>3</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">Fiscal year end</label>
+            <select id="exercice-fin" class="form-input select">
+                            <option value="December 31" selected>December 31</option>
+                            <option value="March 31">March 31</option>
+                            <option value="June 30">June 30</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">Document language</label>
+            <select id="langue" required class="form-input select">
+                            <option value="english" selected>English</option>
+                            <option value="bilingual">Bilingual</option>
+            </select>
+          </div>
+        </div>
+        <label class="checkbox-card mt-4">
+          <input type="checkbox" id="accept-coopos" checked class="mt-1">
+          <div class="flex-1"><span class="fw-600">Include the how-we-work guide (recommended)</span>
+          <p class="text-sm text-muted" style="margin:2px 0 0">Simple day-to-day rules — no jargon.</p></div>
+        </label>
+        
+        <label class="checkbox-card mt-2">
+          <input type="checkbox" id="analytics-optin" checked class="mt-1">
+          <div class="flex-1"><span class="fw-600">Remember my project type anonymously on this device</span>
+          <p class="text-sm text-muted" style="margin:2px 0 0">No co-op name. Nothing is uploaded.</p></div>
+        </label>
+      </div>
+
+      <div id="s4" class="section section-card wizard-step">
+        <div class="section-head"><h3>Almost done</h3></div>
+        <p class="text-sm text-muted" style="margin:0 0 var(--s-4)">
+          You can <strong>preview</strong>, then <strong>download the handbook</strong>.
+          The file lands in your <strong>Downloads</strong> folder.
+        </p>
+        <p class="callout callout--warning" style="margin:0 0 var(--s-4)">
+          This is a helpful draft. Before filing with the government, have someone who knows co-op law read it.
+        </p>
+        <div class="generator-sticky-actions">
+          <button type="button" onclick="previewDocument()" class="btn btn--secondary">Preview</button>
+          <button type="submit" class="btn btn--primary btn--lg">Download the handbook</button>
+        </div>
+      </div>
+    </form>
+
+    <div id="preview-modal" class="modal-backdrop hidden" hidden onclick="if(event.target===this)closePreview()">
+      <div class="modal" onclick="event.stopPropagation()">
+        <div class="modal__head">
+          <h3 class="h4">Handbook preview</h3>
+          <button type="button" class="btn btn--ghost btn--icon" onclick="closePreview()" aria-label="Close">×</button>
+        </div>
+        <div id="preview-content" class="modal__body doc-preview"></div>
+        <div class="modal__foot">
+          <button type="button" class="btn btn--ghost" onclick="closePreview()">Close</button>
+          <button type="button" class="btn btn--primary" onclick="generateCharter();closePreview()">Download</button>
+        </div>
+      </div>
+    </div>
   </main>
 
-  <div class="wizard-nav" role="navigation" aria-label="Steps">
+  <div class="wizard-nav">
     <button type="button" class="btn btn--ghost" id="wizard-prev">Back</button>
-    <button type="button" class="btn btn--primary" id="wizard-next">Continue</button>
+    <button type="button" class="btn btn--primary" id="wizard-next">Continue →</button>
   </div>
 </div>
-
 <script>
-        function initTailwind() {
-            const style = document.createElement('style');
-            style.innerHTML = `
-                .form-input { font-size: 0.95rem; }
-            `;
-            document.head.appendChild(style);
-        }
-
-        function updateProgress() {
-            const form = document.getElementById('survey-form');
-            const inputs = form.querySelectorAll('input[required], select[required], textarea[required]');
-            let filled = 0;
-            inputs.forEach(input => {
-                if (input.type === 'checkbox') {
-                    if (input.checked) filled++;
-                } else if (input.value && input.value.trim() !== '') {
-                    filled++;
-                }
-            });
-
-            const total = inputs.length;
-            const percent = Math.round((filled / total) * 100);
-            
-            // progress owned by wizard steps
-            void percent; void filled; void total;
-        }
-
-        function attachProgressListeners() {
-            const form = document.getElementById('survey-form');
-            form.addEventListener('input', updateProgress);
-            form.addEventListener('change', updateProgress);
-            
-            setTimeout(updateProgress, 300);
-        }
-
-        // Simple city lookup using free OpenStreetMap Nominatim (client-side, works for Ontario cities)
-        async function lookupCity() {
-            const cityInput = document.getElementById('siege-ville');
-            let q = cityInput.value.trim();
-            if (!q) {
-                q = prompt('Enter an Ontario city or municipality name:');
-                if (!q) return;
-                cityInput.value = q;
-            }
-            try {
-                const url = `https://nominatim.openstreetmap.org/search?format=json&countrycodes=ca&limit=5&q=${encodeURIComponent(q + ', Ontario')}`;
-                const res = await fetch(url, { headers: { 'User-Agent': 'COOP-OS-Generator/1.0 (charter tool)' } });
-                const results = await res.json();
-                if (results && results.length > 0) {
-                    const best = results.find(r => (r.display_name || '').toLowerCase().includes('ontario')) || results[0];
-                    const name = best.name || (best.display_name || '').split(',')[0];
-                    cityInput.value = name.trim();
-                    const terr = document.getElementById('territoire');
-                    if (terr && !terr.value.trim()) {
-                        terr.value = `Region of ${name}`;
-                    }
-                } else {
-                    if(window.CoopUI) CoopUI.toast('No results found. Please correct the city name manually.', 'warning'); else alert('No results found. Please correct the city name manually.');
-                }
-            } catch (err) {
-                console.warn('OSM lookup failed (possible network/CORS):', err);
-                if(window.CoopUI) CoopUI.toast('Search temporarily unavailable. Enter the city manually.', 'warning'); else alert('Search temporarily unavailable. Please enter the city name manually (e.g. Toronto, Ottawa).');
-            }
-        }
-
-        function collectData() {
-            return {
-                coopName: document.getElementById('coop-name').value.trim() || '[CO-OPERATIVE NAME]',
-                coopType: document.getElementById('coop-type').value || 'solidarite',
-                siege: (document.getElementById('siege-ville').value.trim() || '[City]') + ', Ontario',
-                territoire: document.getElementById('territoire').value.trim() || '[Territory]',
-                domaine: document.getElementById('domaine').value.trim() || '[FIELD OF ACTIVITY]',
-                mission: document.getElementById('mission').value.trim() || 'To carry on a co-operative enterprise providing goods and services aligned with COOP-OS principles.',
-                vision: document.getElementById('vision').value.trim() || '',
-                services: document.getElementById('services').value.trim() || 'goods and services',
-                acceptCoopOS: document.getElementById('accept-coopos').checked,
-                membresUtilisateurs: document.getElementById('membres-utilisateurs').checked,
-                membresTravailleurs: document.getElementById('membres-travailleurs').checked,
-                membresSoutien: document.getElementById('membres-soutien').checked,
-                partsSociales: document.getElementById('parts-sociales').value || '1',
-                essaiMois: document.getElementById('essai-mois').value || '',
-                nbAdmin: document.getElementById('nb-admin').value || '5',
-                mandatAnnees: document.getElementById('mandat-annees').value || '3',
-                langue: document.getElementById('langue').value,
-                conformiteLangue: document.getElementById('conformite-langue').checked,
-                exerciceFin: document.getElementById('exercice-fin').value.trim() || '31 December',
-                valeurPart: document.getElementById('valeur-part').value.trim() || '10',
-                engagements: document.getElementById('engagements').value.trim() || '',
-            };
-        }
-
-        function buildDocumentText(data) {
-            const today = new Date().toLocaleDateString('en-CA');
-            
-            let membres = [];
-            if (data.membresUtilisateurs) membres.push('User members');
-            if (data.membresTravailleurs) membres.push('Worker members');
-            if (data.membresSoutien) membres.push('Supporting members');
-
-            const membresText = membres.join(', ') || 'User and worker members';
-
-            let typeLabel = '';
-            if (data.coopType === 'solidarite') typeLabel = 'Solidarity';
-            else if (data.coopType === 'travailleurs') typeLabel = 'Worker';
-            else if (data.coopType === 'consommateurs') typeLabel = 'Consumer';
-
-            const mandatLabel = `${data.mandatAnnees} year${parseInt(data.mandatAnnees || '1', 10) > 1 ? 's' : ''}`;
-            const essaiLabel = data.essaiMois ? `A probation period of ${data.essaiMois} months applies to worker members.` : '';
-
-            let coreIntegration = '';
-            if (data.acceptCoopOS) {
-                coreIntegration = `The co-operative accepts and integrates the Fundamental Principles and Constitutional Charter of the COOP-OS framework (terms and conditions acknowledged by the member). The full text is reproduced in the annexes.`;
-            }
-
-            const visionSection = data.vision ? `
-## Vision
-
-${data.vision}
-
-${data.engagements ? `The co-operative commits in particular to: ${data.engagements}` : ''}
-` : '';
-
-            const definitions = `
-## Definitions
-
-In these articles, unless the context otherwise requires:
-- “Co-operative” : the ${typeLabel ? typeLabel + ' ' : ''}Co-operative ${data.coopName} Inc.
-- “Act” : the Co-operative Corporations Act (R.S.O. 1990, c. C.35) and amendments.
-- “Member” : any person or corporation admitted as a member according to the categories in Article 5.
-- “Board” : the board of directors of the co-operative.
-- “Meeting” : the general meeting of the members (annual or special).
-- “COOP-OS” : the Cooperative Operating System, the governance operational framework adopted by the co-operative.
-- “Indivisible reserves” : the general reserve that is permanently locked and may not be distributed to individual members, in accordance with COOP-OS economic accountability.
-`;
-
-            const fundamentalPrinciples = `
-## Fundamental Principles of COOP-OS
-
-### 1. Mission
-The co-operative exists to fulfill a single, clearly defined purpose:
-
-> ${data.mission}
-
-All resources, activities, and decisions must serve this mission. The mission is the organizing principle of the entire system — not tradition, not internal politics, not external pressure.
-
-Activities that do not contribute to the mission should be identified and reconsidered through the governance process.
-
-### 2. Evidence-Based Decision-Making
-The organization commits to grounding its decisions in structured reasoning and verifiable evidence:
-
-1. **Analyze** — Break problems down to their fundamental components. Identify what is known, what is assumed, and what is unknown.
-2. **Build from evidence** — Design solutions based on facts, data, and tested principles rather than convention alone.
-3. **Evaluate continuously** — Any rule, process, or structure that cannot demonstrate a positive contribution to the mission is subject to review and revision.
-
-This does not mean that experience, context, or qualitative input are dismissed. It means that all inputs — quantitative and qualitative — must be examined critically and weighed on their merits.
-
-### 3. Institutional Neutrality
-To preserve cohesion and protect the organization's mission focus, the co-operative maintains institutional neutrality:
-
-- **External matters** — The organization does not take official positions, allocate resources, or lend its name to political, social, or religious causes outside the scope of its defined mission.
-- **Internal environment** — Official channels and governance spaces are reserved for mission-related activity. This is not a restriction on individual belief or expression — it is a boundary on organizational scope.
-- **Structural safeguard** — Neutrality serves as a safeguard against the gradual redirection of the organization's purpose by internal factions or external influence.
-
-### 4. Rational Governance
-Governance within the system is guided by reason, accountability, and institutional discipline:
-
-- **Primacy of reasoned deliberation** — Decisions are reached through structured analysis and collective reasoning. Arguments are evaluated on the strength of their evidence and logic, regardless of who presents them.
-- **Competence-based authority** — Responsibility and decision-making power are assigned based on demonstrated capability and alignment with the mission, not on seniority, status, or tenure alone.
-- **Scope discipline** — The organization focuses its energy on what it can directly control: the quality of its operations, the integrity of its governance, and the fulfillment of its mission.
-
-### 5. Deliberative Process
-The organization commits to making decisions from a position of clarity, not urgency:
-
-- **Cooling-off protocol** — No major strategic decision or contested motion may be finalized fewer than 72 hours after it is formally proposed. This mandatory reflection period ensures that decisions are not driven by pressure, fatigue, or reactive impulse.
-- **Role as function** — Positions within the organization are instruments of the system, not personal entitlements. Holding a role is an act of service and accountability, not a source of individual power.
-- **Verification over assumption** — When intuition or belief conflicts with observable evidence, the evidence takes precedence. Assumptions must be tested before they inform policy.
-
-### 6. Economic Accountability
-Long-term structural integrity is maintained through meaningful economic ties between members and the organization:
-
-- **Indivisible reserves** — A defined portion of the co-operative's surplus must be allocated to reserves that are permanently locked and cannot be distributed to individual members. This protects the organization against short-term extraction, hostile takeover, or demutualization.
-- **Proportional responsibility** — Members and officers with greater decision-making authority must bear correspondingly greater economic responsibility. Authority and risk must be aligned.
-`;
-
-            const constitutionalCharter = `
-## Constitutional Charter of COOP-OS
-
-### 1. Nature of the Agreement
-This Charter constitutes a binding agreement between the organization and its members. By joining, every member accepts the Cooperative OS as the governing framework of the entity and commits to operating within its principles and processes.
-
-### 2. Supremacy of the Core
-In any conflict between individual preference, external pressure, or prevailing trends and the foundational principles defined in the Fundamental Principles, the Core Principles prevail.
-
-No decision, motion, or initiative may override the Core unless it follows the amendment process defined in Section 4.
-
-### 3. Member Code of Conduct
-To maintain the integrity of governance and operations, members commit to:
-
-- **Intellectual honesty** — Acknowledging error when presented with credible contrary evidence. Positions must be revisable in the face of better information.
-- **Communication discipline** — Official channels and governance spaces are reserved for mission-related activity. Members are expected to keep organizational communications focused, relevant, and constructive.
-- **Deliberative conduct** — Respecting the 72-hour cooling-off period on major decisions. Urgency-based lobbying, pressure campaigns, and personal attacks are incompatible with this Charter.
-
-### 4. Mission Integrity Safeguards
-To protect the organization against gradual scope expansion or redirection of its founding purpose:
-
-- **Scope amendment threshold** — Any proposal to modify, broaden, or redefine the organization's mission (Core, Section 1) requires unanimous consent of all Domain Maintainers and a mandatory 30-day deliberation period. This threshold is intentionally high to ensure that mission changes reflect genuine, considered consensus rather than temporary momentum.
-- **Neutrality enforcement** — Persistent use of the organization's resources, channels, or authority for advocacy outside the defined mission scope constitutes a breach of institutional neutrality and is grounds for revocation of membership through the process defined in the Governance Framework.
-
-### 5. Economic Commitment
-Members acknowledge that:
-
-- The organization's **indivisible reserves** are a permanent collective asset dedicated to the mission. They may not be distributed to individual members under any circumstance.
-- Any motion to demutualize, liquidate for private distribution, or otherwise redirect these reserves for individual gain is **null and void** from inception (*ab initio*).
-
-### 6. Authority and Contestation
-Members accept that:
-
-- Authority within the organization is not an entitlement of membership. It is a function of verified contribution, assigned through the progression process defined in the Governance Framework.
-- Disagreement with a decision reached through the established decision process must be expressed through a formal RFC. The governance process is the sole legitimate channel for contesting organizational decisions.
-
-*By joining the organization, the member acknowledges having read and accepted this Charter, the Fundamental Principles, and the COSL-1.0.*
-`;
-
-            return `# Articles of Incorporation — ${typeLabel ? typeLabel + ' ' : ''}Co-operative ${data.coopName}
-
-**Date of generation:** ${today}
-**Reference framework:** COOP-OS (version 1.0-draft) + Co-operative Corporations Act (R.S.O. 1990, c. C.35)
-**Note:** Template aligned with STATUTS_TYPE.md and by-laws template for Ontario. Structure includes definitions and vision for usability while remaining aligned with Ontario law and the COOP-OS framework. Generated client-side.
-
----
-
-## PART I — GENERAL PROVISIONS
-
-${definitions}
-
----
-
-## Article 1 — Name
-
-The co-operative is incorporated under the name of:
-
-**${data.coopName} Co-operative Inc.**
-
-The name complies with the requirements of the Act.
-
----
-
-## Article 2 — Registered Office
-
-The registered office of the co-operative is located in:
-
-**${data.siege}**
-
-*(Ref.: s. 4, 12)*
-
----
-
-## Article 3 — Object
-
-The co-operative has as its object:
-
-To carry on a co-operative enterprise for the purpose of providing **${data.services}** to its members in the field of **${data.domaine}**, while bringing together persons or corporations having an economic, social or cultural interest in achieving the present object, in accordance with co-operative principles and the COOP-OS framework.
-
-${coreIntegration ? '\n' + coreIntegration : ''}
-
-*(Ref.: s. 4 — Formulation aligned with COOP-OS Core, Section 1 Mission)*
-
----
-
-## Article 4 — Territory
-
-The operations of the co-operative are carried on in:
-
-**${data.territoire}**
-
-*(Ref.: s. 12)*
-
----
-
-${visionSection ? `## Vision\n\n${data.vision}\n\n${data.engagements ? `Associated commitments: ${data.engagements}\n\n` : ''}---\n\n` : ''}
-
-## PART II — MEMBERS
-
-## Article 5 — Categories of members
-
-The co-operative groups the following categories of members:
-
-${data.membresUtilisateurs ? `### 5.1 User members\nPersons or corporations that use the services offered by the co-operative.\n` : ''}
-${data.membresTravailleurs ? `### 5.2 Worker members\nNatural persons working within the co-operative.\n` : ''}
-${data.membresSoutien ? `### 5.3 Supporting members\nAny other person or corporation that has an economic, social or cultural interest in achieving the object of the co-operative.\n` : ''}
-
-*(Ref.: s. 1, 25)*
-
----
-
-## Article 6 — Conditions of admission
-
-To be admitted as a member, any person or corporation must:
-1. satisfy the eligibility conditions of their category;
-2. submit an application for admission to the board of directors;
-3. subscribe and pay the number of **${data.partsSociales}** qualifying share(s) (indicative unit value: ${data.valeurPart} $);
-4. accept the terms of the COOP-OS Constitutional Charter.
-
-${essaiLabel}
-
-*(Ref.: s. 25, 51 + COOP-OS Core)*
-
----
-
-## PART III — GOVERNANCE AND CAPITAL
-
-## Article 7 — Board of Directors
-
-The board of directors is composed of **${data.nbAdmin}** directors elected for a term of **${mandatLabel}**.
-
-The directors exercise their authority in accordance with COOP-OS (Lead Maintainer / Domain Maintainers) and the provisions of the Act (s. 74+). The composition reflects the diversity of member categories.
-
----
-
-## Article 8 — Qualifying shares and economic responsibility
-
-Each member subscribes and pays the minimum number of qualifying shares set by this article or the by-laws.
-
-Indicative value of one share: **${data.valeurPart} $**.
-
-Detailed terms (staggered payment, preferred shares, proportional responsibility for Maintainer roles) are set out in the by-laws.
-
-*(Ref.: s. 25 + COOP-OS economic accountability principle)*
-
----
-
-## Article 9 — Final provisions and COOP-OS integration
-
-These articles are supplemented by the by-laws of the co-operative.
-
-The co-operative adopts the Cooperative Operating System (COOP-OS) as its operational governance framework, in compliance with the Act and these articles.
-
-${data.acceptCoopOS ? `The co-operative has acknowledged and accepted the terms and conditions of the COOP-OS framework. The Fundamental Principles and Constitutional Charter are integrated in the annexes below and form part of the articles for adoption by the members.
-
-### Annex A — Fundamental Principles of COOP-OS
-
-${fundamentalPrinciples}
-
-### Annex B — Constitutional Charter of COOP-OS
-
-${constitutionalCharter}` : 'The COOP-OS framework was not explicitly accepted in the survey. Governance rules are referenced to the by-laws.'}
-
-Any amendment to these articles must respect the COOP-OS amendment process in addition to the legal requirements of the Act.
-
-## Language & Linguistic Compliance
-
-Primary language of documents and communications: **${data.langue}**
-
-${data.langue === 'bilingual' ? `
-**Bilingual provision (as selected in the survey):** The co-operative will operate bilingually. Key governance documents, including these articles, the by-laws, member communications, and the COOP-OS annexes, will be made available in both English and French (or the applicable second language per the French Language Services Act in designated areas). The COOP-OS core (Fundamental Principles and Constitutional Charter) is embedded above in English (primary); a French version of the core principles and charter will be provided alongside for full bilingual compliance and accessibility to all members.
-` : 'The co-operative operates primarily in English, with French services provided where required by law or policy.'}
-
-## Hierarchy of Norms (Ontario-specific)
-
-1. **Co-operative Corporations Act (RSO 1990, c C.35)** — Always prevails.
-2. **Articles of incorporation** — Prevails over by-laws and COOP-OS.
-3. **By-laws** — Prevails over COOP-OS alone.
-4. **COOP-OS (CORE, Governance, Operations)** — May be stricter than law, never less.
-
-COOP-OS can never be invoked to bypass a legal obligation. It may be more demanding than the law (e.g., unanimity vs. 2/3), never less.
-
----
-
-*This document was automatically generated from the COOP-OS framework (based on the Ontario module STATUTS_TYPE.md / by-laws template and the 00_CORE documents). It is a model and must be validated by a lawyer specializing in co-operative law before filing with the appropriate authority in Ontario. Top-down hierarchy (Act > Articles > By-laws > COOP-OS) specific to Ontario is embedded and respected. No references or mixing with other Canadian jurisdictions (QC, MB, BC, federal Canada Cooperatives Act) are present.*
-
-**Generated version:** ${today}
-**Co-operative type:** ${data.coopType || 'solidarite'}
-`;
-        }
-
-        function previewDocument() {
-            const data = collectData();
-            const text = buildDocumentText(data);
-            
-            const modal = document.getElementById('preview-modal');
-            const content = document.getElementById('preview-content');
-            
-            let html = text
-                .replace(/^# (.*$)/gm, '<h1 class="text-2xl font-semibold mb-4">$1</h1>')
-                .replace(/^## (.*$)/gm, '<h2 class="text-xl font-semibold mt-6 mb-2">$1</h2>')
-                .replace(/^### (.*$)/gm, '<h3 class="font-medium mt-4 mb-1">$1</h3>')
-                .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-                .replace(/\n/g, '<br>');
-            
-            content.innerHTML = `<div class="doc-preview">${html}</div>`;
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closePreview() {
-            const modal = document.getElementById('preview-modal');
-            modal.classList.remove('flex');
-            modal.classList.add('hidden');
-        }
-
-        async function generateCharter() {
-            const data = collectData();
-            const documentText = buildDocumentText(data);
-
-            if (!window.JSZip) {
-                if(window.CoopUI) CoopUI.softAlert("JSZip could not be loaded. Please refresh the page."); else alert("JSZip could not be loaded. Please refresh the page.");
-                return;
-            }
-
-            const zip = new JSZip();
-
-            zip.file("mimetype", "application/vnd.oasis.opendocument.text");
-
-            zip.file("META-INF/manifest.xml", `<?xml version="1.0" encoding="UTF-8"?>
-<manifest:manifest xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0" manifest:version="1.2">
- <manifest:file-entry manifest:media-type="application/vnd.oasis.opendocument.text" manifest:full-path="/"/>
- <manifest:file-entry manifest:media-type="text/xml" manifest:full-path="content.xml"/>
- <manifest:file-entry manifest:media-type="text/xml" manifest:full-path="styles.xml"/>
- <manifest:file-entry manifest:media-type="text/xml" manifest:full-path="meta.xml"/>
-</manifest:manifest>`);
-
-            zip.file("meta.xml", `<?xml version="1.0" encoding="UTF-8"?>
-<office:document-meta xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:meta="urn:oasis:names:tc:opendocument:xmlns:meta:1.0" office:version="1.2">
-  <office:meta>
-    <meta:generator>COOP-OS Ontario Charter Generator (open source)</meta:generator>
-    <meta:title>Articles of Incorporation - ${data.coopName}</meta:title>
-    <meta:creation-date>${new Date().toISOString()}</meta:creation-date>
-  </office:meta>
-</office:document-meta>`);
-
-            zip.file("styles.xml", `<?xml version="1.0" encoding="UTF-8"?>
-<office:document-styles xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" office:version="1.2">
-  <office:styles>
-    <style:style style:name="Standard" style:family="paragraph"/>
-    <style:style style:name="Heading" style:family="paragraph" style:parent-style-name="Standard">
-      <style:text-properties style:font-size-asian="14pt" style:font-weight="bold"/>
-    </style:style>
-  </office:styles>
-</office:document-styles>`);
-
-            const contentXml = `<?xml version="1.0" encoding="UTF-8"?>
-<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" office:version="1.2">
-  <office:body>
-    <office:text>
-      ${documentText.split('\n').map(line => {
-        if (line.startsWith('# ')) {
-          return `<text:h text:outline-level="1">${line.substring(2)}</text:h>`;
-        } else if (line.startsWith('## ')) {
-          return `<text:h text:outline-level="2">${line.substring(3)}</text:h>`;
-        } else if (line.startsWith('### ')) {
-          return `<text:h text:outline-level="3">${line.substring(4)}</text:h>`;
-        } else if (line.trim() === '---') {
-          return '';
-        } else if (line.trim().startsWith('- ') || line.trim().startsWith('• ')) {
-          const clean = line.trim().replace(/^[-•]\s*/, '').replace(/\*\*(.+?)\*\*/g, '<text:span text:style-name="Strong">$1</text:span>');
-          return `<text:p>• ${clean}</text:p>`;
-        } else if (line.trim()) {
-          return `<text:p>${line.replace(/\*\*(.+?)\*\*/g, '<text:span text:style-name="Strong">$1</text:span>')}</text:p>`;
-        }
-        return '<text:p/>';
-      }).join('\n')}
-    </office:text>
-  </office:body>
-</office:document-content>`;
-
-            zip.file("content.xml", contentXml);
-
-            try {
-                const blob = await zip.generateAsync({ type: "blob" });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = `articles-${data.coopName.toLowerCase().replace(/\s+/g, '-')}.odt`;
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                URL.revokeObjectURL(url);
-
-                if(window.CoopUI) CoopUI.toast("File .odt generated successfully! Open it with LibreOffice or OnlyOffice to format it.", "success"); else alert("File .odt generated successfully! Open it with LibreOffice or OnlyOffice to format it.");
-            } catch (err) {
-                if(window.CoopUI) CoopUI.toast("Error generating ODT: " + err.message, "error"); else alert("Error generating ODT file: " + err.message);
-                console.error(err);
-            }
-        }
-
-        
-        
-        function init() {
-            // One-step wizard — never show the full form at once
-            if (window.CoopUI && CoopUI.initWizard) CoopUI.initWizard();
-            else document.querySelectorAll('.wizard-step').forEach((el, i) => {
-              el.classList.toggle('is-active-step', i === 0);
-              el.style.display = i === 0 ? 'block' : 'none';
-            });
-            initTailwind();
-            attachProgressListeners();
-            setupFriendlyFormControls();
-            loadAndApplyFormOptions();
-
-            // No aggressive pre-fills. Gray placeholders + guided selects from form_options.json.
-            console.log('%c[COOP-OS Ontario Generator] User-friendly guided form ready.', 'color:#8b6f4e');
-        }
-
-        // Stub for dynamic options loading (QC version has full impl; shared in future refactor)
-        async function loadAndApplyFormOptions() {
-            try {
-                const res = await fetch('REF/form_options.json');
-                if (res.ok) {
-                    const opts = await res.json();
-                    console.log('%c[COOP-OS] Loaded form_options for guided selects (Manitoba/Ontario path).', 'color:#8b6f4e');
-                    // In full refactor, this populates all selects from the JSON
-                }
-            } catch(e) {}
-        }
-
-        document.addEventListener('keydown', function(e) {
-            if (e.key === '/' && document.activeElement.tagName === 'BODY') {
-                e.preventDefault();
-                const firstInput = document.querySelector('#survey-form input');
-                if (firstInput) firstInput.focus();
-            }
-            if (e.metaKey && e.key === "Enter") {
-                const form = document.getElementById('survey-form');
-                if (form) {
-                    e.preventDefault();
-                    generateCharter();
-                }
-            }
-        });
-
-        function setupFriendlyFormControls() {
-            // Minimal guided select behavior for Ontario generator
-            console.log("%c[COOP-OS ON] Guided form controls initialized.", "color:#8b6f4e");
-            // Extend with full logic from QC version as needed
-        }
-        window.onload = init;
-    </script>
-</body>
-</html>
-
-</body>
-</html>
-
-</body>
-</html>
-
+window.addEventListener('DOMContentLoaded', function () {
+  if (window.CoopGen) CoopGen.bootGenerator('on');
+});
+</script>
 </body>
 </html>

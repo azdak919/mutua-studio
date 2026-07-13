@@ -1,114 +1,106 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="COOP-OS document navigator — browse governance framework, jurisdiction modules, and RFCs.">
-<title>COOP-OS · Document explorer</title>
+<meta name="description" content="Lire les documents du cadre COOP-OS">
+<title>COOP-OS · Lire le cadre</title>
 <link rel="stylesheet" href="assets/coop-os-ui.css">
 <script src="assets/coop-os-ui.js" defer></script>
+<script src="assets/translate.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 </head>
 <body class="coop-os-app">
 <div class="viewer-shell">
-  <aside class="sidebar" aria-label="Document tree">
+  <aside class="sidebar" aria-label="Documents">
     <div class="sidebar__head">
-      <a class="topnav__brand" href="../index.html" style="margin-bottom:12px">
+      <a class="topnav__brand notranslate" translate="no" href="../index.html" style="margin-bottom:12px">
         <div class="brand-mark" aria-hidden="true">C</div>
         <div class="brand-text">
           <strong>COOP-OS</strong>
-          <span>Document explorer</span>
+          <span>Documents</span>
         </div>
       </a>
       <label class="field" for="search">
-        <span class="sr-only">Filter files</span>
-        <input type="search" class="input" id="search" placeholder="Filter files…  ( / )" oninput="filterTree()" autocomplete="off">
+        <span class="sr-only">Filtrer</span>
+        <input type="search" class="input" id="search" placeholder="Filtrer…  ( / )" oninput="filterTree()" autocomplete="off">
       </label>
     </div>
     <div class="sidebar__body">
       <ul class="tree" id="tree"></ul>
     </div>
     <div class="sidebar__foot">
-      Serve from repo root: <code>python -m http.server</code><br>
-      Then open <code>web/coop-os-viewer.html</code>
+      Depuis la racine du projet&nbsp;: <code>python -m http.server</code>
     </div>
   </aside>
 
   <div class="viewer-main">
     <div class="viewer-toolbar">
-      <div class="tabs" role="tablist" aria-label="View mode">
-        <button type="button" class="tab active" role="tab" aria-selected="true" id="tab-doc" onclick="showTab('doc')">Document</button>
-        <button type="button" class="tab" role="tab" aria-selected="false" id="tab-pdf" onclick="showTab('pdf')">PDF</button>
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab active" id="tab-doc" onclick="showTab('doc')">Texte</button>
+        <button type="button" class="tab" id="tab-pdf" onclick="showTab('pdf')">PDF</button>
       </div>
-      <span class="viewer-path grow" id="current-path" title="">Select a document</span>
-      <button type="button" class="btn btn--ghost btn--icon" data-theme-toggle aria-label="Toggle theme">
-        <span data-theme-icon>☾</span>
-      </button>
-      <a class="btn btn--secondary btn--sm desktop-only" href="../index.html">Generator</a>
+      <span class="viewer-path grow" id="current-path">Choisissez un document</span>
+      <div class="translate-control notranslate" id="translate-control" translate="no">
+        <button type="button" id="translate-toggle" class="translate-toggle"
+          aria-haspopup="listbox" aria-expanded="false" aria-controls="translate-menu" data-mode="original">
+          <span class="translate-toggle__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7 1.62-4.33L19.12 17h-3.24z"/></svg>
+          </span>
+          <span id="translate-label" class="translate-toggle__label">Original</span>
+          <svg class="translate-toggle__chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div id="translate-menu" class="translate-menu" role="listbox" hidden></div>
+      </div>
+      <button type="button" class="btn btn--ghost btn--icon" data-theme-toggle aria-label="Thème"><span data-theme-icon>☾</span></button>
+      <a class="btn btn--secondary btn--sm desktop-only" href="../index.html">Générateur</a>
     </div>
 
-    <div id="doc-pane" class="viewer-content" role="tabpanel">
+    <div id="doc-pane" class="viewer-content">
       <div id="doc-content" class="viewer-doc doc-content">
         <div class="empty-state" style="padding: var(--s-10) var(--s-4);">
           <div class="empty-state__icon" aria-hidden="true">¶</div>
-          <h3>Select a document</h3>
-          <p>Browse the governance tree on the left. Markdown renders here with COOP-OS typography.</p>
+          <h3>Choisissez un document</h3>
+          <p>Les textes du cadre de gouvernance s’affichent ici.</p>
         </div>
       </div>
     </div>
 
-    <div id="pdf-pane" class="viewer-content hidden" role="tabpanel" hidden>
+    <div id="pdf-pane" class="viewer-content hidden" hidden>
       <div class="pdf-controls">
-        <input type="text" class="input" id="pdf-url" placeholder="PDF path or URL (e.g. path/to/release.pdf)" aria-label="PDF URL">
-        <button type="button" class="btn btn--primary" onclick="loadPDF()">Load PDF</button>
+        <input type="text" class="input" id="pdf-url" placeholder="Chemin ou URL du PDF" aria-label="URL PDF">
+        <button type="button" class="btn btn--primary" onclick="loadPDF()">Ouvrir</button>
       </div>
-      <div id="pdf-container" class="pdf-stage" aria-live="polite">
-        <div class="empty-state" style="padding: var(--s-10) var(--s-4);">
-          <div class="empty-state__icon" aria-hidden="true">▣</div>
-          <h3>PDF viewer ready</h3>
-          <p>Prepared for generated release PDFs. Enter a relative or absolute URL and load with PDF.js.</p>
-        </div>
-      </div>
-      <p class="meta mt-3">Future-ready for release PDFs. CORS may block remote files.</p>
+      <div id="pdf-container" class="pdf-stage"></div>
     </div>
   </div>
 </div>
 
 <script>
 const STRUCTURE = [
-  { name: "00_CORE", open: true, children: [
-    { name: "MISSION_AND_PRINCIPLES.md", path: "00_CORE/MISSION_AND_PRINCIPLES.md" },
-    { name: "CONSTITUTIONAL_CHARTER.md", path: "00_CORE/CONSTITUTIONAL_CHARTER.md" }
+  { name: "Fondations", open: true, children: [
+    { name: "Mission et principes", path: "00_CORE/MISSION_AND_PRINCIPLES.md" },
+    { name: "Charte constitutionnelle", path: "00_CORE/CONSTITUTIONAL_CHARTER.md" }
   ]},
-  { name: "01_GOVERNANCE", open: true, children: [
-    { name: "GOVERNANCE_FRAMEWORK.md", path: "01_GOVERNANCE/GOVERNANCE_FRAMEWORK.md" },
-    { name: "DECISION_PROCESS.md", path: "01_GOVERNANCE/DECISION_PROCESS.md" },
-    { name: "ROLES.md", path: "01_GOVERNANCE/ROLES.md" },
-    { name: "CONTRIBUTION_GUIDELINES.md", path: "01_GOVERNANCE/CONTRIBUTION_GUIDELINES.md" }
+  { name: "Gouvernance", open: true, children: [
+    { name: "Cadre de gouvernance", path: "01_GOVERNANCE/GOVERNANCE_FRAMEWORK.md" },
+    { name: "Prise de décision", path: "01_GOVERNANCE/DECISION_PROCESS.md" },
+    { name: "Rôles", path: "01_GOVERNANCE/ROLES.md" },
+    { name: "Contributions", path: "01_GOVERNANCE/CONTRIBUTION_GUIDELINES.md" }
   ]},
-  { name: "03_JURISDICTIONS / CA / QC", open: true, children: [
-    { name: "CONCORDANCE.md", path: "03_JURISDICTIONS/CA/QC/CONCORDANCE.md" },
-    { name: "CONCORDANCE_BOT.md", path: "03_JURISDICTIONS/CA/QC/CONCORDANCE_BOT.md" },
-    { name: "CONFORMITE_LINGUISTIQUE.md", path: "03_JURISDICTIONS/CA/QC/CONFORMITE_LINGUISTIQUE.md" },
-    { name: "LANGUAGE_COMPLIANCE_BOT.md", path: "03_JURISDICTIONS/CA/QC/LANGUAGE_COMPLIANCE_BOT.md" },
-    { name: "LEXIQUE.md", path: "03_JURISDICTIONS/CA/QC/LEXIQUE.md" },
-    { name: "REFERENCE_LEGALE.md", path: "03_JURISDICTIONS/CA/QC/REFERENCE_LEGALE.md" },
-    { name: "STATUTS_TYPE.md", path: "03_JURISDICTIONS/CA/QC/STATUTS_TYPE.md" },
-    { name: "REGLEMENT_REGIE_INTERNE.md", path: "03_JURISDICTIONS/CA/QC/REGLEMENT_REGIE_INTERNE.md" },
-    { name: "RELEASE_BOT.md", path: "03_JURISDICTIONS/CA/QC/RELEASE_BOT.md" }
+  { name: "Québec", open: true, children: [
+    { name: "Concordance légale", path: "03_JURISDICTIONS/CA/QC/CONCORDANCE.md" },
+    { name: "Statuts type", path: "03_JURISDICTIONS/CA/QC/STATUTS_TYPE.md" },
+    { name: "Règlement type", path: "03_JURISDICTIONS/CA/QC/REGLEMENT_REGIE_INTERNE.md" },
+    { name: "Langue", path: "03_JURISDICTIONS/CA/QC/CONFORMITE_LINGUISTIQUE.md" },
+    { name: "Lexique", path: "03_JURISDICTIONS/CA/QC/LEXIQUE.md" }
   ]},
-  { name: "04_RFC", open: false, children: [
-    { name: "RFC_TEMPLATE.md", path: "04_RFC/RFC_TEMPLATE.md" }
-  ]},
-  { name: "05_OPERATIONS", open: false, children: [
-    { name: "TOOLBOX / SOFTWARE_RECOMMENDATIONS.md", path: "05_OPERATIONS/TOOLBOX/SOFTWARE_RECOMMENDATIONS.md" },
-    { name: "EXAMPLES / LES_ERABLES_QC", path: "05_OPERATIONS/EXAMPLES/LES_ERABLES_QC/README.md" }
-  ]},
-  { name: "AGENTS.md (AI instructions)", path: "AGENTS.md" },
-  { name: "README.md", path: "README.md" },
-  { name: "TREE.md", path: "TREE.md" },
-  { name: "LICENSE.md", path: "LICENSE.md" }
+  { name: "Présentation", open: false, children: [
+    { name: "README", path: "README.md" },
+    { name: "Pour les outils", path: "AGENTS.md" },
+    { name: "Licence", path: "LICENSE.md" }
+  ]}
 ];
 
 function buildTree(items, container) {
@@ -138,7 +130,7 @@ function buildTree(items, container) {
         });
         a.classList.add('active');
         a.setAttribute('aria-current', 'true');
-        loadDocument(item.path, item.name);
+        loadDocument(item.path);
       };
       li.appendChild(a);
     }
@@ -150,62 +142,25 @@ function buildTree(items, container) {
 function filterTree() {
   const q = document.getElementById('search').value.toLowerCase().trim();
   document.querySelectorAll('#tree a').forEach(a => {
-    const match = a.textContent.toLowerCase().includes(q);
-    a.style.display = (q === '' || match) ? '' : 'none';
-    let p = a.parentElement;
-    while (p && p.tagName === 'LI') {
-      if (match) p.style.display = '';
-      p = p.parentElement;
-    }
+    a.style.display = (!q || a.textContent.toLowerCase().includes(q)) ? '' : 'none';
   });
 }
 
-function showLoadingSkeleton() {
-  return `
-    <div aria-busy="true" aria-label="Loading">
-      <div class="skeleton skeleton--title"></div>
-      <div class="skeleton skeleton--line" style="width:92%"></div>
-      <div class="skeleton skeleton--line" style="width:88%"></div>
-      <div class="skeleton skeleton--line" style="width:95%"></div>
-      <div class="skeleton skeleton--line" style="width:70%"></div>
-      <div class="skeleton skeleton--block mt-4"></div>
-    </div>
-  `;
-}
-
-async function loadDocument(path, displayName) {
+async function loadDocument(path) {
   const content = document.getElementById('doc-content');
   document.getElementById('current-path').textContent = path;
-  document.getElementById('current-path').title = path;
-  content.innerHTML = showLoadingSkeleton();
+  content.innerHTML = '<p class="meta">Chargement…</p>';
   try {
     const res = await fetch('../' + path);
-    if (!res.ok) throw new Error(res.status + ' ' + res.statusText);
+    if (!res.ok) throw new Error(res.statusText);
     const text = await res.text();
-    if (window.marked && marked.parse) {
-      content.innerHTML = marked.parse(text);
-    } else {
-      let html = text.replace(/^### (.*$)/gm, '<h3>$1</h3>')
-                     .replace(/^## (.*$)/gm, '<h2>$1</h2>')
-                     .replace(/^# (.*$)/gm, '<h1>$1</h1>')
-                     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-                     .replace(/`([^`]+)`/g, '<code>$1</code>')
-                     .replace(/\n\n/g, '</p><p>')
-                     .replace(/\n/g, '<br>');
-      content.innerHTML = '<p>' + html + '</p>';
-    }
+    content.innerHTML = (window.marked && marked.parse) ? marked.parse(text) : '<pre>' + text + '</pre>';
     showTab('doc');
   } catch (e) {
-    content.innerHTML = `
-      <div class="callout callout--danger" role="alert">
-        <div>
-          <strong>Failed to load document</strong><br>
-          ${path}: ${e.message}<br><br>
-          Serve from the repo root with a web server (<code>python -m http.server</code>).
-          Direct <code>file://</code> access may be blocked.
-        </div>
-      </div>
-    `;
+    content.innerHTML = `<div class="callout callout--danger" role="alert">
+      Impossible d’ouvrir le fichier. Lancez un serveur depuis la racine du projet
+      (<code>python -m http.server</code>).
+    </div>`;
   }
 }
 
@@ -214,116 +169,51 @@ function showTab(tab) {
   const pdfP = document.getElementById('pdf-pane');
   const tabDoc = document.getElementById('tab-doc');
   const tabPdf = document.getElementById('tab-pdf');
-  if (tab === 'doc') {
-    docP.classList.remove('hidden');
-    docP.hidden = false;
-    pdfP.classList.add('hidden');
-    pdfP.hidden = true;
-    tabDoc.classList.add('active');
-    tabDoc.setAttribute('aria-selected', 'true');
-    tabPdf.classList.remove('active');
-    tabPdf.setAttribute('aria-selected', 'false');
-  } else {
-    docP.classList.add('hidden');
-    docP.hidden = true;
-    pdfP.classList.remove('hidden');
-    pdfP.hidden = false;
-    tabDoc.classList.remove('active');
-    tabDoc.setAttribute('aria-selected', 'false');
-    tabPdf.classList.add('active');
-    tabPdf.setAttribute('aria-selected', 'true');
-    if (!window.pdfJsReady) initPdfJs();
-  }
+  const isDoc = tab === 'doc';
+  docP.classList.toggle('hidden', !isDoc);
+  docP.hidden = !isDoc;
+  pdfP.classList.toggle('hidden', isDoc);
+  pdfP.hidden = isDoc;
+  tabDoc.classList.toggle('active', isDoc);
+  tabPdf.classList.toggle('active', !isDoc);
 }
 
-let pdfDoc = null;
 async function loadPDF() {
-  const urlInput = document.getElementById('pdf-url').value.trim();
-  if (!urlInput) {
-    if (window.CoopUI) CoopUI.toast('Enter a PDF path or URL', 'warning');
-    else alert('Enter a PDF path or URL');
-    return;
-  }
-  const container = document.getElementById('pdf-container');
-  container.innerHTML = showLoadingSkeleton();
+  const url = document.getElementById('pdf-url').value.trim();
+  const box = document.getElementById('pdf-container');
+  if (!url) return;
+  box.innerHTML = '<p class="meta">Chargement…</p>';
   try {
-    if (typeof pdfjsLib === 'undefined') await initPdfJs();
-    const task = pdfjsLib.getDocument({ url: urlInput });
-    pdfDoc = await task.promise;
-    container.innerHTML = '';
-    const pageNum = 1;
-    const page = await pdfDoc.getPage(pageNum);
-    const scale = 1.4;
-    const viewport = page.getViewport({ scale });
+    if (typeof pdfjsLib === 'undefined') throw new Error('PDF.js absent');
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ url }).promise;
+    const page = await pdf.getPage(1);
+    const viewport = page.getViewport({ scale: 1.4 });
     const canvas = document.createElement('canvas');
-    const ctx = canvas.getContext('2d', { alpha: false });
     canvas.height = viewport.height;
     canvas.width = viewport.width;
-    container.appendChild(canvas);
-    await page.render({ canvasContext: ctx, viewport }).promise;
-    const info = document.createElement('div');
-    info.className = 'meta mt-3';
-    info.textContent = `Page ${pageNum} of ${pdfDoc.numPages} · ${urlInput}`;
-    container.appendChild(info);
-    if (window.CoopUI) CoopUI.toast('PDF loaded', 'success');
+    box.innerHTML = '';
+    box.appendChild(canvas);
+    await page.render({ canvasContext: canvas.getContext('2d', { alpha: false }), viewport }).promise;
   } catch (e) {
-    container.innerHTML = `
-      <div class="callout callout--danger" role="alert">
-        <div>Could not render PDF with PDF.js: ${e.message}. Trying browser object fallback…</div>
-      </div>
-    `;
-    const obj = document.createElement('object');
-    obj.data = urlInput;
-    obj.type = 'application/pdf';
-    obj.style.width = '100%';
-    obj.style.height = '480px';
-    container.appendChild(obj);
+    box.innerHTML = `<div class="callout callout--danger">PDF illisible ici : ${e.message}</div>`;
   }
 }
 
-function initPdfJs() {
-  return new Promise((resolve) => {
-    if (typeof pdfjsLib !== 'undefined') {
-      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-      window.pdfJsReady = true;
-      resolve();
-      return;
-    }
-    const s = document.createElement('script');
-    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
-    s.onload = () => {
-      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-      window.pdfJsReady = true;
-      resolve();
-    };
-    document.head.appendChild(s);
-  });
-}
-
-function initTree() {
-  const treeEl = document.getElementById('tree');
-  buildTree(STRUCTURE, treeEl);
-  setTimeout(() => {
-    const first = document.querySelector('#tree a');
-    if (first) {
-      first.classList.add('active');
-      first.setAttribute('aria-current', 'true');
-      loadDocument(first.dataset.path, first.textContent);
-    }
-  }, 50);
-}
-
-function init() {
-  initTree();
+window.onload = function () {
+  buildTree(STRUCTURE, document.getElementById('tree'));
+  const first = document.querySelector('#tree a');
+  if (first) {
+    first.classList.add('active');
+    loadDocument(first.dataset.path);
+  }
   document.addEventListener('keydown', e => {
     if (e.key === '/' && document.activeElement.tagName === 'BODY') {
       e.preventDefault();
       document.getElementById('search').focus();
     }
   });
-}
-
-window.onload = init;
+};
 </script>
 </body>
 </html>

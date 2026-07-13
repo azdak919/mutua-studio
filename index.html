@@ -3,19 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="COOP-OS — Générateur de chartes coopératives. Québec, Ontario, Manitoba, Colombie-Britannique.">
-  <title>COOP-OS · Générateur de statuts</title>
+  <meta name="description" content="Créez un manuel clair pour votre coopérative — Québec et Canada.">
+  <title>COOP-OS · Créer le manuel de votre coop</title>
   <link rel="stylesheet" href="web/assets/coop-os-ui.css">
   <script src="web/assets/coop-os-ui.js" defer></script>
+  <script src="web/assets/translate.js" defer></script>
   <style>
-    .hub-main {
-      max-width: 40rem;
-      margin: 0 auto;
-      padding: var(--s-8) var(--s-4) var(--s-10);
-    }
+    .hub-main { max-width: 36rem; margin: 0 auto; padding: var(--s-8) var(--s-4) var(--s-10); }
     .hub-main h1 {
       font-family: var(--font-serif);
-      font-size: var(--text-2xl);
+      font-size: clamp(1.6rem, 4vw, 2rem);
       font-weight: 600;
       letter-spacing: var(--tracking-tight);
       margin: 0 0 var(--s-2);
@@ -25,162 +22,115 @@
       margin: 0 0 var(--s-6);
       color: var(--muted);
       font-size: var(--text-sm);
-      line-height: 1.45;
+      line-height: 1.55;
     }
-    .jur-list {
-      display: flex;
-      flex-direction: column;
-      gap: var(--s-2);
-    }
+    .jur-list { display: flex; flex-direction: column; gap: var(--s-2); }
     .jur-row {
-      display: flex;
-      align-items: center;
-      gap: var(--s-4);
-      width: 100%;
-      text-align: left;
-      padding: 14px 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--r-md);
-      cursor: pointer;
-      color: inherit;
-      text-decoration: none;
-      transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+      display: flex; align-items: center; gap: var(--s-4);
+      width: 100%; text-align: left; padding: 14px 16px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--r-md); color: inherit; text-decoration: none;
+      transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease);
     }
     .jur-row:hover {
-      border-color: var(--border-strong);
-      background: var(--surface-2);
-      box-shadow: var(--shadow-xs);
-      text-decoration: none;
-      color: inherit;
+      border-color: var(--border-strong); background: var(--surface-2);
+      text-decoration: none; color: inherit;
     }
-    .jur-row:focus-visible {
-      outline: none;
-      box-shadow: var(--shadow-focus);
-    }
+    .jur-row:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
     .jur-row__code {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--accent);
-      min-width: 3.5rem;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      color: var(--accent); min-width: 3.5rem;
     }
-    .jur-row__name {
-      flex: 1;
-      font-weight: 600;
-      font-size: var(--text-base);
-    }
-    .jur-row__go {
-      color: var(--muted);
-      font-size: var(--text-sm);
-    }
+    .jur-row__name { flex: 1; font-weight: 600; font-size: var(--text-base); }
+    .jur-row__go { color: var(--muted); }
     .hub-foot {
-      margin-top: var(--s-8);
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--s-3) var(--s-4);
-      font-size: var(--text-sm);
+      margin-top: var(--s-8); display: flex; flex-wrap: wrap;
+      gap: var(--s-3) var(--s-4); font-size: var(--text-sm);
     }
-    .hub-foot a {
-      color: var(--muted);
-      text-decoration: none;
-      font-weight: 500;
-    }
+    .hub-foot a { color: var(--muted); text-decoration: none; font-weight: 500; }
     .hub-foot a:hover { color: var(--accent); }
+    .hub-note {
+      margin-top: var(--s-6);
+      padding: var(--s-3) var(--s-4);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      font-size: var(--text-xs);
+      color: var(--muted);
+      line-height: 1.45;
+    }
   </style>
 </head>
 <body class="coop-os-app">
 <div class="app-shell">
   <header class="topnav" role="banner">
-    <a class="topnav__brand" href="index.html" aria-current="page">
+    <a class="topnav__brand notranslate" href="index.html" aria-current="page" translate="no">
       <div class="brand-mark" aria-hidden="true">C</div>
       <div class="brand-text">
         <strong>COOP-OS</strong>
-        <span id="brand-sub">Générateur de statuts</span>
+        <span>Manuel de coop</span>
       </div>
     </a>
     <div class="topnav__actions">
-      <div class="seg" role="group" aria-label="Langue">
-        <button type="button" class="seg__btn lang-btn" data-lang="fr" onclick="setLang('fr')">FR</button>
-        <button type="button" class="seg__btn lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+      <div class="translate-control notranslate" id="translate-control" translate="no">
+        <button type="button" id="translate-toggle" class="translate-toggle"
+          aria-haspopup="listbox" aria-expanded="false" aria-controls="translate-menu"
+          data-mode="original" title="Changer la langue d’affichage">
+          <span class="translate-toggle__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7 1.62-4.33L19.12 17h-3.24z"/></svg>
+          </span>
+          <span id="translate-label" class="translate-toggle__label">Langue</span>
+          <svg class="translate-toggle__chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div id="translate-menu" class="translate-menu" role="listbox" aria-label="Langue" hidden></div>
       </div>
-      <button type="button" class="btn btn--ghost btn--icon" data-theme-toggle aria-label="Basculer le thème">
+      <button type="button" class="btn btn--ghost btn--icon" data-theme-toggle aria-label="Clair ou sombre">
         <span data-theme-icon>☾</span>
       </button>
     </div>
   </header>
 
   <main class="hub-main">
-    <h1 id="title">Choisir la juridiction</h1>
-    <p class="sub" id="sub">Questionnaire guidé → fichier .odt dans le navigateur. Rien n’est envoyé.</p>
+    <h1>Où est votre coop&nbsp;?</h1>
+    <p class="sub">
+      Choisissez votre province. Ensuite : 4 écrans simples, puis vous téléchargez
+      un manuel pour vos membres. Tout reste sur <strong>votre</strong> ordinateur.
+    </p>
 
-    <div class="jur-list" id="jur-list">
-      <a class="jur-row" href="web/generate-coop-charter.html" data-jur="qc">
-        <span class="jur-row__code">CA/QC</span>
+    <div class="jur-list">
+      <a class="jur-row" href="web/generate-coop-charter.html">
+        <span class="jur-row__code notranslate" translate="no">QC</span>
         <span class="jur-row__name">Québec</span>
         <span class="jur-row__go" aria-hidden="true">→</span>
       </a>
-      <a class="jur-row" href="web/generate-coop-charter-on.html" data-jur="on">
-        <span class="jur-row__code">CA/ON</span>
+      <a class="jur-row" href="web/generate-coop-charter-on.html">
+        <span class="jur-row__code notranslate" translate="no">ON</span>
         <span class="jur-row__name">Ontario</span>
         <span class="jur-row__go" aria-hidden="true">→</span>
       </a>
-      <a class="jur-row" href="web/generate-coop-charter-mb.html" data-jur="mb">
-        <span class="jur-row__code">CA/MB</span>
+      <a class="jur-row" href="web/generate-coop-charter-mb.html">
+        <span class="jur-row__code notranslate" translate="no">MB</span>
         <span class="jur-row__name">Manitoba</span>
         <span class="jur-row__go" aria-hidden="true">→</span>
       </a>
-      <a class="jur-row" href="web/generate-coop-charter-bc.html" data-jur="bc">
-        <span class="jur-row__code">CA/BC</span>
-        <span class="jur-row__name">British Columbia</span>
+      <a class="jur-row" href="web/generate-coop-charter-bc.html">
+        <span class="jur-row__code notranslate" translate="no">BC</span>
+        <span class="jur-row__name">Colombie-Britannique</span>
         <span class="jur-row__go" aria-hidden="true">→</span>
       </a>
     </div>
 
+    <p class="hub-note">
+      Astuce : cliquez sur la province, remplissez ce qu’on vous demande, appuyez sur
+      <strong>Continuer</strong> en bas, et à la fin sur <strong>Télécharger le manuel</strong>.
+      Le fichier arrive dans votre dossier Téléchargements.
+    </p>
+
     <nav class="hub-foot" aria-label="Liens">
-      <a href="web/coop-os-viewer.html" id="link-viewer">Explorateur</a>
-      <a href="README.md">README</a>
-      <a href="https://github.com/azdak919/coop-os-draft" target="_blank" rel="noopener">GitHub</a>
+      <a href="web/coop-os-viewer.html">Lire les textes du projet</a>
+      <a href="README.md">À propos</a>
     </nav>
   </main>
 </div>
-
-<script>
-let currentLang = 'fr';
-
-function detectLang() {
-  const l = (navigator.language || 'fr').toLowerCase();
-  return l.startsWith('fr') ? 'fr' : 'en';
-}
-
-function setLang(lang) {
-  currentLang = lang;
-  document.documentElement.lang = lang;
-  document.querySelectorAll('.lang-btn').forEach(btn => {
-    btn.classList.toggle('is-active', btn.dataset.lang === lang);
-  });
-  if (lang === 'en') {
-    document.getElementById('title').textContent = 'Choose jurisdiction';
-    document.getElementById('sub').textContent = 'Guided survey → .odt file in your browser. Nothing is uploaded.';
-    document.getElementById('brand-sub').textContent = 'Charter generator';
-    document.getElementById('link-viewer').textContent = 'Explorer';
-  } else {
-    document.getElementById('title').textContent = 'Choisir la juridiction';
-    document.getElementById('sub').textContent = 'Questionnaire guidé → fichier .odt dans le navigateur. Rien n’est envoyé.';
-    document.getElementById('brand-sub').textContent = 'Générateur de statuts';
-    document.getElementById('link-viewer').textContent = 'Explorateur';
-  }
-  // append lang to generator links
-  document.querySelectorAll('.jur-row').forEach(a => {
-    const base = a.getAttribute('href').split('?')[0];
-    a.setAttribute('href', base + (lang === 'en' ? '?lang=en' : ''));
-  });
-}
-
-(function init() {
-  const urlLang = new URLSearchParams(location.search).get('lang');
-  setLang(urlLang === 'en' || urlLang === 'fr' ? urlLang : detectLang());
-})();
-</script>
 </body>
 </html>
