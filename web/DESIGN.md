@@ -4,6 +4,25 @@
 
 Aider une coop à produire un **manuel de membres** clair, ancré dans la loi locale, sans jargon d’ingénierie.
 
+## Architecture (compilateur de gouvernance)
+
+Ce n’est **pas** un générateur de documents type Word. C’est un **compilateur** :
+
+```
+Saisie → Governance IR → compilateur juridiction → éditorial → rendu (ODT/HTML/MD)
+```
+
+| Couche | Responsabilité |
+|---|---|
+| IR | Concepts seulement (`compiler/ir/`) |
+| Juridiction | Expression légale locale (packs QC/ON/MB/BC) |
+| Éditorial | Lisibilité uniquement |
+| Rendu | Markup seulement |
+| Guardians | Valider, ne pas réécrire |
+
+API navigateur : `assets/compiler/coop-compiler.js` → `CoopCompiler.compile(survey)`.  
+Le shell UI reste `assets/coop-generator.js` (collecte + géo + wizard).
+
 ## Principes UI
 
 1. **Une chose à la fois** — hub = choisir la province ; générateur = 4 étapes.
