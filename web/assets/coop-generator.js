@@ -13,6 +13,20 @@
    * Jurisdiction registry — seeded with Canada live packs; all G20/world packs
    * merge from assets/jurisdictions/runtime-packs.json (auto-generated).
    */
+  /** Neutral fallback types — never Québec’s statutory triad */
+  const GENERIC_TYPES_EN = [
+    { id: 'worker', ir: 'worker', label: 'Worker', hint: 'Members work in the co-op',
+      defaultMembers: { user: false, worker: true, support: false } },
+    { id: 'consumer', ir: 'consumer', label: 'Consumer / user', hint: 'Members use goods or services',
+      defaultMembers: { user: true, worker: false, support: false } },
+    { id: 'producer', ir: 'producer', label: 'Producer / marketing', hint: 'Members market or process what they produce',
+      defaultMembers: { user: true, worker: false, support: false } },
+    { id: 'housing', ir: 'housing', label: 'Housing', hint: 'Members occupy or manage housing',
+      defaultMembers: { user: true, worker: false, support: false } },
+    { id: 'multi_stakeholder', ir: 'multi_stakeholder', label: 'Multi-stakeholder', hint: 'More than one member class',
+      defaultMembers: { user: true, worker: true, support: false } },
+  ];
+
   const JUR = {
     qc: {
       id: 'CA-QC',
@@ -26,10 +40,17 @@
       regionMode: 'select',
       regionLabelFr: 'Région administrative',
       regionLabelEn: 'Administrative region',
+      // C-67.2 statutory types — QC only
       types: [
-        { id: 'travailleurs', label: 'Travailleurs', hint: 'Les membres travaillent dans l’entreprise' },
-        { id: 'consommateurs', label: 'Consommateurs', hint: 'Les membres utilisent les biens ou services' },
-        { id: 'solidarite', label: 'Solidarité', hint: 'Au moins deux sortes de membres (loi du Québec)' },
+        { id: 'travailleurs', ir: 'worker', label: 'Travailleurs',
+          hint: 'Les membres travaillent dans l’entreprise (Loi sur les coopératives)',
+          defaultMembers: { user: false, worker: true, support: false } },
+        { id: 'consommateurs', ir: 'consumer', label: 'Consommateurs',
+          hint: 'Les membres utilisent les biens ou services',
+          defaultMembers: { user: true, worker: false, support: false } },
+        { id: 'solidarite', ir: 'multi_stakeholder', label: 'Solidarité',
+          hint: 'Au moins deux catégories de membres (C-67.2)',
+          defaultMembers: { user: true, worker: true, support: false } },
       ],
       fieldReady: true,
     },
@@ -45,11 +66,7 @@
       regionMode: 'text',
       regionLabelFr: 'Région',
       regionLabelEn: 'Region',
-      types: [
-        { id: 'travailleurs', label: 'Worker', hint: 'Members work in the co-op' },
-        { id: 'consommateurs', label: 'Consumer', hint: 'Members use goods or services' },
-        { id: 'solidarite', label: 'Multi-stakeholder', hint: 'More than one member class' },
-      ],
+      types: GENERIC_TYPES_EN.slice(),
       fieldReady: true,
     },
     mb: {
@@ -64,11 +81,7 @@
       regionMode: 'text',
       regionLabelFr: 'Région',
       regionLabelEn: 'Region',
-      types: [
-        { id: 'travailleurs', label: 'Worker', hint: 'Members work in the co-op' },
-        { id: 'consommateurs', label: 'Consumer', hint: 'Members use goods or services' },
-        { id: 'solidarite', label: 'Multi-stakeholder', hint: 'More than one member class' },
-      ],
+      types: GENERIC_TYPES_EN.slice(),
       fieldReady: true,
     },
     bc: {
@@ -83,11 +96,7 @@
       regionMode: 'text',
       regionLabelFr: 'Région',
       regionLabelEn: 'Region',
-      types: [
-        { id: 'travailleurs', label: 'Worker', hint: 'Members work in the co-op' },
-        { id: 'consommateurs', label: 'Consumer', hint: 'Members use goods or services' },
-        { id: 'solidarite', label: 'Multi-stakeholder', hint: 'More than one member class' },
-      ],
+      types: GENERIC_TYPES_EN.slice(),
       fieldReady: true,
     },
   };
@@ -97,6 +106,10 @@
     if (!key || !pack) return;
     const lawName = (pack.law && pack.law.name) || pack.law || '';
     const registry = (pack.law && pack.law.registry) || pack.registry || '';
+    // Pack types win; never fall back to QC triad for other keys
+    const types = (Array.isArray(pack.types) && pack.types.length)
+      ? pack.types
+      : ((JUR[key] && JUR[key].types) || GENERIC_TYPES_EN.slice());
     JUR[key] = Object.assign({}, JUR[key] || {}, {
       id: pack.id || key.toUpperCase(),
       name: pack.name || key,
@@ -109,15 +122,17 @@
       regionMode: pack.regionMode || 'text',
       regionLabelFr: pack.regionLabelFr || 'Région',
       regionLabelEn: pack.regionLabelEn || 'Region',
-      types: pack.types || (JUR[key] && JUR[key].types) || JUR.on.types,
+      types: types,
       fieldReady: !!pack.fieldReady,
       status: pack.status || 'scaffold',
       path: pack.path || key,
+      missionLegalNote: pack.missionLegalNote || '',
+      hierarchy: pack.hierarchy || 'local_law_first_then_core',
     });
     if (!global.CoopRuntimePacks) global.CoopRuntimePacks = {};
-    // Normalize for compiler (expects law.name object shape)
     const cpack = Object.assign({}, pack, {
       key: key,
+      types: types,
       law: {
         name: lawName,
         registry: registry,
@@ -125,6 +140,47 @@
       },
     });
     global.CoopRuntimePacks[key] = cpack;
+  }
+
+  function getJurMeta(jurKey) {
+    const k = String(jurKey || '').toLowerCase();
+    if (JUR[k]) return JUR[k];
+    // Neutral shell — never default to Québec for another jurisdiction
+    return {
+      id: k.toUpperCase() || 'LOCAL',
+      name: k || 'Local',
+      law: 'Local co-operative statute (verify)',
+      registry: '',
+      province: k,
+      countryCodes: '',
+      stateNames: [k],
+      langDefault: 'en',
+      regionMode: 'text',
+      regionLabelFr: 'Région',
+      regionLabelEn: 'Region',
+      types: GENERIC_TYPES_EN.slice(),
+      fieldReady: false,
+    };
+  }
+
+  function fillCoopTypeSelect(jurKey) {
+    const meta = getJurMeta(jurKey);
+    const typeSel = document.getElementById('coop-type');
+    if (!typeSel) return;
+    const lang = meta.langDefault === 'fr' ? 'fr' : 'en';
+    const types = (meta.types && meta.types.length) ? meta.types : GENERIC_TYPES_EN;
+    const cur = typeSel.value;
+    typeSel.innerHTML = lang === 'fr'
+      ? '<option value="">— Choisissez le type —</option>'
+      : '<option value="">— Choose a type —</option>';
+    types.forEach(function (t) {
+      const o = document.createElement('option');
+      o.value = t.id;
+      o.textContent = t.hint ? (t.label + ' — ' + t.hint) : t.label;
+      o.dataset.ir = t.ir || t.id;
+      typeSel.appendChild(o);
+    });
+    if (cur && types.some(function (t) { return t.id === cur; })) typeSel.value = cur;
   }
 
   async function loadAllRuntimePacks() {
@@ -278,7 +334,7 @@
   }
 
   async function nominatimSearch(query, jurKey) {
-    const meta = JUR[jurKey] || JUR.qc;
+    const meta = getJurMeta(jurKey);
     const params = new URLSearchParams({
       format: 'json',
       addressdetails: '1',
@@ -305,7 +361,7 @@
   }
 
   function resolveRegionFromResult(result, jurKey) {
-    const meta = JUR[jurKey] || JUR.qc;
+    const meta = getJurMeta(jurKey);
     const addr = result.address || {};
     const city =
       addr.city || addr.town || addr.village || addr.municipality || addr.hamlet ||
@@ -379,15 +435,27 @@
     return (el.value || '').trim() || (fallback ?? '');
   }
 
-  function typeLabel(type, lang, jur) {
-    if (lang === 'fr') {
-      if (type === 'travailleurs') return 'de travailleurs';
-      if (type === 'consommateurs') return 'de consommateurs';
-      return 'de solidarité';
+  function typeLabel(type, lang, jurKey) {
+    const meta = getJurMeta(jurKey || resolveJurKey(''));
+    const def = (meta.types || []).find(function (t) { return t.id === type; });
+    if (def && def.label) {
+      if (lang === 'fr' && def.ir === 'worker') return 'de travailleurs';
+      if (lang === 'fr' && def.ir === 'consumer') return 'de consommateurs';
+      if (lang === 'fr' && def.ir === 'multi_stakeholder' && meta.id === 'CA-QC') return 'de solidarité';
+      if (lang === 'fr') return def.label;
+      return def.label;
     }
-    if (type === 'travailleurs') return 'Worker';
-    if (type === 'consommateurs') return 'Consumer';
-    return 'Multi-stakeholder';
+    // Neutral fallbacks — no QC-only wording
+    if (lang === 'fr') {
+      if (type === 'travailleurs' || type === 'worker' || type === 'scop') return 'de travailleurs';
+      if (type === 'consommateurs' || type === 'consumer') return 'de consommateurs';
+      return '';
+    }
+    if (type === 'travailleurs' || type === 'worker') return 'Worker';
+    if (type === 'consommateurs' || type === 'consumer') return 'Consumer';
+    if (type === 'producer') return 'Producer';
+    if (type === 'housing') return 'Housing';
+    return 'Co-operative';
   }
 
   function normalizeActivityPhrase(s) {
@@ -425,14 +493,28 @@
    * Mission / but — plain language. "Objet" is a legal term (QC C-67.2);
    * handbooks say but/mission and note the legal synonym only in statutes.
    */
+  function coopTypeIr(data) {
+    const meta = (data && data.meta) || getJurMeta((data && data.jurKey) || '');
+    const def = (meta.types || []).find(function (t) { return t.id === data.coopType; });
+    if (def && def.ir) return def.ir;
+    const t = data.coopType || '';
+    if (/travailleur|worker|scop|trabalho|trabajo|produktiv/i.test(t)) return 'worker';
+    if (/consommateur|consumer|consumo|consommation|konsum/i.test(t)) return 'consumer';
+    if (/solidarite|multi|scic|servicios/i.test(t)) return 'multi_stakeholder';
+    if (/housing|habitation|vivienda|wohnung|habitacao/i.test(t)) return 'housing';
+    if (/producer|producteur|agro|agricol|landwirtschaft/i.test(t)) return 'producer';
+    return 'general';
+  }
+
   function buildMission(data, lang) {
     const raw = normalizeActivityPhrase(data.domaine);
     const s = data.scianLabel;
     const sentence = looksLikeSentence(raw);
+    const ir = coopTypeIr(data);
     if (lang === 'fr') {
       const act = sentence ? raw.charAt(0).toLowerCase() + raw.slice(1) : raw;
       const obj = frObjectPhrase(act);
-      if (data.coopType === 'travailleurs') {
+      if (ir === 'worker') {
         if (sentence && !/^(de |d'|du |des |de la |de l')/i.test(act)) {
           return 'Offrir du travail digne à ses membres travailleurs. But de la coopérative : '
             + act + ' (secteur : ' + s + ').';
@@ -440,22 +522,21 @@
         return 'Offrir du travail digne à ses membres travailleurs en exploitant une entreprise dont le but est de produire et de vendre '
           + obj + ' (secteur : ' + s + ').';
       }
-      if (data.coopType === 'consommateurs') {
+      if (ir === 'consumer') {
         return 'Fournir à ses membres des biens ou services de qualité liés à '
           + obj + ' (secteur : ' + s + ').';
       }
       return 'Poursuivre la mission coopérative de produire, fournir ou regrouper des activités liées à '
         + obj + ' (secteur : ' + s + '), au service des membres.';
     }
-    // EN: drop leftover FR articles if the user typed French activity text
     let act = raw.replace(/^(de la |de l'|du |des |de |d')/i, '').trim();
     if (sentence) act = act.charAt(0).toLowerCase() + act.slice(1);
-    if (data.coopType === 'travailleurs') {
+    if (ir === 'worker') {
       return sentence
         ? ('Provide fair work to worker-members. Co-operative purpose: ' + act + ' (sector: ' + s + ').')
         : ('Provide fair work to worker-members by producing and selling ' + act + ' (sector: ' + s + ').');
     }
-    if (data.coopType === 'consommateurs') {
+    if (ir === 'consumer') {
       return sentence
         ? ('Provide members with quality goods or services. Co-operative purpose: ' + act + ' (sector: ' + s + ').')
         : ('Provide members with quality goods or services related to ' + act + ' (sector: ' + s + ').');
@@ -466,7 +547,7 @@
   }
 
   function collectData(jurKey) {
-    const meta = JUR[jurKey] || JUR.qc;
+    const meta = getJurMeta(jurKey);
     const lang = meta.langDefault === 'fr' ? 'fr' : 'en';
     const scianRaw = val('secteur-scian');
     const [scianCode, scianLabel] = scianRaw.includes('|') ? scianRaw.split('|') : ['', scianRaw];
@@ -488,7 +569,7 @@
       meta,
       lang,
       coopName: val('coop-name', lang === 'fr' ? '[NOM]' : '[NAME]'),
-      coopType: val('coop-type', 'solidarite'),
+      coopType: val('coop-type', ''),
       siegeVille: ville,
       regionCode,
       regionLabel,
@@ -1181,21 +1262,40 @@
     const w = document.getElementById('membres-travailleurs');
     const s = document.getElementById('membres-soutien');
     if (!u || !w || !s) return;
-    if (!t) return; // wait until user picks a type
-    if (t === 'travailleurs') { u.checked = false; w.checked = true; s.checked = false; }
-    else if (t === 'consommateurs') { u.checked = true; w.checked = false; s.checked = false; }
-    else { u.checked = true; w.checked = true; s.checked = false; }
+    if (!t) return;
+
+    const jurKey = resolveJurKey('');
+    const meta = getJurMeta(jurKey);
+    const typeDef = (meta.types || []).find(function (x) { return x.id === t; }) || null;
+    const dm = (typeDef && typeDef.defaultMembers) || null;
+
+    if (dm) {
+      u.checked = !!dm.user;
+      w.checked = !!dm.worker;
+      s.checked = !!dm.support;
+    } else {
+      // IR-neutral defaults by id/ir — no QC-only labels
+      const ir = (typeDef && typeDef.ir) || t;
+      if (ir === 'worker' || t === 'travailleurs' || t === 'scop' || t === 'trabalho' || t === 'trabajo' || t === 'produktiv') {
+        u.checked = false; w.checked = true; s.checked = false;
+      } else if (ir === 'consumer' || t === 'consommateurs' || t === 'consumo' || t === 'consommation' || t === 'konsum') {
+        u.checked = true; w.checked = false; s.checked = false;
+      } else if (ir === 'multi_stakeholder' || t === 'solidarite' || t === 'scic') {
+        u.checked = true; w.checked = true; s.checked = false;
+      } else {
+        u.checked = true; w.checked = false; s.checked = false;
+      }
+    }
+
     const hint = document.getElementById('membres-hint');
     if (!hint) return;
-    const fr = (document.documentElement.lang || 'fr').startsWith('fr');
-    if (fr) {
-      if (t === 'solidarite') hint.textContent = 'Coop de solidarité : au moins deux catégories de membres (loi du Québec).';
-      else if (t === 'travailleurs') hint.textContent = 'Coop de travailleurs : les membres travaillent dans l’entreprise.';
-      else hint.textContent = 'Coop de consommateurs : les membres utilisent les biens ou services.';
+    // Always use pack-local hint — never inject « loi du Québec » outside QC
+    if (typeDef && typeDef.hint) {
+      hint.textContent = typeDef.hint;
+    } else if (meta.langDefault === 'fr') {
+      hint.textContent = 'Cochez les catégories de membres prévues par votre type et la loi locale.';
     } else {
-      if (t === 'solidarite') hint.textContent = 'Multi-stakeholder: more than one member class is common.';
-      else if (t === 'travailleurs') hint.textContent = 'Worker co-op: members work in the business.';
-      else hint.textContent = 'Consumer co-op: members use the goods or services.';
+      hint.textContent = 'Select member classes that match your type and local law.';
     }
   }
 
@@ -1276,7 +1376,7 @@
     if (!wrap.querySelector('.field-hint')) {
       const fh = document.createElement('div');
       fh.className = 'field-hint';
-      fh.textContent = (JUR[jurKey] || {}).langDefault === 'fr'
+      fh.textContent = getJurMeta(jurKey).langDefault === 'fr'
         ? 'Tapez une ville — suggestions OpenStreetMap. La région se remplit toute seule.'
         : 'Type a city — OpenStreetMap suggestions. Region fills in automatically.';
       wrap.appendChild(fh);
@@ -1312,7 +1412,7 @@
           hideList();
           if (window.CoopUI && region) {
             CoopUI.toast(
-              (JUR[jurKey] || {}).langDefault === 'fr'
+              getJurMeta(jurKey).langDefault === 'fr'
                 ? 'Ville et région mises à jour (OpenStreetMap).'
                 : 'City and region updated (OpenStreetMap).',
               'success',
@@ -1332,7 +1432,7 @@
         return;
       }
       try {
-        const results = await nominatimSearch(q + ', ' + ((JUR[jurKey] || {}).province || ''), jurKey);
+        const results = await nominatimSearch(q + ', ' + (getJurMeta(jurKey).province || ''), jurKey);
         showResults(results);
       } catch (_) {
         hideList();
@@ -1356,7 +1456,7 @@
         const regionEmpty = regionEl && !(regionEl.value || '').trim();
         if (regionEmpty) {
           try {
-            await applyPlaceFromQuery(q + ', ' + ((JUR[jurKey] || {}).province || ''), jurKey);
+            await applyPlaceFromQuery(q + ', ' + (getJurMeta(jurKey).province || ''), jurKey);
           } catch (_) { /* ignore */ }
         }
       }, 200);
@@ -1380,26 +1480,29 @@
     jurKey = resolveJurKey(jurKey);
     await loadAllRuntimePacks();
     if (!JUR[jurKey]) {
-      // Create minimal shell entry so collectData still works
       mergeRuntimePack(jurKey, {
         id: jurKey.toUpperCase(),
         name: jurKey,
         law: { name: 'Local co-operative statute (verify)' },
         langDefault: 'en',
         fieldReady: false,
+        types: GENERIC_TYPES_EN.slice(),
       });
     }
-    const meta = JUR[jurKey] || JUR.qc;
+    await tryLoadJurisdictionPack(jurKey);
+    const meta = getJurMeta(jurKey);
     const lang = meta.langDefault === 'fr' ? 'fr' : 'en';
+    document.documentElement.lang = lang;
 
-    // Brand badge
+    // Brand badge — jurisdiction code only (no foreign labels)
     const brandSpan = document.querySelector('.topnav__brand .brand-text span');
     if (brandSpan) brandSpan.textContent = meta.id || jurKey.toUpperCase();
     const titleEl = document.querySelector('title');
     if (titleEl) {
-      titleEl.textContent = (meta.name || jurKey) + ' · Governance handbook | COOP-OS';
+      titleEl.textContent = lang === 'fr'
+        ? ('Créer une coopérative · ' + (meta.name || jurKey) + ' | COOP-OS')
+        : ('Start a co-operative · ' + (meta.name || jurKey) + ' | COOP-OS');
     }
-    // No marketing disclaimer banner — notice stays discreet in generated ODT only
     const oldBanner = document.getElementById('jur-status-banner');
     if (oldBanner) oldBanner.remove();
 
@@ -1408,24 +1511,10 @@
     if (jurKey === 'qc') fillRegionsQc('region-admin');
     enhanceCityField(jurKey);
 
-    tryLoadJurisdictionPack(jurKey);
-
+    // Types from THIS pack only (3, 5, or more — local law first)
+    fillCoopTypeSelect(jurKey);
     const typeSel = document.getElementById('coop-type');
     if (typeSel) {
-      // Rebuild options from pack if present
-      if (meta.types && meta.types.length) {
-        const cur = typeSel.value;
-        typeSel.innerHTML = lang === 'fr'
-          ? '<option value="">— Choisissez —</option>'
-          : '<option value="">— Choose one —</option>';
-        meta.types.forEach(function (t) {
-          const o = document.createElement('option');
-          o.value = t.id;
-          o.textContent = t.label + (t.hint ? ' (' + t.hint + ')' : '');
-          typeSel.appendChild(o);
-        });
-        if (cur) typeSel.value = cur;
-      }
       typeSel.addEventListener('change', syncMembersToType);
       syncMembersToType();
     }
@@ -1540,6 +1629,7 @@
     SCIAN,
     REGIONS_QC,
     SIZE,
+    GENERIC_TYPES_EN,
     buildMission,
     normalizeActivityPhrase,
     collectData,
@@ -1550,6 +1640,8 @@
     resolveJurKey,
     loadAllRuntimePacks,
     mergeRuntimePack,
+    getJurMeta,
+    fillCoopTypeSelect,
     syncMembersToType,
     recordInsight,
     nominatimSearch,

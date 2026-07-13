@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-07-13T05:46:07.233566+00:00",
+  "generated_at": "2026-07-13T06:07:34.116555+00:00",
   "generator": "scripts/generate_g20_runtime.py",
   "packs": {
     "ar": {
@@ -33,7 +33,12 @@
       "typeLabels": {
         "worker": "de trabajo",
         "consumer": "de consumidores",
-        "multi_stakeholder": "integral / mixta"
+        "multi_stakeholder": "integral / mixta",
+        "producer": "de productores",
+        "housing": "de vivienda",
+        "agricultural": "agropecuaria",
+        "purchasing": "de aprovisionamiento",
+        "general": ""
       },
       "constraints": {
         "solidarityMinClasses": 0,
@@ -54,25 +59,66 @@
       "regionLabelEn": "Region",
       "types": [
         {
-          "id": "travailleurs",
-          "label": "de trabajo",
-          "hint": "Worker members"
+          "id": "trabajo",
+          "ir": "worker",
+          "label": "Trabajo",
+          "hint": "Los asociados trabajan en la cooperativa",
+          "defaultMembers": {
+            "user": false,
+            "worker": true,
+            "support": false
+          }
         },
         {
-          "id": "consommateurs",
-          "label": "de consumidores",
-          "hint": "User / consumer members"
+          "id": "consumo",
+          "ir": "consumer",
+          "label": "Consumo",
+          "hint": "Los asociados usan bienes o servicios",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
         },
         {
-          "id": "solidarite",
-          "label": "integral / mixta",
-          "hint": "More than one member class"
+          "id": "vivienda",
+          "ir": "housing",
+          "label": "Vivienda",
+          "hint": "Vivienda o gestión habitacional",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "agropecuaria",
+          "ir": "agricultural",
+          "label": "Agropecuaria",
+          "hint": "Producción o comercialización agropecuaria",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "servicios",
+          "ir": "multi_stakeholder",
+          "label": "Servicios / mixta",
+          "hint": "Varias clases de asociados",
+          "defaultMembers": {
+            "user": true,
+            "worker": true,
+            "support": false
+          }
         }
       ],
       "generatorUrl": "web/generate.html?jur=ar",
       "notes": "National co-operative statute; verify current consolidation.",
       "legal_system": "civil_law",
-      "tier": "national"
+      "tier": "national",
+      "hierarchy": "local_law_first_then_core"
     },
     "au-nsw": {
       "key": "au-nsw",
@@ -104,7 +150,12 @@
       "typeLabels": {
         "worker": "Worker",
         "consumer": "Consumer",
-        "multi_stakeholder": "Multi-stakeholder"
+        "multi_stakeholder": "Multi-stakeholder",
+        "producer": "Producer",
+        "housing": "Housing",
+        "agricultural": "Agricultural",
+        "purchasing": "Purchasing",
+        "general": "Co-operative"
       },
       "constraints": {
         "solidarityMinClasses": 0,
@@ -125,25 +176,66 @@
       "regionLabelEn": "Region",
       "types": [
         {
-          "id": "travailleurs",
+          "id": "worker",
+          "ir": "worker",
           "label": "Worker",
-          "hint": "Worker members"
+          "hint": "Members work in the co-op",
+          "defaultMembers": {
+            "user": false,
+            "worker": true,
+            "support": false
+          }
         },
         {
-          "id": "consommateurs",
-          "label": "Consumer",
-          "hint": "User / consumer members"
+          "id": "consumer",
+          "ir": "consumer",
+          "label": "Consumer / user",
+          "hint": "Members use goods or services",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
         },
         {
-          "id": "solidarite",
+          "id": "producer",
+          "ir": "producer",
+          "label": "Producer / marketing",
+          "hint": "Members market or process what they produce",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "housing",
+          "ir": "housing",
+          "label": "Housing",
+          "hint": "Members occupy or manage housing",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "multi_stakeholder",
+          "ir": "multi_stakeholder",
           "label": "Multi-stakeholder",
-          "hint": "More than one member class"
+          "hint": "More than one member class",
+          "defaultMembers": {
+            "user": true,
+            "worker": true,
+            "support": false
+          }
         }
       ],
       "generatorUrl": "web/generate.html?jur=au-nsw",
       "notes": "Most states/territories apply Co-operatives National Law with local application Acts.",
       "legal_system": "common_law",
-      "tier": "subnational"
+      "tier": "subnational",
+      "hierarchy": "local_law_first_then_core"
     },
     "au-vic": {
       "key": "au-vic",
@@ -175,7 +267,12 @@
       "typeLabels": {
         "worker": "Worker",
         "consumer": "Consumer",
-        "multi_stakeholder": "Multi-stakeholder"
+        "multi_stakeholder": "Multi-stakeholder",
+        "producer": "Producer",
+        "housing": "Housing",
+        "agricultural": "Agricultural",
+        "purchasing": "Purchasing",
+        "general": "Co-operative"
       },
       "constraints": {
         "solidarityMinClasses": 0,
@@ -196,25 +293,66 @@
       "regionLabelEn": "Region",
       "types": [
         {
-          "id": "travailleurs",
+          "id": "worker",
+          "ir": "worker",
           "label": "Worker",
-          "hint": "Worker members"
+          "hint": "Members work in the co-op",
+          "defaultMembers": {
+            "user": false,
+            "worker": true,
+            "support": false
+          }
         },
         {
-          "id": "consommateurs",
-          "label": "Consumer",
-          "hint": "User / consumer members"
+          "id": "consumer",
+          "ir": "consumer",
+          "label": "Consumer / user",
+          "hint": "Members use goods or services",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
         },
         {
-          "id": "solidarite",
+          "id": "producer",
+          "ir": "producer",
+          "label": "Producer / marketing",
+          "hint": "Members market or process what they produce",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "housing",
+          "ir": "housing",
+          "label": "Housing",
+          "hint": "Members occupy or manage housing",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "multi_stakeholder",
+          "ir": "multi_stakeholder",
           "label": "Multi-stakeholder",
-          "hint": "More than one member class"
+          "hint": "More than one member class",
+          "defaultMembers": {
+            "user": true,
+            "worker": true,
+            "support": false
+          }
         }
       ],
       "generatorUrl": "web/generate.html?jur=au-vic",
       "notes": "Subnational application of CNL.",
       "legal_system": "common_law",
-      "tier": "subnational"
+      "tier": "subnational",
+      "hierarchy": "local_law_first_then_core"
     },
     "au-qld": {
       "key": "au-qld",
@@ -246,7 +384,12 @@
       "typeLabels": {
         "worker": "Worker",
         "consumer": "Consumer",
-        "multi_stakeholder": "Multi-stakeholder"
+        "multi_stakeholder": "Multi-stakeholder",
+        "producer": "Producer",
+        "housing": "Housing",
+        "agricultural": "Agricultural",
+        "purchasing": "Purchasing",
+        "general": "Co-operative"
       },
       "constraints": {
         "solidarityMinClasses": 0,
@@ -267,25 +410,66 @@
       "regionLabelEn": "Region",
       "types": [
         {
-          "id": "travailleurs",
+          "id": "worker",
+          "ir": "worker",
           "label": "Worker",
-          "hint": "Worker members"
+          "hint": "Members work in the co-op",
+          "defaultMembers": {
+            "user": false,
+            "worker": true,
+            "support": false
+          }
         },
         {
-          "id": "consommateurs",
-          "label": "Consumer",
-          "hint": "User / consumer members"
+          "id": "consumer",
+          "ir": "consumer",
+          "label": "Consumer / user",
+          "hint": "Members use goods or services",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
         },
         {
-          "id": "solidarite",
+          "id": "producer",
+          "ir": "producer",
+          "label": "Producer / marketing",
+          "hint": "Members market or process what they produce",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "housing",
+          "ir": "housing",
+          "label": "Housing",
+          "hint": "Members occupy or manage housing",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "multi_stakeholder",
+          "ir": "multi_stakeholder",
           "label": "Multi-stakeholder",
-          "hint": "More than one member class"
+          "hint": "More than one member class",
+          "defaultMembers": {
+            "user": true,
+            "worker": true,
+            "support": false
+          }
         }
       ],
       "generatorUrl": "web/generate.html?jur=au-qld",
       "notes": "Subnational.",
       "legal_system": "common_law",
-      "tier": "subnational"
+      "tier": "subnational",
+      "hierarchy": "local_law_first_then_core"
     },
     "au-wa": {
       "key": "au-wa",
@@ -317,7 +501,12 @@
       "typeLabels": {
         "worker": "Worker",
         "consumer": "Consumer",
-        "multi_stakeholder": "Multi-stakeholder"
+        "multi_stakeholder": "Multi-stakeholder",
+        "producer": "Producer",
+        "housing": "Housing",
+        "agricultural": "Agricultural",
+        "purchasing": "Purchasing",
+        "general": "Co-operative"
       },
       "constraints": {
         "solidarityMinClasses": 0,
@@ -338,25 +527,66 @@
       "regionLabelEn": "Region",
       "types": [
         {
-          "id": "travailleurs",
+          "id": "worker",
+          "ir": "worker",
           "label": "Worker",
-          "hint": "Worker members"
+          "hint": "Members work in the co-op",
+          "defaultMembers": {
+            "user": false,
+            "worker": true,
+            "support": false
+          }
         },
         {
-          "id": "consommateurs",
-          "label": "Consumer",
-          "hint": "User / consumer members"
+          "id": "consumer",
+          "ir": "consumer",
+          "label": "Consumer / user",
+          "hint": "Members use goods or services",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
         },
         {
-          "id": "solidarite",
+          "id": "producer",
+          "ir": "producer",
+          "label": "Producer / marketing",
+          "hint": "Members market or process what they produce",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "housing",
+          "ir": "housing",
+          "label": "Housing",
+          "hint": "Members occupy or manage housing",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "multi_stakeholder",
+          "ir": "multi_stakeholder",
           "label": "Multi-stakeholder",
-          "hint": "More than one member class"
+          "hint": "More than one member class",
+          "defaultMembers": {
+            "user": true,
+            "worker": true,
+            "support": false
+          }
         }
       ],
       "generatorUrl": "web/generate.html?jur=au-wa",
       "notes": "Confirm current statute vs CNL adoption.",
       "legal_system": "common_law",
-      "tier": "subnational"
+      "tier": "subnational",
+      "hierarchy": "local_law_first_then_core"
     },
     "au-sa": {
       "key": "au-sa",
@@ -388,7 +618,12 @@
       "typeLabels": {
         "worker": "Worker",
         "consumer": "Consumer",
-        "multi_stakeholder": "Multi-stakeholder"
+        "multi_stakeholder": "Multi-stakeholder",
+        "producer": "Producer",
+        "housing": "Housing",
+        "agricultural": "Agricultural",
+        "purchasing": "Purchasing",
+        "general": "Co-operative"
       },
       "constraints": {
         "solidarityMinClasses": 0,
@@ -409,25 +644,66 @@
       "regionLabelEn": "Region",
       "types": [
         {
-          "id": "travailleurs",
+          "id": "worker",
+          "ir": "worker",
           "label": "Worker",
-          "hint": "Worker members"
+          "hint": "Members work in the co-op",
+          "defaultMembers": {
+            "user": false,
+            "worker": true,
+            "support": false
+          }
         },
         {
-          "id": "consommateurs",
-          "label": "Consumer",
-          "hint": "User / consumer members"
+          "id": "consumer",
+          "ir": "consumer",
+          "label": "Consumer / user",
+          "hint": "Members use goods or services",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
         },
         {
-          "id": "solidarite",
+          "id": "producer",
+          "ir": "producer",
+          "label": "Producer / marketing",
+          "hint": "Members market or process what they produce",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "housing",
+          "ir": "housing",
+          "label": "Housing",
+          "hint": "Members occupy or manage housing",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "multi_stakeholder",
+          "ir": "multi_stakeholder",
           "label": "Multi-stakeholder",
-          "hint": "More than one member class"
+          "hint": "More than one member class",
+          "defaultMembers": {
+            "user": true,
+            "worker": true,
+            "support": false
+          }
         }
       ],
       "generatorUrl": "web/generate.html?jur=au-sa",
       "notes": "Subnational.",
       "legal_system": "common_law",
-      "tier": "subnational"
+      "tier": "subnational",
+      "hierarchy": "local_law_first_then_core"
     },
     "au-tas": {
       "key": "au-tas",
@@ -459,7 +735,12 @@
       "typeLabels": {
         "worker": "Worker",
         "consumer": "Consumer",
-        "multi_stakeholder": "Multi-stakeholder"
+        "multi_stakeholder": "Multi-stakeholder",
+        "producer": "Producer",
+        "housing": "Housing",
+        "agricultural": "Agricultural",
+        "purchasing": "Purchasing",
+        "general": "Co-operative"
       },
       "constraints": {
         "solidarityMinClasses": 0,
@@ -480,25 +761,66 @@
       "regionLabelEn": "Region",
       "types": [
         {
-          "id": "travailleurs",
+          "id": "worker",
+          "ir": "worker",
           "label": "Worker",
-          "hint": "Worker members"
+          "hint": "Members work in the co-op",
+          "defaultMembers": {
+            "user": false,
+            "worker": true,
+            "support": false
+          }
         },
         {
-          "id": "consommateurs",
-          "label": "Consumer",
-          "hint": "User / consumer members"
+          "id": "consumer",
+          "ir": "consumer",
+          "label": "Consumer / user",
+          "hint": "Members use goods or services",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
         },
         {
-          "id": "solidarite",
+          "id": "producer",
+          "ir": "producer",
+          "label": "Producer / marketing",
+          "hint": "Members market or process what they produce",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "housing",
+          "ir": "housing",
+          "label": "Housing",
+          "hint": "Members occupy or manage housing",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "multi_stakeholder",
+          "ir": "multi_stakeholder",
           "label": "Multi-stakeholder",
-          "hint": "More than one member class"
+          "hint": "More than one member class",
+          "defaultMembers": {
+            "user": true,
+            "worker": true,
+            "support": false
+          }
         }
       ],
       "generatorUrl": "web/generate.html?jur=au-tas",
       "notes": "Subnational.",
       "legal_system": "common_law",
-      "tier": "subnational"
+      "tier": "subnational",
+      "hierarchy": "local_law_first_then_core"
     },
     "au-act": {
       "key": "au-act",
@@ -530,7 +852,12 @@
       "typeLabels": {
         "worker": "Worker",
         "consumer": "Consumer",
-        "multi_stakeholder": "Multi-stakeholder"
+        "multi_stakeholder": "Multi-stakeholder",
+        "producer": "Producer",
+        "housing": "Housing",
+        "agricultural": "Agricultural",
+        "purchasing": "Purchasing",
+        "general": "Co-operative"
       },
       "constraints": {
         "solidarityMinClasses": 0,
@@ -551,25 +878,66 @@
       "regionLabelEn": "Region",
       "types": [
         {
-          "id": "travailleurs",
+          "id": "worker",
+          "ir": "worker",
           "label": "Worker",
-          "hint": "Worker members"
+          "hint": "Members work in the co-op",
+          "defaultMembers": {
+            "user": false,
+            "worker": true,
+            "support": false
+          }
         },
         {
-          "id": "consommateurs",
-          "label": "Consumer",
-          "hint": "User / consumer members"
+          "id": "consumer",
+          "ir": "consumer",
+          "label": "Consumer / user",
+          "hint": "Members use goods or services",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
         },
         {
-          "id": "solidarite",
+          "id": "producer",
+          "ir": "producer",
+          "label": "Producer / marketing",
+          "hint": "Members market or process what they produce",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "housing",
+          "ir": "housing",
+          "label": "Housing",
+          "hint": "Members occupy or manage housing",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "multi_stakeholder",
+          "ir": "multi_stakeholder",
           "label": "Multi-stakeholder",
-          "hint": "More than one member class"
+          "hint": "More than one member class",
+          "defaultMembers": {
+            "user": true,
+            "worker": true,
+            "support": false
+          }
         }
       ],
       "generatorUrl": "web/generate.html?jur=au-act",
       "notes": "Territory.",
       "legal_system": "common_law",
-      "tier": "subnational"
+      "tier": "subnational",
+      "hierarchy": "local_law_first_then_core"
     },
     "au-nt": {
       "key": "au-nt",
@@ -601,7 +969,12 @@
       "typeLabels": {
         "worker": "Worker",
         "consumer": "Consumer",
-        "multi_stakeholder": "Multi-stakeholder"
+        "multi_stakeholder": "Multi-stakeholder",
+        "producer": "Producer",
+        "housing": "Housing",
+        "agricultural": "Agricultural",
+        "purchasing": "Purchasing",
+        "general": "Co-operative"
       },
       "constraints": {
         "solidarityMinClasses": 0,
@@ -622,25 +995,66 @@
       "regionLabelEn": "Region",
       "types": [
         {
-          "id": "travailleurs",
+          "id": "worker",
+          "ir": "worker",
           "label": "Worker",
-          "hint": "Worker members"
+          "hint": "Members work in the co-op",
+          "defaultMembers": {
+            "user": false,
+            "worker": true,
+            "support": false
+          }
         },
         {
-          "id": "consommateurs",
-          "label": "Consumer",
-          "hint": "User / consumer members"
+          "id": "consumer",
+          "ir": "consumer",
+          "label": "Consumer / user",
+          "hint": "Members use goods or services",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
         },
         {
-          "id": "solidarite",
+          "id": "producer",
+          "ir": "producer",
+          "label": "Producer / marketing",
+          "hint": "Members market or process what they produce",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "housing",
+          "ir": "housing",
+          "label": "Housing",
+          "hint": "Members occupy or manage housing",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "multi_stakeholder",
+          "ir": "multi_stakeholder",
           "label": "Multi-stakeholder",
-          "hint": "More than one member class"
+          "hint": "More than one member class",
+          "defaultMembers": {
+            "user": true,
+            "worker": true,
+            "support": false
+          }
         }
       ],
       "generatorUrl": "web/generate.html?jur=au-nt",
       "notes": "Territory.",
       "legal_system": "common_law",
-      "tier": "subnational"
+      "tier": "subnational",
+      "hierarchy": "local_law_first_then_core"
     },
     "br": {
       "key": "br",
@@ -672,7 +1086,12 @@
       "typeLabels": {
         "worker": "de trabalho",
         "consumer": "de consumo",
-        "multi_stakeholder": "mista"
+        "multi_stakeholder": "mista",
+        "producer": "de produção",
+        "housing": "habitacional",
+        "agricultural": "agropecuária",
+        "purchasing": "de compras",
+        "general": ""
       },
       "constraints": {
         "solidarityMinClasses": 0,
@@ -693,25 +1112,66 @@
       "regionLabelEn": "Region",
       "types": [
         {
-          "id": "travailleurs",
-          "label": "de trabalho",
-          "hint": "Worker members"
+          "id": "trabalho",
+          "ir": "worker",
+          "label": "Trabalho",
+          "hint": "Os associados trabalham na cooperativa",
+          "defaultMembers": {
+            "user": false,
+            "worker": true,
+            "support": false
+          }
         },
         {
-          "id": "consommateurs",
-          "label": "de consumo",
-          "hint": "User / consumer members"
+          "id": "consumo",
+          "ir": "consumer",
+          "label": "Consumo",
+          "hint": "Os associados usam bens ou serviços",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
         },
         {
-          "id": "solidarite",
-          "label": "mista",
-          "hint": "More than one member class"
+          "id": "habitacao",
+          "ir": "housing",
+          "label": "Habitacional",
+          "hint": "Habitação ou gestão imobiliária",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "agropecuaria",
+          "ir": "agricultural",
+          "label": "Agropecuária",
+          "hint": "Produção ou comercialização rural",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "credito",
+          "ir": "purchasing",
+          "label": "Crédito",
+          "hint": "Cooperativa de crédito / finanças",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
         }
       ],
       "generatorUrl": "web/generate.html?jur=br",
       "notes": "National co-operative policy statute; sectoral rules may apply.",
       "legal_system": "civil_law",
-      "tier": "national"
+      "tier": "national",
+      "hierarchy": "local_law_first_then_core"
     },
     "qc": {
       "key": "qc",
@@ -743,7 +1203,12 @@
       "typeLabels": {
         "worker": "de travailleurs",
         "consumer": "de consommateurs",
-        "multi_stakeholder": "multi-parties prenantes"
+        "multi_stakeholder": "multi-parties prenantes",
+        "producer": "de producteurs",
+        "housing": "d’habitation",
+        "agricultural": "agricole",
+        "purchasing": "d’achat groupé",
+        "general": ""
       },
       "constraints": {
         "solidarityMinClasses": 2,
@@ -759,30 +1224,49 @@
       "stateNames": [
         "québec"
       ],
-      "regionMode": "text",
-      "regionLabelFr": "Région",
-      "regionLabelEn": "Region",
+      "regionMode": "select",
+      "regionLabelFr": "Région administrative",
+      "regionLabelEn": "Administrative region",
       "types": [
         {
           "id": "travailleurs",
-          "label": "de travailleurs",
-          "hint": "Worker members"
+          "ir": "worker",
+          "label": "Travailleurs",
+          "hint": "Les membres travaillent dans l’entreprise (Loi sur les coopératives)",
+          "defaultMembers": {
+            "user": false,
+            "worker": true,
+            "support": false
+          }
         },
         {
           "id": "consommateurs",
-          "label": "de consommateurs",
-          "hint": "User / consumer members"
+          "ir": "consumer",
+          "label": "Consommateurs",
+          "hint": "Les membres utilisent les biens ou services",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
         },
         {
           "id": "solidarite",
-          "label": "multi-parties prenantes",
-          "hint": "More than one member class"
+          "ir": "multi_stakeholder",
+          "label": "Solidarité",
+          "hint": "Au moins deux catégories de membres (C-67.2)",
+          "defaultMembers": {
+            "user": true,
+            "worker": true,
+            "support": false
+          }
         }
       ],
       "generatorUrl": "web/generate.html?jur=qc",
       "notes": "Live handbook + bots.",
       "legal_system": "civil_law",
-      "tier": "subnational"
+      "tier": "subnational",
+      "hierarchy": "local_law_first_then_core"
     },
     "on": {
       "key": "on",
@@ -814,7 +1298,12 @@
       "typeLabels": {
         "worker": "Worker",
         "consumer": "Consumer",
-        "multi_stakeholder": "Multi-stakeholder"
+        "multi_stakeholder": "Multi-stakeholder",
+        "producer": "Producer",
+        "housing": "Housing",
+        "agricultural": "Agricultural",
+        "purchasing": "Purchasing",
+        "general": "Co-operative"
       },
       "constraints": {
         "solidarityMinClasses": 0,
@@ -835,25 +1324,66 @@
       "regionLabelEn": "Region",
       "types": [
         {
-          "id": "travailleurs",
+          "id": "worker",
+          "ir": "worker",
           "label": "Worker",
-          "hint": "Worker members"
+          "hint": "Members work in the co-op",
+          "defaultMembers": {
+            "user": false,
+            "worker": true,
+            "support": false
+          }
         },
         {
-          "id": "consommateurs",
-          "label": "Consumer",
-          "hint": "User / consumer members"
+          "id": "consumer",
+          "ir": "consumer",
+          "label": "Consumer / user",
+          "hint": "Members use goods or services",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
         },
         {
-          "id": "solidarite",
+          "id": "producer",
+          "ir": "producer",
+          "label": "Producer / marketing",
+          "hint": "Members market or process what they produce",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "housing",
+          "ir": "housing",
+          "label": "Housing",
+          "hint": "Members occupy or manage housing",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "multi_stakeholder",
+          "ir": "multi_stakeholder",
           "label": "Multi-stakeholder",
-          "hint": "More than one member class"
+          "hint": "More than one member class",
+          "defaultMembers": {
+            "user": true,
+            "worker": true,
+            "support": false
+          }
         }
       ],
       "generatorUrl": "web/generate.html?jur=on",
       "notes": "Live handbook + bots.",
       "legal_system": "common_law",
-      "tier": "subnational"
+      "tier": "subnational",
+      "hierarchy": "local_law_first_then_core"
     },
     "mb": {
       "key": "mb",
@@ -885,7 +1415,12 @@
       "typeLabels": {
         "worker": "Worker",
         "consumer": "Consumer",
-        "multi_stakeholder": "Multi-stakeholder"
+        "multi_stakeholder": "Multi-stakeholder",
+        "producer": "Producer",
+        "housing": "Housing",
+        "agricultural": "Agricultural",
+        "purchasing": "Purchasing",
+        "general": "Co-operative"
       },
       "constraints": {
         "solidarityMinClasses": 0,
@@ -906,25 +1441,66 @@
       "regionLabelEn": "Region",
       "types": [
         {
-          "id": "travailleurs",
+          "id": "worker",
+          "ir": "worker",
           "label": "Worker",
-          "hint": "Worker members"
+          "hint": "Members work in the co-op",
+          "defaultMembers": {
+            "user": false,
+            "worker": true,
+            "support": false
+          }
         },
         {
-          "id": "consommateurs",
-          "label": "Consumer",
-          "hint": "User / consumer members"
+          "id": "consumer",
+          "ir": "consumer",
+          "label": "Consumer / user",
+          "hint": "Members use goods or services",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
         },
         {
-          "id": "solidarite",
+          "id": "producer",
+          "ir": "producer",
+          "label": "Producer / marketing",
+          "hint": "Members market or process what they produce",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "housing",
+          "ir": "housing",
+          "label": "Housing",
+          "hint": "Members occupy or manage housing",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "multi_stakeholder",
+          "ir": "multi_stakeholder",
           "label": "Multi-stakeholder",
-          "hint": "More than one member class"
+          "hint": "More than one member class",
+          "defaultMembers": {
+            "user": true,
+            "worker": true,
+            "support": false
+          }
         }
       ],
       "generatorUrl": "web/generate.html?jur=mb",
       "notes": "Live handbook + bots.",
       "legal_system": "common_law",
-      "tier": "subnational"
+      "tier": "subnational",
+      "hierarchy": "local_law_first_then_core"
     },
     "bc": {
       "key": "bc",
@@ -956,7 +1532,12 @@
       "typeLabels": {
         "worker": "Worker",
         "consumer": "Consumer",
-        "multi_stakeholder": "Multi-stakeholder"
+        "multi_stakeholder": "Multi-stakeholder",
+        "producer": "Producer",
+        "housing": "Housing",
+        "agricultural": "Agricultural",
+        "purchasing": "Purchasing",
+        "general": "Co-operative"
       },
       "constraints": {
         "solidarityMinClasses": 0,
@@ -977,25 +1558,66 @@
       "regionLabelEn": "Region",
       "types": [
         {
-          "id": "travailleurs",
+          "id": "worker",
+          "ir": "worker",
           "label": "Worker",
-          "hint": "Worker members"
+          "hint": "Members work in the co-op",
+          "defaultMembers": {
+            "user": false,
+            "worker": true,
+            "support": false
+          }
         },
         {
-          "id": "consommateurs",
-          "label": "Consumer",
-          "hint": "User / consumer members"
+          "id": "consumer",
+          "ir": "consumer",
+          "label": "Consumer / user",
+          "hint": "Members use goods or services",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
         },
         {
-          "id": "solidarite",
+          "id": "producer",
+          "ir": "producer",
+          "label": "Producer / marketing",
+          "hint": "Members market or process what they produce",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "housing",
+          "ir": "housing",
+          "label": "Housing",
+          "hint": "Members occupy or manage housing",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "multi_stakeholder",
+          "ir": "multi_stakeholder",
           "label": "Multi-stakeholder",
-          "hint": "More than one member class"
+          "hint": "More than one member class",
+          "defaultMembers": {
+            "user": true,
+            "worker": true,
+            "support": false
+          }
         }
       ],
       "generatorUrl": "web/generate.html?jur=bc",
       "notes": "Live handbook + bots.",
       "legal_system": "common_law",
-      "tier": "subnational"
+      "tier": "subnational",
+      "hierarchy": "local_law_first_then_core"
     },
     "ab": {
       "key": "ab",
@@ -1027,7 +1649,12 @@
       "typeLabels": {
         "worker": "Worker",
         "consumer": "Consumer",
-        "multi_stakeholder": "Multi-stakeholder"
+        "multi_stakeholder": "Multi-stakeholder",
+        "producer": "Producer",
+        "housing": "Housing",
+        "agricultural": "Agricultural",
+        "purchasing": "Purchasing",
+        "general": "Co-operative"
       },
       "constraints": {
         "solidarityMinClasses": 0,
@@ -1048,25 +1675,66 @@
       "regionLabelEn": "Region",
       "types": [
         {
-          "id": "travailleurs",
+          "id": "worker",
+          "ir": "worker",
           "label": "Worker",
-          "hint": "Worker members"
+          "hint": "Members work in the co-op",
+          "defaultMembers": {
+            "user": false,
+            "worker": true,
+            "support": false
+          }
         },
         {
-          "id": "consommateurs",
-          "label": "Consumer",
-          "hint": "User / consumer members"
+          "id": "consumer",
+          "ir": "consumer",
+          "label": "Consumer / user",
+          "hint": "Members use goods or services",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
         },
         {
-          "id": "solidarite",
+          "id": "producer",
+          "ir": "producer",
+          "label": "Producer / marketing",
+          "hint": "Members market or process what they produce",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "housing",
+          "ir": "housing",
+          "label": "Housing",
+          "hint": "Members occupy or manage housing",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "multi_stakeholder",
+          "ir": "multi_stakeholder",
           "label": "Multi-stakeholder",
-          "hint": "More than one member class"
+          "hint": "More than one member class",
+          "defaultMembers": {
+            "user": true,
+            "worker": true,
+            "support": false
+          }
         }
       ],
       "generatorUrl": "web/generate.html?jur=ab",
       "notes": "Provincial co-op statute — bootstrap next.",
       "legal_system": "common_law",
-      "tier": "subnational"
+      "tier": "subnational",
+      "hierarchy": "local_law_first_then_core"
     },
     "sk": {
       "key": "sk",
@@ -1098,7 +1766,12 @@
       "typeLabels": {
         "worker": "Worker",
         "consumer": "Consumer",
-        "multi_stakeholder": "Multi-stakeholder"
+        "multi_stakeholder": "Multi-stakeholder",
+        "producer": "Producer",
+        "housing": "Housing",
+        "agricultural": "Agricultural",
+        "purchasing": "Purchasing",
+        "general": "Co-operative"
       },
       "constraints": {
         "solidarityMinClasses": 0,
@@ -1119,25 +1792,66 @@
       "regionLabelEn": "Region",
       "types": [
         {
-          "id": "travailleurs",
+          "id": "worker",
+          "ir": "worker",
           "label": "Worker",
-          "hint": "Worker members"
+          "hint": "Members work in the co-op",
+          "defaultMembers": {
+            "user": false,
+            "worker": true,
+            "support": false
+          }
         },
         {
-          "id": "consommateurs",
-          "label": "Consumer",
-          "hint": "User / consumer members"
+          "id": "consumer",
+          "ir": "consumer",
+          "label": "Consumer / user",
+          "hint": "Members use goods or services",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
         },
         {
-          "id": "solidarite",
+          "id": "producer",
+          "ir": "producer",
+          "label": "Producer / marketing",
+          "hint": "Members market or process what they produce",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "housing",
+          "ir": "housing",
+          "label": "Housing",
+          "hint": "Members occupy or manage housing",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "multi_stakeholder",
+          "ir": "multi_stakeholder",
           "label": "Multi-stakeholder",
-          "hint": "More than one member class"
+          "hint": "More than one member class",
+          "defaultMembers": {
+            "user": true,
+            "worker": true,
+            "support": false
+          }
         }
       ],
       "generatorUrl": "web/generate.html?jur=sk",
       "notes": "Provincial.",
       "legal_system": "common_law",
-      "tier": "subnational"
+      "tier": "subnational",
+      "hierarchy": "local_law_first_then_core"
     },
     "fed": {
       "key": "fed",
@@ -1169,7 +1883,12 @@
       "typeLabels": {
         "worker": "Worker",
         "consumer": "Consumer",
-        "multi_stakeholder": "Multi-stakeholder"
+        "multi_stakeholder": "Multi-stakeholder",
+        "producer": "Producer",
+        "housing": "Housing",
+        "agricultural": "Agricultural",
+        "purchasing": "Purchasing",
+        "general": "Co-operative"
       },
       "constraints": {
         "solidarityMinClasses": 0,
@@ -1190,25 +1909,66 @@
       "regionLabelEn": "Region",
       "types": [
         {
-          "id": "travailleurs",
+          "id": "worker",
+          "ir": "worker",
           "label": "Worker",
-          "hint": "Worker members"
+          "hint": "Members work in the co-op",
+          "defaultMembers": {
+            "user": false,
+            "worker": true,
+            "support": false
+          }
         },
         {
-          "id": "consommateurs",
-          "label": "Consumer",
-          "hint": "User / consumer members"
+          "id": "consumer",
+          "ir": "consumer",
+          "label": "Consumer / user",
+          "hint": "Members use goods or services",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
         },
         {
-          "id": "solidarite",
+          "id": "producer",
+          "ir": "producer",
+          "label": "Producer / marketing",
+          "hint": "Members market or process what they produce",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "housing",
+          "ir": "housing",
+          "label": "Housing",
+          "hint": "Members occupy or manage housing",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "multi_stakeholder",
+          "ir": "multi_stakeholder",
           "label": "Multi-stakeholder",
-          "hint": "More than one member class"
+          "hint": "More than one member class",
+          "defaultMembers": {
+            "user": true,
+            "worker": true,
+            "support": false
+          }
         }
       ],
       "generatorUrl": "web/generate.html?jur=fed",
       "notes": "Optional federal charter for multi-jurisdictional co-ops — not a replacement for provincial modules.",
       "legal_system": "common_law",
-      "tier": "subnational"
+      "tier": "subnational",
+      "hierarchy": "local_law_first_then_core"
     },
     "cn": {
       "key": "cn",
@@ -1240,7 +2000,12 @@
       "typeLabels": {
         "worker": "Worker",
         "consumer": "Consumer",
-        "multi_stakeholder": "Multi-stakeholder"
+        "multi_stakeholder": "Multi-stakeholder",
+        "producer": "Producer",
+        "housing": "Housing",
+        "agricultural": "Agricultural",
+        "purchasing": "Purchasing",
+        "general": "Co-operative"
       },
       "constraints": {
         "solidarityMinClasses": 0,
@@ -1261,25 +2026,66 @@
       "regionLabelEn": "Region",
       "types": [
         {
-          "id": "travailleurs",
+          "id": "worker",
+          "ir": "worker",
           "label": "Worker",
-          "hint": "Worker members"
+          "hint": "Members work in the co-op",
+          "defaultMembers": {
+            "user": false,
+            "worker": true,
+            "support": false
+          }
         },
         {
-          "id": "consommateurs",
-          "label": "Consumer",
-          "hint": "User / consumer members"
+          "id": "consumer",
+          "ir": "consumer",
+          "label": "Consumer / user",
+          "hint": "Members use goods or services",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
         },
         {
-          "id": "solidarite",
+          "id": "producer",
+          "ir": "producer",
+          "label": "Producer / marketing",
+          "hint": "Members market or process what they produce",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "housing",
+          "ir": "housing",
+          "label": "Housing",
+          "hint": "Members occupy or manage housing",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "multi_stakeholder",
+          "ir": "multi_stakeholder",
           "label": "Multi-stakeholder",
-          "hint": "More than one member class"
+          "hint": "More than one member class",
+          "defaultMembers": {
+            "user": true,
+            "worker": true,
+            "support": false
+          }
         }
       ],
       "generatorUrl": "web/generate.html?jur=cn",
       "notes": "Multiple co-op vehicle types; verify English/official consolidation before concordance.",
       "legal_system": "civil_law",
-      "tier": "national"
+      "tier": "national",
+      "hierarchy": "local_law_first_then_core"
     },
     "fr": {
       "key": "fr",
@@ -1311,7 +2117,12 @@
       "typeLabels": {
         "worker": "de travailleurs",
         "consumer": "de consommateurs",
-        "multi_stakeholder": "multi-parties prenantes"
+        "multi_stakeholder": "multi-parties prenantes",
+        "producer": "de producteurs",
+        "housing": "d’habitation",
+        "agricultural": "agricole",
+        "purchasing": "d’achat groupé",
+        "general": ""
       },
       "constraints": {
         "solidarityMinClasses": 0,
@@ -1332,25 +2143,66 @@
       "regionLabelEn": "Region",
       "types": [
         {
-          "id": "travailleurs",
-          "label": "de travailleurs",
-          "hint": "Worker members"
+          "id": "scop",
+          "ir": "worker",
+          "label": "SCOP",
+          "hint": "Société coopérative et participative — salariés associés",
+          "defaultMembers": {
+            "user": false,
+            "worker": true,
+            "support": false
+          }
         },
         {
-          "id": "consommateurs",
-          "label": "de consommateurs",
-          "hint": "User / consumer members"
+          "id": "scic",
+          "ir": "multi_stakeholder",
+          "label": "SCIC",
+          "hint": "Société coopérative d’intérêt collectif — multi-sociétariat",
+          "defaultMembers": {
+            "user": true,
+            "worker": true,
+            "support": true
+          }
         },
         {
-          "id": "solidarite",
-          "label": "multi-parties prenantes",
-          "hint": "More than one member class"
+          "id": "consommation",
+          "ir": "consumer",
+          "label": "Consommation",
+          "hint": "Coopérative de consommateurs",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "habitation",
+          "ir": "housing",
+          "label": "Habitation",
+          "hint": "Coopérative d’habitants / HLM coopératif",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "agricole",
+          "ir": "agricultural",
+          "label": "Agricole",
+          "hint": "Coopérative agricole / CUMA (à préciser)",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
         }
       ],
       "generatorUrl": "web/generate.html?jur=fr",
       "notes": "National; sectoral codes may layer on top.",
       "legal_system": "civil_law",
-      "tier": "national"
+      "tier": "national",
+      "hierarchy": "local_law_first_then_core"
     },
     "de": {
       "key": "de",
@@ -1382,7 +2234,12 @@
       "typeLabels": {
         "worker": "Produktiv",
         "consumer": "Konsum",
-        "multi_stakeholder": "Mehrparteien"
+        "multi_stakeholder": "Mehrparteien",
+        "producer": "Erzeuger",
+        "housing": "Wohnungs",
+        "agricultural": "landwirtschaftliche",
+        "purchasing": "Einkaufs",
+        "general": ""
       },
       "constraints": {
         "solidarityMinClasses": 0,
@@ -1403,25 +2260,66 @@
       "regionLabelEn": "Region",
       "types": [
         {
-          "id": "travailleurs",
-          "label": "Produktiv",
-          "hint": "Worker members"
+          "id": "produktiv",
+          "ir": "worker",
+          "label": "Produktivgenossenschaft",
+          "hint": "Mitglieder arbeiten im Unternehmen",
+          "defaultMembers": {
+            "user": false,
+            "worker": true,
+            "support": false
+          }
         },
         {
-          "id": "consommateurs",
-          "label": "Konsum",
-          "hint": "User / consumer members"
+          "id": "konsum",
+          "ir": "consumer",
+          "label": "Konsumgenossenschaft",
+          "hint": "Mitglieder nutzen Waren oder Dienste",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
         },
         {
-          "id": "solidarite",
-          "label": "Mehrparteien",
-          "hint": "More than one member class"
+          "id": "wohnung",
+          "ir": "housing",
+          "label": "Wohnungsgenossenschaft",
+          "hint": "Mitglieder wohnen oder verwalten Wohnraum",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "landwirtschaft",
+          "ir": "agricultural",
+          "label": "Landwirtschaftliche Genossenschaft",
+          "hint": "Erzeuger / Agrar",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "kredit",
+          "ir": "purchasing",
+          "label": "Kredit- / Einkaufsgenossenschaft",
+          "hint": "Finanz- oder Einkaufskooperation",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
         }
       ],
       "generatorUrl": "web/generate.html?jur=de",
       "notes": "Federal co-operative associations act; Länder administer.",
       "legal_system": "civil_law",
-      "tier": "national"
+      "tier": "national",
+      "hierarchy": "local_law_first_then_core"
     },
     "in-multi": {
       "key": "in-multi",
@@ -1453,7 +2351,12 @@
       "typeLabels": {
         "worker": "Worker",
         "consumer": "Consumer",
-        "multi_stakeholder": "Multi-stakeholder"
+        "multi_stakeholder": "Multi-stakeholder",
+        "producer": "Producer",
+        "housing": "Housing",
+        "agricultural": "Agricultural",
+        "purchasing": "Purchasing",
+        "general": "Co-operative"
       },
       "constraints": {
         "solidarityMinClasses": 0,
@@ -1474,25 +2377,66 @@
       "regionLabelEn": "Region",
       "types": [
         {
-          "id": "travailleurs",
+          "id": "worker",
+          "ir": "worker",
           "label": "Worker",
-          "hint": "Worker members"
+          "hint": "Members work in the co-op",
+          "defaultMembers": {
+            "user": false,
+            "worker": true,
+            "support": false
+          }
         },
         {
-          "id": "consommateurs",
-          "label": "Consumer",
-          "hint": "User / consumer members"
+          "id": "consumer",
+          "ir": "consumer",
+          "label": "Consumer / user",
+          "hint": "Members use goods or services",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
         },
         {
-          "id": "solidarite",
+          "id": "producer",
+          "ir": "producer",
+          "label": "Producer / marketing",
+          "hint": "Members market or process what they produce",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "housing",
+          "ir": "housing",
+          "label": "Housing",
+          "hint": "Members occupy or manage housing",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "multi_stakeholder",
+          "ir": "multi_stakeholder",
           "label": "Multi-stakeholder",
-          "hint": "More than one member class"
+          "hint": "More than one member class",
+          "defaultMembers": {
+            "user": true,
+            "worker": true,
+            "support": false
+          }
         }
       ],
       "generatorUrl": "web/generate.html?jur=in-multi",
       "notes": "Federal for multi-state societies; most co-ops are under State Co-operative Societies Acts.",
       "legal_system": "common_law",
-      "tier": "mixed"
+      "tier": "mixed",
+      "hierarchy": "local_law_first_then_core"
     },
     "in-mh": {
       "key": "in-mh",
@@ -1524,7 +2468,12 @@
       "typeLabels": {
         "worker": "Worker",
         "consumer": "Consumer",
-        "multi_stakeholder": "Multi-stakeholder"
+        "multi_stakeholder": "Multi-stakeholder",
+        "producer": "Producer",
+        "housing": "Housing",
+        "agricultural": "Agricultural",
+        "purchasing": "Purchasing",
+        "general": "Co-operative"
       },
       "constraints": {
         "solidarityMinClasses": 0,
@@ -1545,25 +2494,66 @@
       "regionLabelEn": "Region",
       "types": [
         {
-          "id": "travailleurs",
+          "id": "worker",
+          "ir": "worker",
           "label": "Worker",
-          "hint": "Worker members"
+          "hint": "Members work in the co-op",
+          "defaultMembers": {
+            "user": false,
+            "worker": true,
+            "support": false
+          }
         },
         {
-          "id": "consommateurs",
-          "label": "Consumer",
-          "hint": "User / consumer members"
+          "id": "consumer",
+          "ir": "consumer",
+          "label": "Consumer / user",
+          "hint": "Members use goods or services",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
         },
         {
-          "id": "solidarite",
+          "id": "producer",
+          "ir": "producer",
+          "label": "Producer / marketing",
+          "hint": "Members market or process what they produce",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "housing",
+          "ir": "housing",
+          "label": "Housing",
+          "hint": "Members occupy or manage housing",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "multi_stakeholder",
+          "ir": "multi_stakeholder",
           "label": "Multi-stakeholder",
-          "hint": "More than one member class"
+          "hint": "More than one member class",
+          "defaultMembers": {
+            "user": true,
+            "worker": true,
+            "support": false
+          }
         }
       ],
       "generatorUrl": "web/generate.html?jur=in-mh",
       "notes": "Illustrative state leaf; add other states as needed (IN/<ST>).",
       "legal_system": "common_law",
-      "tier": "mixed"
+      "tier": "mixed",
+      "hierarchy": "local_law_first_then_core"
     },
     "id": {
       "key": "id",
@@ -1595,7 +2585,12 @@
       "typeLabels": {
         "worker": "Worker",
         "consumer": "Consumer",
-        "multi_stakeholder": "Multi-stakeholder"
+        "multi_stakeholder": "Multi-stakeholder",
+        "producer": "Producer",
+        "housing": "Housing",
+        "agricultural": "Agricultural",
+        "purchasing": "Purchasing",
+        "general": "Co-operative"
       },
       "constraints": {
         "solidarityMinClasses": 0,
@@ -1616,25 +2611,66 @@
       "regionLabelEn": "Region",
       "types": [
         {
-          "id": "travailleurs",
+          "id": "worker",
+          "ir": "worker",
           "label": "Worker",
-          "hint": "Worker members"
+          "hint": "Members work in the co-op",
+          "defaultMembers": {
+            "user": false,
+            "worker": true,
+            "support": false
+          }
         },
         {
-          "id": "consommateurs",
-          "label": "Consumer",
-          "hint": "User / consumer members"
+          "id": "consumer",
+          "ir": "consumer",
+          "label": "Consumer / user",
+          "hint": "Members use goods or services",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
         },
         {
-          "id": "solidarite",
+          "id": "producer",
+          "ir": "producer",
+          "label": "Producer / marketing",
+          "hint": "Members market or process what they produce",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "housing",
+          "ir": "housing",
+          "label": "Housing",
+          "hint": "Members occupy or manage housing",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "multi_stakeholder",
+          "ir": "multi_stakeholder",
           "label": "Multi-stakeholder",
-          "hint": "More than one member class"
+          "hint": "More than one member class",
+          "defaultMembers": {
+            "user": true,
+            "worker": true,
+            "support": false
+          }
         }
       ],
       "generatorUrl": "web/generate.html?jur=id",
       "notes": "Confirm current UU number and implementing regulations.",
       "legal_system": "civil_law",
-      "tier": "national"
+      "tier": "national",
+      "hierarchy": "local_law_first_then_core"
     },
     "it": {
       "key": "it",
@@ -1666,7 +2702,12 @@
       "typeLabels": {
         "worker": "Worker",
         "consumer": "Consumer",
-        "multi_stakeholder": "Multi-stakeholder"
+        "multi_stakeholder": "Multi-stakeholder",
+        "producer": "Producer",
+        "housing": "Housing",
+        "agricultural": "Agricultural",
+        "purchasing": "Purchasing",
+        "general": "Co-operative"
       },
       "constraints": {
         "solidarityMinClasses": 0,
@@ -1687,25 +2728,66 @@
       "regionLabelEn": "Region",
       "types": [
         {
-          "id": "travailleurs",
+          "id": "worker",
+          "ir": "worker",
           "label": "Worker",
-          "hint": "Worker members"
+          "hint": "Members work in the co-op",
+          "defaultMembers": {
+            "user": false,
+            "worker": true,
+            "support": false
+          }
         },
         {
-          "id": "consommateurs",
-          "label": "Consumer",
-          "hint": "User / consumer members"
+          "id": "consumer",
+          "ir": "consumer",
+          "label": "Consumer / user",
+          "hint": "Members use goods or services",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
         },
         {
-          "id": "solidarite",
+          "id": "producer",
+          "ir": "producer",
+          "label": "Producer / marketing",
+          "hint": "Members market or process what they produce",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "housing",
+          "ir": "housing",
+          "label": "Housing",
+          "hint": "Members occupy or manage housing",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "multi_stakeholder",
+          "ir": "multi_stakeholder",
           "label": "Multi-stakeholder",
-          "hint": "More than one member class"
+          "hint": "More than one member class",
+          "defaultMembers": {
+            "user": true,
+            "worker": true,
+            "support": false
+          }
         }
       ],
       "generatorUrl": "web/generate.html?jur=it",
       "notes": "Civil Code + special co-op legislation.",
       "legal_system": "civil_law",
-      "tier": "national"
+      "tier": "national",
+      "hierarchy": "local_law_first_then_core"
     },
     "jp": {
       "key": "jp",
@@ -1737,7 +2819,12 @@
       "typeLabels": {
         "worker": "Worker",
         "consumer": "Consumer",
-        "multi_stakeholder": "Multi-stakeholder"
+        "multi_stakeholder": "Multi-stakeholder",
+        "producer": "Producer",
+        "housing": "Housing",
+        "agricultural": "Agricultural",
+        "purchasing": "Purchasing",
+        "general": "Co-operative"
       },
       "constraints": {
         "solidarityMinClasses": 0,
@@ -1758,25 +2845,66 @@
       "regionLabelEn": "Region",
       "types": [
         {
-          "id": "travailleurs",
+          "id": "worker",
+          "ir": "worker",
           "label": "Worker",
-          "hint": "Worker members"
+          "hint": "Members work in the co-op",
+          "defaultMembers": {
+            "user": false,
+            "worker": true,
+            "support": false
+          }
         },
         {
-          "id": "consommateurs",
-          "label": "Consumer",
-          "hint": "User / consumer members"
+          "id": "consumer",
+          "ir": "consumer",
+          "label": "Consumer / user",
+          "hint": "Members use goods or services",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
         },
         {
-          "id": "solidarite",
+          "id": "producer",
+          "ir": "producer",
+          "label": "Producer / marketing",
+          "hint": "Members market or process what they produce",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "housing",
+          "ir": "housing",
+          "label": "Housing",
+          "hint": "Members occupy or manage housing",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "multi_stakeholder",
+          "ir": "multi_stakeholder",
           "label": "Multi-stakeholder",
-          "hint": "More than one member class"
+          "hint": "More than one member class",
+          "defaultMembers": {
+            "user": true,
+            "worker": true,
+            "support": false
+          }
         }
       ],
       "generatorUrl": "web/generate.html?jur=jp",
       "notes": "Japan uses multiple type-specific statutes rather than one general co-op code.",
       "legal_system": "civil_law",
-      "tier": "national_sectoral"
+      "tier": "national_sectoral",
+      "hierarchy": "local_law_first_then_core"
     },
     "kr": {
       "key": "kr",
@@ -1808,7 +2936,12 @@
       "typeLabels": {
         "worker": "Worker",
         "consumer": "Consumer",
-        "multi_stakeholder": "Multi-stakeholder"
+        "multi_stakeholder": "Multi-stakeholder",
+        "producer": "Producer",
+        "housing": "Housing",
+        "agricultural": "Agricultural",
+        "purchasing": "Purchasing",
+        "general": "Co-operative"
       },
       "constraints": {
         "solidarityMinClasses": 0,
@@ -1829,25 +2962,66 @@
       "regionLabelEn": "Region",
       "types": [
         {
-          "id": "travailleurs",
+          "id": "worker",
+          "ir": "worker",
           "label": "Worker",
-          "hint": "Worker members"
+          "hint": "Members work in the co-op",
+          "defaultMembers": {
+            "user": false,
+            "worker": true,
+            "support": false
+          }
         },
         {
-          "id": "consommateurs",
-          "label": "Consumer",
-          "hint": "User / consumer members"
+          "id": "consumer",
+          "ir": "consumer",
+          "label": "Consumer / user",
+          "hint": "Members use goods or services",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
         },
         {
-          "id": "solidarite",
+          "id": "producer",
+          "ir": "producer",
+          "label": "Producer / marketing",
+          "hint": "Members market or process what they produce",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "housing",
+          "ir": "housing",
+          "label": "Housing",
+          "hint": "Members occupy or manage housing",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "multi_stakeholder",
+          "ir": "multi_stakeholder",
           "label": "Multi-stakeholder",
-          "hint": "More than one member class"
+          "hint": "More than one member class",
+          "defaultMembers": {
+            "user": true,
+            "worker": true,
+            "support": false
+          }
         }
       ],
       "generatorUrl": "web/generate.html?jur=kr",
       "notes": "Verify English title and sectoral layering.",
       "legal_system": "civil_law",
-      "tier": "national"
+      "tier": "national",
+      "hierarchy": "local_law_first_then_core"
     },
     "mx": {
       "key": "mx",
@@ -1879,7 +3053,12 @@
       "typeLabels": {
         "worker": "de trabajo",
         "consumer": "de consumidores",
-        "multi_stakeholder": "integral / mixta"
+        "multi_stakeholder": "integral / mixta",
+        "producer": "de productores",
+        "housing": "de vivienda",
+        "agricultural": "agropecuaria",
+        "purchasing": "de aprovisionamiento",
+        "general": ""
       },
       "constraints": {
         "solidarityMinClasses": 0,
@@ -1900,25 +3079,66 @@
       "regionLabelEn": "Region",
       "types": [
         {
-          "id": "travailleurs",
-          "label": "de trabajo",
-          "hint": "Worker members"
+          "id": "trabajo",
+          "ir": "worker",
+          "label": "Trabajo",
+          "hint": "Los asociados trabajan en la cooperativa",
+          "defaultMembers": {
+            "user": false,
+            "worker": true,
+            "support": false
+          }
         },
         {
-          "id": "consommateurs",
-          "label": "de consumidores",
-          "hint": "User / consumer members"
+          "id": "consumo",
+          "ir": "consumer",
+          "label": "Consumo",
+          "hint": "Los asociados usan bienes o servicios",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
         },
         {
-          "id": "solidarite",
-          "label": "integral / mixta",
-          "hint": "More than one member class"
+          "id": "vivienda",
+          "ir": "housing",
+          "label": "Vivienda",
+          "hint": "Vivienda o gestión habitacional",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "agropecuaria",
+          "ir": "agricultural",
+          "label": "Agropecuaria",
+          "hint": "Producción o comercialización agropecuaria",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "servicios",
+          "ir": "multi_stakeholder",
+          "label": "Servicios / mixta",
+          "hint": "Varias clases de asociados",
+          "defaultMembers": {
+            "user": true,
+            "worker": true,
+            "support": false
+          }
         }
       ],
       "generatorUrl": "web/generate.html?jur=mx",
       "notes": "National general co-operative societies law.",
       "legal_system": "civil_law",
-      "tier": "national"
+      "tier": "national",
+      "hierarchy": "local_law_first_then_core"
     },
     "ru": {
       "key": "ru",
@@ -1950,7 +3170,12 @@
       "typeLabels": {
         "worker": "Worker",
         "consumer": "Consumer",
-        "multi_stakeholder": "Multi-stakeholder"
+        "multi_stakeholder": "Multi-stakeholder",
+        "producer": "Producer",
+        "housing": "Housing",
+        "agricultural": "Agricultural",
+        "purchasing": "Purchasing",
+        "general": "Co-operative"
       },
       "constraints": {
         "solidarityMinClasses": 0,
@@ -1971,25 +3196,66 @@
       "regionLabelEn": "Region",
       "types": [
         {
-          "id": "travailleurs",
+          "id": "worker",
+          "ir": "worker",
           "label": "Worker",
-          "hint": "Worker members"
+          "hint": "Members work in the co-op",
+          "defaultMembers": {
+            "user": false,
+            "worker": true,
+            "support": false
+          }
         },
         {
-          "id": "consommateurs",
-          "label": "Consumer",
-          "hint": "User / consumer members"
+          "id": "consumer",
+          "ir": "consumer",
+          "label": "Consumer / user",
+          "hint": "Members use goods or services",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
         },
         {
-          "id": "solidarite",
+          "id": "producer",
+          "ir": "producer",
+          "label": "Producer / marketing",
+          "hint": "Members market or process what they produce",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "housing",
+          "ir": "housing",
+          "label": "Housing",
+          "hint": "Members occupy or manage housing",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "multi_stakeholder",
+          "ir": "multi_stakeholder",
           "label": "Multi-stakeholder",
-          "hint": "More than one member class"
+          "hint": "More than one member class",
+          "defaultMembers": {
+            "user": true,
+            "worker": true,
+            "support": false
+          }
         }
       ],
       "generatorUrl": "web/generate.html?jur=ru",
       "notes": "Multiple federal acts; confirm before concordance.",
       "legal_system": "civil_law",
-      "tier": "national"
+      "tier": "national",
+      "hierarchy": "local_law_first_then_core"
     },
     "sa": {
       "key": "sa",
@@ -2021,7 +3287,12 @@
       "typeLabels": {
         "worker": "Worker",
         "consumer": "Consumer",
-        "multi_stakeholder": "Multi-stakeholder"
+        "multi_stakeholder": "Multi-stakeholder",
+        "producer": "Producer",
+        "housing": "Housing",
+        "agricultural": "Agricultural",
+        "purchasing": "Purchasing",
+        "general": "Co-operative"
       },
       "constraints": {
         "solidarityMinClasses": 0,
@@ -2042,25 +3313,66 @@
       "regionLabelEn": "Region",
       "types": [
         {
-          "id": "travailleurs",
+          "id": "worker",
+          "ir": "worker",
           "label": "Worker",
-          "hint": "Worker members"
+          "hint": "Members work in the co-op",
+          "defaultMembers": {
+            "user": false,
+            "worker": true,
+            "support": false
+          }
         },
         {
-          "id": "consommateurs",
-          "label": "Consumer",
-          "hint": "User / consumer members"
+          "id": "consumer",
+          "ir": "consumer",
+          "label": "Consumer / user",
+          "hint": "Members use goods or services",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
         },
         {
-          "id": "solidarite",
+          "id": "producer",
+          "ir": "producer",
+          "label": "Producer / marketing",
+          "hint": "Members market or process what they produce",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "housing",
+          "ir": "housing",
+          "label": "Housing",
+          "hint": "Members occupy or manage housing",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "multi_stakeholder",
+          "ir": "multi_stakeholder",
           "label": "Multi-stakeholder",
-          "hint": "More than one member class"
+          "hint": "More than one member class",
+          "defaultMembers": {
+            "user": true,
+            "worker": true,
+            "support": false
+          }
         }
       ],
       "generatorUrl": "web/generate.html?jur=sa",
       "notes": "Verify current co-op societies framework and English translations carefully.",
       "legal_system": "islamic_civil_mix",
-      "tier": "national"
+      "tier": "national",
+      "hierarchy": "local_law_first_then_core"
     },
     "za": {
       "key": "za",
@@ -2092,7 +3404,12 @@
       "typeLabels": {
         "worker": "Worker",
         "consumer": "Consumer",
-        "multi_stakeholder": "Multi-stakeholder"
+        "multi_stakeholder": "Multi-stakeholder",
+        "producer": "Producer",
+        "housing": "Housing",
+        "agricultural": "Agricultural",
+        "purchasing": "Purchasing",
+        "general": "Co-operative"
       },
       "constraints": {
         "solidarityMinClasses": 0,
@@ -2113,25 +3430,66 @@
       "regionLabelEn": "Region",
       "types": [
         {
-          "id": "travailleurs",
+          "id": "worker",
+          "ir": "worker",
           "label": "Worker",
-          "hint": "Worker members"
+          "hint": "Members work in the co-op",
+          "defaultMembers": {
+            "user": false,
+            "worker": true,
+            "support": false
+          }
         },
         {
-          "id": "consommateurs",
-          "label": "Consumer",
-          "hint": "User / consumer members"
+          "id": "consumer",
+          "ir": "consumer",
+          "label": "Consumer / user",
+          "hint": "Members use goods or services",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
         },
         {
-          "id": "solidarite",
+          "id": "producer",
+          "ir": "producer",
+          "label": "Producer / marketing",
+          "hint": "Members market or process what they produce",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "housing",
+          "ir": "housing",
+          "label": "Housing",
+          "hint": "Members occupy or manage housing",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "multi_stakeholder",
+          "ir": "multi_stakeholder",
           "label": "Multi-stakeholder",
-          "hint": "More than one member class"
+          "hint": "More than one member class",
+          "defaultMembers": {
+            "user": true,
+            "worker": true,
+            "support": false
+          }
         }
       ],
       "generatorUrl": "web/generate.html?jur=za",
       "notes": "National co-operatives statute.",
       "legal_system": "mixed",
-      "tier": "national"
+      "tier": "national",
+      "hierarchy": "local_law_first_then_core"
     },
     "tr": {
       "key": "tr",
@@ -2163,7 +3521,12 @@
       "typeLabels": {
         "worker": "Worker",
         "consumer": "Consumer",
-        "multi_stakeholder": "Multi-stakeholder"
+        "multi_stakeholder": "Multi-stakeholder",
+        "producer": "Producer",
+        "housing": "Housing",
+        "agricultural": "Agricultural",
+        "purchasing": "Purchasing",
+        "general": "Co-operative"
       },
       "constraints": {
         "solidarityMinClasses": 0,
@@ -2184,25 +3547,66 @@
       "regionLabelEn": "Region",
       "types": [
         {
-          "id": "travailleurs",
+          "id": "worker",
+          "ir": "worker",
           "label": "Worker",
-          "hint": "Worker members"
+          "hint": "Members work in the co-op",
+          "defaultMembers": {
+            "user": false,
+            "worker": true,
+            "support": false
+          }
         },
         {
-          "id": "consommateurs",
-          "label": "Consumer",
-          "hint": "User / consumer members"
+          "id": "consumer",
+          "ir": "consumer",
+          "label": "Consumer / user",
+          "hint": "Members use goods or services",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
         },
         {
-          "id": "solidarite",
+          "id": "producer",
+          "ir": "producer",
+          "label": "Producer / marketing",
+          "hint": "Members market or process what they produce",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "housing",
+          "ir": "housing",
+          "label": "Housing",
+          "hint": "Members occupy or manage housing",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "multi_stakeholder",
+          "ir": "multi_stakeholder",
           "label": "Multi-stakeholder",
-          "hint": "More than one member class"
+          "hint": "More than one member class",
+          "defaultMembers": {
+            "user": true,
+            "worker": true,
+            "support": false
+          }
         }
       ],
       "generatorUrl": "web/generate.html?jur=tr",
       "notes": "National cooperatives law.",
       "legal_system": "civil_law",
-      "tier": "national"
+      "tier": "national",
+      "hierarchy": "local_law_first_then_core"
     },
     "gb-ews": {
       "key": "gb-ews",
@@ -2234,7 +3638,12 @@
       "typeLabels": {
         "worker": "Worker",
         "consumer": "Consumer",
-        "multi_stakeholder": "Multi-stakeholder"
+        "multi_stakeholder": "Multi-stakeholder",
+        "producer": "Producer",
+        "housing": "Housing",
+        "agricultural": "Agricultural",
+        "purchasing": "Purchasing",
+        "general": "Co-operative"
       },
       "constraints": {
         "solidarityMinClasses": 0,
@@ -2255,25 +3664,66 @@
       "regionLabelEn": "Region",
       "types": [
         {
-          "id": "travailleurs",
+          "id": "worker",
+          "ir": "worker",
           "label": "Worker",
-          "hint": "Worker members"
+          "hint": "Members work in the co-op",
+          "defaultMembers": {
+            "user": false,
+            "worker": true,
+            "support": false
+          }
         },
         {
-          "id": "consommateurs",
-          "label": "Consumer",
-          "hint": "User / consumer members"
+          "id": "consumer",
+          "ir": "consumer",
+          "label": "Consumer / user",
+          "hint": "Members use goods or services",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
         },
         {
-          "id": "solidarite",
+          "id": "producer",
+          "ir": "producer",
+          "label": "Producer / marketing",
+          "hint": "Members market or process what they produce",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "housing",
+          "ir": "housing",
+          "label": "Housing",
+          "hint": "Members occupy or manage housing",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "multi_stakeholder",
+          "ir": "multi_stakeholder",
           "label": "Multi-stakeholder",
-          "hint": "More than one member class"
+          "hint": "More than one member class",
+          "defaultMembers": {
+            "user": true,
+            "worker": true,
+            "support": false
+          }
         }
       ],
       "generatorUrl": "web/generate.html?jur=gb-ews",
       "notes": "Primary UK societies act; Scotland/NI nuances may need separate leaves later.",
       "legal_system": "common_law",
-      "tier": "national_with_nations"
+      "tier": "national_with_nations",
+      "hierarchy": "local_law_first_then_core"
     },
     "gb-sct": {
       "key": "gb-sct",
@@ -2305,7 +3755,12 @@
       "typeLabels": {
         "worker": "Worker",
         "consumer": "Consumer",
-        "multi_stakeholder": "Multi-stakeholder"
+        "multi_stakeholder": "Multi-stakeholder",
+        "producer": "Producer",
+        "housing": "Housing",
+        "agricultural": "Agricultural",
+        "purchasing": "Purchasing",
+        "general": "Co-operative"
       },
       "constraints": {
         "solidarityMinClasses": 0,
@@ -2326,25 +3781,66 @@
       "regionLabelEn": "Region",
       "types": [
         {
-          "id": "travailleurs",
+          "id": "worker",
+          "ir": "worker",
           "label": "Worker",
-          "hint": "Worker members"
+          "hint": "Members work in the co-op",
+          "defaultMembers": {
+            "user": false,
+            "worker": true,
+            "support": false
+          }
         },
         {
-          "id": "consommateurs",
-          "label": "Consumer",
-          "hint": "User / consumer members"
+          "id": "consumer",
+          "ir": "consumer",
+          "label": "Consumer / user",
+          "hint": "Members use goods or services",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
         },
         {
-          "id": "solidarite",
+          "id": "producer",
+          "ir": "producer",
+          "label": "Producer / marketing",
+          "hint": "Members market or process what they produce",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "housing",
+          "ir": "housing",
+          "label": "Housing",
+          "hint": "Members occupy or manage housing",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "multi_stakeholder",
+          "ir": "multi_stakeholder",
           "label": "Multi-stakeholder",
-          "hint": "More than one member class"
+          "hint": "More than one member class",
+          "defaultMembers": {
+            "user": true,
+            "worker": true,
+            "support": false
+          }
         }
       ],
       "generatorUrl": "web/generate.html?jur=gb-sct",
       "notes": "May share 2014 Act with local practice differences.",
       "legal_system": "common_law",
-      "tier": "national_with_nations"
+      "tier": "national_with_nations",
+      "hierarchy": "local_law_first_then_core"
     },
     "us-ny": {
       "key": "us-ny",
@@ -2376,7 +3872,12 @@
       "typeLabels": {
         "worker": "Worker",
         "consumer": "Consumer",
-        "multi_stakeholder": "Multi-stakeholder"
+        "multi_stakeholder": "Multi-stakeholder",
+        "producer": "Producer",
+        "housing": "Housing",
+        "agricultural": "Agricultural",
+        "purchasing": "Purchasing",
+        "general": "Co-operative"
       },
       "constraints": {
         "solidarityMinClasses": 0,
@@ -2397,25 +3898,66 @@
       "regionLabelEn": "Region",
       "types": [
         {
-          "id": "travailleurs",
+          "id": "worker",
+          "ir": "worker",
           "label": "Worker",
-          "hint": "Worker members"
+          "hint": "Members work in the co-op",
+          "defaultMembers": {
+            "user": false,
+            "worker": true,
+            "support": false
+          }
         },
         {
-          "id": "consommateurs",
+          "id": "consumer",
+          "ir": "consumer",
           "label": "Consumer",
-          "hint": "User / consumer members"
+          "hint": "Members buy goods or services",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
         },
         {
-          "id": "solidarite",
-          "label": "Multi-stakeholder",
-          "hint": "More than one member class"
+          "id": "producer",
+          "ir": "producer",
+          "label": "Producer",
+          "hint": "Members market production jointly",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "purchasing",
+          "ir": "purchasing",
+          "label": "Purchasing / shared services",
+          "hint": "Members pool purchasing power",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "housing",
+          "ir": "housing",
+          "label": "Housing",
+          "hint": "Members occupy or manage housing",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
         }
       ],
       "generatorUrl": "web/generate.html?jur=us-ny",
       "notes": "State-level co-op statute (example leaf). Add US/<ST> per state.",
       "legal_system": "common_law",
-      "tier": "subnational"
+      "tier": "subnational",
+      "hierarchy": "local_law_first_then_core"
     },
     "us-ca": {
       "key": "us-ca",
@@ -2447,7 +3989,12 @@
       "typeLabels": {
         "worker": "Worker",
         "consumer": "Consumer",
-        "multi_stakeholder": "Multi-stakeholder"
+        "multi_stakeholder": "Multi-stakeholder",
+        "producer": "Producer",
+        "housing": "Housing",
+        "agricultural": "Agricultural",
+        "purchasing": "Purchasing",
+        "general": "Co-operative"
       },
       "constraints": {
         "solidarityMinClasses": 0,
@@ -2468,25 +4015,66 @@
       "regionLabelEn": "Region",
       "types": [
         {
-          "id": "travailleurs",
+          "id": "worker",
+          "ir": "worker",
           "label": "Worker",
-          "hint": "Worker members"
+          "hint": "Members work in the co-op",
+          "defaultMembers": {
+            "user": false,
+            "worker": true,
+            "support": false
+          }
         },
         {
-          "id": "consommateurs",
+          "id": "consumer",
+          "ir": "consumer",
           "label": "Consumer",
-          "hint": "User / consumer members"
+          "hint": "Members buy goods or services",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
         },
         {
-          "id": "solidarite",
-          "label": "Multi-stakeholder",
-          "hint": "More than one member class"
+          "id": "producer",
+          "ir": "producer",
+          "label": "Producer",
+          "hint": "Members market production jointly",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "purchasing",
+          "ir": "purchasing",
+          "label": "Purchasing / shared services",
+          "hint": "Members pool purchasing power",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "housing",
+          "ir": "housing",
+          "label": "Housing",
+          "hint": "Members occupy or manage housing",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
         }
       ],
       "generatorUrl": "web/generate.html?jur=us-ca",
       "notes": "State-level; worker co-ops often use specific code chapters.",
       "legal_system": "common_law",
-      "tier": "subnational"
+      "tier": "subnational",
+      "hierarchy": "local_law_first_then_core"
     },
     "us-fed": {
       "key": "us-fed",
@@ -2518,7 +4106,12 @@
       "typeLabels": {
         "worker": "Worker",
         "consumer": "Consumer",
-        "multi_stakeholder": "Multi-stakeholder"
+        "multi_stakeholder": "Multi-stakeholder",
+        "producer": "Producer",
+        "housing": "Housing",
+        "agricultural": "Agricultural",
+        "purchasing": "Purchasing",
+        "general": "Co-operative"
       },
       "constraints": {
         "solidarityMinClasses": 0,
@@ -2539,25 +4132,66 @@
       "regionLabelEn": "Region",
       "types": [
         {
-          "id": "travailleurs",
+          "id": "worker",
+          "ir": "worker",
           "label": "Worker",
-          "hint": "Worker members"
+          "hint": "Members work in the co-op",
+          "defaultMembers": {
+            "user": false,
+            "worker": true,
+            "support": false
+          }
         },
         {
-          "id": "consommateurs",
+          "id": "consumer",
+          "ir": "consumer",
           "label": "Consumer",
-          "hint": "User / consumer members"
+          "hint": "Members buy goods or services",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
         },
         {
-          "id": "solidarite",
-          "label": "Multi-stakeholder",
-          "hint": "More than one member class"
+          "id": "producer",
+          "ir": "producer",
+          "label": "Producer",
+          "hint": "Members market production jointly",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "purchasing",
+          "ir": "purchasing",
+          "label": "Purchasing / shared services",
+          "hint": "Members pool purchasing power",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "housing",
+          "ir": "housing",
+          "label": "Housing",
+          "hint": "Members occupy or manage housing",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
         }
       ],
       "generatorUrl": "web/generate.html?jur=us-fed",
       "notes": "Most general co-ops are state law; federal is sectoral.",
       "legal_system": "common_law",
-      "tier": "subnational"
+      "tier": "subnational",
+      "hierarchy": "local_law_first_then_core"
     },
     "eu-sce": {
       "key": "eu-sce",
@@ -2589,7 +4223,12 @@
       "typeLabels": {
         "worker": "Worker",
         "consumer": "Consumer",
-        "multi_stakeholder": "Multi-stakeholder"
+        "multi_stakeholder": "Multi-stakeholder",
+        "producer": "Producer",
+        "housing": "Housing",
+        "agricultural": "Agricultural",
+        "purchasing": "Purchasing",
+        "general": "Co-operative"
       },
       "constraints": {
         "solidarityMinClasses": 0,
@@ -2610,25 +4249,66 @@
       "regionLabelEn": "Region",
       "types": [
         {
-          "id": "travailleurs",
+          "id": "worker",
+          "ir": "worker",
           "label": "Worker",
-          "hint": "Worker members"
+          "hint": "Members work in the co-op",
+          "defaultMembers": {
+            "user": false,
+            "worker": true,
+            "support": false
+          }
         },
         {
-          "id": "consommateurs",
-          "label": "Consumer",
-          "hint": "User / consumer members"
+          "id": "consumer",
+          "ir": "consumer",
+          "label": "Consumer / user",
+          "hint": "Members use goods or services",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
         },
         {
-          "id": "solidarite",
+          "id": "producer",
+          "ir": "producer",
+          "label": "Producer / marketing",
+          "hint": "Members market or process what they produce",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "housing",
+          "ir": "housing",
+          "label": "Housing",
+          "hint": "Members occupy or manage housing",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "multi_stakeholder",
+          "ir": "multi_stakeholder",
           "label": "Multi-stakeholder",
-          "hint": "More than one member class"
+          "hint": "More than one member class",
+          "defaultMembers": {
+            "user": true,
+            "worker": true,
+            "support": false
+          }
         }
       ],
       "generatorUrl": "web/generate.html?jur=eu-sce",
       "notes": "Optional EU-level form; does not replace national co-op laws of member states.",
       "legal_system": "civil_law",
-      "tier": "supranational_optional"
+      "tier": "supranational_optional",
+      "hierarchy": "local_law_first_then_core"
     },
     "au": {
       "key": "au",
@@ -2660,7 +4340,12 @@
       "typeLabels": {
         "worker": "Worker",
         "consumer": "Consumer",
-        "multi_stakeholder": "Multi-stakeholder"
+        "multi_stakeholder": "Multi-stakeholder",
+        "producer": "Producer",
+        "housing": "Housing",
+        "agricultural": "Agricultural",
+        "purchasing": "Purchasing",
+        "general": "Co-operative"
       },
       "constraints": {
         "solidarityMinClasses": 0,
@@ -2681,25 +4366,66 @@
       "regionLabelEn": "Region",
       "types": [
         {
-          "id": "travailleurs",
+          "id": "worker",
+          "ir": "worker",
           "label": "Worker",
-          "hint": "Worker members"
+          "hint": "Members work in the co-op",
+          "defaultMembers": {
+            "user": false,
+            "worker": true,
+            "support": false
+          }
         },
         {
-          "id": "consommateurs",
-          "label": "Consumer",
-          "hint": "User / consumer members"
+          "id": "consumer",
+          "ir": "consumer",
+          "label": "Consumer / user",
+          "hint": "Members use goods or services",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
         },
         {
-          "id": "solidarite",
+          "id": "producer",
+          "ir": "producer",
+          "label": "Producer / marketing",
+          "hint": "Members market or process what they produce",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "housing",
+          "ir": "housing",
+          "label": "Housing",
+          "hint": "Members occupy or manage housing",
+          "defaultMembers": {
+            "user": true,
+            "worker": false,
+            "support": false
+          }
+        },
+        {
+          "id": "multi_stakeholder",
+          "ir": "multi_stakeholder",
           "label": "Multi-stakeholder",
-          "hint": "More than one member class"
+          "hint": "More than one member class",
+          "defaultMembers": {
+            "user": true,
+            "worker": true,
+            "support": false
+          }
         }
       ],
       "generatorUrl": "web/generate.html?jur=au",
       "notes": "G20 member as regional body; do not invent an AU co-op code. Point adopters to national leaves.",
       "legal_system": "mixed",
-      "tier": "supranational_coordination"
+      "tier": "supranational_coordination",
+      "hierarchy": "local_law_first_then_core"
     }
   }
 }

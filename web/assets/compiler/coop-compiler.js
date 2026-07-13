@@ -41,7 +41,17 @@
   // ─── IR builder ───────────────────────────────────────────────────────
   function buildIR(data) {
     const lang = data.lang === 'en' ? 'en' : 'fr';
-    const typeMap = { travailleurs: 'worker', consommateurs: 'consumer', solidarite: 'multi_stakeholder' };
+    // Map local survey ids → IR concepts (never assume QC triad only)
+    const typeMap = {
+      travailleurs: 'worker', worker: 'worker', scop: 'worker', trabalho: 'worker', trabajo: 'worker', produktiv: 'worker',
+      consommateurs: 'consumer', consumer: 'consumer', consumo: 'consumer', consommation: 'consumer', konsum: 'consumer',
+      solidarite: 'multi_stakeholder', multi_stakeholder: 'multi_stakeholder', scic: 'multi_stakeholder', servicios: 'multi_stakeholder',
+      producer: 'producer', producteurs: 'producer',
+      housing: 'housing', habitation: 'housing', vivienda: 'housing', habitacao: 'housing', wohnung: 'housing',
+      agricultural: 'agricultural', agricole: 'agricultural', agropecuaria: 'agricultural', landwirtschaft: 'agricultural',
+      purchasing: 'purchasing', credito: 'purchasing', kredit: 'purchasing',
+      general: 'general',
+    };
     const classes = [];
     if (data.membresUtilisateurs) classes.push({ id: 'user', enabled: true });
     if (data.membresTravailleurs) classes.push({ id: 'worker', enabled: true });
@@ -319,11 +329,17 @@
     const lang = ir.meta.lang;
     const fr = lang === 'fr';
     const L = pack.lexicon;
-    const typeLab = pack.typeLabels[ir.identity.coopType] || pack.typeLabels.multi_stakeholder;
+    const typeLab = (pack.typeLabels && pack.typeLabels[ir.identity.coopType])
+      || (pack.typeLabels && pack.typeLabels.general)
+      || '';
 
     const displayName = fr
-      ? ('Coopérative ' + typeLab + ' ' + ir.identity.legalName)
-      : (ir.identity.legalName + ' ' + typeLab + ' Co-operative');
+      ? (typeLab
+          ? ('Coopérative ' + typeLab + ' ' + ir.identity.legalName).replace(/\s+/g, ' ').trim()
+          : ('Coopérative ' + ir.identity.legalName))
+      : (typeLab
+          ? (ir.identity.legalName + ' ' + typeLab + ' Co-operative')
+          : (ir.identity.legalName + ' Co-operative'));
 
     ir.identity.displayName = displayName;
 
@@ -360,7 +376,9 @@
       kind: 'identity',
       rows: [
         [fr ? 'Nom' : 'Name', displayName],
-        [fr ? 'Type' : 'Type', fr ? ('Coopérative ' + typeLab) : (typeLab + ' co-operative')],
+        [fr ? 'Type' : 'Type', fr
+          ? (typeLab ? ('Coopérative ' + typeLab).replace(/\s+/g, ' ').trim() : 'Coopérative')
+          : (typeLab ? (typeLab + ' co-operative') : 'Co-operative')],
         [fr ? 'Siège social' : 'Registered office', ir.identity.registeredOfficeCity + ', ' + (ir.identity.province || '')],
         [fr ? 'Région' : 'Region', (ir.identity.region.label || '—') + (ir.identity.region.code && ir.identity.region.code !== ir.identity.region.label ? ' (' + ir.identity.region.code + ')' : '')],
         [fr ? 'Secteur' : 'Sector', ir.identity.sector.label + (ir.identity.sector.code && ir.identity.sector.code !== 'other' ? ' · ' + ir.identity.sector.code : '')],
