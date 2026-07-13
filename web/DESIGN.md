@@ -35,3 +35,16 @@ Fichier texte monospacé (style manuel 80s–90s) :
 5. En bref  
 
 Hiérarchie : **loi → statuts → règlement → pratiques**.
+
+
+## Desktop layout
+
+Wizard form uses a wider shell on large screens (card ~56rem) so the empty side space is reduced. Mobile stays single-column.
+
+## Geo
+
+City field uses **OpenStreetMap Nominatim** (debounced suggestions + “Corriger”). Region auto-fills for Québec admin regions; other jurisdictions get free-text region from OSM county/district.
+
+## Multi-jurisdiction
+
+Built-in: CA-QC/ON/MB/BC. Optional packs: `assets/jurisdictions/<key>.json` for G20/world roll-out (bot-friendly).
