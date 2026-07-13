@@ -345,6 +345,9 @@
   /** Object phrase usable after "produire / vendre / fournir" (FR) */
   function frObjectPhrase(act) {
     if (!act) return 'ses activités';
+    act = String(act).trim();
+    // collapse doubled articles from informal normalization
+    act = act.replace(/^(de\s+)+/i, 'de ').replace(/^(d')+/i, "d'");
     if (/^(de |d'|du |des |de la |de l'|la |le |les |l')/i.test(act)) return act;
     // bare noun / short phrase → "de la X" when feminine-looking, else "de X"
     if (/^(bière|microbrasserie|boulangerie|fromagerie|épicerie|ferme|crèche|garderie)/i.test(act)) {
