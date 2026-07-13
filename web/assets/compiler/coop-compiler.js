@@ -159,8 +159,9 @@
         reserveMinPercent: 10,
         languageCharter: true,
       },
+      // C-67.2 only — do not copy this note to other packs
       missionLegalNote:
-        'En droit québécois, ce but constitue l’« objet » de la coopérative au sens de la Loi sur les coopératives (C-67.2). Le présent manuel utilise « but » ou « mission » pour la clarté; le dépôt officiel peut reprendre le mot légal « objet ».',
+        'En droit québécois, ce but constitue l’« objet » de la coopérative au sens de la Loi sur les coopératives (C-67.2).',
     },
     on: {
       id: 'CA-ON',
@@ -193,8 +194,9 @@
         reserveMinPercent: null,
         languageCharter: false,
       },
+      // ON CCA commonly uses “objects” — pack-specific, not a world default
       missionLegalNote:
-        'This purpose is the co-operative’s mission under the Co-operative Corporations Act (often called “objects” in articles of incorporation).',
+        'Under the Co-operative Corporations Act (Ontario), the co-operative’s purpose is commonly expressed as its “objects” in the articles.',
     },
     mb: {
       id: 'CA-MB',
@@ -206,7 +208,7 @@
       },
       lexicon: {
         mission: 'purpose',
-        missionLegal: 'objects',
+        missionLegal: 'purpose',
         articles: 'articles',
         bylaws: 'bylaws',
         board: 'board of directors',
@@ -227,8 +229,7 @@
         reserveMinPercent: null,
         languageCharter: false,
       },
-      missionLegalNote:
-        'This purpose is the co-operative’s mission under The Cooperatives Act (Manitoba). Filings may use “objects”.',
+      missionLegalNote: '',
     },
     bc: {
       id: 'CA-BC',
@@ -240,7 +241,7 @@
       },
       lexicon: {
         mission: 'purpose',
-        missionLegal: 'objects',
+        missionLegal: 'purpose',
         articles: 'rules / memorandum',
         bylaws: 'bylaws',
         board: 'board of directors',
@@ -261,8 +262,7 @@
         reserveMinPercent: null,
         languageCharter: false,
       },
-      missionLegalNote:
-        'This purpose is the co-operative’s mission under the Cooperative Association Act (B.C.). Filings may use “objects”.',
+      missionLegalNote: '',
     },
   };
 
@@ -306,8 +306,8 @@
         reserveMinPercent: null,
         languageCharter: false,
       },
-      missionLegalNote:
-        'This purpose expresses the co-operative’s mission under local co-operative law.',
+      // No invented legal synonym (objet / objects / objeto) — empty until pack is verified
+      missionLegalNote: '',
       fieldReady: false,
       disclaimerLevel: 'standard',
     };
@@ -387,15 +387,15 @@
       }),
     });
 
-    // Mission
+    // Mission statement only — jurisdiction-specific legal synonyms go on article 3.3 if pack sets them
     sections.push({
       id: 'mission',
       intentIds: ['mission.single'],
       binding: 'mandatory',
-      title: fr ? ('But de la coopérative (' + L.mission + ')') : ('Purpose (' + L.mission + ')'),
+      title: fr ? 'But de la coopérative' : 'Purpose',
       kind: 'mission',
       text: ir.mission.statement,
-      note: pack.missionLegalNote,
+      note: null,
     });
 
     // Articles
@@ -416,9 +416,11 @@
     });
     articles.push({
       n: '3.3',
-      title: fr ? ('But (' + L.mission + ')') : ('Purpose'),
+      title: fr ? 'But de la coopérative' : 'Purpose',
       text: ir.mission.statement,
-      note: pack.missionLegalNote,
+      // Only emit jurisdiction-specific legal synonym notes when the pack sets them
+      // (e.g. QC « objet »). Never assume “objects” / “objeto” apply everywhere.
+      note: pack.missionLegalNote || null,
       intentId: 'mission.single',
     });
     articles.push({
@@ -886,7 +888,7 @@
       } else if (sec.kind === 'mission') {
         B('h1', { n: '2.0', title: sec.title, sectionId: sec.id, intentId: 'mission.single' });
         B('mission', { text: sec.text });
-        if (sec.note) B('p', { text: sec.note });
+        if (sec.note && String(sec.note).trim()) B('p', { text: sec.note });
       } else if (sec.kind === 'articles') {
         B('h1', { n: '3.0', title: sec.title, sectionId: sec.id });
         (sec.articles || []).forEach(function (a) {
@@ -894,7 +896,7 @@
           if (a.text) B('p', { text: a.text });
           if (a.list) B('ul', { items: a.list });
           if (a.ordered) B('ol', { items: a.ordered });
-          if (a.note) B('p', { text: a.note });
+          if (a.note && String(a.note).trim()) B('p', { text: a.note });
         });
       } else if (sec.kind === 'field_manual') {
         B('h1', { n: '4.0', title: sec.title, sectionId: sec.id });
