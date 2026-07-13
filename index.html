@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="COOP-OS — multi-jurisdiction co-operative governance. G20 ready. Compile handbooks under local law.">
-  <title>COOP-OS · Co-operative governance</title>
+  <meta name="description" content="COOP-OS — un même Core de gouvernance coopérative, adapté à la loi locale de chaque juridiction.">
+  <title>COOP-OS · Gouvernance coopérative</title>
   <link rel="stylesheet" href="web/assets/coop-os-ui.css">
   <script src="web/assets/coop-os-ui.js" defer></script>
   <script src="web/assets/translate.js" defer></script>
@@ -14,7 +14,7 @@
     .hub-hero { margin-bottom: var(--s-8); padding-bottom: var(--s-8); border-bottom: 1px solid var(--border); }
     .hub-kicker {
       font-family: var(--font-mono); font-size: 11px; font-weight: 600;
-      letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 0 0 var(--s-3);
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin: 0 0 var(--s-3);
     }
     .hub h1 {
       font-family: var(--font-serif); font-size: clamp(1.75rem, 4.2vw, 2.35rem);
@@ -22,7 +22,7 @@
       margin: 0 0 var(--s-4); color: var(--ink);
     }
     .hub-lead {
-      margin: 0; max-width: 38rem; font-size: var(--text-md);
+      margin: 0; max-width: 40rem; font-size: var(--text-md);
       line-height: var(--leading-relaxed); color: var(--ink-2);
     }
     .hub-stats {
@@ -37,11 +37,11 @@
     .hub-section-label {
       font-family: var(--font-mono); font-size: 11px; font-weight: 600;
       letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
-      margin: var(--s-8) 0 var(--s-3);
+      margin: var(--s-6) 0 var(--s-3);
     }
     .jur-grid { display: grid; gap: var(--s-3); }
     @media (min-width: 640px) { .jur-grid { grid-template-columns: 1fr 1fr; } }
-    @media (min-width: 960px) { .jur-grid--dense { grid-template-columns: 1fr 1fr 1fr; } }
+    @media (min-width: 960px) { .jur-grid { grid-template-columns: 1fr 1fr 1fr; } }
     .jur-card {
       display: flex; flex-direction: column; gap: 6px;
       padding: 1.05rem 1.1rem; background: var(--surface);
@@ -57,8 +57,8 @@
     .jur-card__top { display: flex; justify-content: space-between; gap: var(--s-2); align-items: baseline; }
     .jur-card__code { font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--accent); }
     .jur-card__badge {
-      font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
-      color: var(--muted);
+      font-size: 10px; font-weight: 700; letter-spacing: 0.04em;
+      color: var(--muted); white-space: nowrap;
     }
     .jur-card__badge.is-live { color: var(--success, #2f6b4f); }
     .jur-card__name { font-weight: 600; font-size: var(--text-base); color: var(--ink); }
@@ -85,24 +85,24 @@
     <a class="topnav__brand notranslate" href="index.html" aria-current="page" translate="no">
       <div class="brand-mark" aria-hidden="true">C</div>
       <div class="brand-text">
-        <strong>COOP-OS</strong>
-        <span>Governance</span>
+        <strong translate="no">COOP-OS</strong>
+        <span translate="no">Gouvernance</span>
       </div>
     </a>
     <div class="topnav__actions">
       <div class="translate-control notranslate" id="translate-control" translate="no">
         <button type="button" id="translate-toggle" class="translate-toggle"
           aria-haspopup="listbox" aria-expanded="false" aria-controls="translate-menu"
-          data-mode="original" title="Display language">
+          data-mode="original" title="Langue d’affichage">
           <span class="translate-toggle__icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7 1.62-4.33L19.12 17h-3.24z"/></svg>
           </span>
-          <span id="translate-label" class="translate-toggle__label">Language</span>
+          <span id="translate-label" class="translate-toggle__label">Original</span>
           <svg class="translate-toggle__chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
         </button>
-        <div id="translate-menu" class="translate-menu" role="listbox" aria-label="Language" hidden></div>
+        <div id="translate-menu" class="translate-menu" role="listbox" aria-label="Langue" hidden></div>
       </div>
-      <button type="button" class="btn btn--ghost btn--icon" data-theme-toggle aria-label="Theme">
+      <button type="button" class="btn btn--ghost btn--icon" data-theme-toggle aria-label="Thème">
         <span data-theme-icon>☾</span>
       </button>
     </div>
@@ -110,107 +110,133 @@
 
   <main class="hub">
     <header class="hub-hero">
-      <p class="hub-kicker">G20 · multi-level law · open framework</p>
-      <h1>Co-operative governance, under local law</h1>
+      <p class="hub-kicker">Un Core · adapté à chaque loi locale</p>
+      <h1>Gouvernance coopérative, sous la loi du lieu</h1>
       <p class="hub-lead">
-        Compile a member handbook for your jurisdiction.
-        Same Core principles everywhere — expressed under the statute that actually governs co-ops
-        (national, state/provincial, or sectoral). Canada packs are fully tuned; the full G20 catalogue is ready to use.
+        Un seul projet COOP-OS&nbsp;: le même Core de principes et de garde-fous,
+        compilé pour la juridiction que vous choisissez
+        (nationale, provinciale/étatique ou sectorielle).
+        Chaque carte ouvre le compilateur de manuel des membres pour ce territoire.
       </p>
       <div class="hub-stats" id="hub-stats" aria-live="polite"></div>
     </header>
 
-    <p class="hub-section-label">Ready for field use (deep local packs)</p>
-    <div class="jur-grid" id="hub-live" role="list">
-      <p class="hub-loading">Loading jurisdictions…</p>
+    <p class="hub-section-label">Juridictions</p>
+    <div class="jur-grid" id="hub-all" role="list">
+      <p class="hub-loading">Chargement des juridictions…</p>
     </div>
 
-    <p class="hub-section-label">G20 jurisdictions (auto-maintained)</p>
-    <p class="hub-lead" style="font-size:var(--text-sm);margin-bottom:var(--s-4);max-width:40rem">
-      Every card opens the handbook compiler for that jurisdiction —
-      mission, membership, board, reserves, and operating safeguards under the local law reference.
-    </p>
-    <div class="jur-grid jur-grid--dense" id="hub-draft" role="list"></div>
-
     <div class="hub-panel">
-      <h2>Unattended operation</h2>
+      <h2>Même Core, profil local</h2>
       <p>
-        Jurisdiction packs and this index are generated from
+        Les packs approfondis (Canada, etc.) et les profils terrain du catalogue mondial
+        sont le <em>même</em> compilateur&nbsp;: seuls le niveau de détail local et le pointeur
+        de loi changent. L’index est maintenu à partir de
         <span class="notranslate" translate="no">G20_REGISTRY.json</span>
-        by CI (<span class="notranslate" translate="no">g20-runtime.yml</span>).
-        Bots re-scan law URLs and structure weekly. Adding a leaf to the registry is enough to scaffold and ship a field draft — no hand-edited UI list.
+        (CI&nbsp;: <span class="notranslate" translate="no">g20-runtime.yml</span>).
       </p>
     </div>
 
-    <nav class="hub-foot" aria-label="Secondary">
-      <a href="03_JURISDICTIONS/G20_REGISTRY.md">G20 map (human)</a>
+    <nav class="hub-foot" aria-label="Liens secondaires">
+      <a href="03_JURISDICTIONS/G20_REGISTRY.md">Carte des juridictions</a>
       <a href="03_JURISDICTIONS/RUNTIME_MANIFEST.json" class="notranslate" translate="no">Runtime manifest</a>
-      <a href="web/coop-os-viewer.html">Framework documents</a>
-      <a href="README.md">About</a>
+      <a href="web/coop-os-viewer.html">Documents du cadre</a>
+      <a href="README.md">À propos</a>
     </nav>
   </main>
 </div>
 <script>
 (function () {
-  function card(entry, isLive) {
-    const a = document.createElement(entry.generatorUrl ? 'a' : 'div');
+  /** Badge UI (chrome FR) — depth only, not two products */
+  function badgeLabel(entry) {
+    if (entry.fieldReady || entry.status === 'live') return { text: 'complet', live: true };
+    if (entry.status === 'planned') return { text: 'prévu', live: false };
+    return { text: 'terrain', live: false };
+  }
+
+  function tierLabel(tier) {
+    var map = {
+      national: 'national',
+      subnational: 'provincial / étatique',
+      federal: 'fédéral',
+      sectoral: 'sectoriel',
+      supranational_coordination: 'coordination',
+    };
+    return map[tier] || tier || '';
+  }
+
+  function card(entry) {
+    var a = document.createElement(entry.generatorUrl ? 'a' : 'div');
     a.className = 'jur-card';
     a.setAttribute('role', 'listitem');
     if (entry.generatorUrl) a.href = entry.generatorUrl;
-    const badge = isLive ? 'ready' : 'available';
+    var b = badgeLabel(entry);
+    var tier = tierLabel(entry.tier);
+    var metaParts = [];
+    if (entry.country) metaParts.push(entry.country);
+    if (tier) metaParts.push(tier);
     a.innerHTML =
       '<div class="jur-card__top">' +
         '<span class="jur-card__code notranslate" translate="no">' + escapeHtml(entry.id || entry.key) + '</span>' +
-        '<span class="jur-card__badge' + (isLive ? ' is-live' : '') + '">' + escapeHtml(badge) + '</span>' +
+        '<span class="jur-card__badge' + (b.live ? ' is-live' : '') + '">' + escapeHtml(b.text) + '</span>' +
       '</div>' +
-      '<span class="jur-card__name">' + escapeHtml(entry.name || entry.key) + '</span>' +
-      '<span class="jur-card__meta">' + escapeHtml(entry.country || '') + (entry.tier ? ' · ' + escapeHtml(entry.tier) : '') + '</span>' +
-      '<span class="jur-card__law">' + escapeHtml(entry.law || '') + '</span>';
+      '<span class="jur-card__name notranslate" translate="no">' + escapeHtml(entry.name || entry.key) + '</span>' +
+      (metaParts.length
+        ? '<span class="jur-card__meta notranslate" translate="no">' + escapeHtml(metaParts.join(' · ')) + '</span>'
+        : '') +
+      '<span class="jur-card__law notranslate" translate="no">' + escapeHtml(entry.law || '') + '</span>';
     return a;
   }
+
   function escapeHtml(s) {
     return String(s || '')
       .replace(/&/g, '&amp;').replace(/</g, '&lt;')
       .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
-  function fill(id, list, isLive) {
-    const el = document.getElementById(id);
+
+  function sortEntries(list) {
+    return (list || []).slice().sort(function (a, b) {
+      var al = (a.fieldReady || a.status === 'live') ? 0 : 1;
+      var bl = (b.fieldReady || b.status === 'live') ? 0 : 1;
+      if (al !== bl) return al - bl;
+      return String(a.name || a.key).localeCompare(String(b.name || b.key), 'fr');
+    });
+  }
+
+  function fillAll(list) {
+    var el = document.getElementById('hub-all');
     if (!el) return;
     el.replaceChildren();
     if (!list || !list.length) {
-      el.innerHTML = '<p class="hub-loading">None listed.</p>';
+      el.innerHTML = '<p class="hub-loading">Aucune juridiction listée.</p>';
       return;
     }
-    list.forEach(function (e) { el.appendChild(card(e, isLive)); });
+    list.forEach(function (e) { el.appendChild(card(e)); });
   }
+
   fetch('web/assets/jurisdictions/hub-index.json', { cache: 'no-store' })
     .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
     .then(function (hub) {
-      const c = hub.counts || {};
-      const stats = document.getElementById('hub-stats');
+      var c = hub.counts || {};
+      var stats = document.getElementById('hub-stats');
+      var total = (c.packs || 0) || ((c.live || 0) + (c.draft || 0));
       if (stats) {
         stats.innerHTML =
-          '<span class="hub-stat"><strong>' + (c.live || 0) + '</strong> ready</span>' +
-          '<span class="hub-stat"><strong>' + (c.draft || 0) + '</strong> G20</span>' +
-          '<span class="hub-stat"><strong>' + (c.packs || 0) + '</strong> jurisdictions</span>';
+          '<span class="hub-stat"><strong>' + total + '</strong> juridictions</span>' +
+          '<span class="hub-stat"><strong>' + (c.live || 0) + '</strong> profils complets</span>' +
+          '<span class="hub-stat"><strong>' + (c.draft || 0) + '</strong> profils terrain</span>';
       }
-      fill('hub-live', hub.live, true);
-      fill('hub-draft', (hub.draft || []).filter(function (d) { return d.status !== 'planned' || d.generatorUrl; }), false);
+      var combined = [].concat(hub.live || [], hub.draft || [])
+        .filter(function (d) { return d.status !== 'planned' || d.generatorUrl; });
+      fillAll(sortEntries(combined));
     })
     .catch(function () {
-      // Fallback: Canada only hard links
-      const live = document.getElementById('hub-live');
-      if (live) {
-        live.innerHTML = '';
-        [
-          { id: 'CA-QC', key: 'qc', name: 'Québec', country: 'Canada', law: 'C-67.2', generatorUrl: 'web/generate.html?jur=qc', status: 'live' },
-          { id: 'CA-ON', key: 'on', name: 'Ontario', country: 'Canada', law: 'CCA', generatorUrl: 'web/generate.html?jur=on', status: 'live' },
-          { id: 'CA-MB', key: 'mb', name: 'Manitoba', country: 'Canada', law: 'Cooperatives Act', generatorUrl: 'web/generate.html?jur=mb', status: 'live' },
-          { id: 'CA-BC', key: 'bc', name: 'British Columbia', country: 'Canada', law: 'CAA', generatorUrl: 'web/generate.html?jur=bc', status: 'live' },
-        ].forEach(function (e) { live.appendChild(card(e, true)); });
-      }
-      const d = document.getElementById('hub-draft');
-      if (d) d.innerHTML = '<p class="hub-loading">Run <code>python3 scripts/generate_g20_runtime.py</code> to build the G20 catalogue.</p>';
+      fillAll([
+        { id: 'CA-QC', key: 'qc', name: 'Québec', country: 'Canada', law: 'Loi sur les coopératives (RLRQ, c. C-67.2)', generatorUrl: 'web/generate.html?jur=qc', status: 'live', fieldReady: true, tier: 'subnational' },
+        { id: 'CA-ON', key: 'on', name: 'Ontario', country: 'Canada', law: 'Co-operative Corporations Act (RSO 1990, c. C.35)', generatorUrl: 'web/generate.html?jur=on', status: 'live', fieldReady: true, tier: 'subnational' },
+        { id: 'CA-MB', key: 'mb', name: 'Manitoba', country: 'Canada', law: 'The Cooperatives Act (Manitoba)', generatorUrl: 'web/generate.html?jur=mb', status: 'live', fieldReady: true, tier: 'subnational' },
+        { id: 'CA-BC', key: 'bc', name: 'British Columbia', country: 'Canada', law: 'Cooperative Association Act (SBC 1999, c. 28)', generatorUrl: 'web/generate.html?jur=bc', status: 'live', fieldReady: true, tier: 'subnational' },
+      ]);
     });
 })();
 </script>
