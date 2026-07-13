@@ -38,8 +38,8 @@
       id: 'original',
       label: 'Original',
       short: 'Original',
-      title: 'Keep the page in its source language',
-      hint: 'No translation',
+      title: 'Langue source de la page (sans traduction automatique)',
+      hint: 'Sans traduction — noms de lois et juridictions inchangés',
       group: 'core',
     },
     fr: {
@@ -765,7 +765,9 @@
 
     if (mode === DEFAULT_MODE) {
       restoreOriginals();
-      if (fromUserClick) notify('Original language — no machine translation');
+      if (fromUserClick) {
+        notify('Original — langue source de la page (noms officiels conservés)');
+      }
       return;
     }
 
