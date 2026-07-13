@@ -6,6 +6,12 @@
 (function (global) {
   'use strict';
 
+  /**
+   * Jurisdiction registry — Canada first; G20/world packs can merge later
+   * (bots may ship JSON under assets/jurisdictions/ without rewriting UI).
+   *
+   * Each pack: id, law, registry, OSM country/state filters, region list + matcher.
+   */
   const JUR = {
     qc: {
       id: 'CA-QC',
@@ -13,7 +19,12 @@
       law: 'Loi sur les coopératives (RLRQ, c. C-67.2)',
       registry: 'Registraire des entreprises du Québec (REQ)',
       province: 'Québec',
+      countryCodes: 'ca',
+      stateNames: ['québec', 'quebec', 'qc'],
       langDefault: 'fr',
+      regionMode: 'select', // select | text
+      regionLabelFr: 'Région administrative',
+      regionLabelEn: 'Administrative region',
       types: [
         { id: 'travailleurs', label: 'Travailleurs', hint: 'Les membres travaillent dans l’entreprise' },
         { id: 'consommateurs', label: 'Consommateurs', hint: 'Les membres utilisent les biens ou services' },
@@ -26,7 +37,12 @@
       law: 'Co-operative Corporations Act (RSO 1990, c. C.35)',
       registry: 'Ontario Business Registry',
       province: 'Ontario',
+      countryCodes: 'ca',
+      stateNames: ['ontario', 'on'],
       langDefault: 'en',
+      regionMode: 'text',
+      regionLabelFr: 'Région',
+      regionLabelEn: 'Region',
       types: [
         { id: 'travailleurs', label: 'Worker', hint: 'Members work in the co-op' },
         { id: 'consommateurs', label: 'Consumer', hint: 'Members use goods or services' },
@@ -39,7 +55,12 @@
       law: 'The Cooperatives Act (Manitoba)',
       registry: 'Companies Office (Manitoba)',
       province: 'Manitoba',
+      countryCodes: 'ca',
+      stateNames: ['manitoba', 'mb'],
       langDefault: 'en',
+      regionMode: 'text',
+      regionLabelFr: 'Région',
+      regionLabelEn: 'Region',
       types: [
         { id: 'travailleurs', label: 'Worker', hint: 'Members work in the co-op' },
         { id: 'consommateurs', label: 'Consumer', hint: 'Members use goods or services' },
@@ -52,7 +73,12 @@
       law: 'Cooperative Association Act (SBC 1999, c. 28)',
       registry: 'BC Registries',
       province: 'British Columbia',
+      countryCodes: 'ca',
+      stateNames: ['british columbia', 'bc', 'colombie-britannique'],
       langDefault: 'en',
+      regionMode: 'text',
+      regionLabelFr: 'Région',
+      regionLabelEn: 'Region',
       types: [
         { id: 'travailleurs', label: 'Worker', hint: 'Members work in the co-op' },
         { id: 'consommateurs', label: 'Consumer', hint: 'Members use goods or services' },
@@ -61,7 +87,7 @@
     },
   };
 
-  /** Secteurs SCIAN — mêmes codes partout pour comparer les projets */
+  /** Secteurs SCIAN — codes partagés (StatCan / comparabilité G20 via équivalents ISIC/NAICS) */
   const SCIAN = [
     { code: '11', labelFr: 'Agriculture, forêt, pêche', labelEn: 'Agriculture, forestry, fishing' },
     { code: '311', labelFr: 'Aliments et boissons (fabrication)', labelEn: 'Food & beverage manufacturing' },
@@ -87,6 +113,187 @@
     ['11', 'Gaspésie–Îles-de-la-Madeleine'], ['12', 'Chaudière-Appalaches'], ['13', 'Laval'],
     ['14', 'Lanaudière'], ['15', 'Laurentides'], ['16', 'Montérégie'], ['17', 'Centre-du-Québec'],
   ];
+
+  /** Ville / toponyme → région admin. QC (complété par Nominatim si possible) */
+  const QC_CITY_TO_REGION = {
+    'rimouski': '01', 'matane': '01', 'rivière-du-loup': '01', 'riviere-du-loup': '01',
+    'saguenay': '02', 'jonquière': '02', 'jonquiere': '02', 'chicoutimi': '02', 'alma': '02', 'dolbeau-mistassini': '02',
+    'québec': '03', 'quebec': '03', 'lévis': '12', 'levis': '12', 'sainte-foy': '03', 'beauport': '03', 'charlesbourg': '03',
+    'trois-rivières': '04', 'trois-rivieres': '04', 'shawinigan': '04',
+    'sherbrooke': '05', 'magog': '05', 'lac-mégantic': '05', 'lac-megantic': '05', 'cowansville': '05',
+    'montréal': '06', 'montreal': '06', 'westmount': '06', 'outremont': '06', 'verdun': '06', 'lasalle': '06',
+    'gatineau': '07', 'hull': '07', 'aylmer': '07',
+    'rouyn-noranda': '08', 'val-d\'or': '08', "val-d'or": '08', 'amos': '08',
+    'baie-comeau': '09', 'sept-îles': '09', 'sept-iles': '09',
+    'chibougamau': '10', 'kuujjuaq': '10',
+    'gaspé': '11', 'gaspe': '11', 'chandler': '11', 'îles-de-la-madeleine': '11', 'iles-de-la-madeleine': '11',
+    'saint-georges': '12', 'thetford mines': '12', 'montmagny': '12',
+    'laval': '13',
+    'joliette': '14', 'terrebonne': '14', 'repen­tigny': '14', 'repentigny': '14', 'mascouche': '14',
+    'saint-jérôme': '15', 'saint-jerome': '15', 'blainville': '15', 'mirabel': '15', 'saint-eustache': '15',
+    'longueuil': '16', 'brossard': '16', 'saint-hyacinthe': '16', 'sorel-tracy': '16', 'granby': '16', 'chicoutimi': '02',
+    'drummondville': '17', 'victoriaville': '17', 'bécancour': '17', 'becancour': '17',
+  };
+
+  const NOMINATIM = {
+    search: 'https://nominatim.openstreetmap.org/search',
+    reverse: 'https://nominatim.openstreetmap.org/reverse',
+    headers: { 'Accept': 'application/json', 'User-Agent': 'COOP-OS-Generator/2.1 (open cooperative handbook; contact: github.com/azdak919/coop-os-draft)' },
+  };
+
+  function normKey(s) {
+    return String(s || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/['’]/g, "'")
+      .trim();
+  }
+
+  function matchQcRegionFromText(text) {
+    const n = normKey(text);
+    for (const [code, label] of REGIONS_QC) {
+      if (n.includes(normKey(label))) return { code, label };
+    }
+    // common aliases
+    if (n.includes('capitale')) return { code: '03', label: 'Capitale-Nationale' };
+    if (n.includes('saguenay') || n.includes('lac-saint-jean') || n.includes('lac st')) return { code: '02', label: 'Saguenay–Lac-Saint-Jean' };
+    if (n.includes('gaspesie') || n.includes('madeleine')) return { code: '11', label: 'Gaspésie–Îles-de-la-Madeleine' };
+    if (n.includes('abitibi') || n.includes('temiscamingue')) return { code: '08', label: 'Abitibi-Témiscamingue' };
+    if (n.includes('chaudiere') || n.includes('appalaches')) return { code: '12', label: 'Chaudière-Appalaches' };
+    if (n.includes('centre-du-quebec') || n.includes('centre du quebec')) return { code: '17', label: 'Centre-du-Québec' };
+    if (n.includes('bas-saint-laurent') || n.includes('bas saint')) return { code: '01', label: 'Bas-Saint-Laurent' };
+    if (n.includes('monteregie')) return { code: '16', label: 'Montérégie' };
+    if (n.includes('lanaudiere')) return { code: '14', label: 'Lanaudière' };
+    if (n.includes('laurentides')) return { code: '15', label: 'Laurentides' };
+    if (n.includes('outaouais')) return { code: '07', label: 'Outaouais' };
+    if (n.includes('estrie') || n.includes('eastern townships')) return { code: '05', label: 'Estrie' };
+    if (n.includes('mauricie')) return { code: '04', label: 'Mauricie' };
+    if (n.includes('cote-nord') || n.includes('cote nord')) return { code: '09', label: 'Côte-Nord' };
+    if (n.includes('nord-du-quebec') || n.includes('nunavik')) return { code: '10', label: 'Nord-du-Québec' };
+    if (n.includes('montreal') || n.includes('île de montréal') || n.includes('ile de montreal')) return { code: '06', label: 'Montréal' };
+    if (n.includes('laval')) return { code: '13', label: 'Laval' };
+    return null;
+  }
+
+  function matchQcRegionFromCity(cityName) {
+    const k = normKey(cityName);
+    if (QC_CITY_TO_REGION[k]) {
+      const code = QC_CITY_TO_REGION[k];
+      const row = REGIONS_QC.find((r) => r[0] === code);
+      return row ? { code: row[0], label: row[1] } : { code, label: code };
+    }
+    // partial match (e.g. "Saint-Hyacinthe (Québec)")
+    for (const [city, code] of Object.entries(QC_CITY_TO_REGION)) {
+      if (k.includes(city) || city.includes(k)) {
+        const row = REGIONS_QC.find((r) => r[0] === code);
+        return row ? { code: row[0], label: row[1] } : { code, label: code };
+      }
+    }
+    return null;
+  }
+
+  function setRegionField(region) {
+    if (!region) return false;
+    const el = document.getElementById('region-admin');
+    if (!el) return false;
+    if (el.tagName === 'SELECT') {
+      const opt = Array.from(el.options).find((o) => o.value === region.code || (o.text || '').includes(region.label));
+      if (opt) {
+        el.value = opt.value;
+        el.dispatchEvent(new Event('change', { bubbles: true }));
+      } else {
+        // try by code
+        el.value = region.code;
+      }
+    } else {
+      el.value = region.label || region.code;
+    }
+    const hint = document.getElementById('region-auto-hint');
+    if (hint) {
+      hint.hidden = false;
+      hint.textContent = 'Région détectée automatiquement (OpenStreetMap)';
+    }
+    return true;
+  }
+
+  async function nominatimSearch(query, jurKey) {
+    const meta = JUR[jurKey] || JUR.qc;
+    const params = new URLSearchParams({
+      format: 'json',
+      addressdetails: '1',
+      limit: '6',
+      'accept-language': meta.langDefault === 'fr' ? 'fr' : 'en',
+      q: query,
+    });
+    if (meta.countryCodes) params.set('countrycodes', meta.countryCodes);
+    const url = NOMINATIM.search + '?' + params.toString();
+    const res = await fetch(url, { headers: NOMINATIM.headers });
+    if (!res.ok) throw new Error('Nominatim ' + res.status);
+    let results = await res.json();
+    // Prefer results in the right province/state
+    const states = (meta.stateNames || []).map(normKey);
+    if (states.length) {
+      const filtered = results.filter((r) => {
+        const st = normKey((r.address && (r.address.state || r.address.province)) || '');
+        const dn = normKey(r.display_name || '');
+        return states.some((s) => st.includes(s) || dn.includes(s));
+      });
+      if (filtered.length) results = filtered;
+    }
+    return results;
+  }
+
+  function resolveRegionFromResult(result, jurKey) {
+    const meta = JUR[jurKey] || JUR.qc;
+    const addr = result.address || {};
+    const city =
+      addr.city || addr.town || addr.village || addr.municipality || addr.hamlet ||
+      result.name || (result.display_name || '').split(',')[0];
+    const display = result.display_name || '';
+    const blob = [display, addr.county, addr.state_district, addr.region, addr.suburb, city].filter(Boolean).join(' | ');
+
+    if (jurKey === 'qc') {
+      // Nominatim often exposes Québec admin regions as state_district
+      return (
+        matchQcRegionFromText(addr.state_district || '') ||
+        matchQcRegionFromCity(city) ||
+        matchQcRegionFromText(blob) ||
+        null
+      );
+    }
+    // Other jurisdictions: free-text region from county / state_district / state
+    const label =
+      addr.county ||
+      addr.state_district ||
+      addr.region ||
+      addr.state ||
+      meta.province;
+    return label ? { code: label, label } : null;
+  }
+
+  function cityLabelFromResult(result) {
+    const addr = result.address || {};
+    return (
+      addr.city || addr.town || addr.village || addr.municipality ||
+      result.name || (result.display_name || '').split(',')[0] || ''
+    ).trim();
+  }
+
+  async function applyPlaceFromQuery(query, jurKey, opts) {
+    opts = opts || {};
+    const results = await nominatimSearch(query, jurKey);
+    if (!results.length) return null;
+    const best = results[0];
+    const city = cityLabelFromResult(best);
+    const region = resolveRegionFromResult(best, jurKey);
+    if (opts.apply !== false) {
+      const cityInput = document.getElementById('siege-ville');
+      if (cityInput && city) cityInput.value = city;
+      if (region) setRegionField(region);
+    }
+    return { city, region, results, best };
+  }
 
   const SIZE = {
     fr: [
@@ -767,11 +974,160 @@
     });
   }
 
+  function wrapWizardShell() {
+    const main = document.querySelector('.wizard-mode .app-main');
+    if (!main || main.querySelector('.wizard-shell')) return;
+    const shell = document.createElement('div');
+    shell.className = 'wizard-shell';
+    while (main.firstChild) shell.appendChild(main.firstChild);
+    main.appendChild(shell);
+  }
+
+  function enhanceCityField(jurKey) {
+    const cityInput = document.getElementById('siege-ville');
+    if (!cityInput || cityInput.dataset.geoReady === '1') return;
+    cityInput.dataset.geoReady = '1';
+    cityInput.setAttribute('autocomplete', 'off');
+    cityInput.setAttribute('autocapitalize', 'words');
+
+    // Wrap input for absolute suggestions list
+    const parent = cityInput.parentElement;
+    let wrap = cityInput.closest('.city-field');
+    if (!wrap) {
+      wrap = document.createElement('div');
+      wrap.className = 'city-field';
+      cityInput.parentNode.insertBefore(wrap, cityInput);
+      wrap.appendChild(cityInput);
+    }
+
+    let list = document.getElementById('city-suggestions');
+    if (!list) {
+      list = document.createElement('ul');
+      list.id = 'city-suggestions';
+      list.className = 'city-suggestions';
+      list.hidden = true;
+      list.setAttribute('role', 'listbox');
+      wrap.appendChild(list);
+    }
+
+    // Region auto hint
+    const regionEl = document.getElementById('region-admin');
+    if (regionEl && !document.getElementById('region-auto-hint')) {
+      const hint = document.createElement('div');
+      hint.id = 'region-auto-hint';
+      hint.className = 'region-auto-badge';
+      hint.hidden = true;
+      hint.textContent = '';
+      regionEl.parentElement.appendChild(hint);
+    }
+
+    // Field hint under city
+    if (!wrap.querySelector('.field-hint')) {
+      const fh = document.createElement('div');
+      fh.className = 'field-hint';
+      fh.textContent = (JUR[jurKey] || {}).langDefault === 'fr'
+        ? 'Tapez une ville — suggestions OpenStreetMap. La région se remplit toute seule.'
+        : 'Type a city — OpenStreetMap suggestions. Region fills in automatically.';
+      wrap.appendChild(fh);
+    }
+
+    let timer = null;
+    let lastResults = [];
+
+    function hideList() {
+      list.hidden = true;
+      list.innerHTML = '';
+    }
+
+    function showResults(results) {
+      lastResults = results || [];
+      list.innerHTML = '';
+      if (!lastResults.length) {
+        hideList();
+        return;
+      }
+      lastResults.forEach((r, i) => {
+        const li = document.createElement('li');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('role', 'option');
+        const city = cityLabelFromResult(r);
+        btn.innerHTML = '<span>' + city.replace(/</g, '') + '</span>' +
+          '<span class="city-suggestions__meta">' + (r.display_name || '').replace(/</g, '') + '</span>';
+        btn.addEventListener('click', () => {
+          cityInput.value = city;
+          const region = resolveRegionFromResult(r, jurKey);
+          if (region) setRegionField(region);
+          hideList();
+          if (window.CoopUI && region) {
+            CoopUI.toast(
+              (JUR[jurKey] || {}).langDefault === 'fr'
+                ? 'Ville et région mises à jour (OpenStreetMap).'
+                : 'City and region updated (OpenStreetMap).',
+              'success',
+              3200
+            );
+          }
+        });
+        li.appendChild(btn);
+        list.appendChild(li);
+      });
+      list.hidden = false;
+    }
+
+    async function search(q) {
+      if (!q || q.length < 2) {
+        hideList();
+        return;
+      }
+      try {
+        const results = await nominatimSearch(q + ', ' + ((JUR[jurKey] || {}).province || ''), jurKey);
+        showResults(results);
+      } catch (_) {
+        hideList();
+      }
+    }
+
+    cityInput.addEventListener('input', () => {
+      clearTimeout(timer);
+      const q = cityInput.value.trim();
+      timer = setTimeout(() => search(q), 380);
+    });
+
+    cityInput.addEventListener('blur', () => {
+      // delay so click on suggestion still registers
+      setTimeout(async () => {
+        hideList();
+        const q = cityInput.value.trim();
+        if (q.length < 2) return;
+        // If region still empty, try resolve
+        const regionEl = document.getElementById('region-admin');
+        const regionEmpty = regionEl && !(regionEl.value || '').trim();
+        if (regionEmpty) {
+          try {
+            await applyPlaceFromQuery(q + ', ' + ((JUR[jurKey] || {}).province || ''), jurKey);
+          } catch (_) { /* ignore */ }
+        }
+      }, 200);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!wrap.contains(e.target)) hideList();
+    });
+  }
+
   function bootGenerator(jurKey) {
     const meta = JUR[jurKey] || JUR.qc;
     const lang = meta.langDefault === 'fr' ? 'fr' : 'en';
+
+    wrapWizardShell();
     fillScianSelect('secteur-scian', lang);
     if (jurKey === 'qc') fillRegionsQc('region-admin');
+    enhanceCityField(jurKey);
+
+    // Optional: merge remote jurisdiction pack (bots / future G20)
+    // fetch('assets/jurisdictions/' + jurKey + '.json') … non-blocking
+    tryLoadJurisdictionPack(jurKey);
 
     const typeSel = document.getElementById('coop-type');
     if (typeSel) {
@@ -823,6 +1179,7 @@
       }
     };
 
+    /** Bouton « Corriger » : OpenStreetMap → ville + région */
     global.lookupCity = async function lookupCity() {
       const cityInput = document.getElementById('siege-ville');
       if (!cityInput) return;
@@ -833,14 +1190,20 @@
         cityInput.value = q;
       }
       try {
-        const region = meta.province;
-        const url = `https://nominatim.openstreetmap.org/search?format=json&countrycodes=ca&limit=5&q=${encodeURIComponent(q + ', ' + region)}`;
-        const res = await fetch(url, { headers: { 'User-Agent': 'COOP-OS-Generator/2.0' } });
-        const results = await res.json();
-        if (results && results.length) {
-          const best = results[0];
-          cityInput.value = (best.name || (best.display_name || '').split(',')[0] || q).trim();
-        } else if (global.CoopUI) CoopUI.toast(lang === 'fr' ? 'Ville non trouvée — corrigez à la main.' : 'City not found — edit manually.', 'warning');
+        const placed = await applyPlaceFromQuery(q + ', ' + meta.province, jurKey);
+        if (!placed) {
+          if (global.CoopUI) CoopUI.toast(lang === 'fr' ? 'Ville non trouvée — corrigez à la main.' : 'City not found — edit manually.', 'warning');
+          return;
+        }
+        if (global.CoopUI) {
+          CoopUI.toast(
+            placed.region
+              ? (lang === 'fr' ? 'Ville et région mises à jour (OpenStreetMap).' : 'City and region updated (OpenStreetMap).')
+              : (lang === 'fr' ? 'Ville mise à jour. Choisissez la région si besoin.' : 'City updated. Pick a region if needed.'),
+            'success',
+            3500
+          );
+        }
       } catch (_) {
         if (global.CoopUI) CoopUI.toast(lang === 'fr' ? 'Recherche indisponible — entrez la ville à la main.' : 'Lookup unavailable — type the city.', 'warning');
       }
@@ -850,6 +1213,27 @@
       e.preventDefault();
       generateCharter();
     });
+  }
+
+  /**
+   * Future G20 / world packs: bots can drop assets/jurisdictions/<key>.json
+   * { id, name, law, registry, province, countryCodes, stateNames, regions: [[code,label],...] }
+   * Without breaking existing pages.
+   */
+  async function tryLoadJurisdictionPack(jurKey) {
+    try {
+      const res = await fetch('assets/jurisdictions/' + jurKey + '.json', { cache: 'no-store' });
+      if (!res.ok) return;
+      const pack = await res.json();
+      if (!pack || !pack.id) return;
+      JUR[jurKey] = Object.assign({}, JUR[jurKey] || {}, pack);
+      if (Array.isArray(pack.regions) && pack.regions.length && jurKey === 'qc') {
+        // allow pack to extend region list UI later
+      }
+      console.log('[COOP-OS] Jurisdiction pack loaded:', pack.id);
+    } catch (_) {
+      /* no pack yet — fine */
+    }
   }
 
   global.CoopGen = {
@@ -863,5 +1247,8 @@
     bootGenerator,
     syncMembersToType,
     recordInsight,
+    nominatimSearch,
+    applyPlaceFromQuery,
+    tryLoadJurisdictionPack,
   };
 })(typeof window !== 'undefined' ? window : globalThis);
