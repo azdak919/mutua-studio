@@ -3,32 +3,72 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="COOP-OS — créez votre coopérative : manuel des membres adapté à la loi de votre territoire.">
-  <title>COOP-OS · Créez votre coopérative</title>
+  <meta name="description" content="Socle — créez votre coopérative. Manuel des membres ancré dans la loi de votre territoire.">
+  <title>Socle · Créez votre coopérative</title>
   <link rel="stylesheet" href="web/assets/coop-os-ui.css">
   <script src="web/assets/coop-os-ui.js" defer></script>
   <script src="web/assets/translate.js" defer></script>
   <style>
-    .hub { max-width: 52rem; margin: 0 auto; padding: var(--s-8) var(--s-4) var(--s-12); }
-    @media (min-width: 900px) { .hub { padding: var(--s-10) var(--s-8) var(--s-16); } }
+    .hub {
+      max-width: 54rem;
+      margin: 0 auto;
+      padding: var(--s-8) var(--s-4) var(--s-12);
+    }
+    @media (min-width: 900px) {
+      .hub { padding: var(--s-12) var(--s-8) var(--s-16); }
+    }
 
     .hub-hero {
+      position: relative;
       margin-bottom: var(--s-8);
-      padding-bottom: var(--s-8);
-      border-bottom: 1px solid var(--border);
+      padding: var(--s-8) var(--s-6);
+      border-radius: calc(var(--r-xl) + 4px);
+      background:
+        radial-gradient(1200px 400px at 10% -20%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 55%),
+        radial-gradient(800px 320px at 90% 0%, color-mix(in srgb, var(--info) 12%, transparent), transparent 50%),
+        var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .hub-hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -20% -40% 40%;
+      height: 180px;
+      background: radial-gradient(circle, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%);
+      pointer-events: none;
+    }
+    .hub-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin: 0 0 var(--s-4);
+      padding: 0.28rem 0.7rem;
+      border-radius: var(--r-full);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
     }
     .hub h1 {
+      position: relative;
+      z-index: 1;
       font-family: var(--font-serif);
-      font-size: clamp(1.85rem, 4.2vw, 2.45rem);
+      font-size: clamp(2rem, 5vw, 2.75rem);
       font-weight: 600;
-      letter-spacing: var(--tracking-tight);
-      line-height: 1.12;
+      letter-spacing: var(--tracking-display);
+      line-height: 1.08;
       margin: 0 0 var(--s-4);
       color: var(--ink);
     }
     .hub-lead {
+      position: relative;
+      z-index: 1;
       margin: 0;
-      max-width: 36rem;
+      max-width: 34rem;
       font-size: var(--text-md);
       line-height: var(--leading-relaxed);
       color: var(--ink-2);
@@ -39,22 +79,23 @@
       flex-wrap: wrap;
       align-items: center;
       gap: var(--s-3);
-      margin-bottom: var(--s-4);
+      margin-bottom: var(--s-5);
     }
     .hub-search {
-      flex: 1 1 14rem;
+      flex: 1 1 16rem;
       min-width: 0;
       font: inherit;
       font-size: var(--text-sm);
-      padding: 0.55rem 0.85rem;
+      padding: 0.7rem 1rem;
       border: 1px solid var(--border);
       border-radius: var(--r-full);
       background: var(--surface);
       color: var(--ink);
+      box-shadow: var(--shadow-xs);
     }
     .hub-search:focus {
       outline: none;
-      border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+      border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
       box-shadow: var(--shadow-focus);
     }
     .hub-count {
@@ -69,46 +110,58 @@
       gap: var(--s-3);
     }
     @media (min-width: 640px) { .jur-grid { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 960px) { .jur-grid { grid-template-columns: 1fr 1fr 1fr; } }
 
     .jur-card {
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
-      padding: 1.05rem 1.15rem;
+      gap: 0.3rem;
+      min-height: 7.5rem;
+      padding: 1.1rem 1.15rem;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--r-lg);
       color: inherit;
       text-decoration: none;
       box-shadow: var(--shadow-xs);
-      transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
+      transition:
+        border-color var(--dur) var(--ease),
+        box-shadow var(--dur) var(--ease),
+        transform var(--dur) var(--ease),
+        background var(--dur) var(--ease);
     }
     a.jur-card:hover {
-      border-color: var(--border-strong);
-      box-shadow: var(--shadow-sm);
+      border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+      box-shadow: var(--shadow-md);
       text-decoration: none;
       color: inherit;
-      transform: translateY(-1px);
+      transform: translateY(-2px);
+      background: linear-gradient(180deg, var(--surface) 0%, var(--accent-softer) 100%);
     }
     a.jur-card:focus-visible {
       outline: none;
       box-shadow: var(--shadow-focus);
     }
     .jur-card__name {
-      font-weight: 600;
+      font-weight: 650;
       font-size: var(--text-base);
       color: var(--ink);
       line-height: 1.3;
+      letter-spacing: -0.01em;
     }
     .jur-card__place {
       font-size: var(--text-sm);
       color: var(--ink-2);
     }
     .jur-card__law {
-      margin-top: 0.2rem;
-      font-size: var(--text-xs);
+      margin-top: 0.25rem;
+      font-size: 12px;
       color: var(--muted);
       line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
     .jur-card__code {
       font-family: var(--font-mono);
@@ -117,7 +170,7 @@
       letter-spacing: 0.04em;
       color: var(--accent);
       margin-top: auto;
-      padding-top: 0.45rem;
+      padding-top: 0.55rem;
     }
 
     .hub-foot {
@@ -143,16 +196,18 @@
       grid-column: 1 / -1;
       margin: var(--s-4) 0;
     }
+
+    .brand-text strong { letter-spacing: -0.03em; }
   </style>
 </head>
 <body class="coop-os-app">
 <div class="app-shell">
   <header class="topnav" role="banner">
     <a class="topnav__brand notranslate" href="index.html" aria-current="page" translate="no">
-      <div class="brand-mark" aria-hidden="true">C</div>
+      <div class="brand-mark" aria-hidden="true">S</div>
       <div class="brand-text">
-        <strong translate="no">COOP-OS</strong>
-        <span translate="no">Gouvernance</span>
+        <strong translate="no">Socle</strong>
+        <span translate="no">Coopératives</span>
       </div>
     </a>
     <div class="topnav__actions">
@@ -176,11 +231,12 @@
 
   <main class="hub">
     <header class="hub-hero">
+      <p class="hub-kicker">Loi locale · puis le cadre</p>
       <h1>Créez votre coopérative</h1>
       <p class="hub-lead">
-        De l’idée au manuel des membres. Choisissez votre territoire&nbsp;:
-        la loi locale prime, puis le Core COOP-OS s’adapte —
-        types de coop, vocabulaire et garde-fous selon le droit du lieu.
+        Socle vous amène de l’idée au manuel des membres.
+        Choisissez votre territoire&nbsp;: les types de coop, le vocabulaire et les garde-fous
+        suivent d’abord le droit du lieu.
       </p>
     </header>
 
@@ -212,11 +268,15 @@
       .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
-  /** Display name without internal English wrappers like "(national)". */
+  /** Prefer local/endonym name (Original mode). */
   function displayName(entry) {
-    var n = String(entry.name || entry.key || '').trim();
-    n = n.replace(/\s*\((national|coordination only|example state|federal multi-provincial)\)\s*/gi, '').trim();
+    var n = String(entry.name || entry.name_local || entry.key || '').trim();
+    n = n.replace(/\s*\((national|coordination only|example state|federal multi-provincial|federal limited)\)\s*/gi, '').trim();
     return n || entry.key;
+  }
+
+  function displayCountry(entry) {
+    return String(entry.country || entry.country_local || entry.country_en || '').trim();
   }
 
   function card(entry) {
@@ -226,7 +286,8 @@
     if (entry.generatorUrl) a.href = entry.generatorUrl;
 
     var name = displayName(entry);
-    var place = entry.country && entry.country !== name ? entry.country : '';
+    var place = displayCountry(entry);
+    if (place && place.toLowerCase() === name.toLowerCase()) place = '';
     var law = entry.law || '';
     var code = entry.id || entry.key || '';
 
@@ -246,8 +307,8 @@
 
   function sortEntries(list) {
     return (list || []).slice().sort(function (a, b) {
-      var ca = String(a.country || '');
-      var cb = String(b.country || '');
+      var ca = displayCountry(a);
+      var cb = displayCountry(b);
       var c = ca.localeCompare(cb, 'fr', { sensitivity: 'base' });
       if (c !== 0) return c;
       return displayName(a).localeCompare(displayName(b), 'fr', { sensitivity: 'base' });
@@ -257,7 +318,8 @@
   function matches(entry, q) {
     if (!q) return true;
     var hay = [
-      entry.name, entry.country, entry.law, entry.id, entry.key, entry.path,
+      entry.name, entry.name_en, entry.name_local,
+      entry.country, entry.country_en, entry.law, entry.id, entry.key, entry.path,
     ].join(' ').toLowerCase();
     return hay.indexOf(q) !== -1;
   }
@@ -278,7 +340,7 @@
     }
     if (countEl) {
       countEl.innerHTML = list.length === ALL.length
-        ? '<strong>' + ALL.length + '</strong> juridictions'
+        ? '<strong>' + ALL.length + '</strong> territoires'
         : '<strong>' + list.length + '</strong> sur ' + ALL.length;
     }
   }
@@ -294,8 +356,8 @@
         return [
           { id: 'CA-QC', key: 'qc', name: 'Québec', country: 'Canada', law: 'Loi sur les coopératives (RLRQ, c. C-67.2)', generatorUrl: 'web/generate.html?jur=qc' },
           { id: 'CA-ON', key: 'on', name: 'Ontario', country: 'Canada', law: 'Co-operative Corporations Act (RSO 1990, c. C.35)', generatorUrl: 'web/generate.html?jur=on' },
-          { id: 'CA-MB', key: 'mb', name: 'Manitoba', country: 'Canada', law: 'The Cooperatives Act (Manitoba)', generatorUrl: 'web/generate.html?jur=mb' },
-          { id: 'CA-BC', key: 'bc', name: 'British Columbia', country: 'Canada', law: 'Cooperative Association Act (SBC 1999, c. 28)', generatorUrl: 'web/generate.html?jur=bc' },
+          { id: 'AR', key: 'ar', name: 'Argentina', country: 'Argentina', law: 'Ley de Cooperativas (Ley 20.337 y modificatorias)', generatorUrl: 'web/generate.html?jur=ar' },
+          { id: 'DE', key: 'de', name: 'Deutschland', country: 'Deutschland', law: 'Genossenschaftsgesetz (GenG)', generatorUrl: 'web/generate.html?jur=de' },
         ];
       });
   }

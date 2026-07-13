@@ -1,13 +1,13 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-07-13T06:07:34.116555+00:00",
+  "generated_at": "2026-07-13T06:17:32.056919+00:00",
   "generator": "scripts/generate_g20_runtime.py",
   "packs": {
     "ar": {
       "key": "ar",
       "id": "AR",
       "path": "AR",
-      "name": "Argentina (national)",
+      "name": "Argentina",
       "countryName": "Argentina",
       "status": "scaffold",
       "lang": "en",
@@ -49,10 +49,10 @@
       "missionLegalNote": "",
       "fieldReady": false,
       "disclaimerLevel": "standard",
-      "province": "Argentina (national)",
+      "province": "Argentina",
       "countryCodes": "ar",
       "stateNames": [
-        "argentina (national)"
+        "argentina"
       ],
       "regionMode": "text",
       "regionLabelFr": "Région",
@@ -118,7 +118,9 @@
       "notes": "National co-operative statute; verify current consolidation.",
       "legal_system": "civil_law",
       "tier": "national",
-      "hierarchy": "local_law_first_then_core"
+      "hierarchy": "local_law_first_then_core",
+      "name_en": "Argentina (national)",
+      "countryName_en": "Argentina"
     },
     "au-nsw": {
       "key": "au-nsw",
@@ -235,7 +237,9 @@
       "notes": "Most states/territories apply Co-operatives National Law with local application Acts.",
       "legal_system": "common_law",
       "tier": "subnational",
-      "hierarchy": "local_law_first_then_core"
+      "hierarchy": "local_law_first_then_core",
+      "name_en": "New South Wales",
+      "countryName_en": "Australia"
     },
     "au-vic": {
       "key": "au-vic",
@@ -352,7 +356,9 @@
       "notes": "Subnational application of CNL.",
       "legal_system": "common_law",
       "tier": "subnational",
-      "hierarchy": "local_law_first_then_core"
+      "hierarchy": "local_law_first_then_core",
+      "name_en": "Victoria",
+      "countryName_en": "Australia"
     },
     "au-qld": {
       "key": "au-qld",
@@ -469,7 +475,9 @@
       "notes": "Subnational.",
       "legal_system": "common_law",
       "tier": "subnational",
-      "hierarchy": "local_law_first_then_core"
+      "hierarchy": "local_law_first_then_core",
+      "name_en": "Queensland",
+      "countryName_en": "Australia"
     },
     "au-wa": {
       "key": "au-wa",
@@ -586,7 +594,9 @@
       "notes": "Confirm current statute vs CNL adoption.",
       "legal_system": "common_law",
       "tier": "subnational",
-      "hierarchy": "local_law_first_then_core"
+      "hierarchy": "local_law_first_then_core",
+      "name_en": "Western Australia",
+      "countryName_en": "Australia"
     },
     "au-sa": {
       "key": "au-sa",
@@ -703,7 +713,9 @@
       "notes": "Subnational.",
       "legal_system": "common_law",
       "tier": "subnational",
-      "hierarchy": "local_law_first_then_core"
+      "hierarchy": "local_law_first_then_core",
+      "name_en": "South Australia",
+      "countryName_en": "Australia"
     },
     "au-tas": {
       "key": "au-tas",
@@ -820,7 +832,9 @@
       "notes": "Subnational.",
       "legal_system": "common_law",
       "tier": "subnational",
-      "hierarchy": "local_law_first_then_core"
+      "hierarchy": "local_law_first_then_core",
+      "name_en": "Tasmania",
+      "countryName_en": "Australia"
     },
     "au-act": {
       "key": "au-act",
@@ -937,7 +951,9 @@
       "notes": "Territory.",
       "legal_system": "common_law",
       "tier": "subnational",
-      "hierarchy": "local_law_first_then_core"
+      "hierarchy": "local_law_first_then_core",
+      "name_en": "Australian Capital Territory",
+      "countryName_en": "Australia"
     },
     "au-nt": {
       "key": "au-nt",
@@ -1054,14 +1070,16 @@
       "notes": "Territory.",
       "legal_system": "common_law",
       "tier": "subnational",
-      "hierarchy": "local_law_first_then_core"
+      "hierarchy": "local_law_first_then_core",
+      "name_en": "Northern Territory",
+      "countryName_en": "Australia"
     },
     "br": {
       "key": "br",
       "id": "BR",
       "path": "BR",
-      "name": "Brazil (national)",
-      "countryName": "Brazil",
+      "name": "Brasil",
+      "countryName": "Brasil",
       "status": "scaffold",
       "lang": "en",
       "uiLang": "pt",
@@ -1102,10 +1120,10 @@
       "missionLegalNote": "",
       "fieldReady": false,
       "disclaimerLevel": "standard",
-      "province": "Brazil (national)",
+      "province": "Brasil",
       "countryCodes": "br",
       "stateNames": [
-        "brazil (national)"
+        "brasil"
       ],
       "regionMode": "text",
       "regionLabelFr": "Région",
@@ -1171,7 +1189,9 @@
       "notes": "National co-operative policy statute; sectoral rules may apply.",
       "legal_system": "civil_law",
       "tier": "national",
-      "hierarchy": "local_law_first_then_core"
+      "hierarchy": "local_law_first_then_core",
+      "name_en": "Brazil (national)",
+      "countryName_en": "Brazil"
     },
     "qc": {
       "key": "qc",
@@ -1266,7 +1286,9 @@
       "notes": "Live handbook + bots.",
       "legal_system": "civil_law",
       "tier": "subnational",
-      "hierarchy": "local_law_first_then_core"
+      "hierarchy": "local_law_first_then_core",
+      "name_en": "Québec",
+      "countryName_en": "Canada"
     },
     "on": {
       "key": "on",
@@ -1383,7 +1405,9 @@
       "notes": "Live handbook + bots.",
       "legal_system": "common_law",
       "tier": "subnational",
-      "hierarchy": "local_law_first_then_core"
+      "hierarchy": "local_law_first_then_core",
+      "name_en": "Ontario",
+      "countryName_en": "Canada"
     },
     "mb": {
       "key": "mb",
@@ -1500,7 +1524,9 @@
       "notes": "Live handbook + bots.",
       "legal_system": "common_law",
       "tier": "subnational",
-      "hierarchy": "local_law_first_then_core"
+      "hierarchy": "local_law_first_then_core",
+      "name_en": "Manitoba",
+      "countryName_en": "Canada"
     },
     "bc": {
       "key": "bc",
@@ -1617,7 +1643,9 @@
       "notes": "Live handbook + bots.",
       "legal_system": "common_law",
       "tier": "subnational",
-      "hierarchy": "local_law_first_then_core"
+      "hierarchy": "local_law_first_then_core",
+      "name_en": "British Columbia",
+      "countryName_en": "Canada"
     },
     "ab": {
       "key": "ab",
@@ -1734,7 +1762,9 @@
       "notes": "Provincial co-op statute — bootstrap next.",
       "legal_system": "common_law",
       "tier": "subnational",
-      "hierarchy": "local_law_first_then_core"
+      "hierarchy": "local_law_first_then_core",
+      "name_en": "Alberta",
+      "countryName_en": "Canada"
     },
     "sk": {
       "key": "sk",
@@ -1851,13 +1881,15 @@
       "notes": "Provincial.",
       "legal_system": "common_law",
       "tier": "subnational",
-      "hierarchy": "local_law_first_then_core"
+      "hierarchy": "local_law_first_then_core",
+      "name_en": "Saskatchewan",
+      "countryName_en": "Canada"
     },
     "fed": {
       "key": "fed",
       "id": "CA-FED",
       "path": "CA/FED",
-      "name": "Canada (federal multi-provincial)",
+      "name": "Canada (fédéral)",
       "countryName": "Canada",
       "status": "scaffold",
       "lang": "en",
@@ -1899,10 +1931,10 @@
       "missionLegalNote": "",
       "fieldReady": false,
       "disclaimerLevel": "standard",
-      "province": "Canada (federal multi-provincial)",
+      "province": "Canada (fédéral)",
       "countryCodes": "ca",
       "stateNames": [
-        "canada (federal multi-provincial)"
+        "canada (fédéral)"
       ],
       "regionMode": "text",
       "regionLabelFr": "Région",
@@ -1968,14 +2000,16 @@
       "notes": "Optional federal charter for multi-jurisdictional co-ops — not a replacement for provincial modules.",
       "legal_system": "common_law",
       "tier": "subnational",
-      "hierarchy": "local_law_first_then_core"
+      "hierarchy": "local_law_first_then_core",
+      "name_en": "Canada (federal multi-provincial)",
+      "countryName_en": "Canada"
     },
     "cn": {
       "key": "cn",
       "id": "CN",
       "path": "CN",
-      "name": "China (national)",
-      "countryName": "China",
+      "name": "中国",
+      "countryName": "中国",
       "status": "scaffold",
       "lang": "en",
       "uiLang": "zh",
@@ -2016,10 +2050,10 @@
       "missionLegalNote": "",
       "fieldReady": false,
       "disclaimerLevel": "standard",
-      "province": "China (national)",
+      "province": "中国",
       "countryCodes": "cn",
       "stateNames": [
-        "china (national)"
+        "中国"
       ],
       "regionMode": "text",
       "regionLabelFr": "Région",
@@ -2085,13 +2119,15 @@
       "notes": "Multiple co-op vehicle types; verify English/official consolidation before concordance.",
       "legal_system": "civil_law",
       "tier": "national",
-      "hierarchy": "local_law_first_then_core"
+      "hierarchy": "local_law_first_then_core",
+      "name_en": "China (national)",
+      "countryName_en": "China"
     },
     "fr": {
       "key": "fr",
       "id": "FR",
       "path": "FR",
-      "name": "France (national)",
+      "name": "France",
       "countryName": "France",
       "status": "scaffold",
       "lang": "fr",
@@ -2133,10 +2169,10 @@
       "missionLegalNote": "",
       "fieldReady": false,
       "disclaimerLevel": "standard",
-      "province": "France (national)",
+      "province": "France",
       "countryCodes": "fr",
       "stateNames": [
-        "france (national)"
+        "france"
       ],
       "regionMode": "text",
       "regionLabelFr": "Région",
@@ -2202,14 +2238,16 @@
       "notes": "National; sectoral codes may layer on top.",
       "legal_system": "civil_law",
       "tier": "national",
-      "hierarchy": "local_law_first_then_core"
+      "hierarchy": "local_law_first_then_core",
+      "name_en": "France (national)",
+      "countryName_en": "France"
     },
     "de": {
       "key": "de",
       "id": "DE",
       "path": "DE",
-      "name": "Germany (national)",
-      "countryName": "Germany",
+      "name": "Deutschland",
+      "countryName": "Deutschland",
       "status": "scaffold",
       "lang": "en",
       "uiLang": "de",
@@ -2250,10 +2288,10 @@
       "missionLegalNote": "",
       "fieldReady": false,
       "disclaimerLevel": "standard",
-      "province": "Germany (national)",
+      "province": "Deutschland",
       "countryCodes": "de",
       "stateNames": [
-        "germany (national)"
+        "deutschland"
       ],
       "regionMode": "text",
       "regionLabelFr": "Région",
@@ -2319,14 +2357,16 @@
       "notes": "Federal co-operative associations act; Länder administer.",
       "legal_system": "civil_law",
       "tier": "national",
-      "hierarchy": "local_law_first_then_core"
+      "hierarchy": "local_law_first_then_core",
+      "name_en": "Germany (national)",
+      "countryName_en": "Germany"
     },
     "in-multi": {
       "key": "in-multi",
       "id": "IN-MULTI",
       "path": "IN/MULTI",
-      "name": "India (multi-state)",
-      "countryName": "India",
+      "name": "भारत — multi-State",
+      "countryName": "भारत / India",
       "status": "scaffold",
       "lang": "en",
       "uiLang": "en",
@@ -2367,10 +2407,10 @@
       "missionLegalNote": "",
       "fieldReady": false,
       "disclaimerLevel": "standard",
-      "province": "India (multi-state)",
+      "province": "भारत — multi-State",
       "countryCodes": "in",
       "stateNames": [
-        "india (multi-state)"
+        "भारत — multi-state"
       ],
       "regionMode": "text",
       "regionLabelFr": "Région",
@@ -2436,14 +2476,16 @@
       "notes": "Federal for multi-state societies; most co-ops are under State Co-operative Societies Acts.",
       "legal_system": "common_law",
       "tier": "mixed",
-      "hierarchy": "local_law_first_then_core"
+      "hierarchy": "local_law_first_then_core",
+      "name_en": "India (multi-state)",
+      "countryName_en": "India"
     },
     "in-mh": {
       "key": "in-mh",
       "id": "IN-MH",
       "path": "IN/MH",
-      "name": "Maharashtra (example state)",
-      "countryName": "India",
+      "name": "महाराष्ट्र / Maharashtra",
+      "countryName": "भारत / India",
       "status": "scaffold",
       "lang": "en",
       "uiLang": "en",
@@ -2484,10 +2526,10 @@
       "missionLegalNote": "",
       "fieldReady": false,
       "disclaimerLevel": "standard",
-      "province": "Maharashtra (example state)",
+      "province": "महाराष्ट्र / Maharashtra",
       "countryCodes": "in",
       "stateNames": [
-        "maharashtra (example state)"
+        "महाराष्ट्र / maharashtra"
       ],
       "regionMode": "text",
       "regionLabelFr": "Région",
@@ -2553,13 +2595,15 @@
       "notes": "Illustrative state leaf; add other states as needed (IN/<ST>).",
       "legal_system": "common_law",
       "tier": "mixed",
-      "hierarchy": "local_law_first_then_core"
+      "hierarchy": "local_law_first_then_core",
+      "name_en": "Maharashtra (example state)",
+      "countryName_en": "India"
     },
     "id": {
       "key": "id",
       "id": "ID",
       "path": "ID",
-      "name": "Indonesia (national)",
+      "name": "Indonesia",
       "countryName": "Indonesia",
       "status": "scaffold",
       "lang": "en",
@@ -2601,10 +2645,10 @@
       "missionLegalNote": "",
       "fieldReady": false,
       "disclaimerLevel": "standard",
-      "province": "Indonesia (national)",
+      "province": "Indonesia",
       "countryCodes": "id",
       "stateNames": [
-        "indonesia (national)"
+        "indonesia"
       ],
       "regionMode": "text",
       "regionLabelFr": "Région",
@@ -2670,14 +2714,16 @@
       "notes": "Confirm current UU number and implementing regulations.",
       "legal_system": "civil_law",
       "tier": "national",
-      "hierarchy": "local_law_first_then_core"
+      "hierarchy": "local_law_first_then_core",
+      "name_en": "Indonesia (national)",
+      "countryName_en": "Indonesia"
     },
     "it": {
       "key": "it",
       "id": "IT",
       "path": "IT",
-      "name": "Italy (national)",
-      "countryName": "Italy",
+      "name": "Italia",
+      "countryName": "Italia",
       "status": "scaffold",
       "lang": "en",
       "uiLang": "it",
@@ -2718,10 +2764,10 @@
       "missionLegalNote": "",
       "fieldReady": false,
       "disclaimerLevel": "standard",
-      "province": "Italy (national)",
+      "province": "Italia",
       "countryCodes": "it",
       "stateNames": [
-        "italy (national)"
+        "italia"
       ],
       "regionMode": "text",
       "regionLabelFr": "Région",
@@ -2787,14 +2833,16 @@
       "notes": "Civil Code + special co-op legislation.",
       "legal_system": "civil_law",
       "tier": "national",
-      "hierarchy": "local_law_first_then_core"
+      "hierarchy": "local_law_first_then_core",
+      "name_en": "Italy (national)",
+      "countryName_en": "Italy"
     },
     "jp": {
       "key": "jp",
       "id": "JP",
       "path": "JP",
-      "name": "Japan (national / multi-act)",
-      "countryName": "Japan",
+      "name": "日本",
+      "countryName": "日本",
       "status": "scaffold",
       "lang": "en",
       "uiLang": "ja",
@@ -2835,10 +2883,10 @@
       "missionLegalNote": "",
       "fieldReady": false,
       "disclaimerLevel": "standard",
-      "province": "Japan (national / multi-act)",
+      "province": "日本",
       "countryCodes": "jp",
       "stateNames": [
-        "japan (national / multi-act)"
+        "日本"
       ],
       "regionMode": "text",
       "regionLabelFr": "Région",
@@ -2904,14 +2952,16 @@
       "notes": "Japan uses multiple type-specific statutes rather than one general co-op code.",
       "legal_system": "civil_law",
       "tier": "national_sectoral",
-      "hierarchy": "local_law_first_then_core"
+      "hierarchy": "local_law_first_then_core",
+      "name_en": "Japan (national / multi-act)",
+      "countryName_en": "Japan"
     },
     "kr": {
       "key": "kr",
       "id": "KR",
       "path": "KR",
-      "name": "Korea (national)",
-      "countryName": "Republic of Korea",
+      "name": "대한민국",
+      "countryName": "대한민국",
       "status": "scaffold",
       "lang": "en",
       "uiLang": "ko",
@@ -2952,10 +3002,10 @@
       "missionLegalNote": "",
       "fieldReady": false,
       "disclaimerLevel": "standard",
-      "province": "Korea (national)",
+      "province": "대한민국",
       "countryCodes": "kr",
       "stateNames": [
-        "korea (national)"
+        "대한민국"
       ],
       "regionMode": "text",
       "regionLabelFr": "Région",
@@ -3021,14 +3071,16 @@
       "notes": "Verify English title and sectoral layering.",
       "legal_system": "civil_law",
       "tier": "national",
-      "hierarchy": "local_law_first_then_core"
+      "hierarchy": "local_law_first_then_core",
+      "name_en": "Korea (national)",
+      "countryName_en": "Republic of Korea"
     },
     "mx": {
       "key": "mx",
       "id": "MX",
       "path": "MX",
-      "name": "Mexico (national)",
-      "countryName": "Mexico",
+      "name": "México",
+      "countryName": "México",
       "status": "scaffold",
       "lang": "en",
       "uiLang": "es",
@@ -3069,10 +3121,10 @@
       "missionLegalNote": "",
       "fieldReady": false,
       "disclaimerLevel": "standard",
-      "province": "Mexico (national)",
+      "province": "México",
       "countryCodes": "mx",
       "stateNames": [
-        "mexico (national)"
+        "méxico"
       ],
       "regionMode": "text",
       "regionLabelFr": "Région",
@@ -3138,14 +3190,16 @@
       "notes": "National general co-operative societies law.",
       "legal_system": "civil_law",
       "tier": "national",
-      "hierarchy": "local_law_first_then_core"
+      "hierarchy": "local_law_first_then_core",
+      "name_en": "Mexico (national)",
+      "countryName_en": "Mexico"
     },
     "ru": {
       "key": "ru",
       "id": "RU",
       "path": "RU",
-      "name": "Russia (national)",
-      "countryName": "Russia",
+      "name": "Россия",
+      "countryName": "Россия",
       "status": "scaffold",
       "lang": "en",
       "uiLang": "ru",
@@ -3186,10 +3240,10 @@
       "missionLegalNote": "",
       "fieldReady": false,
       "disclaimerLevel": "standard",
-      "province": "Russia (national)",
+      "province": "Россия",
       "countryCodes": "ru",
       "stateNames": [
-        "russia (national)"
+        "россия"
       ],
       "regionMode": "text",
       "regionLabelFr": "Région",
@@ -3255,14 +3309,16 @@
       "notes": "Multiple federal acts; confirm before concordance.",
       "legal_system": "civil_law",
       "tier": "national",
-      "hierarchy": "local_law_first_then_core"
+      "hierarchy": "local_law_first_then_core",
+      "name_en": "Russia (national)",
+      "countryName_en": "Russia"
     },
     "sa": {
       "key": "sa",
       "id": "SA",
       "path": "SA",
-      "name": "Saudi Arabia (national)",
-      "countryName": "Saudi Arabia",
+      "name": "السعودية",
+      "countryName": "المملكة العربية السعودية",
       "status": "scaffold",
       "lang": "en",
       "uiLang": "ar",
@@ -3303,10 +3359,10 @@
       "missionLegalNote": "",
       "fieldReady": false,
       "disclaimerLevel": "standard",
-      "province": "Saudi Arabia (national)",
+      "province": "السعودية",
       "countryCodes": "sa",
       "stateNames": [
-        "saudi arabia (national)"
+        "السعودية"
       ],
       "regionMode": "text",
       "regionLabelFr": "Région",
@@ -3372,13 +3428,15 @@
       "notes": "Verify current co-op societies framework and English translations carefully.",
       "legal_system": "islamic_civil_mix",
       "tier": "national",
-      "hierarchy": "local_law_first_then_core"
+      "hierarchy": "local_law_first_then_core",
+      "name_en": "Saudi Arabia (national)",
+      "countryName_en": "Saudi Arabia"
     },
     "za": {
       "key": "za",
       "id": "ZA",
       "path": "ZA",
-      "name": "South Africa (national)",
+      "name": "South Africa",
       "countryName": "South Africa",
       "status": "scaffold",
       "lang": "en",
@@ -3420,10 +3478,10 @@
       "missionLegalNote": "",
       "fieldReady": false,
       "disclaimerLevel": "standard",
-      "province": "South Africa (national)",
+      "province": "South Africa",
       "countryCodes": "za",
       "stateNames": [
-        "south africa (national)"
+        "south africa"
       ],
       "regionMode": "text",
       "regionLabelFr": "Région",
@@ -3489,13 +3547,15 @@
       "notes": "National co-operatives statute.",
       "legal_system": "mixed",
       "tier": "national",
-      "hierarchy": "local_law_first_then_core"
+      "hierarchy": "local_law_first_then_core",
+      "name_en": "South Africa (national)",
+      "countryName_en": "South Africa"
     },
     "tr": {
       "key": "tr",
       "id": "TR",
       "path": "TR",
-      "name": "Türkiye (national)",
+      "name": "Türkiye",
       "countryName": "Türkiye",
       "status": "scaffold",
       "lang": "en",
@@ -3537,10 +3597,10 @@
       "missionLegalNote": "",
       "fieldReady": false,
       "disclaimerLevel": "standard",
-      "province": "Türkiye (national)",
+      "province": "Türkiye",
       "countryCodes": "tr",
       "stateNames": [
-        "türkiye (national)"
+        "türkiye"
       ],
       "regionMode": "text",
       "regionLabelFr": "Région",
@@ -3606,13 +3666,15 @@
       "notes": "National cooperatives law.",
       "legal_system": "civil_law",
       "tier": "national",
-      "hierarchy": "local_law_first_then_core"
+      "hierarchy": "local_law_first_then_core",
+      "name_en": "Türkiye (national)",
+      "countryName_en": "Türkiye"
     },
     "gb-ews": {
       "key": "gb-ews",
       "id": "GB-EWS",
       "path": "GB/EWS",
-      "name": "England and Wales (and UK societies)",
+      "name": "England and Wales",
       "countryName": "United Kingdom",
       "status": "scaffold",
       "lang": "en",
@@ -3654,10 +3716,10 @@
       "missionLegalNote": "",
       "fieldReady": false,
       "disclaimerLevel": "standard",
-      "province": "England and Wales (and UK societies)",
+      "province": "England and Wales",
       "countryCodes": "gb",
       "stateNames": [
-        "england and wales (and uk societies)"
+        "england and wales"
       ],
       "regionMode": "text",
       "regionLabelFr": "Région",
@@ -3723,13 +3785,15 @@
       "notes": "Primary UK societies act; Scotland/NI nuances may need separate leaves later.",
       "legal_system": "common_law",
       "tier": "national_with_nations",
-      "hierarchy": "local_law_first_then_core"
+      "hierarchy": "local_law_first_then_core",
+      "name_en": "England and Wales (and UK societies)",
+      "countryName_en": "United Kingdom"
     },
     "gb-sct": {
       "key": "gb-sct",
       "id": "GB-SCT",
       "path": "GB/SCT",
-      "name": "Scotland",
+      "name": "Alba / Scotland",
       "countryName": "United Kingdom",
       "status": "scaffold",
       "lang": "en",
@@ -3771,10 +3835,10 @@
       "missionLegalNote": "",
       "fieldReady": false,
       "disclaimerLevel": "standard",
-      "province": "Scotland",
+      "province": "Alba / Scotland",
       "countryCodes": "gb",
       "stateNames": [
-        "scotland"
+        "alba / scotland"
       ],
       "regionMode": "text",
       "regionLabelFr": "Région",
@@ -3840,7 +3904,9 @@
       "notes": "May share 2014 Act with local practice differences.",
       "legal_system": "common_law",
       "tier": "national_with_nations",
-      "hierarchy": "local_law_first_then_core"
+      "hierarchy": "local_law_first_then_core",
+      "name_en": "Scotland",
+      "countryName_en": "United Kingdom"
     },
     "us-ny": {
       "key": "us-ny",
@@ -3957,7 +4023,9 @@
       "notes": "State-level co-op statute (example leaf). Add US/<ST> per state.",
       "legal_system": "common_law",
       "tier": "subnational",
-      "hierarchy": "local_law_first_then_core"
+      "hierarchy": "local_law_first_then_core",
+      "name_en": "New York",
+      "countryName_en": "United States"
     },
     "us-ca": {
       "key": "us-ca",
@@ -4074,13 +4142,15 @@
       "notes": "State-level; worker co-ops often use specific code chapters.",
       "legal_system": "common_law",
       "tier": "subnational",
-      "hierarchy": "local_law_first_then_core"
+      "hierarchy": "local_law_first_then_core",
+      "name_en": "California",
+      "countryName_en": "United States"
     },
     "us-fed": {
       "key": "us-fed",
       "id": "US-FED",
       "path": "US/FED",
-      "name": "United States (federal limited)",
+      "name": "United States (federal)",
       "countryName": "United States",
       "status": "scaffold",
       "lang": "en",
@@ -4122,10 +4192,10 @@
       "missionLegalNote": "",
       "fieldReady": false,
       "disclaimerLevel": "standard",
-      "province": "United States (federal limited)",
+      "province": "United States (federal)",
       "countryCodes": "us",
       "stateNames": [
-        "united states (federal limited)"
+        "united states (federal)"
       ],
       "regionMode": "text",
       "regionLabelFr": "Région",
@@ -4191,14 +4261,16 @@
       "notes": "Most general co-ops are state law; federal is sectoral.",
       "legal_system": "common_law",
       "tier": "subnational",
-      "hierarchy": "local_law_first_then_core"
+      "hierarchy": "local_law_first_then_core",
+      "name_en": "United States (federal limited)",
+      "countryName_en": "United States"
     },
     "eu-sce": {
       "key": "eu-sce",
       "id": "EU-SCE",
       "path": "EU/SCE",
-      "name": "European Cooperative Society (SCE)",
-      "countryName": "European Union",
+      "name": "SCE — Société coopérative européenne",
+      "countryName": "Union européenne",
       "status": "scaffold",
       "lang": "en",
       "uiLang": "en",
@@ -4239,10 +4311,10 @@
       "missionLegalNote": "",
       "fieldReady": false,
       "disclaimerLevel": "standard",
-      "province": "European Cooperative Society (SCE)",
+      "province": "SCE — Société coopérative européenne",
       "countryCodes": "eu",
       "stateNames": [
-        "european cooperative society (sce)"
+        "sce — société coopérative européenne"
       ],
       "regionMode": "text",
       "regionLabelFr": "Région",
@@ -4308,14 +4380,16 @@
       "notes": "Optional EU-level form; does not replace national co-op laws of member states.",
       "legal_system": "civil_law",
       "tier": "supranational_optional",
-      "hierarchy": "local_law_first_then_core"
+      "hierarchy": "local_law_first_then_core",
+      "name_en": "European Cooperative Society (SCE)",
+      "countryName_en": "European Union"
     },
     "au": {
       "key": "au",
       "id": "AU",
       "path": "AU",
-      "name": "African Union (coordination only)",
-      "countryName": "African Union",
+      "name": "Union africaine (coordination)",
+      "countryName": "Union africaine",
       "status": "scaffold",
       "lang": "en",
       "uiLang": "en",
@@ -4356,10 +4430,10 @@
       "missionLegalNote": "",
       "fieldReady": false,
       "disclaimerLevel": "standard",
-      "province": "African Union (coordination only)",
+      "province": "Union africaine (coordination)",
       "countryCodes": "au",
       "stateNames": [
-        "african union (coordination only)"
+        "union africaine (coordination)"
       ],
       "regionMode": "text",
       "regionLabelFr": "Région",
@@ -4425,7 +4499,9 @@
       "notes": "G20 member as regional body; do not invent an AU co-op code. Point adopters to national leaves.",
       "legal_system": "mixed",
       "tier": "supranational_coordination",
-      "hierarchy": "local_law_first_then_core"
+      "hierarchy": "local_law_first_then_core",
+      "name_en": "African Union (coordination only)",
+      "countryName_en": "African Union"
     }
   }
 }
