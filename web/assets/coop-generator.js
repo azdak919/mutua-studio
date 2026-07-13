@@ -1,7 +1,10 @@
 /**
- * COOP-OS — moteur partagé du générateur
- * But : une « bible » de coop claire, légale, utilisable.
- * Langage simple, sans jargon technique, sans condescendance.
+ * COOP-OS — UI shell + survey collection for the governance compiler.
+ *
+ * Document generation is NOT done here. Pipeline:
+ *   Survey → CoopCompiler (IR → jurisdiction → editorial → presentation → render)
+ *
+ * This file: JUR meta, geo, form collect, wizard boot, download facade.
  */
 (function (global) {
   'use strict';
@@ -458,11 +461,28 @@
       analyticsOptIn: !!document.getElementById('analytics-optin')?.checked,
     };
     data.mission = buildMission(data, lang);
+    data.sizeLabelResolved = sizeLabel(data.taillePrevue, lang);
     return data;
   }
 
-
+  /**
+   * Compile survey → presentation IR via CoopCompiler when available.
+   * Returns { lang, title, blocks } for renderers.
+   */
   function buildBible(data) {
+    if (global.CoopCompiler && typeof global.CoopCompiler.compile === 'function') {
+      const result = global.CoopCompiler.compile(data);
+      if (result.issues && result.issues.length) {
+        console.warn('[CoopCompiler] issues:', result.issues);
+      }
+      if (result.hardFail) {
+        const msgs = result.issues.filter(function (i) { return i.level === 'error'; })
+          .map(function (i) { return i.guardian + ': ' + i.msg; }).join('; ');
+        throw new Error(msgs || 'Governance compile failed');
+      }
+      return result.presentation;
+    }
+    // Legacy fallback (should not run when compiler script is loaded)
     return data.lang === 'fr' ? buildDocFr(data) : buildDocEn(data);
   }
 
@@ -902,11 +922,19 @@
   }
 
   function mdPreviewHtml(docOrText) {
-    if (docOrText && docOrText.blocks) return blocksToPreviewHtml(docOrText);
+    if (docOrText && docOrText.blocks) {
+      if (global.CoopCompiler && global.CoopCompiler.render && global.CoopCompiler.render.html) {
+        return global.CoopCompiler.render.html(docOrText);
+      }
+      return blocksToPreviewHtml(docOrText);
+    }
     return '<pre class="handbook-preview">' + escHtml(String(docOrText || '')) + '</pre>';
   }
 
   async function generateOdt(data, doc) {
+    if (global.CoopCompiler && global.CoopCompiler.render && global.CoopCompiler.render.odt) {
+      return global.CoopCompiler.render.odt(data, doc);
+    }
     if (!global.JSZip) throw new Error('JSZip missing');
     const zip = new global.JSZip();
     zip.file('mimetype', 'application/vnd.oasis.opendocument.text', { compression: 'STORE' });

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://coop-os.local/schemas/governance-ir-v1.json",
+  "title": "GovernanceIR",
+  "description": "Jurisdiction-independent intermediate representation of cooperative governance. Concepts only — no statute text.",
+  "type": "object",
+  "required": ["schemaVersion", "meta", "identity", "mission", "members", "governance", "finance", "safeguards"],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "meta": {
+      "type": "object",
+      "required": ["lang", "jurisdictionHint", "notLegalAdvice"],
+      "properties": {
+        "generatedAt": { "type": "string" },
+        "lang": { "enum": ["fr", "en"] },
+        "jurisdictionHint": { "type": "string" },
+        "notLegalAdvice": { "const": true }
+      }
+    },
+    "identity": { "type": "object" },
+    "mission": {
+      "type": "object",
+      "required": ["intentId", "statement"],
+      "properties": {
+        "intentId": { "const": "mission.single" },
+        "statement": { "type": "string" },
+        "activityNormalized": { "type": "string" }
+      }
+    },
+    "members": { "type": "object" },
+    "capital": { "type": "object" },
+    "governance": { "type": "object" },
+    "voting": { "type": "object" },
+    "finance": { "type": "object" },
+    "safeguards": { "type": "object" },
+    "documents": { "type": "object" }
+  }
+}
