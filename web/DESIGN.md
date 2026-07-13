@@ -26,15 +26,24 @@ Aider une coop à produire un **manuel de membres** clair, ancré dans la loi lo
 
 ## Document produit
 
-Fichier texte monospacé (style manuel 80s–90s) :
+Fichier **OpenDocument (.odt)** — style manuel technique type NASA / aerospace 1960s–80s :
 
-1. Fiche d’identité (SCIAN + région)  
+- en-tête de série, numérotation 1.0 / 1.1, filets, tableaux d’identité  
+- pas de TXT brut ni de boîtes ASCII  
+
+Structure :
+
+1. Fiche d’identité (siège social, SCIAN, région)  
 2. Pourquoi on existe  
 3. Statuts  
-4. Mode d’emploi (garde-fous inclus)  
+4. Mode d’emploi (garde-fous)  
 5. En bref  
 
 Hiérarchie : **loi → statuts → règlement → pratiques**.
+
+## Siège social
+
+Champ unique « Siège social (ville) » + suggestions OpenStreetMap. La région se remplit automatiquement. Pas de bouton « Corriger » séparé.
 
 
 ## Desktop layout

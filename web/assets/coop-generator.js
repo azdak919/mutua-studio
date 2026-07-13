@@ -407,87 +407,9 @@
     return data;
   }
 
+
   function buildBible(data) {
-    return data.lang === 'fr' ? buildBibleFr(data) : buildBibleEn(data);
-  }
-
-  /* --- ASCII / typewriter handbook style (80s–90s manual vibe) --- */
-
-  const W = 72;
-
-  function rep(ch, n) { return ch.repeat(n); }
-  function rule(ch) { return rep(ch || '=', W); }
-  function thin() { return rule('-'); }
-  function thick() { return rule('='); }
-
-  function center(s, width) {
-    width = width || W;
-    s = String(s);
-    if (s.length >= width) return s.slice(0, width);
-    const pad = width - s.length;
-    const L = Math.floor(pad / 2);
-    return rep(' ', L) + s + rep(' ', pad - L);
-  }
-
-  function wrap(text, indent, width) {
-    indent = indent || '';
-    width = width || W;
-    const max = width - indent.length;
-    const words = String(text).split(/\s+/).filter(Boolean);
-    const lines = [];
-    let line = '';
-    words.forEach((w) => {
-      if (!line) line = w;
-      else if ((line + ' ' + w).length <= max) line += ' ' + w;
-      else { lines.push(indent + line); line = w; }
-    });
-    if (line) lines.push(indent + line);
-    return lines.join('\n');
-  }
-
-  function boxTitle(lines) {
-    const inner = W - 4;
-    const out = [ '+' + rep('=', W - 2) + '+' ];
-    lines.forEach((ln) => {
-      const s = center(ln, inner);
-      out.push('| ' + s + ' |');
-    });
-    out.push('+' + rep('=', W - 2) + '+');
-    return out.join('\n');
-  }
-
-  function section(num, title) {
-    return [
-      '',
-      thick(),
-      '  ' + num + '. ' + title.toUpperCase(),
-      thick(),
-      '',
-    ].join('\n');
-  }
-
-  function subsection(title) {
-    return [
-      '',
-      thin(),
-      '  ' + title,
-      thin(),
-      '',
-    ].join('\n');
-  }
-
-  function field(label, value) {
-    const lab = label + ' ';
-    const dots = Math.max(2, 28 - lab.length);
-    return '  ' + lab + rep('.', dots) + ' ' + value;
-  }
-
-  function bullet(text) {
-    return wrap(text, '    ', W).replace(/^    /, '  * ');
-  }
-
-  function para(text) {
-    return wrap(text, '  ', W);
+    return data.lang === 'fr' ? buildDocFr(data) : buildDocEn(data);
   }
 
   function sizeLabel(id, lang) {
@@ -495,15 +417,18 @@
     return (list.find((x) => x.id === id) || {}).label || id || '—';
   }
 
-  function buildBibleFr(data) {
+  function pushBlock(blocks, type, payload) {
+    blocks.push(Object.assign({ type: type }, payload));
+  }
+
+  function buildDocFr(data) {
     const today = new Date().toLocaleDateString('fr-CA', { year: 'numeric', month: 'long', day: 'numeric' });
     const tLab = typeLabel(data.coopType, 'fr');
     const nom = 'Coopérative ' + tLab + ' ' + data.coopName;
     const mandat = data.mandatAnnees + ' an' + (parseInt(data.mandatAnnees, 10) > 1 ? 's' : '');
     const essai = data.essaiMois && parseInt(data.essaiMois, 10) > 0
-      ? 'Une période d\'essai de ' + data.essaiMois + ' mois peut s\'appliquer aux membres travailleurs (à préciser dans le règlement interne).'
+      ? 'Une période d’essai de ' + data.essaiMois + ' mois peut s’appliquer aux membres travailleurs (à préciser dans le règlement interne).'
       : '';
-
     let objet;
     if (data.coopType === 'travailleurs') {
       objet = 'Fournir du travail à ses membres travailleurs et exploiter une entreprise dans le domaine de ' + data.domaine + ' (secteur : ' + data.scianLabel + ').';
@@ -512,387 +437,415 @@
     } else {
       objet = 'Exploiter une entreprise pour offrir des biens ou services liés à ' + data.domaine + ' (secteur : ' + data.scianLabel + '), créer du travail le cas échéant, et regrouper des personnes qui partagent cet objet.';
     }
+    const members = [];
+    if (data.membresUtilisateurs) members.push('Membres utilisateurs — personnes ou sociétés qui utilisent les biens ou services de la coopérative.');
+    if (data.membresTravailleurs) members.push('Membres travailleurs — personnes physiques qui œuvrent au sein de la coopérative.');
+    if (data.membresSoutien) members.push('Membres de soutien — personnes ou sociétés qui appuient l’objet ; en règle générale sans ristourne ; minoritaires s’ils sont fondateurs.');
+    if (!members.length) members.push('Membres — selon les catégories prévues par la loi et le règlement.');
 
-    // Keep accents in French for readability (handbook style, not strict 7-bit)
-    const lines = [];
-    const push = (s) => lines.push(s === undefined ? '' : s);
+    const blocks = [];
+    const B = (type, payload) => pushBlock(blocks, type, payload);
 
-    push(boxTitle([
-      'MANUEL DE LA COOPÉRATIVE',
-      nom.toUpperCase(),
-    ]));
-    push('');
-    push(center('( mode d\'emploi interne -- pour que la boucle tienne )'));
-    push('');
-    push(para('Produit le ' + today));
-    push(para('Loi applicable : ' + data.meta.law));
-    push(para('Dépôt officiel : ' + data.meta.registry + ' (après validation)'));
-    push('');
-    push(thin());
-    push('  TABLE DES MATIÈRES');
-    push(thin());
-    push('  1. Fiche d\'identite');
-    push('  2. Pourquoi on existe');
-    push('  3. Statuts');
-    push('  4. Mode d\'emploi (manuel du terrain)');
-    push('  5. En bref');
-    push('  6. Ordre des règles');
-    push('');
-    push(para('Gardez ce fichier sous la main. Ce n\'est PAS un avis juridique : faites-le valider avant le dépôt.'));
-
-    push(section('1', 'Fiche d\'identite'));
-    push(field('Nom', nom));
-    push(field('Type', 'Coopérative ' + tLab));
-    push(field('Siège', data.siegeVille + ', ' + data.meta.province));
-    push(field('Région', (data.regionLabel || '—') + (data.regionCode ? ' (' + data.regionCode + ')' : '')));
-    push(field('Secteur (SCIAN)', data.scianLabel + (data.scianCode && data.scianCode !== 'other' ? ' / ' + data.scianCode : '')));
-    push(field('Activité', data.domaine));
-    push(field('Territoire', data.territoire));
-    push(field('Taille prévue', sizeLabel(data.taillePrevue, 'fr')));
-    push(field('Langue docs', data.langue));
-    push(field('Fin d\'exercice', data.exerciceFin));
-    push('');
-    push(para('Les secteurs SCIAN (Statistique Canada) et les régions admin. servent à situer le projet — pour comparer, pas pour vous mettre dans une case pour la case.'));
-
-    push(section('2', 'Pourquoi on existe'));
-    push(para(data.mission));
-
-    push(section('3', 'Statuts'));
-
-    const articles = [
-      ['ARTICLE 1 -- NOM', 'La coopérative s\'appelle ' + nom + '.'],
-      ['ARTICLE 2 -- SIÈGE', 'Le siege est a ' + data.siegeVille + ', ' + data.meta.province + '.'],
-      ['ARTICLE 3 -- OBJET', objet],
-      ['ARTICLE 4 -- TERRITOIRE', 'Les activites se font surtout sur le territoire suivant : ' + data.territoire + '.'],
-    ];
-    articles.forEach(([h, b]) => {
-      push(subsection(h));
-      push(para(b));
+    B('docHeader', {
+      series: 'COOP-OS  ·  MANUEL DE COOPÉRATIVE',
+      title: nom,
+      subtitle: 'Mode d’emploi interne — pour que la boucle tienne',
+      meta: [
+        ['Date', today],
+        ['Réf. légale', data.meta.law],
+        ['Dépôt', data.meta.registry + ' (après validation)'],
+        ['Classification', 'Usage interne · modèle d’aide'],
+      ],
     });
+    B('toc', {
+      title: 'Sommaire',
+      items: ['1.0  Fiche d’identité', '2.0  Pourquoi on existe', '3.0  Statuts', '4.0  Mode d’emploi', '5.0  En bref', '6.0  Ordre des règles'],
+    });
+    B('note', { text: 'Ce document n’est pas un avis juridique. Faites-le valider avant tout dépôt officiel.' });
 
-    push(subsection('ARTICLE 5 -- MEMBRES'));
-    if (data.membresUtilisateurs) push(bullet('Membres utilisateurs -- ils utilisent les biens ou services de la coop.'));
-    if (data.membresTravailleurs) push(bullet('Membres travailleurs -- ils travaillent dans la coop.'));
-    if (data.membresSoutien) push(bullet('Membres de soutien -- ils appuient le projet ; en regle generale, pas de ristourne ; minoritaires s\'ils sont fondateurs.'));
-    if (!data.membresUtilisateurs && !data.membresTravailleurs && !data.membresSoutien) {
-      push(bullet('Membres -- selon les catégories prévues par la loi et le règlement.'));
+    B('h1', { n: '1.0', title: 'Fiche d’identité' });
+    B('kv', { rows: [
+      ['Nom', nom],
+      ['Type', 'Coopérative ' + tLab],
+      ['Siège social', data.siegeVille + ', ' + data.meta.province],
+      ['Région', (data.regionLabel || '—') + (data.regionCode && data.regionCode !== data.regionLabel ? ' (' + data.regionCode + ')' : '')],
+      ['Secteur (SCIAN)', data.scianLabel + (data.scianCode && data.scianCode !== 'other' ? ' · ' + data.scianCode : '')],
+      ['Activité', data.domaine],
+      ['Territoire d’opération', data.territoire],
+      ['Taille prévue', sizeLabel(data.taillePrevue, 'fr')],
+      ['Langue des documents', data.langue],
+      ['Fin d’exercice', data.exerciceFin],
+    ]});
+    B('p', { text: 'Les secteurs SCIAN (Statistique Canada) et les régions administratives servent à situer le projet de façon comparable.' });
+
+    B('h1', { n: '2.0', title: 'Pourquoi on existe' });
+    B('p', { text: data.mission });
+
+    B('h1', { n: '3.0', title: 'Statuts' });
+    B('h2', { n: '3.1', title: 'Dénomination' });
+    B('p', { text: 'La coopérative est constituée sous le nom de ' + nom + '.' });
+    B('h2', { n: '3.2', title: 'Siège social' });
+    B('p', { text: 'Le siège social est situé à ' + data.siegeVille + ', ' + data.meta.province + '.' });
+    B('h2', { n: '3.3', title: 'Objet' });
+    B('p', { text: objet });
+    B('h2', { n: '3.4', title: 'Territoire' });
+    B('p', { text: 'Les opérations s’exercent principalement sur le territoire suivant : ' + data.territoire + '.' });
+    B('h2', { n: '3.5', title: 'Membres' });
+    B('ul', { items: members });
+    if (data.coopType === 'solidarite' && data.jurKey === 'qc') {
+      B('p', { text: 'Note (Québec) : une coopérative de solidarité doit comporter au moins deux catégories de membres.' });
     }
-    if (data.coopType === 'solidarité' && data.jurKey === 'qc') {
-      push('');
-      push(para('Note QC : une coop de solidarité doit avoir au moins deux catégories de membres.'));
-    }
-
-    push(subsection('ARTICLE 6 -- DEVENIR MEMBRE'));
-    push(para('Il faut notamment :'));
-    push(bullet('répondre aux conditions de sa catégorie ;'));
-    push(bullet('faire une demande au conseil d\'administration ;'));
-    push(bullet('souscrire et payer ' + data.partsSociales + ' part(s) de qualification (' + data.valeurPart + ' $ l\'unite, à titre indicatif) ;'));
-    push(bullet('respecter les presents statuts et le règlement interne.'));
-    if (essai) { push(''); push(para(essai)); }
-
-    push(subsection('ARTICLE 7 -- CONSEIL D\'ADMINISTRATION'));
-    push(para('Le conseil compte ' + data.nbAdmin + ' administrateurs, élus pour ' + mandat + '.'));
-    push(para('Ils gèrent la coop dans le respect de la loi et des décisions de l\'assemblee. S\'il y a des administrateurs issus des membres de soutien, ils ne forment pas plus du tiers du conseil.'));
-
-    push(subsection('ARTICLE 8 -- PARTS'));
-    push(para('Chaque membre détient au minimum les parts prévues à l\'article 6. Le detail (paiement, remboursement) se regle dans le règlement interne.'));
-
-    push(subsection('ARTICLE 9 -- RESERVE'));
-    push(para('La coop met de côté une reserve impartageable, selon la loi, notamment :'));
-    push(bullet('au moins 10 % des trop-perçus de chaque exercice ;'));
-    push(bullet('d\'autres règles tant que l\'avoir n\'atteint pas le seuil prévu par la loi ;'));
-    push(bullet('les surplus venant des non-membres vont en reserve ;'));
-    push(bullet('cette reserve NE SE PARTAGE PAS entre les membres.'));
-
-    push(subsection('ARTICLE 10 -- RISTOURNES'));
-    push(para('Apres la reserve, les trop-perçus peuvent revenir en ristournes aux membres utilisateurs et travailleurs, selon leurs echanges avec la coop. Les membres de soutien n\'y ont en principe pas droit.'));
-
-    push(subsection('ARTICLE 11 -- ANNEE FINANCIERE'));
-    push(para('L\'exercice se termine le ' + data.exerciceFin + '.'));
-
-    push(subsection('ARTICLE 12 -- SI LA COOP FERME'));
-    push(para('Apres les dettes et le remboursement des parts, le solde de la reserve suit la loi (souvent une autre coop ou le mouvement) -- PAS un partage personnel entre les membres.'));
-
-    push(subsection('ARTICLE 13 -- RÈGLEMENT INTERNE'));
-    push(para('L\'assemblee adopte un règlement interne pour les details du fonctionnement.'));
-
-    push(subsection('ARTICLE 14 -- LANGUE'));
-    if (data.jurKey === 'qc') {
-      push(para('La coop respecte la Charte de la langue française et les obligations qui s\'appliquent. Langue principale des documents : ' + data.langue + '.'));
-    } else {
-      push(para('Langue de travail pour les documents de gouvernance : ' + data.langue + '.'));
-    }
-
-    push(subsection('ARTICLE 15 -- MODIFICATIONS'));
-    push(para('Toute modification des statuts suit la loi. Un changement d\'objet important mérite une vraie discussion (délai de réflexion recommandé : 30 jours).'));
+    B('h2', { n: '3.6', title: 'Adhésion' });
+    B('p', { text: 'Pour devenir membre, une personne ou société doit notamment :' });
+    B('ol', { items: [
+      'répondre aux conditions de sa catégorie ;',
+      'présenter une demande au conseil d’administration ;',
+      'souscrire et payer ' + data.partsSociales + ' part(s) de qualification (valeur indicative : ' + data.valeurPart + ' $ l’unité) ;',
+      'respecter les présents statuts et le règlement interne.',
+    ]});
+    if (essai) B('p', { text: essai });
+    B('h2', { n: '3.7', title: 'Conseil d’administration' });
+    B('p', { text: 'Le conseil compte ' + data.nbAdmin + ' administrateurs, élus pour un mandat de ' + mandat + '. Ils gèrent la coopérative dans le respect de la loi et des décisions de l’assemblée. Les administrateurs issus des membres de soutien, le cas échéant, ne forment pas plus du tiers du conseil.' });
+    B('h2', { n: '3.8', title: 'Parts sociales' });
+    B('p', { text: 'Chaque membre détient au minimum les parts prévues à l’article 3.6. Les modalités de paiement et de remboursement sont précisées dans le règlement interne.' });
+    B('h2', { n: '3.9', title: 'Réserve générale' });
+    B('p', { text: 'La coopérative constitue une réserve générale impartageable conformément à la loi, notamment :' });
+    B('ol', { items: [
+      'au moins 10 % des trop-perçus de chaque exercice y sont affectés ;',
+      'des règles additionnelles s’appliquent tant que l’avoir n’atteint pas le seuil légal ;',
+      'les excédents provenant d’opérations avec des non-membres y sont versés ;',
+      'la réserve n’est pas distribuable aux membres.',
+    ]});
+    B('h2', { n: '3.10', title: 'Ristournes' });
+    B('p', { text: 'Après affectation à la réserve, les trop-perçus peuvent être attribués en ristournes aux membres utilisateurs et travailleurs, au prorata de leurs opérations avec la coopérative. Les membres de soutien n’y ont en principe pas droit.' });
+    B('h2', { n: '3.11', title: 'Exercice financier' });
+    B('p', { text: 'L’exercice financier se termine le ' + data.exerciceFin + '.' });
+    B('h2', { n: '3.12', title: 'Liquidation' });
+    B('p', { text: 'En cas de liquidation, après le paiement des dettes et le remboursement des parts, le solde de la réserve est dévolu selon la loi — jamais partagé entre les membres à titre personnel.' });
+    B('h2', { n: '3.13', title: 'Règlement interne' });
+    B('p', { text: 'L’assemblée générale adopte un règlement de régie interne pour les règles détaillées de fonctionnement.' });
+    B('h2', { n: '3.14', title: 'Langue' });
+    B('p', { text: data.jurKey === 'qc'
+      ? 'La coopérative respecte la Charte de la langue française et les obligations applicables. Langue principale des documents de gouvernance : ' + data.langue + '.'
+      : 'Langue des documents de gouvernance : ' + data.langue + '.' });
+    B('h2', { n: '3.15', title: 'Modifications' });
+    B('p', { text: 'Toute modification des statuts suit la loi. Un changement d’objet fondamental mérite une délibération sérieuse (délai recommandé : 30 jours).' });
 
     if (data.acceptGuide) {
-      push(section('4', 'Mode d\'emploi (manuel du terrain)'));
-      push(para('Ce chapitre, c\'est le mode d\'emploi de la place. Pas un sermon. Pas un tract.'));
-      push(para('La coop est une BOUCLE : on existe pour l\'objet (art. 3), on gagne de quoi tenir, on protège la suite -- et on recommence. Si la boucle se casse, ce n\'est plus une coop : c\'est autre chose qui porte le même nom.'));
-
-      push(subsection('4.1  L\'OBJET D\'ABORD'));
-      push(para('Tout ce que fait la coop doit servir l\'article 3. Si une idée est belle mais hors objet : ce n\'est pas "non" à la personne -- c\'est "pas avec la machine". On en parle en assemblee ou au conseil. Hors objet = hors mandat.'));
-
-      push(subsection('4.2  QUI DECIDE QUOI'));
-      push(field('Assemblee', 'Le cap, les gros choix, elire le conseil'));
-      push(field('Conseil', 'Le quotidien, dans le cadre fixe'));
-      push(field('Reglement interne', 'Details : réunions, votes, adhésion, parts'));
-      push('');
-      push(para('Personne ne "possède" la coop parce qu\'il parle fort, donne beaucoup, ou a raison sur Internet.'));
-
-      push(subsection('4.3  PRENDRE LE TEMPS (72 HEURES)'));
-      push(para('Pour une grosse décision (gros budget, nouvel objet, engagement long, exclusion, litige sérieux) : AU MOINS 72 HEURES entre la proposition ÉCRITE et le vote final. Ca coupe les coups à chaud, le chantage a l\'urgence et les motions "vite fait avant que le monde parte".'));
-
-      push(subsection('4.4  DU CONCRET, PAS DE LA PRESSION'));
-      push(para('On tranche avec ce qu\'on peut vérifier : chiffres, obligations, impact sur les membres, capacité reelle. L\'experience du terrain compte -- on la met sur la table. La culpabilité, la panique morale et le "si tu n\'es pas d\'accord tu es contre le bien" ne sont PAS des arguments de gestion.'));
-
-      push(subsection('4.5  LA COOP N\'EST PAS UNE TRIBUNE'));
-      push(para('Chacun reste libre comme citoyen. La COOP, elle, ne prête pas son nom, son argent, ses listes ou ses canaux à des causes HORS OBJET. Sinon on se réveille avec une organisation capturée par une faction (peu importe le drapeau) et un projet qui n\'avance plus.'));
-
-      push(subsection('4.6  ARGENT : PAS DE TIRELIRE PERSONNELLE'));
-      push(para('Une part des surplus va en reserve impartageable. Elle ne se divise pas entre les membres, même en cas de fermeture : la loi la dirige vers le mouvement cooperatif. Ca protege contre la spéculation, le dépeçage et la démutualisation en douce.'));
-
-      push(subsection('4.7  CONTRE LA CAPTURE (LES DEUX BORDS)'));
-      push(para('La coop attire parfois :'));
-      push(bullet('des gens qui veulent l\'argent ou le pouvoir sans le travail collectif ;'));
-      push(bullet('des gens qui veulent la tribune ou le contrôle moral, au détriment du travail pour lequel on s\'est associés.'));
-      push('');
-      push(para('Les deux cassent la boucle. Les garde-fous ci-dessus (objet, delais, preuves, neutralite de l\'organisation, reserve, roles clairs) existent pour RENDRE LA CAPTURE CHERE et la clarte bon marche. Ce n\'est ni de la méfiance gratuite, ni de la pureté idéologique : c\'est de l\'entretien de la machine.'));
-
-      push(subsection('4.8  CHANGER L\'OBJET, C\'EST GRAVE'));
-      push(para('Modifier l\'article 3 n\'est pas un caprice d\'AG. Ca mérite une vraie deliberation (délai recommandé : 30 jours), parce que c\'est changer POURQUOI la boucle existe.'));
+      B('h1', { n: '4.0', title: 'Mode d’emploi' });
+      B('p', { text: 'Ce chapitre est le mode d’emploi de la place. Pas un sermon. La coopérative est une boucle : objet (3.3), viabilité, protection de la suite. Si la boucle se casse, ce n’est plus une coopérative.' });
+      B('h2', { n: '4.1', title: 'L’objet d’abord' });
+      B('p', { text: 'Tout doit servir l’objet. Hors objet = hors mandat. Une idée hors objet se discute en assemblée, elle ne s’impose pas à la machine.' });
+      B('h2', { n: '4.2', title: 'Qui décide' });
+      B('kv', { rows: [
+        ['Assemblée des membres', 'Le cap, les gros choix, l’élection du conseil'],
+        ['Conseil d’administration', 'Le quotidien, dans le cadre fixé'],
+        ['Règlement interne', 'Détail : réunions, votes, adhésion, parts'],
+      ]});
+      B('p', { text: 'Personne ne possède la coopérative parce qu’il parle fort, donne beaucoup, ou a raison sur Internet.' });
+      B('h2', { n: '4.3', title: 'Prendre le temps (72 heures)' });
+      B('p', { text: 'Décision importante : au moins 72 heures entre proposition écrite et vote final. Cela coupe les coups à chaud et le chantage à l’urgence.' });
+      B('h2', { n: '4.4', title: 'Du concret, pas de la pression' });
+      B('p', { text: 'On tranche avec ce qu’on peut vérifier. La culpabilité et la panique morale ne sont pas des arguments de gestion.' });
+      B('h2', { n: '4.5', title: 'Pas une tribune' });
+      B('p', { text: 'Chacun reste libre comme citoyen. La coopérative ne prête pas son nom, son argent, ses listes ou ses canaux à des causes hors objet.' });
+      B('h2', { n: '4.6', title: 'Pas une tirelire personnelle' });
+      B('p', { text: 'Une part des surplus va en réserve impartageable. Elle ne se divise pas entre les membres, même en cas de fermeture.' });
+      B('h2', { n: '4.7', title: 'Contre la capture' });
+      B('p', { text: 'La coopérative attire parfois des gens qui veulent l’argent ou le pouvoir sans le travail collectif, et d’autres qui veulent la tribune ou le contrôle moral. Les deux cassent la boucle. Ces garde-fous rendent la capture chère et la clarté bon marché.' });
+      B('h2', { n: '4.8', title: 'Changer l’objet' });
+      B('p', { text: 'Modifier l’objet n’est pas un caprice d’assemblée. Délai de délibération recommandé : 30 jours.' });
     } else {
-      push(section('4', 'Prochaine étape'));
-      push(para('Adoptez un règlement interne en assemblee. Faites lire les statuts par quelqu\'un qui connaît le droit des coops avant le dépôt officiel. Gardez l\'objet serré : c\'est ce qui empêche la machine de se faire détourner.'));
+      B('h1', { n: '4.0', title: 'Prochaine étape' });
+      B('p', { text: 'Adoptez un règlement interne. Faites valider les statuts avant le dépôt. Gardez l’objet serré.' });
     }
 
-    push(section('5', 'En bref (pour quelqu\'un qui arrive)'));
-    push(bullet('Vous etes copropriétaires d\'une entreprise au service de l\'objet -- pas d\'un placement spéculatif.'));
-    push(bullet('Une personne, une voix a l\'assemblee (sous reserve de la loi et du règlement).'));
-    push(bullet('Le conseil gere ; l\'assemblee oriente. Personne ne règne par le volume ou la vertu affichée.'));
-    push(bullet('Une part des profits reste en reserve -- pour la coop, pas pour une sortie personnelle.'));
-    push(bullet('Les grosses decisions se prennent au calme (72 h), pas dans l\'urgence ni la panique morale.'));
-    push(bullet('Hors objet = hors mandat. La coop n\'est ni tirelire ni tribune.'));
-    push(bullet('Faites valider ce texte avant le dépôt officiel.'));
-    push('');
-    push(para('Si la boucle tient, le projet tient. Si quelqu\'un veut casser la boucle, ce manuel est la pour le dire calmement.'));
+    B('h1', { n: '5.0', title: 'En bref' });
+    B('ol', { items: [
+      'Vous êtes copropriétaires d’une entreprise au service de l’objet — pas d’un placement spéculatif.',
+      'Une personne, une voix à l’assemblée (sous réserve de la loi et du règlement).',
+      'Le conseil gère ; l’assemblée oriente.',
+      'Une part des profits reste en réserve pour la coopérative.',
+      'Les grosses décisions se prennent au calme (72 h).',
+      'Hors objet = hors mandat. Ni tirelire ni tribune.',
+      'Faites valider ce texte avant le dépôt officiel.',
+    ]});
+    B('p', { text: 'Si la boucle tient, le projet tient.' });
 
-    push(section('6', 'Ordre des règles'));
-    push(para('1. La loi  (' + data.meta.law + ')'));
-    push(para('2. Ces statuts'));
-    push(para('3. Le règlement interne'));
-    push(para('4. Les bonnes pratiques (dont ce mode d\'emploi)'));
-    push('');
-    push(para('Rien d\'interne ne peut contredire la loi.'));
-    push('');
-    push(thick());
-    push(center('FIN DU MANUEL'));
-    push(center('COOP-OS -- aide au demarrage'));
-    push(center('Validation recommandée avant depot'));
-    push(thick());
-    push('');
+    B('h1', { n: '6.0', title: 'Ordre des règles' });
+    B('ol', { items: [
+      'La loi (' + data.meta.law + ')',
+      'Les présents statuts',
+      'Le règlement interne',
+      'Les bonnes pratiques de gouvernance (dont ce mode d’emploi)',
+    ]});
+    B('p', { text: 'Rien d’interne ne peut contredire la loi.' });
+    B('docFooter', { lines: ['FIN DU MANUEL', 'COOP-OS — aide au démarrage', 'Validation recommandée avant dépôt'] });
 
-    return lines.join('\n');
+    return { lang: 'fr', title: nom, blocks: blocks };
   }
 
-  function buildBibleEn(data) {
+  function buildDocEn(data) {
     const today = new Date().toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' });
     const tLab = typeLabel(data.coopType, 'en');
     const nom = data.coopName + ' ' + tLab + ' Co-operative';
     const mandat = data.mandatAnnees + ' year' + (parseInt(data.mandatAnnees, 10) > 1 ? 's' : '');
     const essai = data.essaiMois && parseInt(data.essaiMois, 10) > 0
-      ? 'A ' + data.essaiMois + '-month trial period may apply to worker-members (set in the bylaws).'
+      ? 'A ' + data.essaiMois + '-month trial period may apply to worker-members (set out in the bylaws).'
       : '';
-
     let objet;
-    if (data.coopType === 'travailleurs') {
-      objet = 'Provide work to worker-members and operate a business in ' + data.domaine + ' (sector: ' + data.scianLabel + ').';
-    } else if (data.coopType === 'consommateurs') {
-      objet = 'Provide members with goods or services related to ' + data.domaine + ' (sector: ' + data.scianLabel + ').';
-    } else {
-      objet = 'Operate a business offering goods or services related to ' + data.domaine + ' (sector: ' + data.scianLabel + '), create work where relevant, and bring together people who share that purpose.';
-    }
+    if (data.coopType === 'travailleurs') objet = 'Provide work to worker-members and operate a business in ' + data.domaine + ' (sector: ' + data.scianLabel + ').';
+    else if (data.coopType === 'consommateurs') objet = 'Provide members with goods or services related to ' + data.domaine + ' (sector: ' + data.scianLabel + ').';
+    else objet = 'Operate a business offering goods or services related to ' + data.domaine + ' (sector: ' + data.scianLabel + '), create work where relevant, and bring together people who share that purpose.';
 
-    const lines = [];
-    const push = (s) => lines.push(s === undefined ? '' : s);
+    const members = [];
+    if (data.membresUtilisateurs) members.push('User members — use the co-op’s goods or services.');
+    if (data.membresTravailleurs) members.push('Worker members — work in the co-op.');
+    if (data.membresSoutien) members.push('Supporting members — back the purpose; usually no patronage return.');
+    if (!members.length) members.push('Members — as set out in law and bylaws.');
 
-    push(boxTitle(['CO-OPERATIVE HANDBOOK', nom.toUpperCase()]));
-    push('');
-    push(center('( internal field manual -- keep the loop intact )'));
-    push('');
-    push(para('Generated ' + today));
-    push(para('Statute: ' + data.meta.law));
-    push(para('Filing: ' + data.meta.registry + ' (after review)'));
-    push('');
-    push(thin());
-    push('  CONTENTS');
-    push(thin());
-    push('  1. Snapshot');
-    push('  2. Purpose');
-    push('  3. Articles');
-    push('  4. Field manual');
-    push('  5. In short');
-    push('  6. Order of rules');
-    push('');
-    push(para('Keep this file handy. It is NOT legal advice: have it reviewed before filing.'));
-
-    push(section('1', 'Snapshot'));
-    push(field('Name', nom));
-    push(field('Type', tLab + ' co-operative'));
-    push(field('Office', data.siegeVille + ', ' + data.meta.province));
-    push(field('Region', data.regionLabel || '—'));
-    push(field('Sector (SCIAN)', data.scianLabel + (data.scianCode && data.scianCode !== 'other' ? ' / ' + data.scianCode : '')));
-    push(field('Activity', data.domaine));
-    push(field('Territory', data.territoire));
-    push(field('Expected size', sizeLabel(data.taillePrevue, 'en')));
-    push(field('Language', data.langue));
-    push(field('Fiscal year end', data.exerciceFin));
-
-    push(section('2', 'Purpose'));
-    push(para(data.mission));
-
-    push(section('3', 'Articles'));
-    [
-      ['ARTICLE 1 -- NAME', 'The co-operative is named ' + nom + '.'],
-      ['ARTICLE 2 -- REGISTERED OFFICE', 'The registered office is in ' + data.siegeVille + ', ' + data.meta.province + '.'],
-      ['ARTICLE 3 -- OBJECTS', objet],
-      ['ARTICLE 4 -- TERRITORY', 'Operations are carried on mainly in: ' + data.territoire + '.'],
-    ].forEach(([h, b]) => { push(subsection(h)); push(para(b)); });
-
-    push(subsection('ARTICLE 5 -- MEMBERS'));
-    if (data.membresUtilisateurs) push(bullet('User members -- they use the co-op\'s goods or services.'));
-    if (data.membresTravailleurs) push(bullet('Worker members -- they work in the co-op.'));
-    if (data.membresSoutien) push(bullet('Supporting members -- they back the purpose; usually no patronage return; minority among founders if applicable.'));
-    if (!data.membresUtilisateurs && !data.membresTravailleurs && !data.membresSoutien) push(bullet('Members -- as set out in law and bylaws.'));
-
-    push(subsection('ARTICLE 6 -- MEMBERSHIP'));
-    push(para('To become a member, a person or entity must typically:'));
-    push(bullet('meet the conditions for their class;'));
-    push(bullet('apply to the board;'));
-    push(bullet('subscribe and pay for ' + data.partsSociales + ' qualifying share(s) ($' + data.valeurPart + ' each, indicative);'));
-    push(bullet('follow these articles and the bylaws.'));
-    if (essai) { push(''); push(para(essai)); }
-
-    push(subsection('ARTICLE 7 -- BOARD'));
-    push(para('The board has ' + data.nbAdmin + ' directors, elected for ' + mandat + '.'));
-    push(para('Directors manage the co-op under the law and members\' decisions. Supporting-member directors, if any, must not exceed one-third of the board.'));
-
-    push(subsection('ARTICLE 8 -- SHARES'));
-    push(para('Each member holds at least the shares in Article 6. Payment and redemption details go in the bylaws.'));
-
-    push(subsection('ARTICLE 9 -- RESERVE'));
-    push(para('The co-op keeps an indivisible reserve as required by law. A portion of surplus is locked for long-term strength and is NOT distributed to members personally.'));
-
-    push(subsection('ARTICLE 10 -- PATRONAGE RETURNS'));
-    push(para('After the reserve, surplus may be returned to user and worker members in proportion to their business with the co-op. Supporting members typically have no patronage return.'));
-
-    push(subsection('ARTICLE 11 -- FISCAL YEAR'));
-    push(para('The fiscal year ends on ' + data.exerciceFin + '.'));
-
-    push(subsection('ARTICLE 12 -- WIND-UP'));
-    push(para('After debts and share repayment, remaining reserve follows the law (often another co-op or the movement)--NOT a private split among members.'));
-
-    push(subsection('ARTICLE 13 -- BYLAWS'));
-    push(para('The members\' meeting adopts bylaws for detailed operations.'));
-
-    push(subsection('ARTICLE 14 -- LANGUAGE'));
-    push(para('Working language for governance documents: ' + data.langue + '.'));
-
-    push(subsection('ARTICLE 15 -- AMENDMENTS'));
-    push(para('Changes follow the law. A major change of objects deserves real deliberation (recommended reflection period: 30 days).'));
-
+    const blocks = [];
+    const B = (type, payload) => pushBlock(blocks, type, payload);
+    B('docHeader', {
+      series: 'COOP-OS  ·  CO-OPERATIVE HANDBOOK',
+      title: nom,
+      subtitle: 'Internal field manual — keep the loop intact',
+      meta: [
+        ['Date', today],
+        ['Legal ref.', data.meta.law],
+        ['Filing', data.meta.registry + ' (after review)'],
+        ['Classification', 'Internal use · draft aid'],
+      ],
+    });
+    B('toc', { title: 'Contents', items: ['1.0  Snapshot', '2.0  Purpose', '3.0  Articles', '4.0  Field manual', '5.0  In short', '6.0  Order of rules'] });
+    B('note', { text: 'This document is not legal advice. Have it reviewed before any official filing.' });
+    B('h1', { n: '1.0', title: 'Snapshot' });
+    B('kv', { rows: [
+      ['Name', nom], ['Type', tLab + ' co-operative'],
+      ['Registered office', data.siegeVille + ', ' + data.meta.province],
+      ['Region', data.regionLabel || '—'],
+      ['Sector', data.scianLabel + (data.scianCode && data.scianCode !== 'other' ? ' · ' + data.scianCode : '')],
+      ['Activity', data.domaine], ['Territory', data.territoire],
+      ['Expected size', sizeLabel(data.taillePrevue, 'en')],
+      ['Language', data.langue], ['Fiscal year end', data.exerciceFin],
+    ]});
+    B('h1', { n: '2.0', title: 'Purpose' }); B('p', { text: data.mission });
+    B('h1', { n: '3.0', title: 'Articles' });
+    B('h2', { n: '3.1', title: 'Name' }); B('p', { text: 'The co-operative is named ' + nom + '.' });
+    B('h2', { n: '3.2', title: 'Registered office' }); B('p', { text: 'The registered office is in ' + data.siegeVille + ', ' + data.meta.province + '.' });
+    B('h2', { n: '3.3', title: 'Objects' }); B('p', { text: objet });
+    B('h2', { n: '3.4', title: 'Territory' }); B('p', { text: 'Operations are carried on mainly in: ' + data.territoire + '.' });
+    B('h2', { n: '3.5', title: 'Members' }); B('ul', { items: members });
+    B('h2', { n: '3.6', title: 'Membership' });
+    B('ol', { items: [
+      'meet the conditions for their class;',
+      'apply to the board;',
+      'subscribe and pay for ' + data.partsSociales + ' qualifying share(s) ($' + data.valeurPart + ' each, indicative);',
+      'follow these articles and the bylaws.',
+    ]});
+    if (essai) B('p', { text: essai });
+    B('h2', { n: '3.7', title: 'Board' });
+    B('p', { text: 'The board has ' + data.nbAdmin + ' directors, elected for ' + mandat + '.' });
+    B('h2', { n: '3.8', title: 'Shares' }); B('p', { text: 'Each member holds at least the shares in 3.6. Details go in the bylaws.' });
+    B('h2', { n: '3.9', title: 'Reserve' }); B('p', { text: 'Indivisible reserve as required by law — not distributed to members personally.' });
+    B('h2', { n: '3.10', title: 'Patronage returns' }); B('p', { text: 'After the reserve, surplus may return to user and worker members. Supporting members typically have no patronage return.' });
+    B('h2', { n: '3.11', title: 'Fiscal year' }); B('p', { text: 'Ends on ' + data.exerciceFin + '.' });
+    B('h2', { n: '3.12', title: 'Wind-up' }); B('p', { text: 'Remaining reserve follows the law — not a private split among members.' });
+    B('h2', { n: '3.13', title: 'Bylaws' }); B('p', { text: 'Adopted by the members’ meeting for detailed operations.' });
+    B('h2', { n: '3.14', title: 'Language' }); B('p', { text: 'Working language: ' + data.langue + '.' });
+    B('h2', { n: '3.15', title: 'Amendments' }); B('p', { text: 'Follow the law. Major object changes: recommended 30-day deliberation.' });
     if (data.acceptGuide) {
-      push(section('4', 'Field manual (how this place runs)'));
-      push(para('This chapter is the operating manual. Not a sermon. Not a flyer.'));
-      push(para('The co-op is a LOOP: we exist for the objects (Article 3), we earn enough to hold, we protect what comes next -- and we start again. Break the loop and it is no longer a co-op: it is something else wearing the same name.'));
-
-      push(subsection('4.1  PURPOSE FIRST'));
-      push(para('Everything the co-op does should serve Article 3. If an idea is noble but outside the objects: that is not "no" to the person -- it is "not with this machine." Take it to a meeting. Outside the objects = outside the mandate.'));
-
-      push(subsection('4.2  WHO DECIDES WHAT'));
-      push(field('Members\' meeting', 'Direction, major choices, electing the board'));
-      push(field('Board', 'Day-to-day, within that frame'));
-      push(field('Bylaws', 'Detail: meetings, votes, membership, shares'));
-      push('');
-      push(para('Nobody "owns" the co-op because they speak loudest, give the most, or win the internet.'));
-
-      push(subsection('4.3  TAKE TIME (72 HOURS)'));
-      push(para('For a major decision (large spend, new objects, long commitment, expulsion, serious dispute): AT LEAST 72 HOURS between a WRITTEN proposal and the final vote. That blocks heat-of-the-moment coups, urgency blackmail, and "quick motions before people leave."'));
-
-      push(subsection('4.4  FACTS, NOT PRESSURE'));
-      push(para('Decide with what can be checked: numbers, duties, impact on members, real capacity. Lived experience counts -- put it on the table. Guilt, moral panic, and "if you disagree you oppose the good" are NOT management arguments.'));
-
-      push(subsection('4.5  THE CO-OP IS NOT A PODIUM'));
-      push(para('People stay free as citizens. The CO-OP does not lend its name, money, lists, or channels to causes OUTSIDE THE OBJECTS. Otherwise you wake up with an organization captured by a faction (any flag) and a project that no longer moves.'));
-
-      push(subsection('4.6  MONEY IS NOT A PRIVATE PIGGY BANK'));
-      push(para('Part of surplus goes to an indivisible reserve. It is not split among members, even on wind-up: the law steers it toward the co-op movement. That protects against speculation, carve-outs, and quiet demutualization.'));
-
-      push(subsection('4.7  AGAINST CAPTURE (TWO SIDES OF THE SAME PROBLEM)'));
-      push(para('Co-ops sometimes attract:'));
-      push(bullet('people who want money or power without collective work;'));
-      push(bullet('people who want a podium or moral control, at the expense of the work you associated for.'));
-      push('');
-      push(para('Both break the loop. The safeguards above exist to MAKE CAPTURE EXPENSIVE and clarity cheap. That is not free-floating distrust, and not ideological purity: it is machine maintenance.'));
-
-      push(subsection('4.8  CHANGING THE OBJECTS IS SERIOUS'));
-      push(para('Amending Article 3 is not a whim at a meeting. It deserves real deliberation (recommended: 30 days), because it changes WHY the loop exists.'));
+      B('h1', { n: '4.0', title: 'Field manual' });
+      B('p', { text: 'Operating manual, not a sermon. The co-op is a loop: purpose, sustainability, protection of the future.' });
+      B('h2', { n: '4.1', title: 'Purpose first' }); B('p', { text: 'Outside the objects = outside the mandate.' });
+      B('h2', { n: '4.2', title: 'Who decides' });
+      B('kv', { rows: [
+        ['Members’ meeting', 'Direction and elections'],
+        ['Board', 'Day-to-day'],
+        ['Bylaws', 'Operational detail'],
+      ]});
+      B('h2', { n: '4.3', title: '72 hours' }); B('p', { text: 'Major decisions: at least 72 hours between written proposal and final vote.' });
+      B('h2', { n: '4.4', title: 'Facts, not pressure' }); B('p', { text: 'Guilt is not a management argument.' });
+      B('h2', { n: '4.5', title: 'Not a podium' }); B('p', { text: 'The co-op does not lend its name or channels to causes outside the objects.' });
+      B('h2', { n: '4.6', title: 'Not a piggy bank' }); B('p', { text: 'Indivisible reserve stays with the co-op movement, not private exits.' });
+      B('h2', { n: '4.7', title: 'Against capture' }); B('p', { text: 'Freeloaders and moral capture both break the loop. These safeguards make capture expensive.' });
+      B('h2', { n: '4.8', title: 'Changing objects' }); B('p', { text: 'Serious. Recommended deliberation: 30 days.' });
     } else {
-      push(section('4', 'Next step'));
-      push(para('Adopt bylaws at a members\' meeting. Have co-op law expertise review these articles before filing. Keep the objects tight: that is what stops the machine from being hijacked.'));
+      B('h1', { n: '4.0', title: 'Next step' }); B('p', { text: 'Adopt bylaws. Review before filing.' });
     }
-
-    push(section('5', 'In short (for someone new)'));
-    push(bullet('You co-own an enterprise serving the objects--not a speculative bet.'));
-    push(bullet('One member, one vote at the meeting (subject to law and bylaws).'));
-    push(bullet('The board manages; the meeting sets direction. Nobody rules by volume or displayed virtue.'));
-    push(bullet('Part of surplus stays in reserve -- for the co-op, not a private exit.'));
-    push(bullet('Big decisions take time (72 hours), not panic or moral stampede.'));
-    push(bullet('Outside the objects = outside the mandate. The co-op is neither a piggy bank nor a podium.'));
-    push(bullet('Have this reviewed before filing.'));
-    push('');
-    push(para('If the loop holds, the project holds. If someone wants to break the loop, this handbook is how you say so calmly.'));
-
-    push(section('6', 'Order of rules'));
-    push(para('1. The statute  (' + data.meta.law + ')'));
-    push(para('2. These articles'));
-    push(para('3. Bylaws'));
-    push(para('4. Sound practice (including this field manual)'));
-    push('');
-    push(para('Nothing internal can override the law.'));
-    push('');
-    push(thick());
-    push(center('END OF HANDBOOK'));
-    push(center('COOP-OS -- start-up aid'));
-    push(center('Review recommended before filing'));
-    push(thick());
-    push('');
-
-    return lines.join('\n');
+    B('h1', { n: '5.0', title: 'In short' });
+    B('ol', { items: [
+      'You co-own an enterprise serving the objects.',
+      'One member, one vote (subject to law and bylaws).',
+      'Board manages; meeting sets direction.',
+      'Part of surplus stays in reserve.',
+      'Big decisions take time (72 hours).',
+      'Outside objects = outside mandate.',
+      'Have this reviewed before filing.',
+    ]});
+    B('h1', { n: '6.0', title: 'Order of rules' });
+    B('ol', { items: ['The statute (' + data.meta.law + ')', 'These articles', 'Bylaws', 'Sound practice'] });
+    B('p', { text: 'Nothing internal can override the law.' });
+    B('docFooter', { lines: ['END OF HANDBOOK', 'COOP-OS — start-up aid', 'Review recommended before filing'] });
+    return { lang: 'en', title: nom, blocks: blocks };
   }
 
-  function downloadHandbook(data, documentText) {
-    const slug = data.coopName.toLowerCase()
-      .replace(/[^a-z0-9]+/gi, '-')
-      .replace(/^-|-$/g, '') || 'projet';
-    const blob = new Blob([documentText], { type: 'text/plain;charset=utf-8' });
+  function escapeXml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function escHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function textP(style, content) {
+    return '<text:p text:style-name="' + style + '">' + escapeXml(content) + '</text:p>';
+  }
+  function textH(level, content) {
+    return '<text:h text:style-name="Heading_20_' + level + '" text:outline-level="' + level + '">' + escapeXml(content) + '</text:h>';
+  }
+
+  function blocksToOdtBody(doc) {
+    const out = [];
+    doc.blocks.forEach(function (b) {
+      if (b.type === 'docHeader') {
+        out.push(textP('Series', b.series));
+        out.push(textH(1, b.title));
+        out.push(textP('Subtitle', b.subtitle));
+        (b.meta || []).forEach(function (row) { out.push(textP('MetaLine', row[0] + '  ·  ' + row[1])); });
+        out.push(textP('Rule', ' '));
+      } else if (b.type === 'toc') {
+        out.push(textH(2, b.title));
+        (b.items || []).forEach(function (it) { out.push(textP('TocItem', it)); });
+      } else if (b.type === 'note') {
+        out.push(textP('Note', b.text));
+      } else if (b.type === 'h1') {
+        out.push(textH(1, (b.n ? b.n + '  ' : '') + b.title));
+      } else if (b.type === 'h2') {
+        out.push(textH(2, (b.n ? b.n + '  ' : '') + b.title));
+      } else if (b.type === 'p') {
+        out.push(textP('Body', b.text));
+      } else if (b.type === 'ul') {
+        (b.items || []).forEach(function (it) { out.push(textP('Bullet', '•  ' + it)); });
+      } else if (b.type === 'ol') {
+        (b.items || []).forEach(function (it, i) { out.push(textP('Bullet', (i + 1) + '.  ' + it)); });
+      } else if (b.type === 'kv') {
+        (b.rows || []).forEach(function (row) { out.push(textP('KV', row[0] + '     ' + row[1])); });
+      } else if (b.type === 'docFooter') {
+        out.push(textP('Rule', ' '));
+        (b.lines || []).forEach(function (ln) { out.push(textP('FooterLine', ln)); });
+      }
+    });
+    return out.join('\n');
+  }
+
+  function blocksToPreviewHtml(doc) {
+    const parts = ['<div class="nasa-manual">'];
+    doc.blocks.forEach(function (b) {
+      if (b.type === 'docHeader') {
+        parts.push('<header class="nasa-manual__header">');
+        parts.push('<div class="nasa-manual__series">' + escHtml(b.series) + '</div>');
+        parts.push('<h1 class="nasa-manual__title">' + escHtml(b.title) + '</h1>');
+        parts.push('<p class="nasa-manual__subtitle">' + escHtml(b.subtitle) + '</p>');
+        parts.push('<dl class="nasa-manual__meta">');
+        (b.meta || []).forEach(function (row) {
+          parts.push('<div><dt>' + escHtml(row[0]) + '</dt><dd>' + escHtml(row[1]) + '</dd></div>');
+        });
+        parts.push('</dl></header>');
+      } else if (b.type === 'toc') {
+        parts.push('<section class="nasa-manual__toc"><h2>' + escHtml(b.title) + '</h2><ol>');
+        (b.items || []).forEach(function (it) { parts.push('<li>' + escHtml(it) + '</li>'); });
+        parts.push('</ol></section>');
+      } else if (b.type === 'note') {
+        parts.push('<p class="nasa-manual__note">' + escHtml(b.text) + '</p>');
+      } else if (b.type === 'h1') {
+        parts.push('<h2 class="nasa-manual__h1"><span class="nasa-manual__num">' + escHtml(b.n || '') + '</span> ' + escHtml(b.title) + '</h2>');
+      } else if (b.type === 'h2') {
+        parts.push('<h3 class="nasa-manual__h2"><span class="nasa-manual__num">' + escHtml(b.n || '') + '</span> ' + escHtml(b.title) + '</h3>');
+      } else if (b.type === 'p') {
+        parts.push('<p class="nasa-manual__p">' + escHtml(b.text) + '</p>');
+      } else if (b.type === 'ul') {
+        parts.push('<ul class="nasa-manual__list">');
+        (b.items || []).forEach(function (it) { parts.push('<li>' + escHtml(it) + '</li>'); });
+        parts.push('</ul>');
+      } else if (b.type === 'ol') {
+        parts.push('<ol class="nasa-manual__list">');
+        (b.items || []).forEach(function (it) { parts.push('<li>' + escHtml(it) + '</li>'); });
+        parts.push('</ol>');
+      } else if (b.type === 'kv') {
+        parts.push('<table class="nasa-manual__kv"><tbody>');
+        (b.rows || []).forEach(function (row) {
+          parts.push('<tr><th>' + escHtml(row[0]) + '</th><td>' + escHtml(row[1]) + '</td></tr>');
+        });
+        parts.push('</tbody></table>');
+      } else if (b.type === 'docFooter') {
+        parts.push('<footer class="nasa-manual__footer">');
+        (b.lines || []).forEach(function (ln) { parts.push('<div>' + escHtml(ln) + '</div>'); });
+        parts.push('</footer>');
+      }
+    });
+    parts.push('</div>');
+    return parts.join('\n');
+  }
+
+  function mdPreviewHtml(docOrText) {
+    if (docOrText && docOrText.blocks) return blocksToPreviewHtml(docOrText);
+    return '<pre class="handbook-preview">' + escHtml(String(docOrText || '')) + '</pre>';
+  }
+
+  async function generateOdt(data, doc) {
+    if (!global.JSZip) throw new Error('JSZip missing');
+    const zip = new global.JSZip();
+    zip.file('mimetype', 'application/vnd.oasis.opendocument.text', { compression: 'STORE' });
+    zip.file('META-INF/manifest.xml', '<?xml version="1.0" encoding="UTF-8"?>\n'
+      + '<manifest:manifest xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0" manifest:version="1.2">\n'
+      + ' <manifest:file-entry manifest:media-type="application/vnd.oasis.opendocument.text" manifest:full-path="/"/>\n'
+      + ' <manifest:file-entry manifest:media-type="text/xml" manifest:full-path="content.xml"/>\n'
+      + ' <manifest:file-entry manifest:media-type="text/xml" manifest:full-path="styles.xml"/>\n'
+      + ' <manifest:file-entry manifest:media-type="text/xml" manifest:full-path="meta.xml"/>\n'
+      + '</manifest:manifest>');
+    zip.file('meta.xml', '<?xml version="1.0" encoding="UTF-8"?>\n'
+      + '<office:document-meta xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:meta="urn:oasis:names:tc:opendocument:xmlns:meta:1.0" office:version="1.2">\n'
+      + '  <office:meta>\n'
+      + '    <meta:generator>COOP-OS Handbook</meta:generator>\n'
+      + '    <meta:title>' + escapeXml(doc.title || data.coopName) + '</meta:title>\n'
+      + '    <meta:creation-date>' + new Date().toISOString() + '</meta:creation-date>\n'
+      + '  </office:meta>\n'
+      + '</office:document-meta>');
+    zip.file('styles.xml', '<?xml version="1.0" encoding="UTF-8"?>\n'
+      + '<office:document-styles xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" office:version="1.2">\n'
+      + '  <office:styles>\n'
+      + '    <style:style style:name="Standard" style:family="paragraph"><style:text-properties style:font-name="Liberation Sans" fo:font-size="11pt" fo:color="#1a1a1a"/><style:paragraph-properties fo:margin-bottom="0.15cm" fo:line-height="130%"/></style:style>\n'
+      + '    <style:style style:name="Heading_20_1" style:family="paragraph" style:parent-style-name="Standard"><style:paragraph-properties fo:margin-top="0.55cm" fo:margin-bottom="0.25cm" fo:border-bottom="0.6pt solid #1a1a1a" fo:padding-bottom="0.12cm"/><style:text-properties fo:font-size="14pt" fo:font-weight="bold" fo:color="#111111"/></style:style>\n'
+      + '    <style:style style:name="Heading_20_2" style:family="paragraph" style:parent-style-name="Standard"><style:paragraph-properties fo:margin-top="0.4cm" fo:margin-bottom="0.12cm"/><style:text-properties fo:font-size="12pt" fo:font-weight="bold" fo:color="#222222"/></style:style>\n'
+      + '    <style:style style:name="Series" style:family="paragraph" style:parent-style-name="Standard"><style:text-properties fo:font-size="9pt" fo:font-weight="bold" fo:color="#444444"/></style:style>\n'
+      + '    <style:style style:name="Subtitle" style:family="paragraph" style:parent-style-name="Standard"><style:text-properties fo:font-size="11pt" fo:font-style="italic" fo:color="#333333"/></style:style>\n'
+      + '    <style:style style:name="MetaLine" style:family="paragraph" style:parent-style-name="Standard"><style:text-properties fo:font-size="9pt" fo:color="#444444"/></style:style>\n'
+      + '    <style:style style:name="Body" style:family="paragraph" style:parent-style-name="Standard"><style:paragraph-properties fo:margin-bottom="0.22cm" fo:text-align="justify"/></style:style>\n'
+      + '    <style:style style:name="Bullet" style:family="paragraph" style:parent-style-name="Standard"><style:paragraph-properties fo:margin-left="0.4cm" fo:margin-bottom="0.12cm"/></style:style>\n'
+      + '    <style:style style:name="KV" style:family="paragraph" style:parent-style-name="Standard"><style:text-properties style:font-name="Liberation Mono" fo:font-size="9.5pt"/></style:style>\n'
+      + '    <style:style style:name="Note" style:family="paragraph" style:parent-style-name="Standard"><style:paragraph-properties fo:margin-top="0.2cm" fo:margin-bottom="0.35cm" fo:border="0.5pt solid #666666" fo:padding="0.2cm"/><style:text-properties fo:font-size="9.5pt" fo:font-style="italic"/></style:style>\n'
+      + '    <style:style style:name="TocItem" style:family="paragraph" style:parent-style-name="Standard"><style:paragraph-properties fo:margin-left="0.2cm" fo:margin-bottom="0.08cm"/><style:text-properties fo:font-size="10pt"/></style:style>\n'
+      + '    <style:style style:name="Rule" style:family="paragraph" style:parent-style-name="Standard"><style:paragraph-properties fo:margin-top="0.2cm" fo:margin-bottom="0.2cm"/></style:style>\n'
+      + '    <style:style style:name="FooterLine" style:family="paragraph" style:parent-style-name="Standard"><style:paragraph-properties fo:text-align="center" fo:margin-bottom="0.08cm"/><style:text-properties fo:font-size="9pt" fo:font-weight="bold" fo:color="#333333"/></style:style>\n'
+      + '  </office:styles>\n'
+      + '</office:document-styles>');
+    const body = blocksToOdtBody(doc);
+    zip.file('content.xml', '<?xml version="1.0" encoding="UTF-8"?>\n'
+      + '<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" office:version="1.2">\n'
+      + '  <office:body><office:text>\n' + body + '\n  </office:text></office:body>\n'
+      + '</office:document-content>');
+    const blob = await zip.generateAsync({ type: 'blob' });
+    const slug = data.coopName.toLowerCase().replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'projet';
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'manuel-coop-' + slug + '.txt';
+    a.download = 'manuel-coop-' + slug + '.odt';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(a.href);
   }
 
-  function mdPreviewHtml(text) {
-    // Preview as monospaced typewriter handbook
-    const esc = String(text)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;');
-    return '<pre class="handbook-preview">' + esc + '</pre>';
+  async function downloadHandbook(data, doc) {
+    return generateOdt(data, doc);
   }
 
   function recordInsight(data) {
@@ -1145,11 +1098,11 @@
 
     global.previewDocument = function previewDocument() {
       const data = collectData(jurKey);
-      const text = buildBible(data);
+      const doc = buildBible(data);
       const modal = document.getElementById('preview-modal');
       const content = document.getElementById('preview-content');
       if (!modal || !content) return;
-      content.innerHTML = `<div class="doc-preview">${mdPreviewHtml(text)}</div>`;
+      content.innerHTML = mdPreviewHtml(doc);
       modal.classList.remove('hidden');
       modal.hidden = false;
     };
@@ -1164,9 +1117,9 @@
     global.generateCharter = async function generateCharter() {
       const data = collectData(jurKey);
       recordInsight(data);
-      const text = buildBible(data);
+      const doc = buildBible(data);
       try {
-        downloadHandbook(data, text);
+        await downloadHandbook(data, doc);
         const msg = lang === 'fr'
           ? 'C’est fait. Le manuel est dans votre dossier Téléchargements. Faites-le lire par quelqu’un qui connaît le droit des coops avant le dépôt officiel.'
           : 'Done. The handbook is in your Downloads folder. Have co-op law expertise review it before filing.';

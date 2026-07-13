@@ -8,6 +8,7 @@
   <script src="assets/coop-os-ui.js" defer></script>
   <script src="assets/translate.js" defer></script>
   <script src="assets/coop-generator.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 </head>
 <body class="coop-os-app wizard-mode">
 <div class="app-shell">
@@ -67,11 +68,9 @@
             <input type="text" id="coop-name" required class="form-input input" placeholder="e.g. Prairie Food Co-op">
           </div>
           <div>
-            <label class="field-label">City of office *</label>
-            <div class="field-row">
-              <input type="text" id="siege-ville" required class="form-input input" placeholder="e.g. Thunder Bay, Brandon…">
-              <button type="button" onclick="lookupCity()" class="btn btn--secondary btn--sm shrink-0" title="Fix city name if needed">Fix name</button>
-            </div>
+            <label class="field-label">Registered office (city) *</label>
+            <input type="text" id="siege-ville" required class="form-input input" placeholder="e.g. Toronto, Thunder Bay…" autocomplete="off">
+            <p class="field-hint" id="siege-hint">Start typing for place suggestions. Region fills in automatically.</p>
           </div>
           
                     <div>

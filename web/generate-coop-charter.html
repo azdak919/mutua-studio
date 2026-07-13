@@ -8,6 +8,7 @@
   <script src="assets/coop-os-ui.js" defer></script>
   <script src="assets/translate.js" defer></script>
   <script src="assets/coop-generator.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 </head>
 <body class="coop-os-app wizard-mode">
 <div class="app-shell">
@@ -67,15 +68,13 @@
             <input type="text" id="coop-name" required class="form-input input" placeholder="Ex. Ferme des Quatre Vents">
           </div>
           <div>
-            <label class="field-label">Ville du siège *</label>
-            <div class="field-row">
-              <input type="text" id="siege-ville" required class="form-input input" placeholder="Ex. Rimouski, Saint-Hyacinthe…">
-              <button type="button" onclick="lookupCity()" class="btn btn--secondary btn--sm shrink-0" title="Corrige le nom de la ville si besoin">Corriger</button>
-            </div>
+            <label class="field-label">Siège social (ville ou municipalité) *</label>
+            <input type="text" id="siege-ville" required class="form-input input" placeholder="Ex. Rimouski, Saint-Hyacinthe…" autocomplete="off">
+            <p class="field-hint" id="siege-hint">Commencez à taper : des suggestions apparaissent. La région se remplit ensuite toute seule.</p>
           </div>
           
                     <div>
-                        <label class="field-label">Région *</label>
+                        <label class="field-label">Région administrative</label>
                         <select id="region-admin" required class="form-input select">
                         <option value="">— Votre région —</option>
                         <option value="01">01 · Bas-Saint-Laurent</option>
