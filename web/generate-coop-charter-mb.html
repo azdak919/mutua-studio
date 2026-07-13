@@ -3,140 +3,133 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>COOP-OS • Articles of Incorporation Generator — Manitoba Co-operative</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>COOP-OS · Articles of Incorporation Generator — Manitoba</title>
+    <link rel="stylesheet" href="assets/coop-os-ui.css">
+    <script src="assets/coop-os-ui.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
-        body { font-family: 'Inter', system_ui, sans-serif; }
-        .title-font { font-family: 'Space Grotesk', 'Inter', sans-serif; }
-        .section { scroll-margin-top: 80px; }
-        .form-input { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
-        .form-input:focus { outline: none; box-shadow: 0 0 0 3px rgba(139, 111, 78, 0.1); }
-        .survey-progress { height: 4px; background: linear-gradient(to right, #8b6f4e var(--progress), #e5d9c8 var(--progress)); }
-        .doc-preview { font-family: ui-serif, Georgia, serif; line-height: 1.7; }
+        .section { scroll-margin-top: calc(var(--nav-h) + 24px); }
+        .form-input { transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+        .doc-preview { font-family: var(--font-serif); line-height: var(--leading-relaxed); }
+        /* field wrappers */
+        .form-grid > div, .stack-5 > div { min-width: 0; }
     </style>
 </head>
-<body class="bg-[#f8f3eb] text-[#2c2824]">
-    <div class="max-w-5xl mx-auto px-6 py-8">
-        <!-- Header -->
-        <div class="flex items-center justify-between mb-8">
-            <div>
-                <div class="flex items-center gap-x-3">
-                    <div class="w-10 h-10 bg-[#8b6f4e] rounded-2xl flex items-center justify-center">
-                        <span class="text-white text-2xl font-bold">C</span>
-                    </div>
-                    <div>
-                        <h1 class="text-3xl font-semibold tracking-tighter title-font">COOP-OS</h1>
-                        <p class="text-[#6b6259] text-sm -mt-1">Articles Generator • Manitoba</p>
-                    </div>
-                </div>
-            </div>
-            <div class="text-right text-sm">
-                <div class="text-[#6b6259]">Based on the COOP-OS framework</div>
-                <div class="font-medium">Co-operative Corporations Act (RSO 1990, c C.35)</div>
-            </div>
+<body class="coop-os-app">
+<div class="app-shell">
+  <header class="topnav" role="banner">
+    <a class="topnav__brand" href="../index.html">
+      <div class="brand-mark" aria-hidden="true">C</div>
+      <div class="brand-text">
+        <strong>COOP-OS</strong>
+        <span>Articles generator · Manitoba</span>
+      </div>
+    </a>
+    <nav class="topnav__nav desktop-only" aria-label="Main">
+      <a class="nav-link" href="../index.html">Back to hub</a>
+      <a class="nav-link" href="coop-os-viewer.html">Explorer</a>
+    </nav>
+    <div class="topnav__actions">
+      <span class="badge badge--info desktop-only">The Cooperatives Act (Manitoba)</span>
+      <button type="button" class="btn btn--ghost btn--icon" data-theme-toggle aria-label="Toggle theme">
+        <span data-theme-icon>☾</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="app-main app-main--wide">
+    <div class="generator-layout">
+      <nav class="step-rail" aria-label="Sections">
+        <p class="eyebrow mb-3">Steps</p>
+        <ol><li><a href="#s1">Identification</a></li><li><a href="#s2">Mission & object</a></li><li><a href="#s3">Members</a></li><li><a href="#s4">Governance</a></li><li><a href="#s5">Language</a></li><li><a href="#s6">Finances</a></li><li><a href="#s7">Generate</a></li></ol>
+      </nav>
+
+      <div class="page-stack grow">
+        <section class="hero" style="padding: var(--s-6);">
+          <div class="stack-3">
+            <p class="eyebrow">COOP-OS · Client-side charter engine</p>
+            <h1 class="display display-md">Articles of Incorporation — Manitoba Co-operative</h1>
+            <p class="lede" style="max-width: 36rem;">Complete the survey to generate <strong>articles of incorporation</strong> aligned with COOP-OS for Manitoba. Final document as <strong>.odt</strong>, produced entirely in the browser.</p>
+            <div class="chip-row"><span class="badge badge--accent">Open source</span><span class="badge badge--accent">100% client-side</span><span class="badge badge--accent">Manitoba module · Concordance bots</span></div>
+          </div>
+        </section>
+
+        <div class="progress-block card" style="padding: var(--s-4) var(--s-5);">
+          <div class="progress-meta">
+            <strong>Survey progress</strong>
+            <span id="progress-text">0 / 7</span>
+          </div>
+          <div class="progress-track">
+            <div id="progress-bar" class="survey-progress" style="--progress: 0%"></div>
+          </div>
         </div>
 
-        <div class="bg-white rounded-3xl shadow-sm border border-[#d4b896]/60 p-8 mb-8">
-            <div class="max-w-2xl">
-                <h2 class="text-2xl font-semibold tracking-tight">Articles of Incorporation Generator — Manitoba Co-operative</h2>
-                <p class="mt-2 text-[#6b6259]">
-                    Complete the survey below to generate <strong>articles of incorporation</strong> aligned with the COOP-OS framework for Manitoba.
-                    The final document will be in <strong>.odt</strong> format (compatible with LibreOffice / OnlyOffice).
-                    The COOP-OS framework applies to all types of co-operatives in Manitoba. The founding principles are integrated when you accept the terms.
-                </p>
-                <div class="mt-4 flex items-center gap-2 text-xs">
-                    <div class="px-3 py-1 bg-[#8b6f4e]/10 text-[#8b6f4e] rounded-full font-medium">Open source</div>
-                    <div class="px-3 py-1 bg-[#8b6f4e]/10 text-[#8b6f4e] rounded-full font-medium">100% client-side</div>
-                    <div class="px-3 py-1 bg-[#8b6f4e]/10 text-[#8b6f4e] rounded-full font-medium">Manitoba module • Concordance bots</div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Progress -->
-        <div class="mb-6">
-            <div class="flex items-center justify-between text-sm mb-2 px-1">
-                <span class="font-medium">Survey progress</span>
-                <span id="progress-text" class="font-mono text-[#8b6f4e]">0 / 7</span>
-            </div>
-            <div class="h-2 bg-[#e5d9c8] rounded-full overflow-hidden">
-                <div id="progress-bar" class="survey-progress h-2 w-0 transition-all" style="--progress: 0%"></div>
-            </div>
-        </div>
-
-        <form id="survey-form" onsubmit="event.preventDefault(); generateCharter();">
+<form id="survey-form" onsubmit="event.preventDefault(); generateCharter();">
             <!-- Section 1: Identification -->
-            <div class="section mb-8 bg-white rounded-3xl border border-[#d4b896]/60 p-8">
-                <div class="flex items-center gap-3 mb-6">
-                    <div class="w-8 h-8 bg-[#8b6f4e] text-white rounded-2xl flex items-center justify-center text-sm font-semibold">1</div>
-                    <h3 class="text-xl font-semibold">Identification of the co-operative</h3>
-                </div>
+            <div id="s1" class="section section-card" style="margin-top: var(--s-4)">
+                <div class="section-head"><div class="step-index">1</div><h3>Identification of the co-operative</h3></div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="form-grid form-grid--2">
                     <div>
-                        <label class="block text-sm font-medium mb-1.5">Type of co-operative (Manitoba) *</label>
-                        <select id="coop-type" required class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm bg-white">
+                        <label class="field-label">Type of co-operative (Manitoba) *</label>
+                        <select id="coop-type" required class="form-input select">
                             <option value="solidarite">Solidarity co-operative</option>
                             <option value="travailleurs">Worker co-operative</option>
                             <option value="consommateurs">Consumer co-operative</option>
                         </select>
-                        <p class="text-[10px] text-[#8b6f4e] mt-1">The COOP-OS framework and Manitoba concordance bots support all types with no preference. Choose based on your project.</p>
+                        <p class="help">The COOP-OS framework and Manitoba concordance bots support all types with no preference. Choose based on your project.</p>
                     </div>
                     <div>
-                        <label class="block text-sm font-medium mb-1.5">Name of the co-operative *</label>
-                        <input type="text" id="coop-name" required class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm" placeholder="Ex: Roots Co-operative or Manitoba Solar Co-op">
-                        <p class="text-[10px] text-[#8b6f4e] mt-1">Name must comply with the Co-operative Corporations Act (e.g. include "Co-operative Inc." or equivalent).</p>
+                        <label class="field-label">Name of the co-operative *</label>
+                        <input type="text" id="coop-name" required class="form-input input" placeholder="Ex: Roots Co-operative or Manitoba Solar Co-op">
+                        <p class="help">Name must comply with the Co-operative Corporations Act (e.g. include "Co-operative Inc." or equivalent).</p>
                     </div>
                     <div>
-                        <label class="block text-sm font-medium mb-1.5">City of registered office (Manitoba) *</label>
-                        <div class="flex gap-2">
-                            <input type="text" id="siege-ville" required class="form-input flex-1 border border-[#d4b896] rounded-2xl px-4 py-3 text-sm" placeholder="Ex: Toronto, Ottawa, Hamilton...">
-                            <button type="button" onclick="lookupCity()" class="px-3 py-2 text-xs border border-[#8b6f4e] text-[#8b6f4e] rounded-2xl hover:bg-[#8b6f4e] hover:text-white whitespace-nowrap">Lookup (OpenStreetMap)</button>
+                        <label class="field-label">City of registered office (Manitoba) *</label>
+                        <div class="field-row">
+                            <input type="text" id="siege-ville" required class="form-input input" placeholder="Ex: Toronto, Ottawa, Hamilton...">
+                            <button type="button" onclick="lookupCity()" class="btn btn--secondary btn--sm shrink-0">Lookup (OpenStreetMap)</button>
                         </div>
-                        <p class="text-[10px] text-[#6b6259] mt-1">Use free search for accurate Manitoba municipalities (OpenStreetMap Nominatim). Province: Manitoba.</p>
+                        <p class="help">Use free search for accurate Manitoba municipalities (OpenStreetMap Nominatim). Province: Manitoba.</p>
                     </div>
                     <div>
-                        <label class="block text-sm font-medium mb-1.5">Territory / region of operations *</label>
-                        <input type="text" id="territoire" required class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm" placeholder="Ex: Greater Toronto Area, or Province of Manitoba">
+                        <label class="field-label">Territory / region of operations *</label>
+                        <input type="text" id="territoire" required class="form-input input" placeholder="Ex: Greater Toronto Area, or Province of Manitoba">
                     </div>
                     <div>
-                        <label class="block text-sm font-medium mb-1.5">Main field of activity *</label>
-                        <input type="text" id="domaine" required class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm" placeholder="Ex: Urban agriculture and food distribution">
+                        <label class="field-label">Main field of activity *</label>
+                        <input type="text" id="domaine" required class="form-input input" placeholder="Ex: Urban agriculture and food distribution">
                     </div>
                 </div>
             </div>
 
             <!-- Section 2: Mission & Object -->
-            <div class="section mb-8 bg-white rounded-3xl border border-[#d4b896]/60 p-8">
-                <div class="flex items-center gap-3 mb-6">
-                    <div class="w-8 h-8 bg-[#8b6f4e] text-white rounded-2xl flex items-center justify-center text-sm font-semibold">2</div>
-                    <h3 class="text-xl font-semibold">Mission, Vision and Object (COOP-OS Core)</h3>
-                </div>
+            <div id="s2" class="section section-card" style="margin-top: var(--s-4)">
+                <div class="section-head"><div class="step-index">2</div><h3>Mission, Vision and Object (COOP-OS Core)</h3></div>
 
-                <div class="space-y-6">
+                <div class="stack-5">
                     <div>
-                        <label class="block text-sm font-medium mb-1.5">Mission / Object of the co-operative *</label>
-                        <select id="mission-template" class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm bg-white mb-2">
+                        <label class="field-label">Mission / Object of the co-operative *</label>
+                        <select id="mission-template" class="form-input select mb-2">
                             <option value="">-- Choose a common, safe phrasing for Manitoba --</option>
                             <option value="standard_coop">Standard co-operative enterprise providing goods/services</option>
                             <option value="worker_focus_on">Provide employment and economic opportunities to worker members</option>
                             <option value="community_benefit_on">Improve access to services and build community benefit</option>
                             <option value="custom">Write my own mission (custom)</option>
                         </select>
-                        <textarea id="mission" rows="3" class="form-input w-full border border-[#d4b896] rounded-3xl px-4 py-3 text-sm hidden" placeholder="Describe the object in clear legal language..."></textarea>
-                        <p class="text-[10px] mt-1.5 text-[#6b6259]">Choose a common formulation aligned with the Manitoba Act (s. 4) or write your own. COOP-OS single mission principle will be respected.</p>
+                        <textarea id="mission" rows="3" class="form-input textarea hidden" placeholder="Describe the object in clear legal language..."></textarea>
+                        <p class="help">Choose a common formulation aligned with the Manitoba Act (s. 4) or write your own. COOP-OS single mission principle will be respected.</p>
                     </div>
 
                     <div>
-                        <label class="block text-sm font-medium mb-1.5">Vision of the co-operative (inspired by real organization charters)</label>
-                        <textarea id="vision" rows="4" class="form-input w-full border border-[#d4b896] rounded-3xl px-4 py-3 text-sm" placeholder="Ex: To become a dynamic hub promoting accessibility, skills development, educational and social activities, sustainable partnerships and the promotion of [local culture / resilience / equity]. Bring members together around sports/educational/social/environmental activities and build an active community."></textarea>
-                        <p class="text-[10px] mt-1.5 text-[#6b6259]">The vision complements the object. Inspired by real charter structures (definitions, long-term goals, social commitments). Will be highlighted in the articles.</p>
+                        <label class="field-label">Vision of the co-operative (inspired by real organization charters)</label>
+                        <textarea id="vision" rows="4" class="form-input textarea" placeholder="Ex: To become a dynamic hub promoting accessibility, skills development, educational and social activities, sustainable partnerships and the promotion of [local culture / resilience / equity]. Bring members together around sports/educational/social/environmental activities and build an active community."></textarea>
+                        <p class="help">The vision complements the object. Inspired by real charter structures (definitions, long-term goals, social commitments). Will be highlighted in the articles.</p>
                     </div>
 
                     <div>
-                        <label class="block text-sm font-medium mb-1.5">Nature of services offered *</label>
-                        <select id="services-template" class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm bg-white mb-2">
+                        <label class="field-label">Nature of services offered *</label>
+                        <select id="services-template" class="form-input select mb-2">
                             <option value="">-- Choose a common field of activity --</option>
                             <option value="Agriculture, food systems and local distribution">Agriculture, food systems and local distribution</option>
                             <option value="Housing and property management">Housing and property management</option>
@@ -144,211 +137,199 @@
                             <option value="Renewable energy and environmental services">Renewable energy and environmental services</option>
                             <option value="custom">Other (specify below)</option>
                         </select>
-                        <input type="text" id="services" class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm" placeholder="Specify here if you chose Other">
+                        <input type="text" id="services" class="form-input input" placeholder="Specify here if you chose Other">
                     </div>
                 </div>
             </div>
 
             <!-- Section 3: Members -->
-            <div class="section mb-8 bg-white rounded-3xl border border-[#d4b896]/60 p-8">
-                <div class="flex items-center gap-3 mb-6">
-                    <div class="w-8 h-8 bg-[#8b6f4e] text-white rounded-2xl flex items-center justify-center text-sm font-semibold">3</div>
-                    <h3 class="text-xl font-semibold">Categories of members</h3>
-                </div>
+            <div id="s3" class="section section-card" style="margin-top: var(--s-4)">
+                <div class="section-head"><div class="step-index">3</div><h3>Categories of members</h3></div>
 
-                <p class="text-sm text-[#6b6259] mb-4">Check the member categories that apply (according to the chosen type and the Manitoba Act). A co-operative must have the appropriate categories for its type.</p>
+                <p class="text-sm text-muted mb-4">Check the member categories that apply (according to the chosen type and the Manitoba Act). A co-operative must have the appropriate categories for its type.</p>
 
-                <div class="space-y-4">
-                    <div class="flex items-start gap-3 p-4 border border-[#d4b896]/40 rounded-2xl">
-                        <input type="checkbox" id="membres-utilisateurs" checked class="mt-1 accent-[#8b6f4e]">
+                <div class="stack-3">
+                    <div class="checkbox-card">
+                        <input type="checkbox" id="membres-utilisateurs" checked class="mt-1">
                         <div class="flex-1">
-                            <label for="membres-utilisateurs" class="font-medium cursor-pointer">User members</label>
-                            <p class="text-sm text-[#6b6259]">Persons or corporations that use the services offered by the co-operative.</p>
+                            <label for="membres-utilisateurs" class="fw-600" style="cursor:pointer">User members</label>
+                            <p class="text-sm text-muted">Persons or corporations that use the services offered by the co-operative.</p>
                         </div>
                     </div>
 
-                    <div class="flex items-start gap-3 p-4 border border-[#d4b896]/40 rounded-2xl">
-                        <input type="checkbox" id="membres-travailleurs" checked class="mt-1 accent-[#8b6f4e]">
+                    <div class="checkbox-card">
+                        <input type="checkbox" id="membres-travailleurs" checked class="mt-1">
                         <div class="flex-1">
-                            <label for="membres-travailleurs" class="font-medium cursor-pointer">Worker members</label>
-                            <p class="text-sm text-[#6b6259]">Natural persons working within the co-operative.</p>
+                            <label for="membres-travailleurs" class="fw-600" style="cursor:pointer">Worker members</label>
+                            <p class="text-sm text-muted">Natural persons working within the co-operative.</p>
                         </div>
                     </div>
 
-                    <div class="flex items-start gap-3 p-4 border border-[#d4b896]/40 rounded-2xl">
-                        <input type="checkbox" id="membres-soutien" checked class="mt-1 accent-[#8b6f4e]">
+                    <div class="checkbox-card">
+                        <input type="checkbox" id="membres-soutien" checked class="mt-1">
                         <div class="flex-1">
-                            <label for="membres-soutien" class="font-medium cursor-pointer">Supporting members</label>
-                            <p class="text-sm text-[#6b6259]">Persons or corporations having an economic, social or cultural interest in achieving the object.</p>
-                            <p class="text-[10px] mt-1 text-amber-600">Note: Supporting members may have limited rights depending on the co-operative type.</p>
+                            <label for="membres-soutien" class="fw-600" style="cursor:pointer">Supporting members</label>
+                            <p class="text-sm text-muted">Persons or corporations having an economic, social or cultural interest in achieving the object.</p>
+                            <p class="help" style="color:var(--warning)">Note: Supporting members may have limited rights depending on the co-operative type.</p>
                         </div>
                     </div>
                 </div>
 
-                <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="form-grid form-grid--2 mt-6">
                     <div>
-                        <label class="block text-sm font-medium mb-1.5">Minimum number of qualifying shares</label>
-                        <input type="number" id="parts-sociales" value="1" min="1" class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm">
+                        <label class="field-label">Minimum number of qualifying shares</label>
+                        <input type="number" id="parts-sociales" value="1" min="1" class="form-input input">
                     </div>
                     <div>
-                        <label class="block text-sm font-medium mb-1.5">Probation period for worker members (months, optional)</label>
-                        <input type="number" id="essai-mois" value="6" class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm">
+                        <label class="field-label">Probation period for worker members (months, optional)</label>
+                        <input type="number" id="essai-mois" value="6" class="form-input input">
                     </div>
                 </div>
             </div>
 
             <!-- Section 4: Governance & COOP-OS Acceptance (simplified) -->
-            <div class="section mb-8 bg-white rounded-3xl border border-[#d4b896]/60 p-8">
-                <div class="flex items-center gap-3 mb-6">
-                    <div class="w-8 h-8 bg-[#8b6f4e] text-white rounded-2xl flex items-center justify-center text-sm font-semibold">4</div>
-                    <h3 class="text-xl font-semibold">Governance &amp; COOP-OS Framework</h3>
-                </div>
+            <div id="s4" class="section section-card" style="margin-top: var(--s-4)">
+                <div class="section-head"><div class="step-index">4</div><h3>Governance &amp; COOP-OS Framework</h3></div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="form-grid form-grid--2">
                     <div>
-                        <label class="block text-sm font-medium mb-1.5">Number of directors on the board *</label>
-                        <select id="nb-admin" class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm bg-white">
+                        <label class="field-label">Number of directors on the board *</label>
+                        <select id="nb-admin" class="form-input select">
                             <option value="3">3 (minimum common)</option>
                             <option value="5" selected>5 (recommended for most new co-ops)</option>
                             <option value="7">7</option>
                             <option value="9">9</option>
                             <option value="custom">Other (specify)</option>
                         </select>
-                        <input type="number" id="nb-admin-custom" min="3" class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm mt-2 hidden" placeholder="Custom number">
+                        <input type="number" id="nb-admin-custom" min="3" class="form-input input mt-2 hidden" placeholder="Custom number">
                     </div>
                     <div>
-                        <label class="block text-sm font-medium mb-1.5">Term of office for directors (years) *</label>
-                        <select id="mandat-annees" class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm bg-white">
+                        <label class="field-label">Term of office for directors (years) *</label>
+                        <select id="mandat-annees" class="form-input select">
                             <option value="1">1 year</option>
                             <option value="2">2 years</option>
                             <option value="3" selected>3 years (common maximum)</option>
                             <option value="custom">Other (specify)</option>
                         </select>
-                        <input type="number" id="mandat-custom" min="1" max="3" class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm mt-2 hidden" placeholder="Custom term">
+                        <input type="number" id="mandat-custom" min="1" max="3" class="form-input input mt-2 hidden" placeholder="Custom term">
                     </div>
                 </div>
 
-                <div class="mt-6 p-4 bg-[#f8f3eb] rounded-2xl border border-[#d4b896]/40">
+                <div class="mt-6 callout callout--info">
                     <div class="text-sm mb-2">
                         <strong>Fundamental Principles and Constitutional Charter of COOP-OS</strong>
                     </div>
-                    <p class="text-sm text-[#6b6259] mb-2">
+                    <p class="text-sm text-muted mb-2">
                         By using this generator, you are applying the founding principles of COOP-OS (single mission, evidence-based decision making, institutional neutrality, rational governance, deliberative process with cooling-off period, economic accountability with indivisible reserves).
                     </p>
                     <p class="text-sm mb-3">
-                        <a href="web/coop-os-viewer.html" target="_blank" class="text-[#8b6f4e] underline">Consult the detailed texts of the Principles and the Charter (in the document explorer)</a>
+                        <a href="coop-os-viewer.html" target="_blank" class="text-accent">Consult the detailed texts of the Principles and the Charter (in the document explorer)</a>
                     </p>
 
                     <label class="flex items-start gap-2 text-sm font-medium cursor-pointer">
-                        <input type="checkbox" id="accept-coopos" checked class="mt-1 accent-[#8b6f4e]">
+                        <input type="checkbox" id="accept-coopos" checked class="mt-1">
                         <span>I accept the terms and conditions of the COOP-OS framework (Fundamental Principles + Constitutional Charter). These principles will be integrated into the annexes of the generated articles.</span>
                     </label>
-                    <p class="text-[10px] mt-1 text-[#8b6f4e]">Check to include the full text of the annexes in the final .odt. This is the recommended and obvious way to use this tool for a COOP-OS aligned co-operative.</p>
+                    <p class="help">Check to include the full text of the annexes in the final .odt. This is the recommended and obvious way to use this tool for a COOP-OS aligned co-operative.</p>
                 </div>
             </div>
 
             <!-- Section 5: Language & Compliance -->
-            <div class="section mb-8 bg-white rounded-3xl border border-[#d4b896]/60 p-8">
-                <div class="flex items-center gap-3 mb-6">
-                    <div class="w-8 h-8 bg-[#8b6f4e] text-white rounded-2xl flex items-center justify-center text-sm font-semibold">5</div>
-                    <h3 class="text-xl font-semibold">Language &amp; Compliance (Manitoba)</h3>
-                </div>
+            <div id="s5" class="section section-card" style="margin-top: var(--s-4)">
+                <div class="section-head"><div class="step-index">5</div><h3>Language &amp; Compliance (Manitoba)</h3></div>
 
                 <div>
-                    <label class="block text-sm font-medium mb-1.5">Primary language of documents and communications *</label>
-                    <select id="langue" required class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm bg-white">
+                    <label class="field-label">Primary language of documents and communications *</label>
+                    <select id="langue" required class="form-input select">
                         <option value="english">English (primary under Manitoba law)</option>
                         <option value="bilingual">Bilingual (English + French where required by the French Language Services Act)</option>
                     </select>
-                    <p class="text-xs text-[#6b6259] mt-1.5">In accordance with the French Language Services Act for designated areas and the COOP-OS Manitoba module.</p>
+                    <p class="help">In accordance with the French Language Services Act for designated areas and the COOP-OS Manitoba module.</p>
                 </div>
 
                 <div class="mt-4">
                     <label class="flex items-start gap-2 text-sm">
-                        <input type="checkbox" id="conformite-langue" checked class="mt-1 accent-[#8b6f4e]">
+                        <input type="checkbox" id="conformite-langue" checked class="mt-1">
                         <span>I commit to respecting applicable language obligations (French Language Services Act for designated services + co-operative law).</span>
                     </label>
                 </div>
             </div>
 
             <!-- Section 6: Basic finances & commitments (optional but recommended) -->
-            <div class="section mb-8 bg-white rounded-3xl border border-[#d4b896]/60 p-8">
-                <div class="flex items-center gap-3 mb-6">
-                    <div class="w-8 h-8 bg-[#8b6f4e] text-white rounded-2xl flex items-center justify-center text-sm font-semibold">6</div>
-                    <h3 class="text-xl font-semibold">Basic finances &amp; commitments (optional but recommended)</h3>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div id="s6" class="section section-card" style="margin-top: var(--s-4)">
+                <div class="section-head"><div class="step-index">6</div><h3>Basic finances &amp; commitments (optional but recommended)</h3></div>
+                <div class="form-grid form-grid--2">
                     <div>
-                        <label class="block text-sm font-medium mb-1.5">End of fiscal year</label>
-                        <input type="text" id="exercice-fin" value="31 December" class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm" placeholder="31 December">
-                        <p class="text-[10px] text-[#6b6259] mt-1">Ex: 31 December or 31 March. Used for the fiscal year article.</p>
+                        <label class="field-label">End of fiscal year</label>
+                        <input type="text" id="exercice-fin" value="31 December" class="form-input input" placeholder="31 December">
+                        <p class="help">Ex: 31 December or 31 March. Used for the fiscal year article.</p>
                     </div>
                     <div>
-                        <label class="block text-sm font-medium mb-1.5">Value of one qualifying share (example)</label>
-                        <input type="text" id="valeur-part" value="10" class="form-input w-full border border-[#d4b896] rounded-2xl px-4 py-3 text-sm" placeholder="10">
-                        <p class="text-[10px] text-[#6b6259] mt-1">$ per share. Full details in the by-laws.</p>
+                        <label class="field-label">Value of one qualifying share (example)</label>
+                        <input type="text" id="valeur-part" value="10" class="form-input input" placeholder="10">
+                        <p class="help">$ per share. Full details in the by-laws.</p>
                     </div>
                 </div>
                 <div class="mt-6">
-                    <label class="block text-sm font-medium mb-1.5">Social, environmental or community commitments (optional)</label>
-                    <textarea id="engagements" rows="2" class="form-input w-full border border-[#d4b896] rounded-3xl px-4 py-3 text-sm" placeholder="Ex: Promote local culture and history; build an active community; promote accessibility and eco-responsible practices; organize open educational and social events."></textarea>
-                    <p class="text-[10px] mt-1 text-[#6b6259]">These elements can enrich the vision and be reflected in the by-laws or practices. COOP-OS institutional neutrality applies (no positions outside the mission).</p>
+                    <label class="field-label">Social, environmental or community commitments (optional)</label>
+                    <textarea id="engagements" rows="2" class="form-input textarea" placeholder="Ex: Promote local culture and history; build an active community; promote accessibility and eco-responsible practices; organize open educational and social events."></textarea>
+                    <p class="help">These elements can enrich the vision and be reflected in the by-laws or practices. COOP-OS institutional neutrality applies (no positions outside the mission).</p>
                 </div>
             </div>
 
             <!-- Section 7: Review & Generation -->
-            <div class="section mb-8 bg-white rounded-3xl border border-[#d4b896]/60 p-8">
-                <div class="flex items-center gap-3 mb-6">
-                    <div class="w-8 h-8 bg-[#8b6f4e] text-white rounded-2xl flex items-center justify-center text-sm font-semibold">7</div>
-                    <h3 class="text-xl font-semibold">Review &amp; Generation</h3>
-                </div>
+            <div id="s7" class="section section-card" style="margin-top: var(--s-4)">
+                <div class="section-head"><div class="step-index">7</div><h3>Review &amp; Generation</h3></div>
 
-                <div class="bg-[#f8f3eb] rounded-2xl p-5 mb-6">
+                <div class="callout mb-6">
                     <h4 class="font-medium mb-2">Preview of the document to be generated</h4>
-                    <ul class="text-sm space-y-1 text-[#6b6259]">
-                        <li>• Structured articles of incorporation (Articles 1-9 + annexes, inspired by professional charters + STATUTS_TYPE.md)</li>
-                        <li>• Definitions + Vision + Commitments (optional)</li>
-                        <li>• Complete articles: board, qualifying shares, COOP-OS integration, final provisions</li>
-                        <li>• Full integration of Fundamental Principles + Constitutional Charter of COOP-OS (annexes, text embedded with no links)</li>
-                        <li>• References to sections of the Co-operative Corporations Act + COOP-OS concordance</li>
+                    <ul class="list-dense">
+                        <li>Structured articles of incorporation (Articles 1-9 + annexes, inspired by professional charters + STATUTS_TYPE.md)</li>
+                        <li>Definitions + Vision + Commitments (optional)</li>
+                        <li>Complete articles: board, qualifying shares, COOP-OS integration, final provisions</li>
+                        <li>Full integration of Fundamental Principles + Constitutional Charter of COOP-OS (annexes, text embedded with no links)</li>
+                        <li>References to sections of the Co-operative Corporations Act + COOP-OS concordance</li>
                     </ul>
-                    <p class="text-xs mt-3 text-amber-700"><strong>Disclaimer:</strong> This document is an automatically generated template. It must be validated by a lawyer specializing in co-operative law before filing with the appropriate Manitoba authority. English primary, with French where required.</p>
+                    <p class="callout callout--warning mt-3"><strong>Disclaimer:</strong> This document is an automatically generated template. It must be validated by a lawyer specializing in co-operative law before filing with the appropriate Manitoba authority. English primary, with French where required.</p>
                 </div>
 
-                <div class="flex items-center gap-4">
+                <div class="generator-sticky-actions">
                     <button type="button" onclick="previewDocument()" 
-                            class="px-6 py-3 rounded-2xl border border-[#8b6f4e] text-[#8b6f4e] hover:bg-[#8b6f4e] hover:text-white transition-colors font-medium">
+                            class="btn btn--secondary">
                         Preview text
                     </button>
                     <button type="submit" 
-                            class="px-8 py-3 bg-[#8b6f4e] hover:bg-[#6f523a] transition-colors text-white rounded-2xl font-medium flex items-center gap-x-2">
+                            class="btn btn--primary btn--lg">
                         <span>Generate .odt file</span>
                     </button>
                 </div>
-                <p class="text-[10px] text-center text-[#8b6f4e] mt-3">The .odt file will be generated entirely in your browser (no data sent anywhere).</p>
+                <p class="help" style="text-align:center;margin-top:var(--s-3)">The .odt file will be generated entirely in your browser (no data sent anywhere).</p>
             </div>
         </form>
 
-        <!-- Preview Modal -->
-        <div id="preview-modal" onclick="if (event.target.id === 'preview-modal') closePreview()" class="hidden fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
-            <div onclick="event.stopImmediatePropagation()" class="bg-white rounded-3xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-xl">
-                <div class="px-6 py-4 border-b flex items-center justify-between">
+<!-- Preview Modal -->
+        <div id="preview-modal" onclick="if (event.target.id === 'preview-modal') closePreview()" class="modal-backdrop hidden">
+            <div onclick="event.stopImmediatePropagation()" class="modal">
+                <div class="modal__head">
                     <div>
-                        <h3 class="font-semibold">Preview of generated articles</h3>
-                        <p class="text-xs text-[#6b6259]">Based on your responses + Manitoba module + COOP-OS Core</p>
+                        <h3 class="h4">Preview of generated articles</h3>
+                        <p class="meta">Based on your responses + Manitoba module + COOP-OS Core</p>
                     </div>
-                    <button onclick="closePreview()" class="text-xl leading-none px-3 py-1 text-[#8b6f4e]">&times;</button>
+                    <button onclick="closePreview()" class="btn btn--ghost btn--icon">&times;</button>
                 </div>
-                <div id="preview-content" class="doc-preview p-8 overflow-auto flex-1 text-sm"></div>
-                <div class="p-4 border-t flex justify-end gap-3 bg-[#f8f3eb] rounded-b-3xl">
-                    <button onclick="closePreview()" class="px-5 py-2 text-sm rounded-2xl border">Close</button>
-                    <button onclick="generateCharter(); closePreview()" class="px-6 py-2 bg-[#8b6f4e] text-white text-sm rounded-2xl">Generate the .odt now</button>
+                <div id="preview-content" class="modal__body doc-preview"></div>
+                <div class="modal__foot">
+                    <button onclick="closePreview()" class="btn btn--ghost">Close</button>
+                    <button onclick="generateCharter(); closePreview()" class="btn btn--primary">Generate the .odt now</button>
                 </div>
             </div>
         </div>
-    </div>
+      </div><!-- page-stack -->
+    </div><!-- generator-layout -->
+  </main>
+</div><!-- app-shell -->
 
-    <script>
+<script>
         function initTailwind() {
             const style = document.createElement('style');
             style.innerHTML = `
@@ -406,11 +387,11 @@
                         terr.value = `Region of ${name}`;
                     }
                 } else {
-                    alert('No results found. Please correct the city name manually.');
+                    if(window.CoopUI) CoopUI.toast('No results found. Please correct the city name manually.', 'warning'); else alert('No results found. Please correct the city name manually.');
                 }
             } catch (err) {
                 console.warn('OSM lookup failed (possible network/CORS):', err);
-                alert('Search temporarily unavailable. Please enter the city name manually (e.g. Toronto, Ottawa).');
+                if(window.CoopUI) CoopUI.toast('Search temporarily unavailable. Enter the city manually.', 'warning'); else alert('Search temporarily unavailable. Please enter the city name manually (e.g. Toronto, Ottawa).');
             }
         }
 
@@ -754,7 +735,7 @@ COOP-OS can never be invoked to bypass a legal obligation. It may be more demand
             const documentText = buildDocumentText(data);
 
             if (!window.JSZip) {
-                alert("JSZip could not be loaded. Please refresh the page.");
+                if(window.CoopUI) CoopUI.softAlert("JSZip could not be loaded. Please refresh the page."); else alert("JSZip could not be loaded. Please refresh the page.");
                 return;
             }
 
@@ -827,14 +808,34 @@ COOP-OS can never be invoked to bypass a legal obligation. It may be more demand
                 document.body.removeChild(a);
                 URL.revokeObjectURL(url);
 
-                alert("File .odt generated successfully! Open it with LibreOffice or OnlyOffice to format it.");
+                if(window.CoopUI) CoopUI.toast("File .odt generated successfully! Open it with LibreOffice or OnlyOffice to format it.", "success"); else alert("File .odt generated successfully! Open it with LibreOffice or OnlyOffice to format it.");
             } catch (err) {
-                alert("Error generating ODT file: " + err.message);
+                if(window.CoopUI) CoopUI.toast("Error generating ODT: " + err.message, "error"); else alert("Error generating ODT file: " + err.message);
                 console.error(err);
             }
         }
 
+        
+        // Step-rail active state on scroll
+        function initStepRail() {
+            const links = document.querySelectorAll('.step-rail a');
+            if (!links.length) return;
+            const sections = [...links].map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+            const obs = new IntersectionObserver((entries) => {
+                entries.forEach(en => {
+                    if (!en.isIntersecting) return;
+                    links.forEach(l => {
+                        const on = l.getAttribute('href') === '#' + en.target.id;
+                        l.classList.toggle('is-active', on);
+                        if (on) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current');
+                    });
+                });
+            }, { rootMargin: '-20% 0px -60% 0px', threshold: 0 });
+            sections.forEach(s => obs.observe(s));
+        }
+
         function init() {
+            initStepRail();
             initTailwind();
             attachProgressListeners();
             setupFriendlyFormControls();
@@ -865,5 +866,8 @@ COOP-OS can never be invoked to bypass a legal obligation. It may be more demand
         }
         window.onload = init;
     </script>
+</body>
+</html>
+
 </body>
 </html>
