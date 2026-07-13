@@ -3,65 +3,159 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Créez un manuel clair pour votre coopérative — Québec et Canada.">
-  <title>COOP-OS · Créer le manuel de votre coop</title>
+  <meta name="description" content="COOP-OS — multi-jurisdiction co-operative governance. Compile clear rules under local law. Canada first, designed for worldwide use.">
+  <title>COOP-OS · Co-operative governance</title>
   <link rel="stylesheet" href="web/assets/coop-os-ui.css">
   <script src="web/assets/coop-os-ui.js" defer></script>
   <script src="web/assets/translate.js" defer></script>
   <style>
-    .hub-main { max-width: 40rem; margin: 0 auto; padding: var(--s-8) var(--s-4) var(--s-10); }
-    @media (min-width: 900px) {
-      .hub-main { max-width: 44rem; padding: var(--s-10) var(--s-8) var(--s-12); }
+    .hub {
+      max-width: 52rem;
+      margin: 0 auto;
+      padding: var(--s-8) var(--s-4) var(--s-12);
     }
-    .hub-main h1 {
+    @media (min-width: 900px) {
+      .hub { padding: var(--s-10) var(--s-8) var(--s-16); }
+    }
+    .hub-hero {
+      margin-bottom: var(--s-8);
+      padding-bottom: var(--s-8);
+      border-bottom: 1px solid var(--border);
+    }
+    .hub-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 var(--s-3);
+    }
+    .hub h1 {
       font-family: var(--font-serif);
-      font-size: clamp(1.6rem, 4vw, 2rem);
+      font-size: clamp(1.75rem, 4.2vw, 2.35rem);
       font-weight: 600;
       letter-spacing: var(--tracking-tight);
-      margin: 0 0 var(--s-2);
-      line-height: 1.2;
+      line-height: 1.15;
+      margin: 0 0 var(--s-4);
+      color: var(--ink);
     }
-    .hub-main .sub {
-      margin: 0 0 var(--s-6);
+    .hub-lead {
+      margin: 0;
+      max-width: 36rem;
+      font-size: var(--text-md);
+      line-height: var(--leading-relaxed);
+      color: var(--ink-2);
+    }
+    .hub-lead strong { color: var(--ink); font-weight: 600; }
+    .hub-section-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       color: var(--muted);
-      font-size: var(--text-sm);
-      line-height: 1.55;
+      margin: 0 0 var(--s-3);
     }
-    .jur-list { display: flex; flex-direction: column; gap: var(--s-2); }
-    .jur-row {
-      display: flex; align-items: center; gap: var(--s-4);
-      width: 100%; text-align: left; padding: 14px 16px;
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--r-md); color: inherit; text-decoration: none;
-      transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease);
+    .jur-grid {
+      display: grid;
+      gap: var(--s-3);
     }
-    .jur-row:hover {
-      border-color: var(--border-strong); background: var(--surface-2);
-      text-decoration: none; color: inherit;
+    @media (min-width: 640px) {
+      .jur-grid { grid-template-columns: 1fr 1fr; }
     }
-    .jur-row:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
-    .jur-row__code {
-      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
-      color: var(--accent); min-width: 3.5rem;
-    }
-    .jur-row__name { flex: 1; font-weight: 600; font-size: var(--text-base); }
-    .jur-row__go { color: var(--muted); }
-    .hub-foot {
-      margin-top: var(--s-8); display: flex; flex-wrap: wrap;
-      gap: var(--s-3) var(--s-4); font-size: var(--text-sm);
-    }
-    .hub-foot a { color: var(--muted); text-decoration: none; font-weight: 500; }
-    .hub-foot a:hover { color: var(--accent); }
-    .hub-note {
-      margin-top: var(--s-6);
-      padding: var(--s-3) var(--s-4);
-      background: var(--surface-2);
+    .jur-card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 1.1rem 1.15rem;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--r-md);
+      border-radius: var(--r-lg);
+      color: inherit;
+      text-decoration: none;
+      box-shadow: var(--shadow-xs);
+      transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
+    }
+    .jur-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+      text-decoration: none;
+      color: inherit;
+      transform: translateY(-1px);
+    }
+    .jur-card:focus-visible {
+      outline: none;
+      box-shadow: var(--shadow-focus);
+    }
+    .jur-card__top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--s-3);
+    }
+    .jur-card__code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+    .jur-card__region {
       font-size: var(--text-xs);
       color: var(--muted);
-      line-height: 1.45;
     }
+    .jur-card__name {
+      font-weight: 600;
+      font-size: var(--text-base);
+      color: var(--ink);
+    }
+    .jur-card__law {
+      font-size: var(--text-xs);
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .hub-roadmap {
+      margin-top: var(--s-8);
+      display: grid;
+      gap: var(--s-3);
+    }
+    @media (min-width: 640px) {
+      .hub-roadmap { grid-template-columns: 1fr 1fr; }
+    }
+    .hub-panel {
+      padding: var(--s-4) var(--s-5);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+    }
+    .hub-panel h2 {
+      margin: 0 0 var(--s-2);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .hub-panel p {
+      margin: 0;
+      font-size: var(--text-sm);
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .hub-foot {
+      margin-top: var(--s-8);
+      padding-top: var(--s-6);
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--s-3) var(--s-5);
+      font-size: var(--text-sm);
+    }
+    .hub-foot a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .hub-foot a:hover { color: var(--accent); }
   </style>
 </head>
 <body class="coop-os-app">
@@ -71,70 +165,95 @@
       <div class="brand-mark" aria-hidden="true">C</div>
       <div class="brand-text">
         <strong>COOP-OS</strong>
-        <span>Manuel de coop</span>
+        <span>Governance</span>
       </div>
     </a>
     <div class="topnav__actions">
       <div class="translate-control notranslate" id="translate-control" translate="no">
         <button type="button" id="translate-toggle" class="translate-toggle"
           aria-haspopup="listbox" aria-expanded="false" aria-controls="translate-menu"
-          data-mode="original" title="Changer la langue d’affichage">
+          data-mode="original" title="Display language / Langue d’affichage">
           <span class="translate-toggle__icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7 1.62-4.33L19.12 17h-3.24z"/></svg>
           </span>
-          <span id="translate-label" class="translate-toggle__label">Langue</span>
+          <span id="translate-label" class="translate-toggle__label">Language</span>
           <svg class="translate-toggle__chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
         </button>
-        <div id="translate-menu" class="translate-menu" role="listbox" aria-label="Langue" hidden></div>
+        <div id="translate-menu" class="translate-menu" role="listbox" aria-label="Language" hidden></div>
       </div>
-      <button type="button" class="btn btn--ghost btn--icon" data-theme-toggle aria-label="Clair ou sombre">
+      <button type="button" class="btn btn--ghost btn--icon" data-theme-toggle aria-label="Theme">
         <span data-theme-icon>☾</span>
       </button>
     </div>
   </header>
 
-  <main class="hub-main">
-    <h1>Où est votre coop&nbsp;?</h1>
-    <p class="sub">
-      Choisissez votre province. Ensuite : 4 écrans simples, puis vous téléchargez
-      un manuel pour vos membres. Tout reste sur <strong>votre</strong> ordinateur.
-    </p>
+  <main class="hub">
+    <header class="hub-hero">
+      <p class="hub-kicker">Multi-jurisdiction · open framework</p>
+      <h1>Co-operative governance, under local law</h1>
+      <p class="hub-lead">
+        Compile a clear member handbook for your co-operative.
+        Same governance principles everywhere — <strong>expressed under the law of your jurisdiction</strong>.
+        Canada is available now; more jurisdictions follow the same model.
+      </p>
+    </header>
 
-    <div class="jur-list">
-      <a class="jur-row" href="web/generate-coop-charter.html">
-        <span class="jur-row__code notranslate" translate="no">QC</span>
-        <span class="jur-row__name">Québec</span>
-        <span class="jur-row__go" aria-hidden="true">→</span>
+    <p class="hub-section-label">Select a jurisdiction</p>
+    <div class="jur-grid" role="list">
+      <a class="jur-card" href="web/generate-coop-charter.html" role="listitem">
+        <div class="jur-card__top">
+          <span class="jur-card__code notranslate" translate="no">CA-QC</span>
+          <span class="jur-card__region">Canada</span>
+        </div>
+        <span class="jur-card__name">Québec</span>
+        <span class="jur-card__law">Loi sur les coopératives (C-67.2)</span>
       </a>
-      <a class="jur-row" href="web/generate-coop-charter-on.html">
-        <span class="jur-row__code notranslate" translate="no">ON</span>
-        <span class="jur-row__name">Ontario</span>
-        <span class="jur-row__go" aria-hidden="true">→</span>
+      <a class="jur-card" href="web/generate-coop-charter-on.html" role="listitem">
+        <div class="jur-card__top">
+          <span class="jur-card__code notranslate" translate="no">CA-ON</span>
+          <span class="jur-card__region">Canada</span>
+        </div>
+        <span class="jur-card__name">Ontario</span>
+        <span class="jur-card__law">Co-operative Corporations Act</span>
       </a>
-      <a class="jur-row" href="web/generate-coop-charter-mb.html">
-        <span class="jur-row__code notranslate" translate="no">MB</span>
-        <span class="jur-row__name">Manitoba</span>
-        <span class="jur-row__go" aria-hidden="true">→</span>
+      <a class="jur-card" href="web/generate-coop-charter-mb.html" role="listitem">
+        <div class="jur-card__top">
+          <span class="jur-card__code notranslate" translate="no">CA-MB</span>
+          <span class="jur-card__region">Canada</span>
+        </div>
+        <span class="jur-card__name">Manitoba</span>
+        <span class="jur-card__law">The Cooperatives Act</span>
       </a>
-      <a class="jur-row" href="web/generate-coop-charter-bc.html">
-        <span class="jur-row__code notranslate" translate="no">BC</span>
-        <span class="jur-row__name">Colombie-Britannique</span>
-        <span class="jur-row__go" aria-hidden="true">→</span>
+      <a class="jur-card" href="web/generate-coop-charter-bc.html" role="listitem">
+        <div class="jur-card__top">
+          <span class="jur-card__code notranslate" translate="no">CA-BC</span>
+          <span class="jur-card__region">Canada</span>
+        </div>
+        <span class="jur-card__name">British Columbia</span>
+        <span class="jur-card__law">Cooperative Association Act</span>
       </a>
     </div>
 
-    <p class="hub-note">
-      Astuce : cliquez sur la province, remplissez ce qu’on vous demande, appuyez sur
-      <strong>Continuer</strong> en bas, et à la fin sur <strong>Télécharger le manuel</strong>.
-      Le fichier arrive dans votre dossier Téléchargements.
-      <br><br>
-      Aujourd’hui : provinces canadiennes. Ensuite : juridictions du G20, puis le monde —
-      les modules légaux seront entretenus par des bots (mises à jour automatiques).
-    </p>
+    <div class="hub-roadmap">
+      <div class="hub-panel">
+        <h2>How it works</h2>
+        <p>
+          Answer a short questionnaire. The system compiles a governance handbook
+          for your jurisdiction. Processing stays on your device. Have counsel review before any official filing.
+        </p>
+      </div>
+      <div class="hub-panel">
+        <h2>Roadmap</h2>
+        <p>
+          Additional jurisdictions (G20 and beyond) use the same core model with a local legal pack.
+          No change to universal principles when a new region is added.
+        </p>
+      </div>
+    </div>
 
-    <nav class="hub-foot" aria-label="Liens">
-      <a href="web/coop-os-viewer.html">Lire les textes du projet</a>
-      <a href="README.md">À propos</a>
+    <nav class="hub-foot" aria-label="Secondary">
+      <a href="web/coop-os-viewer.html">Framework documents</a>
+      <a href="README.md">About the project</a>
     </nav>
   </main>
 </div>
