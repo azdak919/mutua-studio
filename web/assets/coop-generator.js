@@ -197,9 +197,9 @@
       Object.keys(packs).forEach(function (k) {
         mergeRuntimePack(k, packs[k]);
       });
-      console.log('[Socle] Runtime packs loaded:', Object.keys(packs).length);
+      console.log('[Mutua] Runtime packs loaded:', Object.keys(packs).length);
     } catch (e) {
-      console.warn('[Socle] runtime-packs.json not loaded', e);
+      console.warn('[Mutua] runtime-packs.json not loaded', e);
     }
   }
 
@@ -1500,8 +1500,8 @@
     const titleEl = document.querySelector('title');
     if (titleEl) {
       titleEl.textContent = lang === 'fr'
-        ? ('Créer une coopérative · ' + (meta.name || jurKey) + ' | Socle')
-        : ('Start a co-operative · ' + (meta.name || jurKey) + ' | Socle');
+        ? ('Créer une coopérative · ' + (meta.name || jurKey) + ' | Mutua')
+        : ('Start a co-operative · ' + (meta.name || jurKey) + ' | Mutua');
     }
     const oldBanner = document.getElementById('jur-status-banner');
     if (oldBanner) oldBanner.remove();
@@ -1618,7 +1618,7 @@
       if (Array.isArray(pack.regions) && pack.regions.length && jurKey === 'qc') {
         // allow pack to extend region list UI later
       }
-      console.log('[Socle] Jurisdiction pack loaded:', pack.id);
+      console.log('[Mutua] Jurisdiction pack loaded:', pack.id);
     } catch (_) {
       /* no pack yet — fine */
     }
