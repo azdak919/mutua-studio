@@ -2084,6 +2084,19 @@ body.coop-os-app {
   margin-top: 4px;
 }
 
+/* ── Jurisdiction draft banner ── */
+.jur-status-banner {
+  margin: 0 0 var(--s-4);
+  padding: 0.65rem 0.9rem;
+  border-left: 3px solid var(--warning, #9a6b1a);
+  background: var(--warning-soft, rgba(154, 107, 26, 0.12));
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+  line-height: 1.45;
+}
+.jur-status-banner[hidden] { display: none !important; }
+
 /* ── Page translation control (COOP-OS i18n) ── */
 .translate-control {
   position: relative;
