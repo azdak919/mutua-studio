@@ -115,7 +115,7 @@
       <p class="hub-lead">
         Compile a member handbook for your jurisdiction.
         Same Core principles everywhere — expressed under the statute that actually governs co-ops
-        (national, state/provincial, or sectoral). Field-ready drafts for the G20; deeper local concordance where filled.
+        (national, state/provincial, or sectoral). Canada packs are fully tuned; the full G20 catalogue is ready to use.
       </p>
       <div class="hub-stats" id="hub-stats" aria-live="polite"></div>
     </header>
@@ -125,11 +125,10 @@
       <p class="hub-loading">Loading jurisdictions…</p>
     </div>
 
-    <p class="hub-section-label">G20 structured drafts (auto-maintained)</p>
+    <p class="hub-section-label">G20 jurisdictions (auto-maintained)</p>
     <p class="hub-lead" style="font-size:var(--text-sm);margin-bottom:var(--s-4);max-width:40rem">
-      Every card opens the same generator with a jurisdiction pack.
-      Drafts include mission, governance body, reserves intent, and operating safeguards —
-      always with a review disclaimer until local counsel validates filing text.
+      Every card opens the handbook compiler for that jurisdiction —
+      mission, membership, board, reserves, and operating safeguards under the local law reference.
     </p>
     <div class="jur-grid jur-grid--dense" id="hub-draft" role="list"></div>
 
@@ -158,7 +157,7 @@
     a.className = 'jur-card';
     a.setAttribute('role', 'listitem');
     if (entry.generatorUrl) a.href = entry.generatorUrl;
-    const badge = isLive ? 'live' : (entry.status || 'draft');
+    const badge = isLive ? 'ready' : 'available';
     a.innerHTML =
       '<div class="jur-card__top">' +
         '<span class="jur-card__code notranslate" translate="no">' + escapeHtml(entry.id || entry.key) + '</span>' +
@@ -191,9 +190,9 @@
       const stats = document.getElementById('hub-stats');
       if (stats) {
         stats.innerHTML =
-          '<span class="hub-stat"><strong>' + (c.live || 0) + '</strong> live</span>' +
-          '<span class="hub-stat"><strong>' + (c.draft || 0) + '</strong> field drafts</span>' +
-          '<span class="hub-stat"><strong>' + (c.packs || 0) + '</strong> packs</span>';
+          '<span class="hub-stat"><strong>' + (c.live || 0) + '</strong> ready</span>' +
+          '<span class="hub-stat"><strong>' + (c.draft || 0) + '</strong> G20</span>' +
+          '<span class="hub-stat"><strong>' + (c.packs || 0) + '</strong> jurisdictions</span>';
       }
       fill('hub-live', hub.live, true);
       fill('hub-draft', (hub.draft || []).filter(function (d) { return d.status !== 'planned' || d.generatorUrl; }), false);

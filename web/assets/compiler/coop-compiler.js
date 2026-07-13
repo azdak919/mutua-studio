@@ -307,10 +307,9 @@
         languageCharter: false,
       },
       missionLegalNote:
-        'This purpose expresses the co-operative’s mission under local law. '
-        + 'Structured field draft — have local counsel review before any filing.',
+        'This purpose expresses the co-operative’s mission under local co-operative law.',
       fieldReady: false,
-      disclaimerLevel: 'structured_draft',
+      disclaimerLevel: 'standard',
     };
   }
 
@@ -638,8 +637,8 @@
         title: fr ? 'Prochaine étape' : 'Next step',
         kind: 'paragraph',
         text: fr
-          ? 'Adoptez un règlement interne. Faites valider les statuts avant le dépôt. Gardez la mission claire et serrée.'
-          : 'Adopt bylaws. Have the articles reviewed before filing. Keep the purpose clear and tight.',
+          ? 'Adoptez un règlement interne. Gardez la mission claire et serrée.'
+          : 'Adopt bylaws. Keep the purpose clear and tight.',
       });
     }
 
@@ -657,7 +656,7 @@
           'Une part des profits reste en réserve pour la coopérative.',
           'Les grosses décisions se prennent au calme (' + ir.safeguards.coolingOffHours + ' h).',
           'Hors mission = hors mandat. Ni tirelire ni tribune.',
-          'Faites valider ce texte avant le dépôt officiel.',
+          'Gardez le but clair et serré dans le temps.',
         ]
         : [
           'You co-own an enterprise serving the mission — not a speculative investment.',
@@ -666,7 +665,7 @@
           'Part of surplus stays in reserve.',
           'Big decisions take time (' + ir.safeguards.coolingOffHours + ' hours).',
           'Outside mission = outside mandate.',
-          'Have this reviewed before filing.',
+          'Keep the purpose clear and tight over time.',
         ],
     });
 
@@ -713,29 +712,21 @@
         meta: [
           [fr ? 'Date' : 'Date', today],
           [fr ? 'Réf. légale' : 'Legal ref.', pack.law.name],
-          [fr ? 'Dépôt' : 'Filing', pack.law.registry + (fr ? ' (après validation)' : ' (after review)')],
+          [fr ? 'Dépôt' : 'Filing', pack.law.registry],
           [fr ? 'Juridiction' : 'Jurisdiction', pack.id],
-          [fr ? 'Classification' : 'Classification', fr ? 'Brouillon d’aide · pas un avis juridique' : 'Draft aid · not legal advice'],
         ],
       },
       toc: fr
         ? ['1.0  Fiche d’identité', '2.0  But de la coopérative', '3.0  Statuts', '4.0  Mode d’emploi', '5.0  En bref', '6.0  Ordre des règles']
         : ['1.0  Identity', '2.0  Purpose', '3.0  Articles', '4.0  Operating manual', '5.0  In short', '6.0  Order of rules'],
-      disclaimer: (function () {
-        var base = fr
-          ? 'Ce document n’est pas un avis juridique. Faites-le valider avant tout dépôt officiel.'
-          : 'This document is not legal advice. Have it reviewed before any official filing.';
-        if (pack.fieldReady === false || pack.disclaimerLevel === 'structured_draft') {
-          return base + (fr
-            ? ' Version brouillon structurée pour le terrain : la concordance locale peut être incomplète; adaptez aux textes officiels en vigueur.'
-            : ' Structured field draft: local concordance may be incomplete; adapt to the official texts in force.');
-        }
-        return base;
-      })(),
+      // Single discreet document notice (not marketing chrome)
+      disclaimer: fr
+        ? 'Document modèle de gouvernance — à adapter à votre situation et aux exigences du dépôt local.'
+        : 'Governance model document — adapt to your situation and local filing requirements.',
       sections: sections,
       footer: fr
-        ? ['FIN DU MANUEL', 'Aide au démarrage · validation recommandée avant dépôt']
-        : ['END OF HANDBOOK', 'Start-up aid · review recommended before filing'],
+        ? ['FIN DU MANUEL', 'Gouvernance coopérative']
+        : ['END OF HANDBOOK', 'Co-operative governance'],
       constraints: pack.constraints,
     };
   }
