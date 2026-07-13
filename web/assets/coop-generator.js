@@ -1396,24 +1396,9 @@
     if (titleEl) {
       titleEl.textContent = (meta.name || jurKey) + ' · Governance handbook | COOP-OS';
     }
-    // Draft banner
-    let banner = document.getElementById('jur-status-banner');
-    if (!banner) {
-      banner = document.createElement('div');
-      banner.id = 'jur-status-banner';
-      banner.className = 'jur-status-banner';
-      const main = document.querySelector('.app-main') || document.querySelector('main');
-      if (main) main.insertBefore(banner, main.firstChild);
-    }
-    if (meta.fieldReady) {
-      banner.hidden = true;
-      banner.textContent = '';
-    } else {
-      banner.hidden = false;
-      banner.textContent = lang === 'fr'
-        ? 'Brouillon terrain — concordance locale à valider avant dépôt. Loi de référence : ' + (meta.law || '—')
-        : 'Field draft — validate local concordance before filing. Reference law: ' + (meta.law || '—');
-    }
+    // No marketing disclaimer banner — notice stays discreet in generated ODT only
+    const oldBanner = document.getElementById('jur-status-banner');
+    if (oldBanner) oldBanner.remove();
 
     wrapWizardShell();
     fillScianSelect('secteur-scian', lang);
@@ -1479,8 +1464,8 @@
       try {
         await downloadHandbook(data, doc);
         const msg = lang === 'fr'
-          ? 'C’est fait. Le manuel est dans votre dossier Téléchargements. Faites-le lire par quelqu’un qui connaît le droit des coops avant le dépôt officiel.'
-          : 'Done. The handbook is in your Downloads folder. Have co-op law expertise review it before filing.';
+          ? 'C’est fait. Le manuel est dans votre dossier Téléchargements.'
+          : 'Done. The handbook is in your Downloads folder.';
         if (global.CoopUI) CoopUI.toast(msg, 'success', 7000);
         else alert(msg);
       } catch (err) {
