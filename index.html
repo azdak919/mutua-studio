@@ -115,6 +115,36 @@
       color: var(--muted);
       line-height: 1.4;
     }
+    .jur-grid--compact {
+      grid-template-columns: 1fr 1fr;
+    }
+    @media (min-width: 720px) {
+      .jur-grid--compact { grid-template-columns: 1fr 1fr 1fr; }
+    }
+    @media (min-width: 1000px) {
+      .jur-grid--compact { grid-template-columns: 1fr 1fr 1fr 1fr; }
+    }
+    .jur-card--static {
+      cursor: default;
+      box-shadow: none;
+    }
+    .jur-card--static:hover {
+      transform: none;
+      box-shadow: none;
+      border-color: var(--border);
+    }
+    .jur-card--static .jur-card__code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .jur-card--static .jur-card__name {
+      font-weight: 600;
+      font-size: var(--text-sm);
+      display: block;
+      margin-top: 4px;
+    }
     .hub-roadmap {
       margin-top: var(--s-8);
       display: grid;
@@ -201,12 +231,12 @@
       </p>
     </header>
 
-    <p class="hub-section-label">Select a jurisdiction</p>
+    <p class="hub-section-label">Handbook ready (live)</p>
     <div class="jur-grid" role="list">
       <a class="jur-card" href="web/generate-coop-charter.html" role="listitem">
         <div class="jur-card__top">
           <span class="jur-card__code notranslate" translate="no">CA-QC</span>
-          <span class="jur-card__region">Canada</span>
+          <span class="jur-card__region">Canada · province</span>
         </div>
         <span class="jur-card__name">Québec</span>
         <span class="jur-card__law">Loi sur les coopératives (C-67.2)</span>
@@ -214,7 +244,7 @@
       <a class="jur-card" href="web/generate-coop-charter-on.html" role="listitem">
         <div class="jur-card__top">
           <span class="jur-card__code notranslate" translate="no">CA-ON</span>
-          <span class="jur-card__region">Canada</span>
+          <span class="jur-card__region">Canada · province</span>
         </div>
         <span class="jur-card__name">Ontario</span>
         <span class="jur-card__law">Co-operative Corporations Act</span>
@@ -222,7 +252,7 @@
       <a class="jur-card" href="web/generate-coop-charter-mb.html" role="listitem">
         <div class="jur-card__top">
           <span class="jur-card__code notranslate" translate="no">CA-MB</span>
-          <span class="jur-card__region">Canada</span>
+          <span class="jur-card__region">Canada · province</span>
         </div>
         <span class="jur-card__name">Manitoba</span>
         <span class="jur-card__law">The Cooperatives Act</span>
@@ -230,11 +260,42 @@
       <a class="jur-card" href="web/generate-coop-charter-bc.html" role="listitem">
         <div class="jur-card__top">
           <span class="jur-card__code notranslate" translate="no">CA-BC</span>
-          <span class="jur-card__region">Canada</span>
+          <span class="jur-card__region">Canada · province</span>
         </div>
         <span class="jur-card__name">British Columbia</span>
         <span class="jur-card__law">Cooperative Association Act</span>
       </a>
+    </div>
+
+    <p class="hub-section-label" style="margin-top: var(--s-8)">G20 map — national vs subnational</p>
+    <p class="hub-lead" style="margin-bottom: var(--s-4); font-size: var(--text-sm); max-width: 40rem">
+      Like Canada, several G20 members regulate co-ops at the <strong>state / province / sector</strong> level,
+      not only nationwide. Full catalogue:
+      <a href="03_JURISDICTIONS/G20_REGISTRY.md">G20_REGISTRY.md</a>
+      (machine: <span class="notranslate" translate="no">G20_REGISTRY.json</span>).
+      Scaffolds exist for bots; handbooks go live after local concordance is filled.
+    </p>
+    <div class="jur-grid jur-grid--compact" role="list">
+      <div class="jur-card jur-card--static" role="listitem"><span class="jur-card__code">AR</span><span class="jur-card__name">Argentina</span><span class="jur-card__law">National · scaffold</span></div>
+      <div class="jur-card jur-card--static" role="listitem"><span class="jur-card__code">AU/*</span><span class="jur-card__name">Australia</span><span class="jur-card__law">States &amp; territories · scaffold</span></div>
+      <div class="jur-card jur-card--static" role="listitem"><span class="jur-card__code">BR</span><span class="jur-card__name">Brazil</span><span class="jur-card__law">National · scaffold</span></div>
+      <div class="jur-card jur-card--static" role="listitem"><span class="jur-card__code">CN</span><span class="jur-card__name">China</span><span class="jur-card__law">National · scaffold</span></div>
+      <div class="jur-card jur-card--static" role="listitem"><span class="jur-card__code">FR</span><span class="jur-card__name">France</span><span class="jur-card__law">National · scaffold</span></div>
+      <div class="jur-card jur-card--static" role="listitem"><span class="jur-card__code">DE</span><span class="jur-card__name">Germany</span><span class="jur-card__law">National GenG · scaffold</span></div>
+      <div class="jur-card jur-card--static" role="listitem"><span class="jur-card__code">IN/*</span><span class="jur-card__name">India</span><span class="jur-card__law">Federal + states · scaffold</span></div>
+      <div class="jur-card jur-card--static" role="listitem"><span class="jur-card__code">ID</span><span class="jur-card__name">Indonesia</span><span class="jur-card__law">National · scaffold</span></div>
+      <div class="jur-card jur-card--static" role="listitem"><span class="jur-card__code">IT</span><span class="jur-card__name">Italy</span><span class="jur-card__law">National · scaffold</span></div>
+      <div class="jur-card jur-card--static" role="listitem"><span class="jur-card__code">JP</span><span class="jur-card__name">Japan</span><span class="jur-card__law">Sectoral national · scaffold</span></div>
+      <div class="jur-card jur-card--static" role="listitem"><span class="jur-card__code">KR</span><span class="jur-card__name">Korea</span><span class="jur-card__law">National · scaffold</span></div>
+      <div class="jur-card jur-card--static" role="listitem"><span class="jur-card__code">MX</span><span class="jur-card__name">Mexico</span><span class="jur-card__law">National · scaffold</span></div>
+      <div class="jur-card jur-card--static" role="listitem"><span class="jur-card__code">RU</span><span class="jur-card__name">Russia</span><span class="jur-card__law">National · scaffold</span></div>
+      <div class="jur-card jur-card--static" role="listitem"><span class="jur-card__code">SA</span><span class="jur-card__name">Saudi Arabia</span><span class="jur-card__law">National · scaffold</span></div>
+      <div class="jur-card jur-card--static" role="listitem"><span class="jur-card__code">ZA</span><span class="jur-card__name">South Africa</span><span class="jur-card__law">National · scaffold</span></div>
+      <div class="jur-card jur-card--static" role="listitem"><span class="jur-card__code">TR</span><span class="jur-card__name">Türkiye</span><span class="jur-card__law">National · scaffold</span></div>
+      <div class="jur-card jur-card--static" role="listitem"><span class="jur-card__code">GB/*</span><span class="jur-card__name">United Kingdom</span><span class="jur-card__law">UK + nations · scaffold</span></div>
+      <div class="jur-card jur-card--static" role="listitem"><span class="jur-card__code">US/*</span><span class="jur-card__name">United States</span><span class="jur-card__law">States · scaffold</span></div>
+      <div class="jur-card jur-card--static" role="listitem"><span class="jur-card__code">EU/SCE</span><span class="jur-card__name">European Union</span><span class="jur-card__law">Optional SCE · scaffold</span></div>
+      <div class="jur-card jur-card--static" role="listitem"><span class="jur-card__code">AU</span><span class="jur-card__name">African Union</span><span class="jur-card__law">Coordination only · planned</span></div>
     </div>
 
     <div class="hub-roadmap">
@@ -246,24 +307,25 @@
         </p>
       </div>
       <div class="hub-panel">
-        <h2>Roadmap</h2>
+        <h2>G20 rollout</h2>
         <p>
-          Additional jurisdictions (G20 and beyond) use the same core model with a local legal pack.
-          No change to universal principles when a new region is added.
+          Scaffolds + bot configs are in place for G20 co-op law leaves.
+          Handbooks go <strong>live</strong> only after local concordance is written —
+          never by copying another country’s statute.
         </p>
       </div>
       <div class="hub-panel">
         <h2>Languages</h2>
         <p>
-          The interface can be displayed in many languages, including
-          <strong>Indigenous languages</strong> used by peoples in several countries
-          (for example Inuktitut, Māori, Quechua, Guaraní).
-          Machine translation is for reading help only — not a legal filing language.
+          Interface languages include world languages and
+          <strong>Indigenous languages</strong> (several countries).
+          Machine translation is reading help only — not a legal filing language.
         </p>
       </div>
     </div>
 
     <nav class="hub-foot" aria-label="Secondary">
+      <a href="03_JURISDICTIONS/G20_REGISTRY.md">G20 jurisdiction map</a>
       <a href="web/coop-os-viewer.html">Framework documents</a>
       <a href="README.md">About the project</a>
     </nav>
