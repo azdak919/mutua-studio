@@ -1751,3 +1751,213 @@ body.coop-os-app {
   background: var(--bg);
   color: var(--ink);
 }
+
+/* ─── Compact / wizard mode (less chrome, no scroll marathon) ─── */
+.wizard-mode .app-main {
+  padding: var(--s-4) var(--s-4) calc(var(--s-4) + 72px);
+  max-width: 40rem;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.wizard-mode .generator-layout {
+  display: block;
+}
+
+.wizard-mode .step-rail {
+  display: none !important;
+}
+
+.wizard-mode .hero,
+.wizard-mode .chip-row,
+.wizard-mode .page-stack > .hero {
+  display: none !important;
+}
+
+.wizard-toolbar {
+  position: sticky;
+  top: var(--nav-h);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-3) 0 var(--s-3);
+  margin-bottom: var(--s-3);
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+
+.wizard-toolbar .progress-meta {
+  font-size: var(--text-xs);
+}
+
+.wizard-toolbar .progress-meta strong {
+  font-weight: 550;
+  color: var(--muted);
+  max-width: 70%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wizard-form .section-card,
+.wizard-form .wizard-step {
+  margin-top: 0 !important;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+}
+
+.wizard-form .section-head {
+  margin-bottom: var(--s-4);
+  padding-bottom: var(--s-3);
+}
+
+.wizard-form .section-head h3 {
+  font-size: var(--text-lg);
+}
+
+.wizard-form .help {
+  display: none;
+}
+
+.wizard-form .callout {
+  padding: var(--s-3);
+  font-size: var(--text-sm);
+}
+
+.wizard-form .callout p + p,
+.wizard-form .callout .help {
+  display: none;
+}
+
+.wizard-form .list-dense {
+  display: none;
+}
+
+.wizard-form .callout h4 {
+  margin: 0 0 var(--s-2);
+  font-size: var(--text-sm);
+}
+
+.wizard-form .form-grid {
+  gap: var(--s-4);
+}
+
+.wizard-form .stack-5 {
+  gap: var(--s-4);
+}
+
+.wizard-form .checkbox-card {
+  padding: var(--s-3);
+}
+
+.wizard-form .checkbox-card p {
+  font-size: var(--text-xs);
+}
+
+.wizard-form textarea.form-input,
+.wizard-form .textarea {
+  min-height: 72px;
+}
+
+.wizard-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding: 10px var(--s-4);
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -4px 16px rgba(28, 25, 22, 0.04);
+}
+
+.wizard-nav .btn { min-width: 7rem; }
+
+.wizard-mode .generator-sticky-actions {
+  position: static;
+  margin: var(--s-4) 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  backdrop-filter: none;
+  justify-content: stretch;
+  flex-direction: column;
+}
+
+.wizard-mode .generator-sticky-actions .btn {
+  width: 100%;
+}
+
+.wizard-mode .topnav__nav { display: none; }
+
+.wizard-mode .topnav .badge { display: none; }
+
+/* denser default section cards when not wizard */
+.compact-page .section-card {
+  padding: var(--s-4);
+}
+
+.compact-page .app-main {
+  padding-top: var(--s-4);
+}
+
+
+/* WIZARD HARD LOCK — one step only, never a scroll stack */
+.wizard-mode .wizard-step { display: none !important; }
+.wizard-mode .wizard-step.is-active-step { display: block !important; }
+.wizard-mode,
+.wizard-mode .app-shell {
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+.wizard-mode .app-main {
+  max-width: 28rem;
+  padding: var(--s-4) var(--s-4) 5.5rem;
+  margin: 0 auto;
+}
+.wizard-mode .wizard-toolbar {
+  position: sticky;
+  top: var(--nav-h);
+  margin: 0 0 var(--s-4);
+  padding: var(--s-2) 0 var(--s-3);
+}
+.wizard-mode .wizard-nav {
+  max-width: 28rem;
+  margin: 0 auto;
+  left: 0;
+  right: 0;
+  padding-left: max(var(--s-4), calc(50% - 14rem));
+  padding-right: max(var(--s-4), calc(50% - 14rem));
+  box-sizing: border-box;
+}
+.wizard-mode .section-head {
+  border-bottom: 0;
+  padding-bottom: 0;
+  margin-bottom: var(--s-4);
+}
+.wizard-mode .step-index { display: none; }
+.wizard-mode .section-head h3 {
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  font-weight: 600;
+}
+.wizard-mode .field-label { font-size: var(--text-sm); margin-bottom: 4px; display: block; }
+.wizard-mode .form-grid { gap: var(--s-3); }
+.wizard-mode .form-grid--2 { grid-template-columns: 1fr; }
+@media (min-width: 520px) {
+  .wizard-mode .form-grid--2 { grid-template-columns: 1fr 1fr; }
+}
+.wizard-mode .topnav {
+  border-bottom: 1px solid var(--border);
+}
+.wizard-mode .brand-text span { font-size: 11px; }
