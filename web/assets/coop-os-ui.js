@@ -107,7 +107,7 @@
     const progressText = document.getElementById('progress-text');
     const isFr = (document.documentElement.lang || 'fr').startsWith('fr');
 
-    // Hide sticky generate actions until last step; move them into wizard footer conceptually
+    // Hide sticky generate actions until last step
     const sticky = form.querySelector('.generator-sticky-actions');
 
     function titles() {
@@ -140,7 +140,9 @@
 
       const t = titles();
       if (labelEl) {
-        labelEl.textContent = (index + 1) + ' / ' + steps.length + ' · ' + t[index];
+        labelEl.textContent = isFr
+          ? ('Étape ' + (index + 1) + ' sur ' + steps.length + ' — ' + t[index])
+          : ('Step ' + (index + 1) + ' of ' + steps.length + ' — ' + t[index]);
       }
       if (progressBar) {
         const pct = Math.round(((index + 1) / steps.length) * 100);
@@ -153,11 +155,12 @@
       if (prevBtn) {
         prevBtn.disabled = index === 0;
         prevBtn.hidden = false;
+        prevBtn.textContent = isFr ? 'Retour' : 'Back';
       }
       if (nextBtn) {
         const last = index === steps.length - 1;
         nextBtn.hidden = last;
-        nextBtn.textContent = isFr ? 'Continuer' : 'Continue';
+        nextBtn.textContent = isFr ? 'Continuer →' : 'Continue →';
       }
       if (sticky) {
         sticky.style.display = index === steps.length - 1 ? 'flex' : 'none';

@@ -1,17 +1,18 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Statuts · Québec | COOP-OS</title>
-    <link rel="stylesheet" href="assets/coop-os-ui.css">
-    <script src="assets/coop-os-ui.js" defer></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manuel de coop · Québec | COOP-OS</title>
+  <link rel="stylesheet" href="assets/coop-os-ui.css">
+  <script src="assets/coop-os-ui.js" defer></script>
+  <script src="assets/translate.js" defer></script>
+  <script src="assets/coop-generator.js" defer></script>
 </head>
 <body class="coop-os-app wizard-mode">
 <div class="app-shell">
   <header class="topnav" role="banner">
-    <a class="topnav__brand" href="../index.html">
+    <a class="topnav__brand notranslate" translate="no" href="../index.html">
       <div class="brand-mark" aria-hidden="true">C</div>
       <div class="brand-text">
         <strong>COOP-OS</strong>
@@ -19,8 +20,18 @@
       </div>
     </a>
     <div class="topnav__actions">
-      <a class="btn btn--ghost btn--sm" href="../index.html">← Juridictions</a>
-      <button type="button" class="btn btn--ghost btn--icon" data-theme-toggle aria-label="Toggle theme">
+      <a class="btn btn--ghost btn--sm" href="../index.html">← Accueil</a>
+      <div class="translate-control notranslate" id="translate-control" translate="no">
+        <button type="button" id="translate-toggle" class="translate-toggle" aria-haspopup="listbox" aria-expanded="false" aria-controls="translate-menu" data-mode="original" title="Langue d’affichage / Display language">
+          <span class="translate-toggle__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7 1.62-4.33L19.12 17h-3.24z"/></svg>
+          </span>
+          <span id="translate-label" class="translate-toggle__label">Langue</span>
+          <svg class="translate-toggle__chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div id="translate-menu" class="translate-menu" role="listbox" aria-label="Langue" hidden></div>
+      </div>
+      <button type="button" class="btn btn--ghost btn--icon" data-theme-toggle aria-label="Thème">
         <span data-theme-icon>☾</span>
       </button>
     </div>
@@ -29,1016 +40,231 @@
   <main class="app-main">
     <div class="wizard-toolbar">
       <div class="progress-meta">
-        <strong id="wizard-step-label">1 / 7</strong>
-        <span id="progress-text">1 / 7</span>
+        <strong id="wizard-step-label">Étape 1 sur 4</strong>
+        <span id="progress-text">1 / 4</span>
       </div>
       <div class="progress-track">
-        <div id="progress-bar" class="survey-progress" style="--progress: 14%"></div>
+        <div id="progress-bar" class="survey-progress" style="--progress: 25%"></div>
       </div>
     </div>
 
-<form id="survey-form" onsubmit="event.preventDefault(); generateCharter();">
-            <!-- Section 1: Identification -->
-            <div id="s1" class="section section-card wizard-step is-active-step">
-                <div class="section-head"><div class="step-index">1</div><h3>Identification</h3></div>
-
-                <div class="form-grid form-grid--2">
+    <form id="survey-form">
+      <div id="s1" class="section section-card wizard-step is-active-step">
+        <div class="section-head"><h3>Votre projet</h3></div>
+        <p class="text-sm text-muted" style="margin:0 0 var(--s-4)">Remplissez ce que vous savez. En bas à droite : <strong>Continuer</strong>.</p>
+        <div class="form-grid form-grid--2">
+          <div>
+            <label class="field-label">Type de coop *</label>
+            <select id="coop-type" required class="form-input select">
+              <option value="">— Choisissez —</option>
+              <option value="travailleurs">Travailleurs (on travaille dans la coop)</option>
+              <option value="consommateurs">Consommateurs (on utilise les biens ou services)</option>
+              <option value="solidarite">Solidarité (plusieurs sortes de membres)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">Nom de la coop *</label>
+            <input type="text" id="coop-name" required class="form-input input" placeholder="Ex. Ferme des Quatre Vents">
+          </div>
+          <div>
+            <label class="field-label">Ville du siège *</label>
+            <div class="field-row">
+              <input type="text" id="siege-ville" required class="form-input input" placeholder="Ex. Rimouski, Saint-Hyacinthe…">
+              <button type="button" onclick="lookupCity()" class="btn btn--secondary btn--sm shrink-0" title="Corrige le nom de la ville si besoin">Corriger</button>
+            </div>
+          </div>
+          
                     <div>
-                        <label class="field-label">Type *</label>
-                        <select id="coop-type" required class="form-input select">
-                            <option value="solidarite">Coopérative de solidarité</option>
-                            <option value="travailleurs">Coopérative de travailleurs</option>
-                            <option value="consommateurs">Coopérative de consommateurs</option>
+                        <label class="field-label">Région *</label>
+                        <select id="region-admin" required class="form-input select">
+                        <option value="">— Votre région —</option>
+                        <option value="01">01 · Bas-Saint-Laurent</option>
+                        <option value="02">02 · Saguenay–Lac-Saint-Jean</option>
+                        <option value="03">03 · Capitale-Nationale</option>
+                        <option value="04">04 · Mauricie</option>
+                        <option value="05">05 · Estrie</option>
+                        <option value="06">06 · Montréal</option>
+                        <option value="07">07 · Outaouais</option>
+                        <option value="08">08 · Abitibi-Témiscamingue</option>
+                        <option value="09">09 · Côte-Nord</option>
+                        <option value="10">10 · Nord-du-Québec</option>
+                        <option value="11">11 · Gaspésie–Îles-de-la-Madeleine</option>
+                        <option value="12">12 · Chaudière-Appalaches</option>
+                        <option value="13">13 · Laval</option>
+                        <option value="14">14 · Lanaudière</option>
+                        <option value="15">15 · Laurentides</option>
+                        <option value="16">16 · Montérégie</option>
+                        <option value="17">17 · Centre-du-Québec</option>
                         </select>
                     </div>
-                    <div>
-                        <label class="field-label">Nom *</label>
-                        <input type="text" id="coop-name" required class="form-input input" placeholder="Nom de la coop">
-                    </div>
-                    <div>
-                        <label class="field-label">Ville *</label>
-                        <div class="field-row">
-                            <input type="text" id="siege-ville" required class="form-input input" placeholder="Ville">
-                            <button type="button" onclick="lookupCity()" class="btn btn--secondary btn--sm shrink-0">Chercher</button>
-                        </div>
-                    </div>
-                    <div>
-                        <label class="field-label">Territoire *</label>
-                        <input type="text" id="territoire" required class="form-input input" placeholder="Ex: Montréal et environs">
-                    </div>
-                    <div>
-                        <label class="field-label">Activité *</label>
-                        <input type="text" id="domaine" required class="form-input input" placeholder="Ex: agriculture urbaine">
-                    </div>
-                </div>
-            </div>
-
-            <!-- Section 2: Mission & Objet -->
-            <div id="s2" class="section section-card wizard-step">
-                <div class="section-head"><div class="step-index">2</div><h3>Mission</h3></div>
-
-                <div class="stack-5">
-                    <div>
-                        <label class="field-label">Mission *</label>
-                        <select id="mission-template" class="form-input select mb-2">
-                            <option value="">-- Choisir --</option>
-                            <option value="solidarity_basic">Biens/services + objectif social</option>
-                            <option value="worker_employment">Emplois pour membres travailleurs</option>
-                            <option value="community_access_qc">Services essentiels à la communauté</option>
-                            <option value="custom">Personnalisée…</option>
-                        </select>
-                        <textarea id="mission" rows="2" class="form-input textarea hidden" placeholder="Objet de la coopérative"></textarea>
-                    </div>
-
-                    <div>
-                        <label class="field-label">Vision (optionnel)</label>
-                        <textarea id="vision" rows="2" class="form-input textarea" placeholder="…"></textarea>
-                    </div>
-
-                    <div>
-                        <label class="field-label">Services *</label>
-                        <select id="services-template" class="form-input select mb-2">
-                            <option value="">-- Choisir --</option>
-                            <option value="Agriculture urbaine, transformation alimentaire et distribution locale">Agriculture urbaine, transformation alimentaire et distribution locale</option>
-                            <option value="Logement abordable et gestion immobilière collective">Logement abordable et gestion immobilière collective</option>
-                            <option value="Services de garde d'enfants et petite enfance">Services de garde d'enfants et petite enfance</option>
-                            <option value="Énergie renouvelable et efficacité énergétique">Énergie renouvelable et efficacité énergétique</option>
-                            <option value="custom">Autre (précisez ci-dessous)</option>
-                        </select>
-                        <input type="text" id="services" class="form-input input" placeholder="Précisez ici si vous avez choisi 'Autre'">
-                    </div>
-                </div>
-            </div>
-
-            <!-- Section 3: Membres -->
-            <div id="s3" class="section section-card wizard-step">
-                <div class="section-head"><div class="step-index">3</div><h3>Membres</h3></div>
-
-                
-
-                <div class="stack-3">
-                    <div class="checkbox-card">
-                        <input type="checkbox" id="membres-utilisateurs" checked class="mt-1">
-                        <div class="flex-1">
-                            <label for="membres-utilisateurs" class="fw-600" style="cursor:pointer">Membres utilisateurs</label>
-                        </div>
-                    </div>
-
-                    <div class="checkbox-card">
-                        <input type="checkbox" id="membres-travailleurs" checked class="mt-1">
-                        <div class="flex-1">
-                            <label for="membres-travailleurs" class="fw-600" style="cursor:pointer">Membres travailleurs</label>
-                        </div>
-                    </div>
-
-                    <div class="checkbox-card">
-                        <input type="checkbox" id="membres-soutien" checked class="mt-1">
-                        <div class="flex-1">
-                            <label for="membres-soutien" class="fw-600" style="cursor:pointer">Membres de soutien</label>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="form-grid form-grid--2 mt-6">
-                    <div>
-                        <label class="field-label">Parts min.</label>
-                        <input type="number" id="parts-sociales" value="1" min="1" class="form-input input">
-                    </div>
-                    <div>
-                        <label class="field-label">Essai travailleurs (mois)</label>
-                        <input type="number" id="essai-mois" value="6" class="form-input input">
-                    </div>
-                </div>
-            </div>
-
-            <!-- Section 4: Gouvernance & Acceptation COOP-OS (simplifié) -->
-            <div id="s4" class="section section-card wizard-step">
-                <div class="section-head"><div class="step-index">4</div><h3>Gouvernance</h3></div>
-
-                <div class="form-grid form-grid--2">
-                    <div>
-                        <label class="field-label">Administrateurs *</label>
-                        <select id="nb-admin" class="form-input select">
-                            <option value="3">3</option>
-                            <option value="5" selected>5 (recommandé)</option>
-                            <option value="7">7</option>
-                            <option value="9">9</option>
-                            <option value="custom">Autre (précisez)</option>
-                        </select>
-                        <input type="number" id="nb-admin-custom" min="3" class="form-input input mt-2 hidden" placeholder="Nombre personnalisé">
-                    </div>
-                    <div>
-                        <label class="field-label">Mandat (années) *</label>
-                        <select id="mandat-annees" class="form-input select">
-                            <option value="1">1 an</option>
-                            <option value="2">2 ans</option>
-                            <option value="3" selected>3 ans</option>
-                            <option value="custom">Autre (précisez)</option>
-                        </select>
-                        <input type="number" id="mandat-custom" min="1" max="3" class="form-input input mt-2 hidden" placeholder="Durée personnalisée">
-                    </div>
-                </div>
-
-                <label class="checkbox-card mt-4">
-                        <input type="checkbox" id="accept-coopos" checked class="mt-1">
-                        <div class="flex-1"><span class="fw-600">Annexes COOP-OS</span></div>
-                    </label>
-            </div>
-
-            <!-- Section 5: Langue & Conformité -->
-            <div id="s5" class="section section-card wizard-step">
-                <div class="section-head"><div class="step-index">5</div><h3>Langue</h3></div>
-
-                <div>
-                    <label class="field-label">Langue des documents *</label>
-                    <select id="langue" required class="form-input select">
-                        <option value="français">Français</option>
-                        <option value="bilingue">Bilingue (FR prioritaire)</option>
-                    </select>
-                </div>
-
-                <div class="mt-4">
-                    <label class="flex items-start gap-2 text-sm">
-                        <input type="checkbox" id="conformite-langue" checked class="mt-1">
-                        <span>Respecter la Charte de la langue française et les obligations applicables.</span>
-                    </label>
-                </div>
-            </div>
-
-            <!-- Section 5b: Finances de base & engagements (inspiré structures chartes réelles) -->
-            <div id="s6" class="section section-card wizard-step">
-                <div class="section-head"><div class="step-index">6</div><h3>Finances</h3></div>
-                <div class="form-grid form-grid--2">
-                    <div>
-                        <label class="field-label">Fin d’exercice</label>
-                        <input type="text" id="exercice-fin" value="31 décembre" class="form-input input" placeholder="31 décembre">
-                    </div>
-                    <div>
-                        <label class="field-label">Valeur d’une part ($)</label>
-                        <input type="text" id="valeur-part" value="10" class="form-input input" placeholder="10">
-                    </div>
-                </div>
-                <div class="mt-6">
-                    <label class="field-label">Engagements (optionnel)</label>
-                    <textarea id="engagements" rows="2" class="form-input textarea" placeholder="Optionnel / Optional"></textarea>
-                </div>
-            </div>
-
-            <!-- Section 6: Revue -->
-            <div id="s7" class="section section-card wizard-step">
-                <div class="section-head"><div class="step-index">7</div><h3>Générer</h3></div>
-                <p class="callout callout--warning" style="margin:0 0 var(--s-4)">Modèle automatique — faire valider par un juriste avant dépôt.</p>
-                <div class="generator-sticky-actions">
-                    <button type="button" onclick="previewDocument()" 
-                            class="btn btn--secondary">
-                        Aperçu
-                    </button>
-                    <button type="submit" 
-                            class="btn btn--primary btn--lg">
-                        <span>Télécharger .odt</span>
-                    </button>
-                </div>
-            </div>
-        </form>
-
-<div id="preview-modal" onclick="if (event.target.id === 'preview-modal') closePreview()" class="modal-backdrop hidden">
-            <div onclick="event.stopImmediatePropagation()" class="modal">
-                <div class="modal__head">
-                    <div>
-                        <h3 class="h4">Aperçu</h3>
-                        <p class="meta"></p>
-                    </div>
-                    <button onclick="closePreview()" class="btn btn--ghost btn--icon">&times;</button>
-                </div>
-                <div id="preview-content" class="modal__body doc-preview"></div>
-                <div class="modal__foot">
-                    <button onclick="closePreview()" class="btn btn--ghost">Fermer</button>
-                    <button onclick="generateCharter(); closePreview()" class="btn btn--primary">Télécharger .odt</button>
-                </div>
-            </div>
+          <div style="grid-column:1/-1">
+            <label class="field-label">Quel genre d’activité ? *</label>
+            <select id="secteur-scian" required class="form-input select">
+                        <option value="">— Choisissez le plus proche —</option>
+                        <option value="11|Agriculture, forêt, pêche">Agriculture, forêt, pêche</option>
+                        <option value="311|Aliments et boissons (fabrication)">Aliments et boissons (fabrication)</option>
+                        <option value="23|Construction">Construction</option>
+                        <option value="44|Commerce de détail">Commerce de détail</option>
+                        <option value="48|Transport et entreposage">Transport et entreposage</option>
+                        <option value="51|Information et culture">Information et culture</option>
+                        <option value="52|Finance et assurances">Finance et assurances</option>
+                        <option value="53|Immobilier">Immobilier</option>
+                        <option value="54|Services professionnels">Services professionnels</option>
+                        <option value="61|Enseignement">Enseignement</option>
+                        <option value="62|Santé et services sociaux">Santé et services sociaux</option>
+                        <option value="71|Arts, sports, loisirs">Arts, sports, loisirs</option>
+                        <option value="72|Hébergement et restauration">Hébergement et restauration</option>
+                        <option value="81|Autres services">Autres services</option>
+                        <option value="other|Autre / plusieurs secteurs">Autre / plusieurs secteurs</option>
+            </select>
+          </div>
+          <div style="grid-column:1/-1">
+            <label class="field-label">En une phrase : que faites-vous ? *</label>
+            <input type="text" id="domaine" required class="form-input input" placeholder="Ex. culture maraîchère et vente locale">
+          </div>
+          <div style="grid-column:1/-1">
+            <label class="field-label">Taille prévue</label>
+            <select id="taille-prevue" class="form-input select">
+                            <option value="startup">On démarre (1 à 4 personnes)</option>
+                            <option value="micro" selected>Petite équipe (5 à 19)</option>
+                            <option value="petite">En croissance (20 à 49)</option>
+                            <option value="moyenne">Bien établie (50 à 99)</option>
+                            <option value="grande">100 et plus</option>
+            </select>
+          </div>
         </div>
+      </div>
+
+      <div id="s2" class="section section-card wizard-step">
+        <div class="section-head"><h3>Les membres</h3></div>
+        <p class="text-sm text-muted" style="margin:0 0 var(--s-4)" id="membres-hint">Qui fait partie de la coop. Les cases se cochent selon le type.</p>
+        <div class="stack-3">
+          <label class="checkbox-card">
+            <input type="checkbox" id="membres-utilisateurs" class="mt-1">
+            <div class="flex-1"><span class="fw-600">Membres utilisateurs</span>
+            <p class="text-sm text-muted" style="margin:2px 0 0">Ils utilisent les biens ou services.</p></div>
+          </label>
+          <label class="checkbox-card">
+            <input type="checkbox" id="membres-travailleurs" class="mt-1" checked>
+            <div class="flex-1"><span class="fw-600">Membres travailleurs</span>
+            <p class="text-sm text-muted" style="margin:2px 0 0">Ils travaillent dans la coop.</p></div>
+          </label>
+          <label class="checkbox-card">
+            <input type="checkbox" id="membres-soutien" class="mt-1">
+            <div class="flex-1"><span class="fw-600">Membres de soutien</span>
+            <p class="text-sm text-muted" style="margin:2px 0 0">Ils appuient le projet (souvent sans ristourne).</p></div>
+          </label>
+        </div>
+        <div class="form-grid form-grid--2 mt-4">
+          <div>
+            <label class="field-label">Nombre de parts</label>
+            <input type="number" id="parts-sociales" value="1" min="1" class="form-input input">
+          </div>
+          <div>
+            <label class="field-label">Valeur d’une part ($)</label>
+            <input type="text" id="valeur-part" value="10" class="form-input input">
+          </div>
+          <div>
+            <label class="field-label">Essai (mois, travailleurs)</label>
+            <input type="number" id="essai-mois" value="6" min="0" class="form-input input">
+          </div>
+        </div>
+      </div>
+
+      <div id="s3" class="section section-card wizard-step">
+        <div class="section-head"><h3>Organisation</h3></div>
+        <div class="form-grid form-grid--2">
+          <div>
+            <label class="field-label">Administrateurs</label>
+            <select id="nb-admin" class="form-input select">
+              <option value="3">3</option>
+              <option value="5" selected>5</option>
+              <option value="7">7</option>
+              <option value="9">9</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">Durée du mandat</label>
+            <select id="mandat-annees" class="form-input select">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3" selected>3</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">Fin d’année financière</label>
+            <select id="exercice-fin" class="form-input select">
+                            <option value="31 décembre" selected>31 décembre</option>
+                            <option value="31 mars">31 mars</option>
+                            <option value="30 juin">30 juin</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">Langue des documents</label>
+            <select id="langue" required class="form-input select">
+                            <option value="français" selected>Français</option>
+                            <option value="bilingue">Bilingue (français d’abord)</option>
+            </select>
+          </div>
+        </div>
+        <label class="checkbox-card mt-4">
+          <input type="checkbox" id="accept-coopos" checked class="mt-1">
+          <div class="flex-1"><span class="fw-600">Inclure le mode d’emploi (recommandé)</span>
+          <p class="text-sm text-muted" style="margin:2px 0 0">Des règles simples pour le quotidien — pas de jargon.</p></div>
+        </label>
+        
+                <label class="checkbox-card mt-2">
+                    <input type="checkbox" id="conformite-langue" checked class="mt-1">
+                    <div class="flex-1"><span class="fw-600">Respecter les règles linguistiques qui s’appliquent</span></div>
+                </label>
+        <label class="checkbox-card mt-2">
+          <input type="checkbox" id="analytics-optin" checked class="mt-1">
+          <div class="flex-1"><span class="fw-600">Noter anonymement mon type de projet sur cet appareil</span>
+          <p class="text-sm text-muted" style="margin:2px 0 0">Sans le nom de la coop. Rien n’est envoyé sur Internet.</p></div>
+        </label>
+      </div>
+
+      <div id="s4" class="section section-card wizard-step">
+        <div class="section-head"><h3>C’est presque fini</h3></div>
+        <p class="text-sm text-muted" style="margin:0 0 var(--s-4)">
+          Vous pouvez <strong>voir un aperçu</strong>, puis <strong>télécharger le manuel</strong>.
+          Le fichier arrive dans votre dossier <strong>Téléchargements</strong> (comme une photo ou un PDF).
+        </p>
+        <p class="callout callout--warning" style="margin:0 0 var(--s-4)">
+          C’est un modèle d’aide. Avant de déposer quoi que ce soit au gouvernement,
+          faites-le lire par quelqu’un qui connaît le droit des coopératives.
+        </p>
+        <div class="generator-sticky-actions">
+          <button type="button" onclick="previewDocument()" class="btn btn--secondary">Voir un aperçu</button>
+          <button type="submit" class="btn btn--primary btn--lg">Télécharger le manuel</button>
+        </div>
+      </div>
+    </form>
+
+    <div id="preview-modal" class="modal-backdrop hidden" hidden onclick="if(event.target===this)closePreview()">
+      <div class="modal" onclick="event.stopPropagation()">
+        <div class="modal__head">
+          <h3 class="h4">Aperçu du manuel</h3>
+          <button type="button" class="btn btn--ghost btn--icon" onclick="closePreview()" aria-label="Fermer">×</button>
+        </div>
+        <div id="preview-content" class="modal__body doc-preview"></div>
+        <div class="modal__foot">
+          <button type="button" class="btn btn--ghost" onclick="closePreview()">Fermer</button>
+          <button type="button" class="btn btn--primary" onclick="generateCharter();closePreview()">Télécharger</button>
+        </div>
+      </div>
+    </div>
   </main>
 
-  <div class="wizard-nav" role="navigation" aria-label="Steps">
+  <div class="wizard-nav">
     <button type="button" class="btn btn--ghost" id="wizard-prev">Retour</button>
-    <button type="button" class="btn btn--primary" id="wizard-next">Continuer</button>
+    <button type="button" class="btn btn--primary" id="wizard-next">Continuer →</button>
   </div>
 </div>
-
 <script>
-        // Tailwind script
-        function initTailwind() {
-            const style = document.createElement('style');
-            style.innerHTML = `
-                .form-input { font-size: 0.95rem; }
-            `;
-            document.head.appendChild(style);
-        }
-
-        // Progress bar
-        function updateProgress() {
-            const form = document.getElementById('survey-form');
-            const inputs = form.querySelectorAll('input[required], select[required], textarea[required]');
-            let filled = 0;
-            inputs.forEach(input => {
-                if (input.type === 'checkbox') {
-                    // For required checkboxes we can count if checked, but here we use general fields
-                    if (input.checked) filled++;
-                } else if (input.value && input.value.trim() !== '') {
-                    filled++;
-                }
-            });
-
-            const total = inputs.length;
-            const percent = Math.round((filled / total) * 100);
-            
-            // progress owned by wizard steps
-            void percent; void filled; void total;
-        }
-
-        // Attach listeners for progress
-        function attachProgressListeners() {
-            const form = document.getElementById('survey-form');
-            form.addEventListener('input', updateProgress);
-            form.addEventListener('change', updateProgress);
-            
-            // Initial
-            setTimeout(updateProgress, 300);
-        }
-
-        function setupFriendlyFormControls() {
-            // Mission template select → show/hide custom textarea
-            const missionSel = document.getElementById('mission-template');
-            const missionCustom = document.getElementById('mission');
-            if (missionSel && missionCustom) {
-                missionSel.addEventListener('change', () => {
-                    if (missionSel.value === 'custom') {
-                        missionCustom.classList.remove('hidden');
-                        missionCustom.required = true;
-                    } else {
-                        missionCustom.classList.add('hidden');
-                        missionCustom.required = false;
-                    }
-                });
-            }
-
-            // Services template
-            const servicesSel = document.getElementById('services-template');
-            const servicesInput = document.getElementById('services');
-            if (servicesSel && servicesInput) {
-                servicesSel.addEventListener('change', () => {
-                    if (servicesSel.value === 'custom') {
-                        servicesInput.placeholder = 'Décrivez les biens et services offerts...';
-                    } else {
-                        servicesInput.placeholder = servicesSel.value || 'Précisez ici si vous avez choisi Autre';
-                    }
-                });
-            }
-
-            // Board size custom
-            const boardSel = document.getElementById('nb-admin');
-            const boardCustom = document.getElementById('nb-admin-custom');
-            if (boardSel && boardCustom) {
-                boardSel.addEventListener('change', () => {
-                    boardCustom.classList.toggle('hidden', boardSel.value !== 'custom');
-                    boardCustom.required = (boardSel.value === 'custom');
-                });
-            }
-
-            // Term custom
-            const termSel = document.getElementById('mandat-annees');
-            const termCustom = document.getElementById('mandat-custom');
-            if (termSel && termCustom) {
-                termSel.addEventListener('change', () => {
-                    termCustom.classList.toggle('hidden', termSel.value !== 'custom');
-                    termCustom.required = (termSel.value === 'custom');
-                });
-            }
-        }
-
-        // Load jurisdiction-specific form options from JSON to make selects dynamic (step toward fully config-driven single generator)
-        async function loadAndApplyFormOptions() {
-            try {
-                // For QC generator, load local options
-                const res = await fetch('REF/form_options.json');  // relative when served from QC? Adjust in practice; for now the structure supports per-jur loading
-                if (!res.ok) return;
-                const opts = await res.json();
-
-                // Example: populate mission templates if present
-                const missionSel = document.getElementById('mission-template');
-                if (missionSel && opts.object_templates) {
-                    // Keep the first "choose" option, then add from JSON
-                    missionSel.innerHTML = '<option value="">-- Choisissez une formulation courante --</option>';
-                    opts.object_templates.forEach(t => {
-                        const o = document.createElement('option');
-                        o.value = t.id;
-                        o.textContent = t.label;
-                        missionSel.appendChild(o);
-                    });
-                    const customOpt = document.createElement('option');
-                    customOpt.value = 'custom';
-                    customOpt.textContent = 'Personnalisée…';
-                    missionSel.appendChild(customOpt);
-                }
-
-                // Similar for common_activities into services
-                const servicesSel = document.getElementById('services-template');
-                if (servicesSel && opts.common_activities) {
-                    servicesSel.innerHTML = '<option value="">-- Choisir --</option>';
-                    opts.common_activities.forEach(act => {
-                        const o = document.createElement('option');
-                        o.value = act;
-                        o.textContent = act;
-                        servicesSel.appendChild(o);
-                    });
-                    const c = document.createElement('option');
-                    c.value = 'custom';
-                    c.textContent = 'Autre (précisez)';
-                    servicesSel.appendChild(c);
-                }
-
-                console.log('%c[COOP-OS] form_options.json loaded and applied for guided selects.', 'color:#8b6f4e');
-            } catch (e) {
-                // Silent fallback to the static options already in HTML (still very usable)
-            }
-        }
-
-        // Simple city lookup using free OpenStreetMap Nominatim (client-side, for Quebec accuracy)
-        // Helps user get proper municipalité name for siège social without guessing spelling.
-        async function lookupCity() {
-            const cityInput = document.getElementById('siege-ville');
-            let q = cityInput.value.trim();
-            if (!q) {
-                q = prompt('Entrez le nom d\'une ville ou municipalité au Québec :');
-                if (!q) return;
-                cityInput.value = q;
-            }
-            try {
-                const url = `https://nominatim.openstreetmap.org/search?format=json&countrycodes=ca&limit=5&q=${encodeURIComponent(q + ', Québec')}`;
-                const res = await fetch(url, { headers: { 'User-Agent': 'COOP-OS-Generator/1.0 (charter tool)' } });
-                const results = await res.json();
-                if (results && results.length > 0) {
-                    // Prefer any result mentioning Québec
-                    const best = results.find(r => (r.display_name || '').toLowerCase().includes('québec')) || results[0];
-                    const name = best.name || (best.display_name || '').split(',')[0];
-                    cityInput.value = name.trim();
-                    // Helpful: pre-suggest territory if empty
-                    const terr = document.getElementById('territoire');
-                    if (terr && !terr.value.trim()) {
-                        terr.value = `Région de ${name}`;
-                    }
-                } else {
-                    if(window.CoopUI) CoopUI.toast('Aucun résultat trouvé. Corrigez le nom de la ville manuellement.', 'warning'); else alert('Aucun résultat trouvé. Corrigez le nom de la ville manuellement.');
-                }
-            } catch (err) {
-                console.warn('OSM lookup failed (possible network/CORS):', err);
-                alert('Recherche temporairement indisponible. Veuillez entrer le nom de la ville manuellement (ex: Québec, Montréal).');
-            }
-        }
-
-        // Collect survey data
-        function collectData() {
-            return {
-                coopName: document.getElementById('coop-name').value.trim() || '[NOM DE LA COOPÉRATIVE]',
-                coopType: document.getElementById('coop-type').value || 'solidarite',
-                siege: (document.getElementById('siege-ville').value.trim() || '[Ville]') + ', Québec',
-                territoire: document.getElementById('territoire').value.trim() || '[Territoire]',
-                domaine: document.getElementById('domaine').value.trim() || '[DOMAINE D\'ACTIVITÉ]',
-                mission: getMissionValue(),
-                vision: document.getElementById('vision').value.trim() || '',
-                services: getServicesValue(),
-                acceptCoopOS: document.getElementById('accept-coopos').checked,
-                membresUtilisateurs: document.getElementById('membres-utilisateurs').checked,
-                membresTravailleurs: document.getElementById('membres-travailleurs').checked,
-                membresSoutien: document.getElementById('membres-soutien').checked,
-                partsSociales: document.getElementById('parts-sociales').value || '1',
-                essaiMois: document.getElementById('essai-mois').value || '',
-                nbAdmin: getBoardSizeValue(),
-                mandatAnnees: getTermValue(),
-                langue: document.getElementById('langue').value,
-                conformiteLangue: document.getElementById('conformite-langue').checked,
-                exerciceFin: document.getElementById('exercice-fin').value.trim() || '31 décembre',
-                valeurPart: document.getElementById('valeur-part').value.trim() || '10',
-                engagements: document.getElementById('engagements').value.trim() || '',
-            };
-        }
-
-        // Helpers for the new user-friendly selects (makes the form much easier for beginners)
-        function getMissionValue() {
-            const template = document.getElementById('mission-template');
-            const custom = document.getElementById('mission');
-            if (!template) return custom ? custom.value.trim() : '';
-            if (template.value === 'custom' || template.value === '') {
-                return custom ? custom.value.trim() : '';
-            }
-            // Return a good default text for the chosen template (Quebec-friendly)
-            if (template.value === 'solidarity_basic') return "Exploiter une entreprise en vue de fournir du travail à ses membres travailleurs ainsi que des biens et des services de [NATURE DES SERVICES] à ses membres utilisateurs, dans le domaine de [DOMAINE D'ACTIVITÉ], tout en regroupant des personnes ou sociétés ayant un intérêt économique, social ou culturel dans l'atteinte du présent objet.";
-            if (template.value === 'worker_employment') return "Fournir du travail et des conditions de travail équitables à ses membres travailleurs tout en offrant des biens et services dans le domaine de [DOMAINE], conformément aux principes coopératifs et au cadre COOP-OS.";
-            if (template.value === 'community_access_qc') return "Améliorer l'accès à [SERVICE ESSENTIEL] pour ses membres et la communauté dans une perspective de justice sociale et de résilience locale, en exploitant une entreprise coopérative alignée sur le cadre COOP-OS.";
-            return custom ? custom.value.trim() : '';
-        }
-
-        function getServicesValue() {
-            const template = document.getElementById('services-template');
-            const custom = document.getElementById('services');
-            if (!template) return custom ? custom.value.trim() : '';
-            if (template.value === 'custom' || template.value === '') {
-                return custom ? custom.value.trim() : '';
-            }
-            return template.value;
-        }
-
-        function getBoardSizeValue() {
-            const sel = document.getElementById('nb-admin');
-            const custom = document.getElementById('nb-admin-custom');
-            if (!sel) return '5';
-            if (sel.value === 'custom' && custom) return custom.value || '5';
-            return sel.value;
-        }
-
-        function getTermValue() {
-            const sel = document.getElementById('mandat-annees');
-            const custom = document.getElementById('mandat-custom');
-            if (!sel) return '3';
-            if (sel.value === 'custom' && custom) return custom.value || '3';
-            return sel.value;
-        }
-
-        // Generate the document text (Markdown style for preview + ODT)
-        // IMPORTANT: The OUTPUT (this string) must be 100% French for Quebec use.
-        // English is only for tool code simplicity (variables, etc.).
-        // The content of the two core reference documents is fully INTEGRATED here as French text.
-        // No bare filenames or links to source files appear in the final user document.
-        // Output structured with TITRE / sections inspired by professional charters (definitions, vision, finances, social)
-        // while remaining fully aligned with the QC module sources + Loi C-67.2 for a coop.
-        function buildDocumentText(data) {
-            const today = new Date().toLocaleDateString('fr-CA');
-            
-            let membres = [];
-            if (data.membresUtilisateurs) membres.push('Membres utilisateurs');
-            if (data.membresTravailleurs) membres.push('Membres travailleurs');
-            if (data.membresSoutien) membres.push('Membres de soutien');
-
-            const membresText = membres.join(', ') || 'Membres utilisateurs et travailleurs';
-
-            // Dynamic type for title
-            let typeLabel = 'de solidarité';
-            if (data.coopType === 'travailleurs') typeLabel = 'de travailleurs';
-            if (data.coopType === 'consommateurs') typeLabel = 'de consommateurs';
-
-            const mandatLabel = `${data.mandatAnnees} an${parseInt(data.mandatAnnees || '1', 10) > 1 ? 's' : ''}`;
-            const essaiLabel = data.essaiMois ? `Une période d'essai de ${data.essaiMois} mois s'applique aux membres travailleurs.` : '';
-
-            let coreIntegration = '';
-            if (data.acceptCoopOS) {
-                coreIntegration = `La coopérative accepte et intègre les Principes Fondamentaux et la Charte Constitutionnelle du cadre COOP-OS (termes et conditions reconnus par le membre). Le texte complet est reproduit en annexe.`;
-            }
-
-            const visionSection = data.vision ? `
-## Vision
-
-${data.vision}
-
-${data.engagements ? `La coopérative s'engage notamment à : ${data.engagements}` : ''}
-` : '';
-
-            const definitions = `
-## Définitions (dispositions générales)
-
-Dans les présents statuts, à moins que le contexte n'y oppose :
-- « Coopérative » : la Coopérative ${typeLabel} ${data.coopName}.
-- « Loi » : la Loi sur les coopératives (RLRQ, c. C-67.2).
-- « Membre » : toute personne ou société admise selon les catégories de l'article 5.
-- « Conseil » ou « CA » : le conseil d'administration.
-- « Assemblée » : l'assemblée générale des membres.
-- « COOP-OS » ou « Cadre COOP-OS » : le Système d'exploitation coopératif (Principes Fondamentaux + Charte Constitutionnelle intégrés aux annexes).
-- « Réserves indivisibles » : la réserve générale impartageable conformément à la loi et au principe de responsabilité économique du COOP-OS.
-`;
-
-            // French integrated content from 00_CORE/... (full text, no filenames in output)
-            const principesFondamentaux = `
-## Principes Fondamentaux du COOP-OS
-
-### 1. Mission
-La coopérative existe pour remplir un objectif unique et clairement défini :
-
-> ${data.mission}
-
-Toutes les ressources, activités et décisions doivent servir cette mission. La mission est le principe organisateur de l'ensemble du système — pas la tradition, pas la politique interne, pas les pressions externes.
-
-Les activités qui ne contribuent pas à la mission doivent être identifiées et reconsidérées par le processus de gouvernance.
-
-### 2. Prise de décision fondée sur des preuves
-L'organisation s'engage à fonder ses décisions sur un raisonnement structuré et des preuves vérifiables :
-
-1. **Analyser** — Décomposer les problèmes en leurs composantes fondamentales. Identifier ce qui est connu, ce qui est supposé et ce qui est inconnu.
-2. **Construire à partir de preuves** — Concevoir des solutions basées sur des faits, des données et des principes éprouvés plutôt que sur la seule convention.
-3. **Évaluer en continu** — Toute règle, processus ou structure qui ne peut démontrer une contribution positive à la mission est sujette à examen et révision.
-
-Cela ne signifie pas que l'expérience, le contexte ou les apports qualitatifs sont écartés. Cela signifie que tous les apports — quantitatifs et qualitatifs — doivent être examinés de manière critique et pesés selon leurs mérites.
-
-### 3. Neutralité institutionnelle
-Pour préserver la cohésion et protéger l'orientation de la mission de l'organisation, la coopérative maintient la neutralité institutionnelle :
-
-- **Questions externes** — L'organisation ne prend pas de positions officielles, n'alloue pas de ressources et ne prête pas son nom à des causes politiques, sociales ou religieuses en dehors du champ de sa mission définie.
-- **Environnement interne** — Les canaux officiels et les espaces de gouvernance sont réservés aux activités liées à la mission. Cela n'est pas une restriction sur les croyances ou l'expression individuelles — c'est une limite au champ d'action organisationnel.
-- **Garantie structurelle** — La neutralité sert de garantie contre la redirection progressive de l'objet de l'organisation par des factions internes ou des influences externes.
-
-### 4. Gouvernance rationnelle
-La gouvernance au sein du système est guidée par la raison, la responsabilité et la discipline institutionnelle :
-
-- **Primauté de la délibération raisonnée** — Les décisions sont prises par une analyse structurée et un raisonnement collectif. Les arguments sont évalués sur la force de leurs preuves et de leur logique, indépendamment de qui les présente.
-- **Autorité basée sur la compétence** — La responsabilité et le pouvoir de décision sont attribués sur la base de capacités démontrées et d'alignement avec la mission, pas sur l'ancienneté, le statut ou l'ancienneté seuls.
-- **Discipline du champ d'action** — L'organisation concentre son énergie sur ce qu'elle peut directement contrôler : la qualité de ses opérations, l'intégrité de sa gouvernance et l'accomplissement de sa mission.
-
-### 5. Processus délibératif
-L'organisation s'engage à prendre des décisions à partir d'une position de clarté, pas d'urgence :
-
-- **Protocole de réflexion** — Aucune décision stratégique majeure ou motion contestée ne peut être finalisée moins de 72 heures après avoir été formellement proposée. Cette période de réflexion obligatoire garantit que les décisions ne sont pas motivées par la pression, la fatigue ou l'impulsion réactive.
-- **Rôle en tant que fonction** — Les postes au sein de l'organisation sont des instruments du système, pas des droits personnels. Occuper un rôle est un acte de service et de responsabilité, pas une source de pouvoir individuel.
-- **Vérification plutôt que supposition** — Lorsque l'intuition ou la croyance entre en conflit avec des preuves observables, les preuves priment. Les suppositions doivent être testées avant d'informer la politique.
-
-### 6. Responsabilité économique
-L'intégrité structurelle à long terme est maintenue par des liens économiques significatifs entre les membres et l'organisation :
-
-- **Réserves indivisibles** — Une partie définie de l'excédent de la coopérative doit être allouée à des réserves qui sont verrouillées de manière permanente et ne peuvent être distribuées aux membres individuels. Cela protège l'organisation contre l'extraction à court terme, les prises de contrôle hostiles ou la démutualisation.
-- **Responsabilité proportionnelle** — Les membres et les dirigeants ayant une plus grande autorité décisionnelle doivent assumer une responsabilité économique proportionnellement plus grande. L'autorité et le risque doivent être alignés.
-`;
-
-            const charteConstitutionnelle = `
-## Charte Constitutionnelle du COOP-OS
-
-### 1. Nature de l'accord
-La présente Charte constitue un accord contraignant entre l'organisation et ses membres. En adhérant, chaque membre accepte le Système d'exploitation coopératif (COOP-OS) comme cadre de gouvernance de l'entité et s'engage à fonctionner dans le respect de ses principes et processus.
-
-### 2. Suprématie du Noyau
-En cas de conflit entre une préférence individuelle, une pression externe ou les tendances dominantes et les principes fondamentaux définis dans les Principes Fondamentaux, les Principes Fondamentaux priment.
-
-Aucune décision, motion ou initiative ne peut passer outre le Noyau à moins qu'elle ne suive le processus d'amendement défini à la Section 4.
-
-### 3. Code de conduite des membres
-Pour maintenir l'intégrité de la gouvernance et des opérations, les membres s'engagent à :
-
-- **Honnêteté intellectuelle** — Reconnaître l'erreur lorsqu'ils sont confrontés à des preuves contraires crédibles. Les positions doivent être révisables face à de meilleures informations.
-- **Discipline de communication** — Les canaux officiels et les espaces de gouvernance sont réservés aux activités liées à la mission. Les membres sont censés garder les communications organisationnelles ciblées, pertinentes et constructives.
-- **Conduite délibérative** — Respecter la période de réflexion de 72 heures sur les décisions majeures. Les lobbyings basés sur l'urgence, les campagnes de pression et les attaques personnelles sont incompatibles avec cette Charte.
-
-### 4. Garanties d'intégrité de la mission
-Pour protéger l'organisation contre l'expansion progressive du champ d'action ou la redirection de son objet fondateur :
-
-- **Seuil d'amendement du champ d'action** — Toute proposition de modification, d'élargissement ou de redéfinition de la mission de l'organisation (Noyau, Section 1) nécessite le consentement unanime de tous les Mainteneurs de Domaine et une période de délibération obligatoire de 30 jours. Ce seuil est intentionnellement élevé pour garantir que les changements de mission reflètent un consensus véritable et réfléchi plutôt qu'un élan temporaire.
-- **Application de la neutralité** — L'utilisation persistante des ressources, des canaux ou de l'autorité de l'organisation pour des activités de plaidoyer en dehors du champ de la mission définie constitue une violation de la neutralité institutionnelle et est un motif de révocation de l'adhésion selon le processus défini dans le Cadre de Gouvernance.
-
-### 5. Engagement économique
-Les membres reconnaissent que :
-
-- Les **réserves indivisibles** de l'organisation sont un actif collectif permanent dédié à la mission. Elles ne peuvent être distribuées aux membres individuels en aucune circonstance.
-- Toute motion visant à démutualiser, à liquider pour distribution privée ou à rediriger ces réserves pour un gain individuel est **nulle et non avenue** dès l'origine (*ab initio*).
-
-### 6. Autorité et contestation
-Les membres acceptent que :
-
-- L'autorité au sein de l'organisation n'est pas un droit inhérent à l'adhésion. Elle est une fonction de contribution vérifiée, attribuée par le processus de progression défini dans le Cadre de Gouvernance.
-- Tout désaccord avec une décision prise par le processus établi doit être exprimé par le biais d'une RFC formelle. Le processus de gouvernance est le seul canal légitime pour contester les décisions organisationnelles.
-
-*En adhérant à l'organisation, le membre reconnaît avoir lu et accepté cette Charte, les Principes Fondamentaux et la COSL-1.0.*
-`;
-
-            // Richer document: TITRE style + more articles from STATUTS_TYPE (parts, reserve, ristournes, exercice, liquidation)
-            // + Definitions + Vision for charter-like feel (inspired by real org charters structure while coop-legal)
-            return `# Statuts constitutifs — Coopérative ${typeLabel} ${data.coopName}
-
-**Date de génération :** ${today}  
-**Cadre de référence :** COOP-OS (version 1.0-brouillon) + Loi sur les coopératives (RLRQ, c. C-67.2)  
-**Note :** Modèle aligné sur STATUTS_TYPE.md et REGLEMENT_REGIE_INTERNE.md du module Québec. Structure inspirée de chartes professionnelles d'organisations (définitions, vision, engagements) adaptée au contexte coopératif. Document client-side, 100 % en français lorsque cette langue est choisie.
-
----
-
-## TITRE I — DISPOSITIONS GÉNÉRALES
-
-${definitions}
-
----
-
-## Article 1 — Dénomination
-
-La coopérative est constituée sous le nom de :
-
-**Coopérative ${typeLabel} ${data.coopName}**
-
-Le nom inclut l'expression appropriée conformément à la loi applicable (art. 226.2 pour le type solidarité).
-
----
-
-## Article 2 — Siège
-
-Le siège de la coopérative est situé dans :
-
-**${data.siege}, Québec**
-
-*(Réf. : art. 7, 12)*
-
----
-
-## Article 3 — Objet
-
-La coopérative a pour objet :
-
-Exploiter une entreprise en vue de fournir du travail à ses membres travailleurs ainsi que des biens et des services de **${data.services}** à ses membres utilisateurs, dans le domaine de **${data.domaine}**, tout en regroupant des personnes ou sociétés ayant un intérêt économique, social ou culturel dans l'atteinte du présent objet.
-
-${coreIntegration ? '\n' + coreIntegration : ''}
-
-*(Réf. : art. 3, 222, 226.1 — Formulation recommandée par le Ministère. Aligné sur les Principes Fondamentaux du COOP-OS, Section 1 Mission)*
-
----
-
-## Article 4 — Territoire
-
-Les opérations de la coopérative s'exercent :
-
-**${data.territoire}**
-
-*(Réf. : art. 12)*
-
----
-
-${visionSection ? `## Vision\n\n${data.vision}\n\n${data.engagements ? `Engagements associés : ${data.engagements}\n\n` : ''}---\n\n` : ''}
-
-## TITRE II — MEMBRES
-
-## Article 5 — Catégories de membres
-
-La coopérative regroupe les catégories de membres suivantes :
-
-${data.membresUtilisateurs ? `### 5.1 Membres utilisateurs\nPersonnes ou sociétés qui utilisent les services offerts par la coopérative.\n` : ''}
-${data.membresTravailleurs ? `### 5.2 Membres travailleurs\nPersonnes physiques œuvrant au sein de la coopérative.\n` : ''}
-${data.membresSoutien ? `### 5.3 Membres de soutien\nToute autre personne ou société qui a un intérêt économique, social ou culturel dans l'atteinte de l'objet de la coopérative. (Note : pas de droit à la ristourne ; minoritaires parmi les fondateurs le cas échéant.)\n` : ''}
-
-*(Réf. : art. 226.1)*
-
----
-
-## Article 6 — Conditions d'adhésion
-
-Pour être admis comme membre, toute personne ou société doit :
-1. satisfaire aux conditions d'admissibilité de sa catégorie ;
-2. présenter une demande d'adhésion au conseil d'administration ;
-3. souscrire et payer le nombre de **${data.partsSociales}** part(s) sociale(s) de qualification (valeur unitaire indicative : ${data.valeurPart} $) ;
-4. accepter les termes de la Charte Constitutionnelle du COOP-OS.
-
-${essaiLabel}
-
-*(Réf. : art. 51, 38.3 + Principes Fondamentaux du COOP-OS)*
-
----
-
-## TITRE III — GOUVERNANCE ET CAPITAL
-
-## Article 7 — Conseil d'administration
-
-Le conseil d'administration est composé de **${data.nbAdmin}** administrateurs élus pour un mandat de **${mandatLabel}**.
-
-Les administrateurs exercent leur autorité conformément au COOP-OS (Mainteneur Principal / Mainteneurs de Domaine) et aux articles 89–96 de la Loi. La composition reflète la diversité des catégories de membres ; les administrateurs issus des membres de soutien ne peuvent excéder le tiers.
-
----
-
-## Article 8 — Parts sociales et responsabilité économique
-
-Chaque membre souscrit et paie le nombre minimum de parts sociales de qualification fixé par le présent article ou le règlement de régie interne.
-
-Valeur indicative d'une part : **${data.valeurPart} $**.
-
-Les modalités détaillées (paiement échelonné, parts privilégiées, responsabilité proportionnelle pour les rôles de Maintainer) sont précisées dans le Règlement de régie interne.
-
-*(Réf. : art. 38.3, 40, 46 + Principe de responsabilité économique COOP-OS)*
-
----
-
-## Article 9 — Réserve générale (réserves indivisibles)
-
-La coopérative constitue et maintient une réserve générale conformément à la loi :
-
-1. Au minimum 10 % des trop-perçus ou excédents de chaque exercice sont affectés à la réserve.
-2. Un pourcentage additionnel de 10 % est affecté à la réserve ou attribué en ristournes sous forme de parts, tant que l'avoir de la coopérative n'atteint pas 40 % de ses dettes.
-3. La portion des excédents provenant d'opérations avec des non-membres est obligatoirement versée à la réserve.
-4. La réserve est impartageable entre les membres, tant en cours d'opération qu'en cas de liquidation.
-
-*(Réf. : art. 146, 149 + Principe des réserves indivisibles du COOP-OS, Section 6)*
-
----
-
-## Article 10 — Ristournes
-
-Les trop-perçus ou excédents, après affectation à la réserve, peuvent être attribués en ristournes aux membres utilisateurs et aux membres travailleurs, au prorata des opérations effectuées entre chacun d'eux et la coopérative.
-
-Les membres de soutien n'ont pas droit à la ristourne.
-
-*(Réf. : art. 4 par. 5, art. 143–146, art. 226.1)*
-
----
-
-## TITRE IV — DISPOSITIONS FINANCIÈRES ET FINALES
-
-## Article 11 — Exercice financier
-
-L'exercice financier de la coopérative se termine le **${data.exerciceFin}**.
-
-*(Réf. : art. 130)*
-
----
-
-## Article 12 — Liquidation et dévolution
-
-En cas de liquidation, après le paiement des dettes et le remboursement des parts :
-
-1. Le solde de la réserve est dévolu à une fédération de coopératives, à une autre coopérative ou au mouvement coopératif, conformément à la loi.
-2. Aucune portion de la réserve ne peut être distribuée aux membres.
-
-*(Réf. : art. 185, 188, 257+ + Clause de nullité de la démutualisation de la Charte Constitutionnelle COOP-OS §5)*
-
----
-
-## Article 13 — Règlement de régie interne
-
-Les modalités de fonctionnement de la coopérative, incluant les processus de gouvernance du COOP-OS (délibération avec période de réflexion de 72 heures, consentement, progression des contributeurs, contribution économique proportionnelle, code de conduite), sont définies dans le règlement de régie interne adopté par l'assemblée générale.
-
-*(Réf. : art. 45)*
-
----
-
-## Article 14 — Cadre opérationnel COOP-OS et conformité
-
-La coopérative adopte le Système d'exploitation coopératif (COOP-OS) comme cadre opérationnel de gouvernance, dans le respect de la loi applicable et des présents statuts.
-
-## Article 15 — Intégration du cadre COOP-OS
-
-La coopérative accepte les termes et conditions du cadre COOP-OS. Les Principes Fondamentaux et la Charte Constitutionnelle s'appliquent (texte intégral en annexe lorsque l'acceptation est confirmée dans le sondage).
-
-Les règles concrètes (72h de réflexion, neutralité, décision fondée sur preuves, réserves indivisibles, etc.) sont décrites dans les annexes et le Règlement de régie interne.
-
----
-
-## Article 16 — Conformité linguistique / Linguistic Compliance
-
-La coopérative s'engage à respecter la Charte de la langue française et les obligations linguistiques applicables aux coopératives au Québec.
-
-Langue principale : **${data.langue}**
-
-${data.langue === 'bilingue' ? `
-**Disposition bilingue :** Conformément à la sélection « bilingue » dans le sondage, la coopérative produira les documents de gouvernance (y compris les présents statuts, le Règlement et les communications aux membres) en français et en anglais. Les annexes COOP-OS (Principes Fondamentaux et Charte Constitutionnelle) sont intégrées ci-après en français (langue principale) ; une version anglaise des principes et de la charte est fournie en annexe supplémentaire pour conformité bilingue et accessibilité.
-
-` : 'La coopérative opère principalement en français.'}
-
----
-
-## Article 17 — Dispositions finales
-
-Les présents statuts sont complétés par le Règlement de régie interne.
-
-${data.acceptCoopOS ? `La coopérative a reconnu et accepté les termes et conditions du cadre COOP-OS. Les Principes Fondamentaux et la Charte Constitutionnelle sont intégrés ci-après (annexes) et font partie des statuts pour l'adoption par les membres.
-
-### Annexe A — Principes Fondamentaux du COOP-OS
-
-${principesFondamentaux}
-
-### Annexe B — Charte Constitutionnelle du COOP-OS
-
-${charteConstitutionnelle}` : 'Le cadre COOP-OS n\'a pas été explicitement accepté dans le sondage. Les statuts font référence au Règlement de régie interne pour les règles de gouvernance.'}
-
-Tout amendement aux présents statuts doit respecter les exigences de la Loi sur les coopératives.
-
-## Hiérarchie des normes (spécifique au Québec / Québec-specific)
-
-${data.langue === 'bilingue' ? `**Hierarchy of Norms (Québec-specific)**` : ''}
-
-1. **Loi sur les coopératives (C-67.2)** — Prévaut toujours. Aucune disposition COOP-OS ne peut contredire la loi.
-2. **Statuts constitutifs** — Déposés auprès du ministère, ils formalisent les choix fondamentaux de la coopérative.
-3. **Règlement de régie interne (RRI)** — Adopté par l'assemblée générale, il intègre les processus COOP-OS (cooling-off, consentement, progression) comme procédures internes.
-4. **COOP-OS (CORE, Governance, Operations)** — Cadre opérationnel qui complète et structure l'application des trois niveaux précédents.
-
-Le COOP-OS ne peut jamais être invoqué pour contourner une obligation légale. Il peut être plus exigeant que la loi (ex. : unanimité vs. 2/3), jamais moins.
-
----
-
-*Ce document a été généré automatiquement à partir du cadre COOP-OS (documents du module Québec + Principes Fondamentaux et Charte Constitutionnelle intégrés). Il constitue un modèle et doit être validé par un conseiller juridique spécialisé en droit coopératif avant tout dépôt auprès du Registraire des entreprises du Québec. La hiérarchie top-down (Loi > Statuts > RRI > COOP-OS) spécifique au Québec est intégrée et respectée. Aucune référence ou mélange avec d'autres juridictions canadiennes (ON, MB, BC, fédéral) n'est présent.*
-
-**Version générée :** ${today}  
-**Type de coopérative :** ${data.coopType || 'solidarite'}
-`;
-        }
-
-        // Preview the document
-        function previewDocument() {
-            const data = collectData();
-            const text = buildDocumentText(data);
-            
-            const modal = document.getElementById('preview-modal');
-            const content = document.getElementById('preview-content');
-            
-            // Simple markdown to HTML for preview
-            let html = text
-                .replace(/^# (.*$)/gm, '<h1 class="text-2xl font-semibold mb-4">$1</h1>')
-                .replace(/^## (.*$)/gm, '<h2 class="text-xl font-semibold mt-6 mb-2">$1</h2>')
-                .replace(/^### (.*$)/gm, '<h3 class="font-medium mt-4 mb-1">$1</h3>')
-                .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-                .replace(/\n/g, '<br>');
-            
-            content.innerHTML = `<div class="doc-preview">${html}</div>`;
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closePreview() {
-            const modal = document.getElementById('preview-modal');
-            modal.classList.remove('flex');
-            modal.classList.add('hidden');
-        }
-
-        // Generate ODT using JSZip (open source)
-        async function generateCharter() {
-            const data = collectData();
-            const documentText = buildDocumentText(data);
-
-            if (!window.JSZip) {
-                if(window.CoopUI) CoopUI.softAlert("JSZip n'a pas pu être chargé. Veuillez rafraîchir la page."); else alert("JSZip n'a pas pu être chargé. Veuillez rafraîchir la page.");
-                return;
-            }
-
-            const zip = new JSZip();
-
-            // Minimal valid ODT structure (open source approach)
-            // Mimetype
-            zip.file("mimetype", "application/vnd.oasis.opendocument.text");
-
-            // META-INF
-            zip.file("META-INF/manifest.xml", `<?xml version="1.0" encoding="UTF-8"?>
-<manifest:manifest xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0" manifest:version="1.2">
- <manifest:file-entry manifest:media-type="application/vnd.oasis.opendocument.text" manifest:full-path="/"/>
- <manifest:file-entry manifest:media-type="text/xml" manifest:full-path="content.xml"/>
- <manifest:file-entry manifest:media-type="text/xml" manifest:full-path="styles.xml"/>
- <manifest:file-entry manifest:media-type="text/xml" manifest:full-path="meta.xml"/>
-</manifest:manifest>`);
-
-            // meta.xml
-            zip.file("meta.xml", `<?xml version="1.0" encoding="UTF-8"?>
-<office:document-meta xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:meta="urn:oasis:names:tc:opendocument:xmlns:meta:1.0" office:version="1.2">
-  <office:meta>
-    <meta:generator>COOP-OS Charter Generator (open source)</meta:generator>
-    <meta:title>Statuts constitutifs - ${data.coopName}</meta:title>
-    <meta:creation-date>${new Date().toISOString()}</meta:creation-date>
-  </office:meta>
-</office:document-meta>`);
-
-            // styles.xml (minimal)
-            zip.file("styles.xml", `<?xml version="1.0" encoding="UTF-8"?>
-<office:document-styles xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" office:version="1.2">
-  <office:styles>
-    <style:style style:name="Standard" style:family="paragraph"/>
-    <style:style style:name="Heading" style:family="paragraph" style:parent-style-name="Standard">
-      <style:text-properties style:font-size-asian="14pt" style:font-weight="bold"/>
-    </style:style>
-  </office:styles>
-</office:document-styles>`);
-
-            // content.xml - improved mapper for better structure in LibreOffice (headings, basic lists, paragraphs)
-            const contentXml = `<?xml version="1.0" encoding="UTF-8"?>
-<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" office:version="1.2">
-  <office:body>
-    <office:text>
-      ${documentText.split('\n').map(line => {
-        const t = line.trim();
-        if (line.startsWith('# ')) {
-          return `<text:h text:outline-level="1">${line.substring(2)}</text:h>`;
-        } else if (line.startsWith('## ')) {
-          return `<text:h text:outline-level="2">${line.substring(3)}</text:h>`;
-        } else if (line.startsWith('### ')) {
-          return `<text:h text:outline-level="3">${line.substring(4)}</text:h>`;
-        } else if (t === '---' || t === '') {
-          return '';
-        } else if (t.startsWith('- ') || t.startsWith('• ')) {
-          // simple bullet as plain para for minimal ODT validity
-          const clean = t.replace(/^[-•]\s*/, '').replace(/\*\*(.+?)\*\*/g, '<text:span text:style-name="Strong">$1</text:span>');
-          return `<text:p>• ${clean}</text:p>`;
-        } else if (t) {
-          const clean = line.replace(/\*\*(.+?)\*\*/g, '<text:span text:style-name="Strong">$1</text:span>');
-          return `<text:p>${clean}</text:p>`;
-        }
-        return '<text:p/>';
-      }).join('\n')}
-    </office:text>
-  </office:body>
-</office:document-content>`;
-
-            zip.file("content.xml", contentXml);
-
-            // Generate and download
-            try {
-                const blob = await zip.generateAsync({ type: "blob" });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = `charte-${data.coopName.toLowerCase().replace(/\s+/g, '-')}.odt`;
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                URL.revokeObjectURL(url);
-
-                // Optional: Show success
-                if(window.CoopUI) CoopUI.toast("Fichier .odt généré avec succès ! Ouvrez-le avec LibreOffice ou OnlyOffice pour le mettre en forme.", "success"); else alert("Fichier .odt généré avec succès ! Ouvrez-le avec LibreOffice ou OnlyOffice pour le mettre en forme.");
-            } catch (err) {
-                if(window.CoopUI) CoopUI.toast("Erreur ODT : " + err.message, "error"); else alert("Erreur lors de la génération du fichier ODT : " + err.message);
-                console.error(err);
-            }
-        }
-
-        // Initialize everything
-        
-        
-        function init() {
-            // One-step wizard — never show the full form at once
-            if (window.CoopUI && CoopUI.initWizard) CoopUI.initWizard();
-            else document.querySelectorAll('.wizard-step').forEach((el, i) => {
-              el.classList.toggle('is-active-step', i === 0);
-              el.style.display = i === 0 ? 'block' : 'none';
-            });
-            initTailwind();
-            attachProgressListeners();
-            setupFriendlyFormControls();
-            loadAndApplyFormOptions();
-
-            // No aggressive pre-fills. Guided selects + gray placeholders for people with no prior experience.
-            console.log('%c[COOP-OS QC] User-friendly form with selectable options ready.', 'color:#8b6f4e');
-
-            console.log('%c[COOP-OS Charter Generator] Survey page ready. Open source (Tailwind CDN + JSZip). Generates .odt client-side.', 'color:#8b6f4e');
-        }
-
-        // Keyboard shortcut
-        document.addEventListener('keydown', function(e) {
-            if (e.key === '/' && document.activeElement.tagName === 'BODY') {
-                e.preventDefault();
-                const firstInput = document.querySelector('#survey-form input');
-                if (firstInput) firstInput.focus();
-            }
-            if (e.metaKey && e.key === "Enter") {
-                const form = document.getElementById('survey-form');
-                if (form) {
-                    e.preventDefault();
-                    generateCharter();
-                }
-            }
-        });
-
-        // Boot
-        window.onload = init;
-    </script>
-</body>
-</html>
-
-</body>
-</html>
-
-</body>
-</html>
-
+window.addEventListener('DOMContentLoaded', function () {
+  if (window.CoopGen) CoopGen.bootGenerator('qc');
+});
+</script>
 </body>
 </html>
