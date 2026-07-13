@@ -30,7 +30,7 @@ Le shell UI reste `assets/coop-generator.js` (collecte + géo + wizard).
 3. **Une chose à la fois** — hub → 4 étapes → téléchargement.
 4. **Pas de double page** — jamais de générateur dans un iframe.
 5. **Un accent, papier chaud** — voir `assets/coop-os-ui.css`.
-6. **Traduction d’interface** — `assets/translate.js` adapté à COOP-OS (langues mondiales ; pas un import campus).
+6. **Traduction d’interface** — `assets/translate.js` est **propre à COOP-OS** (langues mondiales). Pas de code d’autres dépôts.
 
 ## Fichiers
 
