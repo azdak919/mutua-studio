@@ -1,41 +1,54 @@
 /**
- * COOP-OS — traduction de page (moteur type Ataraxia).
+ * COOP-OS — display-language control for the governance platform.
  *
- * Pas de widget Google Website Translator (cookies googtrans souvent cassés
- * sur GitHub Pages). On traduit le DOM via des API libres :
- *   1. Google gtx (translate.googleapis.com, sans clé — comme Ataraxia)
- *   2. MyMemory (repli)
+ * Purpose: let members worldwide read the UI in their language.
+ * Not a legal translation of statutes — handbook legal text stays
+ * jurisdiction-authored; this only rewrites page chrome / helper copy.
  *
- * Règles d'activation :
- *  1. Préférence utilisateur (localStorage) si elle existe — y compris « Original ».
- *  2. Sinon navigateur fr ou en → Original (aucune traduction) ; autre langue → auto.
+ * Engine (no Google Website Translator widget — fragile cookies on static hosts):
+ *   1. Google gtx (translate.googleapis.com, no API key)
+ *   2. MyMemory (fallback)
+ *
+ * Activation:
+ *  1. User preference in localStorage (including « Original »).
+ *  2. Else browser fr/en → Original; other languages → auto-detect mode.
+ *
+ * Adapted for multi-jurisdiction co-op governance (not campus / student sites).
  */
 (function () {
   'use strict';
 
-  const STORAGE_KEY = 'coop-os-translate-mode';
-  // v4 : cégeps/collèges QC ne sont plus jamais libellés « University »
-  const CACHE_KEY = 'coop-os-translate-cache-v1';
+  const STORAGE_KEY = 'coop-os-i18n-mode';
+  const CACHE_KEY = 'coop-os-i18n-cache-v2';
   const CACHE_MAX = 800;
   const DEFAULT_MODE = 'original';
   const CONCURRENCY = 5;
   const MAX_CHUNK = 450;
+
+  /** Resolve asset dir so indigenous registry works from / and /web/ pages */
+  const SCRIPT_BASE = (function () {
+    try {
+      const el = document.querySelector('script[src*="translate.js"]');
+      if (el && el.src) return el.src.replace(/[^/]+$/, '');
+    } catch (_) { /* ignore */ }
+    return '';
+  })();
 
   const MODES = {
     original: {
       id: 'original',
       label: 'Original',
       short: 'Original',
-      title: 'Ne pas traduire — chaque article reste dans sa langue d’origine',
-      hint: 'Sans traduction',
+      title: 'Keep the page in its source language (no machine translation)',
+      hint: 'No translation',
       group: 'core',
     },
     fr: {
       id: 'fr',
       label: 'Français',
       short: 'FR',
-      title: 'Traduire toute la page en français',
-      hint: 'Toute la page',
+      title: 'Traduire l’interface en français',
+      hint: 'Interface',
       goog: 'fr',
       group: 'core',
     },
@@ -43,19 +56,18 @@
       id: 'en',
       label: 'English',
       short: 'EN',
-      title: 'Translate the whole page into English',
-      hint: 'Whole page',
+      title: 'Translate the interface into English',
+      hint: 'Interface',
       goog: 'en',
       group: 'core',
     },
-    /* Langues autochtones : catalogue dynamique dans indigenous-mt.json
-       (sondage mensuel scripts/probe-indigenous-mt.js). Repli statique : */
+    /* Indigenous languages (Canada) — optional registry: indigenous-mt.json */
     iu: {
       id: 'iu',
       label: 'ᐃᓄᒃᑎᑐᑦ',
       short: 'IU',
-      title: 'Inuktitut (syllabiques) — Inuktut, Nunavik et Inuit du Canada',
-      hint: 'Inuktitut · syllabiques',
+      title: 'Inuktitut (syllabics)',
+      hint: 'Inuktitut · syllabics',
       goog: 'iu',
       group: 'indigenous',
     },
@@ -63,15 +75,12 @@
       id: 'iu-latn',
       label: 'Inuktut',
       short: 'IU',
-      title: 'Inuktut (alphabet latin) — Inuit du Canada',
-      hint: 'Inuktitut · latin',
-      // Code gtx sensible à la casse : iu-Latn = alphabet latin ; iu = syllabiques.
+      title: 'Inuktut (Latin script)',
+      hint: 'Inuktitut · Latin',
       goog: 'iu-Latn',
       group: 'indigenous',
     },
-    /* —— Population étudiante internationale au Québec / Canada ——
-       Priorité : Inde, Chine, Nigeria, Philippines, Iran, Vietnam, Corée,
-       Maghreb, Amérique latine, Europe de l’Est, etc. (IRCC / campus QC). */
+    /* International UI languages — G20 / co-op movement coverage */
     es: {
       id: 'es',
       label: 'Español',
@@ -434,30 +443,24 @@
     },
   };
 
-  /** Ordre d’affichage : Original/FR/EN → autochtones QC → régions d’origine étudiantes.
-   *  Les IDs autochtones sont injectés depuis indigenous-mt.json (voir applyIndigenousRegistry). */
+  /** Menu order: Original / FR / EN → indigenous (optional) → world regions */
   const MENU_ORDER_CORE = ['original', 'fr', 'en'];
   const MENU_ORDER_TAIL = [
-    // Amériques
     'es', 'pt', 'ht',
-    // Asie (Inde en tête des permis d’études au Canada)
     'zh', 'zh-tw', 'hi', 'pa', 'ur', 'bn', 'ta', 'te', 'mr', 'gu', 'kn', 'ml',
     'vi', 'tl', 'ko', 'ja', 'th', 'id', 'ms',
-    // Maghreb / Moyen-Orient
     'ar', 'fa', 'tr', 'he',
-    // Afrique subsaharienne (Nigeria, etc.)
     'yo', 'ig', 'ha', 'sw', 'am',
-    // Europe
     'de', 'it', 'ru', 'uk', 'pl', 'ro', 'nl', 'el', 'sv',
   ];
   let MENU_ORDER = [...MENU_ORDER_CORE, 'iu', 'iu-latn', ...MENU_ORDER_TAIL];
 
   const GROUP_LABELS = {
-    indigenous: 'Langues autochtones du Québec',
-    americas: 'Amériques',
-    asia: 'Asie',
-    mena: 'Maghreb & Moyen-Orient',
-    africa: 'Afrique',
+    indigenous: 'Indigenous languages',
+    americas: 'Americas',
+    asia: 'Asia-Pacific',
+    mena: 'Middle East & North Africa',
+    africa: 'Sub-Saharan Africa',
     europe: 'Europe',
   };
 
@@ -489,7 +492,8 @@
 
   function loadIndigenousRegistry() {
     if (indigenousRegistryReady) return Promise.resolve();
-    return fetch('./indigenous-mt.json', { cache: 'no-store' })
+    const url = (SCRIPT_BASE || '') + 'indigenous-mt.json';
+    return fetch(url, { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         if (data) applyIndigenousRegistry(data);
@@ -508,23 +512,9 @@
   let translating = false;
   let mutateTimer = 0;
   let mutateObserver = null;
-  /** Noms de médias étudiants (propres) — ne jamais traduire. */
-  const protectedMediaNames = new Set(['Le Radar', 'LE RADAR', 'Le radar']);
-  /**
-   * Noms d'établissements (propres) — ne jamais traduire.
-   * gtx casse souvent la casse (ex. ES : « Université Laval » → « universidad laval »)
-   * ou déforme le sens (EN « Bishop's University » → « Universidad del Obispo »).
-   */
-  const protectedInstitutionNames = new Set([
-    'ULaval', 'UdeM', 'UQAM', 'UQTR', 'UQAC', 'UQAR', 'UQO', 'UQAT',
-    'UdeS', 'McGill', 'Concordia', "Bishop's", 'Poly Montréal', 'Polytechnique Montréal',
-    'Université Laval', 'Université de Montréal', 'Université de Sherbrooke',
-    'Université McGill', 'McGill University', 'Concordia University',
-    "Bishop's University", 'Dawson College',
-    'Université du Québec à Montréal', 'Université du Québec à Trois-Rivières',
-    'Université du Québec à Chicoutimi', 'Cégep du Vieux Montréal',
-    'Cégep de Jonquière', 'Cégep de Jonquière (ATM – journalisme)',
-  ]);
+  /** Optional proper nouns never machine-translated (loaded from registry if present). */
+  const protectedMediaNames = new Set();
+  const protectedInstitutionNames = new Set();
   let mediaNamesReady = false;
 
   const SKIP_TAGS = new Set([
@@ -532,13 +522,21 @@
     'CODE', 'PRE', 'KBD', 'SAMP', 'SVG', 'PATH', 'MATH', 'IFRAME',
   ]);
 
-  /** Classes / zones où les noms propres restent intacts (médias, auteurs…).
-   *  article-inst / filter-btn__inst : gérés par isProtectedProperName
-   *  (traduits seulement hors FR/EN/Original). */
-  const SKIP_CLASS_RE = /\b(?:notranslate|article-source|article-author|filter-btn__name|article-media-credit__creator)\b/;
+  /** Skip machine translation inside these classes (UI chrome / code). */
+  const SKIP_CLASS_RE = /\b(?:notranslate)\b/;
+
+  function migrateLegacyPrefs() {
+    try {
+      if (localStorage.getItem(STORAGE_KEY) === null) {
+        const legacy = localStorage.getItem('coop-os-translate-mode');
+        if (legacy !== null) localStorage.setItem(STORAGE_KEY, legacy);
+      }
+    } catch { /* private mode */ }
+  }
 
   function hasUserPreference() {
     try {
+      migrateLegacyPrefs();
       return localStorage.getItem(STORAGE_KEY) !== null;
     } catch {
       return false;
@@ -2052,10 +2050,11 @@
   }
 
   function init() {
+    migrateLegacyPrefs();
     loadCache();
     startObserver();
 
-    // Catalogue autochtones + noms de médias, puis UI (menu à jour) + auto-traduction
+    // Optional registries (indigenous MT, proper-noun lists), then UI + auto mode
     Promise.all([loadIndigenousRegistry(), loadProtectedMediaNames()]).then(() => {
       bindUi();
 

@@ -25,11 +25,12 @@ Le shell UI reste `assets/coop-generator.js` (collecte + géo + wizard).
 
 ## Principes UI
 
-1. **Une chose à la fois** — hub = choisir la province ; générateur = 4 étapes.
-2. **Langage de terrain** — ferme, atelier, commerce, bureau : même ton respectueux.
-3. **Pas de double page** — jamais de générateur dans un iframe.
-4. **Un accent, papier chaud** — voir `assets/coop-os-ui.css`.
-5. **Traduction** — même contrôle que radios-etudiantes-qc (`assets/translate.js`).
+1. **International first** — hub = choisir une **juridiction** (pas « province ») ; codes type `CA-QC`.
+2. **Ton professionnel** — gouvernance coopérative, pas de jargon de projet / bots / « manuel de coop » fantaisiste.
+3. **Une chose à la fois** — hub → 4 étapes → téléchargement.
+4. **Pas de double page** — jamais de générateur dans un iframe.
+5. **Un accent, papier chaud** — voir `assets/coop-os-ui.css`.
+6. **Traduction d’interface** — `assets/translate.js` adapté à COOP-OS (langues mondiales ; pas un import campus).
 
 ## Fichiers
 
