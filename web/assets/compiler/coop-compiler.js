@@ -267,7 +267,51 @@
   };
 
   function getPack(jurKey) {
-    return PACKS[jurKey] || PACKS.qc;
+    var k = String(jurKey || 'qc').toLowerCase();
+    // Built-in deep packs (QC floors etc.)
+    if (PACKS[k]) return PACKS[k];
+    // Auto-generated G20 / world packs
+    var runtime = global.CoopRuntimePacks;
+    if (runtime && runtime[k]) return runtime[k];
+    if (runtime && runtime.packs && runtime.packs[k]) return runtime.packs[k];
+    // Last resort generic English draft pack
+    return {
+      id: k.toUpperCase(),
+      key: k,
+      lang: 'en',
+      law: {
+        name: 'Local co-operative statute (verify citation)',
+        registry: 'Local registry (verify)',
+      },
+      lexicon: {
+        mission: 'purpose',
+        missionLegal: 'objects / purpose',
+        articles: 'articles',
+        bylaws: 'bylaws',
+        board: 'board of directors',
+        shares: 'qualifying shares',
+        patronage: 'patronage returns',
+        reserve: 'indivisible reserve',
+        office: 'registered office',
+        meeting: 'members’ meeting',
+      },
+      typeLabels: {
+        worker: 'Worker',
+        consumer: 'Consumer',
+        multi_stakeholder: 'Multi-stakeholder',
+      },
+      constraints: {
+        solidarityMinClasses: 0,
+        supportBoardMaxThird: false,
+        reserveMinPercent: null,
+        languageCharter: false,
+      },
+      missionLegalNote:
+        'This purpose expresses the co-operative’s mission under local law. '
+        + 'Structured field draft — have local counsel review before any filing.',
+      fieldReady: false,
+      disclaimerLevel: 'structured_draft',
+    };
   }
 
   // ─── Jurisdiction compiler ────────────────────────────────────────────
@@ -677,9 +721,17 @@
       toc: fr
         ? ['1.0  Fiche d’identité', '2.0  But de la coopérative', '3.0  Statuts', '4.0  Mode d’emploi', '5.0  En bref', '6.0  Ordre des règles']
         : ['1.0  Identity', '2.0  Purpose', '3.0  Articles', '4.0  Operating manual', '5.0  In short', '6.0  Order of rules'],
-      disclaimer: fr
-        ? 'Ce document n’est pas un avis juridique. Faites-le valider avant tout dépôt officiel.'
-        : 'This document is not legal advice. Have it reviewed before any official filing.',
+      disclaimer: (function () {
+        var base = fr
+          ? 'Ce document n’est pas un avis juridique. Faites-le valider avant tout dépôt officiel.'
+          : 'This document is not legal advice. Have it reviewed before any official filing.';
+        if (pack.fieldReady === false || pack.disclaimerLevel === 'structured_draft') {
+          return base + (fr
+            ? ' Version brouillon structurée pour le terrain : la concordance locale peut être incomplète; adaptez aux textes officiels en vigueur.'
+            : ' Structured field draft: local concordance may be incomplete; adapt to the official texts in force.');
+        }
+        return base;
+      })(),
       sections: sections,
       footer: fr
         ? ['FIN DU MANUEL', 'Aide au démarrage · validation recommandée avant dépôt']

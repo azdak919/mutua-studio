@@ -1,0 +1,2705 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-07-13T05:17:52.523221+00:00",
+  "generator": "scripts/generate_g20_runtime.py",
+  "packs": {
+    "ar": {
+      "key": "ar",
+      "id": "AR",
+      "path": "AR",
+      "name": "Argentina (national)",
+      "countryName": "Argentina",
+      "status": "scaffold",
+      "lang": "en",
+      "uiLang": "es",
+      "langDefault": "en",
+      "law": {
+        "name": "Ley de Cooperativas (Ley 20.337 y modificatorias)",
+        "registry": "Local co-operative registry (verify)",
+        "source_url": "https://www.argentina.gob.ar/"
+      },
+      "lexicon": {
+        "mission": "objeto social",
+        "missionLegal": "objeto",
+        "articles": "estatutos",
+        "bylaws": "reglamento interno",
+        "board": "consejo de administración",
+        "shares": "aportaciones",
+        "patronage": "retornos",
+        "reserve": "reserva irrepartible",
+        "office": "domicilio social",
+        "meeting": "asamblea de socios"
+      },
+      "typeLabels": {
+        "worker": "de trabajo",
+        "consumer": "de consumidores",
+        "multi_stakeholder": "integral / mixta"
+      },
+      "constraints": {
+        "solidarityMinClasses": 0,
+        "supportBoardMaxThird": false,
+        "reserveMinPercent": null,
+        "languageCharter": false
+      },
+      "missionLegalNote": "This purpose expresses the co-operative’s mission under local law (Ley de Cooperativas (Ley 20.337 y modificatorias)). This handbook is a structured draft for field use: have qualified counsel in Argentina (national) review and adapt before any official filing.",
+      "fieldReady": false,
+      "disclaimerLevel": "structured_draft",
+      "province": "Argentina (national)",
+      "countryCodes": "ar",
+      "stateNames": [
+        "argentina (national)"
+      ],
+      "regionMode": "text",
+      "regionLabelFr": "Région",
+      "regionLabelEn": "Region",
+      "types": [
+        {
+          "id": "travailleurs",
+          "label": "de trabajo",
+          "hint": "Worker members"
+        },
+        {
+          "id": "consommateurs",
+          "label": "de consumidores",
+          "hint": "User / consumer members"
+        },
+        {
+          "id": "solidarite",
+          "label": "integral / mixta",
+          "hint": "More than one member class"
+        }
+      ],
+      "generatorUrl": "web/generate.html?jur=ar",
+      "notes": "National co-operative statute; verify current consolidation.",
+      "legal_system": "civil_law",
+      "tier": "national"
+    },
+    "au-nsw": {
+      "key": "au-nsw",
+      "id": "AU-NSW",
+      "path": "AU/NSW",
+      "name": "New South Wales",
+      "countryName": "Australia",
+      "status": "scaffold",
+      "lang": "en",
+      "uiLang": "en",
+      "langDefault": "en",
+      "law": {
+        "name": "Co-operatives National Law (NSW) / Co-operatives Act (as applied)",
+        "registry": "Local co-operative registry (verify)",
+        "source_url": "https://legislation.nsw.gov.au/"
+      },
+      "lexicon": {
+        "mission": "purpose",
+        "missionLegal": "objects / purpose",
+        "articles": "articles",
+        "bylaws": "bylaws",
+        "board": "board of directors",
+        "shares": "qualifying shares",
+        "patronage": "patronage returns",
+        "reserve": "indivisible reserve",
+        "office": "registered office",
+        "meeting": "members’ meeting"
+      },
+      "typeLabels": {
+        "worker": "Worker",
+        "consumer": "Consumer",
+        "multi_stakeholder": "Multi-stakeholder"
+      },
+      "constraints": {
+        "solidarityMinClasses": 0,
+        "supportBoardMaxThird": false,
+        "reserveMinPercent": null,
+        "languageCharter": false
+      },
+      "missionLegalNote": "This purpose expresses the co-operative’s mission under local law (Co-operatives National Law (NSW) / Co-operatives Act (as applied)). This handbook is a structured draft for field use: have qualified counsel in New South Wales review and adapt before any official filing.",
+      "fieldReady": false,
+      "disclaimerLevel": "structured_draft",
+      "province": "New South Wales",
+      "countryCodes": "au",
+      "stateNames": [
+        "new south wales"
+      ],
+      "regionMode": "text",
+      "regionLabelFr": "Région",
+      "regionLabelEn": "Region",
+      "types": [
+        {
+          "id": "travailleurs",
+          "label": "Worker",
+          "hint": "Worker members"
+        },
+        {
+          "id": "consommateurs",
+          "label": "Consumer",
+          "hint": "User / consumer members"
+        },
+        {
+          "id": "solidarite",
+          "label": "Multi-stakeholder",
+          "hint": "More than one member class"
+        }
+      ],
+      "generatorUrl": "web/generate.html?jur=au-nsw",
+      "notes": "Most states/territories apply Co-operatives National Law with local application Acts.",
+      "legal_system": "common_law",
+      "tier": "subnational"
+    },
+    "au-vic": {
+      "key": "au-vic",
+      "id": "AU-VIC",
+      "path": "AU/VIC",
+      "name": "Victoria",
+      "countryName": "Australia",
+      "status": "scaffold",
+      "lang": "en",
+      "uiLang": "en",
+      "langDefault": "en",
+      "law": {
+        "name": "Co-operatives National Law Application Act 2013 (Vic)",
+        "registry": "Local co-operative registry (verify)",
+        "source_url": "https://www.legislation.vic.gov.au/"
+      },
+      "lexicon": {
+        "mission": "purpose",
+        "missionLegal": "objects / purpose",
+        "articles": "articles",
+        "bylaws": "bylaws",
+        "board": "board of directors",
+        "shares": "qualifying shares",
+        "patronage": "patronage returns",
+        "reserve": "indivisible reserve",
+        "office": "registered office",
+        "meeting": "members’ meeting"
+      },
+      "typeLabels": {
+        "worker": "Worker",
+        "consumer": "Consumer",
+        "multi_stakeholder": "Multi-stakeholder"
+      },
+      "constraints": {
+        "solidarityMinClasses": 0,
+        "supportBoardMaxThird": false,
+        "reserveMinPercent": null,
+        "languageCharter": false
+      },
+      "missionLegalNote": "This purpose expresses the co-operative’s mission under local law (Co-operatives National Law Application Act 2013 (Vic)). This handbook is a structured draft for field use: have qualified counsel in Victoria review and adapt before any official filing.",
+      "fieldReady": false,
+      "disclaimerLevel": "structured_draft",
+      "province": "Victoria",
+      "countryCodes": "au",
+      "stateNames": [
+        "victoria"
+      ],
+      "regionMode": "text",
+      "regionLabelFr": "Région",
+      "regionLabelEn": "Region",
+      "types": [
+        {
+          "id": "travailleurs",
+          "label": "Worker",
+          "hint": "Worker members"
+        },
+        {
+          "id": "consommateurs",
+          "label": "Consumer",
+          "hint": "User / consumer members"
+        },
+        {
+          "id": "solidarite",
+          "label": "Multi-stakeholder",
+          "hint": "More than one member class"
+        }
+      ],
+      "generatorUrl": "web/generate.html?jur=au-vic",
+      "notes": "Subnational application of CNL.",
+      "legal_system": "common_law",
+      "tier": "subnational"
+    },
+    "au-qld": {
+      "key": "au-qld",
+      "id": "AU-QLD",
+      "path": "AU/QLD",
+      "name": "Queensland",
+      "countryName": "Australia",
+      "status": "scaffold",
+      "lang": "en",
+      "uiLang": "en",
+      "langDefault": "en",
+      "law": {
+        "name": "Co-operatives National Law Act 2020 (Qld) / CNL application",
+        "registry": "Local co-operative registry (verify)",
+        "source_url": "https://www.legislation.qld.gov.au/"
+      },
+      "lexicon": {
+        "mission": "purpose",
+        "missionLegal": "objects / purpose",
+        "articles": "articles",
+        "bylaws": "bylaws",
+        "board": "board of directors",
+        "shares": "qualifying shares",
+        "patronage": "patronage returns",
+        "reserve": "indivisible reserve",
+        "office": "registered office",
+        "meeting": "members’ meeting"
+      },
+      "typeLabels": {
+        "worker": "Worker",
+        "consumer": "Consumer",
+        "multi_stakeholder": "Multi-stakeholder"
+      },
+      "constraints": {
+        "solidarityMinClasses": 0,
+        "supportBoardMaxThird": false,
+        "reserveMinPercent": null,
+        "languageCharter": false
+      },
+      "missionLegalNote": "This purpose expresses the co-operative’s mission under local law (Co-operatives National Law Act 2020 (Qld) / CNL application). This handbook is a structured draft for field use: have qualified counsel in Queensland review and adapt before any official filing.",
+      "fieldReady": false,
+      "disclaimerLevel": "structured_draft",
+      "province": "Queensland",
+      "countryCodes": "au",
+      "stateNames": [
+        "queensland"
+      ],
+      "regionMode": "text",
+      "regionLabelFr": "Région",
+      "regionLabelEn": "Region",
+      "types": [
+        {
+          "id": "travailleurs",
+          "label": "Worker",
+          "hint": "Worker members"
+        },
+        {
+          "id": "consommateurs",
+          "label": "Consumer",
+          "hint": "User / consumer members"
+        },
+        {
+          "id": "solidarite",
+          "label": "Multi-stakeholder",
+          "hint": "More than one member class"
+        }
+      ],
+      "generatorUrl": "web/generate.html?jur=au-qld",
+      "notes": "Subnational.",
+      "legal_system": "common_law",
+      "tier": "subnational"
+    },
+    "au-wa": {
+      "key": "au-wa",
+      "id": "AU-WA",
+      "path": "AU/WA",
+      "name": "Western Australia",
+      "countryName": "Australia",
+      "status": "scaffold",
+      "lang": "en",
+      "uiLang": "en",
+      "langDefault": "en",
+      "law": {
+        "name": "Co-operatives Act 2009 (WA) / CNL transition — verify",
+        "registry": "Local co-operative registry (verify)",
+        "source_url": "https://www.legislation.wa.gov.au/"
+      },
+      "lexicon": {
+        "mission": "purpose",
+        "missionLegal": "objects / purpose",
+        "articles": "articles",
+        "bylaws": "bylaws",
+        "board": "board of directors",
+        "shares": "qualifying shares",
+        "patronage": "patronage returns",
+        "reserve": "indivisible reserve",
+        "office": "registered office",
+        "meeting": "members’ meeting"
+      },
+      "typeLabels": {
+        "worker": "Worker",
+        "consumer": "Consumer",
+        "multi_stakeholder": "Multi-stakeholder"
+      },
+      "constraints": {
+        "solidarityMinClasses": 0,
+        "supportBoardMaxThird": false,
+        "reserveMinPercent": null,
+        "languageCharter": false
+      },
+      "missionLegalNote": "This purpose expresses the co-operative’s mission under local law (Co-operatives Act 2009 (WA) / CNL transition — verify). This handbook is a structured draft for field use: have qualified counsel in Western Australia review and adapt before any official filing.",
+      "fieldReady": false,
+      "disclaimerLevel": "structured_draft",
+      "province": "Western Australia",
+      "countryCodes": "au",
+      "stateNames": [
+        "western australia"
+      ],
+      "regionMode": "text",
+      "regionLabelFr": "Région",
+      "regionLabelEn": "Region",
+      "types": [
+        {
+          "id": "travailleurs",
+          "label": "Worker",
+          "hint": "Worker members"
+        },
+        {
+          "id": "consommateurs",
+          "label": "Consumer",
+          "hint": "User / consumer members"
+        },
+        {
+          "id": "solidarite",
+          "label": "Multi-stakeholder",
+          "hint": "More than one member class"
+        }
+      ],
+      "generatorUrl": "web/generate.html?jur=au-wa",
+      "notes": "Confirm current statute vs CNL adoption.",
+      "legal_system": "common_law",
+      "tier": "subnational"
+    },
+    "au-sa": {
+      "key": "au-sa",
+      "id": "AU-SA",
+      "path": "AU/SA",
+      "name": "South Australia",
+      "countryName": "Australia",
+      "status": "scaffold",
+      "lang": "en",
+      "uiLang": "en",
+      "langDefault": "en",
+      "law": {
+        "name": "Co-operatives National Law (South Australia) Act 2013",
+        "registry": "Local co-operative registry (verify)",
+        "source_url": "https://www.legislation.sa.gov.au/"
+      },
+      "lexicon": {
+        "mission": "purpose",
+        "missionLegal": "objects / purpose",
+        "articles": "articles",
+        "bylaws": "bylaws",
+        "board": "board of directors",
+        "shares": "qualifying shares",
+        "patronage": "patronage returns",
+        "reserve": "indivisible reserve",
+        "office": "registered office",
+        "meeting": "members’ meeting"
+      },
+      "typeLabels": {
+        "worker": "Worker",
+        "consumer": "Consumer",
+        "multi_stakeholder": "Multi-stakeholder"
+      },
+      "constraints": {
+        "solidarityMinClasses": 0,
+        "supportBoardMaxThird": false,
+        "reserveMinPercent": null,
+        "languageCharter": false
+      },
+      "missionLegalNote": "This purpose expresses the co-operative’s mission under local law (Co-operatives National Law (South Australia) Act 2013). This handbook is a structured draft for field use: have qualified counsel in South Australia review and adapt before any official filing.",
+      "fieldReady": false,
+      "disclaimerLevel": "structured_draft",
+      "province": "South Australia",
+      "countryCodes": "au",
+      "stateNames": [
+        "south australia"
+      ],
+      "regionMode": "text",
+      "regionLabelFr": "Région",
+      "regionLabelEn": "Region",
+      "types": [
+        {
+          "id": "travailleurs",
+          "label": "Worker",
+          "hint": "Worker members"
+        },
+        {
+          "id": "consommateurs",
+          "label": "Consumer",
+          "hint": "User / consumer members"
+        },
+        {
+          "id": "solidarite",
+          "label": "Multi-stakeholder",
+          "hint": "More than one member class"
+        }
+      ],
+      "generatorUrl": "web/generate.html?jur=au-sa",
+      "notes": "Subnational.",
+      "legal_system": "common_law",
+      "tier": "subnational"
+    },
+    "au-tas": {
+      "key": "au-tas",
+      "id": "AU-TAS",
+      "path": "AU/TAS",
+      "name": "Tasmania",
+      "countryName": "Australia",
+      "status": "scaffold",
+      "lang": "en",
+      "uiLang": "en",
+      "langDefault": "en",
+      "law": {
+        "name": "Co-operatives National Law (Tasmania) Act 2015",
+        "registry": "Local co-operative registry (verify)",
+        "source_url": "https://www.legislation.tas.gov.au/"
+      },
+      "lexicon": {
+        "mission": "purpose",
+        "missionLegal": "objects / purpose",
+        "articles": "articles",
+        "bylaws": "bylaws",
+        "board": "board of directors",
+        "shares": "qualifying shares",
+        "patronage": "patronage returns",
+        "reserve": "indivisible reserve",
+        "office": "registered office",
+        "meeting": "members’ meeting"
+      },
+      "typeLabels": {
+        "worker": "Worker",
+        "consumer": "Consumer",
+        "multi_stakeholder": "Multi-stakeholder"
+      },
+      "constraints": {
+        "solidarityMinClasses": 0,
+        "supportBoardMaxThird": false,
+        "reserveMinPercent": null,
+        "languageCharter": false
+      },
+      "missionLegalNote": "This purpose expresses the co-operative’s mission under local law (Co-operatives National Law (Tasmania) Act 2015). This handbook is a structured draft for field use: have qualified counsel in Tasmania review and adapt before any official filing.",
+      "fieldReady": false,
+      "disclaimerLevel": "structured_draft",
+      "province": "Tasmania",
+      "countryCodes": "au",
+      "stateNames": [
+        "tasmania"
+      ],
+      "regionMode": "text",
+      "regionLabelFr": "Région",
+      "regionLabelEn": "Region",
+      "types": [
+        {
+          "id": "travailleurs",
+          "label": "Worker",
+          "hint": "Worker members"
+        },
+        {
+          "id": "consommateurs",
+          "label": "Consumer",
+          "hint": "User / consumer members"
+        },
+        {
+          "id": "solidarite",
+          "label": "Multi-stakeholder",
+          "hint": "More than one member class"
+        }
+      ],
+      "generatorUrl": "web/generate.html?jur=au-tas",
+      "notes": "Subnational.",
+      "legal_system": "common_law",
+      "tier": "subnational"
+    },
+    "au-act": {
+      "key": "au-act",
+      "id": "AU-ACT",
+      "path": "AU/ACT",
+      "name": "Australian Capital Territory",
+      "countryName": "Australia",
+      "status": "scaffold",
+      "lang": "en",
+      "uiLang": "en",
+      "langDefault": "en",
+      "law": {
+        "name": "Co-operatives National Law (ACT) Act 2017",
+        "registry": "Local co-operative registry (verify)",
+        "source_url": "https://www.legislation.act.gov.au/"
+      },
+      "lexicon": {
+        "mission": "purpose",
+        "missionLegal": "objects / purpose",
+        "articles": "articles",
+        "bylaws": "bylaws",
+        "board": "board of directors",
+        "shares": "qualifying shares",
+        "patronage": "patronage returns",
+        "reserve": "indivisible reserve",
+        "office": "registered office",
+        "meeting": "members’ meeting"
+      },
+      "typeLabels": {
+        "worker": "Worker",
+        "consumer": "Consumer",
+        "multi_stakeholder": "Multi-stakeholder"
+      },
+      "constraints": {
+        "solidarityMinClasses": 0,
+        "supportBoardMaxThird": false,
+        "reserveMinPercent": null,
+        "languageCharter": false
+      },
+      "missionLegalNote": "This purpose expresses the co-operative’s mission under local law (Co-operatives National Law (ACT) Act 2017). This handbook is a structured draft for field use: have qualified counsel in Australian Capital Territory review and adapt before any official filing.",
+      "fieldReady": false,
+      "disclaimerLevel": "structured_draft",
+      "province": "Australian Capital Territory",
+      "countryCodes": "au",
+      "stateNames": [
+        "australian capital territory"
+      ],
+      "regionMode": "text",
+      "regionLabelFr": "Région",
+      "regionLabelEn": "Region",
+      "types": [
+        {
+          "id": "travailleurs",
+          "label": "Worker",
+          "hint": "Worker members"
+        },
+        {
+          "id": "consommateurs",
+          "label": "Consumer",
+          "hint": "User / consumer members"
+        },
+        {
+          "id": "solidarite",
+          "label": "Multi-stakeholder",
+          "hint": "More than one member class"
+        }
+      ],
+      "generatorUrl": "web/generate.html?jur=au-act",
+      "notes": "Territory.",
+      "legal_system": "common_law",
+      "tier": "subnational"
+    },
+    "au-nt": {
+      "key": "au-nt",
+      "id": "AU-NT",
+      "path": "AU/NT",
+      "name": "Northern Territory",
+      "countryName": "Australia",
+      "status": "scaffold",
+      "lang": "en",
+      "uiLang": "en",
+      "langDefault": "en",
+      "law": {
+        "name": "Co-operatives (National Uniform Legislation) Act 2015 (NT)",
+        "registry": "Local co-operative registry (verify)",
+        "source_url": "https://legislation.nt.gov.au/"
+      },
+      "lexicon": {
+        "mission": "purpose",
+        "missionLegal": "objects / purpose",
+        "articles": "articles",
+        "bylaws": "bylaws",
+        "board": "board of directors",
+        "shares": "qualifying shares",
+        "patronage": "patronage returns",
+        "reserve": "indivisible reserve",
+        "office": "registered office",
+        "meeting": "members’ meeting"
+      },
+      "typeLabels": {
+        "worker": "Worker",
+        "consumer": "Consumer",
+        "multi_stakeholder": "Multi-stakeholder"
+      },
+      "constraints": {
+        "solidarityMinClasses": 0,
+        "supportBoardMaxThird": false,
+        "reserveMinPercent": null,
+        "languageCharter": false
+      },
+      "missionLegalNote": "This purpose expresses the co-operative’s mission under local law (Co-operatives (National Uniform Legislation) Act 2015 (NT)). This handbook is a structured draft for field use: have qualified counsel in Northern Territory review and adapt before any official filing.",
+      "fieldReady": false,
+      "disclaimerLevel": "structured_draft",
+      "province": "Northern Territory",
+      "countryCodes": "au",
+      "stateNames": [
+        "northern territory"
+      ],
+      "regionMode": "text",
+      "regionLabelFr": "Région",
+      "regionLabelEn": "Region",
+      "types": [
+        {
+          "id": "travailleurs",
+          "label": "Worker",
+          "hint": "Worker members"
+        },
+        {
+          "id": "consommateurs",
+          "label": "Consumer",
+          "hint": "User / consumer members"
+        },
+        {
+          "id": "solidarite",
+          "label": "Multi-stakeholder",
+          "hint": "More than one member class"
+        }
+      ],
+      "generatorUrl": "web/generate.html?jur=au-nt",
+      "notes": "Territory.",
+      "legal_system": "common_law",
+      "tier": "subnational"
+    },
+    "br": {
+      "key": "br",
+      "id": "BR",
+      "path": "BR",
+      "name": "Brazil (national)",
+      "countryName": "Brazil",
+      "status": "scaffold",
+      "lang": "en",
+      "uiLang": "pt",
+      "langDefault": "en",
+      "law": {
+        "name": "Lei nº 5.764/1971 (Política Nacional de Cooperativismo) e alterações",
+        "registry": "Local co-operative registry (verify)",
+        "source_url": "https://www.planalto.gov.br/ccivil_03/leis/l5764.htm"
+      },
+      "lexicon": {
+        "mission": "objeto social",
+        "missionLegal": "objeto",
+        "articles": "estatuto",
+        "bylaws": "regimento interno",
+        "board": "conselho de administração",
+        "shares": "quotas / partes",
+        "patronage": "sobras / retornos",
+        "reserve": "reserva indivisível",
+        "office": "sede",
+        "meeting": "assembleia"
+      },
+      "typeLabels": {
+        "worker": "de trabalho",
+        "consumer": "de consumo",
+        "multi_stakeholder": "mista"
+      },
+      "constraints": {
+        "solidarityMinClasses": 0,
+        "supportBoardMaxThird": false,
+        "reserveMinPercent": null,
+        "languageCharter": false
+      },
+      "missionLegalNote": "This purpose expresses the co-operative’s mission under local law (Lei nº 5.764/1971 (Política Nacional de Cooperativismo) e alterações). This handbook is a structured draft for field use: have qualified counsel in Brazil (national) review and adapt before any official filing.",
+      "fieldReady": false,
+      "disclaimerLevel": "structured_draft",
+      "province": "Brazil (national)",
+      "countryCodes": "br",
+      "stateNames": [
+        "brazil (national)"
+      ],
+      "regionMode": "text",
+      "regionLabelFr": "Région",
+      "regionLabelEn": "Region",
+      "types": [
+        {
+          "id": "travailleurs",
+          "label": "de trabalho",
+          "hint": "Worker members"
+        },
+        {
+          "id": "consommateurs",
+          "label": "de consumo",
+          "hint": "User / consumer members"
+        },
+        {
+          "id": "solidarite",
+          "label": "mista",
+          "hint": "More than one member class"
+        }
+      ],
+      "generatorUrl": "web/generate.html?jur=br",
+      "notes": "National co-operative policy statute; sectoral rules may apply.",
+      "legal_system": "civil_law",
+      "tier": "national"
+    },
+    "qc": {
+      "key": "qc",
+      "id": "CA-QC",
+      "path": "CA/QC",
+      "name": "Québec",
+      "countryName": "Canada",
+      "status": "live",
+      "lang": "fr",
+      "uiLang": "fr",
+      "langDefault": "fr",
+      "law": {
+        "name": "Loi sur les coopératives (RLRQ, c. C-67.2)",
+        "registry": "Registraire des entreprises du Québec (REQ)",
+        "source_url": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-67.2"
+      },
+      "lexicon": {
+        "mission": "but",
+        "missionLegal": "objet / but",
+        "articles": "statuts",
+        "bylaws": "règlement interne",
+        "board": "conseil d’administration",
+        "shares": "parts",
+        "patronage": "ristournes",
+        "reserve": "réserve impartageable",
+        "office": "siège social",
+        "meeting": "assemblée des membres"
+      },
+      "typeLabels": {
+        "worker": "de travailleurs",
+        "consumer": "de consommateurs",
+        "multi_stakeholder": "multi-parties prenantes"
+      },
+      "constraints": {
+        "solidarityMinClasses": 2,
+        "supportBoardMaxThird": true,
+        "reserveMinPercent": 10,
+        "languageCharter": true
+      },
+      "missionLegalNote": "En droit québécois, ce but constitue l’« objet » de la coopérative au sens de la Loi sur les coopératives (C-67.2). Le manuel utilise « but » ou « mission » pour la clarté; le dépôt officiel peut reprendre le mot légal « objet ».",
+      "fieldReady": true,
+      "disclaimerLevel": "certified_local",
+      "province": "Québec",
+      "countryCodes": "ca",
+      "stateNames": [
+        "québec"
+      ],
+      "regionMode": "text",
+      "regionLabelFr": "Région",
+      "regionLabelEn": "Region",
+      "types": [
+        {
+          "id": "travailleurs",
+          "label": "de travailleurs",
+          "hint": "Worker members"
+        },
+        {
+          "id": "consommateurs",
+          "label": "de consommateurs",
+          "hint": "User / consumer members"
+        },
+        {
+          "id": "solidarite",
+          "label": "multi-parties prenantes",
+          "hint": "More than one member class"
+        }
+      ],
+      "generatorUrl": "web/generate.html?jur=qc",
+      "notes": "Live handbook + bots.",
+      "legal_system": "civil_law",
+      "tier": "subnational"
+    },
+    "on": {
+      "key": "on",
+      "id": "CA-ON",
+      "path": "CA/ON",
+      "name": "Ontario",
+      "countryName": "Canada",
+      "status": "live",
+      "lang": "en",
+      "uiLang": "en",
+      "langDefault": "en",
+      "law": {
+        "name": "Co-operative Corporations Act (RSO 1990, c. C.35)",
+        "registry": "Ontario Business Registry",
+        "source_url": "https://www.ontario.ca/laws/statute/90c35"
+      },
+      "lexicon": {
+        "mission": "purpose",
+        "missionLegal": "objects / purpose",
+        "articles": "articles",
+        "bylaws": "bylaws",
+        "board": "board of directors",
+        "shares": "qualifying shares",
+        "patronage": "patronage returns",
+        "reserve": "indivisible reserve",
+        "office": "registered office",
+        "meeting": "members’ meeting"
+      },
+      "typeLabels": {
+        "worker": "Worker",
+        "consumer": "Consumer",
+        "multi_stakeholder": "Multi-stakeholder"
+      },
+      "constraints": {
+        "solidarityMinClasses": 0,
+        "supportBoardMaxThird": false,
+        "reserveMinPercent": null,
+        "languageCharter": false
+      },
+      "missionLegalNote": "This purpose is the co-operative’s mission under the Co-operative Corporations Act (often called “objects” in articles). Have counsel review before filing.",
+      "fieldReady": true,
+      "disclaimerLevel": "certified_local",
+      "province": "Ontario",
+      "countryCodes": "ca",
+      "stateNames": [
+        "ontario"
+      ],
+      "regionMode": "text",
+      "regionLabelFr": "Région",
+      "regionLabelEn": "Region",
+      "types": [
+        {
+          "id": "travailleurs",
+          "label": "Worker",
+          "hint": "Worker members"
+        },
+        {
+          "id": "consommateurs",
+          "label": "Consumer",
+          "hint": "User / consumer members"
+        },
+        {
+          "id": "solidarite",
+          "label": "Multi-stakeholder",
+          "hint": "More than one member class"
+        }
+      ],
+      "generatorUrl": "web/generate.html?jur=on",
+      "notes": "Live handbook + bots.",
+      "legal_system": "common_law",
+      "tier": "subnational"
+    },
+    "mb": {
+      "key": "mb",
+      "id": "CA-MB",
+      "path": "CA/MB",
+      "name": "Manitoba",
+      "countryName": "Canada",
+      "status": "live",
+      "lang": "en",
+      "uiLang": "en",
+      "langDefault": "en",
+      "law": {
+        "name": "The Cooperatives Act (Manitoba)",
+        "registry": "Companies Office (Manitoba)",
+        "source_url": "https://web2.gov.mb.ca/laws/statutes/ccsm/c223e.php"
+      },
+      "lexicon": {
+        "mission": "purpose",
+        "missionLegal": "objects / purpose",
+        "articles": "articles",
+        "bylaws": "bylaws",
+        "board": "board of directors",
+        "shares": "qualifying shares",
+        "patronage": "patronage returns",
+        "reserve": "indivisible reserve",
+        "office": "registered office",
+        "meeting": "members’ meeting"
+      },
+      "typeLabels": {
+        "worker": "Worker",
+        "consumer": "Consumer",
+        "multi_stakeholder": "Multi-stakeholder"
+      },
+      "constraints": {
+        "solidarityMinClasses": 0,
+        "supportBoardMaxThird": false,
+        "reserveMinPercent": null,
+        "languageCharter": false
+      },
+      "missionLegalNote": "This purpose is the co-operative’s mission under The Cooperatives Act (Manitoba). Have counsel review before filing.",
+      "fieldReady": true,
+      "disclaimerLevel": "certified_local",
+      "province": "Manitoba",
+      "countryCodes": "ca",
+      "stateNames": [
+        "manitoba"
+      ],
+      "regionMode": "text",
+      "regionLabelFr": "Région",
+      "regionLabelEn": "Region",
+      "types": [
+        {
+          "id": "travailleurs",
+          "label": "Worker",
+          "hint": "Worker members"
+        },
+        {
+          "id": "consommateurs",
+          "label": "Consumer",
+          "hint": "User / consumer members"
+        },
+        {
+          "id": "solidarite",
+          "label": "Multi-stakeholder",
+          "hint": "More than one member class"
+        }
+      ],
+      "generatorUrl": "web/generate.html?jur=mb",
+      "notes": "Live handbook + bots.",
+      "legal_system": "common_law",
+      "tier": "subnational"
+    },
+    "bc": {
+      "key": "bc",
+      "id": "CA-BC",
+      "path": "CA/BC",
+      "name": "British Columbia",
+      "countryName": "Canada",
+      "status": "live",
+      "lang": "en",
+      "uiLang": "en",
+      "langDefault": "en",
+      "law": {
+        "name": "Cooperative Association Act (SBC 1999, c. 28)",
+        "registry": "BC Registries",
+        "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/99028_01"
+      },
+      "lexicon": {
+        "mission": "purpose",
+        "missionLegal": "objects / purpose",
+        "articles": "articles",
+        "bylaws": "bylaws",
+        "board": "board of directors",
+        "shares": "qualifying shares",
+        "patronage": "patronage returns",
+        "reserve": "indivisible reserve",
+        "office": "registered office",
+        "meeting": "members’ meeting"
+      },
+      "typeLabels": {
+        "worker": "Worker",
+        "consumer": "Consumer",
+        "multi_stakeholder": "Multi-stakeholder"
+      },
+      "constraints": {
+        "solidarityMinClasses": 0,
+        "supportBoardMaxThird": false,
+        "reserveMinPercent": null,
+        "languageCharter": false
+      },
+      "missionLegalNote": "This purpose is the co-operative’s mission under the Cooperative Association Act (B.C.). Have counsel review before filing.",
+      "fieldReady": true,
+      "disclaimerLevel": "certified_local",
+      "province": "British Columbia",
+      "countryCodes": "ca",
+      "stateNames": [
+        "british columbia"
+      ],
+      "regionMode": "text",
+      "regionLabelFr": "Région",
+      "regionLabelEn": "Region",
+      "types": [
+        {
+          "id": "travailleurs",
+          "label": "Worker",
+          "hint": "Worker members"
+        },
+        {
+          "id": "consommateurs",
+          "label": "Consumer",
+          "hint": "User / consumer members"
+        },
+        {
+          "id": "solidarite",
+          "label": "Multi-stakeholder",
+          "hint": "More than one member class"
+        }
+      ],
+      "generatorUrl": "web/generate.html?jur=bc",
+      "notes": "Live handbook + bots.",
+      "legal_system": "common_law",
+      "tier": "subnational"
+    },
+    "ab": {
+      "key": "ab",
+      "id": "CA-AB",
+      "path": "CA/AB",
+      "name": "Alberta",
+      "countryName": "Canada",
+      "status": "scaffold",
+      "lang": "en",
+      "uiLang": "en",
+      "langDefault": "en",
+      "law": {
+        "name": "Cooperatives Act (Alberta)",
+        "registry": "Local co-operative registry (verify)",
+        "source_url": "https://www.alberta.ca/"
+      },
+      "lexicon": {
+        "mission": "purpose",
+        "missionLegal": "objects / purpose",
+        "articles": "articles",
+        "bylaws": "bylaws",
+        "board": "board of directors",
+        "shares": "qualifying shares",
+        "patronage": "patronage returns",
+        "reserve": "indivisible reserve",
+        "office": "registered office",
+        "meeting": "members’ meeting"
+      },
+      "typeLabels": {
+        "worker": "Worker",
+        "consumer": "Consumer",
+        "multi_stakeholder": "Multi-stakeholder"
+      },
+      "constraints": {
+        "solidarityMinClasses": 0,
+        "supportBoardMaxThird": false,
+        "reserveMinPercent": null,
+        "languageCharter": false
+      },
+      "missionLegalNote": "This purpose expresses the co-operative’s mission under local law (Cooperatives Act (Alberta)). This handbook is a structured draft for field use: have qualified counsel in Alberta review and adapt before any official filing.",
+      "fieldReady": false,
+      "disclaimerLevel": "structured_draft",
+      "province": "Alberta",
+      "countryCodes": "ca",
+      "stateNames": [
+        "alberta"
+      ],
+      "regionMode": "text",
+      "regionLabelFr": "Région",
+      "regionLabelEn": "Region",
+      "types": [
+        {
+          "id": "travailleurs",
+          "label": "Worker",
+          "hint": "Worker members"
+        },
+        {
+          "id": "consommateurs",
+          "label": "Consumer",
+          "hint": "User / consumer members"
+        },
+        {
+          "id": "solidarite",
+          "label": "Multi-stakeholder",
+          "hint": "More than one member class"
+        }
+      ],
+      "generatorUrl": "web/generate.html?jur=ab",
+      "notes": "Provincial co-op statute — bootstrap next.",
+      "legal_system": "common_law",
+      "tier": "subnational"
+    },
+    "sk": {
+      "key": "sk",
+      "id": "CA-SK",
+      "path": "CA/SK",
+      "name": "Saskatchewan",
+      "countryName": "Canada",
+      "status": "scaffold",
+      "lang": "en",
+      "uiLang": "en",
+      "langDefault": "en",
+      "law": {
+        "name": "The Co-operatives Act, 1996 (Saskatchewan)",
+        "registry": "Local co-operative registry (verify)",
+        "source_url": "https://www.saskatchewan.ca/"
+      },
+      "lexicon": {
+        "mission": "purpose",
+        "missionLegal": "objects / purpose",
+        "articles": "articles",
+        "bylaws": "bylaws",
+        "board": "board of directors",
+        "shares": "qualifying shares",
+        "patronage": "patronage returns",
+        "reserve": "indivisible reserve",
+        "office": "registered office",
+        "meeting": "members’ meeting"
+      },
+      "typeLabels": {
+        "worker": "Worker",
+        "consumer": "Consumer",
+        "multi_stakeholder": "Multi-stakeholder"
+      },
+      "constraints": {
+        "solidarityMinClasses": 0,
+        "supportBoardMaxThird": false,
+        "reserveMinPercent": null,
+        "languageCharter": false
+      },
+      "missionLegalNote": "This purpose expresses the co-operative’s mission under local law (The Co-operatives Act, 1996 (Saskatchewan)). This handbook is a structured draft for field use: have qualified counsel in Saskatchewan review and adapt before any official filing.",
+      "fieldReady": false,
+      "disclaimerLevel": "structured_draft",
+      "province": "Saskatchewan",
+      "countryCodes": "ca",
+      "stateNames": [
+        "saskatchewan"
+      ],
+      "regionMode": "text",
+      "regionLabelFr": "Région",
+      "regionLabelEn": "Region",
+      "types": [
+        {
+          "id": "travailleurs",
+          "label": "Worker",
+          "hint": "Worker members"
+        },
+        {
+          "id": "consommateurs",
+          "label": "Consumer",
+          "hint": "User / consumer members"
+        },
+        {
+          "id": "solidarite",
+          "label": "Multi-stakeholder",
+          "hint": "More than one member class"
+        }
+      ],
+      "generatorUrl": "web/generate.html?jur=sk",
+      "notes": "Provincial.",
+      "legal_system": "common_law",
+      "tier": "subnational"
+    },
+    "fed": {
+      "key": "fed",
+      "id": "CA-FED",
+      "path": "CA/FED",
+      "name": "Canada (federal multi-provincial)",
+      "countryName": "Canada",
+      "status": "scaffold",
+      "lang": "en",
+      "uiLang": "en",
+      "langDefault": "en",
+      "law": {
+        "name": "Canada Cooperatives Act (S.C. 1998, c. 1)",
+        "registry": "Local co-operative registry (verify)",
+        "source_url": "https://laws-lois.justice.gc.ca/eng/acts/C-1.7/"
+      },
+      "lexicon": {
+        "mission": "purpose",
+        "missionLegal": "objects / purpose",
+        "articles": "articles",
+        "bylaws": "bylaws",
+        "board": "board of directors",
+        "shares": "qualifying shares",
+        "patronage": "patronage returns",
+        "reserve": "indivisible reserve",
+        "office": "registered office",
+        "meeting": "members’ meeting"
+      },
+      "typeLabels": {
+        "worker": "Worker",
+        "consumer": "Consumer",
+        "multi_stakeholder": "Multi-stakeholder"
+      },
+      "constraints": {
+        "solidarityMinClasses": 0,
+        "supportBoardMaxThird": false,
+        "reserveMinPercent": null,
+        "languageCharter": false
+      },
+      "missionLegalNote": "This purpose expresses the co-operative’s mission under local law (Canada Cooperatives Act (S.C. 1998, c. 1)). This handbook is a structured draft for field use: have qualified counsel in Canada (federal multi-provincial) review and adapt before any official filing.",
+      "fieldReady": false,
+      "disclaimerLevel": "structured_draft",
+      "province": "Canada (federal multi-provincial)",
+      "countryCodes": "ca",
+      "stateNames": [
+        "canada (federal multi-provincial)"
+      ],
+      "regionMode": "text",
+      "regionLabelFr": "Région",
+      "regionLabelEn": "Region",
+      "types": [
+        {
+          "id": "travailleurs",
+          "label": "Worker",
+          "hint": "Worker members"
+        },
+        {
+          "id": "consommateurs",
+          "label": "Consumer",
+          "hint": "User / consumer members"
+        },
+        {
+          "id": "solidarite",
+          "label": "Multi-stakeholder",
+          "hint": "More than one member class"
+        }
+      ],
+      "generatorUrl": "web/generate.html?jur=fed",
+      "notes": "Optional federal charter for multi-jurisdictional co-ops — not a replacement for provincial modules.",
+      "legal_system": "common_law",
+      "tier": "subnational"
+    },
+    "cn": {
+      "key": "cn",
+      "id": "CN",
+      "path": "CN",
+      "name": "China (national)",
+      "countryName": "China",
+      "status": "scaffold",
+      "lang": "en",
+      "uiLang": "zh",
+      "langDefault": "en",
+      "law": {
+        "name": "Law of the People's Republic of China on Farmers' Professional Cooperatives (and related co-op forms)",
+        "registry": "Local co-operative registry (verify)",
+        "source_url": "https://www.npc.gov.cn/"
+      },
+      "lexicon": {
+        "mission": "宗旨",
+        "missionLegal": "经营范围/目的",
+        "articles": "章程",
+        "bylaws": "内部规章",
+        "board": "理事会",
+        "shares": "出资",
+        "patronage": "惠顾返还",
+        "reserve": "不可分割公积金",
+        "office": "住所",
+        "meeting": "成员大会"
+      },
+      "typeLabels": {
+        "worker": "Worker",
+        "consumer": "Consumer",
+        "multi_stakeholder": "Multi-stakeholder"
+      },
+      "constraints": {
+        "solidarityMinClasses": 0,
+        "supportBoardMaxThird": false,
+        "reserveMinPercent": null,
+        "languageCharter": false
+      },
+      "missionLegalNote": "This purpose expresses the co-operative’s mission under local law (Law of the People's Republic of China on Farmers' Professional Cooperatives (and related co-op forms)). This handbook is a structured draft for field use: have qualified counsel in China (national) review and adapt before any official filing.",
+      "fieldReady": false,
+      "disclaimerLevel": "structured_draft",
+      "province": "China (national)",
+      "countryCodes": "cn",
+      "stateNames": [
+        "china (national)"
+      ],
+      "regionMode": "text",
+      "regionLabelFr": "Région",
+      "regionLabelEn": "Region",
+      "types": [
+        {
+          "id": "travailleurs",
+          "label": "Worker",
+          "hint": "Worker members"
+        },
+        {
+          "id": "consommateurs",
+          "label": "Consumer",
+          "hint": "User / consumer members"
+        },
+        {
+          "id": "solidarite",
+          "label": "Multi-stakeholder",
+          "hint": "More than one member class"
+        }
+      ],
+      "generatorUrl": "web/generate.html?jur=cn",
+      "notes": "Multiple co-op vehicle types; verify English/official consolidation before concordance.",
+      "legal_system": "civil_law",
+      "tier": "national"
+    },
+    "fr": {
+      "key": "fr",
+      "id": "FR",
+      "path": "FR",
+      "name": "France (national)",
+      "countryName": "France",
+      "status": "scaffold",
+      "lang": "fr",
+      "uiLang": "fr",
+      "langDefault": "fr",
+      "law": {
+        "name": "Loi n° 47-1775 du 10 septembre 1947 portant statut de la coopération (et Code de commerce)",
+        "registry": "Local co-operative registry (verify)",
+        "source_url": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000684004"
+      },
+      "lexicon": {
+        "mission": "but",
+        "missionLegal": "objet / but",
+        "articles": "statuts",
+        "bylaws": "règlement interne",
+        "board": "conseil d’administration",
+        "shares": "parts",
+        "patronage": "ristournes",
+        "reserve": "réserve impartageable",
+        "office": "siège social",
+        "meeting": "assemblée des membres"
+      },
+      "typeLabels": {
+        "worker": "de travailleurs",
+        "consumer": "de consommateurs",
+        "multi_stakeholder": "multi-parties prenantes"
+      },
+      "constraints": {
+        "solidarityMinClasses": 0,
+        "supportBoardMaxThird": false,
+        "reserveMinPercent": null,
+        "languageCharter": false
+      },
+      "missionLegalNote": "Ce but exprime la mission de la coopérative selon le droit local (Loi n° 47-1775 du 10 septembre 1947 portant statut de la coopération (et Code de commerce)). Ce manuel est un brouillon structuré pour le terrain : faites-le valider par un professionnel compétent à France (national) avant tout dépôt officiel.",
+      "fieldReady": false,
+      "disclaimerLevel": "structured_draft",
+      "province": "France (national)",
+      "countryCodes": "fr",
+      "stateNames": [
+        "france (national)"
+      ],
+      "regionMode": "text",
+      "regionLabelFr": "Région",
+      "regionLabelEn": "Region",
+      "types": [
+        {
+          "id": "travailleurs",
+          "label": "de travailleurs",
+          "hint": "Worker members"
+        },
+        {
+          "id": "consommateurs",
+          "label": "de consommateurs",
+          "hint": "User / consumer members"
+        },
+        {
+          "id": "solidarite",
+          "label": "multi-parties prenantes",
+          "hint": "More than one member class"
+        }
+      ],
+      "generatorUrl": "web/generate.html?jur=fr",
+      "notes": "National; sectoral codes may layer on top.",
+      "legal_system": "civil_law",
+      "tier": "national"
+    },
+    "de": {
+      "key": "de",
+      "id": "DE",
+      "path": "DE",
+      "name": "Germany (national)",
+      "countryName": "Germany",
+      "status": "scaffold",
+      "lang": "en",
+      "uiLang": "de",
+      "langDefault": "en",
+      "law": {
+        "name": "Genossenschaftsgesetz (GenG)",
+        "registry": "Local co-operative registry (verify)",
+        "source_url": "https://www.gesetze-im-internet.de/geng/"
+      },
+      "lexicon": {
+        "mission": "Zweck",
+        "missionLegal": "Gegenstand",
+        "articles": "Satzung",
+        "bylaws": "Geschäftsordnung",
+        "board": "Vorstand / Aufsichtsrat",
+        "shares": "Geschäftsanteile",
+        "patronage": "Rückvergütung",
+        "reserve": "unteilbare Rücklage",
+        "office": "Sitz",
+        "meeting": "Generalversammlung"
+      },
+      "typeLabels": {
+        "worker": "Produktiv",
+        "consumer": "Konsum",
+        "multi_stakeholder": "Mehrparteien"
+      },
+      "constraints": {
+        "solidarityMinClasses": 0,
+        "supportBoardMaxThird": false,
+        "reserveMinPercent": null,
+        "languageCharter": false
+      },
+      "missionLegalNote": "This purpose expresses the co-operative’s mission under local law (Genossenschaftsgesetz (GenG)). This handbook is a structured draft for field use: have qualified counsel in Germany (national) review and adapt before any official filing.",
+      "fieldReady": false,
+      "disclaimerLevel": "structured_draft",
+      "province": "Germany (national)",
+      "countryCodes": "de",
+      "stateNames": [
+        "germany (national)"
+      ],
+      "regionMode": "text",
+      "regionLabelFr": "Région",
+      "regionLabelEn": "Region",
+      "types": [
+        {
+          "id": "travailleurs",
+          "label": "Produktiv",
+          "hint": "Worker members"
+        },
+        {
+          "id": "consommateurs",
+          "label": "Konsum",
+          "hint": "User / consumer members"
+        },
+        {
+          "id": "solidarite",
+          "label": "Mehrparteien",
+          "hint": "More than one member class"
+        }
+      ],
+      "generatorUrl": "web/generate.html?jur=de",
+      "notes": "Federal co-operative associations act; Länder administer.",
+      "legal_system": "civil_law",
+      "tier": "national"
+    },
+    "in-multi": {
+      "key": "in-multi",
+      "id": "IN-MULTI",
+      "path": "IN/MULTI",
+      "name": "India (multi-state)",
+      "countryName": "India",
+      "status": "scaffold",
+      "lang": "en",
+      "uiLang": "en",
+      "langDefault": "en",
+      "law": {
+        "name": "Multi-State Cooperative Societies Act, 2002",
+        "registry": "Local co-operative registry (verify)",
+        "source_url": "https://www.india.gov.in/"
+      },
+      "lexicon": {
+        "mission": "purpose",
+        "missionLegal": "objects / purpose",
+        "articles": "articles",
+        "bylaws": "bylaws",
+        "board": "board of directors",
+        "shares": "qualifying shares",
+        "patronage": "patronage returns",
+        "reserve": "indivisible reserve",
+        "office": "registered office",
+        "meeting": "members’ meeting"
+      },
+      "typeLabels": {
+        "worker": "Worker",
+        "consumer": "Consumer",
+        "multi_stakeholder": "Multi-stakeholder"
+      },
+      "constraints": {
+        "solidarityMinClasses": 0,
+        "supportBoardMaxThird": false,
+        "reserveMinPercent": null,
+        "languageCharter": false
+      },
+      "missionLegalNote": "This purpose expresses the co-operative’s mission under local law (Multi-State Cooperative Societies Act, 2002). This handbook is a structured draft for field use: have qualified counsel in India (multi-state) review and adapt before any official filing.",
+      "fieldReady": false,
+      "disclaimerLevel": "structured_draft",
+      "province": "India (multi-state)",
+      "countryCodes": "in",
+      "stateNames": [
+        "india (multi-state)"
+      ],
+      "regionMode": "text",
+      "regionLabelFr": "Région",
+      "regionLabelEn": "Region",
+      "types": [
+        {
+          "id": "travailleurs",
+          "label": "Worker",
+          "hint": "Worker members"
+        },
+        {
+          "id": "consommateurs",
+          "label": "Consumer",
+          "hint": "User / consumer members"
+        },
+        {
+          "id": "solidarite",
+          "label": "Multi-stakeholder",
+          "hint": "More than one member class"
+        }
+      ],
+      "generatorUrl": "web/generate.html?jur=in-multi",
+      "notes": "Federal for multi-state societies; most co-ops are under State Co-operative Societies Acts.",
+      "legal_system": "common_law",
+      "tier": "mixed"
+    },
+    "in-mh": {
+      "key": "in-mh",
+      "id": "IN-MH",
+      "path": "IN/MH",
+      "name": "Maharashtra (example state)",
+      "countryName": "India",
+      "status": "scaffold",
+      "lang": "en",
+      "uiLang": "en",
+      "langDefault": "en",
+      "law": {
+        "name": "Maharashtra Co-operative Societies Act, 1960",
+        "registry": "Local co-operative registry (verify)",
+        "source_url": "https://www.maharashtra.gov.in/"
+      },
+      "lexicon": {
+        "mission": "purpose",
+        "missionLegal": "objects / purpose",
+        "articles": "articles",
+        "bylaws": "bylaws",
+        "board": "board of directors",
+        "shares": "qualifying shares",
+        "patronage": "patronage returns",
+        "reserve": "indivisible reserve",
+        "office": "registered office",
+        "meeting": "members’ meeting"
+      },
+      "typeLabels": {
+        "worker": "Worker",
+        "consumer": "Consumer",
+        "multi_stakeholder": "Multi-stakeholder"
+      },
+      "constraints": {
+        "solidarityMinClasses": 0,
+        "supportBoardMaxThird": false,
+        "reserveMinPercent": null,
+        "languageCharter": false
+      },
+      "missionLegalNote": "This purpose expresses the co-operative’s mission under local law (Maharashtra Co-operative Societies Act, 1960). This handbook is a structured draft for field use: have qualified counsel in Maharashtra (example state) review and adapt before any official filing.",
+      "fieldReady": false,
+      "disclaimerLevel": "structured_draft",
+      "province": "Maharashtra (example state)",
+      "countryCodes": "in",
+      "stateNames": [
+        "maharashtra (example state)"
+      ],
+      "regionMode": "text",
+      "regionLabelFr": "Région",
+      "regionLabelEn": "Region",
+      "types": [
+        {
+          "id": "travailleurs",
+          "label": "Worker",
+          "hint": "Worker members"
+        },
+        {
+          "id": "consommateurs",
+          "label": "Consumer",
+          "hint": "User / consumer members"
+        },
+        {
+          "id": "solidarite",
+          "label": "Multi-stakeholder",
+          "hint": "More than one member class"
+        }
+      ],
+      "generatorUrl": "web/generate.html?jur=in-mh",
+      "notes": "Illustrative state leaf; add other states as needed (IN/<ST>).",
+      "legal_system": "common_law",
+      "tier": "mixed"
+    },
+    "id": {
+      "key": "id",
+      "id": "ID",
+      "path": "ID",
+      "name": "Indonesia (national)",
+      "countryName": "Indonesia",
+      "status": "scaffold",
+      "lang": "en",
+      "uiLang": "id",
+      "langDefault": "en",
+      "law": {
+        "name": "Undang-Undang Perkoperasian (Cooperative Law — verify current number)",
+        "registry": "Local co-operative registry (verify)",
+        "source_url": "https://www.peraturan.go.id/"
+      },
+      "lexicon": {
+        "mission": "maksud dan tujuan",
+        "missionLegal": "maksud dan tujuan",
+        "articles": "anggaran dasar",
+        "bylaws": "anggaran rumah tangga",
+        "board": "pengurus",
+        "shares": "simpanan pokok / wajib",
+        "patronage": "SHU",
+        "reserve": "cadangan yang tidak dapat dibagi",
+        "office": "kedudukan",
+        "meeting": "rapat anggota"
+      },
+      "typeLabels": {
+        "worker": "Worker",
+        "consumer": "Consumer",
+        "multi_stakeholder": "Multi-stakeholder"
+      },
+      "constraints": {
+        "solidarityMinClasses": 0,
+        "supportBoardMaxThird": false,
+        "reserveMinPercent": null,
+        "languageCharter": false
+      },
+      "missionLegalNote": "This purpose expresses the co-operative’s mission under local law (Undang-Undang Perkoperasian (Cooperative Law — verify current number)). This handbook is a structured draft for field use: have qualified counsel in Indonesia (national) review and adapt before any official filing.",
+      "fieldReady": false,
+      "disclaimerLevel": "structured_draft",
+      "province": "Indonesia (national)",
+      "countryCodes": "id",
+      "stateNames": [
+        "indonesia (national)"
+      ],
+      "regionMode": "text",
+      "regionLabelFr": "Région",
+      "regionLabelEn": "Region",
+      "types": [
+        {
+          "id": "travailleurs",
+          "label": "Worker",
+          "hint": "Worker members"
+        },
+        {
+          "id": "consommateurs",
+          "label": "Consumer",
+          "hint": "User / consumer members"
+        },
+        {
+          "id": "solidarite",
+          "label": "Multi-stakeholder",
+          "hint": "More than one member class"
+        }
+      ],
+      "generatorUrl": "web/generate.html?jur=id",
+      "notes": "Confirm current UU number and implementing regulations.",
+      "legal_system": "civil_law",
+      "tier": "national"
+    },
+    "it": {
+      "key": "it",
+      "id": "IT",
+      "path": "IT",
+      "name": "Italy (national)",
+      "countryName": "Italy",
+      "status": "scaffold",
+      "lang": "en",
+      "uiLang": "it",
+      "langDefault": "en",
+      "law": {
+        "name": "Codice civile (titolo VI società cooperative) e leggi speciali",
+        "registry": "Local co-operative registry (verify)",
+        "source_url": "https://www.normattiva.it/"
+      },
+      "lexicon": {
+        "mission": "scopo",
+        "missionLegal": "oggetto sociale",
+        "articles": "statuto",
+        "bylaws": "regolamento",
+        "board": "consiglio di amministrazione",
+        "shares": "quote",
+        "patronage": "ristorni",
+        "reserve": "riserva indivisibile",
+        "office": "sede",
+        "meeting": "assemblea"
+      },
+      "typeLabels": {
+        "worker": "Worker",
+        "consumer": "Consumer",
+        "multi_stakeholder": "Multi-stakeholder"
+      },
+      "constraints": {
+        "solidarityMinClasses": 0,
+        "supportBoardMaxThird": false,
+        "reserveMinPercent": null,
+        "languageCharter": false
+      },
+      "missionLegalNote": "This purpose expresses the co-operative’s mission under local law (Codice civile (titolo VI società cooperative) e leggi speciali). This handbook is a structured draft for field use: have qualified counsel in Italy (national) review and adapt before any official filing.",
+      "fieldReady": false,
+      "disclaimerLevel": "structured_draft",
+      "province": "Italy (national)",
+      "countryCodes": "it",
+      "stateNames": [
+        "italy (national)"
+      ],
+      "regionMode": "text",
+      "regionLabelFr": "Région",
+      "regionLabelEn": "Region",
+      "types": [
+        {
+          "id": "travailleurs",
+          "label": "Worker",
+          "hint": "Worker members"
+        },
+        {
+          "id": "consommateurs",
+          "label": "Consumer",
+          "hint": "User / consumer members"
+        },
+        {
+          "id": "solidarite",
+          "label": "Multi-stakeholder",
+          "hint": "More than one member class"
+        }
+      ],
+      "generatorUrl": "web/generate.html?jur=it",
+      "notes": "Civil Code + special co-op legislation.",
+      "legal_system": "civil_law",
+      "tier": "national"
+    },
+    "jp": {
+      "key": "jp",
+      "id": "JP",
+      "path": "JP",
+      "name": "Japan (national / multi-act)",
+      "countryName": "Japan",
+      "status": "scaffold",
+      "lang": "en",
+      "uiLang": "ja",
+      "langDefault": "en",
+      "law": {
+        "name": "Sectoral co-op acts (e.g. Agricultural Co-operatives Act, Consumer Co-operative Act) — map by type",
+        "registry": "Local co-operative registry (verify)",
+        "source_url": "https://www.japaneselawtranslation.go.jp/"
+      },
+      "lexicon": {
+        "mission": "目的",
+        "missionLegal": "目的・事業",
+        "articles": "定款",
+        "bylaws": "規約",
+        "board": "理事会",
+        "shares": "出資",
+        "patronage": "利用分量配当",
+        "reserve": "不可分積立金",
+        "office": "主たる事務所",
+        "meeting": "総会"
+      },
+      "typeLabels": {
+        "worker": "Worker",
+        "consumer": "Consumer",
+        "multi_stakeholder": "Multi-stakeholder"
+      },
+      "constraints": {
+        "solidarityMinClasses": 0,
+        "supportBoardMaxThird": false,
+        "reserveMinPercent": null,
+        "languageCharter": false
+      },
+      "missionLegalNote": "This purpose expresses the co-operative’s mission under local law (Sectoral co-op acts (e.g. Agricultural Co-operatives Act, Consumer Co-operative Act) — map by type). This handbook is a structured draft for field use: have qualified counsel in Japan (national / multi-act) review and adapt before any official filing.",
+      "fieldReady": false,
+      "disclaimerLevel": "structured_draft",
+      "province": "Japan (national / multi-act)",
+      "countryCodes": "jp",
+      "stateNames": [
+        "japan (national / multi-act)"
+      ],
+      "regionMode": "text",
+      "regionLabelFr": "Région",
+      "regionLabelEn": "Region",
+      "types": [
+        {
+          "id": "travailleurs",
+          "label": "Worker",
+          "hint": "Worker members"
+        },
+        {
+          "id": "consommateurs",
+          "label": "Consumer",
+          "hint": "User / consumer members"
+        },
+        {
+          "id": "solidarite",
+          "label": "Multi-stakeholder",
+          "hint": "More than one member class"
+        }
+      ],
+      "generatorUrl": "web/generate.html?jur=jp",
+      "notes": "Japan uses multiple type-specific statutes rather than one general co-op code.",
+      "legal_system": "civil_law",
+      "tier": "national_sectoral"
+    },
+    "kr": {
+      "key": "kr",
+      "id": "KR",
+      "path": "KR",
+      "name": "Korea (national)",
+      "countryName": "Republic of Korea",
+      "status": "scaffold",
+      "lang": "en",
+      "uiLang": "ko",
+      "langDefault": "en",
+      "law": {
+        "name": "Framework Act on Cooperatives / related sectoral acts",
+        "registry": "Local co-operative registry (verify)",
+        "source_url": "https://www.law.go.kr/"
+      },
+      "lexicon": {
+        "mission": "목적",
+        "missionLegal": "목적·사업",
+        "articles": "정관",
+        "bylaws": "규약",
+        "board": "이사회",
+        "shares": "출자",
+        "patronage": "이용고배당",
+        "reserve": "불가분 적립금",
+        "office": "주사무소",
+        "meeting": "총회"
+      },
+      "typeLabels": {
+        "worker": "Worker",
+        "consumer": "Consumer",
+        "multi_stakeholder": "Multi-stakeholder"
+      },
+      "constraints": {
+        "solidarityMinClasses": 0,
+        "supportBoardMaxThird": false,
+        "reserveMinPercent": null,
+        "languageCharter": false
+      },
+      "missionLegalNote": "This purpose expresses the co-operative’s mission under local law (Framework Act on Cooperatives / related sectoral acts). This handbook is a structured draft for field use: have qualified counsel in Korea (national) review and adapt before any official filing.",
+      "fieldReady": false,
+      "disclaimerLevel": "structured_draft",
+      "province": "Korea (national)",
+      "countryCodes": "kr",
+      "stateNames": [
+        "korea (national)"
+      ],
+      "regionMode": "text",
+      "regionLabelFr": "Région",
+      "regionLabelEn": "Region",
+      "types": [
+        {
+          "id": "travailleurs",
+          "label": "Worker",
+          "hint": "Worker members"
+        },
+        {
+          "id": "consommateurs",
+          "label": "Consumer",
+          "hint": "User / consumer members"
+        },
+        {
+          "id": "solidarite",
+          "label": "Multi-stakeholder",
+          "hint": "More than one member class"
+        }
+      ],
+      "generatorUrl": "web/generate.html?jur=kr",
+      "notes": "Verify English title and sectoral layering.",
+      "legal_system": "civil_law",
+      "tier": "national"
+    },
+    "mx": {
+      "key": "mx",
+      "id": "MX",
+      "path": "MX",
+      "name": "Mexico (national)",
+      "countryName": "Mexico",
+      "status": "scaffold",
+      "lang": "en",
+      "uiLang": "es",
+      "langDefault": "en",
+      "law": {
+        "name": "Ley General de Sociedades Cooperativas",
+        "registry": "Local co-operative registry (verify)",
+        "source_url": "https://www.diputados.gob.mx/LeyesBiblio/"
+      },
+      "lexicon": {
+        "mission": "objeto social",
+        "missionLegal": "objeto",
+        "articles": "estatutos",
+        "bylaws": "reglamento interno",
+        "board": "consejo de administración",
+        "shares": "aportaciones",
+        "patronage": "retornos",
+        "reserve": "reserva irrepartible",
+        "office": "domicilio social",
+        "meeting": "asamblea de socios"
+      },
+      "typeLabels": {
+        "worker": "de trabajo",
+        "consumer": "de consumidores",
+        "multi_stakeholder": "integral / mixta"
+      },
+      "constraints": {
+        "solidarityMinClasses": 0,
+        "supportBoardMaxThird": false,
+        "reserveMinPercent": null,
+        "languageCharter": false
+      },
+      "missionLegalNote": "This purpose expresses the co-operative’s mission under local law (Ley General de Sociedades Cooperativas). This handbook is a structured draft for field use: have qualified counsel in Mexico (national) review and adapt before any official filing.",
+      "fieldReady": false,
+      "disclaimerLevel": "structured_draft",
+      "province": "Mexico (national)",
+      "countryCodes": "mx",
+      "stateNames": [
+        "mexico (national)"
+      ],
+      "regionMode": "text",
+      "regionLabelFr": "Région",
+      "regionLabelEn": "Region",
+      "types": [
+        {
+          "id": "travailleurs",
+          "label": "de trabajo",
+          "hint": "Worker members"
+        },
+        {
+          "id": "consommateurs",
+          "label": "de consumidores",
+          "hint": "User / consumer members"
+        },
+        {
+          "id": "solidarite",
+          "label": "integral / mixta",
+          "hint": "More than one member class"
+        }
+      ],
+      "generatorUrl": "web/generate.html?jur=mx",
+      "notes": "National general co-operative societies law.",
+      "legal_system": "civil_law",
+      "tier": "national"
+    },
+    "ru": {
+      "key": "ru",
+      "id": "RU",
+      "path": "RU",
+      "name": "Russia (national)",
+      "countryName": "Russia",
+      "status": "scaffold",
+      "lang": "en",
+      "uiLang": "ru",
+      "langDefault": "en",
+      "law": {
+        "name": "Federal laws on production / consumer cooperatives (verify current titles)",
+        "registry": "Local co-operative registry (verify)",
+        "source_url": "http://pravo.gov.ru/"
+      },
+      "lexicon": {
+        "mission": "цель",
+        "missionLegal": "предмет деятельности",
+        "articles": "устав",
+        "bylaws": "внутренний регламент",
+        "board": "правление / совет",
+        "shares": "паи",
+        "patronage": "кооперативные выплаты",
+        "reserve": "неделимый фонд",
+        "office": "место нахождения",
+        "meeting": "общее собрание"
+      },
+      "typeLabels": {
+        "worker": "Worker",
+        "consumer": "Consumer",
+        "multi_stakeholder": "Multi-stakeholder"
+      },
+      "constraints": {
+        "solidarityMinClasses": 0,
+        "supportBoardMaxThird": false,
+        "reserveMinPercent": null,
+        "languageCharter": false
+      },
+      "missionLegalNote": "This purpose expresses the co-operative’s mission under local law (Federal laws on production / consumer cooperatives (verify current titles)). This handbook is a structured draft for field use: have qualified counsel in Russia (national) review and adapt before any official filing.",
+      "fieldReady": false,
+      "disclaimerLevel": "structured_draft",
+      "province": "Russia (national)",
+      "countryCodes": "ru",
+      "stateNames": [
+        "russia (national)"
+      ],
+      "regionMode": "text",
+      "regionLabelFr": "Région",
+      "regionLabelEn": "Region",
+      "types": [
+        {
+          "id": "travailleurs",
+          "label": "Worker",
+          "hint": "Worker members"
+        },
+        {
+          "id": "consommateurs",
+          "label": "Consumer",
+          "hint": "User / consumer members"
+        },
+        {
+          "id": "solidarite",
+          "label": "Multi-stakeholder",
+          "hint": "More than one member class"
+        }
+      ],
+      "generatorUrl": "web/generate.html?jur=ru",
+      "notes": "Multiple federal acts; confirm before concordance.",
+      "legal_system": "civil_law",
+      "tier": "national"
+    },
+    "sa": {
+      "key": "sa",
+      "id": "SA",
+      "path": "SA",
+      "name": "Saudi Arabia (national)",
+      "countryName": "Saudi Arabia",
+      "status": "scaffold",
+      "lang": "en",
+      "uiLang": "ar",
+      "langDefault": "en",
+      "law": {
+        "name": "Cooperative Societies Law / related regulations (verify official title)",
+        "registry": "Local co-operative registry (verify)",
+        "source_url": "https://www.my.gov.sa/"
+      },
+      "lexicon": {
+        "mission": "الغرض",
+        "missionLegal": "الغرض / النشاط",
+        "articles": "النظام الأساسي",
+        "bylaws": "اللائحة الداخلية",
+        "board": "مجلس الإدارة",
+        "shares": "حصص",
+        "patronage": "عوائد",
+        "reserve": "احتياطي غير قابل للتوزيع",
+        "office": "المقر",
+        "meeting": "الجمعية العمومية"
+      },
+      "typeLabels": {
+        "worker": "Worker",
+        "consumer": "Consumer",
+        "multi_stakeholder": "Multi-stakeholder"
+      },
+      "constraints": {
+        "solidarityMinClasses": 0,
+        "supportBoardMaxThird": false,
+        "reserveMinPercent": null,
+        "languageCharter": false
+      },
+      "missionLegalNote": "This purpose expresses the co-operative’s mission under local law (Cooperative Societies Law / related regulations (verify official title)). This handbook is a structured draft for field use: have qualified counsel in Saudi Arabia (national) review and adapt before any official filing.",
+      "fieldReady": false,
+      "disclaimerLevel": "structured_draft",
+      "province": "Saudi Arabia (national)",
+      "countryCodes": "sa",
+      "stateNames": [
+        "saudi arabia (national)"
+      ],
+      "regionMode": "text",
+      "regionLabelFr": "Région",
+      "regionLabelEn": "Region",
+      "types": [
+        {
+          "id": "travailleurs",
+          "label": "Worker",
+          "hint": "Worker members"
+        },
+        {
+          "id": "consommateurs",
+          "label": "Consumer",
+          "hint": "User / consumer members"
+        },
+        {
+          "id": "solidarite",
+          "label": "Multi-stakeholder",
+          "hint": "More than one member class"
+        }
+      ],
+      "generatorUrl": "web/generate.html?jur=sa",
+      "notes": "Verify current co-op societies framework and English translations carefully.",
+      "legal_system": "islamic_civil_mix",
+      "tier": "national"
+    },
+    "za": {
+      "key": "za",
+      "id": "ZA",
+      "path": "ZA",
+      "name": "South Africa (national)",
+      "countryName": "South Africa",
+      "status": "scaffold",
+      "lang": "en",
+      "uiLang": "en",
+      "langDefault": "en",
+      "law": {
+        "name": "Co-operatives Act 14 of 2005 (as amended)",
+        "registry": "Local co-operative registry (verify)",
+        "source_url": "https://www.gov.za/"
+      },
+      "lexicon": {
+        "mission": "purpose",
+        "missionLegal": "objects / purpose",
+        "articles": "articles",
+        "bylaws": "bylaws",
+        "board": "board of directors",
+        "shares": "qualifying shares",
+        "patronage": "patronage returns",
+        "reserve": "indivisible reserve",
+        "office": "registered office",
+        "meeting": "members’ meeting"
+      },
+      "typeLabels": {
+        "worker": "Worker",
+        "consumer": "Consumer",
+        "multi_stakeholder": "Multi-stakeholder"
+      },
+      "constraints": {
+        "solidarityMinClasses": 0,
+        "supportBoardMaxThird": false,
+        "reserveMinPercent": null,
+        "languageCharter": false
+      },
+      "missionLegalNote": "This purpose expresses the co-operative’s mission under local law (Co-operatives Act 14 of 2005 (as amended)). This handbook is a structured draft for field use: have qualified counsel in South Africa (national) review and adapt before any official filing.",
+      "fieldReady": false,
+      "disclaimerLevel": "structured_draft",
+      "province": "South Africa (national)",
+      "countryCodes": "za",
+      "stateNames": [
+        "south africa (national)"
+      ],
+      "regionMode": "text",
+      "regionLabelFr": "Région",
+      "regionLabelEn": "Region",
+      "types": [
+        {
+          "id": "travailleurs",
+          "label": "Worker",
+          "hint": "Worker members"
+        },
+        {
+          "id": "consommateurs",
+          "label": "Consumer",
+          "hint": "User / consumer members"
+        },
+        {
+          "id": "solidarite",
+          "label": "Multi-stakeholder",
+          "hint": "More than one member class"
+        }
+      ],
+      "generatorUrl": "web/generate.html?jur=za",
+      "notes": "National co-operatives statute.",
+      "legal_system": "mixed",
+      "tier": "national"
+    },
+    "tr": {
+      "key": "tr",
+      "id": "TR",
+      "path": "TR",
+      "name": "Türkiye (national)",
+      "countryName": "Türkiye",
+      "status": "scaffold",
+      "lang": "en",
+      "uiLang": "tr",
+      "langDefault": "en",
+      "law": {
+        "name": "Kooperatifler Kanunu (Cooperatives Law — verify number)",
+        "registry": "Local co-operative registry (verify)",
+        "source_url": "https://www.mevzuat.gov.tr/"
+      },
+      "lexicon": {
+        "mission": "amaç",
+        "missionLegal": "amaç / konu",
+        "articles": "ana sözleşme",
+        "bylaws": "iç yönerge",
+        "board": "yönetim kurulu",
+        "shares": "ortaklık payları",
+        "patronage": "risturn",
+        "reserve": "bölünmez yedek akçe",
+        "office": "merkez",
+        "meeting": "genel kurul"
+      },
+      "typeLabels": {
+        "worker": "Worker",
+        "consumer": "Consumer",
+        "multi_stakeholder": "Multi-stakeholder"
+      },
+      "constraints": {
+        "solidarityMinClasses": 0,
+        "supportBoardMaxThird": false,
+        "reserveMinPercent": null,
+        "languageCharter": false
+      },
+      "missionLegalNote": "This purpose expresses the co-operative’s mission under local law (Kooperatifler Kanunu (Cooperatives Law — verify number)). This handbook is a structured draft for field use: have qualified counsel in Türkiye (national) review and adapt before any official filing.",
+      "fieldReady": false,
+      "disclaimerLevel": "structured_draft",
+      "province": "Türkiye (national)",
+      "countryCodes": "tr",
+      "stateNames": [
+        "türkiye (national)"
+      ],
+      "regionMode": "text",
+      "regionLabelFr": "Région",
+      "regionLabelEn": "Region",
+      "types": [
+        {
+          "id": "travailleurs",
+          "label": "Worker",
+          "hint": "Worker members"
+        },
+        {
+          "id": "consommateurs",
+          "label": "Consumer",
+          "hint": "User / consumer members"
+        },
+        {
+          "id": "solidarite",
+          "label": "Multi-stakeholder",
+          "hint": "More than one member class"
+        }
+      ],
+      "generatorUrl": "web/generate.html?jur=tr",
+      "notes": "National cooperatives law.",
+      "legal_system": "civil_law",
+      "tier": "national"
+    },
+    "gb-ews": {
+      "key": "gb-ews",
+      "id": "GB-EWS",
+      "path": "GB/EWS",
+      "name": "England and Wales (and UK societies)",
+      "countryName": "United Kingdom",
+      "status": "scaffold",
+      "lang": "en",
+      "uiLang": "en",
+      "langDefault": "en",
+      "law": {
+        "name": "Co-operative and Community Benefit Societies Act 2014",
+        "registry": "Local co-operative registry (verify)",
+        "source_url": "https://www.legislation.gov.uk/ukpga/2014/14"
+      },
+      "lexicon": {
+        "mission": "purpose",
+        "missionLegal": "objects / purpose",
+        "articles": "articles",
+        "bylaws": "bylaws",
+        "board": "board of directors",
+        "shares": "qualifying shares",
+        "patronage": "patronage returns",
+        "reserve": "indivisible reserve",
+        "office": "registered office",
+        "meeting": "members’ meeting"
+      },
+      "typeLabels": {
+        "worker": "Worker",
+        "consumer": "Consumer",
+        "multi_stakeholder": "Multi-stakeholder"
+      },
+      "constraints": {
+        "solidarityMinClasses": 0,
+        "supportBoardMaxThird": false,
+        "reserveMinPercent": null,
+        "languageCharter": false
+      },
+      "missionLegalNote": "This purpose expresses the co-operative’s mission under local law (Co-operative and Community Benefit Societies Act 2014). This handbook is a structured draft for field use: have qualified counsel in England and Wales (and UK societies) review and adapt before any official filing.",
+      "fieldReady": false,
+      "disclaimerLevel": "structured_draft",
+      "province": "England and Wales (and UK societies)",
+      "countryCodes": "gb",
+      "stateNames": [
+        "england and wales (and uk societies)"
+      ],
+      "regionMode": "text",
+      "regionLabelFr": "Région",
+      "regionLabelEn": "Region",
+      "types": [
+        {
+          "id": "travailleurs",
+          "label": "Worker",
+          "hint": "Worker members"
+        },
+        {
+          "id": "consommateurs",
+          "label": "Consumer",
+          "hint": "User / consumer members"
+        },
+        {
+          "id": "solidarite",
+          "label": "Multi-stakeholder",
+          "hint": "More than one member class"
+        }
+      ],
+      "generatorUrl": "web/generate.html?jur=gb-ews",
+      "notes": "Primary UK societies act; Scotland/NI nuances may need separate leaves later.",
+      "legal_system": "common_law",
+      "tier": "national_with_nations"
+    },
+    "gb-sct": {
+      "key": "gb-sct",
+      "id": "GB-SCT",
+      "path": "GB/SCT",
+      "name": "Scotland",
+      "countryName": "United Kingdom",
+      "status": "scaffold",
+      "lang": "en",
+      "uiLang": "en",
+      "langDefault": "en",
+      "law": {
+        "name": "UK societies framework as applied in Scotland — verify",
+        "registry": "Local co-operative registry (verify)",
+        "source_url": "https://www.legislation.gov.uk/"
+      },
+      "lexicon": {
+        "mission": "purpose",
+        "missionLegal": "objects / purpose",
+        "articles": "articles",
+        "bylaws": "bylaws",
+        "board": "board of directors",
+        "shares": "qualifying shares",
+        "patronage": "patronage returns",
+        "reserve": "indivisible reserve",
+        "office": "registered office",
+        "meeting": "members’ meeting"
+      },
+      "typeLabels": {
+        "worker": "Worker",
+        "consumer": "Consumer",
+        "multi_stakeholder": "Multi-stakeholder"
+      },
+      "constraints": {
+        "solidarityMinClasses": 0,
+        "supportBoardMaxThird": false,
+        "reserveMinPercent": null,
+        "languageCharter": false
+      },
+      "missionLegalNote": "This purpose expresses the co-operative’s mission under local law (UK societies framework as applied in Scotland — verify). This handbook is a structured draft for field use: have qualified counsel in Scotland review and adapt before any official filing.",
+      "fieldReady": false,
+      "disclaimerLevel": "structured_draft",
+      "province": "Scotland",
+      "countryCodes": "gb",
+      "stateNames": [
+        "scotland"
+      ],
+      "regionMode": "text",
+      "regionLabelFr": "Région",
+      "regionLabelEn": "Region",
+      "types": [
+        {
+          "id": "travailleurs",
+          "label": "Worker",
+          "hint": "Worker members"
+        },
+        {
+          "id": "consommateurs",
+          "label": "Consumer",
+          "hint": "User / consumer members"
+        },
+        {
+          "id": "solidarite",
+          "label": "Multi-stakeholder",
+          "hint": "More than one member class"
+        }
+      ],
+      "generatorUrl": "web/generate.html?jur=gb-sct",
+      "notes": "May share 2014 Act with local practice differences.",
+      "legal_system": "common_law",
+      "tier": "national_with_nations"
+    },
+    "us-ny": {
+      "key": "us-ny",
+      "id": "US-NY",
+      "path": "US/NY",
+      "name": "New York",
+      "countryName": "United States",
+      "status": "scaffold",
+      "lang": "en",
+      "uiLang": "en",
+      "langDefault": "en",
+      "law": {
+        "name": "New York Cooperative Corporations Law",
+        "registry": "Local co-operative registry (verify)",
+        "source_url": "https://www.nysenate.gov/legislation/laws/CCO"
+      },
+      "lexicon": {
+        "mission": "purpose",
+        "missionLegal": "objects / purpose",
+        "articles": "articles",
+        "bylaws": "bylaws",
+        "board": "board of directors",
+        "shares": "qualifying shares",
+        "patronage": "patronage returns",
+        "reserve": "indivisible reserve",
+        "office": "registered office",
+        "meeting": "members’ meeting"
+      },
+      "typeLabels": {
+        "worker": "Worker",
+        "consumer": "Consumer",
+        "multi_stakeholder": "Multi-stakeholder"
+      },
+      "constraints": {
+        "solidarityMinClasses": 0,
+        "supportBoardMaxThird": false,
+        "reserveMinPercent": null,
+        "languageCharter": false
+      },
+      "missionLegalNote": "This purpose expresses the co-operative’s mission under local law (New York Cooperative Corporations Law). This handbook is a structured draft for field use: have qualified counsel in New York review and adapt before any official filing.",
+      "fieldReady": false,
+      "disclaimerLevel": "structured_draft",
+      "province": "New York",
+      "countryCodes": "us",
+      "stateNames": [
+        "new york"
+      ],
+      "regionMode": "text",
+      "regionLabelFr": "Région",
+      "regionLabelEn": "Region",
+      "types": [
+        {
+          "id": "travailleurs",
+          "label": "Worker",
+          "hint": "Worker members"
+        },
+        {
+          "id": "consommateurs",
+          "label": "Consumer",
+          "hint": "User / consumer members"
+        },
+        {
+          "id": "solidarite",
+          "label": "Multi-stakeholder",
+          "hint": "More than one member class"
+        }
+      ],
+      "generatorUrl": "web/generate.html?jur=us-ny",
+      "notes": "State-level co-op statute (example leaf). Add US/<ST> per state.",
+      "legal_system": "common_law",
+      "tier": "subnational"
+    },
+    "us-ca": {
+      "key": "us-ca",
+      "id": "US-CA",
+      "path": "US/CA",
+      "name": "California",
+      "countryName": "United States",
+      "status": "scaffold",
+      "lang": "en",
+      "uiLang": "en",
+      "langDefault": "en",
+      "law": {
+        "name": "California Corporations Code — Cooperative Corporations",
+        "registry": "Local co-operative registry (verify)",
+        "source_url": "https://leginfo.legislature.ca.gov/"
+      },
+      "lexicon": {
+        "mission": "purpose",
+        "missionLegal": "objects / purpose",
+        "articles": "articles",
+        "bylaws": "bylaws",
+        "board": "board of directors",
+        "shares": "qualifying shares",
+        "patronage": "patronage returns",
+        "reserve": "indivisible reserve",
+        "office": "registered office",
+        "meeting": "members’ meeting"
+      },
+      "typeLabels": {
+        "worker": "Worker",
+        "consumer": "Consumer",
+        "multi_stakeholder": "Multi-stakeholder"
+      },
+      "constraints": {
+        "solidarityMinClasses": 0,
+        "supportBoardMaxThird": false,
+        "reserveMinPercent": null,
+        "languageCharter": false
+      },
+      "missionLegalNote": "This purpose expresses the co-operative’s mission under local law (California Corporations Code — Cooperative Corporations). This handbook is a structured draft for field use: have qualified counsel in California review and adapt before any official filing.",
+      "fieldReady": false,
+      "disclaimerLevel": "structured_draft",
+      "province": "California",
+      "countryCodes": "us",
+      "stateNames": [
+        "california"
+      ],
+      "regionMode": "text",
+      "regionLabelFr": "Région",
+      "regionLabelEn": "Region",
+      "types": [
+        {
+          "id": "travailleurs",
+          "label": "Worker",
+          "hint": "Worker members"
+        },
+        {
+          "id": "consommateurs",
+          "label": "Consumer",
+          "hint": "User / consumer members"
+        },
+        {
+          "id": "solidarite",
+          "label": "Multi-stakeholder",
+          "hint": "More than one member class"
+        }
+      ],
+      "generatorUrl": "web/generate.html?jur=us-ca",
+      "notes": "State-level; worker co-ops often use specific code chapters.",
+      "legal_system": "common_law",
+      "tier": "subnational"
+    },
+    "us-fed": {
+      "key": "us-fed",
+      "id": "US-FED",
+      "path": "US/FED",
+      "name": "United States (federal limited)",
+      "countryName": "United States",
+      "status": "scaffold",
+      "lang": "en",
+      "uiLang": "en",
+      "langDefault": "en",
+      "law": {
+        "name": "Sectoral federal (e.g. farm credit, credit unions) — not general business co-ops",
+        "registry": "Local co-operative registry (verify)",
+        "source_url": "https://www.congress.gov/"
+      },
+      "lexicon": {
+        "mission": "purpose",
+        "missionLegal": "objects / purpose",
+        "articles": "articles",
+        "bylaws": "bylaws",
+        "board": "board of directors",
+        "shares": "qualifying shares",
+        "patronage": "patronage returns",
+        "reserve": "indivisible reserve",
+        "office": "registered office",
+        "meeting": "members’ meeting"
+      },
+      "typeLabels": {
+        "worker": "Worker",
+        "consumer": "Consumer",
+        "multi_stakeholder": "Multi-stakeholder"
+      },
+      "constraints": {
+        "solidarityMinClasses": 0,
+        "supportBoardMaxThird": false,
+        "reserveMinPercent": null,
+        "languageCharter": false
+      },
+      "missionLegalNote": "This purpose expresses the co-operative’s mission under local law (Sectoral federal (e.g. farm credit, credit unions) — not general business co-ops). This handbook is a structured draft for field use: have qualified counsel in United States (federal limited) review and adapt before any official filing.",
+      "fieldReady": false,
+      "disclaimerLevel": "structured_draft",
+      "province": "United States (federal limited)",
+      "countryCodes": "us",
+      "stateNames": [
+        "united states (federal limited)"
+      ],
+      "regionMode": "text",
+      "regionLabelFr": "Région",
+      "regionLabelEn": "Region",
+      "types": [
+        {
+          "id": "travailleurs",
+          "label": "Worker",
+          "hint": "Worker members"
+        },
+        {
+          "id": "consommateurs",
+          "label": "Consumer",
+          "hint": "User / consumer members"
+        },
+        {
+          "id": "solidarite",
+          "label": "Multi-stakeholder",
+          "hint": "More than one member class"
+        }
+      ],
+      "generatorUrl": "web/generate.html?jur=us-fed",
+      "notes": "Most general co-ops are state law; federal is sectoral.",
+      "legal_system": "common_law",
+      "tier": "subnational"
+    },
+    "eu-sce": {
+      "key": "eu-sce",
+      "id": "EU-SCE",
+      "path": "EU/SCE",
+      "name": "European Cooperative Society (SCE)",
+      "countryName": "European Union",
+      "status": "scaffold",
+      "lang": "en",
+      "uiLang": "en",
+      "langDefault": "en",
+      "law": {
+        "name": "Council Regulation (EC) No 1435/2003 on the Statute for a European Cooperative Society (SCE)",
+        "registry": "Local co-operative registry (verify)",
+        "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003R1435"
+      },
+      "lexicon": {
+        "mission": "purpose",
+        "missionLegal": "objects / purpose",
+        "articles": "articles",
+        "bylaws": "bylaws",
+        "board": "board of directors",
+        "shares": "qualifying shares",
+        "patronage": "patronage returns",
+        "reserve": "indivisible reserve",
+        "office": "registered office",
+        "meeting": "members’ meeting"
+      },
+      "typeLabels": {
+        "worker": "Worker",
+        "consumer": "Consumer",
+        "multi_stakeholder": "Multi-stakeholder"
+      },
+      "constraints": {
+        "solidarityMinClasses": 0,
+        "supportBoardMaxThird": false,
+        "reserveMinPercent": null,
+        "languageCharter": false
+      },
+      "missionLegalNote": "This purpose expresses the co-operative’s mission under local law (Council Regulation (EC) No 1435/2003 on the Statute for a European Cooperative Society (SCE)). This handbook is a structured draft for field use: have qualified counsel in European Cooperative Society (SCE) review and adapt before any official filing.",
+      "fieldReady": false,
+      "disclaimerLevel": "structured_draft",
+      "province": "European Cooperative Society (SCE)",
+      "countryCodes": "eu",
+      "stateNames": [
+        "european cooperative society (sce)"
+      ],
+      "regionMode": "text",
+      "regionLabelFr": "Région",
+      "regionLabelEn": "Region",
+      "types": [
+        {
+          "id": "travailleurs",
+          "label": "Worker",
+          "hint": "Worker members"
+        },
+        {
+          "id": "consommateurs",
+          "label": "Consumer",
+          "hint": "User / consumer members"
+        },
+        {
+          "id": "solidarite",
+          "label": "Multi-stakeholder",
+          "hint": "More than one member class"
+        }
+      ],
+      "generatorUrl": "web/generate.html?jur=eu-sce",
+      "notes": "Optional EU-level form; does not replace national co-op laws of member states.",
+      "legal_system": "civil_law",
+      "tier": "supranational_optional"
+    },
+    "au": {
+      "key": "au",
+      "id": "AU",
+      "path": "AU",
+      "name": "African Union (coordination only)",
+      "countryName": "African Union",
+      "status": "scaffold",
+      "lang": "en",
+      "uiLang": "en",
+      "langDefault": "en",
+      "law": {
+        "name": "No single AU co-op statute — member states keep national laws (e.g. ZA already listed)",
+        "registry": "Local co-operative registry (verify)",
+        "source_url": "https://au.int/"
+      },
+      "lexicon": {
+        "mission": "purpose",
+        "missionLegal": "objects / purpose",
+        "articles": "articles",
+        "bylaws": "bylaws",
+        "board": "board of directors",
+        "shares": "qualifying shares",
+        "patronage": "patronage returns",
+        "reserve": "indivisible reserve",
+        "office": "registered office",
+        "meeting": "members’ meeting"
+      },
+      "typeLabels": {
+        "worker": "Worker",
+        "consumer": "Consumer",
+        "multi_stakeholder": "Multi-stakeholder"
+      },
+      "constraints": {
+        "solidarityMinClasses": 0,
+        "supportBoardMaxThird": false,
+        "reserveMinPercent": null,
+        "languageCharter": false
+      },
+      "missionLegalNote": "This purpose expresses the co-operative’s mission under local law (No single AU co-op statute — member states keep national laws (e.g. ZA already listed)). This handbook is a structured draft for field use: have qualified counsel in African Union (coordination only) review and adapt before any official filing.",
+      "fieldReady": false,
+      "disclaimerLevel": "structured_draft",
+      "province": "African Union (coordination only)",
+      "countryCodes": "au",
+      "stateNames": [
+        "african union (coordination only)"
+      ],
+      "regionMode": "text",
+      "regionLabelFr": "Région",
+      "regionLabelEn": "Region",
+      "types": [
+        {
+          "id": "travailleurs",
+          "label": "Worker",
+          "hint": "Worker members"
+        },
+        {
+          "id": "consommateurs",
+          "label": "Consumer",
+          "hint": "User / consumer members"
+        },
+        {
+          "id": "solidarite",
+          "label": "Multi-stakeholder",
+          "hint": "More than one member class"
+        }
+      ],
+      "generatorUrl": "web/generate.html?jur=au",
+      "notes": "G20 member as regional body; do not invent an AU co-op code. Point adopters to national leaves.",
+      "legal_system": "mixed",
+      "tier": "supranational_coordination"
+    }
+  }
+}

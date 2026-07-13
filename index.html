@@ -1,194 +1,82 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="COOP-OS — multi-jurisdiction co-operative governance. Compile clear rules under local law. Canada first, designed for worldwide use.">
+  <meta name="description" content="COOP-OS — multi-jurisdiction co-operative governance. G20 ready. Compile handbooks under local law.">
   <title>COOP-OS · Co-operative governance</title>
   <link rel="stylesheet" href="web/assets/coop-os-ui.css">
   <script src="web/assets/coop-os-ui.js" defer></script>
   <script src="web/assets/translate.js" defer></script>
   <style>
-    .hub {
-      max-width: 52rem;
-      margin: 0 auto;
-      padding: var(--s-8) var(--s-4) var(--s-12);
-    }
-    @media (min-width: 900px) {
-      .hub { padding: var(--s-10) var(--s-8) var(--s-16); }
-    }
-    .hub-hero {
-      margin-bottom: var(--s-8);
-      padding-bottom: var(--s-8);
-      border-bottom: 1px solid var(--border);
-    }
+    .hub { max-width: 56rem; margin: 0 auto; padding: var(--s-8) var(--s-4) var(--s-12); }
+    @media (min-width: 900px) { .hub { padding: var(--s-10) var(--s-8) var(--s-16); } }
+    .hub-hero { margin-bottom: var(--s-8); padding-bottom: var(--s-8); border-bottom: 1px solid var(--border); }
     .hub-kicker {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin: 0 0 var(--s-3);
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 0 0 var(--s-3);
     }
     .hub h1 {
-      font-family: var(--font-serif);
-      font-size: clamp(1.75rem, 4.2vw, 2.35rem);
-      font-weight: 600;
-      letter-spacing: var(--tracking-tight);
-      line-height: 1.15;
-      margin: 0 0 var(--s-4);
-      color: var(--ink);
+      font-family: var(--font-serif); font-size: clamp(1.75rem, 4.2vw, 2.35rem);
+      font-weight: 600; letter-spacing: var(--tracking-tight); line-height: 1.15;
+      margin: 0 0 var(--s-4); color: var(--ink);
     }
     .hub-lead {
-      margin: 0;
-      max-width: 36rem;
-      font-size: var(--text-md);
-      line-height: var(--leading-relaxed);
-      color: var(--ink-2);
+      margin: 0; max-width: 38rem; font-size: var(--text-md);
+      line-height: var(--leading-relaxed); color: var(--ink-2);
     }
-    .hub-lead strong { color: var(--ink); font-weight: 600; }
-    .hub-section-label {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+    .hub-stats {
+      display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-5);
+    }
+    .hub-stat {
+      font-family: var(--font-mono); font-size: 12px; padding: 6px 10px;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-full);
       color: var(--muted);
-      margin: 0 0 var(--s-3);
     }
-    .jur-grid {
-      display: grid;
-      gap: var(--s-3);
+    .hub-stat strong { color: var(--ink); font-weight: 600; }
+    .hub-section-label {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+      margin: var(--s-8) 0 var(--s-3);
     }
-    @media (min-width: 640px) {
-      .jur-grid { grid-template-columns: 1fr 1fr; }
-    }
+    .jur-grid { display: grid; gap: var(--s-3); }
+    @media (min-width: 640px) { .jur-grid { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 960px) { .jur-grid--dense { grid-template-columns: 1fr 1fr 1fr; } }
     .jur-card {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      padding: 1.1rem 1.15rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--r-lg);
-      color: inherit;
-      text-decoration: none;
-      box-shadow: var(--shadow-xs);
+      display: flex; flex-direction: column; gap: 6px;
+      padding: 1.05rem 1.1rem; background: var(--surface);
+      border: 1px solid var(--border); border-radius: var(--r-lg);
+      color: inherit; text-decoration: none; box-shadow: var(--shadow-xs);
       transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
     }
-    .jur-card:hover {
-      border-color: var(--border-strong);
-      box-shadow: var(--shadow-sm);
-      text-decoration: none;
-      color: inherit;
-      transform: translateY(-1px);
+    a.jur-card:hover {
+      border-color: var(--border-strong); box-shadow: var(--shadow-sm);
+      text-decoration: none; color: inherit; transform: translateY(-1px);
     }
-    .jur-card:focus-visible {
-      outline: none;
-      box-shadow: var(--shadow-focus);
-    }
-    .jur-card__top {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: var(--s-3);
-    }
-    .jur-card__code {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--accent);
-      letter-spacing: 0.04em;
-    }
-    .jur-card__region {
-      font-size: var(--text-xs);
+    a.jur-card:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
+    .jur-card__top { display: flex; justify-content: space-between; gap: var(--s-2); align-items: baseline; }
+    .jur-card__code { font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--accent); }
+    .jur-card__badge {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
       color: var(--muted);
     }
-    .jur-card__name {
-      font-weight: 600;
-      font-size: var(--text-base);
-      color: var(--ink);
-    }
-    .jur-card__law {
-      font-size: var(--text-xs);
-      color: var(--muted);
-      line-height: 1.4;
-    }
-    .jur-grid--compact {
-      grid-template-columns: 1fr 1fr;
-    }
-    @media (min-width: 720px) {
-      .jur-grid--compact { grid-template-columns: 1fr 1fr 1fr; }
-    }
-    @media (min-width: 1000px) {
-      .jur-grid--compact { grid-template-columns: 1fr 1fr 1fr 1fr; }
-    }
-    .jur-card--static {
-      cursor: default;
-      box-shadow: none;
-    }
-    .jur-card--static:hover {
-      transform: none;
-      box-shadow: none;
-      border-color: var(--border);
-    }
-    .jur-card--static .jur-card__code {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--accent);
-    }
-    .jur-card--static .jur-card__name {
-      font-weight: 600;
-      font-size: var(--text-sm);
-      display: block;
-      margin-top: 4px;
-    }
-    .hub-roadmap {
-      margin-top: var(--s-8);
-      display: grid;
-      gap: var(--s-3);
-    }
-    @media (min-width: 640px) {
-      .hub-roadmap { grid-template-columns: 1fr 1fr; }
-    }
-    @media (min-width: 900px) {
-      .hub-roadmap { grid-template-columns: 1fr 1fr 1fr; }
-    }
+    .jur-card__badge.is-live { color: var(--success, #2f6b4f); }
+    .jur-card__name { font-weight: 600; font-size: var(--text-base); color: var(--ink); }
+    .jur-card__law { font-size: var(--text-xs); color: var(--muted); line-height: 1.4; }
+    .jur-card__meta { font-size: 11px; color: var(--muted-2, var(--muted)); }
     .hub-panel {
-      padding: var(--s-4) var(--s-5);
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: var(--r-lg);
+      margin-top: var(--s-8); padding: var(--s-4) var(--s-5);
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-lg);
     }
-    .hub-panel h2 {
-      margin: 0 0 var(--s-2);
-      font-size: var(--text-sm);
-      font-weight: 600;
-      color: var(--ink);
-    }
-    .hub-panel p {
-      margin: 0;
-      font-size: var(--text-sm);
-      line-height: 1.5;
-      color: var(--muted);
-    }
+    .hub-panel h2 { margin: 0 0 var(--s-2); font-size: var(--text-sm); font-weight: 600; }
+    .hub-panel p { margin: 0; font-size: var(--text-sm); line-height: 1.5; color: var(--muted); }
     .hub-foot {
-      margin-top: var(--s-8);
-      padding-top: var(--s-6);
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--s-3) var(--s-5);
-      font-size: var(--text-sm);
+      margin-top: var(--s-8); padding-top: var(--s-6); border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-5); font-size: var(--text-sm);
     }
-    .hub-foot a {
-      color: var(--muted);
-      text-decoration: none;
-      font-weight: 500;
-    }
+    .hub-foot a { color: var(--muted); text-decoration: none; font-weight: 500; }
     .hub-foot a:hover { color: var(--accent); }
+    .hub-loading { color: var(--muted); font-size: var(--text-sm); }
   </style>
 </head>
 <body class="coop-os-app">
@@ -205,7 +93,7 @@
       <div class="translate-control notranslate" id="translate-control" translate="no">
         <button type="button" id="translate-toggle" class="translate-toggle"
           aria-haspopup="listbox" aria-expanded="false" aria-controls="translate-menu"
-          data-mode="original" title="Display language / Langue d’affichage">
+          data-mode="original" title="Display language">
           <span class="translate-toggle__icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7 1.62-4.33L19.12 17h-3.24z"/></svg>
           </span>
@@ -222,114 +110,110 @@
 
   <main class="hub">
     <header class="hub-hero">
-      <p class="hub-kicker">Multi-jurisdiction · open framework</p>
+      <p class="hub-kicker">G20 · multi-level law · open framework</p>
       <h1>Co-operative governance, under local law</h1>
       <p class="hub-lead">
-        Compile a clear member handbook for your co-operative.
-        Same governance principles everywhere — <strong>expressed under the law of your jurisdiction</strong>.
-        Canada is available now; more jurisdictions follow the same model.
+        Compile a member handbook for your jurisdiction.
+        Same Core principles everywhere — expressed under the statute that actually governs co-ops
+        (national, state/provincial, or sectoral). Field-ready drafts for the G20; deeper local concordance where filled.
       </p>
+      <div class="hub-stats" id="hub-stats" aria-live="polite"></div>
     </header>
 
-    <p class="hub-section-label">Handbook ready (live)</p>
-    <div class="jur-grid" role="list">
-      <a class="jur-card" href="web/generate-coop-charter.html" role="listitem">
-        <div class="jur-card__top">
-          <span class="jur-card__code notranslate" translate="no">CA-QC</span>
-          <span class="jur-card__region">Canada · province</span>
-        </div>
-        <span class="jur-card__name">Québec</span>
-        <span class="jur-card__law">Loi sur les coopératives (C-67.2)</span>
-      </a>
-      <a class="jur-card" href="web/generate-coop-charter-on.html" role="listitem">
-        <div class="jur-card__top">
-          <span class="jur-card__code notranslate" translate="no">CA-ON</span>
-          <span class="jur-card__region">Canada · province</span>
-        </div>
-        <span class="jur-card__name">Ontario</span>
-        <span class="jur-card__law">Co-operative Corporations Act</span>
-      </a>
-      <a class="jur-card" href="web/generate-coop-charter-mb.html" role="listitem">
-        <div class="jur-card__top">
-          <span class="jur-card__code notranslate" translate="no">CA-MB</span>
-          <span class="jur-card__region">Canada · province</span>
-        </div>
-        <span class="jur-card__name">Manitoba</span>
-        <span class="jur-card__law">The Cooperatives Act</span>
-      </a>
-      <a class="jur-card" href="web/generate-coop-charter-bc.html" role="listitem">
-        <div class="jur-card__top">
-          <span class="jur-card__code notranslate" translate="no">CA-BC</span>
-          <span class="jur-card__region">Canada · province</span>
-        </div>
-        <span class="jur-card__name">British Columbia</span>
-        <span class="jur-card__law">Cooperative Association Act</span>
-      </a>
+    <p class="hub-section-label">Ready for field use (deep local packs)</p>
+    <div class="jur-grid" id="hub-live" role="list">
+      <p class="hub-loading">Loading jurisdictions…</p>
     </div>
 
-    <p class="hub-section-label" style="margin-top: var(--s-8)">G20 map — national vs subnational</p>
-    <p class="hub-lead" style="margin-bottom: var(--s-4); font-size: var(--text-sm); max-width: 40rem">
-      Like Canada, several G20 members regulate co-ops at the <strong>state / province / sector</strong> level,
-      not only nationwide. Full catalogue:
-      <a href="03_JURISDICTIONS/G20_REGISTRY.md">G20_REGISTRY.md</a>
-      (machine: <span class="notranslate" translate="no">G20_REGISTRY.json</span>).
-      Scaffolds exist for bots; handbooks go live after local concordance is filled.
+    <p class="hub-section-label">G20 structured drafts (auto-maintained)</p>
+    <p class="hub-lead" style="font-size:var(--text-sm);margin-bottom:var(--s-4);max-width:40rem">
+      Every card opens the same generator with a jurisdiction pack.
+      Drafts include mission, governance body, reserves intent, and operating safeguards —
+      always with a review disclaimer until local counsel validates filing text.
     </p>
-    <div class="jur-grid jur-grid--compact" role="list">
-      <div class="jur-card jur-card--static" role="listitem"><span class="jur-card__code">AR</span><span class="jur-card__name">Argentina</span><span class="jur-card__law">National · scaffold</span></div>
-      <div class="jur-card jur-card--static" role="listitem"><span class="jur-card__code">AU/*</span><span class="jur-card__name">Australia</span><span class="jur-card__law">States &amp; territories · scaffold</span></div>
-      <div class="jur-card jur-card--static" role="listitem"><span class="jur-card__code">BR</span><span class="jur-card__name">Brazil</span><span class="jur-card__law">National · scaffold</span></div>
-      <div class="jur-card jur-card--static" role="listitem"><span class="jur-card__code">CN</span><span class="jur-card__name">China</span><span class="jur-card__law">National · scaffold</span></div>
-      <div class="jur-card jur-card--static" role="listitem"><span class="jur-card__code">FR</span><span class="jur-card__name">France</span><span class="jur-card__law">National · scaffold</span></div>
-      <div class="jur-card jur-card--static" role="listitem"><span class="jur-card__code">DE</span><span class="jur-card__name">Germany</span><span class="jur-card__law">National GenG · scaffold</span></div>
-      <div class="jur-card jur-card--static" role="listitem"><span class="jur-card__code">IN/*</span><span class="jur-card__name">India</span><span class="jur-card__law">Federal + states · scaffold</span></div>
-      <div class="jur-card jur-card--static" role="listitem"><span class="jur-card__code">ID</span><span class="jur-card__name">Indonesia</span><span class="jur-card__law">National · scaffold</span></div>
-      <div class="jur-card jur-card--static" role="listitem"><span class="jur-card__code">IT</span><span class="jur-card__name">Italy</span><span class="jur-card__law">National · scaffold</span></div>
-      <div class="jur-card jur-card--static" role="listitem"><span class="jur-card__code">JP</span><span class="jur-card__name">Japan</span><span class="jur-card__law">Sectoral national · scaffold</span></div>
-      <div class="jur-card jur-card--static" role="listitem"><span class="jur-card__code">KR</span><span class="jur-card__name">Korea</span><span class="jur-card__law">National · scaffold</span></div>
-      <div class="jur-card jur-card--static" role="listitem"><span class="jur-card__code">MX</span><span class="jur-card__name">Mexico</span><span class="jur-card__law">National · scaffold</span></div>
-      <div class="jur-card jur-card--static" role="listitem"><span class="jur-card__code">RU</span><span class="jur-card__name">Russia</span><span class="jur-card__law">National · scaffold</span></div>
-      <div class="jur-card jur-card--static" role="listitem"><span class="jur-card__code">SA</span><span class="jur-card__name">Saudi Arabia</span><span class="jur-card__law">National · scaffold</span></div>
-      <div class="jur-card jur-card--static" role="listitem"><span class="jur-card__code">ZA</span><span class="jur-card__name">South Africa</span><span class="jur-card__law">National · scaffold</span></div>
-      <div class="jur-card jur-card--static" role="listitem"><span class="jur-card__code">TR</span><span class="jur-card__name">Türkiye</span><span class="jur-card__law">National · scaffold</span></div>
-      <div class="jur-card jur-card--static" role="listitem"><span class="jur-card__code">GB/*</span><span class="jur-card__name">United Kingdom</span><span class="jur-card__law">UK + nations · scaffold</span></div>
-      <div class="jur-card jur-card--static" role="listitem"><span class="jur-card__code">US/*</span><span class="jur-card__name">United States</span><span class="jur-card__law">States · scaffold</span></div>
-      <div class="jur-card jur-card--static" role="listitem"><span class="jur-card__code">EU/SCE</span><span class="jur-card__name">European Union</span><span class="jur-card__law">Optional SCE · scaffold</span></div>
-      <div class="jur-card jur-card--static" role="listitem"><span class="jur-card__code">AU</span><span class="jur-card__name">African Union</span><span class="jur-card__law">Coordination only · planned</span></div>
-    </div>
+    <div class="jur-grid jur-grid--dense" id="hub-draft" role="list"></div>
 
-    <div class="hub-roadmap">
-      <div class="hub-panel">
-        <h2>How it works</h2>
-        <p>
-          Answer a short questionnaire. The system compiles a governance handbook
-          for your jurisdiction. Processing stays on your device. Have counsel review before any official filing.
-        </p>
-      </div>
-      <div class="hub-panel">
-        <h2>G20 rollout</h2>
-        <p>
-          Scaffolds + bot configs are in place for G20 co-op law leaves.
-          Handbooks go <strong>live</strong> only after local concordance is written —
-          never by copying another country’s statute.
-        </p>
-      </div>
-      <div class="hub-panel">
-        <h2>Languages</h2>
-        <p>
-          Interface languages include world languages and
-          <strong>Indigenous languages</strong> (several countries).
-          Machine translation is reading help only — not a legal filing language.
-        </p>
-      </div>
+    <div class="hub-panel">
+      <h2>Unattended operation</h2>
+      <p>
+        Jurisdiction packs and this index are generated from
+        <span class="notranslate" translate="no">G20_REGISTRY.json</span>
+        by CI (<span class="notranslate" translate="no">g20-runtime.yml</span>).
+        Bots re-scan law URLs and structure weekly. Adding a leaf to the registry is enough to scaffold and ship a field draft — no hand-edited UI list.
+      </p>
     </div>
 
     <nav class="hub-foot" aria-label="Secondary">
-      <a href="03_JURISDICTIONS/G20_REGISTRY.md">G20 jurisdiction map</a>
+      <a href="03_JURISDICTIONS/G20_REGISTRY.md">G20 map (human)</a>
+      <a href="03_JURISDICTIONS/RUNTIME_MANIFEST.json" class="notranslate" translate="no">Runtime manifest</a>
       <a href="web/coop-os-viewer.html">Framework documents</a>
-      <a href="README.md">About the project</a>
+      <a href="README.md">About</a>
     </nav>
   </main>
 </div>
+<script>
+(function () {
+  function card(entry, isLive) {
+    const a = document.createElement(entry.generatorUrl ? 'a' : 'div');
+    a.className = 'jur-card';
+    a.setAttribute('role', 'listitem');
+    if (entry.generatorUrl) a.href = entry.generatorUrl;
+    const badge = isLive ? 'live' : (entry.status || 'draft');
+    a.innerHTML =
+      '<div class="jur-card__top">' +
+        '<span class="jur-card__code notranslate" translate="no">' + escapeHtml(entry.id || entry.key) + '</span>' +
+        '<span class="jur-card__badge' + (isLive ? ' is-live' : '') + '">' + escapeHtml(badge) + '</span>' +
+      '</div>' +
+      '<span class="jur-card__name">' + escapeHtml(entry.name || entry.key) + '</span>' +
+      '<span class="jur-card__meta">' + escapeHtml(entry.country || '') + (entry.tier ? ' · ' + escapeHtml(entry.tier) : '') + '</span>' +
+      '<span class="jur-card__law">' + escapeHtml(entry.law || '') + '</span>';
+    return a;
+  }
+  function escapeHtml(s) {
+    return String(s || '')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function fill(id, list, isLive) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.replaceChildren();
+    if (!list || !list.length) {
+      el.innerHTML = '<p class="hub-loading">None listed.</p>';
+      return;
+    }
+    list.forEach(function (e) { el.appendChild(card(e, isLive)); });
+  }
+  fetch('web/assets/jurisdictions/hub-index.json', { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+    .then(function (hub) {
+      const c = hub.counts || {};
+      const stats = document.getElementById('hub-stats');
+      if (stats) {
+        stats.innerHTML =
+          '<span class="hub-stat"><strong>' + (c.live || 0) + '</strong> live</span>' +
+          '<span class="hub-stat"><strong>' + (c.draft || 0) + '</strong> field drafts</span>' +
+          '<span class="hub-stat"><strong>' + (c.packs || 0) + '</strong> packs</span>';
+      }
+      fill('hub-live', hub.live, true);
+      fill('hub-draft', (hub.draft || []).filter(function (d) { return d.status !== 'planned' || d.generatorUrl; }), false);
+    })
+    .catch(function () {
+      // Fallback: Canada only hard links
+      const live = document.getElementById('hub-live');
+      if (live) {
+        live.innerHTML = '';
+        [
+          { id: 'CA-QC', key: 'qc', name: 'Québec', country: 'Canada', law: 'C-67.2', generatorUrl: 'web/generate.html?jur=qc', status: 'live' },
+          { id: 'CA-ON', key: 'on', name: 'Ontario', country: 'Canada', law: 'CCA', generatorUrl: 'web/generate.html?jur=on', status: 'live' },
+          { id: 'CA-MB', key: 'mb', name: 'Manitoba', country: 'Canada', law: 'Cooperatives Act', generatorUrl: 'web/generate.html?jur=mb', status: 'live' },
+          { id: 'CA-BC', key: 'bc', name: 'British Columbia', country: 'Canada', law: 'CAA', generatorUrl: 'web/generate.html?jur=bc', status: 'live' },
+        ].forEach(function (e) { live.appendChild(card(e, true)); });
+      }
+      const d = document.getElementById('hub-draft');
+      if (d) d.innerHTML = '<p class="hub-loading">Run <code>python3 scripts/generate_g20_runtime.py</code> to build the G20 catalogue.</p>';
+    });
+})();
+</script>
 </body>
 </html>

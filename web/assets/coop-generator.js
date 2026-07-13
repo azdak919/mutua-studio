@@ -10,10 +10,8 @@
   'use strict';
 
   /**
-   * Jurisdiction registry — Canada first; G20/world packs can merge later
-   * (bots may ship JSON under assets/jurisdictions/ without rewriting UI).
-   *
-   * Each pack: id, law, registry, OSM country/state filters, region list + matcher.
+   * Jurisdiction registry — seeded with Canada live packs; all G20/world packs
+   * merge from assets/jurisdictions/runtime-packs.json (auto-generated).
    */
   const JUR = {
     qc: {
@@ -25,7 +23,7 @@
       countryCodes: 'ca',
       stateNames: ['québec', 'quebec', 'qc'],
       langDefault: 'fr',
-      regionMode: 'select', // select | text
+      regionMode: 'select',
       regionLabelFr: 'Région administrative',
       regionLabelEn: 'Administrative region',
       types: [
@@ -33,6 +31,7 @@
         { id: 'consommateurs', label: 'Consommateurs', hint: 'Les membres utilisent les biens ou services' },
         { id: 'solidarite', label: 'Solidarité', hint: 'Au moins deux sortes de membres (loi du Québec)' },
       ],
+      fieldReady: true,
     },
     on: {
       id: 'CA-ON',
@@ -51,6 +50,7 @@
         { id: 'consommateurs', label: 'Consumer', hint: 'Members use goods or services' },
         { id: 'solidarite', label: 'Multi-stakeholder', hint: 'More than one member class' },
       ],
+      fieldReady: true,
     },
     mb: {
       id: 'CA-MB',
@@ -69,6 +69,7 @@
         { id: 'consommateurs', label: 'Consumer', hint: 'Members use goods or services' },
         { id: 'solidarite', label: 'Multi-stakeholder', hint: 'More than one member class' },
       ],
+      fieldReady: true,
     },
     bc: {
       id: 'CA-BC',
@@ -87,8 +88,64 @@
         { id: 'consommateurs', label: 'Consumer', hint: 'Members use goods or services' },
         { id: 'solidarite', label: 'Multi-stakeholder', hint: 'More than one member class' },
       ],
+      fieldReady: true,
     },
   };
+
+  /** Merge one runtime pack into JUR + CoopCompiler runtime map */
+  function mergeRuntimePack(key, pack) {
+    if (!key || !pack) return;
+    const lawName = (pack.law && pack.law.name) || pack.law || '';
+    const registry = (pack.law && pack.law.registry) || pack.registry || '';
+    JUR[key] = Object.assign({}, JUR[key] || {}, {
+      id: pack.id || key.toUpperCase(),
+      name: pack.name || key,
+      law: lawName,
+      registry: registry,
+      province: pack.province || pack.name || key,
+      countryCodes: pack.countryCodes || '',
+      stateNames: pack.stateNames || [String(pack.name || key).toLowerCase()],
+      langDefault: pack.langDefault || pack.lang || 'en',
+      regionMode: pack.regionMode || 'text',
+      regionLabelFr: pack.regionLabelFr || 'Région',
+      regionLabelEn: pack.regionLabelEn || 'Region',
+      types: pack.types || (JUR[key] && JUR[key].types) || JUR.on.types,
+      fieldReady: !!pack.fieldReady,
+      status: pack.status || 'scaffold',
+      path: pack.path || key,
+    });
+    if (!global.CoopRuntimePacks) global.CoopRuntimePacks = {};
+    // Normalize for compiler (expects law.name object shape)
+    const cpack = Object.assign({}, pack, {
+      key: key,
+      law: {
+        name: lawName,
+        registry: registry,
+        source_url: (pack.law && pack.law.source_url) || pack.source_url || '',
+      },
+    });
+    global.CoopRuntimePacks[key] = cpack;
+  }
+
+  async function loadAllRuntimePacks() {
+    try {
+      const base = (function () {
+        const s = document.querySelector('script[src*="coop-generator.js"]');
+        if (s && s.src) return s.src.replace(/[^/]+$/, '');
+        return 'assets/';
+      })();
+      const res = await fetch(base + 'jurisdictions/runtime-packs.json', { cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+      const packs = data.packs || data;
+      Object.keys(packs).forEach(function (k) {
+        mergeRuntimePack(k, packs[k]);
+      });
+      console.log('[COOP-OS] Runtime packs loaded:', Object.keys(packs).length);
+    } catch (e) {
+      console.warn('[COOP-OS] runtime-packs.json not loaded', e);
+    }
+  }
 
   /** Secteurs SCIAN — codes partagés (StatCan / comparabilité G20 via équivalents ISIC/NAICS) */
   const SCIAN = [
@@ -1307,21 +1364,80 @@
     });
   }
 
-  function bootGenerator(jurKey) {
+  function resolveJurKey(fallback) {
+    try {
+      const q = new URLSearchParams(window.location.search || '');
+      const j = (q.get('jur') || q.get('jurisdiction') || q.get('j') || '').toLowerCase().trim();
+      if (j) return j;
+    } catch (_) { /* ignore */ }
+    return fallback || 'qc';
+  }
+
+  async function bootGenerator(jurKey) {
+    jurKey = resolveJurKey(jurKey);
+    await loadAllRuntimePacks();
+    if (!JUR[jurKey]) {
+      // Create minimal shell entry so collectData still works
+      mergeRuntimePack(jurKey, {
+        id: jurKey.toUpperCase(),
+        name: jurKey,
+        law: { name: 'Local co-operative statute (verify)' },
+        langDefault: 'en',
+        fieldReady: false,
+      });
+    }
     const meta = JUR[jurKey] || JUR.qc;
     const lang = meta.langDefault === 'fr' ? 'fr' : 'en';
+
+    // Brand badge
+    const brandSpan = document.querySelector('.topnav__brand .brand-text span');
+    if (brandSpan) brandSpan.textContent = meta.id || jurKey.toUpperCase();
+    const titleEl = document.querySelector('title');
+    if (titleEl) {
+      titleEl.textContent = (meta.name || jurKey) + ' · Governance handbook | COOP-OS';
+    }
+    // Draft banner
+    let banner = document.getElementById('jur-status-banner');
+    if (!banner) {
+      banner = document.createElement('div');
+      banner.id = 'jur-status-banner';
+      banner.className = 'jur-status-banner';
+      const main = document.querySelector('.app-main') || document.querySelector('main');
+      if (main) main.insertBefore(banner, main.firstChild);
+    }
+    if (meta.fieldReady) {
+      banner.hidden = true;
+      banner.textContent = '';
+    } else {
+      banner.hidden = false;
+      banner.textContent = lang === 'fr'
+        ? 'Brouillon terrain — concordance locale à valider avant dépôt. Loi de référence : ' + (meta.law || '—')
+        : 'Field draft — validate local concordance before filing. Reference law: ' + (meta.law || '—');
+    }
 
     wrapWizardShell();
     fillScianSelect('secteur-scian', lang);
     if (jurKey === 'qc') fillRegionsQc('region-admin');
     enhanceCityField(jurKey);
 
-    // Optional: merge remote jurisdiction pack (bots / future G20)
-    // fetch('assets/jurisdictions/' + jurKey + '.json') … non-blocking
     tryLoadJurisdictionPack(jurKey);
 
     const typeSel = document.getElementById('coop-type');
     if (typeSel) {
+      // Rebuild options from pack if present
+      if (meta.types && meta.types.length) {
+        const cur = typeSel.value;
+        typeSel.innerHTML = lang === 'fr'
+          ? '<option value="">— Choisissez —</option>'
+          : '<option value="">— Choose one —</option>';
+        meta.types.forEach(function (t) {
+          const o = document.createElement('option');
+          o.value = t.id;
+          o.textContent = t.label + (t.hint ? ' (' + t.hint + ')' : '');
+          typeSel.appendChild(o);
+        });
+        if (cur) typeSel.value = cur;
+      }
       typeSel.addEventListener('change', syncMembersToType);
       syncMembersToType();
     }
@@ -1336,13 +1452,17 @@
 
     global.previewDocument = function previewDocument() {
       const data = collectData(jurKey);
-      const doc = buildBible(data);
-      const modal = document.getElementById('preview-modal');
-      const content = document.getElementById('preview-content');
-      if (!modal || !content) return;
-      content.innerHTML = mdPreviewHtml(doc);
-      modal.classList.remove('hidden');
-      modal.hidden = false;
+      try {
+        const doc = buildBible(data);
+        const modal = document.getElementById('preview-modal');
+        const content = document.getElementById('preview-content');
+        if (!modal || !content) return;
+        content.innerHTML = mdPreviewHtml(doc);
+        modal.classList.remove('hidden');
+        modal.hidden = false;
+      } catch (err) {
+        alert(err.message || String(err));
+      }
     };
 
     global.closePreview = function closePreview() {
@@ -1439,6 +1559,9 @@
     generateOdt,
     downloadHandbook,
     bootGenerator,
+    resolveJurKey,
+    loadAllRuntimePacks,
+    mergeRuntimePack,
     syncMembersToType,
     recordInsight,
     nominatimSearch,

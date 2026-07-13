@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Governance handbook | COOP-OS</title>
+  <link rel="stylesheet" href="assets/coop-os-ui.css">
+  <script src="assets/coop-os-ui.js" defer></script>
+  <script src="assets/translate.js" defer></script>
+  <script src="assets/compiler/coop-compiler.js" defer></script>
+  <script src="assets/coop-generator.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body class="coop-os-app wizard-mode">
+<div class="app-shell">
+  <header class="topnav" role="banner">
+    <a class="topnav__brand notranslate" translate="no" href="../index.html">
+      <div class="brand-mark" aria-hidden="true">C</div>
+      <div class="brand-text">
+        <strong>COOP-OS</strong>
+        <span class="notranslate" translate="no" id="jur-badge">—</span>
+      </div>
+    </a>
+    <div class="topnav__actions">
+      <a class="btn btn--ghost btn--sm" href="../index.html">← Home</a>
+      <div class="translate-control notranslate" id="translate-control" translate="no">
+        <button type="button" id="translate-toggle" class="translate-toggle" aria-haspopup="listbox" aria-expanded="false" aria-controls="translate-menu" data-mode="original" title="Langue d’affichage / Display language">
+          <span class="translate-toggle__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7 1.62-4.33L19.12 17h-3.24z"/></svg>
+          </span>
+          <span id="translate-label" class="translate-toggle__label">Language</span>
+          <svg class="translate-toggle__chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div id="translate-menu" class="translate-menu" role="listbox" aria-label="Langue" hidden></div>
+      </div>
+      <button type="button" class="btn btn--ghost btn--icon" data-theme-toggle aria-label="Thème">
+        <span data-theme-icon>☾</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <div class="wizard-toolbar">
+      <div class="progress-meta">
+        <strong id="wizard-step-label">Step 1 of 4</strong>
+        <span id="progress-text">1 / 4</span>
+      </div>
+      <div class="progress-track">
+        <div id="progress-bar" class="survey-progress" style="--progress: 25%"></div>
+      </div>
+    </div>
+
+    <form id="survey-form">
+      <div id="s1" class="section section-card wizard-step is-active-step">
+        <div class="section-head"><h3>Your project</h3></div>
+        <p class="text-sm text-muted" style="margin:0 0 var(--s-4)">Fill what you know. Bottom right: <strong>Continue</strong>.</p>
+        <div class="form-grid form-grid--2">
+          <div>
+            <label class="field-label">Co-op type *</label>
+            <select id="coop-type" required class="form-input select">
+              <option value="">— Choose one —</option>
+              <option value="travailleurs">Worker (members work in the co-op)</option>
+              <option value="consommateurs">Consumer (members use goods or services)</option>
+              <option value="solidarite">Multi-stakeholder (more than one member class)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">Co-op name *</label>
+            <input type="text" id="coop-name" required class="form-input input" placeholder="e.g. Lakeside Worker Co-op">
+          </div>
+          <div>
+            <label class="field-label">Registered office (city) *</label>
+            <input type="text" id="siege-ville" required class="form-input input" placeholder="e.g. Toronto, Thunder Bay…" autocomplete="off">
+            <p class="field-hint" id="siege-hint">Start typing for place suggestions. Region fills in automatically.</p>
+          </div>
+          
+                    <div>
+                        <label class="field-label">Region *</label>
+                        <input type="text" id="region-admin" class="form-input input" placeholder="e.g. Northern Ontario" list="region-hints">
+                        <datalist id="region-hints"><option value="Northern Ontario"><option value="Eastern Ontario"><option value="Southwestern Ontario"><option value="Central Ontario"><option value="Greater Toronto Area"><option value="Ottawa"></datalist>
+                    </div>
+          <div style="grid-column:1/-1">
+            <label class="field-label">What kind of work? *</label>
+            <select id="secteur-scian" required class="form-input select">
+                        <option value="">— Closest match —</option>
+                        <option value="11|Agriculture, forestry, fishing">Agriculture, forestry, fishing</option>
+                        <option value="311|Food & beverage manufacturing">Food & beverage manufacturing</option>
+                        <option value="23|Construction">Construction</option>
+                        <option value="44|Retail trade">Retail trade</option>
+                        <option value="48|Transportation & warehousing">Transportation & warehousing</option>
+                        <option value="51|Information & culture">Information & culture</option>
+                        <option value="52|Finance & insurance">Finance & insurance</option>
+                        <option value="53|Real estate">Real estate</option>
+                        <option value="54|Professional services">Professional services</option>
+                        <option value="61|Educational services">Educational services</option>
+                        <option value="62|Health care & social assistance">Health care & social assistance</option>
+                        <option value="71|Arts, entertainment, recreation">Arts, entertainment, recreation</option>
+                        <option value="72|Accommodation & food services">Accommodation & food services</option>
+                        <option value="81|Other services">Other services</option>
+                        <option value="other|Other / multi-sector">Other / multi-sector</option>
+            </select>
+          </div>
+          <div style="grid-column:1/-1">
+            <label class="field-label">In one line: what do you do? *</label>
+            <input type="text" id="domaine" required class="form-input input" placeholder="e.g. vegetable farming and local sales">
+          </div>
+          <div style="grid-column:1/-1">
+            <label class="field-label">Expected size</label>
+            <select id="taille-prevue" class="form-input select">
+                            <option value="startup">Just starting (1–4 people)</option>
+                            <option value="micro" selected>Small team (5–19)</option>
+                            <option value="petite">Growing (20–49)</option>
+                            <option value="moyenne">Established (50–99)</option>
+                            <option value="grande">100+ people</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="s2" class="section section-card wizard-step">
+        <div class="section-head"><h3>Members</h3></div>
+        <p class="text-sm text-muted" style="margin:0 0 var(--s-4)" id="membres-hint">Who belongs. Boxes follow the type you chose.</p>
+        <div class="stack-3">
+          <label class="checkbox-card">
+            <input type="checkbox" id="membres-utilisateurs" class="mt-1">
+            <div class="flex-1"><span class="fw-600">User members</span>
+            <p class="text-sm text-muted" style="margin:2px 0 0">They use the goods or services.</p></div>
+          </label>
+          <label class="checkbox-card">
+            <input type="checkbox" id="membres-travailleurs" class="mt-1" checked>
+            <div class="flex-1"><span class="fw-600">Worker members</span>
+            <p class="text-sm text-muted" style="margin:2px 0 0">They work in the co-op.</p></div>
+          </label>
+          <label class="checkbox-card">
+            <input type="checkbox" id="membres-soutien" class="mt-1">
+            <div class="flex-1"><span class="fw-600">Supporting members</span>
+            <p class="text-sm text-muted" style="margin:2px 0 0">They support the project (often no patronage return).</p></div>
+          </label>
+        </div>
+        <div class="form-grid form-grid--2 mt-4">
+          <div>
+            <label class="field-label">Number of shares</label>
+            <input type="number" id="parts-sociales" value="1" min="1" class="form-input input">
+          </div>
+          <div>
+            <label class="field-label">Share value ($)</label>
+            <input type="text" id="valeur-part" value="10" class="form-input input">
+          </div>
+          <div>
+            <label class="field-label">Trial months (workers)</label>
+            <input type="number" id="essai-mois" value="6" min="0" class="form-input input">
+          </div>
+        </div>
+      </div>
+
+      <div id="s3" class="section section-card wizard-step">
+        <div class="section-head"><h3>Organization</h3></div>
+        <div class="form-grid form-grid--2">
+          <div>
+            <label class="field-label">Directors</label>
+            <select id="nb-admin" class="form-input select">
+              <option value="3">3</option>
+              <option value="5" selected>5</option>
+              <option value="7">7</option>
+              <option value="9">9</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">Term length</label>
+            <select id="mandat-annees" class="form-input select">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3" selected>3</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">Fiscal year end</label>
+            <select id="exercice-fin" class="form-input select">
+                            <option value="December 31" selected>December 31</option>
+                            <option value="March 31">March 31</option>
+                            <option value="June 30">June 30</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">Document language</label>
+            <select id="langue" required class="form-input select">
+                            <option value="english" selected>English</option>
+                            <option value="bilingual">Bilingual</option>
+            </select>
+          </div>
+        </div>
+        <label class="checkbox-card mt-4">
+          <input type="checkbox" id="accept-coopos" checked class="mt-1">
+          <div class="flex-1"><span class="fw-600">Include the how-we-work guide (recommended)</span>
+          <p class="text-sm text-muted" style="margin:2px 0 0">Simple day-to-day rules — no jargon.</p></div>
+        </label>
+        
+        <label class="checkbox-card mt-2">
+          <input type="checkbox" id="analytics-optin" checked class="mt-1">
+          <div class="flex-1"><span class="fw-600">Remember my project type anonymously on this device</span>
+          <p class="text-sm text-muted" style="margin:2px 0 0">No co-op name. Nothing is uploaded.</p></div>
+        </label>
+      </div>
+
+      <div id="s4" class="section section-card wizard-step">
+        <div class="section-head"><h3>Almost done</h3></div>
+        <p class="text-sm text-muted" style="margin:0 0 var(--s-4)">
+          You can <strong>preview</strong>, then <strong>download the handbook</strong>.
+          The file lands in your <strong>Downloads</strong> folder.
+        </p>
+        <p class="callout callout--warning" style="margin:0 0 var(--s-4)">
+          This is a helpful draft. Before filing with the government, have someone who knows co-op law read it.
+        </p>
+        <div class="generator-sticky-actions">
+          <button type="button" onclick="previewDocument()" class="btn btn--secondary">Preview</button>
+          <button type="submit" class="btn btn--primary btn--lg">Download the handbook</button>
+        </div>
+      </div>
+    </form>
+
+    <div id="preview-modal" class="modal-backdrop hidden" hidden onclick="if(event.target===this)closePreview()">
+      <div class="modal" onclick="event.stopPropagation()">
+        <div class="modal__head">
+          <h3 class="h4">Handbook preview</h3>
+          <button type="button" class="btn btn--ghost btn--icon" onclick="closePreview()" aria-label="Close">×</button>
+        </div>
+        <div id="preview-content" class="modal__body doc-preview"></div>
+        <div class="modal__foot">
+          <button type="button" class="btn btn--ghost" onclick="closePreview()">Close</button>
+          <button type="button" class="btn btn--primary" onclick="generateCharter();closePreview()">Download</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="wizard-nav">
+    <button type="button" class="btn btn--ghost" id="wizard-prev">Back</button>
+    <button type="button" class="btn btn--primary" id="wizard-next">Continue →</button>
+  </div>
+</div>
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+  if (window.CoopGen) CoopGen.bootGenerator((new URLSearchParams(location.search)).get('jur')||'on');
+});
+</script>
+</body>
+</html>
