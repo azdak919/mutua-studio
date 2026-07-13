@@ -330,25 +330,76 @@
     return 'Multi-stakeholder';
   }
 
+  function normalizeActivityPhrase(s) {
+    s = String(s || '').trim().replace(/\s+/g, ' ');
+    if (!s) return s;
+    s = s.replace(/[.。]+$/, '');
+    // informal FR / EN → object or activity phrase
+    s = s.replace(/^On (fais|fait|faites)\s+/i, '');
+    s = s.replace(/^Nous (faisons|produisons|offrons)\s+/i, '');
+    s = s.replace(/^We (make|brew|produce|do|sell)\s+/i, '');
+    s = s.replace(/^I (make|brew|produce)\s+/i, '');
+    return s.trim();
+  }
+
+  /** Object phrase usable after "produire / vendre / fournir" (FR) */
+  function frObjectPhrase(act) {
+    if (!act) return 'ses activités';
+    if (/^(de |d'|du |des |de la |de l'|la |le |les |l')/i.test(act)) return act;
+    // bare noun / short phrase → "de la X" when feminine-looking, else "de X"
+    if (/^(bière|microbrasserie|boulangerie|fromagerie|épicerie|ferme|crèche|garderie)/i.test(act)) {
+      return 'de la ' + act;
+    }
+    return /^[aeiouàâäéèêëïîôùûü]/i.test(act) ? ("d'" + act) : ('de ' + act);
+  }
+
+  function looksLikeSentence(s) {
+    const words = s.split(/\s+/).filter(Boolean);
+    return words.length >= 6 || /^(on |nous |fournir|offrir|produire|créer|exploiter|to |we |provide|make|brew)/i.test(s);
+  }
+
+  /**
+   * Mission / but — plain language. "Objet" is a legal term (QC C-67.2);
+   * handbooks say but/mission and note the legal synonym only in statutes.
+   */
   function buildMission(data, lang) {
-    const d = data.domaine;
+    const raw = normalizeActivityPhrase(data.domaine);
     const s = data.scianLabel;
+    const sentence = looksLikeSentence(raw);
     if (lang === 'fr') {
+      const act = sentence ? raw.charAt(0).toLowerCase() + raw.slice(1) : raw;
+      const obj = frObjectPhrase(act);
       if (data.coopType === 'travailleurs') {
-        return `Offrir du travail digne à ses membres travailleurs en exploitant une entreprise dans le domaine de ${d} (${s}), selon les règles coopératives.`;
+        if (sentence && !/^(de |d'|du |des |de la |de l')/i.test(act)) {
+          return 'Offrir du travail digne à ses membres travailleurs. But de la coopérative : '
+            + act + ' (secteur : ' + s + ').';
+        }
+        return 'Offrir du travail digne à ses membres travailleurs en exploitant une entreprise dont le but est de produire et de vendre '
+          + obj + ' (secteur : ' + s + ').';
       }
       if (data.coopType === 'consommateurs') {
-        return `Fournir à ses membres des biens ou services de qualité dans le domaine de ${d} (${s}), à des conditions justes et démocratiques.`;
+        return 'Fournir à ses membres des biens ou services de qualité liés à '
+          + obj + ' (secteur : ' + s + ').';
       }
-      return `Mener une entreprise pour offrir des biens ou services liés à ${d} (${s}) à ses membres, créer du travail le cas échéant, et regrouper des personnes qui croient en cet objet.`;
+      return 'Poursuivre la mission coopérative de produire, fournir ou regrouper des activités liées à '
+        + obj + ' (secteur : ' + s + '), au service des membres.';
     }
+    // EN: drop leftover FR articles if the user typed French activity text
+    let act = raw.replace(/^(de la |de l'|du |des |de |d')/i, '').trim();
+    if (sentence) act = act.charAt(0).toLowerCase() + act.slice(1);
     if (data.coopType === 'travailleurs') {
-      return `Provide fair work to worker-members by running a business in ${d} (${s}), on co-operative principles.`;
+      return sentence
+        ? ('Provide fair work to worker-members. Co-operative purpose: ' + act + ' (sector: ' + s + ').')
+        : ('Provide fair work to worker-members by producing and selling ' + act + ' (sector: ' + s + ').');
     }
     if (data.coopType === 'consommateurs') {
-      return `Provide members with quality goods or services in ${d} (${s}) on fair, democratic terms.`;
+      return sentence
+        ? ('Provide members with quality goods or services. Co-operative purpose: ' + act + ' (sector: ' + s + ').')
+        : ('Provide members with quality goods or services related to ' + act + ' (sector: ' + s + ').');
     }
-    return `Run a business offering goods or services related to ${d} (${s}) for members, create work where relevant, and bring together people who share that purpose.`;
+    return sentence
+      ? ('Advance the co-operative mission: ' + act + ' (sector: ' + s + ').')
+      : ('Advance a co-operative mission focused on ' + act + ' (sector: ' + s + ').');
   }
 
   function collectData(jurKey) {
@@ -429,39 +480,41 @@
     const essai = data.essaiMois && parseInt(data.essaiMois, 10) > 0
       ? 'Une période d’essai de ' + data.essaiMois + ' mois peut s’appliquer aux membres travailleurs (à préciser dans le règlement interne).'
       : '';
-    let objet;
-    if (data.coopType === 'travailleurs') {
-      objet = 'Fournir du travail à ses membres travailleurs et exploiter une entreprise dans le domaine de ' + data.domaine + ' (secteur : ' + data.scianLabel + ').';
-    } else if (data.coopType === 'consommateurs') {
-      objet = 'Fournir à ses membres des biens ou services liés à ' + data.domaine + ' (secteur : ' + data.scianLabel + ').';
-    } else {
-      objet = 'Exploiter une entreprise pour offrir des biens ou services liés à ' + data.domaine + ' (secteur : ' + data.scianLabel + '), créer du travail le cas échéant, et regrouper des personnes qui partagent cet objet.';
-    }
+    // Single source of truth: but / mission (legal “objet” only as statute synonym)
+    const missionText = data.mission;
     const members = [];
     if (data.membresUtilisateurs) members.push('Membres utilisateurs — personnes ou sociétés qui utilisent les biens ou services de la coopérative.');
     if (data.membresTravailleurs) members.push('Membres travailleurs — personnes physiques qui œuvrent au sein de la coopérative.');
-    if (data.membresSoutien) members.push('Membres de soutien — personnes ou sociétés qui appuient l’objet ; en règle générale sans ristourne ; minoritaires s’ils sont fondateurs.');
+    if (data.membresSoutien) members.push('Membres de soutien — personnes ou sociétés qui appuient la mission ; en règle générale sans ristourne ; minoritaires s’ils sont fondateurs.');
     if (!members.length) members.push('Membres — selon les catégories prévues par la loi et le règlement.');
 
     const blocks = [];
     const B = (type, payload) => pushBlock(blocks, type, payload);
 
     B('docHeader', {
-      series: 'COOP-OS  ·  MANUEL DE COOPÉRATIVE',
+      series: 'COOP-OS  ·  DOCUMENT DE GOUVERNANCE  ·  MANUEL DE COOPÉRATIVE',
       title: nom,
-      subtitle: 'Mode d’emploi interne — pour que la boucle tienne',
+      subtitle: 'Manuel de terrain — but, règles, garde-fous',
       meta: [
         ['Date', today],
         ['Réf. légale', data.meta.law],
         ['Dépôt', data.meta.registry + ' (après validation)'],
+        ['Juridiction', data.meta.name + ' · ' + data.meta.id],
         ['Classification', 'Usage interne · modèle d’aide'],
       ],
     });
     B('toc', {
       title: 'Sommaire',
-      items: ['1.0  Fiche d’identité', '2.0  Pourquoi on existe', '3.0  Statuts', '4.0  Mode d’emploi', '5.0  En bref', '6.0  Ordre des règles'],
+      items: [
+        '1.0  Fiche d’identité',
+        '2.0  But de la coopérative (mission)',
+        '3.0  Statuts',
+        '4.0  Mode d’emploi',
+        '5.0  En bref',
+        '6.0  Hiérarchie des règles (top-down)',
+      ],
     });
-    B('note', { text: 'Ce document n’est pas un avis juridique. Faites-le valider avant tout dépôt officiel.' });
+    B('note', { text: 'Ce document n’est pas un avis juridique. Faites-le valider avant tout dépôt officiel. Structure identique dans toutes les juridictions COOP-OS — seul le droit local change l’expression.' });
 
     B('h1', { n: '1.0', title: 'Fiche d’identité' });
     B('kv', { rows: [
@@ -470,24 +523,39 @@
       ['Siège social', data.siegeVille + ', ' + data.meta.province],
       ['Région', (data.regionLabel || '—') + (data.regionCode && data.regionCode !== data.regionLabel ? ' (' + data.regionCode + ')' : '')],
       ['Secteur (SCIAN)', data.scianLabel + (data.scianCode && data.scianCode !== 'other' ? ' · ' + data.scianCode : '')],
-      ['Activité', data.domaine],
+      ['Activité (déclaration)', data.domaine],
       ['Territoire d’opération', data.territoire],
       ['Taille prévue', sizeLabel(data.taillePrevue, 'fr')],
       ['Langue des documents', data.langue],
       ['Fin d’exercice', data.exerciceFin],
     ]});
-    B('p', { text: 'Les secteurs SCIAN (Statistique Canada) et les régions administratives servent à situer le projet de façon comparable.' });
+    B('p', { text: 'Les secteurs SCIAN (Statistique Canada) et les régions administratives servent à situer le projet de façon comparable d’une juridiction à l’autre.' });
 
-    B('h1', { n: '2.0', title: 'Pourquoi on existe' });
-    B('p', { text: data.mission });
+    B('h2', { n: '1.1', title: 'Principes fondateurs (noyau COOP-OS — universels)' });
+    B('p', { text: 'Ces principes viennent du noyau du projet (00_CORE). Ils s’appliquent partout ; chaque juridiction les exprime selon sa loi, sans les contredire. Modifier une province n’autorise pas à inventer des règles paradoxales ailleurs : la loi locale prime toujours ; l’intention du noyau reste la même.' });
+    B('ul', { items: [
+      'Mission unique — la coop existe pour un but clair ; le reste est bruit.',
+      'Décisions fondées sur des preuves — faits et raisonnement, pas pression de clan.',
+      'Neutralité institutionnelle — la coop n’est ni tribune ni parti.',
+      'Délibération — décisions importantes avec temps de réflexion (ex. 72 h).',
+      'Réserves impartageables — une part des surplus protège la mission dans le temps.',
+      'Anti-capture — freins contre profiteurs et détournements « vertueux ».',
+    ]});
+
+    B('h1', { n: '2.0', title: 'But de la coopérative (mission)' });
+    B('mission', { text: missionText });
+    B('p', { text: 'Ce but est le cap de l’organisation. Tout le reste (statuts, règlement, pratiques) doit le servir — ici comme dans toute autre juridiction qui reprend le même noyau.' });
 
     B('h1', { n: '3.0', title: 'Statuts' });
     B('h2', { n: '3.1', title: 'Dénomination' });
     B('p', { text: 'La coopérative est constituée sous le nom de ' + nom + '.' });
     B('h2', { n: '3.2', title: 'Siège social' });
     B('p', { text: 'Le siège social est situé à ' + data.siegeVille + ', ' + data.meta.province + '.' });
-    B('h2', { n: '3.3', title: 'Objet' });
-    B('p', { text: objet });
+    B('h2', { n: '3.3', title: 'But de la coopérative (mission)' });
+    B('mission', { text: missionText });
+    B('p', { text: data.jurKey === 'qc'
+      ? 'En droit québécois, ce but constitue l’« objet » de la coopérative au sens de la Loi sur les coopératives (C-67.2). Dans ce manuel, on dit « but » ou « mission » pour rester clair ; le dépôt officiel peut reprendre le mot légal « objet ».'
+      : 'Ce but exprime la mission de la coopérative dans le respect de la loi locale (souvent appelée « objects » ou équivalent dans les lois en anglais).' });
     B('h2', { n: '3.4', title: 'Territoire' });
     B('p', { text: 'Les opérations s’exercent principalement sur le territoire suivant : ' + data.territoire + '.' });
     B('h2', { n: '3.5', title: 'Membres' });
@@ -529,13 +597,13 @@
       ? 'La coopérative respecte la Charte de la langue française et les obligations applicables. Langue principale des documents de gouvernance : ' + data.langue + '.'
       : 'Langue des documents de gouvernance : ' + data.langue + '.' });
     B('h2', { n: '3.15', title: 'Modifications' });
-    B('p', { text: 'Toute modification des statuts suit la loi. Un changement d’objet fondamental mérite une délibération sérieuse (délai recommandé : 30 jours).' });
+    B('p', { text: 'Toute modification des statuts suit la loi. Un changement de but (mission) fondamental mérite une délibération sérieuse (délai recommandé : 30 jours).' });
 
     if (data.acceptGuide) {
       B('h1', { n: '4.0', title: 'Mode d’emploi' });
-      B('p', { text: 'Ce chapitre est le mode d’emploi de la place. Pas un sermon. La coopérative est une boucle : objet (3.3), viabilité, protection de la suite. Si la boucle se casse, ce n’est plus une coopérative.' });
-      B('h2', { n: '4.1', title: 'L’objet d’abord' });
-      B('p', { text: 'Tout doit servir l’objet. Hors objet = hors mandat. Une idée hors objet se discute en assemblée, elle ne s’impose pas à la machine.' });
+      B('p', { text: 'Ce chapitre est le mode d’emploi de la place. Pas un sermon. La coopérative est une boucle : but / mission (3.3), viabilité, protection de la suite. Si la boucle se casse, ce n’est plus une coopérative.' });
+      B('h2', { n: '4.1', title: 'La mission d’abord' });
+      B('p', { text: 'Tout doit servir le but de la coopérative. Hors mission = hors mandat. Une idée hors but se discute en assemblée ; elle ne s’impose pas à l’organisation.' });
       B('h2', { n: '4.2', title: 'Qui décide' });
       B('kv', { rows: [
         ['Assemblée des membres', 'Le cap, les gros choix, l’élection du conseil'],
@@ -548,39 +616,41 @@
       B('h2', { n: '4.4', title: 'Du concret, pas de la pression' });
       B('p', { text: 'On tranche avec ce qu’on peut vérifier. La culpabilité et la panique morale ne sont pas des arguments de gestion.' });
       B('h2', { n: '4.5', title: 'Pas une tribune' });
-      B('p', { text: 'Chacun reste libre comme citoyen. La coopérative ne prête pas son nom, son argent, ses listes ou ses canaux à des causes hors objet.' });
+      B('p', { text: 'Chacun reste libre comme citoyen. La coopérative ne prête pas son nom, son argent, ses listes ou ses canaux à des causes hors mission.' });
       B('h2', { n: '4.6', title: 'Pas une tirelire personnelle' });
       B('p', { text: 'Une part des surplus va en réserve impartageable. Elle ne se divise pas entre les membres, même en cas de fermeture.' });
       B('h2', { n: '4.7', title: 'Contre la capture' });
       B('p', { text: 'La coopérative attire parfois des gens qui veulent l’argent ou le pouvoir sans le travail collectif, et d’autres qui veulent la tribune ou le contrôle moral. Les deux cassent la boucle. Ces garde-fous rendent la capture chère et la clarté bon marché.' });
-      B('h2', { n: '4.8', title: 'Changer l’objet' });
-      B('p', { text: 'Modifier l’objet n’est pas un caprice d’assemblée. Délai de délibération recommandé : 30 jours.' });
+      B('h2', { n: '4.8', title: 'Changer le but (mission)' });
+      B('p', { text: 'Modifier le but n’est pas un caprice d’assemblée. Délai de délibération recommandé : 30 jours.' });
     } else {
       B('h1', { n: '4.0', title: 'Prochaine étape' });
-      B('p', { text: 'Adoptez un règlement interne. Faites valider les statuts avant le dépôt. Gardez l’objet serré.' });
+      B('p', { text: 'Adoptez un règlement interne. Faites valider les statuts avant le dépôt. Gardez la mission claire et serrée.' });
     }
 
     B('h1', { n: '5.0', title: 'En bref' });
     B('ol', { items: [
-      'Vous êtes copropriétaires d’une entreprise au service de l’objet — pas d’un placement spéculatif.',
+      'Vous êtes copropriétaires d’une entreprise au service de la mission — pas d’un placement spéculatif.',
       'Une personne, une voix à l’assemblée (sous réserve de la loi et du règlement).',
       'Le conseil gère ; l’assemblée oriente.',
       'Une part des profits reste en réserve pour la coopérative.',
       'Les grosses décisions se prennent au calme (72 h).',
-      'Hors objet = hors mandat. Ni tirelire ni tribune.',
+      'Hors mission = hors mandat. Ni tirelire ni tribune.',
       'Faites valider ce texte avant le dépôt officiel.',
     ]});
     B('p', { text: 'Si la boucle tient, le projet tient.' });
 
-    B('h1', { n: '6.0', title: 'Ordre des règles' });
-    B('ol', { items: [
-      'La loi (' + data.meta.law + ')',
-      'Les présents statuts',
-      'Le règlement interne',
-      'Les bonnes pratiques de gouvernance (dont ce mode d’emploi)',
+    B('h1', { n: '6.0', title: 'Hiérarchie des règles (top-down COOP-OS)' });
+    B('p', { text: 'Ordre de priorité — du plus fort au plus souple. Rien en bas ne peut contredire ce qui est au-dessus.' });
+    B('kv', { rows: [
+      ['1 — Loi locale', data.meta.law + ' (toujours en premier)'],
+      ['2 — Noyau COOP-OS', 'Mission, preuves, neutralité, délibération, réserves (universel)'],
+      ['3 — Statuts', 'Adaptation locale de ce manuel'],
+      ['4 — Règlement interne', 'Détail de fonctionnement'],
+      ['5 — Pratique', 'Mode d’emploi et usages quotidiens'],
     ]});
-    B('p', { text: 'Rien d’interne ne peut contredire la loi.' });
-    B('docFooter', { lines: ['FIN DU MANUEL', 'COOP-OS — aide au démarrage', 'Validation recommandée avant dépôt'] });
+    B('p', { text: 'Le travail fait dans une juridiction (ex. Québec) se reproduit ailleurs en adaptant l’expression locale, jamais en contredisant la loi du lieu ni l’intention du noyau. Les bots COOP-OS surveillent cette cohérence et proposent des améliorations locales sans réécrire silencieusement le Core.' });
+    B('docFooter', { lines: ['FIN DU MANUEL', 'COOP-OS — aide au démarrage · structure top-down', 'Validation recommandée avant dépôt'] });
 
     return { lang: 'fr', title: nom, blocks: blocks };
   }
@@ -593,47 +663,59 @@
     const essai = data.essaiMois && parseInt(data.essaiMois, 10) > 0
       ? 'A ' + data.essaiMois + '-month trial period may apply to worker-members (set out in the bylaws).'
       : '';
-    let objet;
-    if (data.coopType === 'travailleurs') objet = 'Provide work to worker-members and operate a business in ' + data.domaine + ' (sector: ' + data.scianLabel + ').';
-    else if (data.coopType === 'consommateurs') objet = 'Provide members with goods or services related to ' + data.domaine + ' (sector: ' + data.scianLabel + ').';
-    else objet = 'Operate a business offering goods or services related to ' + data.domaine + ' (sector: ' + data.scianLabel + '), create work where relevant, and bring together people who share that purpose.';
+    const missionText = data.mission;
 
     const members = [];
     if (data.membresUtilisateurs) members.push('User members — use the co-op’s goods or services.');
     if (data.membresTravailleurs) members.push('Worker members — work in the co-op.');
-    if (data.membresSoutien) members.push('Supporting members — back the purpose; usually no patronage return.');
+    if (data.membresSoutien) members.push('Supporting members — back the mission; usually no patronage return.');
     if (!members.length) members.push('Members — as set out in law and bylaws.');
 
     const blocks = [];
     const B = (type, payload) => pushBlock(blocks, type, payload);
     B('docHeader', {
-      series: 'COOP-OS  ·  CO-OPERATIVE HANDBOOK',
+      series: 'COOP-OS  ·  GOVERNANCE DOCUMENT  ·  CO-OPERATIVE HANDBOOK',
       title: nom,
-      subtitle: 'Internal field manual — keep the loop intact',
+      subtitle: 'Field manual — purpose, rules, safeguards',
       meta: [
         ['Date', today],
         ['Legal ref.', data.meta.law],
         ['Filing', data.meta.registry + ' (after review)'],
+        ['Jurisdiction', data.meta.name + ' · ' + data.meta.id],
         ['Classification', 'Internal use · draft aid'],
       ],
     });
-    B('toc', { title: 'Contents', items: ['1.0  Snapshot', '2.0  Purpose', '3.0  Articles', '4.0  Field manual', '5.0  In short', '6.0  Order of rules'] });
-    B('note', { text: 'This document is not legal advice. Have it reviewed before any official filing.' });
+    B('toc', { title: 'Contents', items: ['1.0  Snapshot', '2.0  Purpose (mission)', '3.0  Articles', '4.0  Field manual', '5.0  In short', '6.0  Rule hierarchy (top-down)'] });
+    B('note', { text: 'This document is not legal advice. Have it reviewed before any official filing. Same structure in every COOP-OS jurisdiction — only local law changes the expression.' });
     B('h1', { n: '1.0', title: 'Snapshot' });
     B('kv', { rows: [
       ['Name', nom], ['Type', tLab + ' co-operative'],
       ['Registered office', data.siegeVille + ', ' + data.meta.province],
       ['Region', data.regionLabel || '—'],
       ['Sector', data.scianLabel + (data.scianCode && data.scianCode !== 'other' ? ' · ' + data.scianCode : '')],
-      ['Activity', data.domaine], ['Territory', data.territoire],
+      ['Activity (as stated)', data.domaine], ['Territory', data.territoire],
       ['Expected size', sizeLabel(data.taillePrevue, 'en')],
       ['Language', data.langue], ['Fiscal year end', data.exerciceFin],
     ]});
-    B('h1', { n: '2.0', title: 'Purpose' }); B('p', { text: data.mission });
+    B('h2', { n: '1.1', title: 'Core principles (universal COOP-OS kernel)' });
+    B('p', { text: 'These principles come from the project core (00_CORE). They apply everywhere; each jurisdiction expresses them under local law without contradicting them. Changing one province does not authorize paradoxical rules elsewhere: local law always wins; Core intent stays the same.' });
+    B('ul', { items: [
+      'Single mission — the co-op exists for a clear purpose.',
+      'Evidence-based decisions — facts and reasoning, not faction pressure.',
+      'Institutional neutrality — the co-op is neither podium nor party.',
+      'Deliberation — major decisions with reflection time (e.g. 72 hours).',
+      'Indivisible reserves — surplus protects the mission over time.',
+      'Anti-capture — brakes against freeloaders and “virtuous” hijacks.',
+    ]});
+    B('h1', { n: '2.0', title: 'Purpose (mission)' });
+    B('mission', { text: missionText });
+    B('p', { text: 'This purpose is the organization’s north star. Everything else must serve it — here and in any other jurisdiction reusing the same Core.' });
     B('h1', { n: '3.0', title: 'Articles' });
     B('h2', { n: '3.1', title: 'Name' }); B('p', { text: 'The co-operative is named ' + nom + '.' });
     B('h2', { n: '3.2', title: 'Registered office' }); B('p', { text: 'The registered office is in ' + data.siegeVille + ', ' + data.meta.province + '.' });
-    B('h2', { n: '3.3', title: 'Objects' }); B('p', { text: objet });
+    B('h2', { n: '3.3', title: 'Purpose (mission)' });
+    B('mission', { text: missionText });
+    B('p', { text: 'This purpose is the co-operative’s mission under local co-op law (often called “objects” in statutes). Handbooks say purpose/mission for clarity; filings may use the legal word.' });
     B('h2', { n: '3.4', title: 'Territory' }); B('p', { text: 'Operations are carried on mainly in: ' + data.territoire + '.' });
     B('h2', { n: '3.5', title: 'Members' }); B('ul', { items: members });
     B('h2', { n: '3.6', title: 'Membership' });
@@ -657,7 +739,7 @@
     if (data.acceptGuide) {
       B('h1', { n: '4.0', title: 'Field manual' });
       B('p', { text: 'Operating manual, not a sermon. The co-op is a loop: purpose, sustainability, protection of the future.' });
-      B('h2', { n: '4.1', title: 'Purpose first' }); B('p', { text: 'Outside the objects = outside the mandate.' });
+      B('h2', { n: '4.1', title: 'Mission first' }); B('p', { text: 'Outside the mission = outside the mandate.' });
       B('h2', { n: '4.2', title: 'Who decides' });
       B('kv', { rows: [
         ['Members’ meeting', 'Direction and elections'],
@@ -666,27 +748,34 @@
       ]});
       B('h2', { n: '4.3', title: '72 hours' }); B('p', { text: 'Major decisions: at least 72 hours between written proposal and final vote.' });
       B('h2', { n: '4.4', title: 'Facts, not pressure' }); B('p', { text: 'Guilt is not a management argument.' });
-      B('h2', { n: '4.5', title: 'Not a podium' }); B('p', { text: 'The co-op does not lend its name or channels to causes outside the objects.' });
+      B('h2', { n: '4.5', title: 'Not a podium' }); B('p', { text: 'The co-op does not lend its name or channels to causes outside the mission.' });
       B('h2', { n: '4.6', title: 'Not a piggy bank' }); B('p', { text: 'Indivisible reserve stays with the co-op movement, not private exits.' });
       B('h2', { n: '4.7', title: 'Against capture' }); B('p', { text: 'Freeloaders and moral capture both break the loop. These safeguards make capture expensive.' });
-      B('h2', { n: '4.8', title: 'Changing objects' }); B('p', { text: 'Serious. Recommended deliberation: 30 days.' });
+      B('h2', { n: '4.8', title: 'Changing the mission' }); B('p', { text: 'Serious. Recommended deliberation: 30 days.' });
     } else {
       B('h1', { n: '4.0', title: 'Next step' }); B('p', { text: 'Adopt bylaws. Review before filing.' });
     }
     B('h1', { n: '5.0', title: 'In short' });
     B('ol', { items: [
-      'You co-own an enterprise serving the objects.',
+      'You co-own an enterprise serving the mission — not a speculative investment.',
       'One member, one vote (subject to law and bylaws).',
       'Board manages; meeting sets direction.',
       'Part of surplus stays in reserve.',
       'Big decisions take time (72 hours).',
-      'Outside objects = outside mandate.',
+      'Outside mission = outside mandate.',
       'Have this reviewed before filing.',
     ]});
-    B('h1', { n: '6.0', title: 'Order of rules' });
-    B('ol', { items: ['The statute (' + data.meta.law + ')', 'These articles', 'Bylaws', 'Sound practice'] });
-    B('p', { text: 'Nothing internal can override the law.' });
-    B('docFooter', { lines: ['END OF HANDBOOK', 'COOP-OS — start-up aid', 'Review recommended before filing'] });
+    B('h1', { n: '6.0', title: 'Rule hierarchy (COOP-OS top-down)' });
+    B('p', { text: 'Priority order — strongest first. Nothing below may contradict what is above.' });
+    B('kv', { rows: [
+      ['1 — Local statute', data.meta.law + ' (always first)'],
+      ['2 — COOP-OS Core', 'Mission, evidence, neutrality, deliberation, reserves (universal)'],
+      ['3 — These articles', 'Local adaptation of this handbook'],
+      ['4 — Bylaws', 'Operational detail'],
+      ['5 — Practice', 'Field manual and day-to-day use'],
+    ]});
+    B('p', { text: 'Work done in one jurisdiction (e.g. Québec) reproduces elsewhere by adapting local expression — never by contradicting local law or Core intent. COOP-OS bots watch this coherence and propose local improvements without silently rewriting Core.' });
+    B('docFooter', { lines: ['END OF HANDBOOK', 'COOP-OS — start-up aid · top-down structure', 'Review recommended before filing'] });
     return { lang: 'en', title: nom, blocks: blocks };
   }
 
@@ -705,20 +794,28 @@
 
   function blocksToOdtBody(doc) {
     const out = [];
+    let tableIdx = 0;
     doc.blocks.forEach(function (b) {
       if (b.type === 'docHeader') {
         out.push(textP('Series', b.series));
         out.push(textH(1, b.title));
         out.push(textP('Subtitle', b.subtitle));
-        (b.meta || []).forEach(function (row) { out.push(textP('MetaLine', row[0] + '  ·  ' + row[1])); });
-        out.push(textP('Rule', ' '));
+        out.push(textP('Rule', ''));
+        (b.meta || []).forEach(function (row) {
+          out.push(textP('MetaLine', row[0].toUpperCase() + '     ' + row[1]));
+        });
+        out.push(textP('Rule', ''));
       } else if (b.type === 'toc') {
-        out.push(textH(2, b.title));
+        out.push(textH(2, b.title.toUpperCase()));
         (b.items || []).forEach(function (it) { out.push(textP('TocItem', it)); });
+        out.push(textP('Rule', ''));
       } else if (b.type === 'note') {
         out.push(textP('Note', b.text));
+      } else if (b.type === 'mission') {
+        out.push(textP('MissionLabel', 'BUT  /  MISSION'));
+        out.push(textP('MissionBody', b.text));
       } else if (b.type === 'h1') {
-        out.push(textH(1, (b.n ? b.n + '  ' : '') + b.title));
+        out.push(textH(1, (b.n ? b.n + '  ' : '') + b.title.toUpperCase()));
       } else if (b.type === 'h2') {
         out.push(textH(2, (b.n ? b.n + '  ' : '') + b.title));
       } else if (b.type === 'p') {
@@ -728,9 +825,22 @@
       } else if (b.type === 'ol') {
         (b.items || []).forEach(function (it, i) { out.push(textP('Bullet', (i + 1) + '.  ' + it)); });
       } else if (b.type === 'kv') {
-        (b.rows || []).forEach(function (row) { out.push(textP('KV', row[0] + '     ' + row[1])); });
+        tableIdx += 1;
+        const name = 'T' + tableIdx;
+        out.push('<table:table table:name="' + name + '" table:style-name="IdentityTable">');
+        out.push('<table:table-column table:style-name="IdentityColA"/>');
+        out.push('<table:table-column table:style-name="IdentityColB"/>');
+        (b.rows || []).forEach(function (row, ri) {
+          const cellStyle = (ri % 2 === 0) ? 'IdentityCell' : 'IdentityCellAlt';
+          out.push('<table:table-row>');
+          out.push('<table:table-cell table:style-name="' + cellStyle + '" office:value-type="string"><text:p text:style-name="KVLabel">' + escapeXml(row[0]) + '</text:p></table:table-cell>');
+          out.push('<table:table-cell table:style-name="' + cellStyle + '" office:value-type="string"><text:p text:style-name="KVValue">' + escapeXml(row[1]) + '</text:p></table:table-cell>');
+          out.push('</table:table-row>');
+        });
+        out.push('</table:table>');
+        out.push(textP('Body', ''));
       } else if (b.type === 'docFooter') {
-        out.push(textP('Rule', ' '));
+        out.push(textP('Rule', ''));
         (b.lines || []).forEach(function (ln) { out.push(textP('FooterLine', ln)); });
       }
     });
@@ -756,6 +866,8 @@
         parts.push('</ol></section>');
       } else if (b.type === 'note') {
         parts.push('<p class="nasa-manual__note">' + escHtml(b.text) + '</p>');
+      } else if (b.type === 'mission') {
+        parts.push('<div class="nasa-manual__mission"><div class="nasa-manual__mission-label">But / Mission</div><p>' + escHtml(b.text) + '</p></div>');
       } else if (b.type === 'h1') {
         parts.push('<h2 class="nasa-manual__h1"><span class="nasa-manual__num">' + escHtml(b.n || '') + '</span> ' + escHtml(b.title) + '</h2>');
       } else if (b.type === 'h2') {
@@ -808,31 +920,126 @@
       + '    <meta:generator>COOP-OS Handbook</meta:generator>\n'
       + '    <meta:title>' + escapeXml(doc.title || data.coopName) + '</meta:title>\n'
       + '    <meta:creation-date>' + new Date().toISOString() + '</meta:creation-date>\n'
+      + '    <meta:keyword>cooperative handbook</meta:keyword>\n'
       + '  </office:meta>\n'
       + '</office:document-meta>');
+
+    // Visual language: NASA-era technical manuals — clean hierarchy, copper accent, tables, generous margins
     zip.file('styles.xml', '<?xml version="1.0" encoding="UTF-8"?>\n'
-      + '<office:document-styles xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" office:version="1.2">\n'
+      + '<office:document-styles xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0"\n'
+      + ' xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0"\n'
+      + ' xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0"\n'
+      + ' xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0"\n'
+      + ' xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0"\n'
+      + ' office:version="1.2">\n'
+     
       + '  <office:styles>\n'
-      + '    <style:style style:name="Standard" style:family="paragraph"><style:text-properties style:font-name="Liberation Sans" fo:font-size="11pt" fo:color="#1a1a1a"/><style:paragraph-properties fo:margin-bottom="0.15cm" fo:line-height="130%"/></style:style>\n'
-      + '    <style:style style:name="Heading_20_1" style:family="paragraph" style:parent-style-name="Standard"><style:paragraph-properties fo:margin-top="0.55cm" fo:margin-bottom="0.25cm" fo:border-bottom="0.6pt solid #1a1a1a" fo:padding-bottom="0.12cm"/><style:text-properties fo:font-size="14pt" fo:font-weight="bold" fo:color="#111111"/></style:style>\n'
-      + '    <style:style style:name="Heading_20_2" style:family="paragraph" style:parent-style-name="Standard"><style:paragraph-properties fo:margin-top="0.4cm" fo:margin-bottom="0.12cm"/><style:text-properties fo:font-size="12pt" fo:font-weight="bold" fo:color="#222222"/></style:style>\n'
-      + '    <style:style style:name="Series" style:family="paragraph" style:parent-style-name="Standard"><style:text-properties fo:font-size="9pt" fo:font-weight="bold" fo:color="#444444"/></style:style>\n'
-      + '    <style:style style:name="Subtitle" style:family="paragraph" style:parent-style-name="Standard"><style:text-properties fo:font-size="11pt" fo:font-style="italic" fo:color="#333333"/></style:style>\n'
-      + '    <style:style style:name="MetaLine" style:family="paragraph" style:parent-style-name="Standard"><style:text-properties fo:font-size="9pt" fo:color="#444444"/></style:style>\n'
-      + '    <style:style style:name="Body" style:family="paragraph" style:parent-style-name="Standard"><style:paragraph-properties fo:margin-bottom="0.22cm" fo:text-align="justify"/></style:style>\n'
-      + '    <style:style style:name="Bullet" style:family="paragraph" style:parent-style-name="Standard"><style:paragraph-properties fo:margin-left="0.4cm" fo:margin-bottom="0.12cm"/></style:style>\n'
-      + '    <style:style style:name="KV" style:family="paragraph" style:parent-style-name="Standard"><style:text-properties style:font-name="Liberation Mono" fo:font-size="9.5pt"/></style:style>\n'
-      + '    <style:style style:name="Note" style:family="paragraph" style:parent-style-name="Standard"><style:paragraph-properties fo:margin-top="0.2cm" fo:margin-bottom="0.35cm" fo:border="0.5pt solid #666666" fo:padding="0.2cm"/><style:text-properties fo:font-size="9.5pt" fo:font-style="italic"/></style:style>\n'
-      + '    <style:style style:name="TocItem" style:family="paragraph" style:parent-style-name="Standard"><style:paragraph-properties fo:margin-left="0.2cm" fo:margin-bottom="0.08cm"/><style:text-properties fo:font-size="10pt"/></style:style>\n'
-      + '    <style:style style:name="Rule" style:family="paragraph" style:parent-style-name="Standard"><style:paragraph-properties fo:margin-top="0.2cm" fo:margin-bottom="0.2cm"/></style:style>\n'
-      + '    <style:style style:name="FooterLine" style:family="paragraph" style:parent-style-name="Standard"><style:paragraph-properties fo:text-align="center" fo:margin-bottom="0.08cm"/><style:text-properties fo:font-size="9pt" fo:font-weight="bold" fo:color="#333333"/></style:style>\n'
+      + '    <style:default-style style:family="paragraph">\n'
+      + '      <style:paragraph-properties fo:line-height="135%" style:tab-stop-distance="1.25cm"/>\n'
+      + '      <style:text-properties style:font-name="Liberation Sans" fo:font-size="11pt" fo:color="#1a1814"/>\n'
+      + '    </style:default-style>\n'
+      + '    <style:style style:name="Standard" style:family="paragraph">\n'
+      + '      <style:paragraph-properties fo:margin-bottom="0.18cm"/>\n'
+      + '      <style:text-properties style:font-name="Liberation Sans" fo:font-size="11pt" fo:color="#1a1814"/>\n'
+      + '    </style:style>\n'
+      + '    <style:style style:name="Heading_20_1" style:family="paragraph" style:parent-style-name="Standard">\n'
+      + '      <style:paragraph-properties fo:margin-top="0.7cm" fo:margin-bottom="0.3cm" fo:border-bottom="1.2pt solid #9a6b3f" fo:padding-bottom="0.15cm"/>\n'
+      + '      <style:text-properties fo:font-size="15pt" fo:font-weight="bold" fo:color="#1a1814" fo:letter-spacing="0.02cm"/>\n'
+      + '    </style:style>\n'
+      + '    <style:style style:name="Heading_20_2" style:family="paragraph" style:parent-style-name="Standard">\n'
+      + '      <style:paragraph-properties fo:margin-top="0.45cm" fo:margin-bottom="0.15cm"/>\n'
+      + '      <style:text-properties fo:font-size="12pt" fo:font-weight="bold" fo:color="#2c2824"/>\n'
+      + '    </style:style>\n'
+      + '    <style:style style:name="Series" style:family="paragraph" style:parent-style-name="Standard">\n'
+      + '      <style:paragraph-properties fo:margin-bottom="0.25cm"/>\n'
+      + '      <style:text-properties fo:font-size="9pt" fo:font-weight="bold" fo:color="#9a6b3f" fo:letter-spacing="0.12cm"/>\n'
+      + '    </style:style>\n'
+      + '    <style:style style:name="Subtitle" style:family="paragraph" style:parent-style-name="Standard">\n'
+      + '      <style:paragraph-properties fo:margin-bottom="0.4cm"/>\n'
+      + '      <style:text-properties fo:font-size="11pt" fo:font-style="italic" fo:color="#3d3832"/>\n'
+      + '    </style:style>\n'
+      + '    <style:style style:name="MetaLine" style:family="paragraph" style:parent-style-name="Standard">\n'
+      + '      <style:paragraph-properties fo:margin-bottom="0.06cm"/>\n'
+      + '      <style:text-properties style:font-name="Liberation Mono" fo:font-size="9pt" fo:color="#3d3832"/>\n'
+      + '    </style:style>\n'
+      + '    <style:style style:name="Body" style:family="paragraph" style:parent-style-name="Standard">\n'
+      + '      <style:paragraph-properties fo:margin-bottom="0.28cm" fo:text-align="justify" fo:text-indent="0cm"/>\n'
+      + '    </style:style>\n'
+      + '    <style:style style:name="Bullet" style:family="paragraph" style:parent-style-name="Standard">\n'
+      + '      <style:paragraph-properties fo:margin-left="0.5cm" fo:margin-bottom="0.14cm"/>\n'
+      + '    </style:style>\n'
+      + '    <style:style style:name="KVLabel" style:family="paragraph" style:parent-style-name="Standard">\n'
+      + '      <style:text-properties fo:font-size="9pt" fo:font-weight="bold" fo:color="#6b645c" fo:letter-spacing="0.04cm"/>\n'
+      + '    </style:style>\n'
+      + '    <style:style style:name="KVValue" style:family="paragraph" style:parent-style-name="Standard">\n'
+      + '      <style:text-properties fo:font-size="10.5pt" fo:color="#1a1814"/>\n'
+      + '    </style:style>\n'
+      + '    <style:style style:name="Note" style:family="paragraph" style:parent-style-name="Standard">\n'
+      + '      <style:paragraph-properties fo:margin-top="0.25cm" fo:margin-bottom="0.4cm" fo:border-left="2.5pt solid #9a6b3f" fo:padding-left="0.35cm" fo:padding-top="0.15cm" fo:padding-bottom="0.15cm" fo:background-color="#f4f1ec"/>\n'
+      + '      <style:text-properties fo:font-size="9.5pt" fo:font-style="italic" fo:color="#3d3832"/>\n'
+      + '    </style:style>\n'
+      + '    <style:style style:name="MissionLabel" style:family="paragraph" style:parent-style-name="Standard">\n'
+      + '      <style:paragraph-properties fo:margin-top="0.2cm" fo:margin-bottom="0.08cm" fo:background-color="#f0ebe3" fo:padding-top="0.22cm" fo:padding-left="0.4cm" fo:padding-right="0.4cm" fo:border-left="3pt solid #9a6b3f"/>\n'
+      + '      <style:text-properties fo:font-size="8.5pt" fo:font-weight="bold" fo:color="#9a6b3f" fo:letter-spacing="0.14cm"/>\n'
+      + '    </style:style>\n'
+      + '    <style:style style:name="MissionBody" style:family="paragraph" style:parent-style-name="Standard">\n'
+      + '      <style:paragraph-properties fo:margin-bottom="0.4cm" fo:background-color="#f0ebe3" fo:padding-top="0.1cm" fo:padding-bottom="0.28cm" fo:padding-left="0.4cm" fo:padding-right="0.4cm" fo:border-left="3pt solid #9a6b3f" fo:text-align="left"/>\n'
+      + '      <style:text-properties fo:font-size="12pt" fo:font-weight="bold" fo:color="#1a1814"/>\n'
+      + '    </style:style>\n'
+      + '    <style:style style:name="TocItem" style:family="paragraph" style:parent-style-name="Standard">\n'
+      + '      <style:paragraph-properties fo:margin-left="0.15cm" fo:margin-bottom="0.1cm"/>\n'
+      + '      <style:text-properties style:font-name="Liberation Mono" fo:font-size="10pt"/>\n'
+      + '    </style:style>\n'
+      + '    <style:style style:name="Rule" style:family="paragraph" style:parent-style-name="Standard">\n'
+      + '      <style:paragraph-properties fo:margin-top="0.15cm" fo:margin-bottom="0.25cm" fo:border-bottom="0.5pt solid #cfc5b8" fo:padding-bottom="0.1cm"/>\n'
+      + '    </style:style>\n'
+      + '    <style:style style:name="FooterLine" style:family="paragraph" style:parent-style-name="Standard">\n'
+      + '      <style:paragraph-properties fo:text-align="center" fo:margin-bottom="0.1cm"/>\n'
+      + '      <style:text-properties fo:font-size="9pt" fo:font-weight="bold" fo:color="#9a6b3f" fo:letter-spacing="0.08cm"/>\n'
+      + '    </style:style>\n'
+      + '    <style:style style:name="IdentityTable" style:family="table">\n'
+      + '      <style:table-properties table:align="margins" fo:margin-top="0.15cm" fo:margin-bottom="0.35cm"/>\n'
+      + '    </style:style>\n'
+      + '    <style:style style:name="IdentityColA" style:family="table-column">\n'
+      + '      <style:table-column-properties style:column-width="5.0cm"/>\n'
+      + '    </style:style>\n'
+      + '    <style:style style:name="IdentityColB" style:family="table-column">\n'
+      + '      <style:table-column-properties style:column-width="11.0cm"/>\n'
+      + '    </style:style>\n'
+      + '    <style:style style:name="IdentityCell" style:family="table-cell">\n'
+      + '      <style:table-cell-properties fo:border-bottom="0.4pt solid #d4cdc3" fo:padding-top="0.14cm" fo:padding-bottom="0.14cm" fo:padding-right="0.25cm" fo:padding-left="0.1cm" fo:background-color="#faf8f5"/>\n'
+      + '    </style:style>\n'
+      + '    <style:style style:name="IdentityCellAlt" style:family="table-cell">\n'
+      + '      <style:table-cell-properties fo:border-bottom="0.4pt solid #d4cdc3" fo:padding-top="0.14cm" fo:padding-bottom="0.14cm" fo:padding-right="0.25cm" fo:padding-left="0.1cm" fo:background-color="#f0ebe3"/>\n'
+      + '    </style:style>\n'
       + '  </office:styles>\n'
+      + '  <office:automatic-styles>\n'
+      + '    <style:page-layout style:name="Mpm1">\n'
+      + '      <style:page-layout-properties fo:page-width="21.0cm" fo:page-height="29.7cm" style:print-orientation="portrait" fo:margin-top="2.0cm" fo:margin-bottom="2.2cm" fo:margin-left="2.2cm" fo:margin-right="2.2cm"/>\n'
+      + '      <style:header-style><style:header-footer-properties fo:min-height="0.6cm" fo:margin-bottom="0.3cm"/></style:header-style>\n'
+      + '      <style:footer-style><style:header-footer-properties fo:min-height="0.6cm" fo:margin-top="0.35cm" fo:border-top="0.4pt solid #cfc5b8" fo:padding-top="0.15cm"/></style:footer-style>\n'
+      + '    </style:page-layout>\n'
+      + '  </office:automatic-styles>\n'
+      + '  <office:master-styles>\n'
+      + '    <style:master-page style:name="Standard" style:page-layout-name="Mpm1">\n'
+      + '      <style:footer>\n'
+      + '        <text:p text:style-name="FooterLine">COOP-OS  ·  MANUEL DE COOPÉRATIVE</text:p>\n'
+      + '      </style:footer>\n'
+      + '    </style:master-page>\n'
+      + '  </office:master-styles>\n'
       + '</office:document-styles>');
+
     const body = blocksToOdtBody(doc);
     zip.file('content.xml', '<?xml version="1.0" encoding="UTF-8"?>\n'
-      + '<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" office:version="1.2">\n'
+      + '<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0"\n'
+      + ' xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0"\n'
+      + ' xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0"\n'
+      + ' xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0"\n'
+      + ' xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0"\n'
+      + ' office:version="1.2">\n'
       + '  <office:body><office:text>\n' + body + '\n  </office:text></office:body>\n'
       + '</office:document-content>');
+
     const blob = await zip.generateAsync({ type: 'blob' });
     const slug = data.coopName.toLowerCase().replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'projet';
     const a = document.createElement('a');
@@ -1194,8 +1401,11 @@
     SCIAN,
     REGIONS_QC,
     SIZE,
+    buildMission,
+    normalizeActivityPhrase,
     collectData,
     buildBible,
+    generateOdt,
     downloadHandbook,
     bootGenerator,
     syncMembersToType,
