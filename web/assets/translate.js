@@ -8,6 +8,10 @@
  *   1. Google gtx (translate.googleapis.com, no API key)
  *   2. MyMemory (fallback)
  *
+ * Indigenous languages are first-class: many jurisdictions have Indigenous
+ * peoples (Americas, Oceania, Arctic, Africa, Asia…). UI translation quality
+ * varies by engine coverage — never a substitute for local legal language.
+ *
  * This file is COOP-OS-only. Do not paste logic from unrelated repositories.
  */
 (function () {
@@ -101,13 +105,20 @@
     nl: { id: 'nl', label: 'Nederlands', short: 'NL', title: 'Interface in het Nederlands', hint: 'Dutch', goog: 'nl', group: 'europe' },
     el: { id: 'el', label: 'Ελληνικά', short: 'EL', title: 'Διεπαφή στα ελληνικά', hint: 'Greek', goog: 'el', group: 'europe' },
     sv: { id: 'sv', label: 'Svenska', short: 'SV', title: 'Gränssnitt på svenska', hint: 'Swedish', goog: 'sv', group: 'europe' },
-    // Indigenous languages (Canada) — optional; may be unavailable via MT
+
+    /*
+     * Indigenous / First Peoples languages (worldwide).
+     * Placed high in the menu: co-ops serve communities in many countries
+     * with Indigenous nations. Hints name a primary region only (not exclusive).
+     * MT quality is uneven; legal filings still use the jurisdiction’s official languages.
+     */
+    // Arctic / Inuit Nunangat (Canada, Greenland-related readers)
     iu: {
       id: 'iu',
       label: 'ᐃᓄᒃᑎᑐᑦ',
       short: 'IU',
-      title: 'Inuktitut (syllabics)',
-      hint: 'Inuktitut',
+      title: 'Inuktitut (syllabics) — Inuit Nunangat',
+      hint: 'Inuit · Arctic',
       goog: 'iu',
       group: 'indigenous',
     },
@@ -115,16 +126,86 @@
       id: 'iu-latn',
       label: 'Inuktut',
       short: 'IU',
-      title: 'Inuktut (Latin script)',
-      hint: 'Inuktitut · Latin',
+      title: 'Inuktut (Latin script) — Inuit Nunangat',
+      hint: 'Inuit · Latin',
       goog: 'iu-Latn',
       group: 'indigenous',
     },
+    // Oceania
+    mi: {
+      id: 'mi',
+      label: 'Te reo Māori',
+      short: 'MI',
+      title: 'Te reo Māori — Aotearoa New Zealand',
+      hint: 'Māori · Aotearoa',
+      goog: 'mi',
+      group: 'indigenous',
+    },
+    haw: {
+      id: 'haw',
+      label: 'ʻŌlelo Hawaiʻi',
+      short: 'HAW',
+      title: 'Hawaiian — Hawaiʻi',
+      hint: 'Hawaiian · Hawaiʻi',
+      goog: 'haw',
+      group: 'indigenous',
+    },
+    sm: {
+      id: 'sm',
+      label: 'Gagana Samoa',
+      short: 'SM',
+      title: 'Samoan — Sāmoa / diaspora',
+      hint: 'Samoan · Oceania',
+      goog: 'sm',
+      group: 'indigenous',
+    },
+    // Andes / South America
+    qu: {
+      id: 'qu',
+      label: 'Runa Simi',
+      short: 'QU',
+      title: 'Quechua — Andes (Peru, Bolivia, Ecuador…)',
+      hint: 'Quechua · Andes',
+      goog: 'qu',
+      group: 'indigenous',
+    },
+    gn: {
+      id: 'gn',
+      label: 'Avañeʼẽ',
+      short: 'GN',
+      title: 'Guaraní — Paraguay / Southern Cone',
+      hint: 'Guaraní · South America',
+      goog: 'gn',
+      group: 'indigenous',
+    },
+    ay: {
+      id: 'ay',
+      label: 'Aymar aru',
+      short: 'AY',
+      title: 'Aymara — Andes (Bolivia, Peru, Chile…)',
+      hint: 'Aymara · Andes',
+      goog: 'ay',
+      group: 'indigenous',
+    },
+    // North America (coverage varies by engine)
+    chr: {
+      id: 'chr',
+      label: 'ᏣᎳᎩ',
+      short: 'CHR',
+      title: 'Cherokee — North America',
+      hint: 'Cherokee · North America',
+      goog: 'chr',
+      group: 'indigenous',
+    },
+    // Africa — widely spoken languages with strong Indigenous roots in their regions
+    // (already listed under africa for UI grouping of major African languages;
+    //  keep Yoruba/Igbo/Hausa/Swahili/Amharic in africa for discoverability)
   };
 
   const MENU_ORDER = [
     'original', 'fr', 'en',
-    'iu', 'iu-latn',
+    // Indigenous languages first after core (global, not one country)
+    'iu', 'iu-latn', 'mi', 'haw', 'sm', 'qu', 'gn', 'ay', 'chr',
     'es', 'pt', 'ht',
     'zh', 'zh-tw', 'hi', 'pa', 'ur', 'bn', 'ta', 'te', 'mr', 'gu', 'kn', 'ml',
     'vi', 'tl', 'ko', 'ja', 'th', 'id', 'ms',
@@ -134,11 +215,11 @@
   ];
 
   const GROUP_LABELS = {
-    indigenous: 'Indigenous languages',
+    indigenous: 'Indigenous languages (world)',
     americas: 'Americas',
     asia: 'Asia-Pacific',
     mena: 'Middle East & North Africa',
-    africa: 'Sub-Saharan Africa',
+    africa: 'Africa',
     europe: 'Europe',
   };
 
@@ -209,6 +290,15 @@
       he: 'iw',
       'iu-latn': 'iu-Latn',
       fil: 'tl',
+      // Indigenous codes — pass through as engines expect
+      iu: 'iu',
+      mi: 'mi',
+      haw: 'haw',
+      sm: 'sm',
+      qu: 'qu',
+      gn: 'gn',
+      ay: 'ay',
+      chr: 'chr',
     };
     return map[code] || code;
   }
