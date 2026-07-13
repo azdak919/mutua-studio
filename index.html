@@ -3,80 +3,146 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="COOP-OS — un même Core de gouvernance coopérative, adapté à la loi locale de chaque juridiction.">
+  <meta name="description" content="COOP-OS — gouvernance coopérative sous la loi de votre juridiction.">
   <title>COOP-OS · Gouvernance coopérative</title>
   <link rel="stylesheet" href="web/assets/coop-os-ui.css">
   <script src="web/assets/coop-os-ui.js" defer></script>
   <script src="web/assets/translate.js" defer></script>
   <style>
-    .hub { max-width: 56rem; margin: 0 auto; padding: var(--s-8) var(--s-4) var(--s-12); }
+    .hub { max-width: 52rem; margin: 0 auto; padding: var(--s-8) var(--s-4) var(--s-12); }
     @media (min-width: 900px) { .hub { padding: var(--s-10) var(--s-8) var(--s-16); } }
-    .hub-hero { margin-bottom: var(--s-8); padding-bottom: var(--s-8); border-bottom: 1px solid var(--border); }
-    .hub-kicker {
-      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
-      letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin: 0 0 var(--s-3);
+
+    .hub-hero {
+      margin-bottom: var(--s-8);
+      padding-bottom: var(--s-8);
+      border-bottom: 1px solid var(--border);
     }
     .hub h1 {
-      font-family: var(--font-serif); font-size: clamp(1.75rem, 4.2vw, 2.35rem);
-      font-weight: 600; letter-spacing: var(--tracking-tight); line-height: 1.15;
-      margin: 0 0 var(--s-4); color: var(--ink);
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 4.2vw, 2.45rem);
+      font-weight: 600;
+      letter-spacing: var(--tracking-tight);
+      line-height: 1.12;
+      margin: 0 0 var(--s-4);
+      color: var(--ink);
     }
     .hub-lead {
-      margin: 0; max-width: 40rem; font-size: var(--text-md);
-      line-height: var(--leading-relaxed); color: var(--ink-2);
+      margin: 0;
+      max-width: 36rem;
+      font-size: var(--text-md);
+      line-height: var(--leading-relaxed);
+      color: var(--ink-2);
     }
-    .hub-stats {
-      display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-5);
+
+    .hub-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--s-3);
+      margin-bottom: var(--s-4);
     }
-    .hub-stat {
-      font-family: var(--font-mono); font-size: 12px; padding: 6px 10px;
-      background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-full);
+    .hub-search {
+      flex: 1 1 14rem;
+      min-width: 0;
+      font: inherit;
+      font-size: var(--text-sm);
+      padding: 0.55rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: var(--r-full);
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .hub-search:focus {
+      outline: none;
+      border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+      box-shadow: var(--shadow-focus);
+    }
+    .hub-count {
+      font-size: var(--text-sm);
       color: var(--muted);
+      white-space: nowrap;
     }
-    .hub-stat strong { color: var(--ink); font-weight: 600; }
-    .hub-section-label {
-      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
-      letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
-      margin: var(--s-6) 0 var(--s-3);
+    .hub-count strong { color: var(--ink); font-weight: 600; }
+
+    .jur-grid {
+      display: grid;
+      gap: var(--s-3);
     }
-    .jur-grid { display: grid; gap: var(--s-3); }
     @media (min-width: 640px) { .jur-grid { grid-template-columns: 1fr 1fr; } }
-    @media (min-width: 960px) { .jur-grid { grid-template-columns: 1fr 1fr 1fr; } }
+
     .jur-card {
-      display: flex; flex-direction: column; gap: 6px;
-      padding: 1.05rem 1.1rem; background: var(--surface);
-      border: 1px solid var(--border); border-radius: var(--r-lg);
-      color: inherit; text-decoration: none; box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      padding: 1.05rem 1.15rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      color: inherit;
+      text-decoration: none;
+      box-shadow: var(--shadow-xs);
       transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
     }
     a.jur-card:hover {
-      border-color: var(--border-strong); box-shadow: var(--shadow-sm);
-      text-decoration: none; color: inherit; transform: translateY(-1px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+      text-decoration: none;
+      color: inherit;
+      transform: translateY(-1px);
     }
-    a.jur-card:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
-    .jur-card__top { display: flex; justify-content: space-between; gap: var(--s-2); align-items: baseline; }
-    .jur-card__code { font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--accent); }
-    .jur-card__badge {
-      font-size: 10px; font-weight: 700; letter-spacing: 0.04em;
-      color: var(--muted); white-space: nowrap;
+    a.jur-card:focus-visible {
+      outline: none;
+      box-shadow: var(--shadow-focus);
     }
-    .jur-card__badge.is-live { color: var(--success, #2f6b4f); }
-    .jur-card__name { font-weight: 600; font-size: var(--text-base); color: var(--ink); }
-    .jur-card__law { font-size: var(--text-xs); color: var(--muted); line-height: 1.4; }
-    .jur-card__meta { font-size: 11px; color: var(--muted-2, var(--muted)); }
-    .hub-panel {
-      margin-top: var(--s-8); padding: var(--s-4) var(--s-5);
-      background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-lg);
+    .jur-card__name {
+      font-weight: 600;
+      font-size: var(--text-base);
+      color: var(--ink);
+      line-height: 1.3;
     }
-    .hub-panel h2 { margin: 0 0 var(--s-2); font-size: var(--text-sm); font-weight: 600; }
-    .hub-panel p { margin: 0; font-size: var(--text-sm); line-height: 1.5; color: var(--muted); }
+    .jur-card__place {
+      font-size: var(--text-sm);
+      color: var(--ink-2);
+    }
+    .jur-card__law {
+      margin-top: 0.2rem;
+      font-size: var(--text-xs);
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .jur-card__code {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin-top: auto;
+      padding-top: 0.45rem;
+    }
+
     .hub-foot {
-      margin-top: var(--s-8); padding-top: var(--s-6); border-top: 1px solid var(--border);
-      display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-5); font-size: var(--text-sm);
+      margin-top: var(--s-10);
+      padding-top: var(--s-6);
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--s-3) var(--s-5);
+      font-size: var(--text-sm);
     }
-    .hub-foot a { color: var(--muted); text-decoration: none; font-weight: 500; }
+    .hub-foot a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
     .hub-foot a:hover { color: var(--accent); }
-    .hub-loading { color: var(--muted); font-size: var(--text-sm); }
+
+    .hub-loading,
+    .hub-empty {
+      color: var(--muted);
+      font-size: var(--text-sm);
+      grid-column: 1 / -1;
+      margin: var(--s-4) 0;
+    }
   </style>
 </head>
 <body class="coop-os-app">
@@ -110,36 +176,27 @@
 
   <main class="hub">
     <header class="hub-hero">
-      <p class="hub-kicker">Un Core · adapté à chaque loi locale</p>
-      <h1>Gouvernance coopérative, sous la loi du lieu</h1>
+      <h1>Gouvernance coopérative,<br>sous la loi du lieu</h1>
       <p class="hub-lead">
-        Un seul projet COOP-OS&nbsp;: le même Core de principes et de garde-fous,
-        compilé pour la juridiction que vous choisissez
-        (nationale, provinciale/étatique ou sectorielle).
-        Chaque carte ouvre le compilateur de manuel des membres pour ce territoire.
+        Choisissez votre juridiction. COOP-OS compile un manuel des membres
+        à partir du même Core de principes, exprimé sous la loi qui s’applique
+        chez vous.
       </p>
-      <div class="hub-stats" id="hub-stats" aria-live="polite"></div>
     </header>
 
-    <p class="hub-section-label">Juridictions</p>
+    <div class="hub-toolbar">
+      <label class="sr-only" for="hub-filter">Filtrer les juridictions</label>
+      <input type="search" id="hub-filter" class="hub-search"
+        placeholder="Rechercher un lieu, un pays, une loi…"
+        autocomplete="off" enterkeyhint="search">
+      <p class="hub-count" id="hub-count" aria-live="polite"></p>
+    </div>
+
     <div class="jur-grid" id="hub-all" role="list">
-      <p class="hub-loading">Chargement des juridictions…</p>
+      <p class="hub-loading">Chargement…</p>
     </div>
 
-    <div class="hub-panel">
-      <h2>Même Core, profil local</h2>
-      <p>
-        Les packs approfondis (Canada, etc.) et les profils terrain du catalogue mondial
-        sont le <em>même</em> compilateur&nbsp;: seuls le niveau de détail local et le pointeur
-        de loi changent. L’index est maintenu à partir de
-        <span class="notranslate" translate="no">G20_REGISTRY.json</span>
-        (CI&nbsp;: <span class="notranslate" translate="no">g20-runtime.yml</span>).
-      </p>
-    </div>
-
-    <nav class="hub-foot" aria-label="Liens secondaires">
-      <a href="03_JURISDICTIONS/G20_REGISTRY.md">Carte des juridictions</a>
-      <a href="03_JURISDICTIONS/RUNTIME_MANIFEST.json" class="notranslate" translate="no">Runtime manifest</a>
+    <nav class="hub-foot" aria-label="Liens">
       <a href="web/coop-os-viewer.html">Documents du cadre</a>
       <a href="README.md">À propos</a>
     </nav>
@@ -147,46 +204,7 @@
 </div>
 <script>
 (function () {
-  /** Badge UI (chrome FR) — depth only, not two products */
-  function badgeLabel(entry) {
-    if (entry.fieldReady || entry.status === 'live') return { text: 'complet', live: true };
-    if (entry.status === 'planned') return { text: 'prévu', live: false };
-    return { text: 'terrain', live: false };
-  }
-
-  function tierLabel(tier) {
-    var map = {
-      national: 'national',
-      subnational: 'provincial / étatique',
-      federal: 'fédéral',
-      sectoral: 'sectoriel',
-      supranational_coordination: 'coordination',
-    };
-    return map[tier] || tier || '';
-  }
-
-  function card(entry) {
-    var a = document.createElement(entry.generatorUrl ? 'a' : 'div');
-    a.className = 'jur-card';
-    a.setAttribute('role', 'listitem');
-    if (entry.generatorUrl) a.href = entry.generatorUrl;
-    var b = badgeLabel(entry);
-    var tier = tierLabel(entry.tier);
-    var metaParts = [];
-    if (entry.country) metaParts.push(entry.country);
-    if (tier) metaParts.push(tier);
-    a.innerHTML =
-      '<div class="jur-card__top">' +
-        '<span class="jur-card__code notranslate" translate="no">' + escapeHtml(entry.id || entry.key) + '</span>' +
-        '<span class="jur-card__badge' + (b.live ? ' is-live' : '') + '">' + escapeHtml(b.text) + '</span>' +
-      '</div>' +
-      '<span class="jur-card__name notranslate" translate="no">' + escapeHtml(entry.name || entry.key) + '</span>' +
-      (metaParts.length
-        ? '<span class="jur-card__meta notranslate" translate="no">' + escapeHtml(metaParts.join(' · ')) + '</span>'
-        : '') +
-      '<span class="jur-card__law notranslate" translate="no">' + escapeHtml(entry.law || '') + '</span>';
-    return a;
-  }
+  var ALL = [];
 
   function escapeHtml(s) {
     return String(s || '')
@@ -194,50 +212,102 @@
       .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
+  /** Display name without internal English wrappers like "(national)". */
+  function displayName(entry) {
+    var n = String(entry.name || entry.key || '').trim();
+    n = n.replace(/\s*\((national|coordination only|example state|federal multi-provincial)\)\s*/gi, '').trim();
+    return n || entry.key;
+  }
+
+  function card(entry) {
+    var a = document.createElement(entry.generatorUrl ? 'a' : 'div');
+    a.className = 'jur-card';
+    a.setAttribute('role', 'listitem');
+    if (entry.generatorUrl) a.href = entry.generatorUrl;
+
+    var name = displayName(entry);
+    var place = entry.country && entry.country !== name ? entry.country : '';
+    var law = entry.law || '';
+    var code = entry.id || entry.key || '';
+
+    a.innerHTML =
+      '<span class="jur-card__name notranslate" translate="no">' + escapeHtml(name) + '</span>' +
+      (place
+        ? '<span class="jur-card__place notranslate" translate="no">' + escapeHtml(place) + '</span>'
+        : '') +
+      (law
+        ? '<span class="jur-card__law notranslate" translate="no">' + escapeHtml(law) + '</span>'
+        : '') +
+      (code
+        ? '<span class="jur-card__code notranslate" translate="no">' + escapeHtml(code) + '</span>'
+        : '');
+    return a;
+  }
+
   function sortEntries(list) {
     return (list || []).slice().sort(function (a, b) {
-      var al = (a.fieldReady || a.status === 'live') ? 0 : 1;
-      var bl = (b.fieldReady || b.status === 'live') ? 0 : 1;
-      if (al !== bl) return al - bl;
-      return String(a.name || a.key).localeCompare(String(b.name || b.key), 'fr');
+      var ca = String(a.country || '');
+      var cb = String(b.country || '');
+      var c = ca.localeCompare(cb, 'fr', { sensitivity: 'base' });
+      if (c !== 0) return c;
+      return displayName(a).localeCompare(displayName(b), 'fr', { sensitivity: 'base' });
     });
   }
 
-  function fillAll(list) {
+  function matches(entry, q) {
+    if (!q) return true;
+    var hay = [
+      entry.name, entry.country, entry.law, entry.id, entry.key, entry.path,
+    ].join(' ').toLowerCase();
+    return hay.indexOf(q) !== -1;
+  }
+
+  function render(filter) {
     var el = document.getElementById('hub-all');
+    var countEl = document.getElementById('hub-count');
     if (!el) return;
+
+    var q = String(filter || '').trim().toLowerCase();
+    var list = ALL.filter(function (e) { return matches(e, q); });
+
     el.replaceChildren();
-    if (!list || !list.length) {
-      el.innerHTML = '<p class="hub-loading">Aucune juridiction listée.</p>';
-      return;
+    if (!list.length) {
+      el.innerHTML = '<p class="hub-empty">Aucun résultat.</p>';
+    } else {
+      list.forEach(function (e) { el.appendChild(card(e)); });
     }
-    list.forEach(function (e) { el.appendChild(card(e)); });
+    if (countEl) {
+      countEl.innerHTML = list.length === ALL.length
+        ? '<strong>' + ALL.length + '</strong> juridictions'
+        : '<strong>' + list.length + '</strong> sur ' + ALL.length;
+    }
   }
 
-  fetch('web/assets/jurisdictions/hub-index.json', { cache: 'no-store' })
-    .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
-    .then(function (hub) {
-      var c = hub.counts || {};
-      var stats = document.getElementById('hub-stats');
-      var total = (c.packs || 0) || ((c.live || 0) + (c.draft || 0));
-      if (stats) {
-        stats.innerHTML =
-          '<span class="hub-stat"><strong>' + total + '</strong> juridictions</span>' +
-          '<span class="hub-stat"><strong>' + (c.live || 0) + '</strong> profils complets</span>' +
-          '<span class="hub-stat"><strong>' + (c.draft || 0) + '</strong> profils terrain</span>';
-      }
-      var combined = [].concat(hub.live || [], hub.draft || [])
-        .filter(function (d) { return d.status !== 'planned' || d.generatorUrl; });
-      fillAll(sortEntries(combined));
-    })
-    .catch(function () {
-      fillAll([
-        { id: 'CA-QC', key: 'qc', name: 'Québec', country: 'Canada', law: 'Loi sur les coopératives (RLRQ, c. C-67.2)', generatorUrl: 'web/generate.html?jur=qc', status: 'live', fieldReady: true, tier: 'subnational' },
-        { id: 'CA-ON', key: 'on', name: 'Ontario', country: 'Canada', law: 'Co-operative Corporations Act (RSO 1990, c. C.35)', generatorUrl: 'web/generate.html?jur=on', status: 'live', fieldReady: true, tier: 'subnational' },
-        { id: 'CA-MB', key: 'mb', name: 'Manitoba', country: 'Canada', law: 'The Cooperatives Act (Manitoba)', generatorUrl: 'web/generate.html?jur=mb', status: 'live', fieldReady: true, tier: 'subnational' },
-        { id: 'CA-BC', key: 'bc', name: 'British Columbia', country: 'Canada', law: 'Cooperative Association Act (SBC 1999, c. 28)', generatorUrl: 'web/generate.html?jur=bc', status: 'live', fieldReady: true, tier: 'subnational' },
-      ]);
-    });
+  function load() {
+    return fetch('web/assets/jurisdictions/hub-index.json', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+      .then(function (hub) {
+        return [].concat(hub.live || [], hub.draft || [])
+          .filter(function (d) { return d.generatorUrl; });
+      })
+      .catch(function () {
+        return [
+          { id: 'CA-QC', key: 'qc', name: 'Québec', country: 'Canada', law: 'Loi sur les coopératives (RLRQ, c. C-67.2)', generatorUrl: 'web/generate.html?jur=qc' },
+          { id: 'CA-ON', key: 'on', name: 'Ontario', country: 'Canada', law: 'Co-operative Corporations Act (RSO 1990, c. C.35)', generatorUrl: 'web/generate.html?jur=on' },
+          { id: 'CA-MB', key: 'mb', name: 'Manitoba', country: 'Canada', law: 'The Cooperatives Act (Manitoba)', generatorUrl: 'web/generate.html?jur=mb' },
+          { id: 'CA-BC', key: 'bc', name: 'British Columbia', country: 'Canada', law: 'Cooperative Association Act (SBC 1999, c. 28)', generatorUrl: 'web/generate.html?jur=bc' },
+        ];
+      });
+  }
+
+  load().then(function (list) {
+    ALL = sortEntries(list);
+    render('');
+    var input = document.getElementById('hub-filter');
+    if (input) {
+      input.addEventListener('input', function () { render(input.value); });
+    }
+  });
 })();
 </script>
 </body>
