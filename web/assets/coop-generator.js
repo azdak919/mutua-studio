@@ -633,9 +633,10 @@
     B('p', { text: 'Le siège social est situé à ' + data.siegeVille + ', ' + data.meta.province + '.' });
     B('h2', { n: '3.3', title: 'But de la coopérative (mission)' });
     B('mission', { text: missionText });
-    B('p', { text: data.jurKey === 'qc'
-      ? 'En droit québécois, ce but constitue l’« objet » de la coopérative au sens de la Loi sur les coopératives (C-67.2). Dans ce manuel, on dit « but » ou « mission » pour rester clair ; le dépôt officiel peut reprendre le mot légal « objet ».'
-      : 'Ce but exprime la mission de la coopérative dans le respect de la loi locale (souvent appelée « objects » ou équivalent dans les lois en anglais).' });
+    if (data.jurKey === 'qc') {
+      B('p', { text: 'En droit québécois, ce but constitue l’« objet » de la coopérative au sens de la Loi sur les coopératives (C-67.2).' });
+    }
+    // Other jurisdictions: no invented statutory synonym (objects / objeto / …)
     B('h2', { n: '3.4', title: 'Territoire' });
     B('p', { text: 'Les opérations s’exercent principalement sur le territoire suivant : ' + data.territoire + '.' });
     B('h2', { n: '3.5', title: 'Membres' });
@@ -795,7 +796,9 @@
     B('h2', { n: '3.2', title: 'Registered office' }); B('p', { text: 'The registered office is in ' + data.siegeVille + ', ' + data.meta.province + '.' });
     B('h2', { n: '3.3', title: 'Purpose (mission)' });
     B('mission', { text: missionText });
-    B('p', { text: 'This purpose is the co-operative’s mission under local co-op law (often called “objects” in statutes). Handbooks say purpose/mission for clarity; filings may use the legal word.' });
+    if (data.jurKey === 'on') {
+      B('p', { text: 'Under the Co-operative Corporations Act (Ontario), the co-operative’s purpose is commonly expressed as its “objects” in the articles.' });
+    }
     B('h2', { n: '3.4', title: 'Territory' }); B('p', { text: 'Operations are carried on mainly in: ' + data.territoire + '.' });
     B('h2', { n: '3.5', title: 'Members' }); B('ul', { items: members });
     B('h2', { n: '3.6', title: 'Membership' });
