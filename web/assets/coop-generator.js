@@ -119,6 +119,7 @@
       countryCodes: pack.countryCodes || '',
       stateNames: pack.stateNames || [String(pack.name || key).toLowerCase()],
       langDefault: pack.langDefault || pack.lang || 'en',
+      uiLang: pack.uiLang || pack.lang || pack.langDefault || 'en',
       regionMode: pack.regionMode || 'text',
       regionLabelFr: pack.regionLabelFr || 'Région',
       regionLabelEn: pack.regionLabelEn || 'Region',
@@ -126,8 +127,10 @@
       fieldReady: !!pack.fieldReady,
       status: pack.status || 'scaffold',
       path: pack.path || key,
+      countryName: pack.countryName || pack.country || '',
       missionLegalNote: pack.missionLegalNote || '',
       hierarchy: pack.hierarchy || 'local_law_first_then_core',
+      examples: pack.examples || null,
     });
     if (!global.CoopRuntimePacks) global.CoopRuntimePacks = {};
     const cpack = Object.assign({}, pack, {
@@ -155,6 +158,7 @@
       countryCodes: '',
       stateNames: [k],
       langDefault: 'en',
+      uiLang: 'en',
       regionMode: 'text',
       regionLabelFr: 'Région',
       regionLabelEn: 'Region',
@@ -163,24 +167,50 @@
     };
   }
 
+  function resolveUiLang(meta) {
+    if (global.MutuaJurUI && MutuaJurUI.uiLangOf) return MutuaJurUI.uiLangOf(meta);
+    const raw = String((meta && (meta.uiLang || meta.lang || meta.langDefault)) || 'en').toLowerCase();
+    return raw.split('-')[0] || 'en';
+  }
+
   function fillCoopTypeSelect(jurKey) {
     const meta = getJurMeta(jurKey);
     const typeSel = document.getElementById('coop-type');
     if (!typeSel) return;
-    const lang = meta.langDefault === 'fr' ? 'fr' : 'en';
+    const lang = resolveUiLang(meta);
     const types = (meta.types && meta.types.length) ? meta.types : GENERIC_TYPES_EN;
     const cur = typeSel.value;
-    typeSel.innerHTML = lang === 'fr'
-      ? '<option value="">— Choisissez le type —</option>'
-      : '<option value="">— Choose a type —</option>';
+    const choose =
+      (global.MutuaJurUI && MutuaJurUI.t(lang, 'typeChoose')) ||
+      (lang === 'fr' ? '— Choisissez le type —' : lang === 'es' ? '— Elija un tipo —' : '— Choose a type —');
+    typeSel.innerHTML = '';
+    const blank = document.createElement('option');
+    blank.value = '';
+    blank.textContent = choose;
+    typeSel.appendChild(blank);
     types.forEach(function (t) {
       const o = document.createElement('option');
       o.value = t.id;
-      o.textContent = t.hint ? (t.label + ' — ' + t.hint) : t.label;
+      // Label only in the closed control; full hint in title + field-hint below
+      o.textContent = t.label;
+      o.title = t.hint || t.label;
       o.dataset.ir = t.ir || t.id;
+      if (t.hint) o.dataset.hint = t.hint;
       typeSel.appendChild(o);
     });
     if (cur && types.some(function (t) { return t.id === cur; })) typeSel.value = cur;
+
+    const hintEl = document.getElementById('coop-type-hint');
+    if (hintEl) {
+      const lawBit = meta.law ? String(meta.law).split('(')[0].trim() : '';
+      const base =
+        (global.MutuaJurUI && MutuaJurUI.t(lang, 'typeHint')) ||
+        'Types follow local co-op law for this jurisdiction.';
+      const place = meta.name || jurKey;
+      hintEl.textContent = lawBit
+        ? (base + ' · ' + place + ' — ' + lawBit)
+        : (base + ' · ' + place);
+    }
   }
 
   async function loadAllRuntimePacks() {
@@ -1491,24 +1521,30 @@
     }
     await tryLoadJurisdictionPack(jurKey);
     const meta = getJurMeta(jurKey);
-    const lang = meta.langDefault === 'fr' ? 'fr' : 'en';
-    document.documentElement.lang = lang;
 
-    // Brand badge — jurisdiction code only (no foreign labels)
-    const brandSpan = document.querySelector('.topnav__brand .brand-text span');
-    if (brandSpan) brandSpan.textContent = meta.id || jurKey.toUpperCase();
-    const titleEl = document.querySelector('title');
-    if (titleEl) {
-      titleEl.textContent = lang === 'fr'
-        ? ('Créer une coopérative · ' + (meta.name || jurKey) + ' | Mutua')
-        : ('Start a co-operative · ' + (meta.name || jurKey) + ' | Mutua');
-    }
+    // Original UI language = pack language (es for AR, fr for QC, …)
+    // Handbook render still prefers fr/en when compiler supports only those.
+    const uiLang = resolveUiLang(meta);
+    const lang = (meta.langDefault === 'fr' || uiLang === 'fr') ? (meta.langDefault === 'fr' ? 'fr' : (uiLang === 'fr' ? 'fr' : 'en')) : (uiLang === 'fr' ? 'fr' : 'en');
+    // Prefer uiLang for chrome; handbook collectData uses langDefault/fr|en
+    document.documentElement.lang = uiLang;
+
     const oldBanner = document.getElementById('jur-status-banner');
     if (oldBanner) oldBanner.remove();
 
     wrapWizardShell();
-    fillScianSelect('secteur-scian', lang);
-    if (jurKey === 'qc') fillRegionsQc('region-admin');
+
+    // Chrome: strings, flags, local examples (never foreign place names)
+    if (global.MutuaJurUI && MutuaJurUI.apply) {
+      MutuaJurUI.apply(jurKey, meta);
+    } else {
+      const brandSpan = document.getElementById('jur-badge') || document.querySelector('.topnav__brand .brand-text span');
+      if (brandSpan) brandSpan.textContent = (meta.name || meta.id || jurKey);
+    }
+
+    // SCIAN labels: fr/en packs; other UI langs fall back to EN sector labels
+    fillScianSelect('secteur-scian', uiLang === 'fr' ? 'fr' : 'en');
+    if (jurKey === 'qc' || meta.regionMode === 'select') fillRegionsQc('region-admin');
     enhanceCityField(jurKey);
 
     // Types from THIS pack only (3, 5, or more — local law first)
@@ -1518,6 +1554,10 @@
       typeSel.addEventListener('change', syncMembersToType);
       syncMembersToType();
     }
+
+    // Unhide identity banner
+    const idBanner = document.getElementById('jur-identity');
+    if (idBanner) idBanner.hidden = false;
 
     if (global.CoopUI && CoopUI.initWizard) CoopUI.initWizard();
     else {
@@ -1555,13 +1595,17 @@
       const doc = buildBible(data);
       try {
         await downloadHandbook(data, doc);
-        const msg = lang === 'fr'
+        const msg = uiLang === 'fr'
           ? 'C’est fait. Le manuel est dans votre dossier Téléchargements.'
-          : 'Done. The handbook is in your Downloads folder.';
+          : uiLang === 'es'
+            ? 'Listo. El manual está en Descargas.'
+            : uiLang === 'de'
+              ? 'Fertig. Das Handbuch liegt im Download-Ordner.'
+              : 'Done. The handbook is in your Downloads folder.';
         if (global.CoopUI) CoopUI.toast(msg, 'success', 7000);
         else alert(msg);
       } catch (err) {
-        const msg = lang === 'fr' ? 'Erreur lors de la création du fichier : ' + err.message : 'Could not create file: ' + err.message;
+        const msg = (uiLang === 'fr' ? 'Erreur : ' : uiLang === 'es' ? 'Error: ' : 'Could not create file: ') + err.message;
         if (global.CoopUI) CoopUI.toast(msg, 'error');
         else alert(msg);
       }
@@ -1573,27 +1617,27 @@
       if (!cityInput) return;
       let q = cityInput.value.trim();
       if (!q) {
-        q = prompt(lang === 'fr' ? 'Nom de la ville :' : 'City name:');
+        q = prompt(uiLang === 'fr' ? 'Nom de la ville :' : uiLang === 'es' ? 'Ciudad:' : 'City name:');
         if (!q) return;
         cityInput.value = q;
       }
       try {
         const placed = await applyPlaceFromQuery(q + ', ' + meta.province, jurKey);
         if (!placed) {
-          if (global.CoopUI) CoopUI.toast(lang === 'fr' ? 'Ville non trouvée — corrigez à la main.' : 'City not found — edit manually.', 'warning');
+          if (global.CoopUI) CoopUI.toast(uiLang === 'fr' ? 'Ville non trouvée — corrigez à la main.' : uiLang === 'es' ? 'Ciudad no encontrada.' : 'City not found — edit manually.', 'warning');
           return;
         }
         if (global.CoopUI) {
           CoopUI.toast(
             placed.region
-              ? (lang === 'fr' ? 'Ville et région mises à jour (OpenStreetMap).' : 'City and region updated (OpenStreetMap).')
-              : (lang === 'fr' ? 'Ville mise à jour. Choisissez la région si besoin.' : 'City updated. Pick a region if needed.'),
+              ? (uiLang === 'fr' ? 'Ville et région mises à jour (OpenStreetMap).' : uiLang === 'es' ? 'Ciudad y región actualizadas.' : 'City and region updated (OpenStreetMap).')
+              : (uiLang === 'fr' ? 'Ville mise à jour.' : 'City updated.'),
             'success',
             3500
           );
         }
       } catch (_) {
-        if (global.CoopUI) CoopUI.toast(lang === 'fr' ? 'Recherche indisponible — entrez la ville à la main.' : 'Lookup unavailable — type the city.', 'warning');
+        if (global.CoopUI) CoopUI.toast(uiLang === 'fr' ? 'Recherche indisponible.' : 'Lookup unavailable.', 'warning');
       }
     };
 

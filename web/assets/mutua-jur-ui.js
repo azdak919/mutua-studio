@@ -1,0 +1,909 @@
+/**
+ * Mutua — jurisdiction chrome
+ *
+ * Local law first in the UI:
+ *  - Original language = pack uiLang (es for AR, fr for QC, …)
+ *  - Placeholders & examples from the pack / country (never Ontario on AR)
+ *  - Clear jurisdiction header + flags / emblems (incl. subnational without Unicode flags)
+ *  - Future packs auto-adapt from path + countryCodes + uiLang + examples
+ */
+(function (global) {
+  'use strict';
+
+  // ── UI chrome strings (Original = pack language) ──────────────────────
+  const UI = {
+    en: {
+      home: '← Home',
+      step: 'Step {n} of {total}',
+      continue: 'Continue →',
+      back: 'Back',
+      project: 'Your project',
+      projectHint: 'Fill what you know. Bottom right: <strong>Continue</strong>.',
+      coopType: 'Co-op type *',
+      typeHint: 'Types follow local co-op law for this jurisdiction.',
+      typeChoose: '— Choose a type —',
+      coopName: 'Co-op name *',
+      city: 'Registered office (city) *',
+      cityHint: 'Start typing for place suggestions. Region fills in automatically.',
+      region: 'Region *',
+      sector: 'What kind of work? *',
+      sectorChoose: '— Closest match —',
+      activity: 'In one line: what do you do? *',
+      size: 'Expected size',
+      members: 'Members',
+      membersHint: 'Who belongs. Boxes follow the type you chose.',
+      userMembers: 'User members',
+      userMembersHint: 'They use the goods or services.',
+      workerMembers: 'Worker members',
+      workerMembersHint: 'They work in the co-op.',
+      supportMembers: 'Supporting members',
+      supportMembersHint: 'They support the project (often no patronage return).',
+      shares: 'Number of shares',
+      shareValue: 'Share value',
+      trial: 'Trial months (workers)',
+      org: 'Organization',
+      directors: 'Directors',
+      term: 'Term length',
+      fiscal: 'Fiscal year end',
+      docLang: 'Document language',
+      includeGuide: 'Include the how-we-work guide (recommended)',
+      includeGuideHint: 'Simple day-to-day rules — no jargon.',
+      analytics: 'Remember my project type anonymously on this device',
+      analyticsHint: 'No co-op name. Nothing is uploaded.',
+      almost: 'Almost done',
+      almostHint: 'You can <strong>preview</strong>, then <strong>download the handbook</strong>. The file lands in your <strong>Downloads</strong> folder.',
+      preview: 'Preview',
+      download: 'Download the handbook',
+      previewTitle: 'Handbook preview',
+      close: 'Close',
+      under: 'Under local law',
+      law: 'Governing statute',
+      change: 'Change territory',
+      titleCreate: 'Start a co-operative',
+    },
+    fr: {
+      home: '← Accueil',
+      step: 'Étape {n} sur {total}',
+      continue: 'Continuer →',
+      back: 'Retour',
+      project: 'Votre projet',
+      projectHint: 'Remplissez ce que vous savez. En bas à droite : <strong>Continuer</strong>.',
+      coopType: 'Type de coop *',
+      typeHint: 'Types selon la loi coopérative de ce territoire.',
+      typeChoose: '— Choisissez le type —',
+      coopName: 'Nom de la coop *',
+      city: 'Ville du siège *',
+      cityHint: 'Tapez une ville — suggestions OpenStreetMap. La région se remplit souvent toute seule.',
+      region: 'Région *',
+      sector: 'Quel genre d’activité ? *',
+      sectorChoose: '— Le plus proche —',
+      activity: 'En une phrase : que faites-vous ? *',
+      size: 'Taille prévue',
+      members: 'Membres',
+      membersHint: 'Qui fait partie. Les cases suivent le type choisi.',
+      userMembers: 'Membres utilisateurs',
+      userMembersHint: 'Ils utilisent les biens ou services.',
+      workerMembers: 'Membres travailleurs',
+      workerMembersHint: 'Ils travaillent dans la coop.',
+      supportMembers: 'Membres de soutien',
+      supportMembersHint: 'Ils appuient le projet (souvent sans ristourne).',
+      shares: 'Nombre de parts',
+      shareValue: 'Valeur de la part',
+      trial: 'Essai (mois, travailleurs)',
+      org: 'Organisation',
+      directors: 'Administrateurs',
+      term: 'Durée du mandat',
+      fiscal: 'Fin d’exercice',
+      docLang: 'Langue des documents',
+      includeGuide: 'Inclure le guide de fonctionnement (recommandé)',
+      includeGuideHint: 'Règles du quotidien — sans jargon.',
+      analytics: 'Mémoriser le type de projet anonymement sur cet appareil',
+      analyticsHint: 'Pas de nom de coop. Rien n’est envoyé.',
+      almost: 'Presque terminé',
+      almostHint: 'Vous pouvez <strong>apercevoir</strong>, puis <strong>télécharger le manuel</strong> (dossier Téléchargements).',
+      preview: 'Aperçu',
+      download: 'Télécharger le manuel',
+      previewTitle: 'Aperçu du manuel',
+      close: 'Fermer',
+      under: 'Sous la loi locale',
+      law: 'Loi applicable',
+      change: 'Changer de territoire',
+      titleCreate: 'Créer une coopérative',
+    },
+    es: {
+      home: '← Inicio',
+      step: 'Paso {n} de {total}',
+      continue: 'Continuar →',
+      back: 'Atrás',
+      project: 'Su proyecto',
+      projectHint: 'Complete lo que sepa. Abajo a la derecha: <strong>Continuar</strong>.',
+      coopType: 'Tipo de cooperativa *',
+      typeHint: 'Los tipos siguen la ley cooperativa de este territorio.',
+      typeChoose: '— Elija un tipo —',
+      coopName: 'Nombre de la cooperativa *',
+      city: 'Ciudad del domicilio *',
+      cityHint: 'Escriba una ciudad — sugerencias OpenStreetMap. La región se completa a menudo sola.',
+      region: 'Provincia / región *',
+      sector: '¿A qué se dedican? *',
+      sectorChoose: '— La opción más cercana —',
+      activity: 'En una frase: ¿qué hacen? *',
+      size: 'Tamaño previsto',
+      members: 'Asociados',
+      membersHint: 'Quiénes integran. Las casillas siguen el tipo elegido.',
+      userMembers: 'Asociados usuarios',
+      userMembersHint: 'Usan los bienes o servicios.',
+      workerMembers: 'Asociados trabajadores',
+      workerMembersHint: 'Trabajan en la cooperativa.',
+      supportMembers: 'Asociados de apoyo',
+      supportMembersHint: 'Apoyan el proyecto (a menudo sin retorno).',
+      shares: 'Cantidad de cuotas',
+      shareValue: 'Valor de la cuota',
+      trial: 'Prueba (meses, trabajadores)',
+      org: 'Organización',
+      directors: 'Consejo / directores',
+      term: 'Duración del mandato',
+      fiscal: 'Cierre del ejercicio',
+      docLang: 'Idioma de los documentos',
+      includeGuide: 'Incluir la guía de funcionamiento (recomendado)',
+      includeGuideHint: 'Reglas del día a día — sin jerga.',
+      analytics: 'Recordar el tipo de proyecto de forma anónima en este dispositivo',
+      analyticsHint: 'Sin nombre de coop. Nada se envía.',
+      almost: 'Casi listo',
+      almostHint: 'Puede <strong>previsualizar</strong> y luego <strong>descargar el manual</strong> (carpeta Descargas).',
+      preview: 'Vista previa',
+      download: 'Descargar el manual',
+      previewTitle: 'Vista previa del manual',
+      close: 'Cerrar',
+      under: 'Bajo la ley local',
+      law: 'Norma aplicable',
+      change: 'Cambiar territorio',
+      titleCreate: 'Crear una cooperativa',
+    },
+    de: {
+      home: '← Start',
+      step: 'Schritt {n} von {total}',
+      continue: 'Weiter →',
+      back: 'Zurück',
+      project: 'Ihr Vorhaben',
+      projectHint: 'Tragen Sie ein, was Sie wissen. Unten rechts: <strong>Weiter</strong>.',
+      coopType: 'Genossenschaftstyp *',
+      typeHint: 'Typen folgen dem Genossenschaftsrecht dieses Gebiets.',
+      typeChoose: '— Typ wählen —',
+      coopName: 'Name der Genossenschaft *',
+      city: 'Sitz (Ort) *',
+      cityHint: 'Ort eingeben — OpenStreetMap-Vorschläge. Region oft automatisch.',
+      region: 'Region / Land *',
+      sector: 'Tätigkeitsfeld *',
+      sectorChoose: '— Nächste Übereinstimmung —',
+      activity: 'In einem Satz: Was machen Sie? *',
+      size: 'Geplante Größe',
+      members: 'Mitglieder',
+      membersHint: 'Wer gehört dazu. Kästchen folgen dem gewählten Typ.',
+      userMembers: 'Nutzende Mitglieder',
+      userMembersHint: 'Nutzen Waren oder Dienste.',
+      workerMembers: 'Arbeitende Mitglieder',
+      workerMembersHint: 'Arbeiten in der Genossenschaft.',
+      supportMembers: 'Fördermitglieder',
+      supportMembersHint: 'Unterstützen das Vorhaben.',
+      shares: 'Anzahl Anteile',
+      shareValue: 'Anteilswert',
+      trial: 'Probezeit (Monate)',
+      org: 'Organisation',
+      directors: 'Vorstand / Aufsicht',
+      term: 'Amtsdauer',
+      fiscal: 'Geschäftsjahresende',
+      docLang: 'Dokumentsprache',
+      includeGuide: 'Arbeitsleitfaden einbeziehen (empfohlen)',
+      includeGuideHint: 'Alltagsregeln — ohne Jargon.',
+      analytics: 'Projekttyp anonym auf diesem Gerät merken',
+      analyticsHint: 'Kein Name. Nichts wird hochgeladen.',
+      almost: 'Fast fertig',
+      almostHint: 'Sie können <strong>vorschauen</strong> und das <strong>Handbuch herunterladen</strong>.',
+      preview: 'Vorschau',
+      download: 'Handbuch herunterladen',
+      previewTitle: 'Handbuchvorschau',
+      close: 'Schließen',
+      under: 'Nach lokalem Recht',
+      law: 'Maßgebliches Gesetz',
+      change: 'Gebiet wechseln',
+      titleCreate: 'Genossenschaft gründen',
+    },
+    pt: {
+      home: '← Início',
+      step: 'Etapa {n} de {total}',
+      continue: 'Continuar →',
+      back: 'Voltar',
+      project: 'Seu projeto',
+      projectHint: 'Preencha o que souber. Em baixo à direita: <strong>Continuar</strong>.',
+      coopType: 'Tipo de cooperativa *',
+      typeHint: 'Os tipos seguem a lei cooperativa deste território.',
+      typeChoose: '— Escolha um tipo —',
+      coopName: 'Nome da cooperativa *',
+      city: 'Cidade da sede *',
+      cityHint: 'Digite uma cidade — sugestões OpenStreetMap.',
+      region: 'Estado / região *',
+      sector: 'Que tipo de atividade? *',
+      sectorChoose: '— Mais próximo —',
+      activity: 'Em uma frase: o que fazem? *',
+      size: 'Tamanho previsto',
+      members: 'Associados',
+      membersHint: 'Quem integra. As caixas seguem o tipo escolhido.',
+      userMembers: 'Associados usuários',
+      userMembersHint: 'Usam bens ou serviços.',
+      workerMembers: 'Associados trabalhadores',
+      workerMembersHint: 'Trabalham na cooperativa.',
+      supportMembers: 'Associados de apoio',
+      supportMembersHint: 'Apoiam o projeto.',
+      shares: 'Número de quotas',
+      shareValue: 'Valor da quota',
+      trial: 'Experiência (meses)',
+      org: 'Organização',
+      directors: 'Diretoria',
+      term: 'Duração do mandato',
+      fiscal: 'Fim do exercício',
+      docLang: 'Idioma dos documentos',
+      includeGuide: 'Incluir o guia de funcionamento (recomendado)',
+      includeGuideHint: 'Regras do dia a dia — sem jargão.',
+      analytics: 'Lembrar o tipo de projeto anonimamente neste dispositivo',
+      analyticsHint: 'Sem nome da coop. Nada é enviado.',
+      almost: 'Quase pronto',
+      almostHint: 'Pode <strong>pré-visualizar</strong> e <strong>descarregar o manual</strong>.',
+      preview: 'Pré-visualizar',
+      download: 'Descarregar o manual',
+      previewTitle: 'Pré-visualização do manual',
+      close: 'Fechar',
+      under: 'Sob a lei local',
+      law: 'Norma aplicável',
+      change: 'Mudar território',
+      titleCreate: 'Criar uma cooperativa',
+    },
+  };
+
+  /** Subnational emblems (no reliable Unicode flag) — creative but consistent. */
+  const EMBLEMS = {
+    qc: {
+      kind: 'emblem',
+      className: 'jur-flag--qc',
+      glyph: '⚜',
+      title: 'Québec',
+      aria: 'Emblème du Québec (fleur de lys)',
+    },
+    on: {
+      kind: 'emblem',
+      className: 'jur-flag--on',
+      glyph: 'ON',
+      title: 'Ontario',
+      aria: 'Drapeau stylisé de l’Ontario',
+    },
+    mb: {
+      kind: 'emblem',
+      className: 'jur-flag--mb',
+      glyph: 'MB',
+      title: 'Manitoba',
+      aria: 'Emblème Manitoba',
+    },
+    bc: {
+      kind: 'emblem',
+      className: 'jur-flag--bc',
+      glyph: 'BC',
+      title: 'British Columbia',
+      aria: 'Emblème British Columbia',
+    },
+    ab: {
+      kind: 'emblem',
+      className: 'jur-flag--ab',
+      glyph: 'AB',
+      title: 'Alberta',
+      aria: 'Emblème Alberta',
+    },
+    sk: {
+      kind: 'emblem',
+      className: 'jur-flag--sk',
+      glyph: 'SK',
+      title: 'Saskatchewan',
+      aria: 'Emblème Saskatchewan',
+    },
+    // UK nations — Unicode subdivision flags where widely supported
+    'gb-ews': { kind: 'emoji', emoji: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', title: 'England' },
+    'gb-sct': { kind: 'emoji', emoji: '🏴󠁧󠁢󠁳󠁣󠁴󠁿', title: 'Scotland' },
+  };
+
+  /** Default place examples by ISO country (future packs inherit automatically). */
+  const COUNTRY_EXAMPLES = {
+    ar: {
+      cities: 'Buenos Aires, Córdoba, Rosario…',
+      regions: ['Buenos Aires', 'Córdoba', 'Santa Fe', 'Mendoza', 'Tucumán', 'CABA'],
+      name: 'Cooperativa de Trabajo Los Andes',
+      activity: 'producción de alimentos y venta local',
+    },
+    br: {
+      cities: 'São Paulo, Porto Alegre, Recife…',
+      regions: ['SP', 'RS', 'MG', 'BA', 'PR', 'RJ'],
+      name: 'Cooperativa Trabalho Esperança',
+      activity: 'agricultura familiar e comercialização',
+    },
+    ca: {
+      cities: 'Montréal, Toronto, Winnipeg…',
+      regions: [],
+      name: 'Northshore Worker Co-op',
+      activity: 'local food production and sales',
+    },
+    de: {
+      cities: 'Berlin, München, Hamburg…',
+      regions: ['Bayern', 'NRW', 'Berlin', 'Sachsen', 'Baden-Württemberg'],
+      name: 'Wohnungsgenossenschaft Am Park',
+      activity: 'Wohnraum und Nachbarschaftsdienste',
+    },
+    es: {
+      cities: 'Madrid, Barcelona, Valencia…',
+      regions: ['Cataluña', 'Andalucía', 'Madrid', 'País Vasco'],
+      name: 'Cooperativa de Trabajo Horizonte',
+      activity: 'servicios locales y comercio justo',
+    },
+    fr: {
+      cities: 'Lyon, Nantes, Toulouse…',
+      regions: ['Auvergne-Rhône-Alpes', 'Bretagne', 'Île-de-France', 'Occitanie'],
+      name: 'SCOP Les Ateliers du Quai',
+      activity: 'menuiserie et rénovation locale',
+    },
+    mx: {
+      cities: 'CDMX, Guadalajara, Monterrey…',
+      regions: ['CDMX', 'Jalisco', 'Nuevo León', 'Oaxaca'],
+      name: 'Cooperativa de Trabajo Sol Naciente',
+      activity: 'comercio local y servicios',
+    },
+    us: {
+      cities: 'Brooklyn, Oakland, Austin…',
+      regions: ['New York', 'California', 'Texas', 'Illinois'],
+      name: 'Lakeside Worker Cooperative',
+      activity: 'urban farming and local sales',
+    },
+    au: {
+      cities: 'Sydney, Melbourne, Brisbane…',
+      regions: ['NSW', 'VIC', 'QLD', 'WA', 'SA', 'TAS', 'ACT', 'NT'],
+      name: 'Harbour Worker Co-op',
+      activity: 'local food and community services',
+    },
+    gb: {
+      cities: 'Manchester, Glasgow, Cardiff…',
+      regions: ['England', 'Scotland', 'Wales'],
+      name: 'Northern Worker Co-operative',
+      activity: 'community food and retail',
+    },
+    jp: {
+      cities: '東京, 大阪, 札幌…',
+      regions: ['東京都', '大阪府', '北海道'],
+      name: 'みらい労働者協同組合',
+      activity: '地域の食品とサービス',
+    },
+    it: {
+      cities: 'Milano, Bologna, Napoli…',
+      regions: ['Lombardia', 'Emilia-Romagna', 'Lazio', 'Sicilia'],
+      name: 'Cooperativa di Lavoro Aurora',
+      activity: 'servizi di quartiere e commercio locale',
+    },
+  };
+
+  /** Jurisdiction-specific overrides (law-local examples). Never cross-bleed (no Ontario on AU). */
+  const JUR_EXAMPLES = {
+    qc: {
+      cities: 'Montréal, Rimouski, Gatineau…',
+      regions: [], // filled by admin regions select
+      name: 'Ferme des Quatre Vents',
+      activity: 'culture maraîchère et vente locale',
+    },
+    on: {
+      cities: 'Toronto, Thunder Bay, Ottawa…',
+      regions: ['Northern Ontario', 'Eastern Ontario', 'Southwestern Ontario', 'Central Ontario', 'Greater Toronto Area', 'Ottawa'],
+      name: 'Lakeside Worker Co-op',
+      activity: 'vegetable farming and local sales',
+    },
+    mb: {
+      cities: 'Winnipeg, Brandon, Thompson…',
+      regions: ['Winnipeg Capital', 'Southern Manitoba', 'Northern Manitoba'],
+      name: 'Prairie Worker Co-op',
+      activity: 'local food and services',
+    },
+    bc: {
+      cities: 'Vancouver, Victoria, Prince George…',
+      regions: ['Lower Mainland', 'Vancouver Island', 'Interior', 'Northern BC'],
+      name: 'Coastal Worker Co-op',
+      activity: 'local food and community services',
+    },
+    'us-ny': {
+      cities: 'Brooklyn, Buffalo, Albany…',
+      regions: ['New York City', 'Hudson Valley', 'Western New York', 'Capital Region'],
+      name: 'Hudson Worker Cooperative',
+      activity: 'urban farming and local sales',
+    },
+    'us-ca': {
+      cities: 'Oakland, Los Angeles, Fresno…',
+      regions: ['Bay Area', 'Southern California', 'Central Valley'],
+      name: 'Bay Worker Cooperative',
+      activity: 'local food and services',
+    },
+    // Australia — Co-operatives National Law states/territories
+    'au-nsw': {
+      cities: 'Sydney, Newcastle, Wollongong…',
+      regions: ['Greater Sydney', 'Hunter', 'Illawarra', 'Northern Rivers', 'Central West'],
+      name: 'Harbour Worker Co-op',
+      activity: 'local food and community services',
+    },
+    'au-vic': {
+      cities: 'Melbourne, Geelong, Ballarat…',
+      regions: ['Greater Melbourne', 'Barwon', 'Gippsland', 'Hume', 'Loddon Mallee'],
+      name: 'Yarra Worker Co-op',
+      activity: 'urban farming and local sales',
+    },
+    'au-qld': {
+      cities: 'Brisbane, Cairns, Townsville…',
+      regions: ['South East Queensland', 'Far North Queensland', 'Central Queensland'],
+      name: 'Coral Worker Co-op',
+      activity: 'local food and services',
+    },
+    'au-wa': {
+      cities: 'Perth, Fremantle, Bunbury…',
+      regions: ['Perth metro', 'South West', 'Pilbara', 'Kimberley'],
+      name: 'Swan Worker Co-op',
+      activity: 'local food and community services',
+    },
+    'au-sa': {
+      cities: 'Adelaide, Mount Gambier, Whyalla…',
+      regions: ['Adelaide metro', 'Barossa', 'Eyre Peninsula', 'Limestone Coast'],
+      name: 'Torrens Worker Co-op',
+      activity: 'local food and sales',
+    },
+    'au-tas': {
+      cities: 'Hobart, Launceston, Devonport…',
+      regions: ['Hobart area', 'Northern Tasmania', 'North West'],
+      name: 'Derwent Worker Co-op',
+      activity: 'local food and services',
+    },
+    'au-act': {
+      cities: 'Canberra, Belconnen, Tuggeranong…',
+      regions: ['Canberra Central', 'Belconnen', 'Woden', 'Tuggeranong', 'Gungahlin'],
+      name: 'Capital Worker Co-op',
+      activity: 'community services and local retail',
+    },
+    'au-nt': {
+      cities: 'Darwin, Alice Springs, Katherine…',
+      regions: ['Greater Darwin', 'Alice Springs region', 'Katherine region', 'Barkly', 'East Arnhem'],
+      name: 'Top End Worker Co-op',
+      activity: 'local food and community services',
+    },
+  };
+
+  function uiLangOf(meta) {
+    const raw = String((meta && (meta.uiLang || meta.lang || meta.langDefault)) || 'en').toLowerCase();
+    const base = raw.split('-')[0];
+    if (UI[base]) return base;
+    // Fallbacks when we have no full UI pack yet
+    if (base === 'ca') return 'en';
+    return 'en';
+  }
+
+  function t(lang, key) {
+    const pack = UI[lang] || UI.en;
+    return pack[key] != null ? pack[key] : (UI.en[key] || key);
+  }
+
+  function iso2(meta) {
+    const nameBlob = [
+      (meta && meta.name) || '',
+      (meta && meta.countryName) || '',
+      (meta && meta.country) || '',
+    ].join(' ');
+    // African Union coordination leaf is NOT ISO “au” (Australia).
+    if (/african\s*union|union\s*africaine/i.test(nameBlob)) return '';
+
+    let cc = String((meta && meta.countryCodes) || '').toLowerCase().replace(/[^a-z]/g, '');
+    if (cc.length === 2) {
+      if (cc === 'uk') return 'gb';
+      // Refuse AU code when the pack is the African Union coordination stub
+      if (cc === 'au' && /african|africaine/i.test(nameBlob)) return '';
+      return cc;
+    }
+    const path = String((meta && meta.path) || '');
+    const head = path.split('/')[0].toLowerCase();
+    if (head === 'uk') return 'gb';
+    // Path “AU” alone is African Union in G20_REGISTRY; “AU/NT” is Australia.
+    if (head === 'au' && path.indexOf('/') < 0) return '';
+    if (head === 'au' && /african|union/i.test(nameBlob)) return '';
+    if (head.length === 2) return head;
+    return '';
+  }
+
+  function countryFlagEmoji(code) {
+    if (!code || code.length !== 2) return '';
+    const cc = code.toUpperCase();
+    if (!/^[A-Z]{2}$/.test(cc)) return '';
+    return String.fromCodePoint(
+      0x1f1e6 + cc.charCodeAt(0) - 65,
+      0x1f1e6 + cc.charCodeAt(1) - 65
+    );
+  }
+
+  /**
+   * Resolve flag presentation for any pack (auto for future leaves).
+   * Priority: known emblem → country flag image + emoji → monogram.
+   */
+  function resolveFlag(jurKey, meta) {
+    const key = String(jurKey || '').toLowerCase();
+    if (EMBLEMS[key]) {
+      return Object.assign({ key: key }, EMBLEMS[key]);
+    }
+    const cc = iso2(meta);
+    if (cc) {
+      return {
+        kind: 'country',
+        iso: cc,
+        emoji: countryFlagEmoji(cc),
+        // flagcdn covers ISO 3166-1; future packs with countryCodes just work
+        src: 'https://flagcdn.com/w80/' + cc + '.png',
+        src2x: 'https://flagcdn.com/w160/' + cc + '.png',
+        title: (meta && (meta.countryName || meta.name)) || cc.toUpperCase(),
+      };
+    }
+    const id = (meta && meta.id) || key.toUpperCase() || '?';
+    return {
+      kind: 'mono',
+      glyph: String(id).slice(0, 3),
+      title: (meta && meta.name) || id,
+    };
+  }
+
+  function flagHtml(flag) {
+    if (!flag) return '';
+    if (flag.kind === 'country') {
+      return (
+        '<span class="jur-flag jur-flag--country notranslate" translate="no" title="' + esc(flag.title) + '">' +
+          '<img class="jur-flag__img" src="' + esc(flag.src) + '" srcset="' + esc(flag.src2x) + ' 2x" ' +
+            'width="40" height="30" alt="" loading="lazy" decoding="async" ' +
+            'onerror="this.style.display=\'none\';this.nextElementSibling.hidden=false">' +
+          '<span class="jur-flag__emoji" hidden aria-hidden="true">' + (flag.emoji || '🏳️') + '</span>' +
+        '</span>'
+      );
+    }
+    if (flag.kind === 'emoji') {
+      return (
+        '<span class="jur-flag jur-flag--emoji notranslate" translate="no" title="' + esc(flag.title || '') + '" aria-label="' + esc(flag.title || '') + '">' +
+          '<span class="jur-flag__emoji-lg" aria-hidden="true">' + flag.emoji + '</span>' +
+        '</span>'
+      );
+    }
+    if (flag.kind === 'emblem') {
+      return (
+        '<span class="jur-flag jur-flag--emblem ' + esc(flag.className || '') + ' notranslate" translate="no" ' +
+          'title="' + esc(flag.title || '') + '" role="img" aria-label="' + esc(flag.aria || flag.title || '') + '">' +
+          '<span class="jur-flag__glyph" aria-hidden="true">' + esc(flag.glyph || '') + '</span>' +
+        '</span>'
+      );
+    }
+    return (
+      '<span class="jur-flag jur-flag--mono notranslate" translate="no" title="' + esc(flag.title || '') + '">' +
+        '<span class="jur-flag__glyph">' + esc(flag.glyph || '?') + '</span>' +
+      '</span>'
+    );
+  }
+
+  function esc(s) {
+    return String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function examplesFor(jurKey, meta) {
+    const key = String(jurKey || '').toLowerCase();
+    if (meta && meta.examples && typeof meta.examples === 'object') {
+      return meta.examples;
+    }
+    if (JUR_EXAMPLES[key]) return JUR_EXAMPLES[key];
+    const cc = iso2(meta);
+    if (cc && COUNTRY_EXAMPLES[cc]) return COUNTRY_EXAMPLES[cc];
+    // Generic future pack: use place name itself
+    const place = (meta && meta.name) || key;
+    return {
+      cities: place + '…',
+      regions: place ? [place] : [],
+      name: 'Co-op ' + place,
+      activity: '',
+    };
+  }
+
+  function setText(sel, text, html) {
+    const el = typeof sel === 'string' ? document.querySelector(sel) : sel;
+    if (!el) return;
+    if (html) el.innerHTML = text;
+    else el.textContent = text;
+  }
+
+  function setPh(id, value) {
+    const el = document.getElementById(id);
+    if (el && value != null) el.setAttribute('placeholder', value);
+  }
+
+  function applyUiStrings(lang) {
+    document.documentElement.lang = lang;
+
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      const key = el.getAttribute('data-i18n');
+      if (!key) return;
+      const val = t(lang, key);
+      if (el.hasAttribute('data-i18n-html')) el.innerHTML = val;
+      else el.textContent = val;
+    });
+
+    // Sticky / explicit ids used by wizard chrome
+    const map = [
+      ['wizard-prev', 'back'],
+      ['wizard-next', 'continue'],
+    ];
+    map.forEach(function (pair) {
+      const el = document.getElementById(pair[0]);
+      if (el) el.textContent = t(lang, pair[1]);
+    });
+
+    // Step label base (wizard may rewrite later)
+    const step = document.getElementById('wizard-step-label');
+    if (step) step.textContent = t(lang, 'step').replace('{n}', '1').replace('{total}', '4');
+
+    // Home link
+    const home = document.querySelector('.topnav__actions a.btn');
+    if (home && /index\.html/i.test(home.getAttribute('href') || '')) {
+      home.textContent = t(lang, 'home');
+    }
+  }
+
+  function fillRegionHints(ex, meta, lang) {
+    const input = document.getElementById('region-admin');
+    const list = document.getElementById('region-hints');
+    if (!input) return;
+
+    // Québec keeps admin select — do not overwrite with free-text Ontario-style hints
+    if (meta && meta.regionMode === 'select') {
+      const lab = lang === 'fr'
+        ? (meta.regionLabelFr || 'Région administrative')
+        : (meta.regionLabelEn || meta.regionLabelFr || 'Region');
+      const labelEl = input.closest('div') && input.closest('div').querySelector('.field-label');
+      if (labelEl) labelEl.textContent = lab + (labelEl.textContent.indexOf('*') >= 0 || true ? ' *' : '');
+      return;
+    }
+
+    const regions = (ex && ex.regions) || [];
+    if (list) {
+      list.innerHTML = '';
+      regions.forEach(function (r) {
+        const o = document.createElement('option');
+        o.value = r;
+        list.appendChild(o);
+      });
+    }
+    if (regions.length) {
+      input.setAttribute('placeholder', regions.slice(0, 2).join(', ') + '…');
+    } else if (meta && meta.name) {
+      input.setAttribute('placeholder', meta.name);
+    } else {
+      input.removeAttribute('placeholder');
+    }
+  }
+
+  function egPrefix(lang) {
+    if (lang === 'es') return 'Ej. ';
+    if (lang === 'fr') return 'Ex. ';
+    if (lang === 'de') return 'z. B. ';
+    if (lang === 'pt') return 'Ex. ';
+    return 'e.g. ';
+  }
+
+  function applyPlaceExamples(jurKey, meta, lang) {
+    const ex = examplesFor(jurKey, meta);
+    const pre = egPrefix(lang);
+    const namePh = ex.name || '';
+    const cityPh = ex.cities || '';
+    const actPh = ex.activity || '';
+
+    // Always overwrite — never leave a previous jurisdiction’s Ontario/Toronto placeholders.
+    setPh('coop-name', namePh ? pre + namePh : '');
+    setPh('siege-ville', cityPh ? pre + cityPh : '');
+    setPh('domaine', actPh ? pre + actPh : '');
+
+    fillRegionHints(ex, meta, lang);
+
+    // Currency hint for share value — simple by country
+    const share = document.getElementById('valeur-part');
+    if (share) {
+      const cc = iso2(meta);
+      const cur = ({
+        ar: 'ARS', br: 'BRL', ca: 'CAD', us: 'USD', gb: 'GBP',
+        eu: 'EUR', fr: 'EUR', de: 'EUR', mx: 'MXN', jp: 'JPY', au: 'AUD',
+      })[cc] || '';
+      if (cur && !share.value) share.value = cur === 'JPY' ? '1000' : '10';
+    }
+  }
+
+  function renderJurisdictionHeader(jurKey, meta, lang) {
+    const flag = resolveFlag(jurKey, meta);
+    const name = (meta && meta.name) || jurKey;
+    const country = (meta && (meta.countryName || meta.country)) || '';
+    const law = (meta && meta.law) || '';
+    const code = (meta && meta.id) || String(jurKey || '').toUpperCase();
+    const placeLine = country && country !== name ? (name + ' · ' + country) : name;
+
+    let host = document.getElementById('jur-identity');
+    if (!host) {
+      host = document.createElement('section');
+      host.id = 'jur-identity';
+      host.className = 'jur-identity notranslate';
+      host.setAttribute('translate', 'no');
+      const main = document.querySelector('.wizard-mode .app-main') || document.querySelector('.app-main');
+      const toolbar = document.querySelector('.wizard-toolbar');
+      if (main && toolbar) main.insertBefore(host, toolbar);
+      else if (main) main.insertBefore(host, main.firstChild);
+      else return;
+    }
+
+    host.hidden = false;
+    host.removeAttribute('hidden');
+    host.classList.add('is-active');
+    host.setAttribute('aria-label', placeLine);
+
+    host.innerHTML =
+      '<div class="jur-identity__flag">' + flagHtml(flag) + '</div>' +
+      '<div class="jur-identity__body">' +
+        '<p class="jur-identity__kicker">' + esc(t(lang, 'under')) + '</p>' +
+        '<h2 class="jur-identity__name">' + esc(placeLine) + '</h2>' +
+        (law
+          ? '<p class="jur-identity__law"><span class="jur-identity__law-label">' + esc(t(lang, 'law')) + '</span> ' + esc(law) + '</p>'
+          : '') +
+        '<p class="jur-identity__meta">' +
+          '<span class="jur-identity__code" title="Jurisdiction id">' + esc(code) + '</span>' +
+          (country ? '<span class="jur-identity__country notranslate" translate="no">' + esc(country) + '</span>' : '') +
+          '<a class="jur-identity__change" href="../index.html">' + esc(t(lang, 'change')) + '</a>' +
+        '</p>' +
+      '</div>';
+
+    // Topnav: flag image + full place name (never bare “AU-NT” alone)
+    const brandSpan = document.getElementById('jur-badge') || document.querySelector('.topnav__brand .brand-text span');
+    if (brandSpan) {
+      brandSpan.classList.add('jur-badge-rich', 'notranslate');
+      brandSpan.setAttribute('translate', 'no');
+      const mini = resolveFlag(jurKey, meta);
+      let miniFlag = '';
+      if (mini.kind === 'country' && mini.src) {
+        miniFlag = '<img class="jur-badge-rich__img" src="' + esc(mini.src) + '" width="22" height="16" alt="" aria-hidden="true">';
+      } else if (mini.kind === 'country' && mini.emoji) {
+        miniFlag = '<span class="jur-badge-rich__flag" aria-hidden="true">' + mini.emoji + '</span>';
+      } else if (mini.kind === 'emblem') {
+        miniFlag = '<span class="jur-badge-rich__flag jur-badge-rich__flag--emblem" aria-hidden="true">' + esc(mini.glyph) + '</span>';
+      } else if (mini.kind === 'emoji') {
+        miniFlag = '<span class="jur-badge-rich__flag" aria-hidden="true">' + mini.emoji + '</span>';
+      }
+      const badgeLabel = name + (country && country !== name ? ' · ' + country : '');
+      brandSpan.innerHTML = miniFlag + '<span class="jur-badge-rich__text">' + esc(badgeLabel) + '</span>';
+      brandSpan.title = placeLine + (law ? ' — ' + law : '');
+    }
+  }
+
+  function applyDocLanguageOptions(meta, lang) {
+    const sel = document.getElementById('langue');
+    if (!sel) return;
+    const ui = uiLangOf(meta);
+    const options = [];
+    if (ui === 'fr') {
+      options.push(['français', 'Français'], ['bilingue', 'Bilingue (FR prioritaire)'], ['english', 'English']);
+    } else if (ui === 'es') {
+      options.push(['español', 'Español'], ['english', 'English'], ['bilingual', 'Bilingüe']);
+    } else if (ui === 'de') {
+      options.push(['deutsch', 'Deutsch'], ['english', 'English']);
+    } else if (ui === 'pt') {
+      options.push(['português', 'Português'], ['english', 'English']);
+    } else {
+      options.push(['english', 'English'], ['bilingual', 'Bilingual']);
+      if (meta && meta.langDefault === 'fr') options.unshift(['français', 'Français']);
+    }
+    const cur = sel.value;
+    sel.innerHTML = '';
+    options.forEach(function (pair, i) {
+      const o = document.createElement('option');
+      o.value = pair[0];
+      o.textContent = pair[1];
+      if (i === 0) o.selected = true;
+      sel.appendChild(o);
+    });
+    if (cur) {
+      const found = Array.prototype.some.call(sel.options, function (o) { return o.value === cur; });
+      if (found) sel.value = cur;
+    }
+  }
+
+  function applyFiscalOptions(lang) {
+    const sel = document.getElementById('exercice-fin');
+    if (!sel) return;
+    const opts =
+      lang === 'fr' ? [['31 décembre', '31 décembre'], ['31 mars', '31 mars'], ['30 juin', '30 juin']] :
+      lang === 'es' ? [['31 de diciembre', '31 de diciembre'], ['31 de marzo', '31 de marzo'], ['30 de junio', '30 de junio']] :
+      lang === 'de' ? [['31. Dezember', '31. Dezember'], ['31. März', '31. März'], ['30. Juni', '30. Juni']] :
+      lang === 'pt' ? [['31 de dezembro', '31 de dezembro'], ['31 de março', '31 de março'], ['30 de junho', '30 de junho']] :
+      [['December 31', 'December 31'], ['March 31', 'March 31'], ['June 30', 'June 30']];
+    sel.innerHTML = '';
+    opts.forEach(function (pair, i) {
+      const o = document.createElement('option');
+      o.value = pair[0];
+      o.textContent = pair[1];
+      if (i === 0) o.selected = true;
+      sel.appendChild(o);
+    });
+  }
+
+  /**
+   * Main entry — called from CoopGen.bootGenerator after packs load.
+   */
+  function apply(jurKey, meta) {
+    meta = meta || {};
+    const lang = uiLangOf(meta);
+    applyUiStrings(lang);
+    applyPlaceExamples(jurKey, meta, lang);
+    applyDocLanguageOptions(meta, lang);
+    applyFiscalOptions(lang);
+    renderJurisdictionHeader(jurKey, meta, lang);
+
+    const titleEl = document.querySelector('title');
+    if (titleEl) {
+      titleEl.textContent = t(lang, 'titleCreate') + ' · ' + (meta.name || jurKey) + ' | Mutua';
+    }
+
+    // Size labels if select uses static EN — refresh from CoopGen.SIZE when present
+    const sizeSel = document.getElementById('taille-prevue');
+    if (sizeSel && global.CoopGen && global.CoopGen.SIZE) {
+      const pack = global.CoopGen.SIZE[lang] || global.CoopGen.SIZE.en;
+      if (pack && pack.length) {
+        const cur = sizeSel.value;
+        sizeSel.innerHTML = '';
+        pack.forEach(function (s) {
+          const o = document.createElement('option');
+          o.value = s.id;
+          o.textContent = s.label;
+          if (s.id === 'micro') o.selected = true;
+          sizeSel.appendChild(o);
+        });
+        if (cur) sizeSel.value = cur;
+      }
+    }
+
+    return lang;
+  }
+
+  /** For hub cards */
+  function flagMarkupForEntry(entry) {
+    const meta = {
+      id: entry.id,
+      name: entry.name,
+      path: entry.path,
+      countryCodes: (entry.path || '').split('/')[0] || '',
+      countryName: entry.country,
+    };
+    // path CA/QC → countryCodes ca; key qc for emblem
+    if (entry.key) {
+      const f = resolveFlag(entry.key, Object.assign({}, meta, {
+        countryCodes: meta.countryCodes.length === 2 ? meta.countryCodes : (entry.path || '').split('/')[0],
+        path: entry.path || entry.id,
+      }));
+      return flagHtml(f);
+    }
+    return flagHtml(resolveFlag('', meta));
+  }
+
+  global.MutuaJurUI = {
+    UI: UI,
+    apply: apply,
+    uiLangOf: uiLangOf,
+    t: t,
+    resolveFlag: resolveFlag,
+    flagHtml: flagHtml,
+    flagMarkupForEntry: flagMarkupForEntry,
+    examplesFor: examplesFor,
+    iso2: iso2,
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
