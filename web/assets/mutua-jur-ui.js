@@ -596,13 +596,16 @@
 
   function examplesFor(jurKey, meta) {
     const key = String(jurKey || '').toLowerCase();
-    if (meta && meta.examples && typeof meta.examples === 'object') {
+    // 1) Pack from bots (generate_g20_runtime.py) — source of truth
+    if (meta && meta.examples && typeof meta.examples === 'object' && (meta.examples.cities || meta.examples.name)) {
       return meta.examples;
     }
+    // 2) Static leaf overrides (legacy / offline)
     if (JUR_EXAMPLES[key]) return JUR_EXAMPLES[key];
+    // 3) Country fallback
     const cc = iso2(meta);
     if (cc && COUNTRY_EXAMPLES[cc]) return COUNTRY_EXAMPLES[cc];
-    // Generic future pack: use place name itself
+    // 4) Last resort: local name only (never invent foreign cities)
     const place = (meta && meta.name) || key;
     return {
       cities: place + '…',
