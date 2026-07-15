@@ -726,67 +726,134 @@
     }
   }
 
-  function renderJurisdictionHeader(jurKey, meta, lang) {
-    const flag = resolveFlag(jurKey, meta);
-    const name = (meta && meta.name) || jurKey;
-    const country = (meta && (meta.countryName || meta.country)) || '';
-    const law = (meta && meta.law) || '';
-    const code = (meta && meta.id) || String(jurKey || '').toUpperCase();
-    const placeLine = country && country !== name ? (name + ' · ' + country) : name;
-
+  function ensureJurIdentityHost() {
     let host = document.getElementById('jur-identity');
+    const shell = document.querySelector('.wizard-shell');
+    const main = document.querySelector('.wizard-mode .app-main') || document.querySelector('.app-main');
+    const toolbar = document.querySelector('.wizard-toolbar');
+
     if (!host) {
       host = document.createElement('section');
       host.id = 'jur-identity';
       host.className = 'jur-identity notranslate';
       host.setAttribute('translate', 'no');
-      const main = document.querySelector('.wizard-mode .app-main') || document.querySelector('.app-main');
-      const toolbar = document.querySelector('.wizard-toolbar');
-      if (main && toolbar) main.insertBefore(host, toolbar);
-      else if (main) main.insertBefore(host, main.firstChild);
-      else return;
     }
 
+    // Always pin as first content under the topnav (before progress / form).
+    const parent = shell || main;
+    if (parent) {
+      if (toolbar && toolbar.parentNode === parent) {
+        parent.insertBefore(host, toolbar);
+      } else if (host.parentNode !== parent || parent.firstChild !== host) {
+        parent.insertBefore(host, parent.firstChild);
+      }
+    }
+    return host;
+  }
+
+  function miniFlagHtml(flag) {
+    if (!flag) return '';
+    if (flag.kind === 'country' && flag.src) {
+      return (
+        '<img class="jur-badge-rich__img" src="' + esc(flag.src) + '" ' +
+        (flag.src2x ? 'srcset="' + esc(flag.src2x) + ' 2x" ' : '') +
+        'width="22" height="16" alt="" aria-hidden="true" loading="eager" decoding="async">'
+      );
+    }
+    if (flag.kind === 'country' && flag.emoji) {
+      return '<span class="jur-badge-rich__flag" aria-hidden="true">' + flag.emoji + '</span>';
+    }
+    if (flag.kind === 'emblem') {
+      return (
+        '<span class="jur-badge-rich__flag jur-badge-rich__flag--emblem" aria-hidden="true">' +
+        esc(flag.glyph) +
+        '</span>'
+      );
+    }
+    if (flag.kind === 'emoji') {
+      return '<span class="jur-badge-rich__flag" aria-hidden="true">' + flag.emoji + '</span>';
+    }
+    if (flag.kind === 'mono') {
+      return (
+        '<span class="jur-badge-rich__flag jur-badge-rich__flag--emblem" aria-hidden="true">' +
+        esc(flag.glyph || '?') +
+        '</span>'
+      );
+    }
+    return '';
+  }
+
+  function renderJurisdictionHeader(jurKey, meta, lang) {
+    const flag = resolveFlag(jurKey, meta);
+    const name = (meta && meta.name) || jurKey;
+    const country = (meta && (meta.countryName || meta.country)) || '';
+    const lawRaw = meta && meta.law;
+    const law = typeof lawRaw === 'string' ? lawRaw : (lawRaw && lawRaw.name) || '';
+    const code = (meta && meta.id) || String(jurKey || '').toUpperCase();
+    const placeLine = country && country !== name ? (name + ' · ' + country) : name;
+    const status = (meta && meta.status) || '';
+    const statusLabel =
+      status === 'live'
+        ? (lang === 'fr' ? 'Prêt' : lang === 'es' ? 'Listo' : 'Live')
+        : status === 'scaffold'
+          ? (lang === 'fr' ? 'Brouillon' : lang === 'es' ? 'Borrador' : 'Draft')
+          : '';
+
+    const host = ensureJurIdentityHost();
     host.hidden = false;
     host.removeAttribute('hidden');
-    host.classList.add('is-active');
+    host.classList.add('is-active', 'jur-identity--hero');
     host.setAttribute('aria-label', placeLine);
+    host.setAttribute('role', 'region');
 
     host.innerHTML =
-      '<div class="jur-identity__flag">' + flagHtml(flag) + '</div>' +
+      '<div class="jur-identity__flag" aria-hidden="true">' + flagHtml(flag) + '</div>' +
       '<div class="jur-identity__body">' +
         '<p class="jur-identity__kicker">' + esc(t(lang, 'under')) + '</p>' +
-        '<h2 class="jur-identity__name">' + esc(placeLine) + '</h2>' +
+        '<h1 class="jur-identity__name">' + esc(placeLine) + '</h1>' +
         (law
-          ? '<p class="jur-identity__law"><span class="jur-identity__law-label">' + esc(t(lang, 'law')) + '</span> ' + esc(law) + '</p>'
+          ? '<p class="jur-identity__law"><span class="jur-identity__law-label">' +
+            esc(t(lang, 'law')) +
+            '</span> <span class="jur-identity__law-text">' +
+            esc(law) +
+            '</span></p>'
           : '') +
         '<p class="jur-identity__meta">' +
           '<span class="jur-identity__code" title="Jurisdiction id">' + esc(code) + '</span>' +
-          (country ? '<span class="jur-identity__country notranslate" translate="no">' + esc(country) + '</span>' : '') +
+          (country
+            ? '<span class="jur-identity__country notranslate" translate="no">' + esc(country) + '</span>'
+            : '') +
+          (statusLabel
+            ? '<span class="jur-identity__status jur-identity__status--' +
+              esc(status || 'draft') +
+              '">' +
+              esc(statusLabel) +
+              '</span>'
+            : '') +
           '<a class="jur-identity__change" href="../index.html">' + esc(t(lang, 'change')) + '</a>' +
         '</p>' +
       '</div>';
 
-    // Topnav: flag image + full place name (never bare “AU-NT” alone)
-    const brandSpan = document.getElementById('jur-badge') || document.querySelector('.topnav__brand .brand-text span');
+    // Topnav: flag + full place name (never bare “AU-NT”)
+    const brandSpan =
+      document.getElementById('jur-badge') ||
+      document.querySelector('.topnav__brand .brand-text span');
     if (brandSpan) {
       brandSpan.classList.add('jur-badge-rich', 'notranslate');
       brandSpan.setAttribute('translate', 'no');
-      const mini = resolveFlag(jurKey, meta);
-      let miniFlag = '';
-      if (mini.kind === 'country' && mini.src) {
-        miniFlag = '<img class="jur-badge-rich__img" src="' + esc(mini.src) + '" width="22" height="16" alt="" aria-hidden="true">';
-      } else if (mini.kind === 'country' && mini.emoji) {
-        miniFlag = '<span class="jur-badge-rich__flag" aria-hidden="true">' + mini.emoji + '</span>';
-      } else if (mini.kind === 'emblem') {
-        miniFlag = '<span class="jur-badge-rich__flag jur-badge-rich__flag--emblem" aria-hidden="true">' + esc(mini.glyph) + '</span>';
-      } else if (mini.kind === 'emoji') {
-        miniFlag = '<span class="jur-badge-rich__flag" aria-hidden="true">' + mini.emoji + '</span>';
-      }
       const badgeLabel = name + (country && country !== name ? ' · ' + country : '');
-      brandSpan.innerHTML = miniFlag + '<span class="jur-badge-rich__text">' + esc(badgeLabel) + '</span>';
+      brandSpan.innerHTML = miniFlagHtml(flag) + '<span class="jur-badge-rich__text">' + esc(badgeLabel) + '</span>';
       brandSpan.title = placeLine + (law ? ' — ' + law : '');
     }
+
+    // Browser tab
+    try {
+      document.title = t(lang, 'titleCreate') + ' · ' + placeLine + ' | Mutua';
+    } catch (_) { /* ignore */ }
+
+    // Reflect on <html> for theming / a11y
+    document.documentElement.dataset.jur = String(jurKey || '');
+    document.documentElement.dataset.jurName = placeLine;
   }
 
   function applyDocLanguageOptions(meta, lang) {
