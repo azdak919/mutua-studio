@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-07-15T02:48:51.307244+00:00",
+  "generated_at": "2026-07-15T02:53:09.637615+00:00",
   "generator": "scripts/generate_g20_runtime.py",
   "packs": {
     "ar": {
@@ -114,7 +114,18 @@
           }
         }
       ],
-      "examples": null,
+      "examples": {
+        "cities": "Buenos Aires, Córdoba, Rosario…",
+        "regions": [
+          "Buenos Aires",
+          "Córdoba",
+          "Santa Fe",
+          "Mendoza",
+          "CABA"
+        ],
+        "name": "Cooperativa de Trabajo Buenos Aires",
+        "activity": "producción de alimentos y venta local"
+      },
       "generatorUrl": "web/generate.html?jur=ar",
       "notes": "National co-operative statute; verify current consolidation.",
       "legal_system": "civil_law",
@@ -234,7 +245,17 @@
           }
         }
       ],
-      "examples": null,
+      "examples": {
+        "cities": "Sydney, Newcastle, Wollongong…",
+        "regions": [
+          "Greater Sydney",
+          "Hunter",
+          "Illawarra",
+          "Northern Rivers"
+        ],
+        "name": "Sydney Worker Co-op",
+        "activity": "local food and community services"
+      },
       "generatorUrl": "web/generate.html?jur=au-nsw",
       "notes": "Most states/territories apply Co-operatives National Law with local application Acts.",
       "legal_system": "common_law",
@@ -354,7 +375,17 @@
           }
         }
       ],
-      "examples": null,
+      "examples": {
+        "cities": "Melbourne, Geelong, Ballarat…",
+        "regions": [
+          "Greater Melbourne",
+          "Barwon",
+          "Gippsland",
+          "Hume"
+        ],
+        "name": "Melbourne Worker Co-op",
+        "activity": "local food and community services"
+      },
       "generatorUrl": "web/generate.html?jur=au-vic",
       "notes": "Subnational application of CNL.",
       "legal_system": "common_law",
@@ -474,7 +505,16 @@
           }
         }
       ],
-      "examples": null,
+      "examples": {
+        "cities": "Brisbane, Cairns, Townsville…",
+        "regions": [
+          "South East Queensland",
+          "Far North Queensland",
+          "Central Queensland"
+        ],
+        "name": "Brisbane Worker Co-op",
+        "activity": "local food and community services"
+      },
       "generatorUrl": "web/generate.html?jur=au-qld",
       "notes": "Subnational.",
       "legal_system": "common_law",
@@ -594,7 +634,17 @@
           }
         }
       ],
-      "examples": null,
+      "examples": {
+        "cities": "Perth, Fremantle, Bunbury…",
+        "regions": [
+          "Perth metro",
+          "South West",
+          "Pilbara",
+          "Kimberley"
+        ],
+        "name": "Perth Worker Co-op",
+        "activity": "local food and community services"
+      },
       "generatorUrl": "web/generate.html?jur=au-wa",
       "notes": "Confirm current statute vs CNL adoption.",
       "legal_system": "common_law",
@@ -714,7 +764,16 @@
           }
         }
       ],
-      "examples": null,
+      "examples": {
+        "cities": "Adelaide, Mount Gambier, Whyalla…",
+        "regions": [
+          "Adelaide metro",
+          "Barossa",
+          "Eyre Peninsula"
+        ],
+        "name": "Adelaide Worker Co-op",
+        "activity": "local food and community services"
+      },
       "generatorUrl": "web/generate.html?jur=au-sa",
       "notes": "Subnational.",
       "legal_system": "common_law",
@@ -834,7 +893,16 @@
           }
         }
       ],
-      "examples": null,
+      "examples": {
+        "cities": "Hobart, Launceston, Devonport…",
+        "regions": [
+          "Hobart area",
+          "Northern Tasmania",
+          "North West"
+        ],
+        "name": "Hobart Worker Co-op",
+        "activity": "local food and community services"
+      },
       "generatorUrl": "web/generate.html?jur=au-tas",
       "notes": "Subnational.",
       "legal_system": "common_law",
@@ -954,7 +1022,17 @@
           }
         }
       ],
-      "examples": null,
+      "examples": {
+        "cities": "Canberra, Belconnen, Tuggeranong…",
+        "regions": [
+          "Canberra Central",
+          "Belconnen",
+          "Woden",
+          "Gungahlin"
+        ],
+        "name": "Canberra Worker Co-op",
+        "activity": "local food and community services"
+      },
       "generatorUrl": "web/generate.html?jur=au-act",
       "notes": "Territory.",
       "legal_system": "common_law",
@@ -1074,7 +1152,18 @@
           }
         }
       ],
-      "examples": null,
+      "examples": {
+        "cities": "Darwin, Alice Springs, Katherine…",
+        "regions": [
+          "Greater Darwin",
+          "Alice Springs region",
+          "Katherine region",
+          "Barkly",
+          "East Arnhem"
+        ],
+        "name": "Darwin Worker Co-op",
+        "activity": "local food and community services"
+      },
       "generatorUrl": "web/generate.html?jur=au-nt",
       "notes": "Territory.",
       "legal_system": "common_law",
@@ -1194,7 +1283,19 @@
           }
         }
       ],
-      "examples": null,
+      "examples": {
+        "cities": "São Paulo, Porto Alegre, Recife…",
+        "regions": [
+          "SP",
+          "RS",
+          "MG",
+          "BA",
+          "PR",
+          "RJ"
+        ],
+        "name": "Cooperativa Trabalho São Paulo",
+        "activity": "agricultura familiar e comercialização"
+      },
       "generatorUrl": "web/generate.html?jur=br",
       "notes": "National co-operative policy statute; sectoral rules may apply.",
       "legal_system": "civil_law",
@@ -1292,7 +1393,12 @@
           }
         }
       ],
-      "examples": null,
+      "examples": {
+        "cities": "Montréal, Rimouski, Gatineau…",
+        "regions": [],
+        "name": "Coop Montréal",
+        "activity": "culture maraîchère et vente locale"
+      },
       "generatorUrl": "web/generate.html?jur=qc",
       "notes": "Live handbook + bots.",
       "legal_system": "civil_law",
@@ -1412,7 +1518,18 @@
           }
         }
       ],
-      "examples": null,
+      "examples": {
+        "cities": "Toronto, Thunder Bay, Ottawa…",
+        "regions": [
+          "Northern Ontario",
+          "Eastern Ontario",
+          "Southwestern Ontario",
+          "Central Ontario",
+          "Greater Toronto Area"
+        ],
+        "name": "Toronto Worker Co-op",
+        "activity": "local food production and sales"
+      },
       "generatorUrl": "web/generate.html?jur=on",
       "notes": "Live handbook + bots.",
       "legal_system": "common_law",
@@ -1532,7 +1649,16 @@
           }
         }
       ],
-      "examples": null,
+      "examples": {
+        "cities": "Winnipeg, Brandon, Thompson…",
+        "regions": [
+          "Winnipeg Capital",
+          "Southern Manitoba",
+          "Northern Manitoba"
+        ],
+        "name": "Winnipeg Worker Co-op",
+        "activity": "local food production and sales"
+      },
       "generatorUrl": "web/generate.html?jur=mb",
       "notes": "Live handbook + bots.",
       "legal_system": "common_law",
@@ -1652,7 +1778,17 @@
           }
         }
       ],
-      "examples": null,
+      "examples": {
+        "cities": "Vancouver, Victoria, Prince George…",
+        "regions": [
+          "Lower Mainland",
+          "Vancouver Island",
+          "Interior",
+          "Northern BC"
+        ],
+        "name": "Vancouver Worker Co-op",
+        "activity": "local food production and sales"
+      },
       "generatorUrl": "web/generate.html?jur=bc",
       "notes": "Live handbook + bots.",
       "legal_system": "common_law",
@@ -1772,7 +1908,16 @@
           }
         }
       ],
-      "examples": null,
+      "examples": {
+        "cities": "Calgary, Edmonton, Lethbridge…",
+        "regions": [
+          "Calgary metro",
+          "Edmonton metro",
+          "Southern Alberta"
+        ],
+        "name": "Calgary Worker Co-op",
+        "activity": "local food production and sales"
+      },
       "generatorUrl": "web/generate.html?jur=ab",
       "notes": "Provincial co-op statute — bootstrap next.",
       "legal_system": "common_law",
@@ -1892,7 +2037,16 @@
           }
         }
       ],
-      "examples": null,
+      "examples": {
+        "cities": "Saskatoon, Regina, Prince Albert…",
+        "regions": [
+          "Saskatoon region",
+          "Regina region",
+          "Northern Saskatchewan"
+        ],
+        "name": "Saskatoon Worker Co-op",
+        "activity": "local food production and sales"
+      },
       "generatorUrl": "web/generate.html?jur=sk",
       "notes": "Provincial.",
       "legal_system": "common_law",
@@ -2012,7 +2166,12 @@
           }
         }
       ],
-      "examples": null,
+      "examples": {
+        "cities": "Montréal, Toronto, Winnipeg…",
+        "regions": [],
+        "name": "Montréal Worker Co-op",
+        "activity": "local food production and sales"
+      },
       "generatorUrl": "web/generate.html?jur=fed",
       "notes": "Optional federal charter for multi-jurisdictional co-ops — not a replacement for provincial modules.",
       "legal_system": "common_law",
@@ -2132,7 +2291,17 @@
           }
         }
       ],
-      "examples": null,
+      "examples": {
+        "cities": "上海, 成都, 广州…",
+        "regions": [
+          "上海",
+          "四川",
+          "广东",
+          "浙江"
+        ],
+        "name": "上海 Co-op",
+        "activity": "local services and trade"
+      },
       "generatorUrl": "web/generate.html?jur=cn",
       "notes": "Multiple co-op vehicle types; verify English/official consolidation before concordance.",
       "legal_system": "civil_law",
@@ -2252,7 +2421,17 @@
           }
         }
       ],
-      "examples": null,
+      "examples": {
+        "cities": "Lyon, Nantes, Toulouse…",
+        "regions": [
+          "Auvergne-Rhône-Alpes",
+          "Bretagne",
+          "Île-de-France",
+          "Occitanie"
+        ],
+        "name": "SCOP Lyon",
+        "activity": "menuiserie et rénovation locale"
+      },
       "generatorUrl": "web/generate.html?jur=fr",
       "notes": "National; sectoral codes may layer on top.",
       "legal_system": "civil_law",
@@ -2372,7 +2551,18 @@
           }
         }
       ],
-      "examples": null,
+      "examples": {
+        "cities": "Berlin, München, Hamburg…",
+        "regions": [
+          "Bayern",
+          "NRW",
+          "Berlin",
+          "Sachsen",
+          "Baden-Württemberg"
+        ],
+        "name": "Wohnungsgenossenschaft Berlin",
+        "activity": "Wohnraum und Nachbarschaftsdienste"
+      },
       "generatorUrl": "web/generate.html?jur=de",
       "notes": "Federal co-operative associations act; Länder administer.",
       "legal_system": "civil_law",
@@ -2492,7 +2682,17 @@
           }
         }
       ],
-      "examples": null,
+      "examples": {
+        "cities": "Mumbai, Pune, Bengaluru…",
+        "regions": [
+          "Maharashtra",
+          "Karnataka",
+          "Gujarat",
+          "Tamil Nadu"
+        ],
+        "name": "Mumbai Co-operative",
+        "activity": "producer marketing and local services"
+      },
       "generatorUrl": "web/generate.html?jur=in-multi",
       "notes": "Federal for multi-state societies; most co-ops are under State Co-operative Societies Acts.",
       "legal_system": "common_law",
@@ -2612,7 +2812,17 @@
           }
         }
       ],
-      "examples": null,
+      "examples": {
+        "cities": "Mumbai, Pune, Bengaluru…",
+        "regions": [
+          "Maharashtra",
+          "Karnataka",
+          "Gujarat",
+          "Tamil Nadu"
+        ],
+        "name": "Mumbai Co-operative",
+        "activity": "producer marketing and local services"
+      },
       "generatorUrl": "web/generate.html?jur=in-mh",
       "notes": "Illustrative state leaf; add other states as needed (IN/<ST>).",
       "legal_system": "common_law",
@@ -2732,7 +2942,17 @@
           }
         }
       ],
-      "examples": null,
+      "examples": {
+        "cities": "Jakarta, Surabaya, Bandung…",
+        "regions": [
+          "DKI Jakarta",
+          "Jawa Timur",
+          "Jawa Barat",
+          "Sumatera Utara"
+        ],
+        "name": "Koperasi Jakarta",
+        "activity": "pangan dan layanan lokal"
+      },
       "generatorUrl": "web/generate.html?jur=id",
       "notes": "Confirm current UU number and implementing regulations.",
       "legal_system": "civil_law",
@@ -2852,7 +3072,17 @@
           }
         }
       ],
-      "examples": null,
+      "examples": {
+        "cities": "Milano, Bologna, Napoli…",
+        "regions": [
+          "Lombardia",
+          "Emilia-Romagna",
+          "Lazio",
+          "Sicilia"
+        ],
+        "name": "Cooperativa di Lavoro Milano",
+        "activity": "servizi di quartiere e commercio locale"
+      },
       "generatorUrl": "web/generate.html?jur=it",
       "notes": "Civil Code + special co-op legislation.",
       "legal_system": "civil_law",
@@ -2972,7 +3202,17 @@
           }
         }
       ],
-      "examples": null,
+      "examples": {
+        "cities": "東京, 大阪, 札幌…",
+        "regions": [
+          "東京都",
+          "大阪府",
+          "北海道",
+          "福岡県"
+        ],
+        "name": "東京協同組合",
+        "activity": "地域の食品とサービス"
+      },
       "generatorUrl": "web/generate.html?jur=jp",
       "notes": "Japan uses multiple type-specific statutes rather than one general co-op code.",
       "legal_system": "civil_law",
@@ -3092,7 +3332,17 @@
           }
         }
       ],
-      "examples": null,
+      "examples": {
+        "cities": "서울, 부산, 대구…",
+        "regions": [
+          "서울",
+          "부산",
+          "경기도",
+          "제주"
+        ],
+        "name": "서울 Co-op",
+        "activity": "local services and trade"
+      },
       "generatorUrl": "web/generate.html?jur=kr",
       "notes": "Verify English title and sectoral layering.",
       "legal_system": "civil_law",
@@ -3212,7 +3462,17 @@
           }
         }
       ],
-      "examples": null,
+      "examples": {
+        "cities": "CDMX, Guadalajara, Monterrey…",
+        "regions": [
+          "CDMX",
+          "Jalisco",
+          "Nuevo León",
+          "Oaxaca"
+        ],
+        "name": "Cooperativa de Trabajo CDMX",
+        "activity": "comercio local y servicios"
+      },
       "generatorUrl": "web/generate.html?jur=mx",
       "notes": "National general co-operative societies law.",
       "legal_system": "civil_law",
@@ -3332,7 +3592,17 @@
           }
         }
       ],
-      "examples": null,
+      "examples": {
+        "cities": "Москва, Санкт-Петербург, Казань…",
+        "regions": [
+          "Москва",
+          "Санкт-Петербург",
+          "Татарстан",
+          "Новосибирская область"
+        ],
+        "name": "Кооператив Москва",
+        "activity": "местные услуги"
+      },
       "generatorUrl": "web/generate.html?jur=ru",
       "notes": "Multiple federal acts; confirm before concordance.",
       "legal_system": "civil_law",
@@ -3452,7 +3722,17 @@
           }
         }
       ],
-      "examples": null,
+      "examples": {
+        "cities": "Riyadh, Jeddah, Dammam…",
+        "regions": [
+          "Riyadh",
+          "Makkah",
+          "Eastern Province",
+          "Madinah"
+        ],
+        "name": "Riyadh Co-operative",
+        "activity": "local services and trade"
+      },
       "generatorUrl": "web/generate.html?jur=sa",
       "notes": "Verify current co-op societies framework and English translations carefully.",
       "legal_system": "islamic_civil_mix",
@@ -3572,7 +3852,17 @@
           }
         }
       ],
-      "examples": null,
+      "examples": {
+        "cities": "Cape Town, Johannesburg, Durban…",
+        "regions": [
+          "Western Cape",
+          "Gauteng",
+          "KwaZulu-Natal",
+          "Eastern Cape"
+        ],
+        "name": "Cape Town Co-operative",
+        "activity": "local food and community services"
+      },
       "generatorUrl": "web/generate.html?jur=za",
       "notes": "National co-operatives statute.",
       "legal_system": "mixed",
@@ -3692,7 +3982,17 @@
           }
         }
       ],
-      "examples": null,
+      "examples": {
+        "cities": "İstanbul, Ankara, İzmir…",
+        "regions": [
+          "Marmara",
+          "İç Anadolu",
+          "Ege",
+          "Akdeniz"
+        ],
+        "name": "İstanbul Kooperatifi",
+        "activity": "yerel üretim ve satış"
+      },
       "generatorUrl": "web/generate.html?jur=tr",
       "notes": "National cooperatives law.",
       "legal_system": "civil_law",
@@ -3812,7 +4112,16 @@
           }
         }
       ],
-      "examples": null,
+      "examples": {
+        "cities": "Manchester, Leeds, Bristol…",
+        "regions": [
+          "North West",
+          "Yorkshire",
+          "South West"
+        ],
+        "name": "Manchester Worker Co-operative",
+        "activity": "community food and retail"
+      },
       "generatorUrl": "web/generate.html?jur=gb-ews",
       "notes": "Primary UK societies act; Scotland/NI nuances may need separate leaves later.",
       "legal_system": "common_law",
@@ -3932,7 +4241,16 @@
           }
         }
       ],
-      "examples": null,
+      "examples": {
+        "cities": "Glasgow, Edinburgh, Aberdeen…",
+        "regions": [
+          "Central Belt",
+          "Highlands",
+          "Aberdeenshire"
+        ],
+        "name": "Glasgow Worker Co-operative",
+        "activity": "community food and retail"
+      },
       "generatorUrl": "web/generate.html?jur=gb-sct",
       "notes": "May share 2014 Act with local practice differences.",
       "legal_system": "common_law",
@@ -4052,7 +4370,16 @@
           }
         }
       ],
-      "examples": null,
+      "examples": {
+        "cities": "Brooklyn, Buffalo, Albany…",
+        "regions": [
+          "New York City",
+          "Hudson Valley",
+          "Western New York"
+        ],
+        "name": "Brooklyn Worker Cooperative",
+        "activity": "urban farming and local sales"
+      },
       "generatorUrl": "web/generate.html?jur=us-ny",
       "notes": "State-level co-op statute (example leaf). Add US/<ST> per state.",
       "legal_system": "common_law",
@@ -4172,7 +4499,16 @@
           }
         }
       ],
-      "examples": null,
+      "examples": {
+        "cities": "Oakland, Los Angeles, Fresno…",
+        "regions": [
+          "Bay Area",
+          "Southern California",
+          "Central Valley"
+        ],
+        "name": "Oakland Worker Cooperative",
+        "activity": "urban farming and local sales"
+      },
       "generatorUrl": "web/generate.html?jur=us-ca",
       "notes": "State-level; worker co-ops often use specific code chapters.",
       "legal_system": "common_law",
@@ -4292,7 +4628,17 @@
           }
         }
       ],
-      "examples": null,
+      "examples": {
+        "cities": "Brooklyn, Oakland, Austin…",
+        "regions": [
+          "New York",
+          "California",
+          "Texas",
+          "Illinois"
+        ],
+        "name": "Brooklyn Worker Cooperative",
+        "activity": "urban farming and local sales"
+      },
       "generatorUrl": "web/generate.html?jur=us-fed",
       "notes": "Most general co-ops are state law; federal is sectoral.",
       "legal_system": "common_law",
@@ -4412,7 +4758,14 @@
           }
         }
       ],
-      "examples": null,
+      "examples": {
+        "cities": "SCE — Société coopérative européenne…",
+        "regions": [
+          "SCE — Société coopérative européenne"
+        ],
+        "name": "SCE — Société coopérative européenne Co-op",
+        "activity": "local services"
+      },
       "generatorUrl": "web/generate.html?jur=eu-sce",
       "notes": "Optional EU-level form; does not replace national co-op laws of member states.",
       "legal_system": "civil_law",
@@ -4532,7 +4885,14 @@
           }
         }
       ],
-      "examples": null,
+      "examples": {
+        "cities": "Member state capital (e.g. Pretoria, Nairobi)…",
+        "regions": [
+          "Member states keep national co-op law"
+        ],
+        "name": "Pan-African Co-op Network",
+        "activity": "coordination and knowledge sharing (not a national registry form)"
+      },
       "generatorUrl": "web/generate.html?jur=au",
       "notes": "G20 member as regional body; do not invent an AU co-op code. Point adopters to national leaves.",
       "legal_system": "mixed",
