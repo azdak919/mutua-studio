@@ -1534,7 +1534,8 @@
 
     wrapWizardShell();
 
-    // Chrome: strings, flags, local examples (never foreign place names)
+    // Chrome: strings, flags, local examples (never foreign place names).
+    // Apply AFTER wrap so the identity block is pinned at the top of .wizard-shell.
     if (global.MutuaJurUI && MutuaJurUI.apply) {
       MutuaJurUI.apply(jurKey, meta);
     } else {
@@ -1555,9 +1556,19 @@
       syncMembersToType();
     }
 
-    // Unhide identity banner
+    // Force-show jurisdiction hero (never leave bare “AU-NT” only)
     const idBanner = document.getElementById('jur-identity');
-    if (idBanner) idBanner.hidden = false;
+    if (idBanner) {
+      idBanner.hidden = false;
+      idBanner.removeAttribute('hidden');
+      idBanner.classList.add('is-active');
+      // Re-pin first in shell if anything reordered the DOM
+      const shell = document.querySelector('.wizard-shell');
+      if (shell && shell.firstChild !== idBanner) {
+        shell.insertBefore(idBanner, shell.firstChild);
+      }
+    }
+    document.body.classList.add('has-jur-identity');
 
     if (global.CoopUI && CoopUI.initWizard) CoopUI.initWizard();
     else {

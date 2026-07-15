@@ -41,16 +41,22 @@
   </header>
 
   <main class="app-main">
-    <!-- Filled by MutuaJurUI: flag + full name + law -->
-    <section id="jur-identity" class="jur-identity notranslate" translate="no" hidden></section>
+    <!-- Jurisdiction hero: flag + full name + law (MutuaJurUI). Must stay first. -->
+    <section
+      id="jur-identity"
+      class="jur-identity jur-identity--hero notranslate"
+      translate="no"
+      hidden
+      aria-live="polite"
+    ></section>
 
-    <div class="wizard-toolbar">
+    <div class="wizard-toolbar" aria-label="Progress">
       <div class="progress-meta">
         <strong id="wizard-step-label" data-i18n="step">Step 1 of 4</strong>
         <span id="progress-text">1 / 4</span>
       </div>
-      <div class="progress-track">
-        <div id="progress-bar" class="survey-progress" style="--progress: 25%"></div>
+      <div class="progress-track" aria-hidden="true">
+        <div id="progress-bar" class="survey-progress" style="--progress: 25%; width: 25%"></div>
       </div>
     </div>
 
