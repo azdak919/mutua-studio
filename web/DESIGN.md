@@ -1,4 +1,4 @@
-# Interface COOP-OS
+# Interface Mutua
 
 ## But
 
@@ -20,8 +20,8 @@ Saisie → Governance IR → compilateur juridiction → éditorial → rendu (O
 | Rendu | Markup seulement |
 | Guardians | Valider, ne pas réécrire |
 
-API navigateur : `assets/compiler/coop-compiler.js` → `CoopCompiler.compile(survey)`.  
-Le shell UI reste `assets/coop-generator.js` (collecte + géo + wizard).
+API navigateur : `assets/compiler/mutua-compiler.js` → `MutuaCompiler.compile(survey)`.  
+Le shell UI reste `assets/mutua-generator.js` (collecte + géo + wizard).
 
 ## Principes UI
 
@@ -29,8 +29,8 @@ Le shell UI reste `assets/coop-generator.js` (collecte + géo + wizard).
 2. **Ton professionnel** — gouvernance coopérative, pas de jargon de projet / bots / « manuel de coop » fantaisiste.
 3. **Une chose à la fois** — hub → 4 étapes → téléchargement.
 4. **Pas de double page** — jamais de générateur dans un iframe.
-5. **Un accent, papier chaud** — voir `assets/coop-os-ui.css`.
-6. **Traduction d’interface** — `assets/translate.js` est **propre à COOP-OS** (langues mondiales).  
+5. **Un accent, papier chaud** — voir `assets/mutua-ui.css`.
+6. **Traduction d’interface** — `assets/translate.js` est **propre à Mutua** (langues mondiales).  
    Les **langues autochtones** sont un groupe dédié (plusieurs pays : Inuktitut, te reo Māori, quechua, guaraní, etc.).  
    Qualité MT variable ; jamais un substitut à la langue légale de dépôt.
 
@@ -39,12 +39,12 @@ Le shell UI reste `assets/coop-generator.js` (collecte + géo + wizard).
 | Fichier | Rôle |
 |---|---|
 | `index.html` | Accueil : choisir la juridiction |
-| `assets/coop-generator.js` | Collecte, manuel texte ASCII, stats locales |
-| `assets/coop-os-ui.css` | Design system |
-| `assets/coop-os-ui.js` | Thème + assistant d’étapes |
+| `assets/mutua-generator.js` | Collecte, manuel texte ASCII, stats locales |
+| `assets/mutua-ui.css` | Design system |
+| `assets/mutua-ui.js` | Thème + assistant d’étapes |
 | `assets/translate.js` | Traduction de page |
-| `generate-coop-charter*.html` | Coques minces par province |
-| `coop-os-viewer.html` | Lecture des textes du cadre |
+| `generate-mutua-charter*.html` | Coques minces par province |
+| `mutua-viewer.html` | Lecture des textes du cadre |
 
 ## Document produit
 

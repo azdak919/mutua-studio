@@ -4,15 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Créer une coopérative | Mutua</title>
-  <link rel="stylesheet" href="assets/coop-os-ui.css">
-  <script src="assets/coop-os-ui.js" defer></script>
+  <link rel="stylesheet" href="assets/mutua-ui.css">
+  <script src="assets/mutua-ui.js" defer></script>
   <script src="assets/translate.js" defer></script>
-  <script src="assets/compiler/coop-compiler.js" defer></script>
+  <script src="assets/compiler/mutua-compiler.js" defer></script>
   <script src="assets/mutua-jur-ui.js" defer></script>
-  <script src="assets/coop-generator.js" defer></script>
+  <script src="assets/mutua-generator.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 </head>
-<body class="coop-os-app wizard-mode">
+<body class="mutua-app wizard-mode">
 <div class="app-shell">
   <header class="topnav" role="banner">
     <a class="topnav__brand notranslate" translate="no" href="../index.html">
@@ -220,8 +220,8 @@
 </div>
 <script>
 window.addEventListener('DOMContentLoaded', function () {
-  if (window.CoopGen) {
-    CoopGen.bootGenerator((new URLSearchParams(location.search)).get('jur') || 'qc');
+  if (window.MutuaGen) {
+    MutuaGen.bootGenerator((new URLSearchParams(location.search)).get('jur') || 'qc');
   }
 });
 </script>

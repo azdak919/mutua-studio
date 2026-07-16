@@ -908,7 +908,7 @@
   }
 
   /**
-   * Main entry — called from CoopGen.bootGenerator after packs load.
+   * Main entry — called from MutuaGen.bootGenerator after packs load.
    */
   function apply(jurKey, meta) {
     meta = meta || {};
@@ -924,10 +924,10 @@
       titleEl.textContent = t(lang, 'titleCreate') + ' · ' + (meta.name || jurKey) + ' | Mutua';
     }
 
-    // Size labels if select uses static EN — refresh from CoopGen.SIZE when present
+    // Size labels if select uses static EN — refresh from MutuaGen.SIZE when present
     const sizeSel = document.getElementById('taille-prevue');
-    if (sizeSel && global.CoopGen && global.CoopGen.SIZE) {
-      const pack = global.CoopGen.SIZE[lang] || global.CoopGen.SIZE.en;
+    if (sizeSel && global.MutuaGen && global.MutuaGen.SIZE) {
+      const pack = global.MutuaGen.SIZE[lang] || global.MutuaGen.SIZE.en;
       if (pack && pack.length) {
         const cur = sizeSel.value;
         sizeSel.innerHTML = '';

@@ -1,6 +1,6 @@
 # Jurisdiction packs (G20 → world)
 
-COOP-OS generators start with **Canada** (`qc`, `on`, `mb`, `bc`) baked into `coop-generator.js`.
+Mutua generators start with **Canada** (`qc`, `on`, `mb`, `bc`) baked into `mutua-generator.js`.
 
 Bots and future PRs can ship **optional packs** here without rewriting the UI:
 

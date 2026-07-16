@@ -1,5 +1,5 @@
 /**
- * COOP-OS — interface language control
+ * Mutua — interface language control
  *
  * Machine-translates visible page chrome for readers worldwide.
  * Not a certified legal translation of statutes or handbooks.
@@ -12,13 +12,13 @@
  * peoples (Americas, Oceania, Arctic, Africa, Asia…). UI translation quality
  * varies by engine coverage — never a substitute for local legal language.
  *
- * This file is COOP-OS-only. Do not paste logic from unrelated repositories.
+ * This file is Mutua-only. Do not paste logic from unrelated repositories.
  */
 (function () {
   'use strict';
 
-  const STORAGE_KEY = 'coop-os-i18n-mode';
-  const CACHE_KEY = 'coop-os-i18n-cache-v3';
+  const STORAGE_KEY = 'mutua-i18n-mode';
+  const CACHE_KEY = 'mutua-i18n-cache-v3';
   const CACHE_MAX = 800;
   const DEFAULT_MODE = 'original';
   const CONCURRENCY = 5;
@@ -241,7 +241,7 @@
   function migrateLegacyPrefs() {
     try {
       if (localStorage.getItem(STORAGE_KEY) === null) {
-        const legacy = localStorage.getItem('coop-os-translate-mode');
+        const legacy = localStorage.getItem('mutua-translate-mode');
         if (legacy !== null) localStorage.setItem(STORAGE_KEY, legacy);
       }
     } catch (_) { /* private mode */ }
@@ -395,11 +395,11 @@
       }, 4200);
       return;
     }
-    if (globalThis.CoopUI && typeof CoopUI.toast === 'function') {
-      CoopUI.toast(msg, 'info', 4000);
+    if (globalThis.MutuaUI && typeof MutuaUI.toast === 'function') {
+      MutuaUI.toast(msg, 'info', 4000);
       return;
     }
-    console.info('[COOP-OS i18n]', msg);
+    console.info('[Mutua i18n]', msg);
   }
 
   function labelForMode(mode) {

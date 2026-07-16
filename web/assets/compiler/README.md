@@ -1,6 +1,6 @@
 # Governance compiler
 
-COOP-OS is a **multi-jurisdiction governance compiler**, not a document generator.
+Mutua is a **multi-jurisdiction governance compiler**, not a document generator.
 
 ```
 Universal Core (intents)
@@ -19,11 +19,11 @@ Rendering (ODT / HTML / Markdown)
 Load before the UI shell:
 
 ```html
-<script src="assets/compiler/coop-compiler.js" defer></script>
-<script src="assets/coop-generator.js" defer></script>
+<script src="assets/compiler/mutua-compiler.js" defer></script>
+<script src="assets/mutua-generator.js" defer></script>
 ```
 
-API: `window.CoopCompiler.compile(surveyData)` → `{ ir, legal, editorial, presentation, issues, hardFail }`
+API: `window.MutuaCompiler.compile(surveyData)` → `{ ir, legal, editorial, presentation, issues, hardFail }`
 
 ## Separation of duties
 
@@ -37,6 +37,6 @@ API: `window.CoopCompiler.compile(surveyData)` → `{ ir, legal, editorial, pres
 
 ## Adding a jurisdiction
 
-1. Add pack in `coop-compiler.js` (`PACKS` map).
+1. Add pack in `mutua-compiler.js` (`PACKS` map).
 2. Add `03_JURISDICTIONS/...` module + INTENT_MAP.
 3. Do **not** change Core intents without a main RFC.
