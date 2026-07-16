@@ -558,6 +558,10 @@
     return map[topic] || 'guidance';
   }
 
+  /**
+   * Build internal modular objects (not multi-file entrepreneur delivery).
+   * Assemble with MutuaMasterDocument.assembleMasterDocument().
+   */
   function buildSeparatedDocuments(model, resilience, packMeta) {
     packMeta = packMeta || {};
     var report = resilience || runResilience(model);
@@ -676,6 +680,7 @@
     defaultDocumentHierarchy: defaultDocumentHierarchy,
     recommendLayer: recommendLayer,
     buildSeparatedDocuments: buildSeparatedDocuments,
+    buildGovernanceModules: buildSeparatedDocuments,
     powerDistributionView: powerDistributionView,
   };
 })(typeof window !== 'undefined' ? window : globalThis);

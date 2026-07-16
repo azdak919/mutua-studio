@@ -13,6 +13,7 @@
   <script src="assets/mutua-generator.js" defer></script>
   <script src="assets/governance/mutua-governance-engine.js" defer></script>
   <script src="assets/governance/mutua-governance-ui.js" defer></script>
+  <script src="assets/governance/mutua-master-document.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <style>
     .chip-row { display:flex; flex-wrap:wrap; gap:0.4rem; margin:0 0 0.75rem; }
@@ -379,16 +380,19 @@
           <span class="chip chip--pro">À valider professionnellement</span>
         </div>
         <p class="journey-intro">
-          Documents <strong>séparés</strong> depuis une seule source structurée : résumé, statuts (si pack), charte,
-          règlement intérieur, politiques, manuel, matrice des pouvoirs, plan de continuité, rapport de résilience,
-          contradictions, questions ouvertes, dossier pro + provenance (hash, grade, version).
+          <strong>Livrable principal :</strong> un <em>document maître unique</em>
+          (« Dossier de constitution et de gouvernance de [coopérative] »), cohérent et professionnel.
+          Les modules internes (résumé, charte, résilience, etc.) restent structurés dans le modèle,
+          mais sont assemblés en <strong>sections et annexes d’un seul document</strong> — pas treize fichiers.
         </p>
         <div id="gov-docs-preview" class="coherence-box" style="margin-bottom:1rem"></div>
-        <div class="generator-sticky-actions">
-          <button type="button" onclick="previewDocument()" class="btn btn--secondary">Prévisualiser le manuel</button>
-          <button type="button" id="gov-export-dossier" class="btn btn--secondary">Télécharger le dossier gouvernance (JSON)</button>
-          <button type="submit" class="btn btn--primary btn--lg">Télécharger le manuel</button>
+        <div class="generator-sticky-actions" style="flex-wrap:wrap;gap:0.5rem">
+          <button type="button" id="gov-preview-master" class="btn btn--secondary">Aperçu du document maître</button>
+          <button type="button" id="gov-export-master-odt" class="btn btn--primary btn--lg">Télécharger le dossier (ODT)</button>
+          <button type="button" id="gov-export-master-html" class="btn btn--secondary">Télécharger HTML imprimable</button>
+          <button type="button" id="gov-export-json" class="btn btn--ghost">Export technique JSON</button>
         </div>
+        <p class="field-hint" style="margin-top:0.75rem">Le JSON est une sauvegarde technique du modèle, pas le livrable entrepreneur.</p>
       </div>
 
     </form>
@@ -402,7 +406,7 @@
         <div id="preview-content" class="modal__body doc-preview"></div>
         <div class="modal__foot">
           <button type="button" class="btn btn--ghost" onclick="closePreview()">Fermer</button>
-          <button type="button" class="btn btn--primary" onclick="generateCharter();closePreview()">Télécharger</button>
+          <button type="button" class="btn btn--primary" id="preview-download-btn">Télécharger ODT</button>
         </div>
       </div>
     </div>
@@ -449,33 +453,127 @@ window.addEventListener('DOMContentLoaded', function () {
       window.__mutuaGovModel = model;
     });
   }
-  var exp = document.getElementById('gov-export-dossier');
-  if (exp) {
-    exp.addEventListener('click', function () {
-      if (!window.MutuaGovernance || !window.MutuaGovernanceUI) return;
-      var model = window.__mutuaGovModel || MutuaGovernanceUI.collectGovernanceFromForm();
-      var report = window.__mutuaGovReport || MutuaGovernance.runResilience(model);
-      var packMeta = {};
-      try {
-        var jur = (new URLSearchParams(location.search)).get('jur') || 'qc';
-        var pack = (window.MutuaRuntimePacks && MutuaRuntimePacks[jur]) || {};
-        packMeta = { leafId: pack.leafId || jur, packVersion: pack.packVersion, contentHash: pack.contentHash, grade: pack.grade };
-      } catch (e) {}
-      var docs = MutuaGovernance.buildSeparatedDocuments(model, report, packMeta);
-      var blob = new Blob([JSON.stringify(docs, null, 2)], { type: 'application/json' });
-      var a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'mutua-dossier-gouvernance.json';
-      document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      var prev = document.getElementById('gov-docs-preview');
-      if (prev) {
-        prev.innerHTML = '<p>Dossier généré (' + Object.keys(docs).length + ' sections). Provenance : ' +
-          (docs.provenance.leafId || '') + ' · ' + (docs.provenance.grade || '') + ' · ' +
-          String(docs.provenance.packHash || '').slice(0, 18) + '…</p><ul>' +
-          Object.keys(docs).map(function (k) { return '<li>' + k + '</li>'; }).join('') + '</ul>';
+  var pdb = document.getElementById('preview-download-btn');
+  if (pdb) {
+    pdb.addEventListener('click', async function () {
+      var master = window.__mutuaMasterDoc || (typeof buildMasterNow === 'function' ? buildMasterNow() : null);
+      if (master && window.MutuaMasterDocument && window.JSZip) {
+        try { await MutuaMasterDocument.downloadMasterOdt(master, window.JSZip); } catch (e) { alert(e.message); }
+      } else if (typeof generateCharter === 'function') {
+        generateCharter();
+      }
+      if (typeof closePreview === 'function') closePreview();
+    });
+  }
+  function buildMasterNow() {
+    if (!window.MutuaGovernance || !window.MutuaGovernanceUI || !window.MutuaMasterDocument) {
+      alert('Moteur de document maître non chargé.');
+      return null;
+    }
+    var model = window.__mutuaGovModel || MutuaGovernanceUI.collectGovernanceFromForm();
+    var report = window.__mutuaGovReport || MutuaGovernance.runResilience(model);
+    window.__mutuaGovModel = model;
+    window.__mutuaGovReport = report;
+    var packMeta = {};
+    try {
+      var jur = (new URLSearchParams(location.search)).get('jur') || 'qc';
+      var pack = (window.MutuaRuntimePacks && MutuaRuntimePacks[jur]) || {};
+      packMeta = {
+        leafId: pack.leafId || jur,
+        packVersion: pack.packVersion || pack.leafVersion || '',
+        leafVersion: pack.leafVersion || '',
+        contentHash: pack.contentHash || '',
+        grade: pack.grade || '',
+        specVersion: pack.specVersion || '1.0.0',
+        sourceCommit: pack.sourceCommit || '',
+        lastVerified: pack.lastVerified || '',
+        generatedAt: new Date().toISOString(),
+        pageFormat: (pack.pageFormat || pack.langDefault === 'fr') ? (pack.pageFormat || 'letter') : 'letter',
+        masterDocumentTitleTemplate: pack.masterDocumentTitleTemplate,
+      };
+    } catch (e) {}
+    var modules = MutuaGovernance.buildSeparatedDocuments(model, report, packMeta);
+    var lang = (document.documentElement.lang || 'fr').indexOf('fr') === 0 ? 'fr' : 'en';
+    var master = MutuaMasterDocument.assembleMasterDocument(modules, {
+      lang: lang,
+      packMeta: packMeta,
+      model: model,
+      documentStatus: lang === 'fr' ? 'brouillon' : 'draft',
+      documentVersion: '0.1.0-draft',
+      pageFormat: packMeta.pageFormat || 'letter',
+    });
+    window.__mutuaMasterDoc = master;
+    var prev = document.getElementById('gov-docs-preview');
+    if (prev) {
+      prev.innerHTML = '<p><strong>' + (master.title || '') + '</strong></p>' +
+        '<p class="text-sm text-muted">Document maître unique · ' + (master.blocks || []).length +
+        ' blocs · statut ' + (master.documentStatus || '') +
+        ' · leaf ' + (master.meta && master.meta.leafId || '') +
+        ' · grade ' + (master.meta && master.meta.grade || '') + '</p>' +
+        '<p class="text-sm">Modules internes assemblés en sections (non livrés comme fichiers séparés).</p>';
+    }
+    return master;
+  }
+  var prevBtn = document.getElementById('gov-preview-master');
+  if (prevBtn) {
+    prevBtn.addEventListener('click', function () {
+      var master = buildMasterNow();
+      if (!master) return;
+      var html = MutuaMasterDocument.masterDocumentToHtml(master);
+      var w = window.open('', '_blank');
+      if (w) { w.document.write(html); w.document.close(); }
+      else {
+        var modal = document.getElementById('preview-modal');
+        var body = document.getElementById('preview-content');
+        if (modal && body) {
+          body.innerHTML = html;
+          modal.classList.remove('hidden');
+          modal.hidden = false;
+        }
       }
     });
   }
+  var odtBtn = document.getElementById('gov-export-master-odt');
+  if (odtBtn) {
+    odtBtn.addEventListener('click', async function () {
+      var master = buildMasterNow();
+      if (!master) return;
+      try {
+        await MutuaMasterDocument.downloadMasterOdt(master, window.JSZip);
+        if (window.MutuaUI) MutuaUI.toast('Document maître ODT téléchargé.', 'success');
+      } catch (err) {
+        alert('Export ODT : ' + err.message);
+      }
+    });
+  }
+  var htmlBtn = document.getElementById('gov-export-master-html');
+  if (htmlBtn) {
+    htmlBtn.addEventListener('click', function () {
+      var master = buildMasterNow();
+      if (!master) return;
+      MutuaMasterDocument.downloadMasterHtml(master);
+      if (window.MutuaUI) MutuaUI.toast('HTML imprimable téléchargé.', 'success');
+    });
+  }
+  var jsonBtn = document.getElementById('gov-export-json');
+  if (jsonBtn) {
+    jsonBtn.addEventListener('click', function () {
+      var master = buildMasterNow();
+      if (!master) return;
+      var payload = {
+        kind: 'mutua-master-project',
+        note: 'Technical structured model — not the primary entrepreneur deliverable. Use ODT/HTML master document.',
+        master: { title: master.title, meta: master.meta },
+        modules: master.modules,
+      };
+      var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'mutua-projet-technique.json';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    });
+  }
+
   var s11 = document.getElementById('s11');
   if (s11) {
     var obs = new MutationObserver(function () {
