@@ -1,4 +1,7 @@
 /**
+ * SPDX-License-Identifier: AGPL-3.0-only
+ */
+/**
  * Mutua UI helpers — theme, toasts, multi-step wizard
  */
 (function () {
