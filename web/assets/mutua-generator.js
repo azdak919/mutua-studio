@@ -1,8 +1,8 @@
 /**
- * COOP-OS — UI shell + survey collection for the governance compiler.
+ * Mutua — UI shell + survey collection for the governance compiler.
  *
  * Document generation is NOT done here. Pipeline:
- *   Survey → CoopCompiler (IR → jurisdiction → editorial → presentation → render)
+ *   Survey → MutuaCompiler (IR → jurisdiction → editorial → presentation → render)
  *
  * This file: JUR meta, geo, form collect, wizard boot, download facade.
  */
@@ -101,7 +101,7 @@
     },
   };
 
-  /** Merge one runtime pack into JUR + CoopCompiler runtime map */
+  /** Merge one runtime pack into JUR + MutuaCompiler runtime map */
   function mergeRuntimePack(key, pack) {
     if (!key || !pack) return;
     const lawName = (pack.law && pack.law.name) || pack.law || '';
@@ -132,7 +132,7 @@
       hierarchy: pack.hierarchy || 'local_law_first_then_core',
       examples: pack.examples || null,
     });
-    if (!global.CoopRuntimePacks) global.CoopRuntimePacks = {};
+    if (!global.MutuaRuntimePacks) global.MutuaRuntimePacks = {};
     const cpack = Object.assign({}, pack, {
       key: key,
       types: types,
@@ -142,7 +142,7 @@
         source_url: (pack.law && pack.law.source_url) || pack.source_url || '',
       },
     });
-    global.CoopRuntimePacks[key] = cpack;
+    global.MutuaRuntimePacks[key] = cpack;
   }
 
   function getJurMeta(jurKey) {
@@ -216,7 +216,7 @@
   async function loadAllRuntimePacks() {
     try {
       const base = (function () {
-        const s = document.querySelector('script[src*="coop-generator.js"]');
+        const s = document.querySelector('script[src*="mutua-generator.js"]');
         if (s && s.src) return s.src.replace(/[^/]+$/, '');
         return 'assets/';
       })();
@@ -284,7 +284,7 @@
   const NOMINATIM = {
     search: 'https://nominatim.openstreetmap.org/search',
     reverse: 'https://nominatim.openstreetmap.org/reverse',
-    headers: { 'Accept': 'application/json', 'User-Agent': 'COOP-OS-Generator/2.1 (open cooperative handbook; contact: github.com/azdak919/coop-os-draft)' },
+    headers: { 'Accept': 'application/json', 'User-Agent': 'Mutua-Generator/2.1 (open cooperative handbook; contact: github.com/azdak919/mutua)' },
   };
 
   function normKey(s) {
@@ -634,14 +634,14 @@
   }
 
   /**
-   * Compile survey → presentation IR via CoopCompiler when available.
+   * Compile survey → presentation IR via MutuaCompiler when available.
    * Returns { lang, title, blocks } for renderers.
    */
   function buildBible(data) {
-    if (global.CoopCompiler && typeof global.CoopCompiler.compile === 'function') {
-      const result = global.CoopCompiler.compile(data);
+    if (global.MutuaCompiler && typeof global.MutuaCompiler.compile === 'function') {
+      const result = global.MutuaCompiler.compile(data);
       if (result.issues && result.issues.length) {
-        console.warn('[CoopCompiler] issues:', result.issues);
+        console.warn('[MutuaCompiler] issues:', result.issues);
       }
       if (result.hardFail) {
         const msgs = result.issues.filter(function (i) { return i.level === 'error'; })
@@ -683,7 +683,7 @@
     const B = (type, payload) => pushBlock(blocks, type, payload);
 
     B('docHeader', {
-      series: 'COOP-OS  ·  DOCUMENT DE GOUVERNANCE  ·  MANUEL DE COOPÉRATIVE',
+      series: 'Mutua  ·  DOCUMENT DE GOUVERNANCE  ·  MANUEL DE COOPÉRATIVE',
       title: nom,
       subtitle: 'Manuel de terrain — but, règles, garde-fous',
       meta: [
@@ -705,7 +705,7 @@
         '6.0  Hiérarchie des règles (top-down)',
       ],
     });
-    B('note', { text: 'Ce document n’est pas un avis juridique. Faites-le valider avant tout dépôt officiel. Structure identique dans toutes les juridictions COOP-OS — seul le droit local change l’expression.' });
+    B('note', { text: 'Ce document n’est pas un avis juridique. Faites-le valider avant tout dépôt officiel. Structure identique dans toutes les juridictions Mutua — seul le droit local change l’expression.' });
 
     B('h1', { n: '1.0', title: 'Fiche d’identité' });
     B('kv', { rows: [
@@ -722,7 +722,7 @@
     ]});
     B('p', { text: 'Les secteurs SCIAN (Statistique Canada) et les régions administratives servent à situer le projet de façon comparable d’une juridiction à l’autre.' });
 
-    B('h2', { n: '1.1', title: 'Principes fondateurs (noyau COOP-OS — universels)' });
+    B('h2', { n: '1.1', title: 'Principes fondateurs (noyà Mutua — universels)' });
     B('p', { text: 'Ces principes viennent du noyau du projet (00_CORE). Ils s’appliquent partout ; chaque juridiction les exprime selon sa loi, sans les contredire. Modifier une province n’autorise pas à inventer des règles paradoxales ailleurs : la loi locale prime toujours ; l’intention du noyau reste la même.' });
     B('ul', { items: [
       'Mission unique — la coop existe pour un but clair ; le reste est bruit.',
@@ -832,17 +832,17 @@
     ]});
     B('p', { text: 'Si la boucle tient, le projet tient.' });
 
-    B('h1', { n: '6.0', title: 'Hiérarchie des règles (top-down COOP-OS)' });
+    B('h1', { n: '6.0', title: 'Hiérarchie des règles (top-down Mutua)' });
     B('p', { text: 'Ordre de priorité — du plus fort au plus souple. Rien en bas ne peut contredire ce qui est au-dessus.' });
     B('kv', { rows: [
       ['1 — Loi locale', data.meta.law + ' (toujours en premier)'],
-      ['2 — Noyau COOP-OS', 'Mission, preuves, neutralité, délibération, réserves (universel)'],
+      ['2 — Noyau Mutua', 'Mission, preuves, neutralité, délibération, réserves (universel)'],
       ['3 — Statuts', 'Adaptation locale de ce manuel'],
       ['4 — Règlement interne', 'Détail de fonctionnement'],
       ['5 — Pratique', 'Mode d’emploi et usages quotidiens'],
     ]});
-    B('p', { text: 'Le travail fait dans une juridiction (ex. Québec) se reproduit ailleurs en adaptant l’expression locale, jamais en contredisant la loi du lieu ni l’intention du noyau. Les bots COOP-OS surveillent cette cohérence et proposent des améliorations locales sans réécrire silencieusement le Core.' });
-    B('docFooter', { lines: ['FIN DU MANUEL', 'COOP-OS — aide au démarrage · structure top-down', 'Validation recommandée avant dépôt'] });
+    B('p', { text: 'Le travail fait dans une juridiction (ex. Québec) se reproduit ailleurs en adaptant l’expression locale, jamais en contredisant la loi du lieu ni l’intention du noyau. Les bots Mutua surveillent cette cohérence et proposent des améliorations locales sans réécrire silencieusement le Core.' });
+    B('docFooter', { lines: ['FIN DU MANUEL', 'Mutua — aide au démarrage · structure top-down', 'Validation recommandée avant dépôt'] });
 
     return { lang: 'fr', title: nom, blocks: blocks };
   }
@@ -866,7 +866,7 @@
     const blocks = [];
     const B = (type, payload) => pushBlock(blocks, type, payload);
     B('docHeader', {
-      series: 'COOP-OS  ·  GOVERNANCE DOCUMENT  ·  CO-OPERATIVE HANDBOOK',
+      series: 'Mutua  ·  GOVERNANCE DOCUMENT  ·  CO-OPERATIVE HANDBOOK',
       title: nom,
       subtitle: 'Field manual — purpose, rules, safeguards',
       meta: [
@@ -878,7 +878,7 @@
       ],
     });
     B('toc', { title: 'Contents', items: ['1.0  Snapshot', '2.0  Purpose (mission)', '3.0  Articles', '4.0  Field manual', '5.0  In short', '6.0  Rule hierarchy (top-down)'] });
-    B('note', { text: 'This document is not legal advice. Have it reviewed before any official filing. Same structure in every COOP-OS jurisdiction — only local law changes the expression.' });
+    B('note', { text: 'This document is not legal advice. Have it reviewed before any official filing. Same structure in every Mutua jurisdiction — only local law changes the expression.' });
     B('h1', { n: '1.0', title: 'Snapshot' });
     B('kv', { rows: [
       ['Name', nom], ['Type', tLab + ' co-operative'],
@@ -889,7 +889,7 @@
       ['Expected size', sizeLabel(data.taillePrevue, 'en')],
       ['Language', data.langue], ['Fiscal year end', data.exerciceFin],
     ]});
-    B('h2', { n: '1.1', title: 'Core principles (universal COOP-OS kernel)' });
+    B('h2', { n: '1.1', title: 'Core principles (universal Mutua kernel)' });
     B('p', { text: 'These principles come from the project core (00_CORE). They apply everywhere; each jurisdiction expresses them under local law without contradicting them. Changing one province does not authorize paradoxical rules elsewhere: local law always wins; Core intent stays the same.' });
     B('ul', { items: [
       'Single mission — the co-op exists for a clear purpose.',
@@ -959,17 +959,17 @@
       'Outside mission = outside mandate.',
       'Have this reviewed before filing.',
     ]});
-    B('h1', { n: '6.0', title: 'Rule hierarchy (COOP-OS top-down)' });
+    B('h1', { n: '6.0', title: 'Rule hierarchy (Mutua top-down)' });
     B('p', { text: 'Priority order — strongest first. Nothing below may contradict what is above.' });
     B('kv', { rows: [
       ['1 — Local statute', data.meta.law + ' (always first)'],
-      ['2 — COOP-OS Core', 'Mission, evidence, neutrality, deliberation, reserves (universal)'],
+      ['2 — Mutua Core', 'Mission, evidence, neutrality, deliberation, reserves (universal)'],
       ['3 — These articles', 'Local adaptation of this handbook'],
       ['4 — Bylaws', 'Operational detail'],
       ['5 — Practice', 'Field manual and day-to-day use'],
     ]});
-    B('p', { text: 'Work done in one jurisdiction (e.g. Québec) reproduces elsewhere by adapting local expression — never by contradicting local law or Core intent. COOP-OS bots watch this coherence and propose local improvements without silently rewriting Core.' });
-    B('docFooter', { lines: ['END OF HANDBOOK', 'COOP-OS — start-up aid · top-down structure', 'Review recommended before filing'] });
+    B('p', { text: 'Work done in one jurisdiction (e.g. Québec) reproduces elsewhere by adapting local expression — never by contradicting local law or Core intent. Mutua bots watch this coherence and propose local improvements without silently rewriting Core.' });
+    B('docFooter', { lines: ['END OF HANDBOOK', 'Mutua — start-up aid · top-down structure', 'Review recommended before filing'] });
     return { lang: 'en', title: nom, blocks: blocks };
   }
 
@@ -1094,8 +1094,8 @@
 
   function mdPreviewHtml(docOrText) {
     if (docOrText && docOrText.blocks) {
-      if (global.CoopCompiler && global.CoopCompiler.render && global.CoopCompiler.render.html) {
-        return global.CoopCompiler.render.html(docOrText);
+      if (global.MutuaCompiler && global.MutuaCompiler.render && global.MutuaCompiler.render.html) {
+        return global.MutuaCompiler.render.html(docOrText);
       }
       return blocksToPreviewHtml(docOrText);
     }
@@ -1103,8 +1103,8 @@
   }
 
   async function generateOdt(data, doc) {
-    if (global.CoopCompiler && global.CoopCompiler.render && global.CoopCompiler.render.odt) {
-      return global.CoopCompiler.render.odt(data, doc);
+    if (global.MutuaCompiler && global.MutuaCompiler.render && global.MutuaCompiler.render.odt) {
+      return global.MutuaCompiler.render.odt(data, doc);
     }
     if (!global.JSZip) throw new Error('JSZip missing');
     const zip = new global.JSZip();
@@ -1119,7 +1119,7 @@
     zip.file('meta.xml', '<?xml version="1.0" encoding="UTF-8"?>\n'
       + '<office:document-meta xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:meta="urn:oasis:names:tc:opendocument:xmlns:meta:1.0" office:version="1.2">\n'
       + '  <office:meta>\n'
-      + '    <meta:generator>COOP-OS Handbook</meta:generator>\n'
+      + '    <meta:generator>Mutua Handbook</meta:generator>\n'
       + '    <meta:title>' + escapeXml(doc.title || data.coopName) + '</meta:title>\n'
       + '    <meta:creation-date>' + new Date().toISOString() + '</meta:creation-date>\n'
       + '    <meta:keyword>cooperative handbook</meta:keyword>\n'
@@ -1225,7 +1225,7 @@
       + '  <office:master-styles>\n'
       + '    <style:master-page style:name="Standard" style:page-layout-name="Mpm1">\n'
       + '      <style:footer>\n'
-      + '        <text:p text:style-name="FooterLine">COOP-OS  ·  MANUEL DE COOPÉRATIVE</text:p>\n'
+      + '        <text:p text:style-name="FooterLine">Mutua  ·  MANUEL DE COOPÉRATIVE</text:p>\n'
       + '      </style:footer>\n'
       + '    </style:master-page>\n'
       + '  </office:master-styles>\n'
@@ -1260,7 +1260,7 @@
   function recordInsight(data) {
     if (!data.analyticsOptIn) return;
     try {
-      const key = 'coop-os-insights-v1';
+      const key = 'mutua-insights-v1';
       const prev = JSON.parse(localStorage.getItem(key) || '{"events":[]}');
       prev.events = prev.events || [];
       prev.events.push({
@@ -1440,8 +1440,8 @@
           const region = resolveRegionFromResult(r, jurKey);
           if (region) setRegionField(region);
           hideList();
-          if (window.CoopUI && region) {
-            CoopUI.toast(
+          if (window.MutuaUI && region) {
+            MutuaUI.toast(
               getJurMeta(jurKey).langDefault === 'fr'
                 ? 'Ville et région mises à jour (OpenStreetMap).'
                 : 'City and region updated (OpenStreetMap).',
@@ -1570,7 +1570,7 @@
     }
     document.body.classList.add('has-jur-identity');
 
-    if (global.CoopUI && CoopUI.initWizard) CoopUI.initWizard();
+    if (global.MutuaUI && MutuaUI.initWizard) MutuaUI.initWizard();
     else {
       document.querySelectorAll('.wizard-step').forEach((el, i) => {
         el.classList.toggle('is-active-step', i === 0);
@@ -1613,11 +1613,11 @@
             : uiLang === 'de'
               ? 'Fertig. Das Handbuch liegt im Download-Ordner.'
               : 'Done. The handbook is in your Downloads folder.';
-        if (global.CoopUI) CoopUI.toast(msg, 'success', 7000);
+        if (global.MutuaUI) MutuaUI.toast(msg, 'success', 7000);
         else alert(msg);
       } catch (err) {
         const msg = (uiLang === 'fr' ? 'Erreur : ' : uiLang === 'es' ? 'Error: ' : 'Could not create file: ') + err.message;
-        if (global.CoopUI) CoopUI.toast(msg, 'error');
+        if (global.MutuaUI) MutuaUI.toast(msg, 'error');
         else alert(msg);
       }
     };
@@ -1635,11 +1635,11 @@
       try {
         const placed = await applyPlaceFromQuery(q + ', ' + meta.province, jurKey);
         if (!placed) {
-          if (global.CoopUI) CoopUI.toast(uiLang === 'fr' ? 'Ville non trouvée — corrigez à la main.' : uiLang === 'es' ? 'Ciudad no encontrada.' : 'City not found — edit manually.', 'warning');
+          if (global.MutuaUI) MutuaUI.toast(uiLang === 'fr' ? 'Ville non trouvée — corrigez à la main.' : uiLang === 'es' ? 'Ciudad no encontrada.' : 'City not found — edit manually.', 'warning');
           return;
         }
-        if (global.CoopUI) {
-          CoopUI.toast(
+        if (global.MutuaUI) {
+          MutuaUI.toast(
             placed.region
               ? (uiLang === 'fr' ? 'Ville et région mises à jour (OpenStreetMap).' : uiLang === 'es' ? 'Ciudad y región actualizadas.' : 'City and region updated (OpenStreetMap).')
               : (uiLang === 'fr' ? 'Ville mise à jour.' : 'City updated.'),
@@ -1648,7 +1648,7 @@
           );
         }
       } catch (_) {
-        if (global.CoopUI) CoopUI.toast(uiLang === 'fr' ? 'Recherche indisponible.' : 'Lookup unavailable.', 'warning');
+        if (global.MutuaUI) MutuaUI.toast(uiLang === 'fr' ? 'Recherche indisponible.' : 'Lookup unavailable.', 'warning');
       }
     };
 
@@ -1679,7 +1679,7 @@
     }
   }
 
-  global.CoopGen = {
+  global.MutuaGen = {
     JUR,
     SCIAN,
     REGIONS_QC,

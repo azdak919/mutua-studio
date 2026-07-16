@@ -2013,7 +2013,7 @@ table.data tbody tr:hover td { background: var(--accent-softer); }
 input[type="checkbox"] { accent-color: var(--accent); }
 
 /* Generator body override when design system loads */
-body.coop-os-app {
+body.mutua-app {
   background: var(--bg);
   color: var(--ink);
 }
@@ -2449,7 +2449,7 @@ body.has-jur-identity.wizard-mode .wizard-toolbar {
 }
 .jur-status-banner[hidden] { display: none !important; }
 
-/* ── Page translation control (COOP-OS i18n) ── */
+/* ── Page translation control (Mutua i18n) ── */
 .translate-control {
   position: relative;
   flex-shrink: 0;

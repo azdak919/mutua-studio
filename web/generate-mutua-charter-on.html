@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Manitoba · Créer une coopérative | Mutua</title>
-  <link rel="stylesheet" href="assets/coop-os-ui.css">
-  <script src="assets/coop-os-ui.js" defer></script>
+  <title>Ontario · Créer une coopérative | Mutua</title>
+  <link rel="stylesheet" href="assets/mutua-ui.css">
+  <script src="assets/mutua-ui.js" defer></script>
   <script src="assets/translate.js" defer></script>
-  <script src="assets/compiler/coop-compiler.js" defer></script>
-  <script src="assets/coop-generator.js" defer></script>
+  <script src="assets/compiler/mutua-compiler.js" defer></script>
+  <script src="assets/mutua-generator.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 </head>
-<body class="coop-os-app wizard-mode">
+<body class="mutua-app wizard-mode">
 <div class="app-shell">
   <header class="topnav" role="banner">
     <a class="topnav__brand notranslate" translate="no" href="../index.html">
       <div class="brand-mark" aria-hidden="true">M</div>
       <div class="brand-text">
         <strong class="notranslate" translate="no">Mutua</strong>
-        <span class="notranslate" translate="no">CA-MB</span>
+        <span class="notranslate" translate="no">CA-ON</span>
       </div>
     </a>
     <div class="topnav__actions">
@@ -64,7 +64,7 @@
           </div>
           <div>
             <label class="field-label">Co-op name *</label>
-            <input type="text" id="coop-name" required class="form-input input" placeholder="e.g. Prairie Food Co-op">
+            <input type="text" id="coop-name" required class="form-input input" placeholder="e.g. Lakeside Worker Co-op">
           </div>
           <div>
             <label class="field-label">Registered office (city) *</label>
@@ -74,8 +74,8 @@
           
                     <div>
                         <label class="field-label">Region *</label>
-                        <input type="text" id="region-admin" class="form-input input" placeholder="e.g. Winnipeg Metro" list="region-hints">
-                        <datalist id="region-hints"><option value="Winnipeg Metro"><option value="Southern Manitoba"><option value="Interlake"><option value="Parkland"><option value="Northern Manitoba"></datalist>
+                        <input type="text" id="region-admin" class="form-input input" placeholder="e.g. Northern Ontario" list="region-hints">
+                        <datalist id="region-hints"><option value="Northern Ontario"><option value="Eastern Ontario"><option value="Southwestern Ontario"><option value="Central Ontario"><option value="Greater Toronto Area"><option value="Ottawa"></datalist>
                     </div>
           <div style="grid-column:1/-1">
             <label class="field-label">What kind of work? *</label>
@@ -238,7 +238,7 @@
 </div>
 <script>
 window.addEventListener('DOMContentLoaded', function () {
-  if (window.CoopGen) CoopGen.bootGenerator('mb');
+  if (window.MutuaGen) MutuaGen.bootGenerator('on');
 });
 </script>
 </body>

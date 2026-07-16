@@ -1,8 +1,8 @@
 /**
- * COOP-OS UI helpers — theme, toasts, multi-step wizard
+ * Mutua UI helpers — theme, toasts, multi-step wizard
  */
 (function () {
-  const THEME_KEY = 'coop-os-theme';
+  const THEME_KEY = 'mutua-theme';
 
   function systemPrefersDark() {
     return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -211,7 +211,7 @@
     return api;
   }
 
-  window.CoopUI = {
+  window.MutuaUI = {
     applyTheme,
     initTheme,
     toast,

@@ -1,5 +1,5 @@
 /**
- * COOP-OS Governance Compiler
+ * Mutua Governance Compiler
  * Pipeline: Survey → IR → Jurisdiction → Editorial → Presentation → Render
  *
  * Separation of duties (hard):
@@ -281,7 +281,7 @@
     // Built-in deep packs (QC floors etc.)
     if (PACKS[k]) return PACKS[k];
     // Auto-generated G20 / world packs
-    var runtime = global.CoopRuntimePacks;
+    var runtime = global.MutuaRuntimePacks;
     if (runtime && runtime[k]) return runtime[k];
     if (runtime && runtime.packs && runtime.packs[k]) return runtime.packs[k];
     // Last resort generic English draft pack
@@ -758,10 +758,10 @@
   // ─── Editorial engine ─────────────────────────────────────────────────
   var BANNED = [
     /00_CORE/gi,
-    /COOP-OS Core/gi,
-    /noyau (universel|COOP-OS)/gi,
-    /top-down COOP-OS/gi,
-    /\bbots?\b.*COOP-OS/gi,
+    /Mutua Core/gi,
+    /noyau (universel|Mutua)/gi,
+    /top-down Mutua/gi,
+    /\bbots?\b.*Mutua/gi,
     /intent propagation/gi,
     /as an AI/gi,
     /en tant qu[’']IA/gi,
@@ -1321,7 +1321,7 @@
       '<?xml version="1.0" encoding="UTF-8"?>\n'
       + '<office:document-meta xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:meta="urn:oasis:names:tc:opendocument:xmlns:meta:1.0" office:version="1.2">\n'
       + '  <office:meta>\n'
-      + '    <meta:generator>COOP-OS Governance Compiler</meta:generator>\n'
+      + '    <meta:generator>Mutua Governance Compiler</meta:generator>\n'
       + '    <meta:title>' + escXml(doc.title || (data && data.coopName) || '') + '</meta:title>\n'
       + '    <meta:creation-date>' + new Date().toISOString() + '</meta:creation-date>\n'
       + '    <meta:keyword>cooperative governance handbook</meta:keyword>\n'
@@ -1388,7 +1388,7 @@
     };
   }
 
-  global.CoopCompiler = {
+  global.MutuaCompiler = {
     version: '1.0.0',
     CORE_INTENTS: CORE_INTENTS,
     PACKS: PACKS,
