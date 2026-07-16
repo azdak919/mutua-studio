@@ -29,3 +29,11 @@ python3 -m http.server 8080
 ## Ecosystem
 
 https://github.com/azdak919/mutua · https://azdak919.github.io/mutua/
+
+## License and reuse
+
+- **Status file:** [`LICENSE.md`](./LICENSE.md) (no silent relicense)
+- **Historical COSL-1.0 text:** [`LICENSE-COSL-1.0.md`](./LICENSE-COSL-1.0.md)
+- **Matrix (hub):** https://github.com/azdak919/mutua/blob/main/LICENSING.md
+
+Studio is product software historically developed under the Mutua monorepo’s COSL-1.0 Draft instrument. Whether it remains solely under COSL or receives a separate software license is a **human decision** — not taken in this repository alone.
