@@ -2462,6 +2462,20 @@ body.has-jur-identity.wizard-mode .wizard-toolbar {
   font-weight: 650;
 }
 .wizard-feedback[hidden] { display: none !important; }
+
+@media (max-width: 719px) {
+  .wizard-mode .app-main {
+    padding-bottom: var(--s-5);
+  }
+  .wizard-mode .wizard-nav {
+    position: sticky;
+    left: auto;
+    right: auto;
+    bottom: 0;
+    transform: none;
+    width: 100%;
+  }
+}
 .wizard-mode .field-label { font-size: var(--text-sm); margin-bottom: 4px; display: block; }
 .wizard-mode .form-grid { gap: var(--s-4); }
 .wizard-mode .form-grid--2 { grid-template-columns: 1fr; }
