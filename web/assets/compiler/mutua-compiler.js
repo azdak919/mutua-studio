@@ -1,4 +1,7 @@
 /**
+ * SPDX-License-Identifier: AGPL-3.0-only
+ */
+/**
  * Mutua Governance Compiler
  * Pipeline: Survey → IR → Jurisdiction → Editorial → Presentation → Render
  *
@@ -67,6 +70,13 @@
         lang: lang,
         jurisdictionHint: (data.meta && data.meta.id) || data.jurKey || 'UNKNOWN',
         notLegalAdvice: true,
+        packProvenance: data.packProvenance || null,
+        leafId: (data.packProvenance && data.packProvenance.leafId) || data.jurKey || '',
+        packHash: (data.packProvenance && data.packProvenance.contentHash) || '',
+        grade: (data.packProvenance && data.packProvenance.grade) || '',
+        leafVersion: (data.packProvenance && data.packProvenance.leafVersion) || '',
+        specVersion: (data.packProvenance && data.packProvenance.specVersion) || '1.0.0',
+        lastVerified: (data.packProvenance && data.packProvenance.lastVerified) || '',
       },
       identity: {
         legalName: data.coopName,
@@ -1180,6 +1190,26 @@
       + '</office:document-styles>';
   }
 
+
+  function odtProvenanceUserMeta(data) {
+    var p = (data && data.packProvenance) || (data && data.meta && data.meta.packProvenance) || {};
+    function esc(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function u(k, v) {
+      if (!v) return '';
+      return '    <meta:user-defined meta:name="' + k + '">' + esc(v) + '</meta:user-defined>\n';
+    }
+    return u('mutua:leafId', p.leafId || (data && data.jurKey))
+      + u('mutua:leafVersion', p.leafVersion)
+      + u('mutua:specVersion', p.specVersion || '1.0.0')
+      + u('mutua:packHash', p.contentHash)
+      + u('mutua:grade', p.grade)
+      + u('mutua:lastVerified', p.lastVerified)
+      + u('mutua:generatedAt', p.generatedAt || new Date().toISOString());
+  }
+
   async function renderOdt(data, doc) {
     if (!global.JSZip) throw new Error('JSZip missing');
     var zip = new global.JSZip();
@@ -1200,6 +1230,7 @@
       + '    <meta:title>' + escXml(doc.title || (data && data.coopName) || '') + '</meta:title>\n'
       + '    <meta:creation-date>' + new Date().toISOString() + '</meta:creation-date>\n'
       + '    <meta:keyword>cooperative governance handbook</meta:keyword>\n'
+      + odtProvenanceUserMeta(data)
       + '  </office:meta>\n'
       + '</office:document-meta>');
     var footer = doc.lang === 'fr' ? 'MANUEL DE GOUVERNANCE COOPÉRATIVE' : 'CO-OPERATIVE GOVERNANCE HANDBOOK';
