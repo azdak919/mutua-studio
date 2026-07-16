@@ -1,31 +1,31 @@
-# Conception de gouvernance et revue de résilience
+# Conception de gouvernance et document maître
 
 Mutua Studio aide à **concevoir**, **tester** et **documenter** une gouvernance coopérative.
 
+## Livrable principal
+
+Un **document maître unique**, par exemple :
+
+> Dossier de constitution et de gouvernance de [Nom de la coopérative]
+
+Export principal : **ODT** et **HTML imprimable**.  
+Le JSON structuré est un export **technique** (sauvegarde de projet), pas le livrable entrepreneur.
+
+## Modularité interne, sortie unique
+
+Les objets `designSummary`, `charter`, `resilienceReport`, etc. restent dans le modèle structuré.  
+Ils sont **assemblés en sections et annexes** d’un seul document (`MutuaMasterDocument.assembleMasterDocument`).
+
 ## Trois phases
 
-1. Concevoir l’organisation (lieu, projet, type, mission, membres, organes, économie, continuité, politiques)
-2. Tester la résilience (20 scénarios structurels)
-3. Produire un dossier cohérent (documents séparés, une seule source)
+1. Concevoir l’organisation  
+2. Tester la résilience (20 scénarios)  
+3. Produire le **document maître** cohérent  
 
-## Vocabulaire
+## Types de contenu
 
-- Identifiant canonique stable (`board.chair`)
-- Libellé juridique local (filings)
-- Libellé organisationnel (usage interne)
-
-## Hiérarchie documentaire
-
-Loi → statuts → charte → règlements → politiques → résolutions → procédures → manuel.
-
-Les modules de politiques optionnelles ne capturent pas la mission et ne vont pas dans le Core.
-
-## Résilience
-
-Le moteur est déterministe. Statuts : COVERED, PARTIALLY_COVERED, CONTRADICTORY, NOT_COVERED, UNKNOWN.
-
-Ce n’est **pas** un avis juridique. Le pack local et une validation professionnelle restent nécessaires.
+Dans le document : obligation légale locale · garde-fou Mutua · choix organisation · recommandation · question ouverte · validation professionnelle (encadrés sobres, lisibles en niveaux de gris).
 
 ## Fixtures
 
-Voir `fixtures/governance/` — scénarios synthétiques (aucune référence à une charte institutionnelle réelle).
+`fixtures/governance/` — synthétiques uniquement.
