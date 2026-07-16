@@ -1,17 +1,19 @@
 {
   "schema_version": "1",
   "github_owner": "azdak919",
-  "generated_at": "2026-07-16T02:38:27Z",
+  "generated_at": "2026-07-16T02:58:32Z",
   "notes": [
     "Registry is a catalogue only — not a source of legal rules.",
     "Legal truth lives in mutua-jurisdictions leaves.",
     "Packs are derived projections built by mutua-ops.",
-    "Every non-SX entry is usable in Studio; grade is depth, not access.",
+    "Every non-SX entry is discoverable in Atlas.",
+    "Studio opens only packs whose runtime readiness is ready.",
+    "Grade describes legal depth/review and is independent of runtime readiness.",
     "Global coverage — no regional-club filter."
   ],
   "counts": {
-    "total": 38,
-    "S0": 34,
+    "total": 46,
+    "S0": 42,
     "S1": 0,
     "S2": 4,
     "S3": 0,
@@ -30,8 +32,8 @@
         "en"
       ],
       "ui_languages": [
-        "fr",
-        "en"
+        "en",
+        "fr"
       ],
       "status": "scaffold",
       "grade": "S0",
@@ -50,8 +52,15 @@
       },
       "pack": {
         "path": "packs/ab/ab@0.1.0.json",
-        "content_hash": "sha256:4cfa242369c94287adc5a6d3cda1211bd5b099b78bd15424c76f65ea2259de23",
-        "source_commit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4"
+        "content_hash": "sha256:72967c39dab3c160632f1182c2c7006618d58758118f3e0fc215f03edf66e6c4",
+        "source_commit": "f07a881b3a350804c3aaad48ef06c33e34c2935f",
+        "readiness": {
+          "status": "incomplete",
+          "missing": [
+            "formOptions",
+            "formOptions.language_options"
+          ]
+        }
       }
     },
     {
@@ -66,8 +75,8 @@
         "en"
       ],
       "ui_languages": [
-        "fr",
-        "en"
+        "en",
+        "fr"
       ],
       "status": "scaffold",
       "grade": "S0",
@@ -86,8 +95,15 @@
       },
       "pack": {
         "path": "packs/ar/ar@0.1.0.json",
-        "content_hash": "sha256:430f8e7777c7d274da12593f70bb338621be5af3cc05c8bffb49f06a0e4201cb",
-        "source_commit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4"
+        "content_hash": "sha256:86160c97ffd9da7b58dcd6a441f737680c56067e0d280665e3cc9bb4a137e300",
+        "source_commit": "f07a881b3a350804c3aaad48ef06c33e34c2935f",
+        "readiness": {
+          "status": "incomplete",
+          "missing": [
+            "formOptions",
+            "formOptions.language_options"
+          ]
+        }
       }
     },
     {
@@ -102,8 +118,8 @@
         "en"
       ],
       "ui_languages": [
-        "fr",
-        "en"
+        "en",
+        "fr"
       ],
       "status": "scaffold",
       "grade": "S0",
@@ -122,8 +138,15 @@
       },
       "pack": {
         "path": "packs/au/au@0.1.0.json",
-        "content_hash": "sha256:fa5b1b4ada8f9bf4cf43c89eb3ae1e97d5400c4a9787de621e598858af42963a",
-        "source_commit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4"
+        "content_hash": "sha256:1b45440a7f3b4b34568999cfb794d597672a7647b464c0902ae16e8609fce51d",
+        "source_commit": "f07a881b3a350804c3aaad48ef06c33e34c2935f",
+        "readiness": {
+          "status": "incomplete",
+          "missing": [
+            "formOptions",
+            "formOptions.language_options"
+          ]
+        }
       }
     },
     {
@@ -138,8 +161,8 @@
         "en"
       ],
       "ui_languages": [
-        "fr",
-        "en"
+        "en",
+        "fr"
       ],
       "status": "scaffold",
       "grade": "S0",
@@ -158,8 +181,15 @@
       },
       "pack": {
         "path": "packs/au-act/au-act@0.1.0.json",
-        "content_hash": "sha256:d660c954bb2a39337e5abc906bd831779a86b590b5ef01c8c8e2fcdddb69894a",
-        "source_commit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4"
+        "content_hash": "sha256:62569bbbd532366dc6e82dfc6b3c4acdb762c1fd1efe5439c366572327ce6992",
+        "source_commit": "f07a881b3a350804c3aaad48ef06c33e34c2935f",
+        "readiness": {
+          "status": "incomplete",
+          "missing": [
+            "formOptions",
+            "formOptions.language_options"
+          ]
+        }
       }
     },
     {
@@ -174,8 +204,8 @@
         "en"
       ],
       "ui_languages": [
-        "fr",
-        "en"
+        "en",
+        "fr"
       ],
       "status": "scaffold",
       "grade": "S0",
@@ -194,8 +224,15 @@
       },
       "pack": {
         "path": "packs/au-nsw/au-nsw@0.1.0.json",
-        "content_hash": "sha256:5c0b5ab256e92f144be7bc7681e55eb69393720525ac20f4c59be796a5dc0872",
-        "source_commit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4"
+        "content_hash": "sha256:9a4ad76d8d61117418fa0545c24b5ee7df848b1a17cc0ead87292933ac797ff3",
+        "source_commit": "f07a881b3a350804c3aaad48ef06c33e34c2935f",
+        "readiness": {
+          "status": "incomplete",
+          "missing": [
+            "formOptions",
+            "formOptions.language_options"
+          ]
+        }
       }
     },
     {
@@ -210,8 +247,8 @@
         "en"
       ],
       "ui_languages": [
-        "fr",
-        "en"
+        "en",
+        "fr"
       ],
       "status": "scaffold",
       "grade": "S0",
@@ -230,8 +267,15 @@
       },
       "pack": {
         "path": "packs/au-nt/au-nt@0.1.0.json",
-        "content_hash": "sha256:10ae87ab7b9f92583ec52b888f02f12d4943fa6a480215835415ab509f81c2cf",
-        "source_commit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4"
+        "content_hash": "sha256:30dd6d63b0d5e6f9bc27a4af0e6b6f5db3f4f400f6397fddc4d975b63690b70c",
+        "source_commit": "f07a881b3a350804c3aaad48ef06c33e34c2935f",
+        "readiness": {
+          "status": "incomplete",
+          "missing": [
+            "formOptions",
+            "formOptions.language_options"
+          ]
+        }
       }
     },
     {
@@ -246,8 +290,8 @@
         "en"
       ],
       "ui_languages": [
-        "fr",
-        "en"
+        "en",
+        "fr"
       ],
       "status": "scaffold",
       "grade": "S0",
@@ -266,8 +310,15 @@
       },
       "pack": {
         "path": "packs/au-qld/au-qld@0.1.0.json",
-        "content_hash": "sha256:6314a53d454b7622e324cbc956b06537f7f867ce357d1a38a3fd3ceac2098476",
-        "source_commit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4"
+        "content_hash": "sha256:d1ab71059f7f5edb5ac86e2b4232930087330abcc585eaa82a0ba1a25d49ec37",
+        "source_commit": "f07a881b3a350804c3aaad48ef06c33e34c2935f",
+        "readiness": {
+          "status": "incomplete",
+          "missing": [
+            "formOptions",
+            "formOptions.language_options"
+          ]
+        }
       }
     },
     {
@@ -282,8 +333,8 @@
         "en"
       ],
       "ui_languages": [
-        "fr",
-        "en"
+        "en",
+        "fr"
       ],
       "status": "scaffold",
       "grade": "S0",
@@ -302,8 +353,15 @@
       },
       "pack": {
         "path": "packs/au-sa/au-sa@0.1.0.json",
-        "content_hash": "sha256:bb8558459370e0494facedd447ef21078ee9f5970fc70a883e446633b4c55933",
-        "source_commit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4"
+        "content_hash": "sha256:6d5b26ecd86761facda0d257c57bd0f7421b920e409377d155d76954e40f7c58",
+        "source_commit": "f07a881b3a350804c3aaad48ef06c33e34c2935f",
+        "readiness": {
+          "status": "incomplete",
+          "missing": [
+            "formOptions",
+            "formOptions.language_options"
+          ]
+        }
       }
     },
     {
@@ -318,8 +376,8 @@
         "en"
       ],
       "ui_languages": [
-        "fr",
-        "en"
+        "en",
+        "fr"
       ],
       "status": "scaffold",
       "grade": "S0",
@@ -338,8 +396,15 @@
       },
       "pack": {
         "path": "packs/au-tas/au-tas@0.1.0.json",
-        "content_hash": "sha256:0e92c945eb9bf47088cfe23e44fc9f8038d9bcf7f06e609769c02a682897a223",
-        "source_commit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4"
+        "content_hash": "sha256:be7074b5d851c3ddab37a8756029f50dc4f031aae0276353256366eb3e1fa878",
+        "source_commit": "f07a881b3a350804c3aaad48ef06c33e34c2935f",
+        "readiness": {
+          "status": "incomplete",
+          "missing": [
+            "formOptions",
+            "formOptions.language_options"
+          ]
+        }
       }
     },
     {
@@ -354,8 +419,8 @@
         "en"
       ],
       "ui_languages": [
-        "fr",
-        "en"
+        "en",
+        "fr"
       ],
       "status": "scaffold",
       "grade": "S0",
@@ -374,8 +439,15 @@
       },
       "pack": {
         "path": "packs/au-vic/au-vic@0.1.0.json",
-        "content_hash": "sha256:58f4cdc01798dead9bbdb7317d3926c16aa66641d7d0531cdb4b173c7233da7e",
-        "source_commit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4"
+        "content_hash": "sha256:092c1d818bf8e07882d1ce12069f05ad40c09bb06dbaaa3a3ec218f72cfa5eff",
+        "source_commit": "f07a881b3a350804c3aaad48ef06c33e34c2935f",
+        "readiness": {
+          "status": "incomplete",
+          "missing": [
+            "formOptions",
+            "formOptions.language_options"
+          ]
+        }
       }
     },
     {
@@ -390,8 +462,8 @@
         "en"
       ],
       "ui_languages": [
-        "fr",
-        "en"
+        "en",
+        "fr"
       ],
       "status": "scaffold",
       "grade": "S0",
@@ -410,8 +482,15 @@
       },
       "pack": {
         "path": "packs/au-wa/au-wa@0.1.0.json",
-        "content_hash": "sha256:5821b61e1f63add74a22495e4457e0248ab71563a0dd8bf188e50b47f0603fce",
-        "source_commit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4"
+        "content_hash": "sha256:2989a5421f89cd1d24cdda6ddb35fedacc6868627ec8c1e88f7f1e7a8ca36ee9",
+        "source_commit": "f07a881b3a350804c3aaad48ef06c33e34c2935f",
+        "readiness": {
+          "status": "incomplete",
+          "missing": [
+            "formOptions",
+            "formOptions.language_options"
+          ]
+        }
       }
     },
     {
@@ -426,8 +505,8 @@
         "en"
       ],
       "ui_languages": [
-        "fr",
-        "en"
+        "en",
+        "fr"
       ],
       "status": "active",
       "grade": "S2",
@@ -446,8 +525,14 @@
       },
       "pack": {
         "path": "packs/bc/bc@1.2.0.json",
-        "content_hash": "sha256:205c757f14603e41f545e34686fc5fa5eb38093e0b5a704c61d4eb34d34dc47e",
-        "source_commit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4"
+        "content_hash": "sha256:1ce8fccbe4bbfb372cc9c8097b97b13de2c3006c069a7d942aa6da3dbc530c04",
+        "source_commit": "f07a881b3a350804c3aaad48ef06c33e34c2935f",
+        "readiness": {
+          "status": "incomplete",
+          "missing": [
+            "formOptions.language_options"
+          ]
+        }
       }
     },
     {
@@ -462,8 +547,8 @@
         "en"
       ],
       "ui_languages": [
-        "fr",
-        "en"
+        "en",
+        "fr"
       ],
       "status": "scaffold",
       "grade": "S0",
@@ -482,8 +567,58 @@
       },
       "pack": {
         "path": "packs/br/br@0.1.0.json",
-        "content_hash": "sha256:e3b2d3552adbff240d263208ff856695f7745c79039fbba768e24231b46b620f",
-        "source_commit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4"
+        "content_hash": "sha256:9d0dd5b0acf808cf24a3e659ed54b7297e9ed8bc107f34b9d42ddcebd85f8f07",
+        "source_commit": "f07a881b3a350804c3aaad48ef06c33e34c2935f",
+        "readiness": {
+          "status": "incomplete",
+          "missing": [
+            "formOptions",
+            "formOptions.language_options"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ch",
+      "country": "CH",
+      "subdivision": null,
+      "names": {
+        "en": "Switzerland",
+        "fr": "Suisse"
+      },
+      "deposit_languages": [
+        "fr"
+      ],
+      "ui_languages": [
+        "en",
+        "fr"
+      ],
+      "status": "scaffold",
+      "grade": "S0",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "CH",
+      "current_leaf_version": "0.1.0",
+      "current_pack_version": "0.1.0",
+      "last_verified": null,
+      "maintainer_status": "unknown",
+      "law_name": "Code des obligations — société coopérative, art. 828 ss",
+      "source_url": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/fr#art_828",
+      "legal_system": "civil_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/ch/ch@0.1.0.json",
+        "content_hash": "sha256:8ca06a5f6abf9ba7b65c0426acfd4b0ada084ca57e81c1f89f6b0ca3dc2b1c42",
+        "source_commit": "f07a881b3a350804c3aaad48ef06c33e34c2935f",
+        "readiness": {
+          "status": "incomplete",
+          "missing": [
+            "formOptions",
+            "formOptions.language_options"
+          ]
+        }
       }
     },
     {
@@ -498,8 +633,8 @@
         "en"
       ],
       "ui_languages": [
-        "fr",
-        "en"
+        "en",
+        "fr"
       ],
       "status": "scaffold",
       "grade": "S0",
@@ -518,8 +653,15 @@
       },
       "pack": {
         "path": "packs/cn/cn@0.1.0.json",
-        "content_hash": "sha256:5f0fba9a0c3768f32cdf4e27f7189f9f70e694a75cf20c9f51c6ded5d442fce6",
-        "source_commit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4"
+        "content_hash": "sha256:b5fc69f517006223171d624d3a5b678c65a7963c7eeaec41646da69edbaaf10a",
+        "source_commit": "f07a881b3a350804c3aaad48ef06c33e34c2935f",
+        "readiness": {
+          "status": "incomplete",
+          "missing": [
+            "formOptions",
+            "formOptions.language_options"
+          ]
+        }
       }
     },
     {
@@ -534,8 +676,8 @@
         "en"
       ],
       "ui_languages": [
-        "fr",
-        "en"
+        "en",
+        "fr"
       ],
       "status": "scaffold",
       "grade": "S0",
@@ -554,8 +696,58 @@
       },
       "pack": {
         "path": "packs/de/de@0.1.0.json",
-        "content_hash": "sha256:b68bd2667816fb7639ea213b0da4e811af3ea8c2d42bc78e8b8e03fa8ae7071b",
-        "source_commit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4"
+        "content_hash": "sha256:6c386cff74c576386bbc58563d6e8bdb00cb9a8944bcea5bd87d0129f289138e",
+        "source_commit": "f07a881b3a350804c3aaad48ef06c33e34c2935f",
+        "readiness": {
+          "status": "incomplete",
+          "missing": [
+            "formOptions",
+            "formOptions.language_options"
+          ]
+        }
+      }
+    },
+    {
+      "id": "es",
+      "country": "ES",
+      "subdivision": null,
+      "names": {
+        "en": "España (ámbito estatal)",
+        "fr": "España (ámbito estatal)"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "ui_languages": [
+        "en",
+        "fr"
+      ],
+      "status": "scaffold",
+      "grade": "S0",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "ES",
+      "current_leaf_version": "0.1.0",
+      "current_pack_version": "0.1.0",
+      "last_verified": null,
+      "maintainer_status": "unknown",
+      "law_name": "Ley 27/1999, de 16 de julio, de Cooperativas",
+      "source_url": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-15681",
+      "legal_system": "civil_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/es/es@0.1.0.json",
+        "content_hash": "sha256:bcecb31cb1c0ae871d32cf5d23b25b4838ef183d9b236c11f3f7d867a12f03fb",
+        "source_commit": "f07a881b3a350804c3aaad48ef06c33e34c2935f",
+        "readiness": {
+          "status": "incomplete",
+          "missing": [
+            "formOptions",
+            "formOptions.language_options"
+          ]
+        }
       }
     },
     {
@@ -570,8 +762,8 @@
         "en"
       ],
       "ui_languages": [
-        "fr",
-        "en"
+        "en",
+        "fr"
       ],
       "status": "scaffold",
       "grade": "S0",
@@ -590,8 +782,15 @@
       },
       "pack": {
         "path": "packs/eu-sce/eu-sce@0.1.0.json",
-        "content_hash": "sha256:28cc723df76af0b108e9150f1987718f35596b216463a72f0d576367146ad8f7",
-        "source_commit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4"
+        "content_hash": "sha256:10a4686b1fa182e564a7cecb96f0f84f97b857410a5a121a9eefa941606c4b7e",
+        "source_commit": "f07a881b3a350804c3aaad48ef06c33e34c2935f",
+        "readiness": {
+          "status": "incomplete",
+          "missing": [
+            "formOptions",
+            "formOptions.language_options"
+          ]
+        }
       }
     },
     {
@@ -606,8 +805,8 @@
         "en"
       ],
       "ui_languages": [
-        "fr",
-        "en"
+        "en",
+        "fr"
       ],
       "status": "scaffold",
       "grade": "S0",
@@ -626,8 +825,58 @@
       },
       "pack": {
         "path": "packs/fed/fed@0.1.0.json",
-        "content_hash": "sha256:2d3f966ca8d962b945c9439b7cee3bce011ea1ffbf05ae5514ae38fcc08ac816",
-        "source_commit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4"
+        "content_hash": "sha256:04c5ce8c95baa01f2cc0800f48fd5fd3048173d12ffe8a7a4341fe68a4bd5ecb",
+        "source_commit": "f07a881b3a350804c3aaad48ef06c33e34c2935f",
+        "readiness": {
+          "status": "incomplete",
+          "missing": [
+            "formOptions",
+            "formOptions.language_options"
+          ]
+        }
+      }
+    },
+    {
+      "id": "fi",
+      "country": "FI",
+      "subdivision": null,
+      "names": {
+        "en": "Suomi",
+        "fr": "Suomi"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "ui_languages": [
+        "en",
+        "fr"
+      ],
+      "status": "scaffold",
+      "grade": "S0",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "FI",
+      "current_leaf_version": "0.1.0",
+      "current_pack_version": "0.1.0",
+      "last_verified": null,
+      "maintainer_status": "unknown",
+      "law_name": "Osuuskuntalaki 421/2013",
+      "source_url": "https://finlex.fi/fi/lainsaadanto/2013/421",
+      "legal_system": "civil_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/fi/fi@0.1.0.json",
+        "content_hash": "sha256:6cedc9a3f0a64aaf3fd290a2833803a0e7eb62f5a348f29f3af822f1369345f4",
+        "source_commit": "f07a881b3a350804c3aaad48ef06c33e34c2935f",
+        "readiness": {
+          "status": "incomplete",
+          "missing": [
+            "formOptions",
+            "formOptions.language_options"
+          ]
+        }
       }
     },
     {
@@ -642,8 +891,8 @@
         "fr"
       ],
       "ui_languages": [
-        "fr",
-        "en"
+        "en",
+        "fr"
       ],
       "status": "scaffold",
       "grade": "S0",
@@ -662,8 +911,15 @@
       },
       "pack": {
         "path": "packs/fr/fr@0.1.0.json",
-        "content_hash": "sha256:b4d8b5692e2c6174160ff99c935757e07e14220e0670f54a0ae5bde714bef6f6",
-        "source_commit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4"
+        "content_hash": "sha256:24e0d22a696f27245d88e111a454672e88fe1c751d6aac8a3526f2fbd08f811e",
+        "source_commit": "f07a881b3a350804c3aaad48ef06c33e34c2935f",
+        "readiness": {
+          "status": "incomplete",
+          "missing": [
+            "formOptions",
+            "formOptions.language_options"
+          ]
+        }
       }
     },
     {
@@ -678,8 +934,8 @@
         "en"
       ],
       "ui_languages": [
-        "fr",
-        "en"
+        "en",
+        "fr"
       ],
       "status": "scaffold",
       "grade": "S0",
@@ -698,8 +954,15 @@
       },
       "pack": {
         "path": "packs/gb-ews/gb-ews@0.1.0.json",
-        "content_hash": "sha256:2133301bd451b427c529b4ca5502d0ded95b5a48fe0631a0d09596d47313a4dc",
-        "source_commit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4"
+        "content_hash": "sha256:bec9c42e1f69c551c4de1d05e140ec334666f7cbf06db79b19c92c365c0738df",
+        "source_commit": "f07a881b3a350804c3aaad48ef06c33e34c2935f",
+        "readiness": {
+          "status": "incomplete",
+          "missing": [
+            "formOptions",
+            "formOptions.language_options"
+          ]
+        }
       }
     },
     {
@@ -714,8 +977,8 @@
         "en"
       ],
       "ui_languages": [
-        "fr",
-        "en"
+        "en",
+        "fr"
       ],
       "status": "scaffold",
       "grade": "S0",
@@ -734,8 +997,15 @@
       },
       "pack": {
         "path": "packs/gb-sct/gb-sct@0.1.0.json",
-        "content_hash": "sha256:87f5ac97f8bf58027813e9252f1cdfd512756254370b29ab9a8dc3b5b1c82d8a",
-        "source_commit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4"
+        "content_hash": "sha256:703c7163f4cfd706c5986446f9c5d94bbbad70db567e769bb8d265c5a4fae1b4",
+        "source_commit": "f07a881b3a350804c3aaad48ef06c33e34c2935f",
+        "readiness": {
+          "status": "incomplete",
+          "missing": [
+            "formOptions",
+            "formOptions.language_options"
+          ]
+        }
       }
     },
     {
@@ -750,8 +1020,8 @@
         "en"
       ],
       "ui_languages": [
-        "fr",
-        "en"
+        "en",
+        "fr"
       ],
       "status": "scaffold",
       "grade": "S0",
@@ -770,8 +1040,15 @@
       },
       "pack": {
         "path": "packs/id/id@0.1.0.json",
-        "content_hash": "sha256:915993b692bc1bba0290e927183902a08fd78758768205bf644624d67a1d2b09",
-        "source_commit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4"
+        "content_hash": "sha256:226e84e09462effb2365d4e04f5b07c6e3aa51a9a5d08b0cbbb59ccb8a3c75e8",
+        "source_commit": "f07a881b3a350804c3aaad48ef06c33e34c2935f",
+        "readiness": {
+          "status": "incomplete",
+          "missing": [
+            "formOptions",
+            "formOptions.language_options"
+          ]
+        }
       }
     },
     {
@@ -786,8 +1063,8 @@
         "en"
       ],
       "ui_languages": [
-        "fr",
-        "en"
+        "en",
+        "fr"
       ],
       "status": "scaffold",
       "grade": "S0",
@@ -806,8 +1083,15 @@
       },
       "pack": {
         "path": "packs/in-mh/in-mh@0.1.0.json",
-        "content_hash": "sha256:6156f393176654e4764d5b37320f0fe043bd85700b2789cd10ed2b355fd3094b",
-        "source_commit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4"
+        "content_hash": "sha256:45f6db1f4cbc68cb996b95af3b6267f335cbdfe1528cdf6f174590910679cbe0",
+        "source_commit": "f07a881b3a350804c3aaad48ef06c33e34c2935f",
+        "readiness": {
+          "status": "incomplete",
+          "missing": [
+            "formOptions",
+            "formOptions.language_options"
+          ]
+        }
       }
     },
     {
@@ -822,8 +1106,8 @@
         "en"
       ],
       "ui_languages": [
-        "fr",
-        "en"
+        "en",
+        "fr"
       ],
       "status": "scaffold",
       "grade": "S0",
@@ -842,8 +1126,15 @@
       },
       "pack": {
         "path": "packs/in-multi/in-multi@0.1.0.json",
-        "content_hash": "sha256:52d891cdd17d7c8d7c0526eb7e5f663b5f2386344ff97089108242f23bebf1b4",
-        "source_commit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4"
+        "content_hash": "sha256:ba8d125a4d2c258850cca3cbf580fa7ac7e5761573b42cce6279eeaaef327df3",
+        "source_commit": "f07a881b3a350804c3aaad48ef06c33e34c2935f",
+        "readiness": {
+          "status": "incomplete",
+          "missing": [
+            "formOptions",
+            "formOptions.language_options"
+          ]
+        }
       }
     },
     {
@@ -858,8 +1149,8 @@
         "en"
       ],
       "ui_languages": [
-        "fr",
-        "en"
+        "en",
+        "fr"
       ],
       "status": "scaffold",
       "grade": "S0",
@@ -878,8 +1169,15 @@
       },
       "pack": {
         "path": "packs/it/it@0.1.0.json",
-        "content_hash": "sha256:3545a29aec86d9e2a594abf3df051c8ae16bea8436963f79b7345ecfc4b5c00d",
-        "source_commit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4"
+        "content_hash": "sha256:705f530e2fa71ac0a516e8c30e9314b6b1eece17fd381ec7e202c436c717a74a",
+        "source_commit": "f07a881b3a350804c3aaad48ef06c33e34c2935f",
+        "readiness": {
+          "status": "incomplete",
+          "missing": [
+            "formOptions",
+            "formOptions.language_options"
+          ]
+        }
       }
     },
     {
@@ -894,8 +1192,8 @@
         "en"
       ],
       "ui_languages": [
-        "fr",
-        "en"
+        "en",
+        "fr"
       ],
       "status": "scaffold",
       "grade": "S0",
@@ -914,8 +1212,58 @@
       },
       "pack": {
         "path": "packs/jp/jp@0.1.0.json",
-        "content_hash": "sha256:5e2036b47b03c6c29ecdac9290198bf051c2d85595fda315df9c8768b7f7a6ac",
-        "source_commit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4"
+        "content_hash": "sha256:2faa717f7f326e698ef805adb87735ed87cf506fe29c6e20f8996b494e076e20",
+        "source_commit": "f07a881b3a350804c3aaad48ef06c33e34c2935f",
+        "readiness": {
+          "status": "incomplete",
+          "missing": [
+            "formOptions",
+            "formOptions.language_options"
+          ]
+        }
+      }
+    },
+    {
+      "id": "ke",
+      "country": "KE",
+      "subdivision": null,
+      "names": {
+        "en": "Kenya",
+        "fr": "Kenya"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "ui_languages": [
+        "en",
+        "fr"
+      ],
+      "status": "scaffold",
+      "grade": "S0",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "KE",
+      "current_leaf_version": "0.1.0",
+      "current_pack_version": "0.1.0",
+      "last_verified": null,
+      "maintainer_status": "unknown",
+      "law_name": "Co-operative Societies Act",
+      "source_url": "https://new.kenyalaw.org/akn/ke/act/1997/12/eng@2023-12-11",
+      "legal_system": "mixed",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/ke/ke@0.1.0.json",
+        "content_hash": "sha256:dea060f11e5a3e1c7115cb9c289c7fd9d4aa80fd844d4393af1586a950aa03fa",
+        "source_commit": "f07a881b3a350804c3aaad48ef06c33e34c2935f",
+        "readiness": {
+          "status": "incomplete",
+          "missing": [
+            "formOptions",
+            "formOptions.language_options"
+          ]
+        }
       }
     },
     {
@@ -930,8 +1278,8 @@
         "en"
       ],
       "ui_languages": [
-        "fr",
-        "en"
+        "en",
+        "fr"
       ],
       "status": "scaffold",
       "grade": "S0",
@@ -950,8 +1298,15 @@
       },
       "pack": {
         "path": "packs/kr/kr@0.1.0.json",
-        "content_hash": "sha256:32fbdd1605e66af69d78106e6f0e41088d69cf434c171392cb5101642dc6c492",
-        "source_commit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4"
+        "content_hash": "sha256:711a63a34fcbf69be91431a8b5c7cac6da949725785c44103fc57c49c083e3b6",
+        "source_commit": "f07a881b3a350804c3aaad48ef06c33e34c2935f",
+        "readiness": {
+          "status": "incomplete",
+          "missing": [
+            "formOptions",
+            "formOptions.language_options"
+          ]
+        }
       }
     },
     {
@@ -966,8 +1321,8 @@
         "en"
       ],
       "ui_languages": [
-        "fr",
-        "en"
+        "en",
+        "fr"
       ],
       "status": "active",
       "grade": "S2",
@@ -986,8 +1341,12 @@
       },
       "pack": {
         "path": "packs/mb/mb@1.2.0.json",
-        "content_hash": "sha256:d3cf94f2348f884502a495cbbe87be69478afae9b98c79383079b5b95737fe5f",
-        "source_commit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4"
+        "content_hash": "sha256:d368742a7170b882d8295bcda2fddde5a980dccd8e7315cdb86702b75c36ba43",
+        "source_commit": "f07a881b3a350804c3aaad48ef06c33e34c2935f",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        }
       }
     },
     {
@@ -1002,8 +1361,8 @@
         "en"
       ],
       "ui_languages": [
-        "fr",
-        "en"
+        "en",
+        "fr"
       ],
       "status": "scaffold",
       "grade": "S0",
@@ -1022,8 +1381,58 @@
       },
       "pack": {
         "path": "packs/mx/mx@0.1.0.json",
-        "content_hash": "sha256:32e2dab25bf178c695bd511d58797d1f50923f4f8f7ba35e4fd22db56bd86a62",
-        "source_commit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4"
+        "content_hash": "sha256:05cba073662b5494b417275ef0cf148c54e8706c37b97e8491872bf1aea9892a",
+        "source_commit": "f07a881b3a350804c3aaad48ef06c33e34c2935f",
+        "readiness": {
+          "status": "incomplete",
+          "missing": [
+            "formOptions",
+            "formOptions.language_options"
+          ]
+        }
+      }
+    },
+    {
+      "id": "nz",
+      "country": "NZ",
+      "subdivision": null,
+      "names": {
+        "en": "New Zealand",
+        "fr": "New Zealand"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "ui_languages": [
+        "en",
+        "fr"
+      ],
+      "status": "scaffold",
+      "grade": "S0",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "NZ",
+      "current_leaf_version": "0.1.0",
+      "current_pack_version": "0.1.0",
+      "last_verified": null,
+      "maintainer_status": "unknown",
+      "law_name": "Co-operative Companies Act 1996",
+      "source_url": "https://www.legislation.govt.nz/act/public/1996/0024/latest/whole.html",
+      "legal_system": "common_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/nz/nz@0.1.0.json",
+        "content_hash": "sha256:db261b47b36a0c603e0ca0fbc423a8f865a053ab101b024cdc9137a9701555bb",
+        "source_commit": "f07a881b3a350804c3aaad48ef06c33e34c2935f",
+        "readiness": {
+          "status": "incomplete",
+          "missing": [
+            "formOptions",
+            "formOptions.language_options"
+          ]
+        }
       }
     },
     {
@@ -1038,8 +1447,8 @@
         "en"
       ],
       "ui_languages": [
-        "fr",
-        "en"
+        "en",
+        "fr"
       ],
       "status": "active",
       "grade": "S2",
@@ -1058,8 +1467,98 @@
       },
       "pack": {
         "path": "packs/on/on@1.2.0.json",
-        "content_hash": "sha256:98fbe2e0d5a7b46b2cafc4b5256fc3a3c7bde62f8271a353537c0b2abce39e98",
-        "source_commit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4"
+        "content_hash": "sha256:655e0cdddf7ea6ca3d5295173c5de14ff314a6e4cfe81ffb9c7413ad7569a447",
+        "source_commit": "f07a881b3a350804c3aaad48ef06c33e34c2935f",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        }
+      }
+    },
+    {
+      "id": "ph",
+      "country": "PH",
+      "subdivision": null,
+      "names": {
+        "en": "Philippines",
+        "fr": "Philippines"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "ui_languages": [
+        "en",
+        "fr"
+      ],
+      "status": "scaffold",
+      "grade": "S0",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "PH",
+      "current_leaf_version": "0.1.0",
+      "current_pack_version": "0.1.0",
+      "last_verified": null,
+      "maintainer_status": "unknown",
+      "law_name": "Philippine Cooperative Code of 2008",
+      "source_url": "https://lawphil.net/statutes/repacts/ra2009/ra_9520_2009.html",
+      "legal_system": "mixed",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/ph/ph@0.1.0.json",
+        "content_hash": "sha256:dd0974f44af5545488ee473e17fecfe8a38454057160469daad738748661c464",
+        "source_commit": "f07a881b3a350804c3aaad48ef06c33e34c2935f",
+        "readiness": {
+          "status": "incomplete",
+          "missing": [
+            "formOptions",
+            "formOptions.language_options"
+          ]
+        }
+      }
+    },
+    {
+      "id": "pt",
+      "country": "PT",
+      "subdivision": null,
+      "names": {
+        "en": "Portugal",
+        "fr": "Portugal"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "ui_languages": [
+        "en",
+        "fr"
+      ],
+      "status": "scaffold",
+      "grade": "S0",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "PT",
+      "current_leaf_version": "0.1.0",
+      "current_pack_version": "0.1.0",
+      "last_verified": null,
+      "maintainer_status": "unknown",
+      "law_name": "Código Cooperativo — Lei n.º 119/2015, de 31 de agosto",
+      "source_url": "https://diariodarepublica.pt/dr/detalhe/lei/119-2015-70139955",
+      "legal_system": "civil_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/pt/pt@0.1.0.json",
+        "content_hash": "sha256:c231b89e44e4ae3621ed2f66576d2322833bed5913ea0489b7e58a947947700b",
+        "source_commit": "f07a881b3a350804c3aaad48ef06c33e34c2935f",
+        "readiness": {
+          "status": "incomplete",
+          "missing": [
+            "formOptions",
+            "formOptions.language_options"
+          ]
+        }
       }
     },
     {
@@ -1074,8 +1573,8 @@
         "fr"
       ],
       "ui_languages": [
-        "fr",
-        "en"
+        "en",
+        "fr"
       ],
       "status": "active",
       "grade": "S2",
@@ -1094,8 +1593,12 @@
       },
       "pack": {
         "path": "packs/qc/qc@1.2.0.json",
-        "content_hash": "sha256:263bee68fe53f51685ee94ca13db4331377001fe517e7b3f537ee3b915d8172e",
-        "source_commit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4"
+        "content_hash": "sha256:9d134937f9a0a344029a644e8ad066289d31d8762ccdc984a525f5544c52a33c",
+        "source_commit": "f07a881b3a350804c3aaad48ef06c33e34c2935f",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        }
       }
     },
     {
@@ -1110,8 +1613,8 @@
         "en"
       ],
       "ui_languages": [
-        "fr",
-        "en"
+        "en",
+        "fr"
       ],
       "status": "scaffold",
       "grade": "S0",
@@ -1130,8 +1633,15 @@
       },
       "pack": {
         "path": "packs/ru/ru@0.1.0.json",
-        "content_hash": "sha256:4473fc1fa45edc713c9ae068ea60505242decc21bac2399dde429fa141351e74",
-        "source_commit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4"
+        "content_hash": "sha256:d0e671e643afe3191e9ae30d4329c5ad1bc56ef3524db8e7a189573236e94921",
+        "source_commit": "f07a881b3a350804c3aaad48ef06c33e34c2935f",
+        "readiness": {
+          "status": "incomplete",
+          "missing": [
+            "formOptions",
+            "formOptions.language_options"
+          ]
+        }
       }
     },
     {
@@ -1146,8 +1656,8 @@
         "en"
       ],
       "ui_languages": [
-        "fr",
-        "en"
+        "en",
+        "fr"
       ],
       "status": "scaffold",
       "grade": "S0",
@@ -1166,8 +1676,58 @@
       },
       "pack": {
         "path": "packs/sa/sa@0.1.0.json",
-        "content_hash": "sha256:0cca5617babd685e7adcd56c7a209c2b752864f2f74f2e8d25a20f2c686dd432",
-        "source_commit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4"
+        "content_hash": "sha256:42a59e8c9d31112f441c36e55633d4af4caf578997f4219410604e4c88e45366",
+        "source_commit": "f07a881b3a350804c3aaad48ef06c33e34c2935f",
+        "readiness": {
+          "status": "incomplete",
+          "missing": [
+            "formOptions",
+            "formOptions.language_options"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sg",
+      "country": "SG",
+      "subdivision": null,
+      "names": {
+        "en": "Singapore",
+        "fr": "Singapore"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "ui_languages": [
+        "en",
+        "fr"
+      ],
+      "status": "scaffold",
+      "grade": "S0",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "SG",
+      "current_leaf_version": "0.1.0",
+      "current_pack_version": "0.1.0",
+      "last_verified": null,
+      "maintainer_status": "unknown",
+      "law_name": "Co-operative Societies Act 1979",
+      "source_url": "https://sso.agc.gov.sg/Act/CSA1979",
+      "legal_system": "common_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/sg/sg@0.1.0.json",
+        "content_hash": "sha256:9bf3af588276eb91ffad07254d9a2f337b94d843d398904b30f2f0a5e37703de",
+        "source_commit": "f07a881b3a350804c3aaad48ef06c33e34c2935f",
+        "readiness": {
+          "status": "incomplete",
+          "missing": [
+            "formOptions",
+            "formOptions.language_options"
+          ]
+        }
       }
     },
     {
@@ -1182,8 +1742,8 @@
         "en"
       ],
       "ui_languages": [
-        "fr",
-        "en"
+        "en",
+        "fr"
       ],
       "status": "scaffold",
       "grade": "S0",
@@ -1202,8 +1762,15 @@
       },
       "pack": {
         "path": "packs/sk/sk@0.1.0.json",
-        "content_hash": "sha256:c584c3e26d1e6bc11c9f9884dc8a152bc951d4b9bdf8423d37d5bc0bb8cc4715",
-        "source_commit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4"
+        "content_hash": "sha256:c02d3b725ba96077d83e8772f31ba8246561062cdd0a3816ba8c10886d55d7c4",
+        "source_commit": "f07a881b3a350804c3aaad48ef06c33e34c2935f",
+        "readiness": {
+          "status": "incomplete",
+          "missing": [
+            "formOptions",
+            "formOptions.language_options"
+          ]
+        }
       }
     },
     {
@@ -1218,8 +1785,8 @@
         "en"
       ],
       "ui_languages": [
-        "fr",
-        "en"
+        "en",
+        "fr"
       ],
       "status": "scaffold",
       "grade": "S0",
@@ -1238,8 +1805,15 @@
       },
       "pack": {
         "path": "packs/tr/tr@0.1.0.json",
-        "content_hash": "sha256:5e8a5dbfd5ab2641c151a5a0471ae1781d1a04137087beb93d0793d6302fc4d1",
-        "source_commit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4"
+        "content_hash": "sha256:15bae24cf0d5e142932416774076dac3648590d702cf53cda27d211fac529a83",
+        "source_commit": "f07a881b3a350804c3aaad48ef06c33e34c2935f",
+        "readiness": {
+          "status": "incomplete",
+          "missing": [
+            "formOptions",
+            "formOptions.language_options"
+          ]
+        }
       }
     },
     {
@@ -1254,8 +1828,8 @@
         "en"
       ],
       "ui_languages": [
-        "fr",
-        "en"
+        "en",
+        "fr"
       ],
       "status": "scaffold",
       "grade": "S0",
@@ -1274,8 +1848,15 @@
       },
       "pack": {
         "path": "packs/us-ca/us-ca@0.1.0.json",
-        "content_hash": "sha256:a42773268310f70c4661507e1effde45918c49370c146e301849ce8c2fb4904b",
-        "source_commit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4"
+        "content_hash": "sha256:d5a80332bada7ddddca1078f1652285f6272f7df3fa0002bbee42a32ce5d8f5f",
+        "source_commit": "f07a881b3a350804c3aaad48ef06c33e34c2935f",
+        "readiness": {
+          "status": "incomplete",
+          "missing": [
+            "formOptions",
+            "formOptions.language_options"
+          ]
+        }
       }
     },
     {
@@ -1290,8 +1871,8 @@
         "en"
       ],
       "ui_languages": [
-        "fr",
-        "en"
+        "en",
+        "fr"
       ],
       "status": "scaffold",
       "grade": "S0",
@@ -1310,8 +1891,15 @@
       },
       "pack": {
         "path": "packs/us-fed/us-fed@0.1.0.json",
-        "content_hash": "sha256:0c3d218127a9ee48ee1d0ff3a8407da8d2979175cffadfa689fcfa579b9905ab",
-        "source_commit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4"
+        "content_hash": "sha256:2a9f3635cd8b081999eb3a5e82f4aad8649ec740ecb14c9fe6868ec34a3fe578",
+        "source_commit": "f07a881b3a350804c3aaad48ef06c33e34c2935f",
+        "readiness": {
+          "status": "incomplete",
+          "missing": [
+            "formOptions",
+            "formOptions.language_options"
+          ]
+        }
       }
     },
     {
@@ -1326,8 +1914,8 @@
         "en"
       ],
       "ui_languages": [
-        "fr",
-        "en"
+        "en",
+        "fr"
       ],
       "status": "scaffold",
       "grade": "S0",
@@ -1346,8 +1934,15 @@
       },
       "pack": {
         "path": "packs/us-ny/us-ny@0.1.0.json",
-        "content_hash": "sha256:8f109a9e21acf7f22ed009efec46ce28d79ac0e5f9a708c6e963287c162f6ad4",
-        "source_commit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4"
+        "content_hash": "sha256:481d7253f8c037fc3cc16678c0637236f37620a822fca69bf7bd975f5ebfd421",
+        "source_commit": "f07a881b3a350804c3aaad48ef06c33e34c2935f",
+        "readiness": {
+          "status": "incomplete",
+          "missing": [
+            "formOptions",
+            "formOptions.language_options"
+          ]
+        }
       }
     },
     {
@@ -1362,8 +1957,8 @@
         "en"
       ],
       "ui_languages": [
-        "fr",
-        "en"
+        "en",
+        "fr"
       ],
       "status": "scaffold",
       "grade": "S0",
@@ -1382,8 +1977,15 @@
       },
       "pack": {
         "path": "packs/za/za@0.1.0.json",
-        "content_hash": "sha256:2067c0abe237022ed0c9e6cbcc3834c93d7fae736ffe286320b0fc6dfc4aed3c",
-        "source_commit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4"
+        "content_hash": "sha256:b7adb71b66283dbddc8f0c89a71001648c2e2dbda4be8b9d1f314b823f324f37",
+        "source_commit": "f07a881b3a350804c3aaad48ef06c33e34c2935f",
+        "readiness": {
+          "status": "incomplete",
+          "missing": [
+            "formOptions",
+            "formOptions.language_options"
+          ]
+        }
       }
     }
   ]
