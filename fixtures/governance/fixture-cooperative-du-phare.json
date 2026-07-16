@@ -1,0 +1,415 @@
+{
+  "schemaVersion": "1.0.0",
+  "jurisdictionLeafId": "qc",
+  "identity": {
+    "legalName": "Coopérative du Phare",
+    "displayName": "Le Phare",
+    "sector": "services récréatifs",
+    "theme": "phare / navigation de loisir (fictif)",
+    "registeredOfficeCity": "Gaspé",
+    "coopTypeLocalId": "solidarite"
+  },
+  "mission": {
+    "statement": "Offrir des services techniques en propriété collective.",
+    "protected": true,
+    "source": "organization_choice",
+    "normative_level": "articles",
+    "amendmentPowerId": "amend.mission"
+  },
+  "memberClasses": [
+    {
+      "id": "workers",
+      "canonical_id": "worker",
+      "legal_label": "Membres travailleurs",
+      "organization_label": "Équipage salarié",
+      "voting": true,
+      "countsInQuorum": true,
+      "normative_level": "articles",
+      "source": "local_law"
+    },
+    {
+      "id": "users",
+      "canonical_id": "user",
+      "legal_label": "Membres utilisateurs",
+      "organization_label": "Usagers",
+      "voting": true,
+      "countsInQuorum": true,
+      "normative_level": "articles",
+      "source": "local_law"
+    }
+  ],
+  "bodies": [
+    {
+      "id": "ga",
+      "canonical_id": "general_assembly",
+      "legal_label": "Assemblée des membres",
+      "organization_label": "Assemblée du Phare"
+    },
+    {
+      "id": "board",
+      "canonical_id": "board",
+      "legal_label": "Conseil d'administration",
+      "organization_label": "Conseil du phare",
+      "sizeTarget": 7,
+      "sizeMin": 5,
+      "sizeMax": 9
+    },
+    {
+      "id": "safety",
+      "canonical_id": "special_committee",
+      "legal_label": "Comité de sécurité",
+      "organization_label": "Veille sécurité"
+    }
+  ],
+  "roles": [
+    {
+      "id": "chair",
+      "canonical_id": "board.chair",
+      "legal_label": "Présidence du conseil",
+      "organization_label": "Gardien du phare",
+      "bodyId": "board"
+    },
+    {
+      "id": "vchair",
+      "canonical_id": "board.vice_chair",
+      "legal_label": "Vice-présidence",
+      "organization_label": "Second de garde",
+      "bodyId": "board"
+    },
+    {
+      "id": "treas",
+      "canonical_id": "board.treasurer",
+      "legal_label": "Trésorerie",
+      "bodyId": "board"
+    },
+    {
+      "id": "sec",
+      "canonical_id": "board.secretary",
+      "legal_label": "Secrétariat",
+      "bodyId": "board"
+    }
+  ],
+  "powers": [
+    {
+      "id": "amend.mission",
+      "label": "Modifier la mission",
+      "ownerBodyCanonical": "general_assembly",
+      "reserved": true,
+      "delegable": false,
+      "threshold": {
+        "type": "supermajority",
+        "value": 0.6667
+      },
+      "normative_level": "articles",
+      "source": "mutua_safeguard"
+    },
+    {
+      "id": "amend.constitution",
+      "label": "Modifier la charte",
+      "ownerBodyCanonical": "general_assembly",
+      "reserved": true,
+      "delegable": false,
+      "threshold": {
+        "type": "supermajority",
+        "value": 0.6667
+      },
+      "normative_level": "charter",
+      "source": "mutua_safeguard"
+    },
+    {
+      "id": "day_to_day",
+      "label": "Gestion courante",
+      "ownerBodyCanonical": "board",
+      "reserved": false,
+      "delegable": true,
+      "normative_level": "charter",
+      "source": "organization_choice"
+    },
+    {
+      "id": "dissolve",
+      "label": "Dissoudre",
+      "ownerBodyCanonical": "general_assembly",
+      "reserved": true,
+      "delegable": false,
+      "threshold": {
+        "type": "supermajority",
+        "value": 0.75
+      },
+      "normative_level": "articles",
+      "source": "local_law"
+    }
+  ],
+  "delegationRules": [
+    {
+      "id": "del-limited",
+      "fromBody": "ga",
+      "toBody": "board",
+      "scope": "limited",
+      "excludedPowerIds": [
+        "amend.mission",
+        "amend.constitution",
+        "dissolve"
+      ],
+      "normative_level": "charter",
+      "source": "organization_choice"
+    }
+  ],
+  "meetingRules": [
+    {
+      "id": "m-ga",
+      "bodyId": "ga",
+      "noticeDays": 10,
+      "quorumFraction": 0.5,
+      "quorumProtectedFraction": 0.5,
+      "proxyAllowed": false,
+      "convocationAuthorityRole": "board.chair",
+      "alternateConvocationRole": "board.secretary",
+      "normative_level": "charter",
+      "source": "organization_choice"
+    },
+    {
+      "id": "m-board",
+      "bodyId": "board",
+      "noticeDays": 3,
+      "quorumFraction": 0.5,
+      "normative_level": "bylaw",
+      "source": "organization_choice"
+    }
+  ],
+  "continuity": {
+    "termYears": 3,
+    "staggeredElections": true,
+    "maxRenewals": null,
+    "vacancyRules": [
+      {
+        "id": "vac-chair",
+        "trigger": "chair",
+        "temporaryReplacement": true,
+        "cooptationRequiresRatification": true,
+        "appointmentAuthority": "board",
+        "successionOrder": [
+          "board.vice_chair",
+          "board.secretary"
+        ],
+        "normative_level": "charter",
+        "source": "organization_choice"
+      },
+      {
+        "id": "vac-single",
+        "trigger": "single",
+        "temporaryReplacement": true,
+        "cooptationRequiresRatification": true,
+        "appointmentAuthority": "board",
+        "normative_level": "charter",
+        "source": "organization_choice"
+      },
+      {
+        "id": "vac-maj",
+        "trigger": "majority_board",
+        "temporaryReplacement": true,
+        "appointmentAuthority": "general_assembly",
+        "cooptationRequiresRatification": true,
+        "normative_level": "charter",
+        "source": "organization_choice"
+      }
+    ],
+    "archiveCustodyRole": "board.secretary",
+    "digitalAccessTransfer": true,
+    "bankingAuthorityTransfer": true,
+    "founderDeparturePlan": false
+  },
+  "dueProcess": {
+    "conflictOfInterest": {
+      "disclosureRequired": true,
+      "recusalRequired": true,
+      "normative_level": "bylaw",
+      "source": "mutua_safeguard"
+    },
+    "disciplinary": {
+      "writtenNotice": true,
+      "factsDescribed": true,
+      "responseDelayDays": 10,
+      "rightToRespond": true,
+      "impartialDecider": true,
+      "reasonedDecision": true,
+      "proportionalSanction": true,
+      "appealDefined": true,
+      "appealIndependent": true,
+      "confidentiality": true,
+      "recordKept": true,
+      "normative_level": "bylaw",
+      "source": "mutua_safeguard"
+    },
+    "removal": {
+      "noticeRequired": true,
+      "rightToBeHeard": true,
+      "ownerBody": "general_assembly",
+      "normative_level": "charter",
+      "source": "organization_choice"
+    }
+  },
+  "emergency": {
+    "enabled": true,
+    "holderRoleOrBody": "board.chair",
+    "scope": "mesures conservatoires",
+    "requiresRatification": true,
+    "ratificationBody": "board",
+    "ratificationDays": 14,
+    "lapseIfNotRatified": true,
+    "normative_level": "charter",
+    "source": "mutua_safeguard"
+  },
+  "financialControls": [
+    {
+      "id": "fin-dual",
+      "label": "Double signature",
+      "dualSignature": true,
+      "budgetApprovalBody": "board",
+      "normative_level": "policy",
+      "source": "recommendation"
+    }
+  ],
+  "policyModules": [
+    {
+      "id": "pol-fin",
+      "category": "financial",
+      "title": "Politique financière",
+      "requiredByLaw": false,
+      "recommendedByMutua": true,
+      "voluntary": false,
+      "adoptionBody": "board",
+      "amendmentBody": "board",
+      "normative_level": "policy",
+      "reviewDate": "2027-01-01",
+      "cannotCaptureMission": true,
+      "contentSummary": "Budgets, seuils, double signature"
+    },
+    {
+      "id": "pol-cond",
+      "category": "conduct",
+      "title": "Code de conduite",
+      "requiredByLaw": false,
+      "recommendedByMutua": true,
+      "voluntary": true,
+      "adoptionBody": "board",
+      "amendmentBody": "general_assembly",
+      "normative_level": "policy",
+      "cannotCaptureMission": true
+    },
+    {
+      "id": "pol-env",
+      "category": "environment",
+      "title": "Préférences environnementales",
+      "requiredByLaw": false,
+      "recommendedByMutua": false,
+      "voluntary": true,
+      "adoptionBody": "board",
+      "amendmentBody": "board",
+      "normative_level": "policy",
+      "cannotCaptureMission": true,
+      "contentSummary": "Préférences d'achat — non constitutionnelles"
+    }
+  ],
+  "documentHierarchy": [
+    {
+      "level": "applicable_law",
+      "rank": 1,
+      "label": "Loi applicable",
+      "prevailsOverLower": true
+    },
+    {
+      "level": "articles",
+      "rank": 2,
+      "label": "Statuts",
+      "prevailsOverLower": true
+    },
+    {
+      "level": "charter",
+      "rank": 3,
+      "label": "Charte",
+      "prevailsOverLower": true
+    },
+    {
+      "level": "bylaw",
+      "rank": 4,
+      "label": "Règlement intérieur",
+      "prevailsOverLower": true
+    },
+    {
+      "level": "policy",
+      "rank": 5,
+      "label": "Politiques",
+      "prevailsOverLower": true
+    },
+    {
+      "level": "resolution",
+      "rank": 6,
+      "label": "Résolutions",
+      "prevailsOverLower": true
+    },
+    {
+      "level": "procedure",
+      "rank": 7,
+      "label": "Procédures",
+      "prevailsOverLower": true
+    },
+    {
+      "level": "guidance",
+      "rank": 8,
+      "label": "Manuel",
+      "prevailsOverLower": true
+    }
+  ],
+  "amendmentRules": [
+    {
+      "id": "am-charter",
+      "targetLevel": "charter",
+      "ownerBody": "general_assembly",
+      "boardMaySelfLimit": false,
+      "threshold": {
+        "type": "supermajority",
+        "value": 0.6667
+      },
+      "source": "mutua_safeguard",
+      "normative_level": "charter"
+    }
+  ],
+  "inactivityRule": {
+    "defined": true,
+    "triggerMonths": 24,
+    "consequence": "convocation obligatoire",
+    "revivalProcedure": true,
+    "normative_level": "charter",
+    "source": "recommendation"
+  },
+  "dissolutionRule": {
+    "defined": true,
+    "ownerBody": "general_assembly",
+    "assetDestinationDefined": true,
+    "assetDestination": "autre coopérative ou organisme à finalité comparable",
+    "threshold": {
+      "type": "supermajority",
+      "value": 0.75
+    },
+    "normative_level": "articles",
+    "source": "local_law"
+  },
+  "vocabulary": [
+    {
+      "canonical_id": "board.chair",
+      "legal_label": "Présidence du conseil",
+      "organization_label": "Gardien du phare",
+      "usedInOfficialFilings": false
+    },
+    {
+      "canonical_id": "board.vice_chair",
+      "legal_label": "Vice-présidence",
+      "organization_label": "Second de garde",
+      "usedInOfficialFilings": false
+    }
+  ],
+  "openQuestions": [
+    "Seuil exact de cooptation à valider avec le pack local",
+    "Composition du comité de sécurité en droit local"
+  ]
+}

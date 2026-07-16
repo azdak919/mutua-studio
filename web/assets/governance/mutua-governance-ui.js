@@ -1,0 +1,240 @@
+/**
+ * Studio UI helpers for governance design + resilience review.
+ */
+(function (global) {
+  'use strict';
+
+  function el(tag, attrs, children) {
+    var n = document.createElement(tag);
+    attrs = attrs || {};
+    Object.keys(attrs).forEach(function (k) {
+      if (k === 'className') n.className = attrs[k];
+      else if (k === 'text') n.textContent = attrs[k];
+      else if (k.indexOf('on') === 0) n.addEventListener(k.slice(2).toLowerCase(), attrs[k]);
+      else n.setAttribute(k, attrs[k]);
+    });
+    (children || []).forEach(function (c) {
+      if (c == null) return;
+      n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+    });
+    return n;
+  }
+
+  function statusClass(st) {
+    return ({
+      COVERED: 'gov-st gov-st--ok',
+      PARTIALLY_COVERED: 'gov-st gov-st--partial',
+      CONTRADICTORY: 'gov-st gov-st--bad',
+      NOT_COVERED: 'gov-st gov-st--miss',
+      UNKNOWN: 'gov-st gov-st--unk',
+    })[st] || 'gov-st';
+  }
+
+  function collectGovernanceFromForm() {
+    function val(id, d) {
+      var e = document.getElementById(id);
+      if (!e) return d;
+      if (e.type === 'checkbox') return e.checked;
+      return e.value || d;
+    }
+    var chairOrg = val('gov-chair-org-label', '');
+    var boardSize = parseInt(val('nb-admin', '5'), 10) || 5;
+    var term = parseInt(val('mandat-annees', '3'), 10) || 3;
+    var staggered = !!document.getElementById('gov-staggered')?.checked;
+    var emergency = !!document.getElementById('gov-emergency')?.checked;
+    var emergencyRatify = !!document.getElementById('gov-emergency-ratify')?.checked;
+    var discFull = !!document.getElementById('gov-discipline-full')?.checked;
+    var policyEnv = !!document.getElementById('gov-policy-env')?.checked;
+    var dissolutionAssets = !!document.getElementById('gov-dissolution-assets')?.checked;
+
+    var model = {
+      schemaVersion: '1.0.0',
+      jurisdictionLeafId: (new URLSearchParams(location.search)).get('jur') || 'qc',
+      identity: {
+        legalName: val('coop-name', 'Coopérative'),
+        displayName: val('coop-name', 'Coopérative'),
+        sector: val('domaine', ''),
+        registeredOfficeCity: val('siege-ville', ''),
+        coopTypeLocalId: val('coop-type', ''),
+      },
+      mission: {
+        statement: val('mission-preview', '') || ('Mission liée à ' + val('domaine', 'l’activité')),
+        protected: true,
+        source: 'organization_choice',
+        normative_level: 'articles',
+        amendmentPowerId: 'amend.mission',
+      },
+      memberClasses: [],
+      bodies: [
+        { id: 'ga', canonical_id: 'general_assembly', legal_label: 'Assemblée des membres' },
+        { id: 'board', canonical_id: 'board', legal_label: 'Conseil d’administration', sizeTarget: boardSize, sizeMin: 3, sizeMax: Math.max(boardSize, 9) },
+      ],
+      roles: [
+        {
+          id: 'chair',
+          canonical_id: 'board.chair',
+          legal_label: 'Présidence du conseil',
+          organization_label: chairOrg || 'Présidence du conseil',
+          bodyId: 'board',
+        },
+        { id: 'sec', canonical_id: 'board.secretary', legal_label: 'Secrétariat', bodyId: 'board' },
+      ],
+      powers: [
+        { id: 'amend.mission', label: 'Modifier la mission', ownerBodyCanonical: 'general_assembly', reserved: true, delegable: false, threshold: { type: 'supermajority', value: 0.6667 }, normative_level: 'articles', source: 'mutua_safeguard' },
+        { id: 'amend.constitution', label: 'Modifier la charte', ownerBodyCanonical: 'general_assembly', reserved: true, delegable: false, threshold: { type: 'supermajority', value: 0.6667 }, normative_level: 'charter', source: 'mutua_safeguard' },
+        { id: 'day_to_day', label: 'Gestion courante', ownerBodyCanonical: 'board', reserved: false, delegable: true, normative_level: 'charter', source: 'organization_choice' },
+        { id: 'dissolve', label: 'Dissoudre', ownerBodyCanonical: 'general_assembly', reserved: true, delegable: false, threshold: { type: 'supermajority', value: 0.75 }, normative_level: 'articles', source: 'local_law' },
+      ],
+      delegationRules: [
+        { id: 'del-limited', fromBody: 'ga', toBody: 'board', scope: 'limited', excludedPowerIds: ['amend.mission', 'amend.constitution', 'dissolve'], normative_level: 'charter', source: 'organization_choice' },
+      ],
+      meetingRules: [
+        { id: 'm-ga', bodyId: 'ga', noticeDays: 10, quorumFraction: 0.5, quorumProtectedFraction: 0.5, convocationAuthorityRole: 'board.chair', alternateConvocationRole: 'board.secretary', normative_level: 'charter', source: 'organization_choice' },
+        { id: 'm-board', bodyId: 'board', noticeDays: 3, quorumFraction: 0.5, normative_level: 'bylaw', source: 'organization_choice' },
+      ],
+      continuity: {
+        termYears: term,
+        staggeredElections: staggered,
+        vacancyRules: [
+          { id: 'vac-chair', trigger: 'chair', temporaryReplacement: true, cooptationRequiresRatification: true, appointmentAuthority: 'board', successionOrder: ['board.vice_chair', 'board.secretary'], normative_level: 'charter', source: 'organization_choice' },
+          { id: 'vac-single', trigger: 'single', temporaryReplacement: true, cooptationRequiresRatification: true, appointmentAuthority: 'board', normative_level: 'charter', source: 'organization_choice' },
+          { id: 'vac-maj', trigger: 'majority_board', temporaryReplacement: true, appointmentAuthority: 'general_assembly', cooptationRequiresRatification: true, normative_level: 'charter', source: 'organization_choice' },
+        ],
+        archiveCustodyRole: 'board.secretary',
+        digitalAccessTransfer: true,
+        bankingAuthorityTransfer: true,
+        founderDeparturePlan: !!document.getElementById('gov-founder-plan')?.checked,
+      },
+      dueProcess: {
+        conflictOfInterest: { disclosureRequired: true, recusalRequired: true, normative_level: 'bylaw', source: 'mutua_safeguard' },
+        disciplinary: discFull ? {
+          writtenNotice: true, factsDescribed: true, responseDelayDays: 10, rightToRespond: true,
+          impartialDecider: true, reasonedDecision: true, proportionalSanction: true,
+          appealDefined: true, appealIndependent: true, confidentiality: true, recordKept: true,
+          normative_level: 'bylaw', source: 'mutua_safeguard',
+        } : {
+          writtenNotice: false, appealDefined: false, normative_level: 'bylaw', source: 'open_question',
+        },
+        removal: { noticeRequired: true, rightToBeHeard: true, ownerBody: 'general_assembly', normative_level: 'charter', source: 'organization_choice' },
+      },
+      emergency: {
+        enabled: emergency,
+        holderRoleOrBody: 'board.chair',
+        scope: 'mesures conservatoires',
+        requiresRatification: emergencyRatify,
+        ratificationBody: 'board',
+        ratificationDays: 14,
+        lapseIfNotRatified: emergencyRatify,
+        normative_level: 'charter',
+        source: 'mutua_safeguard',
+      },
+      financialControls: [
+        { id: 'fin-dual', label: 'Double signature', dualSignature: true, budgetApprovalBody: 'board', normative_level: 'policy', source: 'recommendation' },
+      ],
+      policyModules: [],
+      documentHierarchy: (global.MutuaGovernance && MutuaGovernance.defaultDocumentHierarchy()) || [],
+      amendmentRules: [
+        { id: 'am-charter', targetLevel: 'charter', ownerBody: 'general_assembly', boardMaySelfLimit: false, threshold: { type: 'supermajority', value: 0.6667 }, source: 'mutua_safeguard', normative_level: 'charter' },
+      ],
+      inactivityRule: { defined: true, triggerMonths: 24, revivalProcedure: true, normative_level: 'charter', source: 'recommendation' },
+      dissolutionRule: {
+        defined: true,
+        ownerBody: 'general_assembly',
+        assetDestinationDefined: dissolutionAssets,
+        assetDestination: dissolutionAssets ? 'autre coopérative ou organisme à finalité comparable' : '',
+        threshold: { type: 'supermajority', value: 0.75 },
+        normative_level: 'articles',
+        source: 'local_law',
+      },
+      vocabulary: [
+        { canonical_id: 'board.chair', legal_label: 'Présidence du conseil', organization_label: chairOrg || 'Présidence du conseil', usedInOfficialFilings: false },
+      ],
+      openQuestions: [],
+    };
+
+    if (document.getElementById('membres-travailleurs')?.checked) {
+      model.memberClasses.push({ id: 'workers', canonical_id: 'worker', legal_label: 'Membres travailleurs', voting: true, countsInQuorum: true, normative_level: 'articles', source: 'local_law' });
+    }
+    if (document.getElementById('membres-utilisateurs')?.checked) {
+      model.memberClasses.push({ id: 'users', canonical_id: 'user', legal_label: 'Membres utilisateurs', voting: true, countsInQuorum: true, normative_level: 'articles', source: 'local_law' });
+    }
+    if (document.getElementById('membres-soutien')?.checked) {
+      model.memberClasses.push({ id: 'support', canonical_id: 'support', legal_label: 'Membres de soutien', voting: false, countsInQuorum: false, normative_level: 'articles', source: 'organization_choice' });
+    }
+    if (!model.memberClasses.length) {
+      model.memberClasses.push({ id: 'workers', canonical_id: 'worker', legal_label: 'Membres travailleurs', voting: true, countsInQuorum: true, normative_level: 'articles', source: 'local_law' });
+    }
+    if (policyEnv) {
+      model.policyModules.push({
+        id: 'pol-env', category: 'environment', title: 'Préférences environnementales',
+        requiredByLaw: false, recommendedByMutua: false, voluntary: true,
+        adoptionBody: 'board', amendmentBody: 'board', normative_level: 'policy',
+        cannotCaptureMission: true, contentSummary: 'Préférences d’achat — non constitutionnelles',
+      });
+    }
+    if (!discFull) model.openQuestions.push('Procédure disciplinaire complète à définir avec un professionnel.');
+    if (!dissolutionAssets) model.openQuestions.push('Destination des actifs à la dissolution à définir.');
+    return model;
+  }
+
+  function renderResiliencePanel(host, model) {
+    if (!host || !global.MutuaGovernance) return null;
+    var report = MutuaGovernance.runResilience(model);
+    host.innerHTML = '';
+    var sum = report.summary || {};
+    host.appendChild(el('div', { className: 'coherence-box' }, [
+      el('p', { text: 'Rapport de résilience — signaux de conception, pas un avis juridique.' }),
+      el('p', { text: 'COVERED ' + (sum.covered || 0) + ' · PARTIAL ' + (sum.partial || 0) + ' · NOT_COVERED ' + (sum.notCovered || 0) + ' · CONTRADICTORY ' + (sum.contradictory || 0) }),
+    ]));
+
+    var ul = el('ul', { className: 'gov-scenario-list' });
+    (report.scenarios || []).forEach(function (s) {
+      var li = el('li', {});
+      li.appendChild(el('span', { className: statusClass(s.status), text: s.status }));
+      li.appendChild(document.createTextNode(' ' + (s.title || s.id)));
+      if (s.explanation) {
+        li.appendChild(el('div', { className: 'text-sm text-muted', text: s.explanation }));
+      }
+      ul.appendChild(li);
+    });
+    host.appendChild(ul);
+
+    if (report.contradictions && report.contradictions.length) {
+      host.appendChild(el('h4', { text: 'Contradictions détectées' }));
+      var cul = el('ul', {});
+      report.contradictions.forEach(function (c) {
+        cul.appendChild(el('li', { text: '[' + c.severity + '] ' + c.code + ' — ' + c.message }));
+      });
+      host.appendChild(cul);
+    }
+
+    // Power map
+    var dist = MutuaGovernance.powerDistributionView(model);
+    host.appendChild(el('h4', { text: 'Répartition du pouvoir' }));
+    host.appendChild(el('div', { className: 'coherence-box' }, [
+      el('p', { text: 'Assemblée (réservés en gras conceptuel) : ' + dist.assembly.map(function (p) { return p.id + (p.reserved ? '*' : ''); }).join(', ') }),
+      el('p', { text: 'Conseil : ' + dist.board.map(function (p) { return p.id; }).join(', ') }),
+    ]));
+
+    return report;
+  }
+
+  function renderRoleMapping(host) {
+    if (!host) return;
+    var legal = 'Présidence du conseil';
+    var orgInput = document.getElementById('gov-chair-org-label');
+    var org = (orgInput && orgInput.value) || legal;
+    host.innerHTML = '';
+    host.appendChild(el('div', { className: 'coherence-box' }, [
+      el('p', { text: 'Fonction juridique : ' + legal }),
+      el('p', { text: 'Nom utilisé dans votre organisation : ' + org }),
+      el('p', { className: 'text-sm text-muted', text: 'Les dépôts officiels utilisent le terme juridique. L’appellation interne ne masque pas la responsabilité.' }),
+    ]));
+  }
+
+  global.MutuaGovernanceUI = {
+    collectGovernanceFromForm: collectGovernanceFromForm,
+    renderResiliencePanel: renderResiliencePanel,
+    renderRoleMapping: renderRoleMapping,
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
