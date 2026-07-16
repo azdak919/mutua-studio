@@ -1,16 +1,30 @@
 {
   "fixtures": [
-    "fixture-simple-coop",
-    "fixture-staggered-elections",
-    "fixture-delegation-conflict",
-    "fixture-quorum-collapse",
     "fixture-board-mass-resignation",
+    "fixture-cooperative-du-phare",
+    "fixture-delegation-conflict",
     "fixture-disciplinary-appeal",
+    "fixture-dissolution",
+    "fixture-due-process-gaps",
     "fixture-emergency-ratification",
     "fixture-mission-capture",
     "fixture-policy-vs-charter",
-    "fixture-dissolution",
-    "fixture-cooperative-du-phare",
-    "fixture-due-process-gaps"
+    "fixture-quorum-collapse",
+    "fixture-simple-coop",
+    "fixture-staggered-elections"
+  ],
+  "stress_fixtures": [
+    "fixture-stress-bilingual",
+    "fixture-stress-long-mission",
+    "fixture-stress-long-policy",
+    "fixture-stress-long-role",
+    "fixture-stress-long-title",
+    "fixture-stress-long-url",
+    "fixture-stress-long-words",
+    "fixture-stress-many-bodies",
+    "fixture-stress-many-questions",
+    "fixture-stress-rtl",
+    "fixture-stress-volume",
+    "fixture-stress-wide-powers"
   ]
 }
