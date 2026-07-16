@@ -13,7 +13,7 @@
   'use strict';
 
   /**
-   * Jurisdiction registry — seeded with Canada live packs; all G20/world packs
+   * Jurisdiction registry — seeded with Canada live packs; all global packs
    * load Registry then a single versioned pack per leaf (no monolith).
    */
   /** Neutral fallback types — never Québec’s statutory triad */
@@ -30,79 +30,8 @@
       defaultMembers: { user: true, worker: true, support: false } },
   ];
 
-  const JUR = {
-    qc: {
-      id: 'CA-QC',
-      name: 'Québec',
-      law: 'Loi sur les coopératives (RLRQ, c. C-67.2)',
-      registry: 'Registraire des entreprises du Québec (REQ)',
-      province: 'Québec',
-      countryCodes: 'ca',
-      stateNames: ['québec', 'quebec', 'qc'],
-      langDefault: 'fr',
-      regionMode: 'select',
-      regionLabelFr: 'Région administrative',
-      regionLabelEn: 'Administrative region',
-      // C-67.2 statutory types — QC only
-      types: [
-        { id: 'travailleurs', ir: 'worker', label: 'Travailleurs',
-          hint: 'Les membres travaillent dans l’entreprise (Loi sur les coopératives)',
-          defaultMembers: { user: false, worker: true, support: false } },
-        { id: 'consommateurs', ir: 'consumer', label: 'Consommateurs',
-          hint: 'Les membres utilisent les biens ou services',
-          defaultMembers: { user: true, worker: false, support: false } },
-        { id: 'solidarite', ir: 'multi_stakeholder', label: 'Solidarité',
-          hint: 'Au moins deux catégories de membres (C-67.2)',
-          defaultMembers: { user: true, worker: true, support: false } },
-      ],
-      fieldReady: true,
-    },
-    on: {
-      id: 'CA-ON',
-      name: 'Ontario',
-      law: 'Co-operative Corporations Act (RSO 1990, c. C.35)',
-      registry: 'Ontario Business Registry',
-      province: 'Ontario',
-      countryCodes: 'ca',
-      stateNames: ['ontario', 'on'],
-      langDefault: 'en',
-      regionMode: 'text',
-      regionLabelFr: 'Région',
-      regionLabelEn: 'Region',
-      types: GENERIC_TYPES_EN.slice(),
-      fieldReady: true,
-    },
-    mb: {
-      id: 'CA-MB',
-      name: 'Manitoba',
-      law: 'The Cooperatives Act (Manitoba)',
-      registry: 'Companies Office (Manitoba)',
-      province: 'Manitoba',
-      countryCodes: 'ca',
-      stateNames: ['manitoba', 'mb'],
-      langDefault: 'en',
-      regionMode: 'text',
-      regionLabelFr: 'Région',
-      regionLabelEn: 'Region',
-      types: GENERIC_TYPES_EN.slice(),
-      fieldReady: true,
-    },
-    bc: {
-      id: 'CA-BC',
-      name: 'British Columbia',
-      law: 'Cooperative Association Act (SBC 1999, c. 28)',
-      registry: 'BC Registries',
-      province: 'British Columbia',
-      countryCodes: 'ca',
-      stateNames: ['british columbia', 'bc', 'colombie-britannique'],
-      langDefault: 'en',
-      regionMode: 'text',
-      regionLabelFr: 'Région',
-      regionLabelEn: 'Region',
-      types: GENERIC_TYPES_EN.slice(),
-      fieldReady: true,
-    },
-  };
+  // Runtime metadata appears here only after strict pack validation.
+  const JUR = {};
 
   /** Merge one runtime pack into JUR + MutuaCompiler runtime map */
   function mergeRuntimePack(key, pack) {
@@ -110,9 +39,7 @@
     const lawName = (pack.law && pack.law.name) || pack.law || '';
     const registry = (pack.law && pack.law.registry) || pack.registry || '';
     // Pack types win; never fall back to QC triad for other keys
-    const types = (Array.isArray(pack.types) && pack.types.length)
-      ? pack.types
-      : ((JUR[key] && JUR[key].types) || GENERIC_TYPES_EN.slice());
+    const types = Array.isArray(pack.types) ? pack.types : [];
     JUR[key] = Object.assign({}, JUR[key] || {}, {
       id: pack.id || key.toUpperCase(),
       name: pack.name || key,
@@ -224,21 +151,36 @@
 
   /** Mutua Atlas registry (catalogue only — not legal SSOT). */
   let _registryCache = null;
+  let _registryUrl = '';
+  let _registryFailure = null;
   async function loadRegistry() {
     if (_registryCache) return _registryCache;
     const base = assetsBase();
-    const urls = [base + 'jurisdictions/registry.json', base + '../public/registry/index.json', 'public/registry/index.json'];
-    for (let i = 0; i < urls.length; i++) {
-      try {
-        const res = await fetch(urls[i], { cache: 'no-store' });
-        if (!res.ok) continue;
-        _registryCache = await res.json();
-        console.log('[Mutua] Registry loaded:', (_registryCache.jurisdictions || []).length, 'leaves');
-        return _registryCache;
-      } catch (e) { /* try next */ }
+    _registryUrl = new URL('jurisdictions/registry.json', base).href;
+    try {
+      const res = await fetch(_registryUrl, { cache: 'no-store' });
+      if (res.status === 404) {
+        _registryFailure = { status: 'not-found', leafId: 'registry' };
+        return null;
+      }
+      if (!res.ok) {
+        _registryFailure = { status: 'network-error', reason: 'HTTP ' + res.status + ' — Registry' };
+        return null;
+      }
+      _registryCache = await res.json();
+      if (!_registryCache || !Array.isArray(_registryCache.jurisdictions)) {
+        _registryFailure = { status: 'corrupt', reason: 'Le Registry ne contient pas de liste de juridictions.' };
+        _registryCache = null;
+        return null;
+      }
+      console.log('[Mutua] Registry loaded:', _registryCache.jurisdictions.length, 'leaves');
+      return _registryCache;
+    } catch (e) {
+      _registryFailure = e instanceof SyntaxError
+        ? { status: 'corrupt', reason: 'Le Registry contient un JSON invalide.' }
+        : { status: 'network-error', reason: e.message || String(e) };
+      return null;
     }
-    console.warn('[Mutua] Registry not loaded');
-    return null;
   }
 
   function gradeMessage(grade, lang) {
@@ -266,45 +208,28 @@
 
   async function loadJurisdictionPack(leafId) {
     const id = String(leafId || '').toLowerCase();
-    if (!id) return null;
+    if (!id) return { status: 'not-found', leafId: id };
     if (global.MutuaRuntimePacks && global.MutuaRuntimePacks[id] && !global.MutuaRuntimePacks[id].missingPack) {
-      return global.MutuaRuntimePacks[id];
+      return { status: 'ready', pack: global.MutuaRuntimePacks[id] };
     }
     const reg = await loadRegistry();
-    let entry = null;
-    if (reg && reg.jurisdictions) {
-      entry = reg.jurisdictions.find(function (j) { return j.id === id; });
+    if (!reg) return _registryFailure || { status: 'network-error', reason: 'Registry indisponible.' };
+    if (!global.MutuaPackLoader || typeof global.MutuaPackLoader.loadPack !== 'function') {
+      return { status: 'incompatible', expected: 'MutuaPackLoader', received: 'absent' };
     }
-    const base = assetsBase();
-    const ver = (entry && entry.current_pack_version) || '0.1.0';
-    const paths = [
-      base + 'jurisdictions/packs/' + id + '/' + id + '@' + ver + '.json',
-      base + 'jurisdictions/packs/' + id + '/manifest.json',
-      base + '../public/packs/' + id + '/' + id + '@' + ver + '.json',
-    ];
-    for (let i = 0; i < paths.length; i++) {
-      try {
-        let url = paths[i];
-        let res = await fetch(url, { cache: 'no-store' });
-        if (!res.ok) continue;
-        let data = await res.json();
-        if (data.versions && data.current) {
-          // manifest → fetch version file
-          const f = (data.versions[0] && data.versions[0].file) || (id + '@' + data.current + '.json');
-          const packUrl = url.replace(/manifest\.json$/, f);
-          res = await fetch(packUrl, { cache: 'no-store' });
-          if (!res.ok) continue;
-          data = await res.json();
-        }
-        if (data.leafId || data.key || data.lexicon || data.types) {
-          mergeRuntimePack(id, data);
-          console.log('[Mutua] Pack loaded', id, data.grade || '', data.contentHash || '');
-          return global.MutuaRuntimePacks[id];
-        }
-      } catch (e) { /* next */ }
+    const result = await global.MutuaPackLoader.loadPack({
+      leafId: id,
+      registry: reg,
+      registryUrl: _registryUrl,
+      fetchImpl: global.fetch.bind(global),
+    });
+    if (result.status === 'ready') {
+      mergeRuntimePack(id, result.pack);
+      console.log('[Mutua] Pack ready', id, result.pack.grade, result.pack.contentHash);
+    } else {
+      console.warn('[Mutua] Pack rejected', id, result.status, result.reason || result.missing || '');
     }
-    console.warn('[Mutua] Pack not found for', id);
-    return null;
+    return result;
   }
 
 
@@ -314,16 +239,15 @@
     if (!el) {
       el = document.createElement('div');
       el.id = 'mutua-grade-banner';
+      el.className = 'pack-grade-banner';
       el.setAttribute('role', 'status');
-      el.style.cssText = 'margin:0.75rem 0;padding:0.85rem 1rem;border-radius:12px;border:1px solid #d8dee6;font-size:0.92rem;line-height:1.45;';
       const form = document.getElementById('survey-form');
       if (form && form.parentNode) form.parentNode.insertBefore(el, form);
       else host.insertBefore(el, host.firstChild);
     }
     const grade = (pack && pack.grade) || 'S0';
+    el.dataset.grade = grade;
     const lang = document.documentElement.lang || 'fr';
-    const colors = { S0: '#fef3c7', S1: '#ffedd5', S2: '#ccfbf1', S3: '#a7f3d0', SX: '#e5e7eb' };
-    el.style.background = colors[grade] || colors.S0;
     const hash = (pack && (pack.contentHash || pack.content_hash)) || '';
     const ver = (pack && (pack.packVersion || pack.leafVersion)) || '';
     const lv = (pack && pack.lastVerified) || (pack && pack.last_verified) || '';
@@ -332,42 +256,56 @@
       (lv ? ' · vérifié ' + lv : '') +
       (hash ? ' · <code style="font-size:0.78rem">' + String(hash).slice(0, 18) + '…</code>' : '') +
       '<br>' + gradeMessage(grade, lang) +
-      (pack && pack.missingPack ? '<br><em>Pack introuvable — compilation limitée.</em>' : '') +
       ((grade === 'S0' || grade === 'S1') ? '<br><strong>Non prêt pour dépôt officiel.</strong>' : '');
   }
 
-  async function loadAllRuntimePacks() {
-    // Registry catalogue only — packs load on demand per leaf (no monolith).
-    const reg = await loadRegistry();
-    if (reg && reg.jurisdictions) {
-      // Pre-register catalogue shells (no legal rules) so hub/type UI can list places
-      reg.jurisdictions.forEach(function (j) {
-        if (j.publication && j.publication.visible_in_studio === false) return;
-        if (j.grade === 'SX') return;
-        if (!global.MutuaRuntimePacks) global.MutuaRuntimePacks = {};
-        if (!global.MutuaRuntimePacks[j.id]) {
-          mergeRuntimePack(j.id, {
-            id: j.id,
-            key: j.id,
-            name: (j.names && (j.names.fr || j.names.en)) || j.id,
-            name_en: j.names && j.names.en,
-            grade: j.grade,
-            status: j.status,
-            path: j.leaf_path,
-            law: { name: j.law_name || '', source_url: j.source_url || '' },
-            fieldReady: j.grade === 'S2' || j.grade === 'S3',
-            types: [],
-            catalogueOnly: true,
-          });
-        }
-      });
-      console.log('[Mutua] Catalogue shells from registry:', reg.jurisdictions.length);
-      return;
-    }
-    if (!reg) console.warn('[Mutua] Registry not available — cannot load jurisdictions');
+  function packFailureCopy(result, lang) {
+    const fr = String(lang || 'fr').startsWith('fr');
+    const copy = {
+      incomplete: fr ? ['Pack incomplet', 'Le module existe, mais il lui manque des données obligatoires.'] : ['Incomplete pack', 'The module exists but required data is missing.'],
+      incompatible: fr ? ['Pack incompatible', 'Cette version de Studio ne comprend pas le schéma reçu.'] : ['Incompatible pack', 'This Studio version cannot read the received schema.'],
+      corrupt: fr ? ['Pack corrompu', 'L’intégrité ou la cohérence du module ne peut pas être confirmée.'] : ['Corrupt pack', 'The module integrity or consistency could not be confirmed.'],
+      'network-error': fr ? ['Échec réseau', 'Studio n’a pas pu joindre le Registry ou le pack.'] : ['Network failure', 'Studio could not reach the Registry or pack.'],
+      'not-found': fr ? ['Juridiction introuvable', 'Le territoire demandé n’existe pas dans le Registry publié.'] : ['Jurisdiction not found', 'The requested territory is absent from the published Registry.'],
+    };
+    return copy[result.status] || copy.corrupt;
   }
 
-  /** Secteurs SCIAN — codes partagés (StatCan / comparabilité G20 via équivalents ISIC/NAICS) */
+  function renderPackLoadResult(result, jurKey) {
+    const panel = document.getElementById('pack-load-state');
+    if (result.status === 'ready') {
+      document.body.classList.remove('pack-pending', 'pack-blocked');
+      document.body.classList.add('pack-ready');
+      if (panel) panel.hidden = true;
+      return;
+    }
+    document.body.classList.remove('pack-pending', 'pack-ready');
+    document.body.classList.add('pack-blocked');
+    if (!panel) return;
+    panel.hidden = false;
+    panel.dataset.status = result.status;
+    panel.setAttribute('role', 'alert');
+    const lang = document.documentElement.lang || 'fr';
+    const copy = packFailureCopy(result, lang);
+    const details = result.status === 'incomplete'
+      ? '<p><strong>Champs manquants :</strong> <code>' + (result.missing || []).join(', ') + '</code></p>'
+      : result.status === 'incompatible'
+        ? '<p><strong>Attendu :</strong> ' + result.expected + ' · <strong>Reçu :</strong> ' + result.received + '</p>'
+        : result.reason ? '<p><code>' + String(result.reason).replace(/</g, '&lt;') + '</code></p>' : '';
+    panel.innerHTML = '<div class="pack-load-state__icon" aria-hidden="true">!</div><div>' +
+      '<p class="pack-load-state__kind">Erreur système · ' + result.status + '</p>' +
+      '<h1>' + copy[0] + '</h1><p>' + copy[1] + '</p>' + details +
+      '<button type="button" class="btn btn--secondary" id="pack-retry">Réessayer</button></div>';
+    const retry = document.getElementById('pack-retry');
+    if (retry) retry.addEventListener('click', function () { global.location.reload(); });
+    console.error('[Mutua] Wizard blocked for', jurKey, result);
+  }
+
+  async function loadAllRuntimePacks() {
+    return loadRegistry();
+  }
+
+  /** Secteurs SCIAN — codes partagés (StatCan / comparabilité via équivalents ISIC/NAICS) */
   const SCIAN = [
     { code: '11', labelFr: 'Agriculture, forêt, pêche', labelEn: 'Agriculture, forestry, fishing' },
     { code: '311', labelFr: 'Aliments et boissons (fabrication)', labelEn: 'Food & beverage manufacturing' },
@@ -386,35 +324,6 @@
     { code: 'other', labelFr: 'Autre / plusieurs secteurs', labelEn: 'Other / multi-sector' },
   ];
 
-  const REGIONS_QC = [
-    ['01', 'Bas-Saint-Laurent'], ['02', 'Saguenay–Lac-Saint-Jean'], ['03', 'Capitale-Nationale'],
-    ['04', 'Mauricie'], ['05', 'Estrie'], ['06', 'Montréal'], ['07', 'Outaouais'],
-    ['08', 'Abitibi-Témiscamingue'], ['09', 'Côte-Nord'], ['10', 'Nord-du-Québec'],
-    ['11', 'Gaspésie–Îles-de-la-Madeleine'], ['12', 'Chaudière-Appalaches'], ['13', 'Laval'],
-    ['14', 'Lanaudière'], ['15', 'Laurentides'], ['16', 'Montérégie'], ['17', 'Centre-du-Québec'],
-  ];
-
-  /** Ville / toponyme → région admin. QC (complété par Nominatim si possible) */
-  const QC_CITY_TO_REGION = {
-    'rimouski': '01', 'matane': '01', 'rivière-du-loup': '01', 'riviere-du-loup': '01',
-    'saguenay': '02', 'jonquière': '02', 'jonquiere': '02', 'chicoutimi': '02', 'alma': '02', 'dolbeau-mistassini': '02',
-    'québec': '03', 'quebec': '03', 'lévis': '12', 'levis': '12', 'sainte-foy': '03', 'beauport': '03', 'charlesbourg': '03',
-    'trois-rivières': '04', 'trois-rivieres': '04', 'shawinigan': '04',
-    'sherbrooke': '05', 'magog': '05', 'lac-mégantic': '05', 'lac-megantic': '05', 'cowansville': '05',
-    'montréal': '06', 'montreal': '06', 'westmount': '06', 'outremont': '06', 'verdun': '06', 'lasalle': '06',
-    'gatineau': '07', 'hull': '07', 'aylmer': '07',
-    'rouyn-noranda': '08', 'val-d\'or': '08', "val-d'or": '08', 'amos': '08',
-    'baie-comeau': '09', 'sept-îles': '09', 'sept-iles': '09',
-    'chibougamau': '10', 'kuujjuaq': '10',
-    'gaspé': '11', 'gaspe': '11', 'chandler': '11', 'îles-de-la-madeleine': '11', 'iles-de-la-madeleine': '11',
-    'saint-georges': '12', 'thetford mines': '12', 'montmagny': '12',
-    'laval': '13',
-    'joliette': '14', 'terrebonne': '14', 'repen­tigny': '14', 'repentigny': '14', 'mascouche': '14',
-    'saint-jérôme': '15', 'saint-jerome': '15', 'blainville': '15', 'mirabel': '15', 'saint-eustache': '15',
-    'longueuil': '16', 'brossard': '16', 'saint-hyacinthe': '16', 'sorel-tracy': '16', 'granby': '16', 'chicoutimi': '02',
-    'drummondville': '17', 'victoriaville': '17', 'bécancour': '17', 'becancour': '17',
-  };
-
   const NOMINATIM = {
     search: 'https://nominatim.openstreetmap.org/search',
     reverse: 'https://nominatim.openstreetmap.org/reverse',
@@ -430,44 +339,20 @@
       .trim();
   }
 
-  function matchQcRegionFromText(text) {
-    const n = normKey(text);
-    for (const [code, label] of REGIONS_QC) {
-      if (n.includes(normKey(label))) return { code, label };
-    }
-    // common aliases
-    if (n.includes('capitale')) return { code: '03', label: 'Capitale-Nationale' };
-    if (n.includes('saguenay') || n.includes('lac-saint-jean') || n.includes('lac st')) return { code: '02', label: 'Saguenay–Lac-Saint-Jean' };
-    if (n.includes('gaspesie') || n.includes('madeleine')) return { code: '11', label: 'Gaspésie–Îles-de-la-Madeleine' };
-    if (n.includes('abitibi') || n.includes('temiscamingue')) return { code: '08', label: 'Abitibi-Témiscamingue' };
-    if (n.includes('chaudiere') || n.includes('appalaches')) return { code: '12', label: 'Chaudière-Appalaches' };
-    if (n.includes('centre-du-quebec') || n.includes('centre du quebec')) return { code: '17', label: 'Centre-du-Québec' };
-    if (n.includes('bas-saint-laurent') || n.includes('bas saint')) return { code: '01', label: 'Bas-Saint-Laurent' };
-    if (n.includes('monteregie')) return { code: '16', label: 'Montérégie' };
-    if (n.includes('lanaudiere')) return { code: '14', label: 'Lanaudière' };
-    if (n.includes('laurentides')) return { code: '15', label: 'Laurentides' };
-    if (n.includes('outaouais')) return { code: '07', label: 'Outaouais' };
-    if (n.includes('estrie') || n.includes('eastern townships')) return { code: '05', label: 'Estrie' };
-    if (n.includes('mauricie')) return { code: '04', label: 'Mauricie' };
-    if (n.includes('cote-nord') || n.includes('cote nord')) return { code: '09', label: 'Côte-Nord' };
-    if (n.includes('nord-du-quebec') || n.includes('nunavik')) return { code: '10', label: 'Nord-du-Québec' };
-    if (n.includes('montreal') || n.includes('île de montréal') || n.includes('ile de montreal')) return { code: '06', label: 'Montréal' };
-    if (n.includes('laval')) return { code: '13', label: 'Laval' };
-    return null;
+  function regionOptions(jurKey) {
+    const pack = global.MutuaRuntimePacks && global.MutuaRuntimePacks[jurKey];
+    const options = pack && pack.formOptions && pack.formOptions.regions;
+    return Array.isArray(options) ? options : [];
   }
 
-  function matchQcRegionFromCity(cityName) {
-    const k = normKey(cityName);
-    if (QC_CITY_TO_REGION[k]) {
-      const code = QC_CITY_TO_REGION[k];
-      const row = REGIONS_QC.find((r) => r[0] === code);
-      return row ? { code: row[0], label: row[1] } : { code, label: code };
-    }
-    // partial match (e.g. "Saint-Hyacinthe (Québec)")
-    for (const [city, code] of Object.entries(QC_CITY_TO_REGION)) {
-      if (k.includes(city) || city.includes(k)) {
-        const row = REGIONS_QC.find((r) => r[0] === code);
-        return row ? { code: row[0], label: row[1] } : { code, label: code };
+  function matchRegionFromText(text, jurKey) {
+    const n = normKey(text);
+    const options = regionOptions(jurKey);
+    for (const option of options) {
+      if (n.includes(normKey(option.label))) return { code: option.code, label: option.label };
+      const aliases = Array.isArray(option.aliases) ? option.aliases : [];
+      if (aliases.some(function (alias) { return n.includes(normKey(alias)); })) {
+        return { code: option.code, label: option.label };
       }
     }
     return null;
@@ -533,12 +418,10 @@
     const display = result.display_name || '';
     const blob = [display, addr.county, addr.state_district, addr.region, addr.suburb, city].filter(Boolean).join(' | ');
 
-    if (jurKey === 'qc') {
-      // Nominatim often exposes Québec admin regions as state_district
+    if (meta.regionMode === 'select') {
       return (
-        matchQcRegionFromText(addr.state_district || '') ||
-        matchQcRegionFromCity(city) ||
-        matchQcRegionFromText(blob) ||
+        matchRegionFromText(addr.state_district || '', jurKey) ||
+        matchRegionFromText(blob, jurKey) ||
         null
       );
     }
@@ -678,7 +561,7 @@
     if (lang === 'fr') {
       const act = sentence ? raw.charAt(0).toLowerCase() + raw.slice(1) : raw;
       const obj = frObjectPhrase(act);
-      if (ir === 'worker') {
+      if (ir === 'worker' || ir === 'worker_shareholder') {
         if (sentence && !/^(de |d'|du |des |de la |de l')/i.test(act)) {
           return 'Offrir du travail digne à ses membres travailleurs. But de la coopérative : '
             + act + ' (secteur : ' + s + ').';
@@ -695,7 +578,7 @@
     }
     let act = raw.replace(/^(de la |de l'|du |des |de |d')/i, '').trim();
     if (sentence) act = act.charAt(0).toLowerCase() + act.slice(1);
-    if (ir === 'worker') {
+    if (ir === 'worker' || ir === 'worker_shareholder') {
       return sentence
         ? ('Provide fair work to worker-members. Co-operative purpose: ' + act + ' (sector: ' + s + ').')
         : ('Provide fair work to worker-members by producing and selling ' + act + ' (sector: ' + s + ').');
@@ -1526,16 +1409,64 @@
     });
   }
 
-  function fillRegionsQc(selectId) {
-    const sel = document.getElementById(selectId || 'region-admin');
-    if (!sel || sel.options.length > 2) return;
-    sel.innerHTML = '<option value="">— Choisir —</option>';
-    REGIONS_QC.forEach(([code, label]) => {
+  function ensureSelect(id) {
+    const current = document.getElementById(id);
+    if (!current || current.tagName === 'SELECT') return current;
+    const select = document.createElement('select');
+    Array.from(current.attributes).forEach(function (attr) {
+      if (attr.name !== 'list' && attr.name !== 'type') select.setAttribute(attr.name, attr.value);
+    });
+    select.classList.add('select');
+    current.replaceWith(select);
+    return select;
+  }
+
+  function fillRegionSelect(jurKey) {
+    const options = regionOptions(jurKey);
+    if (!options.length) return;
+    const sel = ensureSelect('region-admin');
+    if (!sel) return;
+    sel.innerHTML = '<option value="">— Choisir une région —</option>';
+    options.forEach(function (region) {
       const o = document.createElement('option');
-      o.value = code;
-      o.textContent = `${code} · ${label}`;
+      o.value = region.code;
+      o.textContent = region.code + ' · ' + region.label;
       sel.appendChild(o);
     });
+  }
+
+  function fillSelectFromValues(id, values, selected) {
+    const sel = document.getElementById(id);
+    if (!sel || !Array.isArray(values) || !values.length) return;
+    sel.innerHTML = '';
+    values.forEach(function (item) {
+      const value = typeof item === 'object' ? (item.value ?? item.id ?? item.code) : item;
+      const label = typeof item === 'object' ? (item.label ?? String(value)) : String(item);
+      const option = document.createElement('option');
+      option.value = String(value);
+      option.textContent = label;
+      sel.appendChild(option);
+    });
+    if (selected != null && Array.from(sel.options).some(function (o) { return o.value === String(selected); })) {
+      sel.value = String(selected);
+    }
+  }
+
+  function applyPackFormOptions(jurKey, pack) {
+    const options = pack.formOptions || {};
+    const defaults = options.defaults || {};
+    if (pack.regionMode === 'select') fillRegionSelect(jurKey);
+    fillSelectFromValues('langue', options.language_options, defaults.document_language);
+    const sectors = (options.scian_sectors || []).map(function (sector) {
+      return { value: sector.code + '|' + sector.label, label: sector.label };
+    });
+    fillSelectFromValues('secteur-scian', sectors);
+    fillSelectFromValues('taille-prevue', options.size_bands_statcan_inspired, 'micro');
+    fillSelectFromValues('nb-admin', options.board_size_suggestions, defaults.board_size);
+    fillSelectFromValues('mandat-annees', options.term_length_suggestions, defaults.term_years);
+    fillSelectFromValues('exercice-fin', options.fiscal_year_end_suggestions, defaults.fiscal_year_end);
+    const share = document.getElementById('valeur-part');
+    if (share && defaults.share_value != null) share.value = String(defaults.share_value);
   }
 
   function wrapWizardShell() {
@@ -1692,26 +1623,10 @@
   async function bootGenerator(jurKey) {
     jurKey = resolveJurKey(jurKey);
     await loadAllRuntimePacks();
-    // Load full pack for selected jurisdiction (not catalogue shell)
-    const _jurQ = (function () {
-      try { return new URLSearchParams(window.location.search || '').get('jur'); } catch (e) { return null; }
-    })();
-    if (_jurQ) {
-      const _pk = await loadJurisdictionPack(String(_jurQ).toLowerCase());
-      showGradeBanner(_jurQ, _pk || (global.MutuaRuntimePacks && global.MutuaRuntimePacks[String(_jurQ).toLowerCase()]));
-    }
-
-    if (!JUR[jurKey]) {
-      mergeRuntimePack(jurKey, {
-        id: jurKey.toUpperCase(),
-        name: jurKey,
-        law: { name: 'Local co-operative statute (verify)' },
-        langDefault: 'en',
-        fieldReady: false,
-        types: GENERIC_TYPES_EN.slice(),
-      });
-    }
-    await tryLoadJurisdictionPack(jurKey);
+    const packResult = await loadJurisdictionPack(jurKey);
+    renderPackLoadResult(packResult, jurKey);
+    if (packResult.status !== 'ready') return packResult;
+    const pack = packResult.pack;
     const meta = getJurMeta(jurKey);
 
     // Original UI language = pack language (es for AR, fr for QC, …)
@@ -1720,6 +1635,9 @@
     const lang = (meta.langDefault === 'fr' || uiLang === 'fr') ? (meta.langDefault === 'fr' ? 'fr' : (uiLang === 'fr' ? 'fr' : 'en')) : (uiLang === 'fr' ? 'fr' : 'en');
     // Prefer uiLang for chrome; handbook collectData uses langDefault/fr|en
     document.documentElement.lang = uiLang;
+    if (global.CoopTranslate && typeof global.CoopTranslate.setSourceLanguage === 'function') {
+      global.CoopTranslate.setSourceLanguage(uiLang, meta.name || jurKey);
+    }
 
     const oldBanner = document.getElementById('jur-status-banner');
     if (oldBanner) oldBanner.remove();
@@ -1735,9 +1653,9 @@
       if (brandSpan) brandSpan.textContent = (meta.name || meta.id || jurKey);
     }
 
-    // SCIAN labels: fr/en packs; other UI langs fall back to EN sector labels
+    // Source-owned form options win over shared presentation defaults.
     fillScianSelect('secteur-scian', uiLang === 'fr' ? 'fr' : 'en');
-    if (jurKey === 'qc' || meta.regionMode === 'select') fillRegionsQc('region-admin');
+    applyPackFormOptions(jurKey, pack);
     enhanceCityField(jurKey);
 
     // Types from THIS pack only (3, 5, or more — local law first)
@@ -1761,6 +1679,7 @@
       }
     }
     document.body.classList.add('has-jur-identity');
+    showGradeBanner(jurKey, pack);
 
     if (global.MutuaUI && MutuaUI.initWizard) MutuaUI.initWizard();
     else {
@@ -1854,33 +1773,12 @@
       e.preventDefault();
       generateCharter();
     });
-  }
-
-  /**
-   * Future G20 / world packs: bots can drop assets/jurisdictions/<key>.json
-   * { id, name, law, registry, province, countryCodes, stateNames, regions: [[code,label],...] }
-   * Without breaking existing pages.
-   */
-  async function tryLoadJurisdictionPack(jurKey) {
-    try {
-      const res = await fetch('assets/jurisdictions/' + jurKey + '.json', { cache: 'no-store' });
-      if (!res.ok) return;
-      const pack = await res.json();
-      if (!pack || !pack.id) return;
-      JUR[jurKey] = Object.assign({}, JUR[jurKey] || {}, pack);
-      if (Array.isArray(pack.regions) && pack.regions.length && jurKey === 'qc') {
-        // allow pack to extend region list UI later
-      }
-      console.log('[Mutua] Jurisdiction pack loaded:', pack.id);
-    } catch (_) {
-      /* no pack yet — fine */
-    }
+    return packResult;
   }
 
   global.MutuaGen = {
     JUR,
     SCIAN,
-    REGIONS_QC,
     SIZE,
     GENERIC_TYPES_EN,
     buildMission,
@@ -1894,6 +1792,7 @@
     loadAllRuntimePacks,
     loadRegistry,
     loadJurisdictionPack,
+    renderPackLoadResult,
     gradeMessage,
     mergeRuntimePack,
     getJurMeta,
@@ -1902,6 +1801,6 @@
     recordInsight,
     nominatimSearch,
     applyPlaceFromQuery,
-    tryLoadJurisdictionPack,
+    applyPackFormOptions,
   };
 })(typeof window !== 'undefined' ? window : globalThis);

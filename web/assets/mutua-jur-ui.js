@@ -506,7 +506,7 @@
     const path = String((meta && meta.path) || '');
     const head = path.split('/')[0].toLowerCase();
     if (head === 'uk') return 'gb';
-    // Path “AU” alone is African Union in G20_REGISTRY; “AU/NT” is Australia.
+    // Path “AU” alone is African Union in the Registry / leaf blueprints; “AU/NT” is Australia.
     if (head === 'au' && path.indexOf('/') < 0) return '';
     if (head === 'au' && /african|union/i.test(nameBlob)) return '';
     if (head.length === 2) return head;
@@ -596,7 +596,7 @@
 
   function examplesFor(jurKey, meta) {
     const key = String(jurKey || '').toLowerCase();
-    // 1) Pack from bots (generate_g20_runtime.py) — source of truth
+    // 1) Pack from bots (build_pack_projections.py) — source of truth
     if (meta && meta.examples && typeof meta.examples === 'object' && (meta.examples.cities || meta.examples.name)) {
       return meta.examples;
     }

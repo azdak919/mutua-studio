@@ -5,8 +5,8 @@
   "packVersion": "0.1.0",
   "specVersion": "1.0.0",
   "grade": "S0",
-  "sourceCommit": "91272574120ea60827e3b897d832109aa4139906",
-  "generatedAt": "2026-07-16T02:25:52Z",
+  "sourceCommit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4",
+  "generatedAt": "2026-07-16T02:38:27Z",
   "lastVerified": "2026-07-13",
   "status": "scaffold",
   "path": "US/NY",
@@ -18,8 +18,8 @@
   "countryName_en": "United States",
   "law": {
     "name": "New York Cooperative Corporations Law",
-    "registry": "Local co-operative registry (verify)",
-    "source_url": "https://www.nysenate.gov/legislation/laws/CCO"
+    "source_url": "https://www.nysenate.gov/legislation/laws/CCO",
+    "registry": "Local co-operative registry (verify)"
   },
   "legalSources": [
     {
@@ -134,7 +134,16 @@
   "lang": "en",
   "langDefault": "en",
   "uiLang": "en",
+  "province": "New York",
+  "countryCodes": "us",
+  "stateNames": [
+    "new york"
+  ],
+  "regionMode": "text",
+  "regionLabelFr": "Région",
+  "regionLabelEn": "Region",
   "fieldReady": false,
+  "usableInStudio": true,
   "disclaimerLevel": "draft",
   "hierarchy": "local_law_first_then_core",
   "licenses": {
@@ -150,5 +159,6 @@
     "visible_in_atlas": true,
     "visible_in_studio": true
   },
-  "contentHash": "sha256:2338e514593c637a06481ed102cba87c0b592d8e0d2b7c73a4f32a28cf5e9cc5"
+  "generatorUrl": "web/generate.html?jur=us-ny",
+  "contentHash": "sha256:8f109a9e21acf7f22ed009efec46ce28d79ac0e5f9a708c6e963287c162f6ad4"
 }

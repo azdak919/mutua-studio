@@ -5,8 +5,8 @@
   "packVersion": "0.1.0",
   "specVersion": "1.0.0",
   "grade": "S0",
-  "sourceCommit": "91272574120ea60827e3b897d832109aa4139906",
-  "generatedAt": "2026-07-16T02:25:52Z",
+  "sourceCommit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4",
+  "generatedAt": "2026-07-16T02:38:27Z",
   "lastVerified": "2026-07-15",
   "status": "scaffold",
   "path": "BR",
@@ -18,8 +18,8 @@
   "countryName_en": "Brazil",
   "law": {
     "name": "Lei nº 5.764/1971 (Política Nacional de Cooperativismo) e alterações",
-    "registry": "Local co-operative registry (verify)",
-    "source_url": "https://www.planalto.gov.br/ccivil_03/leis/l5764.htm"
+    "source_url": "https://www.planalto.gov.br/ccivil_03/leis/l5764.htm",
+    "registry": "Local co-operative registry (verify)"
   },
   "legalSources": [
     {
@@ -134,10 +134,19 @@
     "has_form_options": false
   },
   "templates": {},
-  "lang": "pt",
+  "lang": "en",
   "langDefault": "en",
   "uiLang": "pt",
+  "province": "Brasil",
+  "countryCodes": "br",
+  "stateNames": [
+    "brasil"
+  ],
+  "regionMode": "text",
+  "regionLabelFr": "Région",
+  "regionLabelEn": "Region",
   "fieldReady": false,
+  "usableInStudio": true,
   "disclaimerLevel": "draft",
   "hierarchy": "local_law_first_then_core",
   "licenses": {
@@ -153,5 +162,6 @@
     "visible_in_atlas": true,
     "visible_in_studio": true
   },
-  "contentHash": "sha256:cd2ee238f43f6a13e3a809b8200d9d83ffedcdd98fc77e251771980389ccb477"
+  "generatorUrl": "web/generate.html?jur=br",
+  "contentHash": "sha256:e3b2d3552adbff240d263208ff856695f7745c79039fbba768e24231b46b620f"
 }

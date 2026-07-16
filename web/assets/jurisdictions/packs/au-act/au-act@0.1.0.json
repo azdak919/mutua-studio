@@ -5,8 +5,8 @@
   "packVersion": "0.1.0",
   "specVersion": "1.0.0",
   "grade": "S0",
-  "sourceCommit": "91272574120ea60827e3b897d832109aa4139906",
-  "generatedAt": "2026-07-16T02:25:52Z",
+  "sourceCommit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4",
+  "generatedAt": "2026-07-16T02:38:27Z",
   "lastVerified": "2026-07-15",
   "status": "scaffold",
   "path": "AU/ACT",
@@ -18,8 +18,8 @@
   "countryName_en": "Australia",
   "law": {
     "name": "Co-operatives National Law (ACT) Act 2017",
-    "registry": "Local co-operative registry (verify)",
-    "source_url": "https://www.legislation.act.gov.au/"
+    "source_url": "https://www.legislation.act.gov.au/",
+    "registry": "Local co-operative registry (verify)"
   },
   "legalSources": [
     {
@@ -135,7 +135,16 @@
   "lang": "en",
   "langDefault": "en",
   "uiLang": "en",
+  "province": "Australian Capital Territory",
+  "countryCodes": "au",
+  "stateNames": [
+    "australian capital territory"
+  ],
+  "regionMode": "text",
+  "regionLabelFr": "Région",
+  "regionLabelEn": "Region",
   "fieldReady": false,
+  "usableInStudio": true,
   "disclaimerLevel": "draft",
   "hierarchy": "local_law_first_then_core",
   "licenses": {
@@ -151,5 +160,6 @@
     "visible_in_atlas": true,
     "visible_in_studio": true
   },
-  "contentHash": "sha256:637952698dee8f49295f2ea6d8cae320fd84f78ccd30223dd12d792db637d3f1"
+  "generatorUrl": "web/generate.html?jur=au-act",
+  "contentHash": "sha256:d660c954bb2a39337e5abc906bd831779a86b590b5ef01c8c8e2fcdddb69894a"
 }

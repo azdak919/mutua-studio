@@ -5,8 +5,8 @@
   "packVersion": "0.1.0",
   "specVersion": "1.0.0",
   "grade": "S0",
-  "sourceCommit": "91272574120ea60827e3b897d832109aa4139906",
-  "generatedAt": "2026-07-16T02:25:52Z",
+  "sourceCommit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4",
+  "generatedAt": "2026-07-16T02:38:27Z",
   "lastVerified": "2026-07-15",
   "status": "scaffold",
   "path": "GB/EWS",
@@ -18,8 +18,8 @@
   "countryName_en": "United Kingdom",
   "law": {
     "name": "Co-operative and Community Benefit Societies Act 2014",
-    "registry": "Local co-operative registry (verify)",
-    "source_url": "https://www.legislation.gov.uk/ukpga/2014/14"
+    "source_url": "https://www.legislation.gov.uk/ukpga/2014/14",
+    "registry": "Local co-operative registry (verify)"
   },
   "legalSources": [
     {
@@ -134,7 +134,16 @@
   "lang": "en",
   "langDefault": "en",
   "uiLang": "en",
+  "province": "England and Wales",
+  "countryCodes": "gb",
+  "stateNames": [
+    "england and wales"
+  ],
+  "regionMode": "text",
+  "regionLabelFr": "Région",
+  "regionLabelEn": "Region",
   "fieldReady": false,
+  "usableInStudio": true,
   "disclaimerLevel": "draft",
   "hierarchy": "local_law_first_then_core",
   "licenses": {
@@ -150,5 +159,6 @@
     "visible_in_atlas": true,
     "visible_in_studio": true
   },
-  "contentHash": "sha256:c6ffd5d3dd7308f82e7bd18620ed1d865e7d447aa17bc04882e38eea05d81234"
+  "generatorUrl": "web/generate.html?jur=gb-ews",
+  "contentHash": "sha256:2133301bd451b427c529b4ca5502d0ded95b5a48fe0631a0d09596d47313a4dc"
 }

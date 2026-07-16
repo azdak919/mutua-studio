@@ -5,8 +5,8 @@
   "packVersion": "0.1.0",
   "specVersion": "1.0.0",
   "grade": "S0",
-  "sourceCommit": "91272574120ea60827e3b897d832109aa4139906",
-  "generatedAt": "2026-07-16T02:25:52Z",
+  "sourceCommit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4",
+  "generatedAt": "2026-07-16T02:38:27Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "IN/MH",
@@ -18,8 +18,8 @@
   "countryName_en": "India",
   "law": {
     "name": "Maharashtra Co-operative Societies Act, 1960",
-    "registry": "Local co-operative registry (verify)",
-    "source_url": "https://www.maharashtra.gov.in/"
+    "source_url": "https://www.maharashtra.gov.in/",
+    "registry": "Local co-operative registry (verify)"
   },
   "legalSources": [
     {
@@ -135,7 +135,16 @@
   "lang": "en",
   "langDefault": "en",
   "uiLang": "en",
+  "province": "महाराष्ट्र / Maharashtra",
+  "countryCodes": "in",
+  "stateNames": [
+    "महाराष्ट्र / maharashtra"
+  ],
+  "regionMode": "text",
+  "regionLabelFr": "Région",
+  "regionLabelEn": "Region",
   "fieldReady": false,
+  "usableInStudio": true,
   "disclaimerLevel": "draft",
   "hierarchy": "local_law_first_then_core",
   "licenses": {
@@ -151,5 +160,6 @@
     "visible_in_atlas": true,
     "visible_in_studio": true
   },
-  "contentHash": "sha256:11f2b2798cbb63c765bf0ed8acd15a66b327201ea45a33b7c5105c027c31861e"
+  "generatorUrl": "web/generate.html?jur=in-mh",
+  "contentHash": "sha256:6156f393176654e4764d5b37320f0fe043bd85700b2789cd10ed2b355fd3094b"
 }

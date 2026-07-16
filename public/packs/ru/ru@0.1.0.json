@@ -5,8 +5,8 @@
   "packVersion": "0.1.0",
   "specVersion": "1.0.0",
   "grade": "S0",
-  "sourceCommit": "91272574120ea60827e3b897d832109aa4139906",
-  "generatedAt": "2026-07-16T02:25:52Z",
+  "sourceCommit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4",
+  "generatedAt": "2026-07-16T02:38:27Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "RU",
@@ -18,8 +18,8 @@
   "countryName_en": "Russia",
   "law": {
     "name": "Federal laws on production / consumer cooperatives (verify current titles)",
-    "registry": "Local co-operative registry (verify)",
-    "source_url": "http://pravo.gov.ru/"
+    "source_url": "http://pravo.gov.ru/",
+    "registry": "Local co-operative registry (verify)"
   },
   "legalSources": [
     {
@@ -132,10 +132,19 @@
     "has_form_options": false
   },
   "templates": {},
-  "lang": "ru",
+  "lang": "en",
   "langDefault": "en",
   "uiLang": "ru",
+  "province": "Россия",
+  "countryCodes": "ru",
+  "stateNames": [
+    "россия"
+  ],
+  "regionMode": "text",
+  "regionLabelFr": "Région",
+  "regionLabelEn": "Region",
   "fieldReady": false,
+  "usableInStudio": true,
   "disclaimerLevel": "draft",
   "hierarchy": "local_law_first_then_core",
   "licenses": {
@@ -151,5 +160,6 @@
     "visible_in_atlas": true,
     "visible_in_studio": true
   },
-  "contentHash": "sha256:4de60c7458ee6530372ca6d942abbafe00a4296d7a6baed43f352de5e7f319d5"
+  "generatorUrl": "web/generate.html?jur=ru",
+  "contentHash": "sha256:4473fc1fa45edc713c9ae068ea60505242decc21bac2399dde429fa141351e74"
 }

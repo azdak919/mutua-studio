@@ -5,8 +5,8 @@
   "packVersion": "0.1.0",
   "specVersion": "1.0.0",
   "grade": "S0",
-  "sourceCommit": "91272574120ea60827e3b897d832109aa4139906",
-  "generatedAt": "2026-07-16T02:25:52Z",
+  "sourceCommit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4",
+  "generatedAt": "2026-07-16T02:38:27Z",
   "lastVerified": "2026-07-13",
   "status": "scaffold",
   "path": "SA",
@@ -18,8 +18,8 @@
   "countryName_en": "Saudi Arabia",
   "law": {
     "name": "Cooperative Societies Law / related regulations (verify official title)",
-    "registry": "Local co-operative registry (verify)",
-    "source_url": "https://www.my.gov.sa/"
+    "source_url": "https://www.my.gov.sa/",
+    "registry": "Local co-operative registry (verify)"
   },
   "legalSources": [
     {
@@ -132,10 +132,19 @@
     "has_form_options": false
   },
   "templates": {},
-  "lang": "ar",
+  "lang": "en",
   "langDefault": "en",
   "uiLang": "ar",
+  "province": "السعودية",
+  "countryCodes": "sa",
+  "stateNames": [
+    "السعودية"
+  ],
+  "regionMode": "text",
+  "regionLabelFr": "Région",
+  "regionLabelEn": "Region",
   "fieldReady": false,
+  "usableInStudio": true,
   "disclaimerLevel": "draft",
   "hierarchy": "local_law_first_then_core",
   "licenses": {
@@ -151,5 +160,6 @@
     "visible_in_atlas": true,
     "visible_in_studio": true
   },
-  "contentHash": "sha256:3b7367550414caeab25b3074b70c0aefac96eac22c44194cae37e82c0ceec930"
+  "generatorUrl": "web/generate.html?jur=sa",
+  "contentHash": "sha256:0cca5617babd685e7adcd56c7a209c2b752864f2f74f2e8d25a20f2c686dd432"
 }

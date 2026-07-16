@@ -55,6 +55,10 @@
       purchasing: 'purchasing', credito: 'purchasing', kredit: 'purchasing',
       general: 'general',
     };
+    const runtimePack = global.MutuaRuntimePacks && global.MutuaRuntimePacks[data.jurKey];
+    const localType = runtimePack && Array.isArray(runtimePack.types)
+      ? runtimePack.types.find(function (type) { return type.id === data.coopType; })
+      : null;
     const classes = [];
     if (data.membresUtilisateurs) classes.push({ id: 'user', enabled: true });
     if (data.membresTravailleurs) classes.push({ id: 'worker', enabled: true });
@@ -81,7 +85,7 @@
       identity: {
         legalName: data.coopName,
         displayName: null, // filled by jurisdiction compiler
-        coopType: typeMap[data.coopType] || 'multi_stakeholder',
+        coopType: (localType && localType.ir) || typeMap[data.coopType] || 'general',
         coopTypeRaw: data.coopType,
         registeredOfficeCity: data.siegeVille,
         province: data.meta && data.meta.province,
@@ -339,11 +343,13 @@
       list: memberLines,
     });
 
-    if (pack.key === 'qc' && ir.identity.coopType === 'multi_stakeholder') {
+    if (pack.constraints && pack.constraints.solidarityMinClasses > 0 && ir.identity.coopType === 'multi_stakeholder') {
       articles.push({
         n: '3.5b',
-        title: fr ? 'Note — solidarité' : 'Note — multi-stakeholder',
-        text: 'Une coopérative de solidarité doit comporter au moins deux catégories de membres (loi du Québec).',
+        title: fr ? 'Note — catégories de membres' : 'Note — member classes',
+        text: fr
+          ? ('Ce type de coopérative doit comporter au moins ' + pack.constraints.solidarityMinClasses + ' catégories de membres selon la loi locale.')
+          : ('This co-operative type requires at least ' + pack.constraints.solidarityMinClasses + ' member classes under local law.'),
       });
     }
 

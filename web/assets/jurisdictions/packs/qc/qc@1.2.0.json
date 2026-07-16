@@ -5,8 +5,8 @@
   "packVersion": "1.2.0",
   "specVersion": "1.0.0",
   "grade": "S2",
-  "sourceCommit": "91272574120ea60827e3b897d832109aa4139906",
-  "generatedAt": "2026-07-16T02:25:52Z",
+  "sourceCommit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4",
+  "generatedAt": "2026-07-16T02:38:27Z",
   "lastVerified": "2026-07-15",
   "status": "live",
   "path": "CA/QC",
@@ -17,25 +17,25 @@
   "countryName": "Canada",
   "countryName_en": "Canada",
   "law": {
-    "name": "Loi sur les coopératives (RLRQ, c. C-67.2)",
-    "registry": "Registraire des entreprises du Québec (REQ)",
-    "source_url": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-67.2"
+    "name": "Loi sur les coopératives",
+    "source_url": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-67.2",
+    "registry": "Registraire des entreprises du Québec (REQ)"
   },
   "legalSources": [
     {
-      "name": "Loi sur les coopératives (RLRQ, c. C-67.2)",
+      "name": "Loi sur les coopératives",
       "url": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-67.2"
     }
   ],
   "lexicon": {
     "mission": "but",
-    "missionLegal": "but",
+    "missionLegal": "objet",
     "articles": "statuts",
-    "bylaws": "règlement interne",
+    "bylaws": "règlement de régie interne",
     "board": "conseil d’administration",
     "shares": "parts",
     "patronage": "ristournes",
-    "reserve": "réserve impartageable",
+    "reserve": "réserve générale",
     "office": "siège social",
     "meeting": "assemblée des membres"
   },
@@ -46,10 +46,116 @@
     "languageCharter": true
   },
   "formOptions": {
-    "_comment": "Options du générateur QC — alignées Loi C-67.2, régions admin. Québec, et secteurs SCIAN (Statistique Canada) pour portrait comparable de l'économie sociale / coopératives.",
+    "schema_version": "1.0",
+    "_comment": "Contrat de formulaire Québec — projection d’interface dérivée de la leaf CA/QC.",
     "jurisdiction": "CA/QC",
-    "inherits": "../TEMPLATE/form_options.json",
-    "regions_administratives_qc": [
+    "inherits": "../../TEMPLATE/form_options.json",
+    "ui": {
+      "language": "fr",
+      "region": {
+        "mode": "select",
+        "label": "Région administrative",
+        "auto_detect": true
+      }
+    },
+    "cooperative_types": [
+      {
+        "id": "producteurs",
+        "ir": "producer",
+        "label": "Coopérative de producteurs",
+        "hint": "Les membres utilisent les services de la coopérative pour leur profession ou leur entreprise.",
+        "legal_reference": "Loi sur les coopératives, titre II, chapitre I",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        }
+      },
+      {
+        "id": "consommateurs",
+        "ir": "consumer",
+        "label": "Coopérative de consommateurs",
+        "hint": "La coopérative fournit à ses membres des biens ou services pour leur usage personnel.",
+        "legal_reference": "Loi sur les coopératives, titre II, chapitre IV",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        }
+      },
+      {
+        "id": "travail",
+        "ir": "worker",
+        "label": "Coopérative de travail",
+        "hint": "La coopérative fournit du travail à ses membres et membres auxiliaires.",
+        "legal_reference": "Loi sur les coopératives, art. 222",
+        "defaultMembers": {
+          "user": false,
+          "worker": true,
+          "support": false
+        }
+      },
+      {
+        "id": "travailleurs_actionnaire",
+        "ir": "worker_shareholder",
+        "label": "Coopérative de travailleurs actionnaire",
+        "hint": "Les membres acquièrent et détiennent collectivement des actions de la société qui les emploie.",
+        "legal_reference": "Loi sur les coopératives, art. 225",
+        "defaultMembers": {
+          "user": false,
+          "worker": true,
+          "support": false
+        }
+      },
+      {
+        "id": "solidarite",
+        "ir": "multi_stakeholder",
+        "label": "Coopérative de solidarité",
+        "hint": "Au moins deux catégories parmi les membres utilisateurs, travailleurs et de soutien.",
+        "legal_reference": "Loi sur les coopératives, art. 226.1",
+        "defaultMembers": {
+          "user": true,
+          "worker": true,
+          "support": false
+        }
+      }
+    ],
+    "type_labels": {
+      "producer": "de producteurs",
+      "consumer": "de consommateurs",
+      "worker": "de travail",
+      "worker_shareholder": "de travailleurs actionnaire",
+      "multi_stakeholder": "de solidarité",
+      "general": ""
+    },
+    "lexicon": {
+      "mission": "but",
+      "missionLegal": "objet",
+      "articles": "statuts",
+      "bylaws": "règlement de régie interne",
+      "board": "conseil d’administration",
+      "shares": "parts",
+      "patronage": "ristournes",
+      "reserve": "réserve générale",
+      "office": "siège social",
+      "meeting": "assemblée des membres"
+    },
+    "constraints": {
+      "solidarityMinClasses": 2,
+      "supportBoardMaxThird": true,
+      "reserveMinPercent": 10,
+      "languageCharter": true
+    },
+    "mission_legal_note": "En droit québécois, ce but constitue l’« objet » de la coopérative au sens de la Loi sur les coopératives (C-67.2).",
+    "registry_label": "Registraire des entreprises du Québec (REQ)",
+    "defaults": {
+      "document_language": "français",
+      "board_size": 5,
+      "term_years": 3,
+      "fiscal_year_end": "31 décembre",
+      "share_value": 10
+    },
+    "regions": [
       {
         "code": "01",
         "label": "Bas-Saint-Laurent"
@@ -283,21 +389,11 @@
   },
   "types": [
     {
-      "id": "travailleurs",
-      "ir": "worker",
-      "label": "Travailleurs",
-      "hint": "Les membres travaillent dans l’entreprise (Loi sur les coopératives)",
-      "defaultMembers": {
-        "user": false,
-        "worker": true,
-        "support": false
-      }
-    },
-    {
-      "id": "consommateurs",
-      "ir": "consumer",
-      "label": "Consommateurs",
-      "hint": "Les membres utilisent les biens ou services",
+      "id": "producteurs",
+      "ir": "producer",
+      "label": "Coopérative de producteurs",
+      "hint": "Les membres utilisent les services de la coopérative pour leur profession ou leur entreprise.",
+      "legal_reference": "Loi sur les coopératives, titre II, chapitre I",
       "defaultMembers": {
         "user": true,
         "worker": false,
@@ -305,10 +401,47 @@
       }
     },
     {
+      "id": "consommateurs",
+      "ir": "consumer",
+      "label": "Coopérative de consommateurs",
+      "hint": "La coopérative fournit à ses membres des biens ou services pour leur usage personnel.",
+      "legal_reference": "Loi sur les coopératives, titre II, chapitre IV",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "travail",
+      "ir": "worker",
+      "label": "Coopérative de travail",
+      "hint": "La coopérative fournit du travail à ses membres et membres auxiliaires.",
+      "legal_reference": "Loi sur les coopératives, art. 222",
+      "defaultMembers": {
+        "user": false,
+        "worker": true,
+        "support": false
+      }
+    },
+    {
+      "id": "travailleurs_actionnaire",
+      "ir": "worker_shareholder",
+      "label": "Coopérative de travailleurs actionnaire",
+      "hint": "Les membres acquièrent et détiennent collectivement des actions de la société qui les emploie.",
+      "legal_reference": "Loi sur les coopératives, art. 225",
+      "defaultMembers": {
+        "user": false,
+        "worker": true,
+        "support": false
+      }
+    },
+    {
       "id": "solidarite",
       "ir": "multi_stakeholder",
-      "label": "Solidarité",
-      "hint": "Au moins deux catégories de membres (C-67.2)",
+      "label": "Coopérative de solidarité",
+      "hint": "Au moins deux catégories parmi les membres utilisateurs, travailleurs et de soutien.",
+      "legal_reference": "Loi sur les coopératives, art. 226.1",
       "defaultMembers": {
         "user": true,
         "worker": true,
@@ -317,13 +450,11 @@
     }
   ],
   "typeLabels": {
-    "worker": "de travailleurs",
-    "consumer": "de consommateurs",
-    "multi_stakeholder": "multi-parties prenantes",
     "producer": "de producteurs",
-    "housing": "d’habitation",
-    "agricultural": "agricole",
-    "purchasing": "d’achat groupé",
+    "consumer": "de consommateurs",
+    "worker": "de travail",
+    "worker_shareholder": "de travailleurs actionnaire",
+    "multi_stakeholder": "de solidarité",
     "general": ""
   },
   "missionLegalNote": "En droit québécois, ce but constitue l’« objet » de la coopérative au sens de la Loi sur les coopératives (C-67.2).",
@@ -343,7 +474,16 @@
   "lang": "fr",
   "langDefault": "fr",
   "uiLang": "fr",
+  "province": "Québec",
+  "countryCodes": "ca",
+  "stateNames": [
+    "québec"
+  ],
+  "regionMode": "select",
+  "regionLabelFr": "Région administrative",
+  "regionLabelEn": "Region",
   "fieldReady": true,
+  "usableInStudio": true,
   "disclaimerLevel": "standard",
   "hierarchy": "local_law_first_then_core",
   "licenses": {
@@ -359,5 +499,6 @@
     "visible_in_atlas": true,
     "visible_in_studio": true
   },
-  "contentHash": "sha256:952991f9047cd45d68efaa3eb0e9c6e74669d042826f2fd952ad848514e194cb"
+  "generatorUrl": "web/generate.html?jur=qc",
+  "contentHash": "sha256:263bee68fe53f51685ee94ca13db4331377001fe517e7b3f537ee3b915d8172e"
 }

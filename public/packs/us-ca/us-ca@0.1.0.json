@@ -5,8 +5,8 @@
   "packVersion": "0.1.0",
   "specVersion": "1.0.0",
   "grade": "S0",
-  "sourceCommit": "91272574120ea60827e3b897d832109aa4139906",
-  "generatedAt": "2026-07-16T02:25:52Z",
+  "sourceCommit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4",
+  "generatedAt": "2026-07-16T02:38:27Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "US/CA",
@@ -18,8 +18,8 @@
   "countryName_en": "United States",
   "law": {
     "name": "California Corporations Code — Cooperative Corporations",
-    "registry": "Local co-operative registry (verify)",
-    "source_url": "https://leginfo.legislature.ca.gov/"
+    "source_url": "https://leginfo.legislature.ca.gov/",
+    "registry": "Local co-operative registry (verify)"
   },
   "legalSources": [
     {
@@ -134,7 +134,16 @@
   "lang": "en",
   "langDefault": "en",
   "uiLang": "en",
+  "province": "California",
+  "countryCodes": "us",
+  "stateNames": [
+    "california"
+  ],
+  "regionMode": "text",
+  "regionLabelFr": "Région",
+  "regionLabelEn": "Region",
   "fieldReady": false,
+  "usableInStudio": true,
   "disclaimerLevel": "draft",
   "hierarchy": "local_law_first_then_core",
   "licenses": {
@@ -150,5 +159,6 @@
     "visible_in_atlas": true,
     "visible_in_studio": true
   },
-  "contentHash": "sha256:843128f68dc89b8f54896806b96220340c86ce4e7f607b626e8fdb1289326126"
+  "generatorUrl": "web/generate.html?jur=us-ca",
+  "contentHash": "sha256:a42773268310f70c4661507e1effde45918c49370c146e301849ce8c2fb4904b"
 }

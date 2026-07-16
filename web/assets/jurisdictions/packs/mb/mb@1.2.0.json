@@ -5,8 +5,8 @@
   "packVersion": "1.2.0",
   "specVersion": "1.0.0",
   "grade": "S2",
-  "sourceCommit": "91272574120ea60827e3b897d832109aa4139906",
-  "generatedAt": "2026-07-16T02:25:52Z",
+  "sourceCommit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4",
+  "generatedAt": "2026-07-16T02:38:27Z",
   "lastVerified": "2026-07-15",
   "status": "live",
   "path": "CA/MB",
@@ -17,14 +17,14 @@
   "countryName": "Canada",
   "countryName_en": "Canada",
   "law": {
-    "name": "The Cooperatives Act (Manitoba)",
-    "registry": "Companies Office (Manitoba)",
-    "source_url": "https://web2.gov.mb.ca/laws/statutes/ccsm/c223e.php"
+    "name": "The Cooperatives Act",
+    "source_url": "https://web2.gov.mb.ca/laws/statutes/ccsm/c223.php",
+    "registry": "Companies Office (Manitoba)"
   },
   "legalSources": [
     {
-      "name": "The Cooperatives Act (Manitoba)",
-      "url": "https://web2.gov.mb.ca/laws/statutes/ccsm/c223e.php"
+      "name": "The Cooperatives Act",
+      "url": "https://web2.gov.mb.ca/laws/statutes/ccsm/c223.php"
     }
   ],
   "lexicon": {
@@ -221,7 +221,16 @@
   "lang": "en",
   "langDefault": "en",
   "uiLang": "en",
+  "province": "Manitoba",
+  "countryCodes": "ca",
+  "stateNames": [
+    "manitoba"
+  ],
+  "regionMode": "text",
+  "regionLabelFr": "Région",
+  "regionLabelEn": "Region",
   "fieldReady": true,
+  "usableInStudio": true,
   "disclaimerLevel": "standard",
   "hierarchy": "local_law_first_then_core",
   "licenses": {
@@ -237,5 +246,6 @@
     "visible_in_atlas": true,
     "visible_in_studio": true
   },
-  "contentHash": "sha256:3163a9aa98c3c233a4f4aceae7165b3c937e97513adbba589737158e5a374681"
+  "generatorUrl": "web/generate.html?jur=mb",
+  "contentHash": "sha256:d3cf94f2348f884502a495cbbe87be69478afae9b98c79383079b5b95737fe5f"
 }

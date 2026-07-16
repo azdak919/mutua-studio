@@ -5,8 +5,8 @@
   "packVersion": "0.1.0",
   "specVersion": "1.0.0",
   "grade": "S0",
-  "sourceCommit": "91272574120ea60827e3b897d832109aa4139906",
-  "generatedAt": "2026-07-16T02:25:52Z",
+  "sourceCommit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4",
+  "generatedAt": "2026-07-16T02:38:27Z",
   "lastVerified": "2026-07-15",
   "status": "scaffold",
   "path": "AU/QLD",
@@ -18,8 +18,8 @@
   "countryName_en": "Australia",
   "law": {
     "name": "Co-operatives National Law Act 2020 (Qld) / CNL application",
-    "registry": "Local co-operative registry (verify)",
-    "source_url": "https://www.legislation.qld.gov.au/"
+    "source_url": "https://www.legislation.qld.gov.au/",
+    "registry": "Local co-operative registry (verify)"
   },
   "legalSources": [
     {
@@ -134,7 +134,16 @@
   "lang": "en",
   "langDefault": "en",
   "uiLang": "en",
+  "province": "Queensland",
+  "countryCodes": "au",
+  "stateNames": [
+    "queensland"
+  ],
+  "regionMode": "text",
+  "regionLabelFr": "Région",
+  "regionLabelEn": "Region",
   "fieldReady": false,
+  "usableInStudio": true,
   "disclaimerLevel": "draft",
   "hierarchy": "local_law_first_then_core",
   "licenses": {
@@ -150,5 +159,6 @@
     "visible_in_atlas": true,
     "visible_in_studio": true
   },
-  "contentHash": "sha256:cebed373b7c1326288ce6a6ac56c7e6faf93d9c40d5368767f47dd690a26b182"
+  "generatorUrl": "web/generate.html?jur=au-qld",
+  "contentHash": "sha256:6314a53d454b7622e324cbc956b06537f7f867ce357d1a38a3fd3ceac2098476"
 }

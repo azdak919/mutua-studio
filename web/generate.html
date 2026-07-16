@@ -9,6 +9,7 @@
   <script src="assets/translate.js" defer></script>
   <script src="assets/compiler/mutua-compiler.js" defer></script>
   <script src="assets/mutua-jur-ui.js" defer></script>
+  <script src="assets/pack-loader.js" defer></script>
   <script src="assets/mutua-generator.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <style>
@@ -29,7 +30,7 @@
     .coherence-box ul { margin:0.4rem 0 0; padding-left:1.2rem; }
   </style>
 </head>
-<body class="mutua-app wizard-mode">
+<body class="mutua-app wizard-mode pack-pending">
 <div class="app-shell">
   <header class="topnav" role="banner">
     <a class="topnav__brand notranslate" translate="no" href="../index.html">
@@ -46,7 +47,7 @@
           <span class="translate-toggle__icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7 1.62-4.33L19.12 17h-3.24z"/></svg>
           </span>
-          <span id="translate-label" class="translate-toggle__label">Original</span>
+          <span id="translate-label" class="translate-toggle__label">Langue du territoire</span>
           <svg class="translate-toggle__chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
         </button>
         <div id="translate-menu" class="translate-menu" role="listbox" aria-label="Langue" hidden></div>
@@ -58,6 +59,13 @@
   </header>
 
   <main class="app-main">
+    <section id="pack-load-state" class="pack-load-state" role="status" aria-live="polite">
+      <div class="pack-load-state__spinner" aria-hidden="true"></div>
+      <div>
+        <h1>Chargement du module juridique…</h1>
+        <p>Mutua vérifie le Registry, le manifest, la version et l’empreinte du pack avant d’ouvrir le parcours.</p>
+      </div>
+    </section>
     <section
       id="jur-identity"
       class="jur-identity jur-identity--hero notranslate"
@@ -68,7 +76,7 @@
 
     <div class="wizard-toolbar" aria-label="Progression">
       <div class="progress-meta">
-        <strong id="wizard-step-label">Étape 1 sur 9</strong>
+        <strong id="wizard-step-label">Étape 1 sur 9 — Lieu</strong>
         <span id="progress-text">1 / 9</span>
       </div>
       <div class="progress-track" aria-hidden="true">
@@ -326,6 +334,7 @@
   </main>
 
   <div class="wizard-nav">
+    <p id="wizard-feedback" class="wizard-feedback" role="alert" hidden></p>
     <button type="button" class="btn btn--ghost" id="wizard-prev">Retour</button>
     <button type="button" class="btn btn--primary" id="wizard-next">Continuer →</button>
   </div>

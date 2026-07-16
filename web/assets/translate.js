@@ -36,10 +36,10 @@
   const MODES = {
     original: {
       id: 'original',
-      label: 'Original',
-      short: 'Original',
-      title: 'Langue source de la page (sans traduction automatique)',
-      hint: 'Sans traduction — noms de lois et juridictions inchangés',
+      label: 'Langue du territoire',
+      short: 'Langue du territoire',
+      title: 'Langue officielle du module juridictionnel',
+      hint: 'Sans traduction automatique',
       group: 'core',
     },
     fr: {
@@ -659,6 +659,27 @@
     }
   }
 
+  function setSourceLanguage(lang, jurisdictionName) {
+    const names = {
+      fr: 'Français', en: 'English', es: 'Español', pt: 'Português',
+      de: 'Deutsch', it: 'Italiano', ja: '日本語', zh: '中文', ko: '한국어',
+    };
+    const code = String(lang || '').toLowerCase().split('-')[0];
+    const languageName = names[code] || code.toUpperCase() || 'Langue du territoire';
+    const place = String(jurisdictionName || '').trim();
+    MODES.original.label = languageName + (place ? ' · ' + place : '');
+    MODES.original.short = languageName;
+    MODES.original.title = 'Langue officielle du module' + (place ? ' — ' + place : '');
+    const option = document.querySelector('#translate-menu [data-mode="original"]');
+    if (option) {
+      const name = option.querySelector('.translate-menu__name');
+      const hint = option.querySelector('.translate-menu__hint');
+      if (name) name.textContent = MODES.original.label;
+      if (hint) hint.textContent = MODES.original.hint;
+    }
+    if (activeMode === DEFAULT_MODE) updateUi(DEFAULT_MODE);
+  }
+
   function positionMenu() {
     const menu = document.getElementById('translate-menu');
     const btn = document.getElementById('translate-toggle');
@@ -928,6 +949,7 @@
     detectBrowserAutoMode: detectBrowserAutoMode,
     hasUserPreference: hasUserPreference,
     translateText: translateText,
+    setSourceLanguage: setSourceLanguage,
     DEFAULT_MODE: DEFAULT_MODE,
     MODES: MODES,
   };

@@ -78,4 +78,4 @@ City field uses **OpenStreetMap Nominatim** (debounced suggestions + “Corriger
 
 ## Multi-jurisdiction
 
-Built-in: CA-QC/ON/MB/BC. Optional packs: `assets/jurisdictions/<key>.json` for G20/world roll-out (bot-friendly).
+Built-in: CA-QC/ON/MB/BC. Optional packs: `assets/jurisdictions/<key>.json` for global roll-out (bot-friendly).

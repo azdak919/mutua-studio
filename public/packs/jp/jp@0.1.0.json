@@ -5,8 +5,8 @@
   "packVersion": "0.1.0",
   "specVersion": "1.0.0",
   "grade": "S0",
-  "sourceCommit": "91272574120ea60827e3b897d832109aa4139906",
-  "generatedAt": "2026-07-16T02:25:52Z",
+  "sourceCommit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4",
+  "generatedAt": "2026-07-16T02:38:27Z",
   "lastVerified": "2026-07-13",
   "status": "scaffold",
   "path": "JP",
@@ -18,8 +18,8 @@
   "countryName_en": "Japan",
   "law": {
     "name": "Sectoral co-op acts (e.g. Agricultural Co-operatives Act, Consumer Co-operative Act) — map by type",
-    "registry": "Local co-operative registry (verify)",
-    "source_url": "https://www.japaneselawtranslation.go.jp/"
+    "source_url": "https://www.japaneselawtranslation.go.jp/",
+    "registry": "Local co-operative registry (verify)"
   },
   "legalSources": [
     {
@@ -132,10 +132,19 @@
     "has_form_options": false
   },
   "templates": {},
-  "lang": "ja",
+  "lang": "en",
   "langDefault": "en",
   "uiLang": "ja",
+  "province": "日本",
+  "countryCodes": "jp",
+  "stateNames": [
+    "日本"
+  ],
+  "regionMode": "text",
+  "regionLabelFr": "Région",
+  "regionLabelEn": "Region",
   "fieldReady": false,
+  "usableInStudio": true,
   "disclaimerLevel": "draft",
   "hierarchy": "local_law_first_then_core",
   "licenses": {
@@ -151,5 +160,6 @@
     "visible_in_atlas": true,
     "visible_in_studio": true
   },
-  "contentHash": "sha256:201d8e222bc99f3c451d096b7158d026cded98085e3b79e4d503be941d32bacf"
+  "generatorUrl": "web/generate.html?jur=jp",
+  "contentHash": "sha256:5e2036b47b03c6c29ecdac9290198bf051c2d85595fda315df9c8768b7f7a6ac"
 }

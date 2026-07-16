@@ -5,8 +5,8 @@
   "packVersion": "0.1.0",
   "specVersion": "1.0.0",
   "grade": "S0",
-  "sourceCommit": "91272574120ea60827e3b897d832109aa4139906",
-  "generatedAt": "2026-07-16T02:25:52Z",
+  "sourceCommit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4",
+  "generatedAt": "2026-07-16T02:38:27Z",
   "lastVerified": "2026-07-15",
   "status": "scaffold",
   "path": "DE",
@@ -18,8 +18,8 @@
   "countryName_en": "Germany",
   "law": {
     "name": "Genossenschaftsgesetz (GenG)",
-    "registry": "Local co-operative registry (verify)",
-    "source_url": "https://www.gesetze-im-internet.de/geng/"
+    "source_url": "https://www.gesetze-im-internet.de/geng/",
+    "registry": "Local co-operative registry (verify)"
   },
   "legalSources": [
     {
@@ -133,10 +133,19 @@
     "has_form_options": false
   },
   "templates": {},
-  "lang": "de",
+  "lang": "en",
   "langDefault": "en",
   "uiLang": "de",
+  "province": "Deutschland",
+  "countryCodes": "de",
+  "stateNames": [
+    "deutschland"
+  ],
+  "regionMode": "text",
+  "regionLabelFr": "Région",
+  "regionLabelEn": "Region",
   "fieldReady": false,
+  "usableInStudio": true,
   "disclaimerLevel": "draft",
   "hierarchy": "local_law_first_then_core",
   "licenses": {
@@ -152,5 +161,6 @@
     "visible_in_atlas": true,
     "visible_in_studio": true
   },
-  "contentHash": "sha256:1a4addde1df7d47781930fc13e5c8f3ccf4dea9193a0ab9d844b75d0eacddec8"
+  "generatorUrl": "web/generate.html?jur=de",
+  "contentHash": "sha256:b68bd2667816fb7639ea213b0da4e811af3ea8c2d42bc78e8b8e03fa8ae7071b"
 }

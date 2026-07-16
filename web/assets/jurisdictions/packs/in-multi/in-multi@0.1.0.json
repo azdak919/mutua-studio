@@ -5,8 +5,8 @@
   "packVersion": "0.1.0",
   "specVersion": "1.0.0",
   "grade": "S0",
-  "sourceCommit": "91272574120ea60827e3b897d832109aa4139906",
-  "generatedAt": "2026-07-16T02:25:52Z",
+  "sourceCommit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4",
+  "generatedAt": "2026-07-16T02:38:27Z",
   "lastVerified": "2026-07-13",
   "status": "scaffold",
   "path": "IN/MULTI",
@@ -18,8 +18,8 @@
   "countryName_en": "India",
   "law": {
     "name": "Multi-State Cooperative Societies Act, 2002",
-    "registry": "Local co-operative registry (verify)",
-    "source_url": "https://www.india.gov.in/"
+    "source_url": "https://www.india.gov.in/",
+    "registry": "Local co-operative registry (verify)"
   },
   "legalSources": [
     {
@@ -135,7 +135,16 @@
   "lang": "en",
   "langDefault": "en",
   "uiLang": "en",
+  "province": "भारत — multi-State",
+  "countryCodes": "in",
+  "stateNames": [
+    "भारत — multi-state"
+  ],
+  "regionMode": "text",
+  "regionLabelFr": "Région",
+  "regionLabelEn": "Region",
   "fieldReady": false,
+  "usableInStudio": true,
   "disclaimerLevel": "draft",
   "hierarchy": "local_law_first_then_core",
   "licenses": {
@@ -151,5 +160,6 @@
     "visible_in_atlas": true,
     "visible_in_studio": true
   },
-  "contentHash": "sha256:9e68c93ddad0e96a0b8bc4118986a96a773775ee6ba270b3400f94a6f849fe36"
+  "generatorUrl": "web/generate.html?jur=in-multi",
+  "contentHash": "sha256:52d891cdd17d7c8d7c0526eb7e5f663b5f2386344ff97089108242f23bebf1b4"
 }
