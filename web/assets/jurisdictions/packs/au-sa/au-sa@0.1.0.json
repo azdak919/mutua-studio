@@ -5,8 +5,8 @@
   "packVersion": "0.1.0",
   "specVersion": "1.0.0",
   "grade": "S0",
-  "sourceCommit": "91272574120ea60827e3b897d832109aa4139906",
-  "generatedAt": "2026-07-16T02:25:52Z",
+  "sourceCommit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4",
+  "generatedAt": "2026-07-16T02:38:27Z",
   "lastVerified": "2026-07-15",
   "status": "scaffold",
   "path": "AU/SA",
@@ -18,8 +18,8 @@
   "countryName_en": "Australia",
   "law": {
     "name": "Co-operatives National Law (South Australia) Act 2013",
-    "registry": "Local co-operative registry (verify)",
-    "source_url": "https://www.legislation.sa.gov.au/"
+    "source_url": "https://www.legislation.sa.gov.au/",
+    "registry": "Local co-operative registry (verify)"
   },
   "legalSources": [
     {
@@ -134,7 +134,16 @@
   "lang": "en",
   "langDefault": "en",
   "uiLang": "en",
+  "province": "South Australia",
+  "countryCodes": "au",
+  "stateNames": [
+    "south australia"
+  ],
+  "regionMode": "text",
+  "regionLabelFr": "Région",
+  "regionLabelEn": "Region",
   "fieldReady": false,
+  "usableInStudio": true,
   "disclaimerLevel": "draft",
   "hierarchy": "local_law_first_then_core",
   "licenses": {
@@ -150,5 +159,6 @@
     "visible_in_atlas": true,
     "visible_in_studio": true
   },
-  "contentHash": "sha256:36e309acccad2629c82ab7ee718b6d0da92e1ae6e5a487ad62ddc6ac2365a2c3"
+  "generatorUrl": "web/generate.html?jur=au-sa",
+  "contentHash": "sha256:bb8558459370e0494facedd447ef21078ee9f5970fc70a883e446633b4c55933"
 }

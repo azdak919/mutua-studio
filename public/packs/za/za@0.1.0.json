@@ -5,8 +5,8 @@
   "packVersion": "0.1.0",
   "specVersion": "1.0.0",
   "grade": "S0",
-  "sourceCommit": "91272574120ea60827e3b897d832109aa4139906",
-  "generatedAt": "2026-07-16T02:25:52Z",
+  "sourceCommit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4",
+  "generatedAt": "2026-07-16T02:38:27Z",
   "lastVerified": "2026-07-13",
   "status": "scaffold",
   "path": "ZA",
@@ -18,8 +18,8 @@
   "countryName_en": "South Africa",
   "law": {
     "name": "Co-operatives Act 14 of 2005 (as amended)",
-    "registry": "Local co-operative registry (verify)",
-    "source_url": "https://www.gov.za/"
+    "source_url": "https://www.gov.za/",
+    "registry": "Local co-operative registry (verify)"
   },
   "legalSources": [
     {
@@ -135,7 +135,16 @@
   "lang": "en",
   "langDefault": "en",
   "uiLang": "en",
+  "province": "South Africa",
+  "countryCodes": "za",
+  "stateNames": [
+    "south africa"
+  ],
+  "regionMode": "text",
+  "regionLabelFr": "Région",
+  "regionLabelEn": "Region",
   "fieldReady": false,
+  "usableInStudio": true,
   "disclaimerLevel": "draft",
   "hierarchy": "local_law_first_then_core",
   "licenses": {
@@ -151,5 +160,6 @@
     "visible_in_atlas": true,
     "visible_in_studio": true
   },
-  "contentHash": "sha256:3cfb381867bc3cc5cab2722bb5d0421cc4eaab9669736182c15668d4d1d6b198"
+  "generatorUrl": "web/generate.html?jur=za",
+  "contentHash": "sha256:2067c0abe237022ed0c9e6cbcc3834c93d7fae736ffe286320b0fc6dfc4aed3c"
 }

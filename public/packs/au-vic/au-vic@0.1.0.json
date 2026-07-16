@@ -5,8 +5,8 @@
   "packVersion": "0.1.0",
   "specVersion": "1.0.0",
   "grade": "S0",
-  "sourceCommit": "91272574120ea60827e3b897d832109aa4139906",
-  "generatedAt": "2026-07-16T02:25:52Z",
+  "sourceCommit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4",
+  "generatedAt": "2026-07-16T02:38:27Z",
   "lastVerified": "2026-07-15",
   "status": "scaffold",
   "path": "AU/VIC",
@@ -18,8 +18,8 @@
   "countryName_en": "Australia",
   "law": {
     "name": "Co-operatives National Law Application Act 2013 (Vic)",
-    "registry": "Local co-operative registry (verify)",
-    "source_url": "https://www.legislation.vic.gov.au/"
+    "source_url": "https://www.legislation.vic.gov.au/",
+    "registry": "Local co-operative registry (verify)"
   },
   "legalSources": [
     {
@@ -135,7 +135,16 @@
   "lang": "en",
   "langDefault": "en",
   "uiLang": "en",
+  "province": "Victoria",
+  "countryCodes": "au",
+  "stateNames": [
+    "victoria"
+  ],
+  "regionMode": "text",
+  "regionLabelFr": "Région",
+  "regionLabelEn": "Region",
   "fieldReady": false,
+  "usableInStudio": true,
   "disclaimerLevel": "draft",
   "hierarchy": "local_law_first_then_core",
   "licenses": {
@@ -151,5 +160,6 @@
     "visible_in_atlas": true,
     "visible_in_studio": true
   },
-  "contentHash": "sha256:7dd8c358e908ce979ba4c35cc029e526d8953dc316a8a1242e66cf7c3727172b"
+  "generatorUrl": "web/generate.html?jur=au-vic",
+  "contentHash": "sha256:58f4cdc01798dead9bbdb7317d3926c16aa66641d7d0531cdb4b173c7233da7e"
 }

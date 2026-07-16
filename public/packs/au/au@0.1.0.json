@@ -5,8 +5,8 @@
   "packVersion": "0.1.0",
   "specVersion": "1.0.0",
   "grade": "S0",
-  "sourceCommit": "91272574120ea60827e3b897d832109aa4139906",
-  "generatedAt": "2026-07-16T02:25:52Z",
+  "sourceCommit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4",
+  "generatedAt": "2026-07-16T02:38:27Z",
   "lastVerified": "2026-07-15",
   "status": "scaffold",
   "path": "AU",
@@ -18,8 +18,8 @@
   "countryName_en": "African Union",
   "law": {
     "name": "No single AU co-op statute — member states keep national laws (e.g. ZA already listed)",
-    "registry": "Local co-operative registry (verify)",
-    "source_url": "https://au.int/"
+    "source_url": "https://au.int/",
+    "registry": "Local co-operative registry (verify)"
   },
   "legalSources": [
     {
@@ -132,7 +132,16 @@
   "lang": "en",
   "langDefault": "en",
   "uiLang": "en",
+  "province": "Union africaine (coordination)",
+  "countryCodes": "au",
+  "stateNames": [
+    "union africaine (coordination)"
+  ],
+  "regionMode": "text",
+  "regionLabelFr": "Région",
+  "regionLabelEn": "Region",
   "fieldReady": false,
+  "usableInStudio": true,
   "disclaimerLevel": "draft",
   "hierarchy": "local_law_first_then_core",
   "licenses": {
@@ -148,5 +157,6 @@
     "visible_in_atlas": true,
     "visible_in_studio": true
   },
-  "contentHash": "sha256:d8d9dea0d0490061fad8565d3d57c583cd89acc36bdd302781097b69a9666ae5"
+  "generatorUrl": "web/generate.html?jur=au",
+  "contentHash": "sha256:fa5b1b4ada8f9bf4cf43c89eb3ae1e97d5400c4a9787de621e598858af42963a"
 }

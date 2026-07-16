@@ -376,8 +376,10 @@
         return fetch('web/assets/jurisdictions/hub-index.json', { cache: 'no-store' })
           .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
           .then(function (hub) {
-            return [].concat(hub.live || [], hub.draft || [])
-              .filter(function (d) { return d.generatorUrl; });
+            var list = hub.jurisdictions || [].concat(hub.live || [], hub.draft || []);
+            return list.filter(function (d) {
+              return d.generatorUrl && d.grade !== 'SX' && d.usable_in_studio !== false;
+            });
           });
       })
       .catch(function () {

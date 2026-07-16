@@ -5,8 +5,8 @@
   "packVersion": "0.1.0",
   "specVersion": "1.0.0",
   "grade": "S0",
-  "sourceCommit": "91272574120ea60827e3b897d832109aa4139906",
-  "generatedAt": "2026-07-16T02:25:52Z",
+  "sourceCommit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4",
+  "generatedAt": "2026-07-16T02:38:27Z",
   "lastVerified": "2026-07-13",
   "status": "scaffold",
   "path": "KR",
@@ -18,8 +18,8 @@
   "countryName_en": "Republic of Korea",
   "law": {
     "name": "Framework Act on Cooperatives / related sectoral acts",
-    "registry": "Local co-operative registry (verify)",
-    "source_url": "https://www.law.go.kr/"
+    "source_url": "https://www.law.go.kr/",
+    "registry": "Local co-operative registry (verify)"
   },
   "legalSources": [
     {
@@ -132,10 +132,19 @@
     "has_form_options": false
   },
   "templates": {},
-  "lang": "ko",
+  "lang": "en",
   "langDefault": "en",
   "uiLang": "ko",
+  "province": "대한민국",
+  "countryCodes": "kr",
+  "stateNames": [
+    "대한민국"
+  ],
+  "regionMode": "text",
+  "regionLabelFr": "Région",
+  "regionLabelEn": "Region",
   "fieldReady": false,
+  "usableInStudio": true,
   "disclaimerLevel": "draft",
   "hierarchy": "local_law_first_then_core",
   "licenses": {
@@ -151,5 +160,6 @@
     "visible_in_atlas": true,
     "visible_in_studio": true
   },
-  "contentHash": "sha256:dc366cb35b455f479330722a5b7b94baf17bf2aeb731e6923762827b526ae272"
+  "generatorUrl": "web/generate.html?jur=kr",
+  "contentHash": "sha256:32fbdd1605e66af69d78106e6f0e41088d69cf434c171392cb5101642dc6c492"
 }

@@ -5,8 +5,8 @@
   "packVersion": "1.2.0",
   "specVersion": "1.0.0",
   "grade": "S2",
-  "sourceCommit": "91272574120ea60827e3b897d832109aa4139906",
-  "generatedAt": "2026-07-16T02:25:52Z",
+  "sourceCommit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4",
+  "generatedAt": "2026-07-16T02:38:27Z",
   "lastVerified": "2026-07-15",
   "status": "live",
   "path": "CA/ON",
@@ -17,13 +17,13 @@
   "countryName": "Canada",
   "countryName_en": "Canada",
   "law": {
-    "name": "Co-operative Corporations Act (RSO 1990, c. C.35)",
-    "registry": "Ontario Business Registry",
-    "source_url": "https://www.ontario.ca/laws/statute/90c35"
+    "name": "Co-operative Corporations Act",
+    "source_url": "https://www.ontario.ca/laws/statute/90c35",
+    "registry": "Ontario Business Registry"
   },
   "legalSources": [
     {
-      "name": "Co-operative Corporations Act (RSO 1990, c. C.35)",
+      "name": "Co-operative Corporations Act",
       "url": "https://www.ontario.ca/laws/statute/90c35"
     }
   ],
@@ -244,7 +244,16 @@
   "lang": "en",
   "langDefault": "en",
   "uiLang": "en",
+  "province": "Ontario",
+  "countryCodes": "ca",
+  "stateNames": [
+    "ontario"
+  ],
+  "regionMode": "text",
+  "regionLabelFr": "Région",
+  "regionLabelEn": "Region",
   "fieldReady": true,
+  "usableInStudio": true,
   "disclaimerLevel": "standard",
   "hierarchy": "local_law_first_then_core",
   "licenses": {
@@ -260,5 +269,6 @@
     "visible_in_atlas": true,
     "visible_in_studio": true
   },
-  "contentHash": "sha256:1cd881d13ace9a7bee289459f31a3c0a40a42e3dd03416d71de555cbc0eaf7f0"
+  "generatorUrl": "web/generate.html?jur=on",
+  "contentHash": "sha256:98fbe2e0d5a7b46b2cafc4b5256fc3a3c7bde62f8271a353537c0b2abce39e98"
 }

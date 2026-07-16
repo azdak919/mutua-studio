@@ -5,8 +5,8 @@
   "packVersion": "0.1.0",
   "specVersion": "1.0.0",
   "grade": "S0",
-  "sourceCommit": "91272574120ea60827e3b897d832109aa4139906",
-  "generatedAt": "2026-07-16T02:25:52Z",
+  "sourceCommit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4",
+  "generatedAt": "2026-07-16T02:38:27Z",
   "lastVerified": "2026-07-13",
   "status": "scaffold",
   "path": "TR",
@@ -18,8 +18,8 @@
   "countryName_en": "Türkiye",
   "law": {
     "name": "Kooperatifler Kanunu (Cooperatives Law — verify number)",
-    "registry": "Local co-operative registry (verify)",
-    "source_url": "https://www.mevzuat.gov.tr/"
+    "source_url": "https://www.mevzuat.gov.tr/",
+    "registry": "Local co-operative registry (verify)"
   },
   "legalSources": [
     {
@@ -132,10 +132,19 @@
     "has_form_options": false
   },
   "templates": {},
-  "lang": "tr",
+  "lang": "en",
   "langDefault": "en",
   "uiLang": "tr",
+  "province": "Türkiye",
+  "countryCodes": "tr",
+  "stateNames": [
+    "türkiye"
+  ],
+  "regionMode": "text",
+  "regionLabelFr": "Région",
+  "regionLabelEn": "Region",
   "fieldReady": false,
+  "usableInStudio": true,
   "disclaimerLevel": "draft",
   "hierarchy": "local_law_first_then_core",
   "licenses": {
@@ -151,5 +160,6 @@
     "visible_in_atlas": true,
     "visible_in_studio": true
   },
-  "contentHash": "sha256:f164be929242e12e8cce0f29a9210a7639744c659c4e8ad3387169ac0e15c4e4"
+  "generatorUrl": "web/generate.html?jur=tr",
+  "contentHash": "sha256:5e8a5dbfd5ab2641c151a5a0471ae1781d1a04137087beb93d0793d6302fc4d1"
 }

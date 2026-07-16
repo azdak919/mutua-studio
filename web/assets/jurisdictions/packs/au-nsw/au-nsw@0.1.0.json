@@ -5,8 +5,8 @@
   "packVersion": "0.1.0",
   "specVersion": "1.0.0",
   "grade": "S0",
-  "sourceCommit": "91272574120ea60827e3b897d832109aa4139906",
-  "generatedAt": "2026-07-16T02:25:52Z",
+  "sourceCommit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4",
+  "generatedAt": "2026-07-16T02:38:27Z",
   "lastVerified": "2026-07-13",
   "status": "scaffold",
   "path": "AU/NSW",
@@ -18,8 +18,8 @@
   "countryName_en": "Australia",
   "law": {
     "name": "Co-operatives National Law (NSW) / Co-operatives Act (as applied)",
-    "registry": "Local co-operative registry (verify)",
-    "source_url": "https://legislation.nsw.gov.au/"
+    "source_url": "https://legislation.nsw.gov.au/",
+    "registry": "Local co-operative registry (verify)"
   },
   "legalSources": [
     {
@@ -135,7 +135,16 @@
   "lang": "en",
   "langDefault": "en",
   "uiLang": "en",
+  "province": "New South Wales",
+  "countryCodes": "au",
+  "stateNames": [
+    "new south wales"
+  ],
+  "regionMode": "text",
+  "regionLabelFr": "Région",
+  "regionLabelEn": "Region",
   "fieldReady": false,
+  "usableInStudio": true,
   "disclaimerLevel": "draft",
   "hierarchy": "local_law_first_then_core",
   "licenses": {
@@ -151,5 +160,6 @@
     "visible_in_atlas": true,
     "visible_in_studio": true
   },
-  "contentHash": "sha256:14803ac4a1a30a805bc63d1ce7af8825785a1ae50191c42832983baa40a77b95"
+  "generatorUrl": "web/generate.html?jur=au-nsw",
+  "contentHash": "sha256:5c0b5ab256e92f144be7bc7681e55eb69393720525ac20f4c59be796a5dc0872"
 }

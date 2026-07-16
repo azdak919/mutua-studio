@@ -5,8 +5,8 @@
   "packVersion": "0.1.0",
   "specVersion": "1.0.0",
   "grade": "S0",
-  "sourceCommit": "91272574120ea60827e3b897d832109aa4139906",
-  "generatedAt": "2026-07-16T02:25:52Z",
+  "sourceCommit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4",
+  "generatedAt": "2026-07-16T02:38:27Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "IT",
@@ -18,8 +18,8 @@
   "countryName_en": "Italy",
   "law": {
     "name": "Codice civile (titolo VI società cooperative) e leggi speciali",
-    "registry": "Local co-operative registry (verify)",
-    "source_url": "https://www.normattiva.it/"
+    "source_url": "https://www.normattiva.it/",
+    "registry": "Local co-operative registry (verify)"
   },
   "legalSources": [
     {
@@ -132,10 +132,19 @@
     "has_form_options": false
   },
   "templates": {},
-  "lang": "it",
+  "lang": "en",
   "langDefault": "en",
   "uiLang": "it",
+  "province": "Italia",
+  "countryCodes": "it",
+  "stateNames": [
+    "italia"
+  ],
+  "regionMode": "text",
+  "regionLabelFr": "Région",
+  "regionLabelEn": "Region",
   "fieldReady": false,
+  "usableInStudio": true,
   "disclaimerLevel": "draft",
   "hierarchy": "local_law_first_then_core",
   "licenses": {
@@ -151,5 +160,6 @@
     "visible_in_atlas": true,
     "visible_in_studio": true
   },
-  "contentHash": "sha256:bf037e1fdf953a1603771dd53aa1bad4f4ecb64970d36492ffd3c897afaaf970"
+  "generatorUrl": "web/generate.html?jur=it",
+  "contentHash": "sha256:3545a29aec86d9e2a594abf3df051c8ae16bea8436963f79b7345ecfc4b5c00d"
 }

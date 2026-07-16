@@ -2232,7 +2232,7 @@ body.mutua-app {
   width: 100%;
   max-width: 100%;
   margin: 0 auto;
-  padding: var(--s-4) var(--s-4) 5.5rem;
+  padding: var(--s-4) var(--s-4) calc(9rem + env(safe-area-inset-bottom, 0px));
 }
 
 .wizard-mode .wizard-shell {
@@ -2342,6 +2342,8 @@ body.has-jur-identity.wizard-mode .wizard-toolbar {
 .wizard-mode .wizard-nav {
   max-width: 100%;
   box-sizing: border-box;
+  padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  flex-wrap: wrap;
 }
 
 @media (min-width: 720px) {
@@ -2373,6 +2375,93 @@ body.has-jur-identity.wizard-mode .wizard-toolbar {
   font-size: var(--text-xl);
   font-weight: 600;
 }
+
+/* Pack validation gates the wizard: catalogue metadata is never treated as a pack. */
+.pack-pending .wizard-toolbar,
+.pack-pending #survey-form,
+.pack-pending .wizard-nav,
+.pack-blocked .wizard-toolbar,
+.pack-blocked #survey-form,
+.pack-blocked .wizard-nav {
+  display: none !important;
+}
+
+.pack-load-state {
+  display: flex;
+  gap: var(--s-4);
+  align-items: flex-start;
+  padding: var(--s-6);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  color: var(--ink);
+}
+.pack-load-state[hidden] { display: none !important; }
+.pack-load-state h1 { margin: 0 0 var(--s-2); font-size: var(--text-xl); }
+.pack-load-state p { margin: 0 0 var(--s-3); color: var(--ink-2); }
+.pack-load-state__spinner {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: 0 0 auto;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: mutuaPackSpin 0.8s linear infinite;
+}
+.pack-load-state__icon {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-weight: 800;
+}
+.pack-load-state__kind {
+  margin-bottom: var(--s-1) !important;
+  color: var(--danger) !important;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+@keyframes mutuaPackSpin { to { transform: rotate(360deg); } }
+
+.pack-grade-banner {
+  margin: 0.75rem 0;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  border: 1px solid #a16207;
+  background: #fef3c7;
+  color: #422006;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+.pack-grade-banner[data-grade="S2"] {
+  border-color: #0f766e;
+  background: #ccfbf1;
+  color: #042f2e;
+}
+.pack-grade-banner[data-grade="S3"] {
+  border-color: #15803d;
+  background: #dcfce7;
+  color: #052e16;
+}
+.pack-grade-banner code { color: inherit; }
+
+.wizard-feedback {
+  flex: 1 0 100%;
+  margin: 0;
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--r-sm);
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-size: var(--text-sm);
+  font-weight: 650;
+}
+.wizard-feedback[hidden] { display: none !important; }
 .wizard-mode .field-label { font-size: var(--text-sm); margin-bottom: 4px; display: block; }
 .wizard-mode .form-grid { gap: var(--s-4); }
 .wizard-mode .form-grid--2 { grid-template-columns: 1fr; }

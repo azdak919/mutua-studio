@@ -5,8 +5,8 @@
   "packVersion": "0.1.0",
   "specVersion": "1.0.0",
   "grade": "S0",
-  "sourceCommit": "91272574120ea60827e3b897d832109aa4139906",
-  "generatedAt": "2026-07-16T02:25:52Z",
+  "sourceCommit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4",
+  "generatedAt": "2026-07-16T02:38:27Z",
   "lastVerified": "2026-07-13",
   "status": "scaffold",
   "path": "US/FED",
@@ -18,8 +18,8 @@
   "countryName_en": "United States",
   "law": {
     "name": "Sectoral federal (e.g. farm credit, credit unions) — not general business co-ops",
-    "registry": "Local co-operative registry (verify)",
-    "source_url": "https://www.congress.gov/"
+    "source_url": "https://www.congress.gov/",
+    "registry": "Local co-operative registry (verify)"
   },
   "legalSources": [
     {
@@ -135,7 +135,16 @@
   "lang": "en",
   "langDefault": "en",
   "uiLang": "en",
+  "province": "United States (federal)",
+  "countryCodes": "us",
+  "stateNames": [
+    "united states (federal)"
+  ],
+  "regionMode": "text",
+  "regionLabelFr": "Région",
+  "regionLabelEn": "Region",
   "fieldReady": false,
+  "usableInStudio": true,
   "disclaimerLevel": "draft",
   "hierarchy": "local_law_first_then_core",
   "licenses": {
@@ -151,5 +160,6 @@
     "visible_in_atlas": true,
     "visible_in_studio": true
   },
-  "contentHash": "sha256:72124ef2c7f1b4d1f30eed7319cb724c4736b23e33e6b823b7e4114dedb6bbee"
+  "generatorUrl": "web/generate.html?jur=us-fed",
+  "contentHash": "sha256:0c3d218127a9ee48ee1d0ff3a8407da8d2979175cffadfa689fcfa579b9905ab"
 }

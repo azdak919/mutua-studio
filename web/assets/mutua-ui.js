@@ -109,6 +109,7 @@
     const progressBar = document.getElementById('progress-bar');
     const progressText = document.getElementById('progress-text');
     const isFr = (document.documentElement.lang || 'fr').startsWith('fr');
+    const feedback = document.getElementById('wizard-feedback');
 
     // Hide sticky generate actions until last step
     const sticky = form.querySelector('.generator-sticky-actions');
@@ -126,9 +127,22 @@
         if (f.disabled || f.type === 'hidden') continue;
         if (f.offsetParent === null && !f.required) continue;
         if (typeof f.checkValidity === 'function' && !f.checkValidity()) {
+          const label = stepEl.querySelector('label[for="' + f.id + '"]');
+          if (feedback) {
+            feedback.hidden = false;
+            feedback.dataset.kind = 'user-error';
+            feedback.textContent = isFr
+              ? 'Champ à compléter : ' + ((label && label.textContent) || f.name || f.id) + '.'
+              : 'Please complete: ' + ((label && label.textContent) || f.name || f.id) + '.';
+          }
           f.reportValidity();
           return false;
         }
+      }
+      if (feedback) {
+        feedback.hidden = true;
+        feedback.textContent = '';
+        delete feedback.dataset.kind;
       }
       return true;
     }
@@ -224,10 +238,7 @@
 
   function boot() {
     initTheme();
-    // Auto-start wizard on generator pages
-    if (document.getElementById('survey-form') && document.getElementById('wizard-next')) {
-      initWizard();
-    }
+    // Generator pages start the wizard only after a pack passes strict validation.
   }
 
   if (document.readyState === 'loading') {
