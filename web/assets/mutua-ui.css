@@ -2897,3 +2897,14 @@ pre.handbook-preview {
 
 /* Siège social field */
 #siege-hint.field-hint { margin-top: 6px; }
+
+/* Governance resilience */
+.gov-st { font-size:0.72rem; font-weight:700; padding:0.15rem 0.45rem; border-radius:999px; margin-right:0.35rem; display:inline-block; }
+.gov-st--ok { background:#ccfbf1; color:#115e59; }
+.gov-st--partial { background:#fef3c7; color:#78350f; }
+.gov-st--bad { background:#fee2e2; color:#7f1d1d; }
+.gov-st--miss { background:#e5e7eb; color:#374151; }
+.gov-st--unk { background:#e0e7ff; color:#312e81; }
+.gov-scenario-list { list-style:none; padding:0; margin:0.75rem 0; }
+.gov-scenario-list li { padding:0.45rem 0; border-bottom:1px solid #e5e7eb; font-size:0.92rem; }
+.gov-layer-hint { font-size:0.8rem; color:#5b6575; margin-top:0.25rem; }
