@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Créer une coopérative | Mutua</title>
+  <title>Construire sa coopérative | Mutua</title>
   <link rel="stylesheet" href="assets/mutua-ui.css">
   <script src="assets/mutua-ui.js" defer></script>
   <script src="assets/translate.js" defer></script>
@@ -11,6 +11,23 @@
   <script src="assets/mutua-jur-ui.js" defer></script>
   <script src="assets/mutua-generator.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <style>
+    .chip-row { display:flex; flex-wrap:wrap; gap:0.4rem; margin:0 0 0.75rem; }
+    .chip {
+      font-size:0.72rem; font-weight:600; letter-spacing:0.02em;
+      padding:0.2rem 0.55rem; border-radius:999px; border:1px solid transparent;
+    }
+    .chip--law { background:#fee2e2; color:#7f1d1d; border-color:#fecaca; }
+    .chip--mutua { background:#ccfbf1; color:#115e59; border-color:#99f6e4; }
+    .chip--user { background:#e0e7ff; color:#312e81; border-color:#c7d2fe; }
+    .chip--pro { background:#fef3c7; color:#78350f; border-color:#fde68a; }
+    .journey-intro { font-size:0.95rem; color:var(--muted, #5b6575); margin:0 0 1rem; }
+    .coherence-box {
+      background:#f8fafc; border:1px solid #d8dee6; border-radius:12px;
+      padding:1rem; margin-top:0.75rem; font-size:0.92rem;
+    }
+    .coherence-box ul { margin:0.4rem 0 0; padding-left:1.2rem; }
+  </style>
 </head>
 <body class="mutua-app wizard-mode">
 <div class="app-shell">
@@ -23,7 +40,7 @@
       </div>
     </a>
     <div class="topnav__actions">
-      <a class="btn btn--ghost btn--sm" href="../index.html" data-i18n="home">← Home</a>
+      <a class="btn btn--ghost btn--sm" href="../index.html" data-i18n="home">← Accueil</a>
       <div class="translate-control notranslate" id="translate-control" translate="no">
         <button type="button" id="translate-toggle" class="translate-toggle" aria-haspopup="listbox" aria-expanded="false" aria-controls="translate-menu" data-mode="original" title="Langue d’affichage / Display language">
           <span class="translate-toggle__icon" aria-hidden="true">
@@ -41,7 +58,6 @@
   </header>
 
   <main class="app-main">
-    <!-- Jurisdiction hero: flag + full name + law (MutuaJurUI). Must stay first. -->
     <section
       id="jur-identity"
       class="jur-identity jur-identity--hero notranslate"
@@ -50,106 +66,190 @@
       aria-live="polite"
     ></section>
 
-    <div class="wizard-toolbar" aria-label="Progress">
+    <div class="wizard-toolbar" aria-label="Progression">
       <div class="progress-meta">
-        <strong id="wizard-step-label" data-i18n="step">Step 1 of 4</strong>
-        <span id="progress-text">1 / 4</span>
+        <strong id="wizard-step-label">Étape 1 sur 9</strong>
+        <span id="progress-text">1 / 9</span>
       </div>
       <div class="progress-track" aria-hidden="true">
-        <div id="progress-bar" class="survey-progress" style="--progress: 25%; width: 25%"></div>
+        <div id="progress-bar" class="survey-progress" style="--progress: 11%; width: 11%"></div>
       </div>
     </div>
 
     <form id="survey-form">
+      <!-- 1. Lieu -->
       <div id="s1" class="section section-card wizard-step is-active-step">
-        <div class="section-head"><h3 data-i18n="project">Your project</h3></div>
-        <p class="text-sm text-muted" style="margin:0 0 var(--s-4)" data-i18n="projectHint" data-i18n-html>Fill what you know. Bottom right: <strong>Continue</strong>.</p>
+        <div class="section-head"><h3>Lieu</h3></div>
+        <div class="chip-row">
+          <span class="chip chip--law">Obligation légale</span>
+          <span class="chip chip--pro">À valider professionnellement</span>
+        </div>
+        <p class="journey-intro">Où la coopérative sera constituée. La loi de ce lieu prime toujours.</p>
         <div class="form-grid form-grid--2">
           <div>
-            <label class="field-label" data-i18n="coopType">Co-op type *</label>
-            <select id="coop-type" required class="form-input select">
-              <option value="">— … —</option>
-            </select>
-            <p class="field-hint" id="coop-type-hint" data-i18n="typeHint">Types follow local co-op law for this jurisdiction.</p>
+            <label class="field-label" for="siege-ville">Ville du siège *</label>
+            <input type="text" id="siege-ville" required class="form-input input" autocomplete="address-level2">
+            <p class="field-hint">Commencez à taper pour des suggestions de lieux.</p>
           </div>
           <div>
-            <label class="field-label" data-i18n="coopName">Co-op name *</label>
-            <input type="text" id="coop-name" required class="form-input input" placeholder="" autocomplete="organization">
-          </div>
-          <div>
-            <label class="field-label" data-i18n="city">Registered office (city) *</label>
-            <input type="text" id="siege-ville" required class="form-input input" placeholder="" autocomplete="off">
-            <p class="field-hint" id="siege-hint" data-i18n="cityHint">Start typing for place suggestions. Region fills in automatically.</p>
-          </div>
-          <div>
-            <label class="field-label" data-i18n="region">Region *</label>
-            <input type="text" id="region-admin" class="form-input input" placeholder="" list="region-hints">
+            <label class="field-label" for="region-admin">Région *</label>
+            <input type="text" id="region-admin" class="form-input input" list="region-hints" required>
             <datalist id="region-hints"></datalist>
           </div>
+          <div>
+            <label class="field-label" for="langue">Langue des documents</label>
+            <select id="langue" required class="form-input select"></select>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Description du projet -->
+      <div id="s2" class="section section-card wizard-step">
+        <div class="section-head"><h3>Votre projet</h3></div>
+        <div class="chip-row">
+          <span class="chip chip--user">Préférence utilisateur</span>
+        </div>
+        <p class="journey-intro">Décrivez le projet humain avant le jargon juridique.</p>
+        <div class="form-grid form-grid--2">
           <div style="grid-column:1/-1">
-            <label class="field-label" data-i18n="sector">What kind of work? *</label>
+            <label class="field-label" for="coop-name">Nom de la coopérative *</label>
+            <input type="text" id="coop-name" required class="form-input input" autocomplete="organization">
+          </div>
+          <div style="grid-column:1/-1">
+            <label class="field-label" for="domaine">En une phrase : que faites-vous ? *</label>
+            <input type="text" id="domaine" required class="form-input input" placeholder="ex. production alimentaire locale entre fermes et magasins">
+          </div>
+          <div style="grid-column:1/-1">
+            <label class="field-label" for="secteur-scian">Domaine d’activité *</label>
             <select id="secteur-scian" required class="form-input select">
-              <option value="" data-i18n="sectorChoose">— Closest match —</option>
+              <option value="">— Correspondance la plus proche —</option>
             </select>
           </div>
-          <div style="grid-column:1/-1">
-            <label class="field-label" data-i18n="activity">In one line: what do you do? *</label>
-            <input type="text" id="domaine" required class="form-input input" placeholder="">
-          </div>
-          <div style="grid-column:1/-1">
-            <label class="field-label" data-i18n="size">Expected size</label>
+          <div>
+            <label class="field-label" for="taille-prevue">Taille prévue</label>
             <select id="taille-prevue" class="form-input select">
-              <option value="startup">Just starting (1–4 people)</option>
-              <option value="micro" selected>Small team (5–19)</option>
-              <option value="petite">Growing (20–49)</option>
-              <option value="moyenne">Established (50–99)</option>
-              <option value="grande">100+ people</option>
+              <option value="startup">Début (1–4 personnes)</option>
+              <option value="micro" selected>Petite équipe (5–19)</option>
+              <option value="petite">En croissance (20–49)</option>
+              <option value="moyenne">Établie (50–99)</option>
+              <option value="grande">100+ personnes</option>
             </select>
           </div>
         </div>
       </div>
 
-      <div id="s2" class="section section-card wizard-step">
-        <div class="section-head"><h3 data-i18n="members">Members</h3></div>
-        <p class="text-sm text-muted" style="margin:0 0 var(--s-4)" id="membres-hint" data-i18n="membersHint">Who belongs. Boxes follow the type you chose.</p>
+      <!-- 3. Type coopératif local -->
+      <div id="s3" class="section section-card wizard-step">
+        <div class="section-head"><h3>Type de coopérative</h3></div>
+        <div class="chip-row">
+          <span class="chip chip--law">Obligation légale</span>
+          <span class="chip chip--pro">À valider professionnellement</span>
+        </div>
+        <p class="journey-intro">Les types proposés suivent la loi du lieu choisi — pas un modèle universel inventé.</p>
+        <div class="form-grid form-grid--2">
+          <div style="grid-column:1/-1">
+            <label class="field-label" for="coop-type">Type coopératif local *</label>
+            <select id="coop-type" required class="form-input select">
+              <option value="">— … —</option>
+            </select>
+            <p class="field-hint" id="coop-type-hint">Types issus du pack juridictionnel chargé.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Mission -->
+      <div id="s4" class="section section-card wizard-step">
+        <div class="section-head"><h3>Mission</h3></div>
+        <div class="chip-row">
+          <span class="chip chip--mutua">Choix Mutua</span>
+          <span class="chip chip--user">Préférence utilisateur</span>
+        </div>
+        <p class="journey-intro">Un but clair oriente la suite. Mutua propose une formulation à partir de votre description ; vous pouvez l’ajuster plus tard avec vos professionnels.</p>
+        <div class="form-grid">
+          <div style="grid-column:1/-1">
+            <label class="field-label" for="mission-preview">But proposé (aperçu)</label>
+            <textarea id="mission-preview" class="form-input input" rows="3" readonly
+              placeholder="Sera généré à partir de votre activité et du type choisi."></textarea>
+            <p class="field-hint">Le but définitif apparaîtra dans le dossier. Hors but = hors mandat.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Membres et pouvoir -->
+      <div id="s5" class="section section-card wizard-step">
+        <div class="section-head"><h3>Membres et pouvoir</h3></div>
+        <div class="chip-row">
+          <span class="chip chip--law">Obligation légale</span>
+          <span class="chip chip--user">Préférence utilisateur</span>
+        </div>
+        <p class="journey-intro">Qui appartient, et sur quelles bases. Les cases s’adaptent au type choisi.</p>
         <div class="stack-3">
           <label class="checkbox-card">
             <input type="checkbox" id="membres-utilisateurs" class="mt-1">
-            <div class="flex-1"><span class="fw-600" data-i18n="userMembers">User members</span>
-            <p class="text-sm text-muted" style="margin:2px 0 0" data-i18n="userMembersHint">They use the goods or services.</p></div>
+            <div class="flex-1"><span class="fw-600">Membres utilisateurs</span>
+            <p class="text-sm text-muted" style="margin:2px 0 0">Ils utilisent les biens ou services.</p></div>
           </label>
           <label class="checkbox-card">
             <input type="checkbox" id="membres-travailleurs" class="mt-1" checked>
-            <div class="flex-1"><span class="fw-600" data-i18n="workerMembers">Worker members</span>
-            <p class="text-sm text-muted" style="margin:2px 0 0" data-i18n="workerMembersHint">They work in the co-op.</p></div>
+            <div class="flex-1"><span class="fw-600">Membres travailleurs</span>
+            <p class="text-sm text-muted" style="margin:2px 0 0">Ils travaillent dans la coopérative.</p></div>
           </label>
           <label class="checkbox-card">
             <input type="checkbox" id="membres-soutien" class="mt-1">
-            <div class="flex-1"><span class="fw-600" data-i18n="supportMembers">Supporting members</span>
-            <p class="text-sm text-muted" style="margin:2px 0 0" data-i18n="supportMembersHint">They support the project (often no patronage return).</p></div>
+            <div class="flex-1"><span class="fw-600">Membres de soutien</span>
+            <p class="text-sm text-muted" style="margin:2px 0 0">Ils appuient le projet (souvent sans ristourne).</p></div>
           </label>
         </div>
         <div class="form-grid form-grid--2 mt-4">
           <div>
-            <label class="field-label" data-i18n="shares">Number of shares</label>
+            <label class="field-label" for="parts-sociales">Parts sociales (nombre)</label>
             <input type="number" id="parts-sociales" value="1" min="1" class="form-input input">
           </div>
           <div>
-            <label class="field-label" data-i18n="shareValue">Share value</label>
+            <label class="field-label" for="valeur-part">Valeur d’une part</label>
             <input type="text" id="valeur-part" value="10" class="form-input input">
           </div>
           <div>
-            <label class="field-label" data-i18n="trial">Trial months (workers)</label>
+            <label class="field-label" for="essai-mois">Essai (mois, travailleurs)</label>
             <input type="number" id="essai-mois" value="6" min="0" class="form-input input">
           </div>
         </div>
       </div>
 
-      <div id="s3" class="section section-card wizard-step">
-        <div class="section-head"><h3 data-i18n="org">Organization</h3></div>
+      <!-- 6. Économie collective -->
+      <div id="s6" class="section section-card wizard-step">
+        <div class="section-head"><h3>Économie collective</h3></div>
+        <div class="chip-row">
+          <span class="chip chip--mutua">Choix Mutua</span>
+          <span class="chip chip--law">Obligation légale</span>
+        </div>
+        <p class="journey-intro">Réserves, ristournes et fin d’exercice — pour que l’économie serve la mission, pas l’inverse.</p>
         <div class="form-grid form-grid--2">
           <div>
-            <label class="field-label" data-i18n="directors">Directors</label>
+            <label class="field-label" for="exercice-fin">Fin d’exercice</label>
+            <select id="exercice-fin" class="form-input select"></select>
+          </div>
+          <div style="grid-column:1/-1">
+            <label class="checkbox-card">
+              <input type="checkbox" id="reserve-impartageable" class="mt-1" checked disabled>
+              <div class="flex-1"><span class="fw-600">Réserve impartageable (recommandée Mutua)</span>
+              <p class="text-sm text-muted" style="margin:2px 0 0">Protège la mission dans le temps. Expression locale à confirmer avec un professionnel.</p></div>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. Gouvernance -->
+      <div id="s7" class="section section-card wizard-step">
+        <div class="section-head"><h3>Gouvernance</h3></div>
+        <div class="chip-row">
+          <span class="chip chip--user">Préférence utilisateur</span>
+          <span class="chip chip--law">Obligation légale</span>
+        </div>
+        <p class="journey-intro">Conseil, mandats, guide de fonctionnement.</p>
+        <div class="form-grid form-grid--2">
+          <div>
+            <label class="field-label" for="nb-admin">Administrateurs</label>
             <select id="nb-admin" class="form-input select">
               <option value="3">3</option>
               <option value="5" selected>5</option>
@@ -158,42 +258,54 @@
             </select>
           </div>
           <div>
-            <label class="field-label" data-i18n="term">Term length</label>
+            <label class="field-label" for="mandat-annees">Durée du mandat (ans)</label>
             <select id="mandat-annees" class="form-input select">
               <option value="1">1</option>
               <option value="2">2</option>
               <option value="3" selected>3</option>
             </select>
           </div>
-          <div>
-            <label class="field-label" data-i18n="fiscal">Fiscal year end</label>
-            <select id="exercice-fin" class="form-input select"></select>
-          </div>
-          <div>
-            <label class="field-label" data-i18n="docLang">Document language</label>
-            <select id="langue" required class="form-input select"></select>
-          </div>
         </div>
         <label class="checkbox-card mt-4">
-          <input type="checkbox" id="accept-coopos" checked class="mt-1">
-          <div class="flex-1"><span class="fw-600" data-i18n="includeGuide">Include the how-we-work guide (recommended)</span>
-          <p class="text-sm text-muted" style="margin:2px 0 0" data-i18n="includeGuideHint">Simple day-to-day rules — no jargon.</p></div>
+          <input type="checkbox" id="accept-guide" checked class="mt-1">
+          <div class="flex-1"><span class="fw-600">Inclure le guide de fonctionnement (recommandé)</span>
+          <p class="text-sm text-muted" style="margin:2px 0 0">Règles du quotidien, sans jargon.</p></div>
         </label>
         <label class="checkbox-card mt-2">
           <input type="checkbox" id="analytics-optin" checked class="mt-1">
-          <div class="flex-1"><span class="fw-600" data-i18n="analytics">Remember my project type anonymously on this device</span>
-          <p class="text-sm text-muted" style="margin:2px 0 0" data-i18n="analyticsHint">No co-op name. Nothing is uploaded.</p></div>
+          <div class="flex-1"><span class="fw-600">Mémoriser mon type de projet anonymement sur cet appareil</span>
+          <p class="text-sm text-muted" style="margin:2px 0 0">Aucun nom de coopérative. Rien n’est envoyé.</p></div>
         </label>
       </div>
 
-      <div id="s4" class="section section-card wizard-step">
-        <div class="section-head"><h3 data-i18n="almost">Almost done</h3></div>
-        <p class="text-sm text-muted" style="margin:0 0 var(--s-4)" data-i18n="almostHint" data-i18n-html>
-          You can <strong>preview</strong>, then <strong>download the handbook</strong>.
+      <!-- 8. Revue de cohérence -->
+      <div id="s8" class="section section-card wizard-step">
+        <div class="section-head"><h3>Revue de cohérence</h3></div>
+        <div class="chip-row">
+          <span class="chip chip--mutua">Choix Mutua</span>
+          <span class="chip chip--pro">À valider professionnellement</span>
+        </div>
+        <p class="journey-intro">Vérifiez l’alignement lieu · type · mission · membres · économie · gouvernance.</p>
+        <div class="coherence-box" id="coherence-summary" aria-live="polite">
+          <p>Les champs renseignés seront résumés ici à l’ouverture de cette étape.</p>
+          <ul id="coherence-list"></ul>
+        </div>
+      </div>
+
+      <!-- 9. Dossier final -->
+      <div id="s9" class="section section-card wizard-step">
+        <div class="section-head"><h3>Dossier final</h3></div>
+        <div class="chip-row">
+          <span class="chip chip--user">Vos documents restent les vôtres</span>
+          <span class="chip chip--pro">À valider professionnellement</span>
+        </div>
+        <p class="journey-intro">
+          Prévisualisez, puis téléchargez. Aucune obligation de publier. Les exports portent une notice technique
+          (leaf, version, hash, grade) — pas une certification légale ni un droit d’usage de la marque Mutua.
         </p>
         <div class="generator-sticky-actions">
-          <button type="button" onclick="previewDocument()" class="btn btn--secondary" data-i18n="preview">Preview</button>
-          <button type="submit" class="btn btn--primary btn--lg" data-i18n="download">Download the handbook</button>
+          <button type="button" onclick="previewDocument()" class="btn btn--secondary">Prévisualiser</button>
+          <button type="submit" class="btn btn--primary btn--lg">Télécharger le dossier</button>
         </div>
       </div>
     </form>
@@ -201,27 +313,72 @@
     <div id="preview-modal" class="modal-backdrop hidden" hidden onclick="if(event.target===this)closePreview()">
       <div class="modal" onclick="event.stopPropagation()">
         <div class="modal__head">
-          <h3 class="h4" data-i18n="previewTitle">Handbook preview</h3>
-          <button type="button" class="btn btn--ghost btn--icon" onclick="closePreview()" aria-label="Close">×</button>
+          <h3 class="h4">Aperçu du dossier</h3>
+          <button type="button" class="btn btn--ghost btn--icon" onclick="closePreview()" aria-label="Fermer">×</button>
         </div>
         <div id="preview-content" class="modal__body doc-preview"></div>
         <div class="modal__foot">
-          <button type="button" class="btn btn--ghost" onclick="closePreview()" data-i18n="close">Close</button>
-          <button type="button" class="btn btn--primary" onclick="generateCharter();closePreview()" data-i18n="download">Download</button>
+          <button type="button" class="btn btn--ghost" onclick="closePreview()">Fermer</button>
+          <button type="button" class="btn btn--primary" onclick="generateCharter();closePreview()">Télécharger</button>
         </div>
       </div>
     </div>
   </main>
 
   <div class="wizard-nav">
-    <button type="button" class="btn btn--ghost" id="wizard-prev" data-i18n="back">Back</button>
-    <button type="button" class="btn btn--primary" id="wizard-next" data-i18n="continue">Continue →</button>
+    <button type="button" class="btn btn--ghost" id="wizard-prev">Retour</button>
+    <button type="button" class="btn btn--primary" id="wizard-next">Continuer →</button>
   </div>
 </div>
 <script>
 window.addEventListener('DOMContentLoaded', function () {
   if (window.MutuaGen) {
     MutuaGen.bootGenerator((new URLSearchParams(location.search)).get('jur') || 'qc');
+  }
+  // Mission preview refresh
+  function refreshMission() {
+    var ta = document.getElementById('mission-preview');
+    if (!ta || !window.MutuaGen || !MutuaGen.collectData) return;
+    try {
+      var jur = (new URLSearchParams(location.search)).get('jur') || 'qc';
+      var data = MutuaGen.collectData(jur);
+      if (data && data.mission) ta.value = data.mission;
+    } catch (e) { /* ignore until form ready */ }
+  }
+  ['domaine', 'coop-type', 'secteur-scian'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener('change', refreshMission);
+    if (el) el.addEventListener('input', refreshMission);
+  });
+  // Coherence summary when step 8 shown via MutationObserver on is-active-step
+  var s8 = document.getElementById('s8');
+  if (s8) {
+    var obs = new MutationObserver(function () {
+      if (!s8.classList.contains('is-active-step') && s8.hidden) return;
+      if (!s8.classList.contains('is-active-step')) return;
+      var list = document.getElementById('coherence-list');
+      if (!list) return;
+      function v(id) {
+        var e = document.getElementById(id);
+        if (!e) return '—';
+        if (e.type === 'checkbox') return e.checked ? 'oui' : 'non';
+        return (e.value || '—').toString();
+      }
+      var items = [
+        'Lieu : ' + v('siege-ville') + (v('region-admin') !== '—' ? ', ' + v('region-admin') : ''),
+        'Projet : ' + v('coop-name') + ' — ' + v('domaine'),
+        'Type : ' + (document.getElementById('coop-type') && document.getElementById('coop-type').selectedOptions[0]
+          ? document.getElementById('coop-type').selectedOptions[0].text : '—'),
+        'Membres utilisateurs : ' + v('membres-utilisateurs'),
+        'Membres travailleurs : ' + v('membres-travailleurs'),
+        'Membres de soutien : ' + v('membres-soutien'),
+        'Conseil : ' + v('nb-admin') + ' · mandat ' + v('mandat-annees') + ' an(s)',
+        'Guide de fonctionnement : ' + v('accept-guide')
+      ];
+      list.innerHTML = items.map(function (t) { return '<li>' + t + '</li>'; }).join('');
+      refreshMission();
+    });
+    obs.observe(s8, { attributes: true, attributeFilter: ['class', 'hidden', 'style'] });
   }
 });
 </script>
