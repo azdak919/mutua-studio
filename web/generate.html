@@ -11,6 +11,8 @@
   <script src="assets/mutua-jur-ui.js" defer></script>
   <script src="assets/pack-loader.js" defer></script>
   <script src="assets/mutua-generator.js" defer></script>
+  <script src="assets/governance/mutua-governance-engine.js" defer></script>
+  <script src="assets/governance/mutua-governance-ui.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <style>
     .chip-row { display:flex; flex-wrap:wrap; gap:0.4rem; margin:0 0 0.75rem; }
@@ -76,11 +78,11 @@
 
     <div class="wizard-toolbar" aria-label="Progression">
       <div class="progress-meta">
-        <strong id="wizard-step-label">Étape 1 sur 9 — Lieu</strong>
-        <span id="progress-text">1 / 9</span>
+        <strong id="wizard-step-label">Étape 1 sur 12 — Lieu</strong>
+        <span id="progress-text">1 / 12</span>
       </div>
       <div class="progress-track" aria-hidden="true">
-        <div id="progress-bar" class="survey-progress" style="--progress: 11%; width: 11%"></div>
+        <div id="progress-bar" class="survey-progress" style="--progress: 11%; width: 8%"></div>
       </div>
     </div>
 
@@ -183,7 +185,7 @@
         </div>
       </div>
 
-      <!-- 5. Membres et pouvoir -->
+      <!-- 5. Membres -->
       <div id="s5" class="section section-card wizard-step">
         <div class="section-head"><h3>Membres et pouvoir</h3></div>
         <div class="chip-row">
@@ -208,7 +210,54 @@
             <p class="text-sm text-muted" style="margin:2px 0 0">Ils appuient le projet (souvent sans ristourne).</p></div>
           </label>
         </div>
-        <div class="form-grid form-grid--2 mt-4">
+        
+      </div>
+
+      
+      <!-- 6. Organes, rôles et pouvoir -->
+      <div id="s6" class="section section-card wizard-step">
+        <div class="section-head"><h3>Organes, rôles et pouvoir</h3></div>
+        <div class="chip-row">
+          <span class="chip chip--mutua">Choix Mutua</span>
+          <span class="chip chip--law">Obligation légale</span>
+        </div>
+        <p class="journey-intro">Qui décide quoi. Les compétences réservées de l’assemblée ne se délèguent pas.</p>
+        <div class="form-grid form-grid--2">
+          <div>
+            <label class="field-label" for="nb-admin">Taille du conseil</label>
+            <select id="nb-admin" class="form-input select">
+              <option value="3">3</option>
+              <option value="5" selected>5</option>
+              <option value="7">7</option>
+              <option value="9">9</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="gov-chair-org-label">Nom interne de la présidence</label>
+            <input type="text" id="gov-chair-org-label" class="form-input input" placeholder="ex. Présidence (ou un nom propre à votre culture)">
+            <p class="gov-layer-hint">Fonction juridique : Présidence du conseil — l’appellation interne ne masque pas la responsabilité.</p>
+          </div>
+        </div>
+        <div id="gov-role-mapping" class="mt-4"></div>
+        <div id="gov-power-preview" class="coherence-box mt-4">
+          <p><strong>Assemblée conserve</strong> : mission, charte, dissolution (compétences réservées).</p>
+          <p><strong>Conseil</strong> : gestion courante (délégable dans les limites).</p>
+        </div>
+      </div>
+
+      <!-- 7. Économie collective -->
+      <div id="s7" class="section section-card wizard-step">
+        <div class="section-head"><h3>Économie collective</h3></div>
+        <div class="chip-row">
+          <span class="chip chip--mutua">Choix Mutua</span>
+          <span class="chip chip--law">Obligation légale</span>
+        </div>
+        <p class="journey-intro">Réserves, ristournes et fin d’exercice — pour que l’économie serve la mission.</p>
+        <div class="form-grid form-grid--2">
+          <div>
+            <label class="field-label" for="exercice-fin">Fin d’exercice</label>
+            <select id="exercice-fin" class="form-input select"></select>
+          </div>
           <div>
             <label class="field-label" for="parts-sociales">Parts sociales (nombre)</label>
             <input type="number" id="parts-sociales" value="1" min="1" class="form-input input">
@@ -217,54 +266,25 @@
             <label class="field-label" for="valeur-part">Valeur d’une part</label>
             <input type="text" id="valeur-part" value="10" class="form-input input">
           </div>
-          <div>
-            <label class="field-label" for="essai-mois">Essai (mois, travailleurs)</label>
-            <input type="number" id="essai-mois" value="6" min="0" class="form-input input">
-          </div>
-        </div>
-      </div>
-
-      <!-- 6. Économie collective -->
-      <div id="s6" class="section section-card wizard-step">
-        <div class="section-head"><h3>Économie collective</h3></div>
-        <div class="chip-row">
-          <span class="chip chip--mutua">Choix Mutua</span>
-          <span class="chip chip--law">Obligation légale</span>
-        </div>
-        <p class="journey-intro">Réserves, ristournes et fin d’exercice — pour que l’économie serve la mission, pas l’inverse.</p>
-        <div class="form-grid form-grid--2">
-          <div>
-            <label class="field-label" for="exercice-fin">Fin d’exercice</label>
-            <select id="exercice-fin" class="form-input select"></select>
-          </div>
           <div style="grid-column:1/-1">
             <label class="checkbox-card">
               <input type="checkbox" id="reserve-impartageable" class="mt-1" checked disabled>
               <div class="flex-1"><span class="fw-600">Réserve impartageable (recommandée Mutua)</span>
-              <p class="text-sm text-muted" style="margin:2px 0 0">Protège la mission dans le temps. Expression locale à confirmer avec un professionnel.</p></div>
+              <p class="text-sm text-muted" style="margin:2px 0 0">Expression locale à confirmer avec un professionnel.</p></div>
             </label>
           </div>
         </div>
       </div>
 
-      <!-- 7. Gouvernance -->
-      <div id="s7" class="section section-card wizard-step">
-        <div class="section-head"><h3>Gouvernance</h3></div>
+      <!-- 8. Continuité et crises -->
+      <div id="s8" class="section section-card wizard-step">
+        <div class="section-head"><h3>Continuité et situations de crise</h3></div>
         <div class="chip-row">
-          <span class="chip chip--user">Préférence utilisateur</span>
-          <span class="chip chip--law">Obligation légale</span>
+          <span class="chip chip--mutua">Choix Mutua</span>
+          <span class="chip chip--pro">À valider professionnellement</span>
         </div>
-        <p class="journey-intro">Conseil, mandats, guide de fonctionnement.</p>
+        <p class="journey-intro">Vacances, succession, urgences, dissolution — ce qui fait tenir l’organisation dans le temps.</p>
         <div class="form-grid form-grid--2">
-          <div>
-            <label class="field-label" for="nb-admin">Administrateurs</label>
-            <select id="nb-admin" class="form-input select">
-              <option value="3">3</option>
-              <option value="5" selected>5</option>
-              <option value="7">7</option>
-              <option value="9">9</option>
-            </select>
-          </div>
           <div>
             <label class="field-label" for="mandat-annees">Durée du mandat (ans)</label>
             <select id="mandat-annees" class="form-input select">
@@ -274,48 +294,103 @@
             </select>
           </div>
         </div>
-        <label class="checkbox-card mt-4">
-          <input type="checkbox" id="accept-guide" checked class="mt-1">
-          <div class="flex-1"><span class="fw-600">Inclure le guide de fonctionnement (recommandé)</span>
-          <p class="text-sm text-muted" style="margin:2px 0 0">Règles du quotidien, sans jargon.</p></div>
+        <label class="checkbox-card mt-3">
+          <input type="checkbox" id="gov-staggered" class="mt-1" checked>
+          <div class="flex-1"><span class="fw-600">Élections alternées (recommandé)</span>
+          <p class="text-sm text-muted" style="margin:2px 0 0">Compromis : continuité du conseil vs renouvellement démocratique vs concentration du pouvoir.</p></div>
         </label>
         <label class="checkbox-card mt-2">
-          <input type="checkbox" id="analytics-optin" checked class="mt-1">
-          <div class="flex-1"><span class="fw-600">Mémoriser mon type de projet anonymement sur cet appareil</span>
-          <p class="text-sm text-muted" style="margin:2px 0 0">Aucun nom de coopérative. Rien n’est envoyé.</p></div>
+          <input type="checkbox" id="gov-emergency" class="mt-1" checked>
+          <div class="flex-1"><span class="fw-600">Pouvoir d’urgence limité</span></div>
+        </label>
+        <label class="checkbox-card mt-2">
+          <input type="checkbox" id="gov-emergency-ratify" class="mt-1" checked>
+          <div class="flex-1"><span class="fw-600">Ratification obligatoire des mesures urgentes</span></div>
+        </label>
+        <label class="checkbox-card mt-2">
+          <input type="checkbox" id="gov-discipline-full" class="mt-1" checked>
+          <div class="flex-1"><span class="fw-600">Procédure disciplinaire complète (avis, réponse, appel)</span>
+          <p class="text-sm text-muted" style="margin:2px 0 0">Modèle procédural adaptable — ne remplace pas le droit local.</p></div>
+        </label>
+        <label class="checkbox-card mt-2">
+          <input type="checkbox" id="gov-dissolution-assets" class="mt-1" checked>
+          <div class="flex-1"><span class="fw-600">Destination des actifs en cas de dissolution</span></div>
+        </label>
+        <label class="checkbox-card mt-2">
+          <input type="checkbox" id="gov-founder-plan" class="mt-1">
+          <div class="flex-1"><span class="fw-600">Plan de départ du fondateur (accès, banque, archives)</span></div>
         </label>
       </div>
 
-      <!-- 8. Revue de cohérence -->
-      <div id="s8" class="section section-card wizard-step">
+      <!-- 9. Politiques optionnelles -->
+      <div id="s9" class="section section-card wizard-step">
+        <div class="section-head"><h3>Politiques optionnelles</h3></div>
+        <div class="chip-row">
+          <span class="chip chip--user">Préférence utilisateur</span>
+          <span class="chip chip--mutua">Choix Mutua</span>
+        </div>
+        <p class="journey-intro">Engagements volontaires en modules — ils ne capturent pas la mission et ne vont pas dans le Core.</p>
+        <p class="gov-layer-hint">Couche recommandée : <strong>politique</strong> (pas charte). Ex. remboursement de dépenses → politique financière ; outils de communication → procédure.</p>
+        <label class="checkbox-card mt-3">
+          <input type="checkbox" id="gov-policy-env" class="mt-1">
+          <div class="flex-1"><span class="fw-600">Module environnement (volontaire)</span>
+          <p class="text-sm text-muted" style="margin:2px 0 0">Préférences d’achat — niveau politique, révisable.</p></div>
+        </label>
+        <label class="checkbox-card mt-2">
+          <input type="checkbox" id="accept-guide" checked class="mt-1">
+          <div class="flex-1"><span class="fw-600">Inclure le guide de fonctionnement</span></div>
+        </label>
+        <label class="checkbox-card mt-2">
+          <input type="checkbox" id="analytics-optin" checked class="mt-1">
+          <div class="flex-1"><span class="fw-600">Mémoriser mon type de projet anonymement sur cet appareil</span></div>
+        </label>
+      </div>
+
+      <!-- 10. Test de résilience -->
+      <div id="s10" class="section section-card wizard-step">
+        <div class="section-head"><h3>Test de résilience</h3></div>
+        <div class="chip-row">
+          <span class="chip chip--mutua">Choix Mutua</span>
+          <span class="chip chip--pro">À valider professionnellement</span>
+        </div>
+        <p class="journey-intro">Governance Resilience Review — 20 scénarios structurels (démission, quorum, urgence, capture de mission…).</p>
+        <button type="button" class="btn btn--secondary" id="gov-run-resilience">Lancer l’analyse</button>
+        <div id="gov-resilience-panel" class="mt-4" aria-live="polite"></div>
+      </div>
+
+      <!-- 11. Revue de cohérence -->
+      <div id="s11" class="section section-card wizard-step">
         <div class="section-head"><h3>Revue de cohérence</h3></div>
         <div class="chip-row">
           <span class="chip chip--mutua">Choix Mutua</span>
           <span class="chip chip--pro">À valider professionnellement</span>
         </div>
-        <p class="journey-intro">Vérifiez l’alignement lieu · type · mission · membres · économie · gouvernance.</p>
+        <p class="journey-intro">Alignement lieu · type · mission · membres · pouvoir · économie · continuité.</p>
         <div class="coherence-box" id="coherence-summary" aria-live="polite">
-          <p>Les champs renseignés seront résumés ici à l’ouverture de cette étape.</p>
           <ul id="coherence-list"></ul>
         </div>
       </div>
 
-      <!-- 9. Dossier final -->
-      <div id="s9" class="section section-card wizard-step">
+      <!-- 12. Dossier final -->
+      <div id="s12" class="section section-card wizard-step">
         <div class="section-head"><h3>Dossier final</h3></div>
         <div class="chip-row">
           <span class="chip chip--user">Vos documents restent les vôtres</span>
           <span class="chip chip--pro">À valider professionnellement</span>
         </div>
         <p class="journey-intro">
-          Prévisualisez, puis téléchargez. Aucune obligation de publier. Les exports portent une notice technique
-          (leaf, version, hash, grade) — pas une certification légale ni un droit d’usage de la marque Mutua.
+          Documents <strong>séparés</strong> depuis une seule source structurée : résumé, statuts (si pack), charte,
+          règlement intérieur, politiques, manuel, matrice des pouvoirs, plan de continuité, rapport de résilience,
+          contradictions, questions ouvertes, dossier pro + provenance (hash, grade, version).
         </p>
+        <div id="gov-docs-preview" class="coherence-box" style="margin-bottom:1rem"></div>
         <div class="generator-sticky-actions">
-          <button type="button" onclick="previewDocument()" class="btn btn--secondary">Prévisualiser</button>
-          <button type="submit" class="btn btn--primary btn--lg">Télécharger le dossier</button>
+          <button type="button" onclick="previewDocument()" class="btn btn--secondary">Prévisualiser le manuel</button>
+          <button type="button" id="gov-export-dossier" class="btn btn--secondary">Télécharger le dossier gouvernance (JSON)</button>
+          <button type="submit" class="btn btn--primary btn--lg">Télécharger le manuel</button>
         </div>
       </div>
+
     </form>
 
     <div id="preview-modal" class="modal-backdrop hidden" hidden onclick="if(event.target===this)closePreview()">
@@ -344,7 +419,6 @@ window.addEventListener('DOMContentLoaded', function () {
   if (window.MutuaGen) {
     MutuaGen.bootGenerator((new URLSearchParams(location.search)).get('jur') || 'qc');
   }
-  // Mission preview refresh
   function refreshMission() {
     var ta = document.getElementById('mission-preview');
     if (!ta || !window.MutuaGen || !MutuaGen.collectData) return;
@@ -352,19 +426,60 @@ window.addEventListener('DOMContentLoaded', function () {
       var jur = (new URLSearchParams(location.search)).get('jur') || 'qc';
       var data = MutuaGen.collectData(jur);
       if (data && data.mission) ta.value = data.mission;
-    } catch (e) { /* ignore until form ready */ }
+    } catch (e) {}
   }
   ['domaine', 'coop-type', 'secteur-scian'].forEach(function (id) {
     var el = document.getElementById(id);
-    if (el) el.addEventListener('change', refreshMission);
-    if (el) el.addEventListener('input', refreshMission);
+    if (el) { el.addEventListener('change', refreshMission); el.addEventListener('input', refreshMission); }
   });
-  // Coherence summary when step 8 shown via MutationObserver on is-active-step
-  var s8 = document.getElementById('s8');
-  if (s8) {
+  var chair = document.getElementById('gov-chair-org-label');
+  if (chair) {
+    chair.addEventListener('input', function () {
+      if (window.MutuaGovernanceUI) MutuaGovernanceUI.renderRoleMapping(document.getElementById('gov-role-mapping'));
+    });
+    if (window.MutuaGovernanceUI) MutuaGovernanceUI.renderRoleMapping(document.getElementById('gov-role-mapping'));
+  }
+  var runBtn = document.getElementById('gov-run-resilience');
+  if (runBtn) {
+    runBtn.addEventListener('click', function () {
+      if (!window.MutuaGovernanceUI || !window.MutuaGovernance) return;
+      var model = MutuaGovernanceUI.collectGovernanceFromForm();
+      var report = MutuaGovernanceUI.renderResiliencePanel(document.getElementById('gov-resilience-panel'), model);
+      window.__mutuaGovReport = report;
+      window.__mutuaGovModel = model;
+    });
+  }
+  var exp = document.getElementById('gov-export-dossier');
+  if (exp) {
+    exp.addEventListener('click', function () {
+      if (!window.MutuaGovernance || !window.MutuaGovernanceUI) return;
+      var model = window.__mutuaGovModel || MutuaGovernanceUI.collectGovernanceFromForm();
+      var report = window.__mutuaGovReport || MutuaGovernance.runResilience(model);
+      var packMeta = {};
+      try {
+        var jur = (new URLSearchParams(location.search)).get('jur') || 'qc';
+        var pack = (window.MutuaRuntimePacks && MutuaRuntimePacks[jur]) || {};
+        packMeta = { leafId: pack.leafId || jur, packVersion: pack.packVersion, contentHash: pack.contentHash, grade: pack.grade };
+      } catch (e) {}
+      var docs = MutuaGovernance.buildSeparatedDocuments(model, report, packMeta);
+      var blob = new Blob([JSON.stringify(docs, null, 2)], { type: 'application/json' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'mutua-dossier-gouvernance.json';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      var prev = document.getElementById('gov-docs-preview');
+      if (prev) {
+        prev.innerHTML = '<p>Dossier généré (' + Object.keys(docs).length + ' sections). Provenance : ' +
+          (docs.provenance.leafId || '') + ' · ' + (docs.provenance.grade || '') + ' · ' +
+          String(docs.provenance.packHash || '').slice(0, 18) + '…</p><ul>' +
+          Object.keys(docs).map(function (k) { return '<li>' + k + '</li>'; }).join('') + '</ul>';
+      }
+    });
+  }
+  var s11 = document.getElementById('s11');
+  if (s11) {
     var obs = new MutationObserver(function () {
-      if (!s8.classList.contains('is-active-step') && s8.hidden) return;
-      if (!s8.classList.contains('is-active-step')) return;
+      if (!s11.classList.contains('is-active-step')) return;
       var list = document.getElementById('coherence-list');
       if (!list) return;
       function v(id) {
@@ -374,20 +489,17 @@ window.addEventListener('DOMContentLoaded', function () {
         return (e.value || '—').toString();
       }
       var items = [
-        'Lieu : ' + v('siege-ville') + (v('region-admin') !== '—' ? ', ' + v('region-admin') : ''),
+        'Lieu : ' + v('siege-ville') + ', ' + v('region-admin'),
         'Projet : ' + v('coop-name') + ' — ' + v('domaine'),
-        'Type : ' + (document.getElementById('coop-type') && document.getElementById('coop-type').selectedOptions[0]
-          ? document.getElementById('coop-type').selectedOptions[0].text : '—'),
-        'Membres utilisateurs : ' + v('membres-utilisateurs'),
-        'Membres travailleurs : ' + v('membres-travailleurs'),
-        'Membres de soutien : ' + v('membres-soutien'),
-        'Conseil : ' + v('nb-admin') + ' · mandat ' + v('mandat-annees') + ' an(s)',
-        'Guide de fonctionnement : ' + v('accept-guide')
+        'Type : ' + (document.getElementById('coop-type') && document.getElementById('coop-type').selectedOptions[0] ? document.getElementById('coop-type').selectedOptions[0].text : '—'),
+        'Conseil : ' + v('nb-admin') + ' · mandat ' + v('mandat-annees') + ' · alterné ' + v('gov-staggered'),
+        'Urgence + ratification : ' + v('gov-emergency') + ' / ' + v('gov-emergency-ratify'),
+        'Discipline complète : ' + v('gov-discipline-full'),
+        'Dissolution (actifs) : ' + v('gov-dissolution-assets')
       ];
-      list.innerHTML = items.map(function (t) { return '<li>' + t + '</li>'; }).join('');
-      refreshMission();
+      list.innerHTML = items.map(function (x) { return '<li>' + x + '</li>'; }).join('');
     });
-    obs.observe(s8, { attributes: true, attributeFilter: ['class', 'hidden', 'style'] });
+    obs.observe(s11, { attributes: true, attributeFilter: ['class', 'hidden', 'style'] });
   }
 });
 </script>
