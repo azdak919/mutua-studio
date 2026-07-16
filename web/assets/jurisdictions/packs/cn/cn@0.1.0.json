@@ -5,8 +5,8 @@
   "packVersion": "0.1.0",
   "specVersion": "1.0.0",
   "grade": "S0",
-  "sourceCommit": "91a6a8d54a6367d782c8b0a53d236a38c851a033",
-  "generatedAt": "2026-07-16T02:06:06Z",
+  "sourceCommit": "007fb0d23a49ed5f849d3ffe9c224fbd316843eb",
+  "generatedAt": "2026-07-16T02:24:49Z",
   "lastVerified": "2026-07-13",
   "status": "scaffold",
   "path": "CN",
@@ -138,16 +138,18 @@
   "fieldReady": false,
   "disclaimerLevel": "draft",
   "hierarchy": "local_law_first_then_core",
-  "license": {
-    "id": "COSL-1.0",
-    "status": "Draft",
-    "notice": "Based on Mutua — Licensed under COSL-1.0 — Charles Tison",
-    "text_url": "https://github.com/azdak919/mutua/blob/main/LICENSE.md",
-    "matrix_url": "https://github.com/azdak919/mutua/blob/main/LICENSING.md"
+  "licenses": {
+    "jurisdictionKnowledge": "CC-BY-SA-4.0",
+    "templates": "CC-BY-4.0",
+    "schemas": "Apache-2.0",
+    "software": "MPL-2.0",
+    "thirdPartyMaterials": "SEE-THIRD-PARTY-NOTICES"
   },
+  "attribution": "Based on Mutua — see https://github.com/azdak919/mutua/blob/main/LICENSING.md",
+  "matrix_url": "https://github.com/azdak919/mutua/blob/main/LICENSING.md",
   "publication": {
     "visible_in_atlas": true,
     "visible_in_studio": true
   },
-  "contentHash": "sha256:c7da2d60a85b8f4ef9150531fd4d4b7746b26fd361d009354269276186625f50"
+  "contentHash": "sha256:bbf717f70564c88e79f118b0653f6081e1cf8fb5d2f3d24ab5bdd1fa9b4fe37b"
 }
