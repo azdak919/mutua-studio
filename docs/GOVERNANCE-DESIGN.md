@@ -1,31 +1,52 @@
-# Conception de gouvernance et document maître
+# Conception de gouvernance — document maître unique
 
-Mutua Studio aide à **concevoir**, **tester** et **documenter** une gouvernance coopérative.
+## Architecture
 
-## Livrable principal
+| Couche | Rôle |
+|--------|------|
+| Modèle structuré modulaire | `designSummary`, `charter`, `resilienceReport`, … |
+| **GovernanceDocumentAssembler** | Une source → un arbre documentaire canonique |
+| Renderers | ODT, HTML (PDF via impression HTML du même arbre) |
 
-Un **document maître unique**, par exemple :
+**Une seule vérité.** Les renderers ne reconstruisent pas la logique documentaire.
 
-> Dossier de constitution et de gouvernance de [Nom de la coopérative]
+## Livrable utilisateur
 
-Export principal : **ODT** et **HTML imprimable**.  
-Le JSON structuré est un export **technique** (sauvegarde de projet), pas le livrable entrepreneur.
+Bouton principal : **Télécharger le dossier complet (ODT)**.
 
-## Modularité interne, sortie unique
+Fichier unique, sections et annexes (matrice des pouvoirs, modules techniques).
 
-Les objets `designSummary`, `charter`, `resilienceReport`, etc. restent dans le modèle structuré.  
-Ils sont **assemblés en sections et annexes** d’un seul document (`MutuaMasterDocument.assembleMasterDocument`).
+JSON `governance-data.json` = données structurées techniques (options avancées), pas le dossier final.
 
-## Trois phases
+## Profil juridictionnel (`document_profile` sur le pack)
 
-1. Concevoir l’organisation  
-2. Tester la résilience (20 scénarios)  
-3. Produire le **document maître** cohérent  
+Sans CSS ni logique de rendu :
 
-## Types de contenu
+- `default_page_size` (letter | a4)
+- `default_language`
+- `required_sections`
+- `section_order`
+- `title_template`
+- `adoption_block` / `signature_block`
+- notices obligatoires
 
-Dans le document : obligation légale locale · garde-fou Mutua · choix organisation · recommandation · question ouverte · validation professionnelle (encadrés sobres, lisibles en niveaux de gris).
+## Statuts du document
 
-## Fixtures
+`design_draft` · `validation_draft` · `revised` · `proposed_to_assembly` · `adopted` · `superseded` · `archived`
 
-`fixtures/governance/` — synthétiques uniquement.
+Un brouillon affiche un bandeau de statut ; une version non adoptée ne se fait pas passer pour une version adoptée.
+
+## Pagination / anti-clipping
+
+- pas de hauteur fixe sur le texte variable
+- `overflow-wrap: anywhere`
+- pas de `overflow: hidden` documentaire
+- titres liés au paragraphe suivant (keep-with-next ODT)
+- tableaux en `table-layout: fixed` + wrap + présentation liste en annexe pouvoirs
+
+## Tests
+
+```bash
+node mutua-ops/scripts/governance/run_document_assembler_tests.mjs
+python3 mutua-ops/scripts/governance/run_governance_checks.py
+```
