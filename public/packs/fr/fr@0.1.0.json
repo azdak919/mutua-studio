@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "leafId": "fr",
+  "leafVersion": "0.1.0",
+  "packVersion": "0.1.0",
+  "specVersion": "1.0.0",
+  "grade": "S0",
+  "sourceCommit": "91a6a8d54a6367d782c8b0a53d236a38c851a033",
+  "generatedAt": "2026-07-16T02:06:06Z",
+  "lastVerified": "2026-07-13",
+  "status": "scaffold",
+  "path": "FR",
+  "id": "FR",
+  "key": "fr",
+  "name": "France",
+  "name_en": "France (national)",
+  "countryName": "France",
+  "countryName_en": "France",
+  "law": {
+    "name": "Loi n° 47-1775 du 10 septembre 1947 portant statut de la coopération (et Code de commerce)",
+    "registry": "Local co-operative registry (verify)",
+    "source_url": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000684004"
+  },
+  "legalSources": [
+    {
+      "name": "Loi n° 47-1775 du 10 septembre 1947 portant statut de la coopération (et Code de commerce)",
+      "url": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000684004"
+    }
+  ],
+  "lexicon": {
+    "mission": "but",
+    "missionLegal": "but",
+    "articles": "statuts",
+    "bylaws": "règlement interne",
+    "board": "conseil d’administration",
+    "shares": "parts",
+    "patronage": "ristournes",
+    "reserve": "réserve impartageable",
+    "office": "siège social",
+    "meeting": "assemblée des membres"
+  },
+  "constraints": {
+    "solidarityMinClasses": 0,
+    "supportBoardMaxThird": false,
+    "reserveMinPercent": null,
+    "languageCharter": false
+  },
+  "formOptions": {},
+  "types": [
+    {
+      "id": "scop",
+      "ir": "worker",
+      "label": "SCOP",
+      "hint": "Société coopérative et participative — salariés associés",
+      "defaultMembers": {
+        "user": false,
+        "worker": true,
+        "support": false
+      }
+    },
+    {
+      "id": "scic",
+      "ir": "multi_stakeholder",
+      "label": "SCIC",
+      "hint": "Société coopérative d’intérêt collectif — multi-sociétariat",
+      "defaultMembers": {
+        "user": true,
+        "worker": true,
+        "support": true
+      }
+    },
+    {
+      "id": "consommation",
+      "ir": "consumer",
+      "label": "Consommation",
+      "hint": "Coopérative de consommateurs",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "habitation",
+      "ir": "housing",
+      "label": "Habitation",
+      "hint": "Coopérative d’habitants / HLM coopératif",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "agricole",
+      "ir": "agricultural",
+      "label": "Agricole",
+      "hint": "Coopérative agricole / CUMA (à préciser)",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    }
+  ],
+  "typeLabels": {
+    "worker": "de travailleurs",
+    "consumer": "de consommateurs",
+    "multi_stakeholder": "multi-parties prenantes",
+    "producer": "de producteurs",
+    "housing": "d’habitation",
+    "agricultural": "agricole",
+    "purchasing": "d’achat groupé",
+    "general": ""
+  },
+  "missionLegalNote": "",
+  "examples": {
+    "cities": "Lyon, Nantes, Toulouse…",
+    "regions": [
+      "Auvergne-Rhône-Alpes",
+      "Bretagne",
+      "Île-de-France",
+      "Occitanie"
+    ],
+    "name": "SCOP Lyon",
+    "activity": "menuiserie et rénovation locale"
+  },
+  "coverage": {
+    "has_concordance": true,
+    "has_statuts": true,
+    "has_intent_map": true,
+    "has_form_options": false
+  },
+  "templates": {},
+  "lang": "fr",
+  "langDefault": "fr",
+  "uiLang": "fr",
+  "fieldReady": false,
+  "disclaimerLevel": "draft",
+  "hierarchy": "local_law_first_then_core",
+  "license": {
+    "id": "COSL-1.0",
+    "status": "Draft",
+    "notice": "Based on Mutua — Licensed under COSL-1.0 — Charles Tison",
+    "text_url": "https://github.com/azdak919/mutua/blob/main/LICENSE.md",
+    "matrix_url": "https://github.com/azdak919/mutua/blob/main/LICENSING.md"
+  },
+  "publication": {
+    "visible_in_atlas": true,
+    "visible_in_studio": true
+  },
+  "contentHash": "sha256:23a85f8cef2202eaf330bc2b46eaec174ff31b52920e54960d4fa9e63c1bccbc"
+}

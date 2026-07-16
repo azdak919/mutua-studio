@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "leafId": "gb-ews",
+  "leafVersion": "0.1.0",
+  "packVersion": "0.1.0",
+  "specVersion": "1.0.0",
+  "grade": "S0",
+  "sourceCommit": "91a6a8d54a6367d782c8b0a53d236a38c851a033",
+  "generatedAt": "2026-07-16T02:06:06Z",
+  "lastVerified": "2026-07-15",
+  "status": "scaffold",
+  "path": "GB/EWS",
+  "id": "GB-EWS",
+  "key": "gb-ews",
+  "name": "England and Wales",
+  "name_en": "England and Wales (and UK societies)",
+  "countryName": "United Kingdom",
+  "countryName_en": "United Kingdom",
+  "law": {
+    "name": "Co-operative and Community Benefit Societies Act 2014",
+    "registry": "Local co-operative registry (verify)",
+    "source_url": "https://www.legislation.gov.uk/ukpga/2014/14"
+  },
+  "legalSources": [
+    {
+      "name": "Co-operative and Community Benefit Societies Act 2014",
+      "url": "https://www.legislation.gov.uk/ukpga/2014/14"
+    }
+  ],
+  "lexicon": {
+    "mission": "purpose",
+    "missionLegal": "purpose",
+    "articles": "articles",
+    "bylaws": "bylaws",
+    "board": "board of directors",
+    "shares": "shares",
+    "patronage": "patronage returns",
+    "reserve": "indivisible reserve",
+    "office": "registered office",
+    "meeting": "members’ meeting"
+  },
+  "constraints": {
+    "solidarityMinClasses": 0,
+    "supportBoardMaxThird": false,
+    "reserveMinPercent": null,
+    "languageCharter": false
+  },
+  "formOptions": {},
+  "types": [
+    {
+      "id": "worker",
+      "ir": "worker",
+      "label": "Worker",
+      "hint": "Members work in the co-op",
+      "defaultMembers": {
+        "user": false,
+        "worker": true,
+        "support": false
+      }
+    },
+    {
+      "id": "consumer",
+      "ir": "consumer",
+      "label": "Consumer / user",
+      "hint": "Members use goods or services",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "producer",
+      "ir": "producer",
+      "label": "Producer / marketing",
+      "hint": "Members market or process what they produce",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "housing",
+      "ir": "housing",
+      "label": "Housing",
+      "hint": "Members occupy or manage housing",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "multi_stakeholder",
+      "ir": "multi_stakeholder",
+      "label": "Multi-stakeholder",
+      "hint": "More than one member class",
+      "defaultMembers": {
+        "user": true,
+        "worker": true,
+        "support": false
+      }
+    }
+  ],
+  "typeLabels": {
+    "worker": "Worker",
+    "consumer": "Consumer",
+    "multi_stakeholder": "Multi-stakeholder",
+    "producer": "Producer",
+    "housing": "Housing",
+    "agricultural": "Agricultural",
+    "purchasing": "Purchasing",
+    "general": "Co-operative"
+  },
+  "missionLegalNote": "",
+  "examples": {
+    "cities": "Manchester, Leeds, Bristol…",
+    "regions": [
+      "North West",
+      "Yorkshire",
+      "South West"
+    ],
+    "name": "Manchester Worker Co-operative",
+    "activity": "community food and retail"
+  },
+  "coverage": {
+    "has_concordance": true,
+    "has_statuts": true,
+    "has_intent_map": true,
+    "has_form_options": false
+  },
+  "templates": {},
+  "lang": "en",
+  "langDefault": "en",
+  "uiLang": "en",
+  "fieldReady": false,
+  "disclaimerLevel": "draft",
+  "hierarchy": "local_law_first_then_core",
+  "license": {
+    "id": "COSL-1.0",
+    "status": "Draft",
+    "notice": "Based on Mutua — Licensed under COSL-1.0 — Charles Tison",
+    "text_url": "https://github.com/azdak919/mutua/blob/main/LICENSE.md",
+    "matrix_url": "https://github.com/azdak919/mutua/blob/main/LICENSING.md"
+  },
+  "publication": {
+    "visible_in_atlas": true,
+    "visible_in_studio": true
+  },
+  "contentHash": "sha256:36af03026b5224ccc02b95a76989c07ff3586cc4e434f0d3cdd17f831196cec4"
+}

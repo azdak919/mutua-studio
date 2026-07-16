@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "leafId": "de",
+  "leafVersion": "0.1.0",
+  "packVersion": "0.1.0",
+  "specVersion": "1.0.0",
+  "grade": "S0",
+  "sourceCommit": "91a6a8d54a6367d782c8b0a53d236a38c851a033",
+  "generatedAt": "2026-07-16T02:06:06Z",
+  "lastVerified": "2026-07-15",
+  "status": "scaffold",
+  "path": "DE",
+  "id": "DE",
+  "key": "de",
+  "name": "Deutschland",
+  "name_en": "Germany (national)",
+  "countryName": "Deutschland",
+  "countryName_en": "Germany",
+  "law": {
+    "name": "Genossenschaftsgesetz (GenG)",
+    "registry": "Local co-operative registry (verify)",
+    "source_url": "https://www.gesetze-im-internet.de/geng/"
+  },
+  "legalSources": [
+    {
+      "name": "Genossenschaftsgesetz (GenG)",
+      "url": "https://www.gesetze-im-internet.de/geng/"
+    }
+  ],
+  "lexicon": {
+    "mission": "Zweck",
+    "missionLegal": "Zweck",
+    "articles": "Satzung",
+    "bylaws": "Geschäftsordnung",
+    "board": "Vorstand",
+    "shares": "Geschäftsanteile",
+    "patronage": "Rückvergütung",
+    "reserve": "Rücklage",
+    "office": "Sitz",
+    "meeting": "Generalversammlung"
+  },
+  "constraints": {
+    "solidarityMinClasses": 0,
+    "supportBoardMaxThird": false,
+    "reserveMinPercent": null,
+    "languageCharter": false
+  },
+  "formOptions": {},
+  "types": [
+    {
+      "id": "produktiv",
+      "ir": "worker",
+      "label": "Produktivgenossenschaft",
+      "hint": "Mitglieder arbeiten im Unternehmen",
+      "defaultMembers": {
+        "user": false,
+        "worker": true,
+        "support": false
+      }
+    },
+    {
+      "id": "konsum",
+      "ir": "consumer",
+      "label": "Konsumgenossenschaft",
+      "hint": "Mitglieder nutzen Waren oder Dienste",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "wohnung",
+      "ir": "housing",
+      "label": "Wohnungsgenossenschaft",
+      "hint": "Mitglieder wohnen oder verwalten Wohnraum",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "landwirtschaft",
+      "ir": "agricultural",
+      "label": "Landwirtschaftliche Genossenschaft",
+      "hint": "Erzeuger / Agrar",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "kredit",
+      "ir": "purchasing",
+      "label": "Kredit- / Einkaufsgenossenschaft",
+      "hint": "Finanz- oder Einkaufskooperation",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    }
+  ],
+  "typeLabels": {
+    "worker": "Produktiv",
+    "consumer": "Konsum",
+    "multi_stakeholder": "Mehrparteien",
+    "producer": "Erzeuger",
+    "housing": "Wohnungs",
+    "agricultural": "landwirtschaftliche",
+    "purchasing": "Einkaufs",
+    "general": ""
+  },
+  "missionLegalNote": "",
+  "examples": {
+    "cities": "Berlin, München, Hamburg…",
+    "regions": [
+      "Bayern",
+      "NRW",
+      "Berlin",
+      "Sachsen",
+      "Baden-Württemberg"
+    ],
+    "name": "Wohnungsgenossenschaft Berlin",
+    "activity": "Wohnraum und Nachbarschaftsdienste"
+  },
+  "coverage": {
+    "has_concordance": true,
+    "has_statuts": true,
+    "has_intent_map": true,
+    "has_form_options": false
+  },
+  "templates": {},
+  "lang": "de",
+  "langDefault": "en",
+  "uiLang": "de",
+  "fieldReady": false,
+  "disclaimerLevel": "draft",
+  "hierarchy": "local_law_first_then_core",
+  "license": {
+    "id": "COSL-1.0",
+    "status": "Draft",
+    "notice": "Based on Mutua — Licensed under COSL-1.0 — Charles Tison",
+    "text_url": "https://github.com/azdak919/mutua/blob/main/LICENSE.md",
+    "matrix_url": "https://github.com/azdak919/mutua/blob/main/LICENSING.md"
+  },
+  "publication": {
+    "visible_in_atlas": true,
+    "visible_in_studio": true
+  },
+  "contentHash": "sha256:2b4e181174a97125bd25b95fc44aebb421ded720ed7299b4325cdf5c69c817dd"
+}

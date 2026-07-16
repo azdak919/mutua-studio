@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "leafId": "au-tas",
+  "leafVersion": "0.1.0",
+  "packVersion": "0.1.0",
+  "specVersion": "1.0.0",
+  "grade": "S0",
+  "sourceCommit": "91a6a8d54a6367d782c8b0a53d236a38c851a033",
+  "generatedAt": "2026-07-16T02:06:06Z",
+  "lastVerified": "2026-07-15",
+  "status": "scaffold",
+  "path": "AU/TAS",
+  "id": "AU-TAS",
+  "key": "au-tas",
+  "name": "Tasmania",
+  "name_en": "Tasmania",
+  "countryName": "Australia",
+  "countryName_en": "Australia",
+  "law": {
+    "name": "Co-operatives National Law (Tasmania) Act 2015",
+    "registry": "Local co-operative registry (verify)",
+    "source_url": "https://www.legislation.tas.gov.au/"
+  },
+  "legalSources": [
+    {
+      "name": "Co-operatives National Law (Tasmania) Act 2015",
+      "url": "https://www.legislation.tas.gov.au/"
+    }
+  ],
+  "lexicon": {
+    "mission": "purpose",
+    "missionLegal": "purpose",
+    "articles": "articles",
+    "bylaws": "bylaws",
+    "board": "board of directors",
+    "shares": "shares",
+    "patronage": "patronage returns",
+    "reserve": "indivisible reserve",
+    "office": "registered office",
+    "meeting": "members’ meeting"
+  },
+  "constraints": {
+    "solidarityMinClasses": 0,
+    "supportBoardMaxThird": false,
+    "reserveMinPercent": null,
+    "languageCharter": false
+  },
+  "formOptions": {},
+  "types": [
+    {
+      "id": "worker",
+      "ir": "worker",
+      "label": "Worker co-operative",
+      "hint": "Members work in the co-op (CNL distributing form)",
+      "defaultMembers": {
+        "user": false,
+        "worker": true,
+        "support": false
+      }
+    },
+    {
+      "id": "consumer",
+      "ir": "consumer",
+      "label": "Consumer co-operative",
+      "hint": "Members use goods or services (CNL)",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "producer",
+      "ir": "producer",
+      "label": "Producer / marketing co-operative",
+      "hint": "Members jointly market or process produce (CNL)",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "housing",
+      "ir": "housing",
+      "label": "Housing co-operative",
+      "hint": "Members occupy or manage housing (CNL)",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "non_distributing",
+      "ir": "multi_stakeholder",
+      "label": "Non-distributing co-operative",
+      "hint": "Community / mutual purpose — surplus not distributed to members (CNL)",
+      "defaultMembers": {
+        "user": true,
+        "worker": true,
+        "support": false
+      }
+    }
+  ],
+  "typeLabels": {
+    "worker": "Worker",
+    "consumer": "Consumer",
+    "multi_stakeholder": "Multi-stakeholder",
+    "producer": "Producer",
+    "housing": "Housing",
+    "agricultural": "Agricultural",
+    "purchasing": "Purchasing",
+    "general": "Co-operative"
+  },
+  "missionLegalNote": "",
+  "examples": {
+    "cities": "Hobart, Launceston, Devonport…",
+    "regions": [
+      "Hobart area",
+      "Northern Tasmania",
+      "North West"
+    ],
+    "name": "Hobart Worker Co-op",
+    "activity": "local food and community services"
+  },
+  "coverage": {
+    "has_concordance": true,
+    "has_statuts": true,
+    "has_intent_map": true,
+    "has_form_options": false
+  },
+  "templates": {},
+  "lang": "en",
+  "langDefault": "en",
+  "uiLang": "en",
+  "fieldReady": false,
+  "disclaimerLevel": "draft",
+  "hierarchy": "local_law_first_then_core",
+  "license": {
+    "id": "COSL-1.0",
+    "status": "Draft",
+    "notice": "Based on Mutua — Licensed under COSL-1.0 — Charles Tison",
+    "text_url": "https://github.com/azdak919/mutua/blob/main/LICENSE.md",
+    "matrix_url": "https://github.com/azdak919/mutua/blob/main/LICENSING.md"
+  },
+  "publication": {
+    "visible_in_atlas": true,
+    "visible_in_studio": true
+  },
+  "contentHash": "sha256:452b3630be3890ae654dc07cea2ab82575e8b4edfff466aec01f7f883a459ce1"
+}

@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "leafId": "mb",
+  "leafVersion": "1.2.0",
+  "packVersion": "1.2.0",
+  "specVersion": "1.0.0",
+  "grade": "S2",
+  "sourceCommit": "91a6a8d54a6367d782c8b0a53d236a38c851a033",
+  "generatedAt": "2026-07-16T02:06:06Z",
+  "lastVerified": "2026-07-15",
+  "status": "live",
+  "path": "CA/MB",
+  "id": "CA-MB",
+  "key": "mb",
+  "name": "Manitoba",
+  "name_en": "Manitoba",
+  "countryName": "Canada",
+  "countryName_en": "Canada",
+  "law": {
+    "name": "The Cooperatives Act (Manitoba)",
+    "registry": "Companies Office (Manitoba)",
+    "source_url": "https://web2.gov.mb.ca/laws/statutes/ccsm/c223e.php"
+  },
+  "legalSources": [
+    {
+      "name": "The Cooperatives Act (Manitoba)",
+      "url": "https://web2.gov.mb.ca/laws/statutes/ccsm/c223e.php"
+    }
+  ],
+  "lexicon": {
+    "mission": "purpose",
+    "missionLegal": "purpose",
+    "articles": "articles",
+    "bylaws": "bylaws",
+    "board": "board of directors",
+    "shares": "shares",
+    "patronage": "patronage returns",
+    "reserve": "indivisible reserve",
+    "office": "registered office",
+    "meeting": "members’ meeting"
+  },
+  "constraints": {
+    "solidarityMinClasses": 0,
+    "supportBoardMaxThird": false,
+    "reserveMinPercent": null,
+    "languageCharter": false
+  },
+  "formOptions": {
+    "_comment": "Generator options: plain language, SCIAN-aligned sectors for StatCan-comparable insight. Local analytics only (no PII).",
+    "jurisdiction": "CA/MB",
+    "inherits": "../TEMPLATE/form_options.json",
+    "member_categories": {
+      "options": [
+        {
+          "id": "user",
+          "label": "User members (persons or corporations that use the services)",
+          "description": "Primary beneficiaries."
+        },
+        {
+          "id": "worker",
+          "label": "Worker members (natural persons working in the co-operative)",
+          "description": "People who work in the co-op."
+        },
+        {
+          "id": "supporting",
+          "label": "Supporting members (persons or corporations with an interest in the object)",
+          "description": "Supporters or investors."
+        }
+      ],
+      "minimum_required": 0,
+      "note": "Categories according to the type of co-operative."
+    },
+    "object_templates": [
+      {
+        "id": "standard_coop_mb",
+        "label": "Carry on a co-operative enterprise",
+        "text": "To carry on a co-operative enterprise for the purpose of providing [SERVICES] to its members in the field of [ACTIVITY], in accordance with co-operative principles and the Mutua framework."
+      }
+    ],
+    "common_activities": [
+      "Agriculture and food",
+      "Housing",
+      "Childcare and education",
+      "Renewable energy",
+      "Social services"
+    ],
+    "board_size_suggestions": [
+      3,
+      5,
+      7
+    ],
+    "term_length_suggestions": [
+      1,
+      2,
+      3
+    ],
+    "territory_suggestions": [
+      "Province of Manitoba",
+      "Winnipeg and region",
+      "Rural Manitoba"
+    ],
+    "commitment_suggestions": [
+      "Improve access to services",
+      "Create jobs",
+      "Support local communities"
+    ],
+    "fiscal_year_end_suggestions": [
+      "31 December",
+      "31 March"
+    ],
+    "share_value_suggestions": [
+      10,
+      25,
+      50
+    ],
+    "language_options": [
+      {
+        "value": "english",
+        "label": "English (primary)"
+      },
+      {
+        "value": "bilingual",
+        "label": "Bilingual where required"
+      }
+    ],
+    "analytics": {
+      "storage_key": "mutua-insights-v1",
+      "fields": [
+        "type",
+        "scian",
+        "region",
+        "taille"
+      ]
+    }
+  },
+  "types": [
+    {
+      "id": "worker",
+      "ir": "worker",
+      "label": "Worker",
+      "hint": "Members work in the co-op",
+      "defaultMembers": {
+        "user": false,
+        "worker": true,
+        "support": false
+      }
+    },
+    {
+      "id": "consumer",
+      "ir": "consumer",
+      "label": "Consumer / user",
+      "hint": "Members use goods or services",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "producer",
+      "ir": "producer",
+      "label": "Producer / marketing",
+      "hint": "Members market or process what they produce",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "housing",
+      "ir": "housing",
+      "label": "Housing",
+      "hint": "Members occupy or manage housing",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "multi_stakeholder",
+      "ir": "multi_stakeholder",
+      "label": "Multi-stakeholder",
+      "hint": "More than one member class",
+      "defaultMembers": {
+        "user": true,
+        "worker": true,
+        "support": false
+      }
+    }
+  ],
+  "typeLabels": {
+    "worker": "Worker",
+    "consumer": "Consumer",
+    "multi_stakeholder": "Multi-stakeholder",
+    "producer": "Producer",
+    "housing": "Housing",
+    "agricultural": "Agricultural",
+    "purchasing": "Purchasing",
+    "general": "Co-operative"
+  },
+  "missionLegalNote": "",
+  "examples": {
+    "cities": "Winnipeg, Brandon, Thompson…",
+    "regions": [
+      "Winnipeg Capital",
+      "Southern Manitoba",
+      "Northern Manitoba"
+    ],
+    "name": "Winnipeg Worker Co-op",
+    "activity": "local food production and sales"
+  },
+  "coverage": {
+    "has_concordance": true,
+    "has_statuts": true,
+    "has_intent_map": true,
+    "has_form_options": true
+  },
+  "templates": {},
+  "lang": "en",
+  "langDefault": "en",
+  "uiLang": "en",
+  "fieldReady": true,
+  "disclaimerLevel": "standard",
+  "hierarchy": "local_law_first_then_core",
+  "license": {
+    "id": "COSL-1.0",
+    "status": "Draft",
+    "notice": "Based on Mutua — Licensed under COSL-1.0 — Charles Tison",
+    "text_url": "https://github.com/azdak919/mutua/blob/main/LICENSE.md",
+    "matrix_url": "https://github.com/azdak919/mutua/blob/main/LICENSING.md"
+  },
+  "publication": {
+    "visible_in_atlas": true,
+    "visible_in_studio": true
+  },
+  "contentHash": "sha256:eded5cb09959fbb4b86d6dbfc85a295b3f5ec4091d955aed8aab98eb7c3c9489"
+}
