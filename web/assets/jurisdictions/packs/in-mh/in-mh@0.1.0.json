@@ -5,8 +5,8 @@
   "packVersion": "0.1.0",
   "specVersion": "1.0.0",
   "grade": "S0",
-  "sourceCommit": "9f5a452cefa0b5ba9d29b0797ededc88d89dffc4",
-  "generatedAt": "2026-07-16T02:38:27Z",
+  "sourceCommit": "f07a881b3a350804c3aaad48ef06c33e34c2935f",
+  "generatedAt": "2026-07-16T02:58:32Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "IN/MH",
@@ -144,7 +144,6 @@
   "regionLabelFr": "Région",
   "regionLabelEn": "Region",
   "fieldReady": false,
-  "usableInStudio": true,
   "disclaimerLevel": "draft",
   "hierarchy": "local_law_first_then_core",
   "licenses": {
@@ -161,5 +160,13 @@
     "visible_in_studio": true
   },
   "generatorUrl": "web/generate.html?jur=in-mh",
-  "contentHash": "sha256:6156f393176654e4764d5b37320f0fe043bd85700b2789cd10ed2b355fd3094b"
+  "runtimeReadiness": {
+    "status": "incomplete",
+    "missing": [
+      "formOptions",
+      "formOptions.language_options"
+    ]
+  },
+  "usableInStudio": false,
+  "contentHash": "sha256:45f6db1f4cbc68cb996b95af3b6267f335cbdfe1528cdf6f174590910679cbe0"
 }

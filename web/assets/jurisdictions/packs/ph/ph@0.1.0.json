@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "leafId": "ph",
+  "leafVersion": "0.1.0",
+  "packVersion": "0.1.0",
+  "specVersion": "1.0.0",
+  "grade": "S0",
+  "sourceCommit": "f07a881b3a350804c3aaad48ef06c33e34c2935f",
+  "generatedAt": "2026-07-16T02:58:32Z",
+  "lastVerified": null,
+  "status": "scaffold",
+  "path": "PH",
+  "id": "PH",
+  "key": "ph",
+  "name": "Philippines",
+  "name_en": "Philippines",
+  "countryName": "Philippines",
+  "countryName_en": "Philippines",
+  "law": {
+    "name": "Philippine Cooperative Code of 2008",
+    "source_url": "https://lawphil.net/statutes/repacts/ra2009/ra_9520_2009.html",
+    "registry": "Local co-operative registry (verify)"
+  },
+  "legalSources": [
+    {
+      "name": "Philippine Cooperative Code of 2008",
+      "url": "https://lawphil.net/statutes/repacts/ra2009/ra_9520_2009.html"
+    }
+  ],
+  "lexicon": {
+    "mission": "purpose",
+    "missionLegal": "purpose",
+    "articles": "articles",
+    "bylaws": "bylaws",
+    "board": "board of directors",
+    "shares": "shares",
+    "patronage": "patronage returns",
+    "reserve": "indivisible reserve",
+    "office": "registered office",
+    "meeting": "members’ meeting"
+  },
+  "constraints": {
+    "solidarityMinClasses": 0,
+    "supportBoardMaxThird": false,
+    "reserveMinPercent": null,
+    "languageCharter": false
+  },
+  "formOptions": {},
+  "types": [
+    {
+      "id": "worker",
+      "ir": "worker",
+      "label": "Worker",
+      "hint": "Members work in the co-op",
+      "defaultMembers": {
+        "user": false,
+        "worker": true,
+        "support": false
+      }
+    },
+    {
+      "id": "consumer",
+      "ir": "consumer",
+      "label": "Consumer / user",
+      "hint": "Members use goods or services",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "producer",
+      "ir": "producer",
+      "label": "Producer / marketing",
+      "hint": "Members market or process what they produce",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "housing",
+      "ir": "housing",
+      "label": "Housing",
+      "hint": "Members occupy or manage housing",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "multi_stakeholder",
+      "ir": "multi_stakeholder",
+      "label": "Multi-stakeholder",
+      "hint": "More than one member class",
+      "defaultMembers": {
+        "user": true,
+        "worker": true,
+        "support": false
+      }
+    }
+  ],
+  "typeLabels": {
+    "worker": "Worker",
+    "consumer": "Consumer",
+    "multi_stakeholder": "Multi-stakeholder",
+    "producer": "Producer",
+    "housing": "Housing",
+    "agricultural": "Agricultural",
+    "purchasing": "Purchasing",
+    "general": "Co-operative"
+  },
+  "missionLegalNote": "",
+  "examples": {
+    "cities": "Philippines…",
+    "regions": [
+      "Philippines"
+    ],
+    "name": "Philippines Co-op",
+    "activity": "local services"
+  },
+  "coverage": {
+    "has_concordance": false,
+    "has_statuts": false,
+    "has_intent_map": false,
+    "has_form_options": false
+  },
+  "templates": {},
+  "lang": "en",
+  "langDefault": "en",
+  "uiLang": "en",
+  "province": "Philippines",
+  "countryCodes": "ph",
+  "stateNames": [
+    "philippines"
+  ],
+  "regionMode": "text",
+  "regionLabelFr": "Région",
+  "regionLabelEn": "Region",
+  "fieldReady": false,
+  "disclaimerLevel": "draft",
+  "hierarchy": "local_law_first_then_core",
+  "licenses": {
+    "jurisdictionKnowledge": "CC-BY-SA-4.0",
+    "templates": "CC-BY-4.0",
+    "schemas": "Apache-2.0",
+    "software": "MPL-2.0",
+    "thirdPartyMaterials": "SEE-THIRD-PARTY-NOTICES"
+  },
+  "attribution": "Based on Mutua — see https://github.com/azdak919/mutua/blob/main/LICENSING.md",
+  "matrix_url": "https://github.com/azdak919/mutua/blob/main/LICENSING.md",
+  "publication": {
+    "visible_in_atlas": true,
+    "visible_in_studio": true
+  },
+  "generatorUrl": "web/generate.html?jur=ph",
+  "runtimeReadiness": {
+    "status": "incomplete",
+    "missing": [
+      "formOptions",
+      "formOptions.language_options"
+    ]
+  },
+  "usableInStudio": false,
+  "contentHash": "sha256:dd0974f44af5545488ee473e17fecfe8a38454057160469daad738748661c464"
+}
