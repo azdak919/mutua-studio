@@ -1,4 +1,7 @@
 /**
+ * SPDX-License-Identifier: AGPL-3.0-only
+ */
+/**
  * Mutua — UI shell + survey collection for the governance compiler.
  *
  * Document generation is NOT done here. Pipeline:
@@ -11,7 +14,7 @@
 
   /**
    * Jurisdiction registry — seeded with Canada live packs; all G20/world packs
-   * merge from assets/jurisdictions/runtime-packs.json (auto-generated).
+   * load Registry then a single versioned pack per leaf (no monolith).
    */
   /** Neutral fallback types — never Québec’s statutory triad */
   const GENERIC_TYPES_EN = [
@@ -334,7 +337,7 @@
   }
 
   async function loadAllRuntimePacks() {
-    // Prefer registry + on-demand packs. Optional monolith only as last-resort migration aid.
+    // Registry catalogue only — packs load on demand per leaf (no monolith).
     const reg = await loadRegistry();
     if (reg && reg.jurisdictions) {
       // Pre-register catalogue shells (no legal rules) so hub/type UI can list places
@@ -361,19 +364,7 @@
       console.log('[Mutua] Catalogue shells from registry:', reg.jurisdictions.length);
       return;
     }
-    // Migration fallback: monolith (deprecated)
-    try {
-      const res = await fetch(assetsBase() + 'jurisdictions/runtime-packs.json', { cache: 'no-store' });
-      if (!res.ok) return;
-      const data = await res.json();
-      const packs = data.packs || data;
-      Object.keys(packs).forEach(function (k) {
-        mergeRuntimePack(k, packs[k]);
-      });
-      console.warn('[Mutua] Loaded deprecated runtime-packs.json monolith');
-    } catch (e) {
-      console.warn('[Mutua] No registry and no monolith packs', e);
-    }
+    if (!reg) console.warn('[Mutua] Registry not available — cannot load jurisdictions');
   }
 
   /** Secteurs SCIAN — codes partagés (StatCan / comparabilité G20 via équivalents ISIC/NAICS) */
@@ -764,7 +755,7 @@
       mandatAnnees: val('mandat-annees', '3'),
       exerciceFin: val('exercice-fin', lang === 'fr' ? '31 décembre' : 'December 31'),
       langue: val('langue', lang === 'fr' ? 'français' : 'english'),
-      acceptGuide: !!document.getElementById('accept-coopos')?.checked,
+      acceptGuide: !!document.getElementById('accept-guide')?.checked,
       conformiteLangue: document.getElementById('conformite-langue')
         ? !!document.getElementById('conformite-langue').checked
         : true,
@@ -773,6 +764,19 @@
     };
     data.mission = buildMission(data, lang);
     data.sizeLabelResolved = sizeLabel(data.taillePrevue, lang);
+    // Pack provenance for exports (OUTPUTS.md)
+    var pack = (global.MutuaRuntimePacks && global.MutuaRuntimePacks[jurKey]) || {};
+    data.packProvenance = {
+      leafId: pack.leafId || pack.key || jurKey,
+      leafVersion: pack.leafVersion || pack.packVersion || '',
+      packVersion: pack.packVersion || pack.leafVersion || '',
+      specVersion: pack.specVersion || '1.0.0',
+      contentHash: pack.contentHash || pack.content_hash || '',
+      grade: pack.grade || '',
+      lastVerified: pack.lastVerified || pack.last_verified || '',
+      sourceCommit: pack.sourceCommit || '',
+      generatedAt: new Date().toISOString(),
+    };
     return data;
   }
 
@@ -1245,6 +1249,41 @@
     return '<pre class="handbook-preview">' + escHtml(String(docOrText || '')) + '</pre>';
   }
 
+
+  function provenanceMetaXml(data) {
+    var p = (data && data.packProvenance) || {};
+    function u(k, v) {
+      if (!v) return '';
+      return '    <meta:user-defined meta:name="' + k + '">' + escapeXml(String(v)) + '</meta:user-defined>\n';
+    }
+    return u('mutua:leafId', p.leafId)
+      + u('mutua:leafVersion', p.leafVersion)
+      + u('mutua:specVersion', p.specVersion)
+      + u('mutua:packHash', p.contentHash)
+      + u('mutua:grade', p.grade)
+      + u('mutua:lastVerified', p.lastVerified)
+      + u('mutua:generatedAt', p.generatedAt || new Date().toISOString());
+  }
+
+  function provenanceFooterLines(data, lang) {
+    var p = (data && data.packProvenance) || {};
+    var fr = lang === 'fr';
+    var lines = [];
+    lines.push(fr
+      ? 'Provenance technique Mutua (pas une certification légale ni un droit de marque).'
+      : 'Mutua technical provenance (not legal certification or trademark rights).');
+    if (p.leafId) lines.push((fr ? 'Leaf : ' : 'Leaf: ') + p.leafId + (p.leafVersion ? ' @ ' + p.leafVersion : ''));
+    if (p.specVersion) lines.push((fr ? 'Standard : ' : 'Standard: ') + p.specVersion);
+    if (p.contentHash) lines.push((fr ? 'Hash pack : ' : 'Pack hash: ') + p.contentHash);
+    if (p.grade) lines.push((fr ? 'Grade : ' : 'Grade: ') + p.grade);
+    if (p.lastVerified) lines.push((fr ? 'Dernière vérification pack : ' : 'Pack last verified: ') + p.lastVerified);
+    lines.push((fr ? 'Généré : ' : 'Generated: ') + (p.generatedAt || new Date().toISOString()));
+    lines.push(fr
+      ? 'Vos données et documents restent sous votre contrôle. Voir OUTPUTS.md.'
+      : 'Your data and documents remain under your control. See OUTPUTS.md.');
+    return lines;
+  }
+
   async function generateOdt(data, doc) {
     if (global.MutuaCompiler && global.MutuaCompiler.render && global.MutuaCompiler.render.odt) {
       return global.MutuaCompiler.render.odt(data, doc);
@@ -1266,6 +1305,7 @@
       + '    <meta:title>' + escapeXml(doc.title || data.coopName) + '</meta:title>\n'
       + '    <meta:creation-date>' + new Date().toISOString() + '</meta:creation-date>\n'
       + '    <meta:keyword>cooperative handbook</meta:keyword>\n'
+      + provenanceMetaXml(data)
       + '  </office:meta>\n'
       + '</office:document-meta>');
 
@@ -1734,6 +1774,9 @@
       const data = collectData(jurKey);
       try {
         const doc = buildBible(data);
+      if (doc && doc.blocks) {
+        doc.blocks.push({ type: 'docFooter', lines: provenanceFooterLines(data, (data.lang === 'fr' || data.lang === 'français') ? 'fr' : 'en') });
+      }
         const modal = document.getElementById('preview-modal');
         const content = document.getElementById('preview-content');
         if (!modal || !content) return;
@@ -1756,6 +1799,9 @@
       const data = collectData(jurKey);
       recordInsight(data);
       const doc = buildBible(data);
+      if (doc && doc.blocks) {
+        doc.blocks.push({ type: 'docFooter', lines: provenanceFooterLines(data, data.lang === 'fr' || data.lang === 'français' ? 'fr' : 'en') });
+      }
       try {
         await downloadHandbook(data, doc);
         const msg = uiLang === 'fr'
