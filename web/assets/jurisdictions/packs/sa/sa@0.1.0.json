@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "leafId": "sa",
+  "leafVersion": "0.1.0",
+  "packVersion": "0.1.0",
+  "specVersion": "1.0.0",
+  "grade": "S0",
+  "sourceCommit": "91a6a8d54a6367d782c8b0a53d236a38c851a033",
+  "generatedAt": "2026-07-16T02:06:06Z",
+  "lastVerified": "2026-07-13",
+  "status": "scaffold",
+  "path": "SA",
+  "id": "SA",
+  "key": "sa",
+  "name": "السعودية",
+  "name_en": "Saudi Arabia (national)",
+  "countryName": "المملكة العربية السعودية",
+  "countryName_en": "Saudi Arabia",
+  "law": {
+    "name": "Cooperative Societies Law / related regulations (verify official title)",
+    "registry": "Local co-operative registry (verify)",
+    "source_url": "https://www.my.gov.sa/"
+  },
+  "legalSources": [
+    {
+      "name": "Cooperative Societies Law / related regulations (verify official title)",
+      "url": "https://www.my.gov.sa/"
+    }
+  ],
+  "lexicon": {
+    "mission": "الغرض",
+    "missionLegal": "الغرض",
+    "articles": "النظام الأساسي",
+    "bylaws": "اللائحة الداخلية",
+    "board": "مجلس الإدارة",
+    "shares": "حصص",
+    "patronage": "عوائد",
+    "reserve": "احتياطي",
+    "office": "المقر",
+    "meeting": "الجمعية العمومية"
+  },
+  "constraints": {
+    "solidarityMinClasses": 0,
+    "supportBoardMaxThird": false,
+    "reserveMinPercent": null,
+    "languageCharter": false
+  },
+  "formOptions": {},
+  "types": [
+    {
+      "id": "worker",
+      "ir": "worker",
+      "label": "Worker",
+      "hint": "Members work in the co-op",
+      "defaultMembers": {
+        "user": false,
+        "worker": true,
+        "support": false
+      }
+    },
+    {
+      "id": "consumer",
+      "ir": "consumer",
+      "label": "Consumer / user",
+      "hint": "Members use goods or services",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "producer",
+      "ir": "producer",
+      "label": "Producer / marketing",
+      "hint": "Members market or process what they produce",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "housing",
+      "ir": "housing",
+      "label": "Housing",
+      "hint": "Members occupy or manage housing",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "multi_stakeholder",
+      "ir": "multi_stakeholder",
+      "label": "Multi-stakeholder",
+      "hint": "More than one member class",
+      "defaultMembers": {
+        "user": true,
+        "worker": true,
+        "support": false
+      }
+    }
+  ],
+  "typeLabels": {
+    "worker": "Worker",
+    "consumer": "Consumer",
+    "multi_stakeholder": "Multi-stakeholder",
+    "producer": "Producer",
+    "housing": "Housing",
+    "agricultural": "Agricultural",
+    "purchasing": "Purchasing",
+    "general": "Co-operative"
+  },
+  "missionLegalNote": "",
+  "examples": {
+    "cities": "Riyadh, Jeddah, Dammam…",
+    "regions": [
+      "Riyadh",
+      "Makkah",
+      "Eastern Province",
+      "Madinah"
+    ],
+    "name": "Riyadh Co-operative",
+    "activity": "local services and trade"
+  },
+  "coverage": {
+    "has_concordance": true,
+    "has_statuts": true,
+    "has_intent_map": true,
+    "has_form_options": false
+  },
+  "templates": {},
+  "lang": "ar",
+  "langDefault": "en",
+  "uiLang": "ar",
+  "fieldReady": false,
+  "disclaimerLevel": "draft",
+  "hierarchy": "local_law_first_then_core",
+  "license": {
+    "id": "COSL-1.0",
+    "status": "Draft",
+    "notice": "Based on Mutua — Licensed under COSL-1.0 — Charles Tison",
+    "text_url": "https://github.com/azdak919/mutua/blob/main/LICENSE.md",
+    "matrix_url": "https://github.com/azdak919/mutua/blob/main/LICENSING.md"
+  },
+  "publication": {
+    "visible_in_atlas": true,
+    "visible_in_studio": true
+  },
+  "contentHash": "sha256:32d817d56926a4b5637ceac4274663eacaea99e0aef778b1db6f41e3aa8536e5"
+}

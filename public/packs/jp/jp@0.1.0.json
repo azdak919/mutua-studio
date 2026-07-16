@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "leafId": "jp",
+  "leafVersion": "0.1.0",
+  "packVersion": "0.1.0",
+  "specVersion": "1.0.0",
+  "grade": "S0",
+  "sourceCommit": "91a6a8d54a6367d782c8b0a53d236a38c851a033",
+  "generatedAt": "2026-07-16T02:06:06Z",
+  "lastVerified": "2026-07-13",
+  "status": "scaffold",
+  "path": "JP",
+  "id": "JP",
+  "key": "jp",
+  "name": "日本",
+  "name_en": "Japan (national / multi-act)",
+  "countryName": "日本",
+  "countryName_en": "Japan",
+  "law": {
+    "name": "Sectoral co-op acts (e.g. Agricultural Co-operatives Act, Consumer Co-operative Act) — map by type",
+    "registry": "Local co-operative registry (verify)",
+    "source_url": "https://www.japaneselawtranslation.go.jp/"
+  },
+  "legalSources": [
+    {
+      "name": "Sectoral co-op acts (e.g. Agricultural Co-operatives Act, Consumer Co-operative Act) — map by type",
+      "url": "https://www.japaneselawtranslation.go.jp/"
+    }
+  ],
+  "lexicon": {
+    "mission": "目的",
+    "missionLegal": "目的",
+    "articles": "定款",
+    "bylaws": "規約",
+    "board": "理事会",
+    "shares": "出資",
+    "patronage": "配当",
+    "reserve": "積立金",
+    "office": "主たる事務所",
+    "meeting": "総会"
+  },
+  "constraints": {
+    "solidarityMinClasses": 0,
+    "supportBoardMaxThird": false,
+    "reserveMinPercent": null,
+    "languageCharter": false
+  },
+  "formOptions": {},
+  "types": [
+    {
+      "id": "worker",
+      "ir": "worker",
+      "label": "Worker",
+      "hint": "Members work in the co-op",
+      "defaultMembers": {
+        "user": false,
+        "worker": true,
+        "support": false
+      }
+    },
+    {
+      "id": "consumer",
+      "ir": "consumer",
+      "label": "Consumer / user",
+      "hint": "Members use goods or services",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "producer",
+      "ir": "producer",
+      "label": "Producer / marketing",
+      "hint": "Members market or process what they produce",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "housing",
+      "ir": "housing",
+      "label": "Housing",
+      "hint": "Members occupy or manage housing",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "multi_stakeholder",
+      "ir": "multi_stakeholder",
+      "label": "Multi-stakeholder",
+      "hint": "More than one member class",
+      "defaultMembers": {
+        "user": true,
+        "worker": true,
+        "support": false
+      }
+    }
+  ],
+  "typeLabels": {
+    "worker": "Worker",
+    "consumer": "Consumer",
+    "multi_stakeholder": "Multi-stakeholder",
+    "producer": "Producer",
+    "housing": "Housing",
+    "agricultural": "Agricultural",
+    "purchasing": "Purchasing",
+    "general": "Co-operative"
+  },
+  "missionLegalNote": "",
+  "examples": {
+    "cities": "東京, 大阪, 札幌…",
+    "regions": [
+      "東京都",
+      "大阪府",
+      "北海道",
+      "福岡県"
+    ],
+    "name": "東京協同組合",
+    "activity": "地域の食品とサービス"
+  },
+  "coverage": {
+    "has_concordance": true,
+    "has_statuts": true,
+    "has_intent_map": true,
+    "has_form_options": false
+  },
+  "templates": {},
+  "lang": "ja",
+  "langDefault": "en",
+  "uiLang": "ja",
+  "fieldReady": false,
+  "disclaimerLevel": "draft",
+  "hierarchy": "local_law_first_then_core",
+  "license": {
+    "id": "COSL-1.0",
+    "status": "Draft",
+    "notice": "Based on Mutua — Licensed under COSL-1.0 — Charles Tison",
+    "text_url": "https://github.com/azdak919/mutua/blob/main/LICENSE.md",
+    "matrix_url": "https://github.com/azdak919/mutua/blob/main/LICENSING.md"
+  },
+  "publication": {
+    "visible_in_atlas": true,
+    "visible_in_studio": true
+  },
+  "contentHash": "sha256:4f4972daf85cc0ce1ef2cc94cb6ad10134d2a63a4c26b74403c3224a07a9f308"
+}

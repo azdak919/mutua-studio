@@ -1,0 +1,361 @@
+{
+  "schemaVersion": 1,
+  "leafId": "qc",
+  "leafVersion": "1.2.0",
+  "packVersion": "1.2.0",
+  "specVersion": "1.0.0",
+  "grade": "S2",
+  "sourceCommit": "91a6a8d54a6367d782c8b0a53d236a38c851a033",
+  "generatedAt": "2026-07-16T02:06:06Z",
+  "lastVerified": "2026-07-15",
+  "status": "live",
+  "path": "CA/QC",
+  "id": "CA-QC",
+  "key": "qc",
+  "name": "Québec",
+  "name_en": "Québec",
+  "countryName": "Canada",
+  "countryName_en": "Canada",
+  "law": {
+    "name": "Loi sur les coopératives (RLRQ, c. C-67.2)",
+    "registry": "Registraire des entreprises du Québec (REQ)",
+    "source_url": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-67.2"
+  },
+  "legalSources": [
+    {
+      "name": "Loi sur les coopératives (RLRQ, c. C-67.2)",
+      "url": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-67.2"
+    }
+  ],
+  "lexicon": {
+    "mission": "but",
+    "missionLegal": "but",
+    "articles": "statuts",
+    "bylaws": "règlement interne",
+    "board": "conseil d’administration",
+    "shares": "parts",
+    "patronage": "ristournes",
+    "reserve": "réserve impartageable",
+    "office": "siège social",
+    "meeting": "assemblée des membres"
+  },
+  "constraints": {
+    "solidarityMinClasses": 2,
+    "supportBoardMaxThird": true,
+    "reserveMinPercent": 10,
+    "languageCharter": true
+  },
+  "formOptions": {
+    "_comment": "Options du générateur QC — alignées Loi C-67.2, régions admin. Québec, et secteurs SCIAN (Statistique Canada) pour portrait comparable de l'économie sociale / coopératives.",
+    "jurisdiction": "CA/QC",
+    "inherits": "../TEMPLATE/form_options.json",
+    "regions_administratives_qc": [
+      {
+        "code": "01",
+        "label": "Bas-Saint-Laurent"
+      },
+      {
+        "code": "02",
+        "label": "Saguenay–Lac-Saint-Jean"
+      },
+      {
+        "code": "03",
+        "label": "Capitale-Nationale"
+      },
+      {
+        "code": "04",
+        "label": "Mauricie"
+      },
+      {
+        "code": "05",
+        "label": "Estrie"
+      },
+      {
+        "code": "06",
+        "label": "Montréal"
+      },
+      {
+        "code": "07",
+        "label": "Outaouais"
+      },
+      {
+        "code": "08",
+        "label": "Abitibi-Témiscamingue"
+      },
+      {
+        "code": "09",
+        "label": "Côte-Nord"
+      },
+      {
+        "code": "10",
+        "label": "Nord-du-Québec"
+      },
+      {
+        "code": "11",
+        "label": "Gaspésie–Îles-de-la-Madeleine"
+      },
+      {
+        "code": "12",
+        "label": "Chaudière-Appalaches"
+      },
+      {
+        "code": "13",
+        "label": "Laval"
+      },
+      {
+        "code": "14",
+        "label": "Lanaudière"
+      },
+      {
+        "code": "15",
+        "label": "Laurentides"
+      },
+      {
+        "code": "16",
+        "label": "Montérégie"
+      },
+      {
+        "code": "17",
+        "label": "Centre-du-Québec"
+      }
+    ],
+    "scian_sectors": [
+      {
+        "code": "111",
+        "label": "Agriculture, foresterie, pêche",
+        "scian": "11"
+      },
+      {
+        "code": "311",
+        "label": "Fabrication d'aliments et boissons",
+        "scian": "311-312"
+      },
+      {
+        "code": "23",
+        "label": "Construction",
+        "scian": "23"
+      },
+      {
+        "code": "44",
+        "label": "Commerce de détail",
+        "scian": "44-45"
+      },
+      {
+        "code": "48",
+        "label": "Transport et entreposage",
+        "scian": "48-49"
+      },
+      {
+        "code": "51",
+        "label": "Information et culture",
+        "scian": "51"
+      },
+      {
+        "code": "52",
+        "label": "Finance et assurances",
+        "scian": "52"
+      },
+      {
+        "code": "53",
+        "label": "Immobilier et location",
+        "scian": "53"
+      },
+      {
+        "code": "54",
+        "label": "Services professionnels",
+        "scian": "54"
+      },
+      {
+        "code": "56",
+        "label": "Services administratifs et soutien",
+        "scian": "56"
+      },
+      {
+        "code": "61",
+        "label": "Services d'enseignement",
+        "scian": "61"
+      },
+      {
+        "code": "62",
+        "label": "Soins de santé et assistance sociale",
+        "scian": "62"
+      },
+      {
+        "code": "71",
+        "label": "Arts, spectacles et loisirs",
+        "scian": "71"
+      },
+      {
+        "code": "72",
+        "label": "Hébergement et restauration",
+        "scian": "72"
+      },
+      {
+        "code": "81",
+        "label": "Autres services",
+        "scian": "81"
+      }
+    ],
+    "size_bands_statcan_inspired": [
+      {
+        "id": "startup",
+        "label": "En démarrage (0–4 personnes)"
+      },
+      {
+        "id": "micro",
+        "label": "Micro (5–19)"
+      },
+      {
+        "id": "petite",
+        "label": "Petite (20–49)"
+      },
+      {
+        "id": "moyenne",
+        "label": "Moyenne (50–99)"
+      },
+      {
+        "id": "grande",
+        "label": "100 et plus"
+      }
+    ],
+    "member_categories": {
+      "options": [
+        {
+          "id": "user",
+          "label": "Membres utilisateurs",
+          "description": "Utilisent les biens ou services de la coopérative."
+        },
+        {
+          "id": "worker",
+          "label": "Membres travailleurs",
+          "description": "Travaillent dans la coopérative."
+        },
+        {
+          "id": "supporting",
+          "label": "Membres de soutien",
+          "description": "Intérêt dans l'objet ; pas de ristourne ; minoritaires si fondateurs."
+        }
+      ],
+      "minimum_required_solidarity": 2
+    },
+    "board_size_suggestions": [
+      3,
+      5,
+      7
+    ],
+    "term_length_suggestions": [
+      1,
+      2,
+      3
+    ],
+    "fiscal_year_end_suggestions": [
+      "31 décembre",
+      "31 mars",
+      "30 juin"
+    ],
+    "share_value_suggestions": [
+      5,
+      10,
+      25,
+      50,
+      100
+    ],
+    "language_options": [
+      {
+        "value": "français",
+        "label": "Français"
+      },
+      {
+        "value": "bilingue",
+        "label": "Bilingue (FR prioritaire)"
+      }
+    ],
+    "analytics": {
+      "storage_key": "mutua-insights-v1",
+      "fields": [
+        "type",
+        "scian",
+        "region",
+        "taille"
+      ],
+      "note": "Local only by default — no PII, no coop name. Enables StatCan/QC comparable rollups."
+    }
+  },
+  "types": [
+    {
+      "id": "travailleurs",
+      "ir": "worker",
+      "label": "Travailleurs",
+      "hint": "Les membres travaillent dans l’entreprise (Loi sur les coopératives)",
+      "defaultMembers": {
+        "user": false,
+        "worker": true,
+        "support": false
+      }
+    },
+    {
+      "id": "consommateurs",
+      "ir": "consumer",
+      "label": "Consommateurs",
+      "hint": "Les membres utilisent les biens ou services",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "solidarite",
+      "ir": "multi_stakeholder",
+      "label": "Solidarité",
+      "hint": "Au moins deux catégories de membres (C-67.2)",
+      "defaultMembers": {
+        "user": true,
+        "worker": true,
+        "support": false
+      }
+    }
+  ],
+  "typeLabels": {
+    "worker": "de travailleurs",
+    "consumer": "de consommateurs",
+    "multi_stakeholder": "multi-parties prenantes",
+    "producer": "de producteurs",
+    "housing": "d’habitation",
+    "agricultural": "agricole",
+    "purchasing": "d’achat groupé",
+    "general": ""
+  },
+  "missionLegalNote": "En droit québécois, ce but constitue l’« objet » de la coopérative au sens de la Loi sur les coopératives (C-67.2).",
+  "examples": {
+    "cities": "Montréal, Rimouski, Gatineau…",
+    "regions": [],
+    "name": "Coop Montréal",
+    "activity": "culture maraîchère et vente locale"
+  },
+  "coverage": {
+    "has_concordance": true,
+    "has_statuts": true,
+    "has_intent_map": true,
+    "has_form_options": true
+  },
+  "templates": {},
+  "lang": "fr",
+  "langDefault": "fr",
+  "uiLang": "fr",
+  "fieldReady": true,
+  "disclaimerLevel": "standard",
+  "hierarchy": "local_law_first_then_core",
+  "license": {
+    "id": "COSL-1.0",
+    "status": "Draft",
+    "notice": "Based on Mutua — Licensed under COSL-1.0 — Charles Tison",
+    "text_url": "https://github.com/azdak919/mutua/blob/main/LICENSE.md",
+    "matrix_url": "https://github.com/azdak919/mutua/blob/main/LICENSING.md"
+  },
+  "publication": {
+    "visible_in_atlas": true,
+    "visible_in_studio": true
+  },
+  "contentHash": "sha256:a0c4cfbddde5d960a5c0925432e9cb7c556f2741cf1632888c0d8c52612bc767"
+}

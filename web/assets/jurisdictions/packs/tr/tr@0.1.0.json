@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "leafId": "tr",
+  "leafVersion": "0.1.0",
+  "packVersion": "0.1.0",
+  "specVersion": "1.0.0",
+  "grade": "S0",
+  "sourceCommit": "91a6a8d54a6367d782c8b0a53d236a38c851a033",
+  "generatedAt": "2026-07-16T02:06:06Z",
+  "lastVerified": "2026-07-13",
+  "status": "scaffold",
+  "path": "TR",
+  "id": "TR",
+  "key": "tr",
+  "name": "Türkiye",
+  "name_en": "Türkiye (national)",
+  "countryName": "Türkiye",
+  "countryName_en": "Türkiye",
+  "law": {
+    "name": "Kooperatifler Kanunu (Cooperatives Law — verify number)",
+    "registry": "Local co-operative registry (verify)",
+    "source_url": "https://www.mevzuat.gov.tr/"
+  },
+  "legalSources": [
+    {
+      "name": "Kooperatifler Kanunu (Cooperatives Law — verify number)",
+      "url": "https://www.mevzuat.gov.tr/"
+    }
+  ],
+  "lexicon": {
+    "mission": "amaç",
+    "missionLegal": "amaç",
+    "articles": "ana sözleşme",
+    "bylaws": "iç yönerge",
+    "board": "yönetim kurulu",
+    "shares": "paylar",
+    "patronage": "risturn",
+    "reserve": "yedek akçe",
+    "office": "merkez",
+    "meeting": "genel kurul"
+  },
+  "constraints": {
+    "solidarityMinClasses": 0,
+    "supportBoardMaxThird": false,
+    "reserveMinPercent": null,
+    "languageCharter": false
+  },
+  "formOptions": {},
+  "types": [
+    {
+      "id": "worker",
+      "ir": "worker",
+      "label": "Worker",
+      "hint": "Members work in the co-op",
+      "defaultMembers": {
+        "user": false,
+        "worker": true,
+        "support": false
+      }
+    },
+    {
+      "id": "consumer",
+      "ir": "consumer",
+      "label": "Consumer / user",
+      "hint": "Members use goods or services",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "producer",
+      "ir": "producer",
+      "label": "Producer / marketing",
+      "hint": "Members market or process what they produce",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "housing",
+      "ir": "housing",
+      "label": "Housing",
+      "hint": "Members occupy or manage housing",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "multi_stakeholder",
+      "ir": "multi_stakeholder",
+      "label": "Multi-stakeholder",
+      "hint": "More than one member class",
+      "defaultMembers": {
+        "user": true,
+        "worker": true,
+        "support": false
+      }
+    }
+  ],
+  "typeLabels": {
+    "worker": "Worker",
+    "consumer": "Consumer",
+    "multi_stakeholder": "Multi-stakeholder",
+    "producer": "Producer",
+    "housing": "Housing",
+    "agricultural": "Agricultural",
+    "purchasing": "Purchasing",
+    "general": "Co-operative"
+  },
+  "missionLegalNote": "",
+  "examples": {
+    "cities": "İstanbul, Ankara, İzmir…",
+    "regions": [
+      "Marmara",
+      "İç Anadolu",
+      "Ege",
+      "Akdeniz"
+    ],
+    "name": "İstanbul Kooperatifi",
+    "activity": "yerel üretim ve satış"
+  },
+  "coverage": {
+    "has_concordance": true,
+    "has_statuts": true,
+    "has_intent_map": true,
+    "has_form_options": false
+  },
+  "templates": {},
+  "lang": "tr",
+  "langDefault": "en",
+  "uiLang": "tr",
+  "fieldReady": false,
+  "disclaimerLevel": "draft",
+  "hierarchy": "local_law_first_then_core",
+  "license": {
+    "id": "COSL-1.0",
+    "status": "Draft",
+    "notice": "Based on Mutua — Licensed under COSL-1.0 — Charles Tison",
+    "text_url": "https://github.com/azdak919/mutua/blob/main/LICENSE.md",
+    "matrix_url": "https://github.com/azdak919/mutua/blob/main/LICENSING.md"
+  },
+  "publication": {
+    "visible_in_atlas": true,
+    "visible_in_studio": true
+  },
+  "contentHash": "sha256:01126dcd376a80a0cfb259e9e9f2ff8765980767b98f2ffa84bc9b2901f639d9"
+}

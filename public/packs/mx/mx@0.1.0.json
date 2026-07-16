@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "leafId": "mx",
+  "leafVersion": "0.1.0",
+  "packVersion": "0.1.0",
+  "specVersion": "1.0.0",
+  "grade": "S0",
+  "sourceCommit": "91a6a8d54a6367d782c8b0a53d236a38c851a033",
+  "generatedAt": "2026-07-16T02:06:06Z",
+  "lastVerified": "2026-07-13",
+  "status": "scaffold",
+  "path": "MX",
+  "id": "MX",
+  "key": "mx",
+  "name": "México",
+  "name_en": "Mexico (national)",
+  "countryName": "México",
+  "countryName_en": "Mexico",
+  "law": {
+    "name": "Ley General de Sociedades Cooperativas",
+    "registry": "Local co-operative registry (verify)",
+    "source_url": "https://www.diputados.gob.mx/LeyesBiblio/"
+  },
+  "legalSources": [
+    {
+      "name": "Ley General de Sociedades Cooperativas",
+      "url": "https://www.diputados.gob.mx/LeyesBiblio/"
+    }
+  ],
+  "lexicon": {
+    "mission": "misión",
+    "missionLegal": "misión",
+    "articles": "estatutos",
+    "bylaws": "reglamento interno",
+    "board": "consejo de administración",
+    "shares": "aportaciones",
+    "patronage": "retornos",
+    "reserve": "reserva",
+    "office": "domicilio social",
+    "meeting": "asamblea de socios"
+  },
+  "constraints": {
+    "solidarityMinClasses": 0,
+    "supportBoardMaxThird": false,
+    "reserveMinPercent": null,
+    "languageCharter": false
+  },
+  "formOptions": {},
+  "types": [
+    {
+      "id": "trabajo",
+      "ir": "worker",
+      "label": "Trabajo",
+      "hint": "Los asociados trabajan en la cooperativa",
+      "defaultMembers": {
+        "user": false,
+        "worker": true,
+        "support": false
+      }
+    },
+    {
+      "id": "consumo",
+      "ir": "consumer",
+      "label": "Consumo",
+      "hint": "Los asociados usan bienes o servicios",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "vivienda",
+      "ir": "housing",
+      "label": "Vivienda",
+      "hint": "Vivienda o gestión habitacional",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "agropecuaria",
+      "ir": "agricultural",
+      "label": "Agropecuaria",
+      "hint": "Producción o comercialización agropecuaria",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "servicios",
+      "ir": "multi_stakeholder",
+      "label": "Servicios / mixta",
+      "hint": "Varias clases de asociados",
+      "defaultMembers": {
+        "user": true,
+        "worker": true,
+        "support": false
+      }
+    }
+  ],
+  "typeLabels": {
+    "worker": "de trabajo",
+    "consumer": "de consumidores",
+    "multi_stakeholder": "integral / mixta",
+    "producer": "de productores",
+    "housing": "de vivienda",
+    "agricultural": "agropecuaria",
+    "purchasing": "de aprovisionamiento",
+    "general": ""
+  },
+  "missionLegalNote": "",
+  "examples": {
+    "cities": "CDMX, Guadalajara, Monterrey…",
+    "regions": [
+      "CDMX",
+      "Jalisco",
+      "Nuevo León",
+      "Oaxaca"
+    ],
+    "name": "Cooperativa de Trabajo CDMX",
+    "activity": "comercio local y servicios"
+  },
+  "coverage": {
+    "has_concordance": true,
+    "has_statuts": true,
+    "has_intent_map": true,
+    "has_form_options": false
+  },
+  "templates": {},
+  "lang": "es",
+  "langDefault": "en",
+  "uiLang": "es",
+  "fieldReady": false,
+  "disclaimerLevel": "draft",
+  "hierarchy": "local_law_first_then_core",
+  "license": {
+    "id": "COSL-1.0",
+    "status": "Draft",
+    "notice": "Based on Mutua — Licensed under COSL-1.0 — Charles Tison",
+    "text_url": "https://github.com/azdak919/mutua/blob/main/LICENSE.md",
+    "matrix_url": "https://github.com/azdak919/mutua/blob/main/LICENSING.md"
+  },
+  "publication": {
+    "visible_in_atlas": true,
+    "visible_in_studio": true
+  },
+  "contentHash": "sha256:ded1750c99fcfb39aa6bcc0751897a195e47b3cd3371d290f11b296cdbced040"
+}

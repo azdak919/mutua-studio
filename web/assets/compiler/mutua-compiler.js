@@ -137,158 +137,34 @@
   // ─── Jurisdiction packs ───────────────────────────────────────────────
   // Philosophy is never stored here — only local expression + constraints.
 
-  const PACKS = {
-    qc: {
-      id: 'CA-QC',
-      key: 'qc',
-      lang: 'fr',
-      law: {
-        name: 'Loi sur les coopératives (RLRQ, c. C-67.2)',
-        registry: 'Registraire des entreprises du Québec (REQ)',
-      },
-      lexicon: {
-        mission: 'but',
-        missionLegal: 'objet',
-        articles: 'statuts',
-        bylaws: 'règlement de régie interne',
-        board: 'conseil d’administration',
-        shares: 'parts sociales',
-        patronage: 'ristournes',
-        reserve: 'réserve générale impartageable',
-        office: 'siège social',
-        meeting: 'assemblée des membres',
-      },
-      typeLabels: {
-        worker: 'de travailleurs',
-        consumer: 'de consommateurs',
-        multi_stakeholder: 'de solidarité',
-      },
-      constraints: {
-        solidarityMinClasses: 2,
-        supportBoardMaxThird: true,
-        reserveMinPercent: 10,
-        languageCharter: true,
-      },
-      // C-67.2 only — do not copy this note to other packs
-      missionLegalNote:
-        'En droit québécois, ce but constitue l’« objet » de la coopérative au sens de la Loi sur les coopératives (C-67.2).',
-    },
-    on: {
-      id: 'CA-ON',
-      key: 'on',
-      lang: 'en',
-      law: {
-        name: 'Co-operative Corporations Act (RSO 1990, c. C.35)',
-        registry: 'Ontario Business Registry',
-      },
-      lexicon: {
-        mission: 'purpose',
-        missionLegal: 'objects',
-        articles: 'articles',
-        bylaws: 'bylaws',
-        board: 'board of directors',
-        shares: 'qualifying shares',
-        patronage: 'patronage returns',
-        reserve: 'indivisible reserve',
-        office: 'registered office',
-        meeting: 'members’ meeting',
-      },
-      typeLabels: {
-        worker: 'Worker',
-        consumer: 'Consumer',
-        multi_stakeholder: 'Multi-stakeholder',
-      },
-      constraints: {
-        solidarityMinClasses: 0,
-        supportBoardMaxThird: false,
-        reserveMinPercent: null,
-        languageCharter: false,
-      },
-      // ON CCA commonly uses “objects” — pack-specific, not a world default
-      missionLegalNote:
-        'Under the Co-operative Corporations Act (Ontario), the co-operative’s purpose is commonly expressed as its “objects” in the articles.',
-    },
-    mb: {
-      id: 'CA-MB',
-      key: 'mb',
-      lang: 'en',
-      law: {
-        name: 'The Cooperatives Act (Manitoba)',
-        registry: 'Companies Office (Manitoba)',
-      },
-      lexicon: {
-        mission: 'purpose',
-        missionLegal: 'purpose',
-        articles: 'articles',
-        bylaws: 'bylaws',
-        board: 'board of directors',
-        shares: 'qualifying shares',
-        patronage: 'patronage returns',
-        reserve: 'indivisible reserve',
-        office: 'registered office',
-        meeting: 'members’ meeting',
-      },
-      typeLabels: {
-        worker: 'Worker',
-        consumer: 'Consumer',
-        multi_stakeholder: 'Multi-stakeholder',
-      },
-      constraints: {
-        solidarityMinClasses: 0,
-        supportBoardMaxThird: false,
-        reserveMinPercent: null,
-        languageCharter: false,
-      },
-      missionLegalNote: '',
-    },
-    bc: {
-      id: 'CA-BC',
-      key: 'bc',
-      lang: 'en',
-      law: {
-        name: 'Cooperative Association Act (SBC 1999, c. 28)',
-        registry: 'BC Registries',
-      },
-      lexicon: {
-        mission: 'purpose',
-        missionLegal: 'purpose',
-        articles: 'rules / memorandum',
-        bylaws: 'bylaws',
-        board: 'board of directors',
-        shares: 'membership shares',
-        patronage: 'patronage returns',
-        reserve: 'indivisible reserve',
-        office: 'registered office',
-        meeting: 'members’ meeting',
-      },
-      typeLabels: {
-        worker: 'Worker',
-        consumer: 'Consumer',
-        multi_stakeholder: 'Multi-stakeholder',
-      },
-      constraints: {
-        solidarityMinClasses: 0,
-        supportBoardMaxThird: false,
-        reserveMinPercent: null,
-        languageCharter: false,
-      },
-      missionLegalNote: '',
-    },
-  };
+  /** Built-in PACKS removed — jurisdiction truth loads only from versioned runtime packs. */
+  const PACKS = {};
 
   function getPack(jurKey) {
-    var k = String(jurKey || 'qc').toLowerCase();
-    // Built-in deep packs (QC floors etc.)
-    if (PACKS[k]) return PACKS[k];
-    // Auto-generated G20 / world packs
+    var k = String(jurKey || '').toLowerCase();
+    if (!k) {
+      return {
+        id: 'UNKNOWN',
+        key: '',
+        lang: 'en',
+        grade: 'S0',
+        law: { name: 'No jurisdiction selected', registry: '' },
+        lexicon: { mission: 'purpose', missionLegal: 'purpose', articles: 'articles', bylaws: 'bylaws', board: 'board', shares: 'shares', patronage: 'patronage', reserve: 'reserve', office: 'office', meeting: 'meeting' },
+        typeLabels: {},
+        constraints: {},
+        missionLegalNote: '',
+        fieldReady: false,
+      };
+    }
     var runtime = global.MutuaRuntimePacks;
     if (runtime && runtime[k]) return runtime[k];
     if (runtime && runtime.packs && runtime.packs[k]) return runtime.packs[k];
-    // Last resort generic English draft pack
+    // Missing pack — honest empty shell (never invent QC rules)
     return {
       id: k.toUpperCase(),
       key: k,
       lang: 'en',
+      grade: 'S0',
       law: {
         name: 'Local co-operative statute (verify citation)',
         registry: 'Local registry (verify)',
@@ -303,7 +179,7 @@
         patronage: 'patronage returns',
         reserve: 'indivisible reserve',
         office: 'registered office',
-        meeting: 'members’ meeting',
+        meeting: "members' meeting",
       },
       typeLabels: {
         worker: 'Worker',
@@ -316,10 +192,9 @@
         reserveMinPercent: null,
         languageCharter: false,
       },
-      // Never invent statutory synonyms (objet / objects / objeto) without a verified pack
       missionLegalNote: '',
       fieldReady: false,
-      disclaimerLevel: 'standard',
+      missingPack: true,
     };
   }
 
@@ -869,7 +744,7 @@
       }
     }
     // Pack key must match survey jurisdiction
-    if (pack.key && ir._survey.jurKey && pack.key !== ir._survey.jurKey && PACKS[ir._survey.jurKey]) {
+    if (pack.key && ir._survey.jurKey && pack.key !== ir._survey.jurKey && getPack(ir._survey.jurKey) && !getPack(ir._survey.jurKey).missingPack) {
       // allow when runtime pack overrides built-in
     }
     return issues;

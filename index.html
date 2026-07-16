@@ -302,6 +302,9 @@
         : '') +
       (code
         ? '<span class="jur-card__code notranslate" translate="no">' + escapeHtml(code) + '</span>'
+        : '') +
+      (entry.grade
+        ? '<span class="jur-card__grade" style="display:inline-block;margin-top:0.35rem;font-size:0.75rem;font-weight:600;padding:0.15rem 0.45rem;border-radius:999px;background:#ccfbf1">' + escapeHtml(entry.grade) + '</span>'
         : '');
     return a;
   }
@@ -347,18 +350,39 @@
   }
 
   function load() {
-    return fetch('web/assets/jurisdictions/hub-index.json', { cache: 'no-store' })
+    function mapReg(reg) {
+      return (reg.jurisdictions || [])
+        .filter(function (j) {
+          return j.grade !== 'SX' && (!j.publication || j.publication.visible_in_studio !== false);
+        })
+        .map(function (j) {
+          return {
+            id: j.id,
+            key: j.id,
+            name: (j.names && (j.names.fr || j.names.en)) || j.id,
+            country: j.country,
+            law: j.law_name,
+            grade: j.grade,
+            last_verified: j.last_verified,
+            generatorUrl: 'web/generate.html?jur=' + encodeURIComponent(j.id),
+            path: j.leaf_path,
+          };
+        });
+    }
+    return fetch('web/assets/jurisdictions/registry.json', { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
-      .then(function (hub) {
-        return [].concat(hub.live || [], hub.draft || [])
-          .filter(function (d) { return d.generatorUrl; });
+      .then(mapReg)
+      .catch(function () {
+        return fetch('web/assets/jurisdictions/hub-index.json', { cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+          .then(function (hub) {
+            return [].concat(hub.live || [], hub.draft || [])
+              .filter(function (d) { return d.generatorUrl; });
+          });
       })
       .catch(function () {
         return [
-          { id: 'CA-QC', key: 'qc', name: 'Québec', country: 'Canada', law: 'Loi sur les coopératives (RLRQ, c. C-67.2)', generatorUrl: 'web/generate.html?jur=qc' },
-          { id: 'CA-ON', key: 'on', name: 'Ontario', country: 'Canada', law: 'Co-operative Corporations Act (RSO 1990, c. C.35)', generatorUrl: 'web/generate.html?jur=on' },
-          { id: 'AR', key: 'ar', name: 'Argentina', country: 'Argentina', law: 'Ley de Cooperativas (Ley 20.337 y modificatorias)', generatorUrl: 'web/generate.html?jur=ar' },
-          { id: 'DE', key: 'de', name: 'Deutschland', country: 'Deutschland', law: 'Genossenschaftsgesetz (GenG)', generatorUrl: 'web/generate.html?jur=de' },
+          { id: 'qc', key: 'qc', name: 'Québec', country: 'CA', law: '', grade: 'S2', generatorUrl: 'web/generate.html?jur=qc' },
         ];
       });
   }

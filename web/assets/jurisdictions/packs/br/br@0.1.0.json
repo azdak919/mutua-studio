@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "leafId": "br",
+  "leafVersion": "0.1.0",
+  "packVersion": "0.1.0",
+  "specVersion": "1.0.0",
+  "grade": "S0",
+  "sourceCommit": "91a6a8d54a6367d782c8b0a53d236a38c851a033",
+  "generatedAt": "2026-07-16T02:06:06Z",
+  "lastVerified": "2026-07-15",
+  "status": "scaffold",
+  "path": "BR",
+  "id": "BR",
+  "key": "br",
+  "name": "Brasil",
+  "name_en": "Brazil (national)",
+  "countryName": "Brasil",
+  "countryName_en": "Brazil",
+  "law": {
+    "name": "Lei nº 5.764/1971 (Política Nacional de Cooperativismo) e alterações",
+    "registry": "Local co-operative registry (verify)",
+    "source_url": "https://www.planalto.gov.br/ccivil_03/leis/l5764.htm"
+  },
+  "legalSources": [
+    {
+      "name": "Lei nº 5.764/1971 (Política Nacional de Cooperativismo) e alterações",
+      "url": "https://www.planalto.gov.br/ccivil_03/leis/l5764.htm"
+    }
+  ],
+  "lexicon": {
+    "mission": "missão",
+    "missionLegal": "missão",
+    "articles": "estatuto",
+    "bylaws": "regimento interno",
+    "board": "conselho de administração",
+    "shares": "quotas",
+    "patronage": "sobras",
+    "reserve": "reserva",
+    "office": "sede",
+    "meeting": "assembleia"
+  },
+  "constraints": {
+    "solidarityMinClasses": 0,
+    "supportBoardMaxThird": false,
+    "reserveMinPercent": null,
+    "languageCharter": false
+  },
+  "formOptions": {},
+  "types": [
+    {
+      "id": "trabalho",
+      "ir": "worker",
+      "label": "Trabalho",
+      "hint": "Os associados trabalham na cooperativa",
+      "defaultMembers": {
+        "user": false,
+        "worker": true,
+        "support": false
+      }
+    },
+    {
+      "id": "consumo",
+      "ir": "consumer",
+      "label": "Consumo",
+      "hint": "Os associados usam bens ou serviços",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "habitacao",
+      "ir": "housing",
+      "label": "Habitacional",
+      "hint": "Habitação ou gestão imobiliária",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "agropecuaria",
+      "ir": "agricultural",
+      "label": "Agropecuária",
+      "hint": "Produção ou comercialização rural",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "credito",
+      "ir": "purchasing",
+      "label": "Crédito",
+      "hint": "Cooperativa de crédito / finanças",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    }
+  ],
+  "typeLabels": {
+    "worker": "de trabalho",
+    "consumer": "de consumo",
+    "multi_stakeholder": "mista",
+    "producer": "de produção",
+    "housing": "habitacional",
+    "agricultural": "agropecuária",
+    "purchasing": "de compras",
+    "general": ""
+  },
+  "missionLegalNote": "",
+  "examples": {
+    "cities": "São Paulo, Porto Alegre, Recife…",
+    "regions": [
+      "SP",
+      "RS",
+      "MG",
+      "BA",
+      "PR",
+      "RJ"
+    ],
+    "name": "Cooperativa Trabalho São Paulo",
+    "activity": "agricultura familiar e comercialização"
+  },
+  "coverage": {
+    "has_concordance": true,
+    "has_statuts": true,
+    "has_intent_map": true,
+    "has_form_options": false
+  },
+  "templates": {},
+  "lang": "pt",
+  "langDefault": "en",
+  "uiLang": "pt",
+  "fieldReady": false,
+  "disclaimerLevel": "draft",
+  "hierarchy": "local_law_first_then_core",
+  "license": {
+    "id": "COSL-1.0",
+    "status": "Draft",
+    "notice": "Based on Mutua — Licensed under COSL-1.0 — Charles Tison",
+    "text_url": "https://github.com/azdak919/mutua/blob/main/LICENSE.md",
+    "matrix_url": "https://github.com/azdak919/mutua/blob/main/LICENSING.md"
+  },
+  "publication": {
+    "visible_in_atlas": true,
+    "visible_in_studio": true
+  },
+  "contentHash": "sha256:f661b381debe055bf1dafcf6ea6bc8d2963803c7c3561399aa83a4522145e383"
+}

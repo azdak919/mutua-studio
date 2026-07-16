@@ -213,23 +213,166 @@
     }
   }
 
+  function assetsBase() {
+    const s = document.querySelector('script[src*="mutua-generator.js"]');
+    if (s && s.src) return s.src.replace(/[^/]+$/, '');
+    return 'assets/';
+  }
+
+  /** Mutua Atlas registry (catalogue only — not legal SSOT). */
+  let _registryCache = null;
+  async function loadRegistry() {
+    if (_registryCache) return _registryCache;
+    const base = assetsBase();
+    const urls = [base + 'jurisdictions/registry.json', base + '../public/registry/index.json', 'public/registry/index.json'];
+    for (let i = 0; i < urls.length; i++) {
+      try {
+        const res = await fetch(urls[i], { cache: 'no-store' });
+        if (!res.ok) continue;
+        _registryCache = await res.json();
+        console.log('[Mutua] Registry loaded:', (_registryCache.jurisdictions || []).length, 'leaves');
+        return _registryCache;
+      } catch (e) { /* try next */ }
+    }
+    console.warn('[Mutua] Registry not loaded');
+    return null;
+  }
+
+  function gradeMessage(grade, lang) {
+    const fr = (lang || 'en').indexOf('fr') === 0;
+    const g = String(grade || 'S0').toUpperCase();
+    const map = {
+      S0: fr
+        ? 'Structure initiale — Mutua connaît ce lieu, mais le module juridique n’est pas encore suffisamment développé. Une validation professionnelle est indispensable.'
+        : 'Initial structure — Mutua knows this place exists, but the legal module is not yet developed enough. Professional validation is essential.',
+      S1: fr
+        ? 'Cartographie initiale — une première cartographie existe, sans revue complète. Validation professionnelle recommandée.'
+        : 'Initial mapping — a first map exists without full review. Professional validation recommended.',
+      S2: fr
+        ? 'Revu par les mainteneurs Mutua — revue structurée effectuée. Une validation professionnelle demeure recommandée selon votre situation.'
+        : 'Reviewed by Mutua maintainers — structured review done. Professional validation remains recommended for your situation.',
+      S3: fr
+        ? 'Revue locale attestée — attestation selon le processus Mutua. Ce n’est toujours pas un avis juridique individuel.'
+        : 'Local review attested — per Mutua process. Still not individual legal advice.',
+      SX: fr
+        ? 'Déprécié ou non maintenu — non proposé par défaut dans Studio.'
+        : 'Deprecated or unmaintained — hidden from Studio by default.',
+    };
+    return map[g] || map.S0;
+  }
+
+  async function loadJurisdictionPack(leafId) {
+    const id = String(leafId || '').toLowerCase();
+    if (!id) return null;
+    if (global.MutuaRuntimePacks && global.MutuaRuntimePacks[id] && !global.MutuaRuntimePacks[id].missingPack) {
+      return global.MutuaRuntimePacks[id];
+    }
+    const reg = await loadRegistry();
+    let entry = null;
+    if (reg && reg.jurisdictions) {
+      entry = reg.jurisdictions.find(function (j) { return j.id === id; });
+    }
+    const base = assetsBase();
+    const ver = (entry && entry.current_pack_version) || '0.1.0';
+    const paths = [
+      base + 'jurisdictions/packs/' + id + '/' + id + '@' + ver + '.json',
+      base + 'jurisdictions/packs/' + id + '/manifest.json',
+      base + '../public/packs/' + id + '/' + id + '@' + ver + '.json',
+    ];
+    for (let i = 0; i < paths.length; i++) {
+      try {
+        let url = paths[i];
+        let res = await fetch(url, { cache: 'no-store' });
+        if (!res.ok) continue;
+        let data = await res.json();
+        if (data.versions && data.current) {
+          // manifest → fetch version file
+          const f = (data.versions[0] && data.versions[0].file) || (id + '@' + data.current + '.json');
+          const packUrl = url.replace(/manifest\.json$/, f);
+          res = await fetch(packUrl, { cache: 'no-store' });
+          if (!res.ok) continue;
+          data = await res.json();
+        }
+        if (data.leafId || data.key || data.lexicon || data.types) {
+          mergeRuntimePack(id, data);
+          console.log('[Mutua] Pack loaded', id, data.grade || '', data.contentHash || '');
+          return global.MutuaRuntimePacks[id];
+        }
+      } catch (e) { /* next */ }
+    }
+    console.warn('[Mutua] Pack not found for', id);
+    return null;
+  }
+
+
+  function showGradeBanner(jurKey, pack) {
+    const host = document.getElementById('wizard-root') || document.getElementById('survey-form') || document.querySelector('main') || document.body;
+    let el = document.getElementById('mutua-grade-banner');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'mutua-grade-banner';
+      el.setAttribute('role', 'status');
+      el.style.cssText = 'margin:0.75rem 0;padding:0.85rem 1rem;border-radius:12px;border:1px solid #d8dee6;font-size:0.92rem;line-height:1.45;';
+      const form = document.getElementById('survey-form');
+      if (form && form.parentNode) form.parentNode.insertBefore(el, form);
+      else host.insertBefore(el, host.firstChild);
+    }
+    const grade = (pack && pack.grade) || 'S0';
+    const lang = document.documentElement.lang || 'fr';
+    const colors = { S0: '#fef3c7', S1: '#ffedd5', S2: '#ccfbf1', S3: '#a7f3d0', SX: '#e5e7eb' };
+    el.style.background = colors[grade] || colors.S0;
+    const hash = (pack && (pack.contentHash || pack.content_hash)) || '';
+    const ver = (pack && (pack.packVersion || pack.leafVersion)) || '';
+    const lv = (pack && pack.lastVerified) || (pack && pack.last_verified) || '';
+    el.innerHTML = '<strong>Grade ' + grade + '</strong>' +
+      (ver ? ' · pack ' + ver : '') +
+      (lv ? ' · vérifié ' + lv : '') +
+      (hash ? ' · <code style="font-size:0.78rem">' + String(hash).slice(0, 18) + '…</code>' : '') +
+      '<br>' + gradeMessage(grade, lang) +
+      (pack && pack.missingPack ? '<br><em>Pack introuvable — compilation limitée.</em>' : '') +
+      ((grade === 'S0' || grade === 'S1') ? '<br><strong>Non prêt pour dépôt officiel.</strong>' : '');
+  }
+
   async function loadAllRuntimePacks() {
+    // Prefer registry + on-demand packs. Optional monolith only as last-resort migration aid.
+    const reg = await loadRegistry();
+    if (reg && reg.jurisdictions) {
+      // Pre-register catalogue shells (no legal rules) so hub/type UI can list places
+      reg.jurisdictions.forEach(function (j) {
+        if (j.publication && j.publication.visible_in_studio === false) return;
+        if (j.grade === 'SX') return;
+        if (!global.MutuaRuntimePacks) global.MutuaRuntimePacks = {};
+        if (!global.MutuaRuntimePacks[j.id]) {
+          mergeRuntimePack(j.id, {
+            id: j.id,
+            key: j.id,
+            name: (j.names && (j.names.fr || j.names.en)) || j.id,
+            name_en: j.names && j.names.en,
+            grade: j.grade,
+            status: j.status,
+            path: j.leaf_path,
+            law: { name: j.law_name || '', source_url: j.source_url || '' },
+            fieldReady: j.grade === 'S2' || j.grade === 'S3',
+            types: [],
+            catalogueOnly: true,
+          });
+        }
+      });
+      console.log('[Mutua] Catalogue shells from registry:', reg.jurisdictions.length);
+      return;
+    }
+    // Migration fallback: monolith (deprecated)
     try {
-      const base = (function () {
-        const s = document.querySelector('script[src*="mutua-generator.js"]');
-        if (s && s.src) return s.src.replace(/[^/]+$/, '');
-        return 'assets/';
-      })();
-      const res = await fetch(base + 'jurisdictions/runtime-packs.json', { cache: 'no-store' });
+      const res = await fetch(assetsBase() + 'jurisdictions/runtime-packs.json', { cache: 'no-store' });
       if (!res.ok) return;
       const data = await res.json();
       const packs = data.packs || data;
       Object.keys(packs).forEach(function (k) {
         mergeRuntimePack(k, packs[k]);
       });
-      console.log('[Mutua] Runtime packs loaded:', Object.keys(packs).length);
+      console.warn('[Mutua] Loaded deprecated runtime-packs.json monolith');
     } catch (e) {
-      console.warn('[Mutua] runtime-packs.json not loaded', e);
+      console.warn('[Mutua] No registry and no monolith packs', e);
     }
   }
 
@@ -1509,6 +1652,15 @@
   async function bootGenerator(jurKey) {
     jurKey = resolveJurKey(jurKey);
     await loadAllRuntimePacks();
+    // Load full pack for selected jurisdiction (not catalogue shell)
+    const _jurQ = (function () {
+      try { return new URLSearchParams(window.location.search || '').get('jur'); } catch (e) { return null; }
+    })();
+    if (_jurQ) {
+      const _pk = await loadJurisdictionPack(String(_jurQ).toLowerCase());
+      showGradeBanner(_jurQ, _pk || (global.MutuaRuntimePacks && global.MutuaRuntimePacks[String(_jurQ).toLowerCase()]));
+    }
+
     if (!JUR[jurKey]) {
       mergeRuntimePack(jurKey, {
         id: jurKey.toUpperCase(),
@@ -1694,6 +1846,9 @@
     bootGenerator,
     resolveJurKey,
     loadAllRuntimePacks,
+    loadRegistry,
+    loadJurisdictionPack,
+    gradeMessage,
     mergeRuntimePack,
     getJurMeta,
     fillCoopTypeSelect,

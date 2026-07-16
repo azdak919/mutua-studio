@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "leafId": "id",
+  "leafVersion": "0.1.0",
+  "packVersion": "0.1.0",
+  "specVersion": "1.0.0",
+  "grade": "S0",
+  "sourceCommit": "91a6a8d54a6367d782c8b0a53d236a38c851a033",
+  "generatedAt": "2026-07-16T02:06:06Z",
+  "lastVerified": "2026-07-13",
+  "status": "scaffold",
+  "path": "ID",
+  "id": "ID",
+  "key": "id",
+  "name": "Indonesia",
+  "name_en": "Indonesia (national)",
+  "countryName": "Indonesia",
+  "countryName_en": "Indonesia",
+  "law": {
+    "name": "Undang-Undang Perkoperasian (Cooperative Law — verify current number)",
+    "registry": "Local co-operative registry (verify)",
+    "source_url": "https://www.peraturan.go.id/"
+  },
+  "legalSources": [
+    {
+      "name": "Undang-Undang Perkoperasian (Cooperative Law — verify current number)",
+      "url": "https://www.peraturan.go.id/"
+    }
+  ],
+  "lexicon": {
+    "mission": "tujuan",
+    "missionLegal": "tujuan",
+    "articles": "anggaran dasar",
+    "bylaws": "anggaran rumah tangga",
+    "board": "pengurus",
+    "shares": "simpanan",
+    "patronage": "SHU",
+    "reserve": "cadangan",
+    "office": "kedudukan",
+    "meeting": "rapat anggota"
+  },
+  "constraints": {
+    "solidarityMinClasses": 0,
+    "supportBoardMaxThird": false,
+    "reserveMinPercent": null,
+    "languageCharter": false
+  },
+  "formOptions": {},
+  "types": [
+    {
+      "id": "worker",
+      "ir": "worker",
+      "label": "Worker",
+      "hint": "Members work in the co-op",
+      "defaultMembers": {
+        "user": false,
+        "worker": true,
+        "support": false
+      }
+    },
+    {
+      "id": "consumer",
+      "ir": "consumer",
+      "label": "Consumer / user",
+      "hint": "Members use goods or services",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "producer",
+      "ir": "producer",
+      "label": "Producer / marketing",
+      "hint": "Members market or process what they produce",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "housing",
+      "ir": "housing",
+      "label": "Housing",
+      "hint": "Members occupy or manage housing",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "multi_stakeholder",
+      "ir": "multi_stakeholder",
+      "label": "Multi-stakeholder",
+      "hint": "More than one member class",
+      "defaultMembers": {
+        "user": true,
+        "worker": true,
+        "support": false
+      }
+    }
+  ],
+  "typeLabels": {
+    "worker": "Worker",
+    "consumer": "Consumer",
+    "multi_stakeholder": "Multi-stakeholder",
+    "producer": "Producer",
+    "housing": "Housing",
+    "agricultural": "Agricultural",
+    "purchasing": "Purchasing",
+    "general": "Co-operative"
+  },
+  "missionLegalNote": "",
+  "examples": {
+    "cities": "Jakarta, Surabaya, Bandung…",
+    "regions": [
+      "DKI Jakarta",
+      "Jawa Timur",
+      "Jawa Barat",
+      "Sumatera Utara"
+    ],
+    "name": "Koperasi Jakarta",
+    "activity": "pangan dan layanan lokal"
+  },
+  "coverage": {
+    "has_concordance": true,
+    "has_statuts": true,
+    "has_intent_map": true,
+    "has_form_options": false
+  },
+  "templates": {},
+  "lang": "id",
+  "langDefault": "en",
+  "uiLang": "id",
+  "fieldReady": false,
+  "disclaimerLevel": "draft",
+  "hierarchy": "local_law_first_then_core",
+  "license": {
+    "id": "COSL-1.0",
+    "status": "Draft",
+    "notice": "Based on Mutua — Licensed under COSL-1.0 — Charles Tison",
+    "text_url": "https://github.com/azdak919/mutua/blob/main/LICENSE.md",
+    "matrix_url": "https://github.com/azdak919/mutua/blob/main/LICENSING.md"
+  },
+  "publication": {
+    "visible_in_atlas": true,
+    "visible_in_studio": true
+  },
+  "contentHash": "sha256:34fa78e197f208da37955128543fe5a4ab2335920d161d0618bf40911d1a292c"
+}
