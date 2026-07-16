@@ -1,23 +1,16 @@
 # Mutua Studio (`mutua-studio`)
 
-Founder product: choose a jurisdiction, complete a guided path, export coherent documents.
+Founder product: choose a place, describe a co-operative project, complete a guided path, and export coherent documents.
 
 **GitHub owner:** `azdak919`  
 **Pages:** https://azdak919.github.io/mutua-studio/
 
-## History and provenance
-
-Extracted with **`git filter-repo`** from [`azdak919/mutua`](https://github.com/azdak919/mutua)
-(formerly `coop-os-draft`). Paths: `index.html`, `web/**`.
-
-- Tag on source: `legacy-monorepo-final`
-- Archive: [`mutua-legacy`](https://github.com/azdak919/mutua-legacy)
-
 ## Rules (SOUL)
 
 - Studio **consumes** jurisdiction packs; it is not the source of law.
-- Hardcoded jurisdiction truth must be removed over time in favor of versioned packs from `mutua-jurisdictions` / ops generation.
+- Jurisdiction truth loads only from the Registry and versioned packs (`mutua-jurisdictions` / generation by `mutua-ops`).
 - Display pack grades S0–S3 honestly.
+- User documents remain under the user’s control — see [OUTPUTS](https://github.com/azdak919/mutua/blob/main/OUTPUTS.md).
 
 ## Run
 
@@ -30,10 +23,13 @@ python3 -m http.server 8080
 
 https://github.com/azdak919/mutua · https://azdak919.github.io/mutua/
 
-## License and reuse
+## License and brand
 
-- **Status file:** [`LICENSE.md`](./LICENSE.md) (no silent relicense)
-- **Historical COSL-1.0 text:** [`LICENSE-COSL-1.0.md`](./LICENSE-COSL-1.0.md)
-- **Matrix (hub):** https://github.com/azdak919/mutua/blob/main/LICENSING.md
+| Content | License |
+|---------|---------|
+| Application code | AGPL-3.0-only |
+| Documentation | CC-BY-SA-4.0 |
+| Fixtures | source rights |
+| Brand / grades | [TRADEMARKS.md](https://github.com/azdak919/mutua/blob/main/TRADEMARKS.md) |
 
-Studio is product software historically developed under the Mutua monorepo’s COSL-1.0 Draft instrument. Whether it remains solely under COSL or receives a separate software license is a **human decision** — not taken in this repository alone.
+Matrix: [LICENSING.md](https://github.com/azdak919/mutua/blob/main/LICENSING.md) · local [`LICENSE.md`](./LICENSE.md)
