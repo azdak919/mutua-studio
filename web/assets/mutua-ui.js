@@ -80,6 +80,129 @@
     toast(message, isError ? 'error' : isSuccess ? 'success' : 'warning');
   }
 
+  function fieldSnapshot(form) {
+    const data = {};
+    form.querySelectorAll('input[id], select[id], textarea[id]').forEach((field) => {
+      if (field.type === 'file' || field.type === 'password') return;
+      data[field.id] = field.type === 'checkbox' || field.type === 'radio'
+        ? !!field.checked
+        : field.value;
+    });
+    return data;
+  }
+
+  function restoreSnapshot(form, data) {
+    if (!data || typeof data !== 'object') return false;
+    Object.keys(data).forEach((id) => {
+      const field = document.getElementById(id);
+      if (!field || !form.contains(field)) return;
+      if (field.type === 'checkbox' || field.type === 'radio') field.checked = !!data[id];
+      else if (Array.from(field.options || []).some((option) => option.value === data[id]) || !field.options) field.value = data[id];
+    });
+    return true;
+  }
+
+  function summaryValue(id, fallback) {
+    const field = document.getElementById(id);
+    if (!field) return fallback;
+    if (field.tagName === 'SELECT') return field.selectedOptions[0]?.textContent?.trim() || fallback;
+    return String(field.value || '').trim() || fallback;
+  }
+
+  function updateStudioSummary(form) {
+    const list = form._studioSummary;
+    if (!list) return;
+    const fr = (document.documentElement.lang || 'fr').startsWith('fr');
+    const items = [
+      [fr ? 'Territoire' : 'Place', document.getElementById('jur-badge')?.textContent || '—'],
+      [fr ? 'Projet' : 'Project', summaryValue('coop-name', fr ? 'À définir' : 'To define')],
+      [fr ? 'Activité' : 'Activity', summaryValue('domaine', fr ? 'À définir' : 'To define')],
+      [fr ? 'Forme locale' : 'Local form', summaryValue('coop-type', fr ? 'À choisir' : 'To choose')],
+      [fr ? 'Membres' : 'Members', [
+        document.getElementById('membres-travailleurs')?.checked ? (fr ? 'travailleurs' : 'workers') : '',
+        document.getElementById('membres-utilisateurs')?.checked ? (fr ? 'utilisateurs' : 'users') : '',
+        document.getElementById('membres-soutien')?.checked ? (fr ? 'soutien' : 'support') : '',
+      ].filter(Boolean).join(', ') || (fr ? 'À définir' : 'To define')],
+      [fr ? 'Conseil' : 'Board', summaryValue('nb-admin', '—') + (fr ? ' sièges' : ' seats')],
+      [fr ? 'Questions ouvertes' : 'Open questions', document.getElementById('gov-dissolution-assets')?.checked ? '0' : '1+'],
+    ];
+    list.innerHTML = items.map(([label, value]) =>
+      '<div><dt>' + label + '</dt><dd>' + String(value).replace(/</g, '&lt;') + '</dd></div>'
+    ).join('');
+  }
+
+  function enhanceStudioShell(form, steps) {
+    if (form.dataset.studioShellReady === '1') return;
+    const shell = form.closest('.wizard-shell');
+    const toolbar = document.querySelector('.wizard-toolbar');
+    const nav = document.querySelector('.wizard-nav');
+    if (!shell || !toolbar || !nav) return;
+
+    const workspace = document.createElement('div');
+    workspace.className = 'studio-workspace';
+
+    const stepPane = document.createElement('details');
+    stepPane.className = 'studio-steps';
+    stepPane.open = window.innerWidth >= 1100;
+    const stepSummary = document.createElement('summary');
+    stepSummary.textContent = (document.documentElement.lang || 'fr').startsWith('fr') ? 'Voir les 12 étapes' : 'View the 12 steps';
+    stepPane.appendChild(stepSummary);
+    const rail = document.createElement('ol');
+    rail.className = 'step-rail';
+    steps.forEach((step, index) => {
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = '#' + step.id;
+      link.innerHTML = '<span class="step-rail__number">' + (index + 1) + '</span><span>' + (step.querySelector('h3')?.textContent || ('Étape ' + (index + 1))) + '</span>';
+      item.appendChild(link); rail.appendChild(item);
+    });
+    stepPane.appendChild(rail);
+
+    const question = document.createElement('section');
+    question.className = 'studio-question';
+    question.setAttribute('aria-label', 'Question active');
+    question.appendChild(toolbar); question.appendChild(form); question.appendChild(nav);
+
+    const summaryPane = document.createElement('details');
+    summaryPane.className = 'studio-summary';
+    summaryPane.open = window.innerWidth >= 1100;
+    summaryPane.innerHTML = '<summary>Résumé du projet</summary>' +
+      '<div class="studio-summary__body"><p class="studio-save-state" id="studio-save-state" role="status">Sauvegarde locale active</p>' +
+      '<dl class="studio-summary-list"></dl>' +
+      '<div class="studio-layer-key"><h3>Origine des règles</h3>' +
+      '<span class="chip chip--law">Loi locale</span><span class="chip chip--mutua">Garde-fou Mutua</span>' +
+      '<span class="chip chip--user">Votre choix</span><span class="chip chip--pro">À valider</span></div></div>';
+    form._studioSummary = summaryPane.querySelector('.studio-summary-list');
+
+    workspace.appendChild(stepPane); workspace.appendChild(question); workspace.appendChild(summaryPane);
+    const modal = document.getElementById('preview-modal');
+    shell.insertBefore(workspace, modal || null);
+    form.dataset.studioShellReady = '1';
+
+    const jur = new URLSearchParams(location.search).get('jur') || 'qc';
+    const storageKey = 'mutua-studio-project:' + jur;
+    let restored = false;
+    try { restored = restoreSnapshot(form, JSON.parse(localStorage.getItem(storageKey) || 'null')); } catch (_) {}
+    if (restored) {
+      const state = document.getElementById('studio-save-state');
+      if (state) state.textContent = 'Projet repris sur cet appareil';
+    }
+    let saveTimer = null;
+    form.addEventListener('input', () => {
+      updateStudioSummary(form);
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(fieldSnapshot(form)));
+          const state = document.getElementById('studio-save-state');
+          if (state) state.textContent = 'Sauvegardé sur cet appareil';
+        } catch (_) {}
+      }, 250);
+    });
+    form.addEventListener('change', () => updateStudioSummary(form));
+    updateStudioSummary(form);
+  }
+
   /**
    * Multi-step wizard: show one .wizard-step (or #s1..#sN section-card) at a time.
    * Expects optional #wizard-prev, #wizard-next, #wizard-step-label, #progress-bar, #progress-text
@@ -101,6 +224,7 @@
     if (steps.length < 2) return null;
 
     steps.forEach((s) => s.classList.add('wizard-step'));
+    enhanceStudioShell(form, steps);
 
     let index = 0;
     const prevBtn = document.getElementById('wizard-prev');
@@ -147,7 +271,7 @@
       return true;
     }
 
-    function render() {
+    function render(moveFocus) {
       steps.forEach((s, i) => {
         const on = i === index;
         s.classList.toggle('is-active-step', on);
@@ -191,6 +315,15 @@
         else a.removeAttribute('aria-current');
       });
 
+      updateStudioSummary(form);
+      if (moveFocus) {
+        const heading = steps[index].querySelector('h3');
+        if (heading) {
+          heading.tabIndex = -1;
+          heading.focus({ preventScroll: true });
+        }
+      }
+
       try {
         window.scrollTo({ top: 0, behavior: 'instant' });
       } catch (_) {
@@ -202,7 +335,7 @@
       if (to < 0 || to >= steps.length) return;
       if (to > index && !validateStep(steps[index])) return;
       index = to;
-      render();
+      render(true);
     }
 
     if (prevBtn) prevBtn.addEventListener('click', () => go(index - 1));
@@ -221,7 +354,7 @@
     document.body.classList.add('wizard-mode');
     form.dataset.wizardReady = '1';
 
-    render();
+    render(false);
 
     const api = { go, render, get index() { return index; }, get steps() { return steps; } };
     form._wizardApi = api;

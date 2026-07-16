@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Construire sa coopérative | Mutua</title>
+  <link rel="stylesheet" href="assets/design-system/mutua.css">
   <link rel="stylesheet" href="assets/mutua-ui.css">
   <script src="assets/mutua-ui.js" defer></script>
   <script src="assets/translate.js" defer></script>
@@ -14,7 +15,7 @@
   <script src="assets/governance/mutua-governance-engine.js" defer></script>
   <script src="assets/governance/mutua-governance-ui.js" defer></script>
   <script src="assets/governance/governance-document-assembler.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="../node_modules/jszip/dist/jszip.min.js"></script>
   <style>
     .chip-row { display:flex; flex-wrap:wrap; gap:0.4rem; margin:0 0 0.75rem; }
     .chip {
@@ -34,6 +35,7 @@
   </style>
 </head>
 <body class="mutua-app wizard-mode pack-pending">
+<a class="m-skip-link" href="#survey-form">Aller à la question active</a>
 <div class="app-shell">
   <header class="topnav" role="banner">
     <a class="topnav__brand notranslate" translate="no" href="../index.html">
@@ -66,7 +68,7 @@
       <div class="pack-load-state__spinner" aria-hidden="true"></div>
       <div>
         <h1>Chargement du module juridique…</h1>
-        <p>Mutua vérifie le Registry, le manifest, la version et l’empreinte du pack avant d’ouvrir le parcours.</p>
+        <p>Mutua vérifie la couverture locale, sa version et son empreinte avant d’ouvrir le parcours.</p>
       </div>
     </section>
     <section
@@ -163,7 +165,7 @@
             <select id="coop-type" required class="form-input select">
               <option value="">— … —</option>
             </select>
-            <p class="field-hint" id="coop-type-hint">Types issus du pack juridictionnel chargé.</p>
+            <p class="field-hint" id="coop-type-hint">Formes prévues par le module juridique de ce territoire.</p>
           </div>
         </div>
       </div>
@@ -606,6 +608,13 @@ window.addEventListener('DOMContentLoaded', function () {
       list.innerHTML = items.map(function (x) { return '<li>' + x + '</li>'; }).join('');
     });
     obs.observe(s11, { attributes: true, attributeFilter: ['class', 'hidden', 'style'] });
+  }
+  var s12 = document.getElementById('s12');
+  if (s12) {
+    var finalObserver = new MutationObserver(function () {
+      if (s12.classList.contains('is-active-step') && !window.__mutuaMasterDoc) buildMasterNow();
+    });
+    finalObserver.observe(s12, { attributes: true, attributeFilter: ['class', 'hidden', 'style'] });
   }
 });
 </script>

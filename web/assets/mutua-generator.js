@@ -251,22 +251,28 @@
     const hash = (pack && (pack.contentHash || pack.content_hash)) || '';
     const ver = (pack && (pack.packVersion || pack.leafVersion)) || '';
     const lv = (pack && pack.lastVerified) || (pack && pack.last_verified) || '';
-    el.innerHTML = '<strong>Grade ' + grade + '</strong>' +
-      (ver ? ' · pack ' + ver : '') +
+    const gradeLabel = {
+      S0: 'Source repérée', S1: 'Structure locale amorcée',
+      S2: 'Revue structurée', S3: 'Revue locale attestée', SX: 'Non maintenu',
+    }[grade] || 'Maturité à confirmer';
+    el.innerHTML = '<strong>Grade ' + grade + ' — ' + gradeLabel + '</strong>' +
       (lv ? ' · vérifié ' + lv : '') +
-      (hash ? ' · <code style="font-size:0.78rem">' + String(hash).slice(0, 18) + '…</code>' : '') +
       '<br>' + gradeMessage(grade, lang) +
-      ((grade === 'S0' || grade === 'S1') ? '<br><strong>Non prêt pour dépôt officiel.</strong>' : '');
+      ((grade === 'S0' || grade === 'S1') ? '<br><strong>Non prêt pour dépôt officiel.</strong>' : '') +
+      '<details class="pack-provenance"><summary>Provenance technique</summary>' +
+      (ver ? '<span>Version du module : <code>' + ver + '</code></span>' : '') +
+      (hash ? '<span>Empreinte : <code>' + String(hash).slice(0, 18) + '…</code></span>' : '') +
+      '</details>';
   }
 
   function packFailureCopy(result, lang) {
     const fr = String(lang || 'fr').startsWith('fr');
     const copy = {
-      incomplete: fr ? ['Pack incomplet', 'Le module existe, mais il lui manque des données obligatoires.'] : ['Incomplete pack', 'The module exists but required data is missing.'],
-      incompatible: fr ? ['Pack incompatible', 'Cette version de Studio ne comprend pas le schéma reçu.'] : ['Incompatible pack', 'This Studio version cannot read the received schema.'],
-      corrupt: fr ? ['Pack corrompu', 'L’intégrité ou la cohérence du module ne peut pas être confirmée.'] : ['Corrupt pack', 'The module integrity or consistency could not be confirmed.'],
-      'network-error': fr ? ['Échec réseau', 'Studio n’a pas pu joindre le Registry ou le pack.'] : ['Network failure', 'Studio could not reach the Registry or pack.'],
-      'not-found': fr ? ['Juridiction introuvable', 'Le territoire demandé n’existe pas dans le Registry publié.'] : ['Jurisdiction not found', 'The requested territory is absent from the published Registry.'],
+      incomplete: fr ? ['Parcours non disponible pour ce territoire', 'Mutua connaît ce territoire, mais les informations locales nécessaires ne sont pas encore assez complètes pour vous guider sans risque.'] : ['Journey unavailable for this place', 'Mutua knows this place, but the local information needed for safe guidance is not complete yet.'],
+      incompatible: fr ? ['Mise à jour nécessaire', 'Cette version de Studio ne peut pas ouvrir les données publiées pour ce territoire.'] : ['Update required', 'This Studio version cannot open the data published for this place.'],
+      corrupt: fr ? ['Données non vérifiables', 'Studio ne peut pas confirmer l’intégrité des informations reçues et refuse donc d’ouvrir le parcours.'] : ['Data cannot be verified', 'Studio cannot confirm the integrity of the received information and will not open the journey.'],
+      'network-error': fr ? ['Connexion impossible', 'Studio n’a pas pu joindre les données publiques du territoire. Votre saisie n’est pas en cause.'] : ['Unable to connect', 'Studio could not reach the public place data. Your input is not the cause.'],
+      'not-found': fr ? ['Territoire introuvable', 'Le territoire demandé ne figure pas dans le catalogue publié.'] : ['Place not found', 'The requested place is absent from the published catalogue.'],
     };
     return copy[result.status] || copy.corrupt;
   }
@@ -287,15 +293,18 @@
     panel.setAttribute('role', 'alert');
     const lang = document.documentElement.lang || 'fr';
     const copy = packFailureCopy(result, lang);
+    const category = {
+      incomplete: 'Couverture locale', incompatible: 'Compatibilité', corrupt: 'Intégrité',
+      'network-error': 'Connexion', 'not-found': 'Territoire',
+    }[result.status] || 'Données';
     const details = result.status === 'incomplete'
-      ? '<p><strong>Champs manquants :</strong> <code>' + (result.missing || []).join(', ') + '</code></p>'
-      : result.status === 'incompatible'
-        ? '<p><strong>Attendu :</strong> ' + result.expected + ' · <strong>Reçu :</strong> ' + result.received + '</p>'
-        : result.reason ? '<p><code>' + String(result.reason).replace(/</g, '&lt;') + '</code></p>' : '';
+      ? '<p>Ce territoire reste visible dans Atlas afin que son niveau réel et sa source puissent être vérifiés.</p>'
+      : '';
     panel.innerHTML = '<div class="pack-load-state__icon" aria-hidden="true">!</div><div>' +
-      '<p class="pack-load-state__kind">Erreur système · ' + result.status + '</p>' +
+      '<p class="pack-load-state__kind">' + category + '</p>' +
       '<h1>' + copy[0] + '</h1><p>' + copy[1] + '</p>' + details +
-      '<button type="button" class="btn btn--secondary" id="pack-retry">Réessayer</button></div>';
+      '<div class="pack-load-actions"><button type="button" class="btn btn--secondary" id="pack-retry">Réessayer</button>' +
+      '<a class="btn btn--ghost" href="https://azdak919.github.io/mutua/atlas.html?q=' + encodeURIComponent(jurKey) + '">Voir dans Atlas</a></div></div>';
     const retry = document.getElementById('pack-retry');
     if (retry) retry.addEventListener('click', function () { global.location.reload(); });
     console.error('[Mutua] Wizard blocked for', jurKey, result);

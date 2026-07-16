@@ -645,7 +645,7 @@
       btn.setAttribute(
         'aria-label',
         mode === DEFAULT_MODE
-          ? 'Language: original — open to translate the interface'
+          ? 'Source language — open to translate the interface'
           : 'Display language: ' + m.label + '. Change language.',
       );
       btn.dataset.mode = mode;
@@ -787,7 +787,7 @@
     if (mode === DEFAULT_MODE) {
       restoreOriginals();
       if (fromUserClick) {
-        notify('Original — langue source de la page (noms officiels conservés)');
+        notify('Langue source de la page — les noms officiels sont conservés');
       }
       return;
     }
