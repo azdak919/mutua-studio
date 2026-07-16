@@ -4,6 +4,7 @@ Founder product: choose a place, describe a co-operative project, complete a gui
 
 **GitHub owner:** `azdak919`  
 **Pages:** https://azdak919.github.io/mutua-studio/
+**Dashboard :** https://azdak919.github.io/mutua/forge.html#studio
 
 ## Rules (SOUL)
 
@@ -17,6 +18,7 @@ Founder product: choose a place, describe a co-operative project, complete a gui
 ```bash
 python3 -m http.server 8080
 # open http://localhost:8080
+node --test tests/pack-loader.test.js
 ```
 
 ## Ecosystem
@@ -33,3 +35,5 @@ https://github.com/azdak919/mutua · https://azdak919.github.io/mutua/
 | Brand / grades | [TRADEMARKS.md](https://github.com/azdak919/mutua/blob/main/TRADEMARKS.md) |
 
 Matrix: [LICENSING.md](https://github.com/azdak919/mutua/blob/main/LICENSING.md) · local [`LICENSE.md`](./LICENSE.md)
+
+Studio possède le parcours fondateur, le chargeur strict, le compilateur et les exports. Il ne modifie pas les règles locales. Responsabilité et contact : owner `azdak919`, revue dans [CONTRIBUTING.md](./CONTRIBUTING.md).
