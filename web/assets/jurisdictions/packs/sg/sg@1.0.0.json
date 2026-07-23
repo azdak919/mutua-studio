@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "leafId": "sg",
+  "leafVersion": "1.0.0",
+  "packVersion": "1.0.0",
+  "specVersion": "1.0.0",
+  "grade": "peer",
+  "sourceCommit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
+  "generatedAt": "2026-07-23T09:36:05Z",
+  "lastVerified": "2026-07-23",
+  "status": "scaffold",
+  "path": "SG",
+  "id": "SG",
+  "key": "sg",
+  "name": "Singapore",
+  "name_en": "Singapore",
+  "countryName": "Singapore",
+  "countryName_en": "Singapore",
+  "law": {
+    "name": "Co-operative Societies Act 1979",
+    "source_url": "https://sso.agc.gov.sg/Act/CSA1979",
+    "registry": "Local co-operative registry (verify)"
+  },
+  "legalSources": [
+    {
+      "name": "Co-operative Societies Act 1979",
+      "url": "https://sso.agc.gov.sg/Act/CSA1979"
+    }
+  ],
+  "lexicon": {
+    "mission": "purpose",
+    "missionLegal": "purpose",
+    "articles": "articles",
+    "bylaws": "bylaws",
+    "board": "board of directors",
+    "shares": "shares",
+    "patronage": "patronage returns",
+    "reserve": "indivisible reserve",
+    "office": "registered office",
+    "meeting": "members’ meeting"
+  },
+  "constraints": {
+    "solidarityMinClasses": 0,
+    "supportBoardMaxThird": false,
+    "reserveMinPercent": null,
+    "languageCharter": false
+  },
+  "formOptions": {
+    "language_options": [
+      {
+        "value": "en",
+        "label": "English"
+      },
+      {
+        "value": "fr",
+        "label": "Français"
+      },
+      {
+        "value": "local",
+        "label": "Local official language"
+      }
+    ],
+    "lexicon": {
+      "mission": "purpose",
+      "missionLegal": "purpose",
+      "articles": "articles",
+      "bylaws": "bylaws",
+      "board": "board of directors",
+      "shares": "shares",
+      "patronage": "patronage returns",
+      "reserve": "indivisible reserve",
+      "office": "registered office",
+      "meeting": "members’ meeting"
+    },
+    "cooperative_types": [
+      {
+        "id": "worker",
+        "ir": "worker",
+        "label": "Worker",
+        "hint": "Members work in the co-op",
+        "defaultMembers": {
+          "user": false,
+          "worker": true,
+          "support": false
+        }
+      },
+      {
+        "id": "consumer",
+        "ir": "consumer",
+        "label": "Consumer / user",
+        "hint": "Members use goods or services",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        }
+      },
+      {
+        "id": "producer",
+        "ir": "producer",
+        "label": "Producer / marketing",
+        "hint": "Members market or process what they produce",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        }
+      },
+      {
+        "id": "housing",
+        "ir": "housing",
+        "label": "Housing",
+        "hint": "Members occupy or manage housing",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        }
+      },
+      {
+        "id": "multi_stakeholder",
+        "ir": "multi_stakeholder",
+        "label": "Multi-stakeholder",
+        "hint": "More than one member class",
+        "defaultMembers": {
+          "user": true,
+          "worker": true,
+          "support": false
+        }
+      }
+    ]
+  },
+  "types": [
+    {
+      "id": "worker",
+      "ir": "worker",
+      "label": "Worker",
+      "hint": "Members work in the co-op",
+      "defaultMembers": {
+        "user": false,
+        "worker": true,
+        "support": false
+      }
+    },
+    {
+      "id": "consumer",
+      "ir": "consumer",
+      "label": "Consumer / user",
+      "hint": "Members use goods or services",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "producer",
+      "ir": "producer",
+      "label": "Producer / marketing",
+      "hint": "Members market or process what they produce",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "housing",
+      "ir": "housing",
+      "label": "Housing",
+      "hint": "Members occupy or manage housing",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "multi_stakeholder",
+      "ir": "multi_stakeholder",
+      "label": "Multi-stakeholder",
+      "hint": "More than one member class",
+      "defaultMembers": {
+        "user": true,
+        "worker": true,
+        "support": false
+      }
+    }
+  ],
+  "typeLabels": {
+    "worker": "Worker",
+    "consumer": "Consumer",
+    "multi_stakeholder": "Multi-stakeholder",
+    "producer": "Producer",
+    "housing": "Housing",
+    "agricultural": "Agricultural",
+    "purchasing": "Purchasing",
+    "general": "Co-operative"
+  },
+  "missionLegalNote": "",
+  "examples": {
+    "cities": "Singapore…",
+    "regions": [
+      "Singapore"
+    ],
+    "name": "Singapore Co-op",
+    "activity": "local services"
+  },
+  "coverage": {
+    "has_concordance": false,
+    "has_statuts": false,
+    "has_intent_map": false,
+    "has_form_options": false
+  },
+  "templates": {},
+  "lang": "en",
+  "langDefault": "en",
+  "uiLang": "en",
+  "province": "Singapore",
+  "countryCodes": "sg",
+  "stateNames": [
+    "singapore"
+  ],
+  "regionMode": "text",
+  "regionLabelFr": "Région",
+  "regionLabelEn": "Region",
+  "fieldReady": true,
+  "disclaimerLevel": "standard",
+  "hierarchy": "local_law_first_then_core",
+  "licenses": {
+    "jurisdictionKnowledge": "CC-BY-SA-4.0",
+    "templates": "CC-BY-4.0",
+    "schemas": "Apache-2.0",
+    "software": "MPL-2.0",
+    "thirdPartyMaterials": "SEE-THIRD-PARTY-NOTICES"
+  },
+  "attribution": "Based on Mutua — see https://github.com/azdak919/mutua/blob/main/LICENSING.md",
+  "matrix_url": "https://github.com/azdak919/mutua/blob/main/LICENSING.md",
+  "publication": {
+    "visible_in_atlas": true,
+    "visible_in_studio": true
+  },
+  "generatorUrl": "web/generate.html?jur=sg",
+  "usableInStudio": true,
+  "runtimeReadiness": {
+    "status": "ready",
+    "missing": []
+  },
+  "contentHash": "sha256:a3a87b52d4d50a9c5e39414c0ba47b2cecc665b024b5fc5ee9b9581d6d2098dc"
+}

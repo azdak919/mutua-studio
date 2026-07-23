@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "leafId": "es",
+  "leafVersion": "1.0.0",
+  "packVersion": "1.0.0",
+  "specVersion": "1.0.0",
+  "grade": "peer",
+  "sourceCommit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
+  "generatedAt": "2026-07-23T09:36:05Z",
+  "lastVerified": "2026-07-23",
+  "status": "scaffold",
+  "path": "ES",
+  "id": "ES",
+  "key": "es",
+  "name": "España (ámbito estatal)",
+  "name_en": "Spain (national scope)",
+  "countryName": "España",
+  "countryName_en": "Spain",
+  "law": {
+    "name": "Ley 27/1999, de 16 de julio, de Cooperativas",
+    "source_url": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-15681",
+    "registry": "Local co-operative registry (verify)"
+  },
+  "legalSources": [
+    {
+      "name": "Ley 27/1999, de 16 de julio, de Cooperativas",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-15681"
+    }
+  ],
+  "lexicon": {
+    "mission": "misión",
+    "missionLegal": "misión",
+    "articles": "estatutos",
+    "bylaws": "reglamento interno",
+    "board": "consejo de administración",
+    "shares": "aportaciones",
+    "patronage": "retornos",
+    "reserve": "reserva",
+    "office": "domicilio social",
+    "meeting": "asamblea de socios"
+  },
+  "constraints": {
+    "solidarityMinClasses": 0,
+    "supportBoardMaxThird": false,
+    "reserveMinPercent": null,
+    "languageCharter": false
+  },
+  "formOptions": {
+    "language_options": [
+      {
+        "value": "en",
+        "label": "English"
+      },
+      {
+        "value": "fr",
+        "label": "Français"
+      },
+      {
+        "value": "local",
+        "label": "Local official language"
+      }
+    ],
+    "lexicon": {
+      "mission": "misión",
+      "missionLegal": "misión",
+      "articles": "estatutos",
+      "bylaws": "reglamento interno",
+      "board": "consejo de administración",
+      "shares": "aportaciones",
+      "patronage": "retornos",
+      "reserve": "reserva",
+      "office": "domicilio social",
+      "meeting": "asamblea de socios"
+    },
+    "cooperative_types": [
+      {
+        "id": "trabajo",
+        "ir": "worker",
+        "label": "Trabajo",
+        "hint": "Los asociados trabajan en la cooperativa",
+        "defaultMembers": {
+          "user": false,
+          "worker": true,
+          "support": false
+        }
+      },
+      {
+        "id": "consumo",
+        "ir": "consumer",
+        "label": "Consumo",
+        "hint": "Los asociados usan bienes o servicios",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        }
+      },
+      {
+        "id": "vivienda",
+        "ir": "housing",
+        "label": "Vivienda",
+        "hint": "Vivienda o gestión habitacional",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        }
+      },
+      {
+        "id": "agropecuaria",
+        "ir": "agricultural",
+        "label": "Agropecuaria",
+        "hint": "Producción o comercialización agropecuaria",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        }
+      },
+      {
+        "id": "servicios",
+        "ir": "multi_stakeholder",
+        "label": "Servicios / mixta",
+        "hint": "Varias clases de asociados",
+        "defaultMembers": {
+          "user": true,
+          "worker": true,
+          "support": false
+        }
+      }
+    ]
+  },
+  "types": [
+    {
+      "id": "trabajo",
+      "ir": "worker",
+      "label": "Trabajo",
+      "hint": "Los asociados trabajan en la cooperativa",
+      "defaultMembers": {
+        "user": false,
+        "worker": true,
+        "support": false
+      }
+    },
+    {
+      "id": "consumo",
+      "ir": "consumer",
+      "label": "Consumo",
+      "hint": "Los asociados usan bienes o servicios",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "vivienda",
+      "ir": "housing",
+      "label": "Vivienda",
+      "hint": "Vivienda o gestión habitacional",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "agropecuaria",
+      "ir": "agricultural",
+      "label": "Agropecuaria",
+      "hint": "Producción o comercialización agropecuaria",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "servicios",
+      "ir": "multi_stakeholder",
+      "label": "Servicios / mixta",
+      "hint": "Varias clases de asociados",
+      "defaultMembers": {
+        "user": true,
+        "worker": true,
+        "support": false
+      }
+    }
+  ],
+  "typeLabels": {
+    "worker": "de trabajo",
+    "consumer": "de consumidores",
+    "multi_stakeholder": "integral / mixta",
+    "producer": "de productores",
+    "housing": "de vivienda",
+    "agricultural": "agropecuaria",
+    "purchasing": "de aprovisionamiento",
+    "general": ""
+  },
+  "missionLegalNote": "",
+  "examples": {
+    "cities": "Madrid, Barcelona, Valencia…",
+    "regions": [
+      "Cataluña",
+      "Andalucía",
+      "Madrid",
+      "País Vasco"
+    ],
+    "name": "Cooperativa de Trabajo Madrid",
+    "activity": "servicios locales y comercio justo"
+  },
+  "coverage": {
+    "has_concordance": false,
+    "has_statuts": false,
+    "has_intent_map": false,
+    "has_form_options": false
+  },
+  "templates": {},
+  "lang": "en",
+  "langDefault": "en",
+  "uiLang": "es",
+  "province": "España (ámbito estatal)",
+  "countryCodes": "es",
+  "stateNames": [
+    "españa (ámbito estatal)"
+  ],
+  "regionMode": "text",
+  "regionLabelFr": "Région",
+  "regionLabelEn": "Region",
+  "fieldReady": true,
+  "disclaimerLevel": "standard",
+  "hierarchy": "local_law_first_then_core",
+  "licenses": {
+    "jurisdictionKnowledge": "CC-BY-SA-4.0",
+    "templates": "CC-BY-4.0",
+    "schemas": "Apache-2.0",
+    "software": "MPL-2.0",
+    "thirdPartyMaterials": "SEE-THIRD-PARTY-NOTICES"
+  },
+  "attribution": "Based on Mutua — see https://github.com/azdak919/mutua/blob/main/LICENSING.md",
+  "matrix_url": "https://github.com/azdak919/mutua/blob/main/LICENSING.md",
+  "publication": {
+    "visible_in_atlas": true,
+    "visible_in_studio": true
+  },
+  "generatorUrl": "web/generate.html?jur=es",
+  "usableInStudio": true,
+  "runtimeReadiness": {
+    "status": "ready",
+    "missing": []
+  },
+  "contentHash": "sha256:f401df31b02df3b8239be4f253690264b2adf70f8d6483569dc19add7a005ef4"
+}

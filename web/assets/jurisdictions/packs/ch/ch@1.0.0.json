@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "leafId": "ch",
+  "leafVersion": "1.0.0",
+  "packVersion": "1.0.0",
+  "specVersion": "1.0.0",
+  "grade": "peer",
+  "sourceCommit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
+  "generatedAt": "2026-07-23T09:36:05Z",
+  "lastVerified": "2026-07-23",
+  "status": "scaffold",
+  "path": "CH",
+  "id": "CH",
+  "key": "ch",
+  "name": "Suisse",
+  "name_en": "Switzerland",
+  "countryName": "Suisse",
+  "countryName_en": "Switzerland",
+  "law": {
+    "name": "Code des obligations — société coopérative, art. 828 ss",
+    "source_url": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/fr#art_828",
+    "registry": "Local co-operative registry (verify)"
+  },
+  "legalSources": [
+    {
+      "name": "Code des obligations — société coopérative, art. 828 ss",
+      "url": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/fr#art_828"
+    }
+  ],
+  "lexicon": {
+    "mission": "but",
+    "missionLegal": "but",
+    "articles": "statuts",
+    "bylaws": "règlement interne",
+    "board": "conseil d’administration",
+    "shares": "parts",
+    "patronage": "ristournes",
+    "reserve": "réserve impartageable",
+    "office": "siège social",
+    "meeting": "assemblée des membres"
+  },
+  "constraints": {
+    "solidarityMinClasses": 0,
+    "supportBoardMaxThird": false,
+    "reserveMinPercent": null,
+    "languageCharter": false
+  },
+  "formOptions": {
+    "language_options": [
+      {
+        "value": "en",
+        "label": "English"
+      },
+      {
+        "value": "fr",
+        "label": "Français"
+      },
+      {
+        "value": "local",
+        "label": "Local official language"
+      }
+    ],
+    "lexicon": {
+      "mission": "but",
+      "missionLegal": "but",
+      "articles": "statuts",
+      "bylaws": "règlement interne",
+      "board": "conseil d’administration",
+      "shares": "parts",
+      "patronage": "ristournes",
+      "reserve": "réserve impartageable",
+      "office": "siège social",
+      "meeting": "assemblée des membres"
+    },
+    "cooperative_types": [
+      {
+        "id": "worker",
+        "ir": "worker",
+        "label": "Worker",
+        "hint": "Members work in the co-op",
+        "defaultMembers": {
+          "user": false,
+          "worker": true,
+          "support": false
+        }
+      },
+      {
+        "id": "consumer",
+        "ir": "consumer",
+        "label": "Consumer / user",
+        "hint": "Members use goods or services",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        }
+      },
+      {
+        "id": "producer",
+        "ir": "producer",
+        "label": "Producer / marketing",
+        "hint": "Members market or process what they produce",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        }
+      },
+      {
+        "id": "housing",
+        "ir": "housing",
+        "label": "Housing",
+        "hint": "Members occupy or manage housing",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        }
+      },
+      {
+        "id": "multi_stakeholder",
+        "ir": "multi_stakeholder",
+        "label": "Multi-stakeholder",
+        "hint": "More than one member class",
+        "defaultMembers": {
+          "user": true,
+          "worker": true,
+          "support": false
+        }
+      }
+    ]
+  },
+  "types": [
+    {
+      "id": "worker",
+      "ir": "worker",
+      "label": "Worker",
+      "hint": "Members work in the co-op",
+      "defaultMembers": {
+        "user": false,
+        "worker": true,
+        "support": false
+      }
+    },
+    {
+      "id": "consumer",
+      "ir": "consumer",
+      "label": "Consumer / user",
+      "hint": "Members use goods or services",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "producer",
+      "ir": "producer",
+      "label": "Producer / marketing",
+      "hint": "Members market or process what they produce",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "housing",
+      "ir": "housing",
+      "label": "Housing",
+      "hint": "Members occupy or manage housing",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "multi_stakeholder",
+      "ir": "multi_stakeholder",
+      "label": "Multi-stakeholder",
+      "hint": "More than one member class",
+      "defaultMembers": {
+        "user": true,
+        "worker": true,
+        "support": false
+      }
+    }
+  ],
+  "typeLabels": {
+    "worker": "de travailleurs",
+    "consumer": "de consommateurs",
+    "multi_stakeholder": "multi-parties prenantes",
+    "producer": "de producteurs",
+    "housing": "d’habitation",
+    "agricultural": "agricole",
+    "purchasing": "d’achat groupé",
+    "general": ""
+  },
+  "missionLegalNote": "",
+  "examples": {
+    "cities": "Suisse…",
+    "regions": [
+      "Suisse"
+    ],
+    "name": "Suisse Co-op",
+    "activity": "local services"
+  },
+  "coverage": {
+    "has_concordance": false,
+    "has_statuts": false,
+    "has_intent_map": false,
+    "has_form_options": false
+  },
+  "templates": {},
+  "lang": "fr",
+  "langDefault": "fr",
+  "uiLang": "fr",
+  "province": "Suisse",
+  "countryCodes": "ch",
+  "stateNames": [
+    "suisse"
+  ],
+  "regionMode": "text",
+  "regionLabelFr": "Région",
+  "regionLabelEn": "Region",
+  "fieldReady": true,
+  "disclaimerLevel": "standard",
+  "hierarchy": "local_law_first_then_core",
+  "licenses": {
+    "jurisdictionKnowledge": "CC-BY-SA-4.0",
+    "templates": "CC-BY-4.0",
+    "schemas": "Apache-2.0",
+    "software": "MPL-2.0",
+    "thirdPartyMaterials": "SEE-THIRD-PARTY-NOTICES"
+  },
+  "attribution": "Based on Mutua — see https://github.com/azdak919/mutua/blob/main/LICENSING.md",
+  "matrix_url": "https://github.com/azdak919/mutua/blob/main/LICENSING.md",
+  "publication": {
+    "visible_in_atlas": true,
+    "visible_in_studio": true
+  },
+  "generatorUrl": "web/generate.html?jur=ch",
+  "usableInStudio": true,
+  "runtimeReadiness": {
+    "status": "ready",
+    "missing": []
+  },
+  "contentHash": "sha256:eaddda34a670f0cf95c1a30a5ecec8fe43643164bdeb3e73d808c4b1e2abccc7"
+}

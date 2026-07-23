@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "generated_at": "2026-07-16T02:58:32Z",
+  "generated_at": "2026-07-23T09:36:05Z",
   "jurisdictions": [
     {
       "id": "ab",
@@ -9,18 +9,15 @@
       "name_en": "Alberta",
       "country": "CA",
       "law": "Cooperatives Act (Alberta)",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-15",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=ab",
       "path": "CA/AB",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -30,18 +27,15 @@
       "name_en": "Argentina",
       "country": "AR",
       "law": "Ley de Cooperativas (Ley 20.337 y modificatorias)",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-15",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=ar",
       "path": "AR",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -51,18 +45,15 @@
       "name_en": "Union africaine (coordination)",
       "country": "AU",
       "law": "No single AU co-op statute — member states keep national laws (e.g. ZA already listed)",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-15",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=au",
       "path": "AU",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -72,18 +63,15 @@
       "name_en": "Australian Capital Territory",
       "country": "AU",
       "law": "Co-operatives National Law (ACT) Act 2017",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-15",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=au-act",
       "path": "AU/ACT",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -93,18 +81,15 @@
       "name_en": "New South Wales",
       "country": "AU",
       "law": "Co-operatives National Law (NSW) / Co-operatives Act (as applied)",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-13",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=au-nsw",
       "path": "AU/NSW",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -114,18 +99,15 @@
       "name_en": "Northern Territory",
       "country": "AU",
       "law": "Co-operatives (National Uniform Legislation) Act 2015 (NT)",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-15",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=au-nt",
       "path": "AU/NT",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -135,18 +117,15 @@
       "name_en": "Queensland",
       "country": "AU",
       "law": "Co-operatives National Law Act 2020 (Qld) / CNL application",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-15",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=au-qld",
       "path": "AU/QLD",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -156,18 +135,15 @@
       "name_en": "South Australia",
       "country": "AU",
       "law": "Co-operatives National Law (South Australia) Act 2013",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-15",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=au-sa",
       "path": "AU/SA",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -177,18 +153,15 @@
       "name_en": "Tasmania",
       "country": "AU",
       "law": "Co-operatives National Law (Tasmania) Act 2015",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-15",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=au-tas",
       "path": "AU/TAS",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -198,18 +171,15 @@
       "name_en": "Victoria",
       "country": "AU",
       "law": "Co-operatives National Law Application Act 2013 (Vic)",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-15",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=au-vic",
       "path": "AU/VIC",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -219,18 +189,15 @@
       "name_en": "Western Australia",
       "country": "AU",
       "law": "Co-operatives Act 2009 (WA) / CNL transition — verify",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-15",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=au-wa",
       "path": "AU/WA",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -240,17 +207,15 @@
       "name_en": "British Columbia",
       "country": "CA",
       "law": "Cooperative Association Act",
-      "grade": "S2",
+      "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-15",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=bc",
       "path": "CA/BC",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -260,18 +225,15 @@
       "name_en": "Brasil",
       "country": "BR",
       "law": "Lei nº 5.764/1971 (Política Nacional de Cooperativismo) e alterações",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-15",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=br",
       "path": "BR",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -281,18 +243,15 @@
       "name_en": "Switzerland",
       "country": "CH",
       "law": "Code des obligations — société coopérative, art. 828 ss",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": null,
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=ch",
       "path": "CH",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -302,18 +261,15 @@
       "name_en": "中国",
       "country": "CN",
       "law": "Law of the People's Republic of China on Farmers' Professional Cooperatives (and related co-op forms)",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-13",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=cn",
       "path": "CN",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -323,18 +279,15 @@
       "name_en": "Deutschland",
       "country": "DE",
       "law": "Genossenschaftsgesetz (GenG)",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-15",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=de",
       "path": "DE",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -344,18 +297,15 @@
       "name_en": "España (ámbito estatal)",
       "country": "ES",
       "law": "Ley 27/1999, de 16 de julio, de Cooperativas",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": null,
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=es",
       "path": "ES",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -365,18 +315,15 @@
       "name_en": "SCE — Société coopérative européenne",
       "country": "EU",
       "law": "Council Regulation (EC) No 1435/2003 on the Statute for a European Cooperative Society (SCE)",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-15",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=eu-sce",
       "path": "EU/SCE",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -386,18 +333,15 @@
       "name_en": "Canada (fédéral)",
       "country": "CA",
       "law": "Canada Cooperatives Act (S.C. 1998, c. 1)",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-15",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=fed",
       "path": "CA/FED",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -407,18 +351,15 @@
       "name_en": "Suomi",
       "country": "FI",
       "law": "Osuuskuntalaki 421/2013",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": null,
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=fi",
       "path": "FI",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -428,18 +369,15 @@
       "name_en": "France (national)",
       "country": "FR",
       "law": "Loi n° 47-1775 du 10 septembre 1947 portant statut de la coopération (et Code de commerce)",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-13",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=fr",
       "path": "FR",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -449,18 +387,15 @@
       "name_en": "England and Wales",
       "country": "GB",
       "law": "Co-operative and Community Benefit Societies Act 2014",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-15",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=gb-ews",
       "path": "GB/EWS",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -470,18 +405,15 @@
       "name_en": "Alba / Scotland",
       "country": "GB",
       "law": "UK societies framework as applied in Scotland — verify",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-15",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=gb-sct",
       "path": "GB/SCT",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -491,18 +423,15 @@
       "name_en": "Indonesia",
       "country": "ID",
       "law": "Undang-Undang Perkoperasian (Cooperative Law — verify current number)",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-13",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=id",
       "path": "ID",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -512,18 +441,15 @@
       "name_en": "महाराष्ट्र / Maharashtra",
       "country": "IN",
       "law": "Maharashtra Co-operative Societies Act, 1960",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": null,
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=in-mh",
       "path": "IN/MH",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -533,18 +459,15 @@
       "name_en": "भारत — multi-State",
       "country": "IN",
       "law": "Multi-State Cooperative Societies Act, 2002",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-13",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=in-multi",
       "path": "IN/MULTI",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -554,18 +477,15 @@
       "name_en": "Italia",
       "country": "IT",
       "law": "Codice civile (titolo VI società cooperative) e leggi speciali",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": null,
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=it",
       "path": "IT",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -575,18 +495,15 @@
       "name_en": "日本",
       "country": "JP",
       "law": "Sectoral co-op acts (e.g. Agricultural Co-operatives Act, Consumer Co-operative Act) — map by type",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-13",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=jp",
       "path": "JP",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -596,18 +513,15 @@
       "name_en": "Kenya",
       "country": "KE",
       "law": "Co-operative Societies Act",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": null,
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=ke",
       "path": "KE",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -617,18 +531,15 @@
       "name_en": "대한민국",
       "country": "KR",
       "law": "Framework Act on Cooperatives / related sectoral acts",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-13",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=kr",
       "path": "KR",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -638,9 +549,9 @@
       "name_en": "Manitoba",
       "country": "CA",
       "law": "The Cooperatives Act",
-      "grade": "S2",
+      "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-15",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=mb",
       "path": "CA/MB",
       "usable_in_studio": true,
@@ -656,18 +567,15 @@
       "name_en": "México",
       "country": "MX",
       "law": "Ley General de Sociedades Cooperativas",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-13",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=mx",
       "path": "MX",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -677,18 +585,15 @@
       "name_en": "New Zealand",
       "country": "NZ",
       "law": "Co-operative Companies Act 1996",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": null,
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=nz",
       "path": "NZ",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -698,9 +603,9 @@
       "name_en": "Ontario",
       "country": "CA",
       "law": "Co-operative Corporations Act",
-      "grade": "S2",
+      "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-15",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=on",
       "path": "CA/ON",
       "usable_in_studio": true,
@@ -716,18 +621,15 @@
       "name_en": "Philippines",
       "country": "PH",
       "law": "Philippine Cooperative Code of 2008",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": null,
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=ph",
       "path": "PH",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -737,18 +639,15 @@
       "name_en": "Portugal",
       "country": "PT",
       "law": "Código Cooperativo — Lei n.º 119/2015, de 31 de agosto",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": null,
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=pt",
       "path": "PT",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -758,9 +657,9 @@
       "name_en": "Québec",
       "country": "CA",
       "law": "Loi sur les coopératives",
-      "grade": "S2",
+      "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-15",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=qc",
       "path": "CA/QC",
       "usable_in_studio": true,
@@ -776,18 +675,15 @@
       "name_en": "Россия",
       "country": "RU",
       "law": "Federal laws on production / consumer cooperatives (verify current titles)",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": null,
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=ru",
       "path": "RU",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -797,18 +693,15 @@
       "name_en": "السعودية",
       "country": "SA",
       "law": "Cooperative Societies Law / related regulations (verify official title)",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-13",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=sa",
       "path": "SA",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -818,18 +711,15 @@
       "name_en": "Singapore",
       "country": "SG",
       "law": "Co-operative Societies Act 1979",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": null,
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=sg",
       "path": "SG",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -839,18 +729,15 @@
       "name_en": "Saskatchewan",
       "country": "CA",
       "law": "The Co-operatives Act, 1996 (Saskatchewan)",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-15",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=sk",
       "path": "CA/SK",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -860,18 +747,15 @@
       "name_en": "Türkiye",
       "country": "TR",
       "law": "Kooperatifler Kanunu (Cooperatives Law — verify number)",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-13",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=tr",
       "path": "TR",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -881,18 +765,15 @@
       "name_en": "California",
       "country": "US",
       "law": "California Corporations Code — Cooperative Corporations",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": null,
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=us-ca",
       "path": "US/CA",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -902,18 +783,15 @@
       "name_en": "United States (federal)",
       "country": "US",
       "law": "Sectoral federal (e.g. farm credit, credit unions) — not general business co-ops",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-13",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=us-fed",
       "path": "US/FED",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -923,18 +801,15 @@
       "name_en": "New York",
       "country": "US",
       "law": "New York Cooperative Corporations Law",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-13",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=us-ny",
       "path": "US/NY",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -944,78 +819,19 @@
       "name_en": "South Africa",
       "country": "ZA",
       "law": "Co-operatives Act 14 of 2005 (as amended)",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-13",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=za",
       "path": "ZA",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     }
   ],
   "live": [
-    {
-      "id": "mb",
-      "key": "mb",
-      "name": "Manitoba",
-      "name_en": "Manitoba",
-      "country": "CA",
-      "law": "The Cooperatives Act",
-      "grade": "S2",
-      "status": "active",
-      "last_verified": "2026-07-15",
-      "generatorUrl": "web/generate.html?jur=mb",
-      "path": "CA/MB",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "on",
-      "key": "on",
-      "name": "Ontario",
-      "name_en": "Ontario",
-      "country": "CA",
-      "law": "Co-operative Corporations Act",
-      "grade": "S2",
-      "status": "active",
-      "last_verified": "2026-07-15",
-      "generatorUrl": "web/generate.html?jur=on",
-      "path": "CA/ON",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "qc",
-      "key": "qc",
-      "name": "Québec",
-      "name_en": "Québec",
-      "country": "CA",
-      "law": "Loi sur les coopératives",
-      "grade": "S2",
-      "status": "active",
-      "last_verified": "2026-07-15",
-      "generatorUrl": "web/generate.html?jur=qc",
-      "path": "CA/QC",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    }
-  ],
-  "draft": [
     {
       "id": "ab",
       "key": "ab",
@@ -1023,18 +839,15 @@
       "name_en": "Alberta",
       "country": "CA",
       "law": "Cooperatives Act (Alberta)",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-15",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=ab",
       "path": "CA/AB",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -1044,18 +857,15 @@
       "name_en": "Argentina",
       "country": "AR",
       "law": "Ley de Cooperativas (Ley 20.337 y modificatorias)",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-15",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=ar",
       "path": "AR",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -1065,18 +875,15 @@
       "name_en": "Union africaine (coordination)",
       "country": "AU",
       "law": "No single AU co-op statute — member states keep national laws (e.g. ZA already listed)",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-15",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=au",
       "path": "AU",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -1086,18 +893,15 @@
       "name_en": "Australian Capital Territory",
       "country": "AU",
       "law": "Co-operatives National Law (ACT) Act 2017",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-15",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=au-act",
       "path": "AU/ACT",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -1107,18 +911,15 @@
       "name_en": "New South Wales",
       "country": "AU",
       "law": "Co-operatives National Law (NSW) / Co-operatives Act (as applied)",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-13",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=au-nsw",
       "path": "AU/NSW",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -1128,18 +929,15 @@
       "name_en": "Northern Territory",
       "country": "AU",
       "law": "Co-operatives (National Uniform Legislation) Act 2015 (NT)",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-15",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=au-nt",
       "path": "AU/NT",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -1149,18 +947,15 @@
       "name_en": "Queensland",
       "country": "AU",
       "law": "Co-operatives National Law Act 2020 (Qld) / CNL application",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-15",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=au-qld",
       "path": "AU/QLD",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -1170,18 +965,15 @@
       "name_en": "South Australia",
       "country": "AU",
       "law": "Co-operatives National Law (South Australia) Act 2013",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-15",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=au-sa",
       "path": "AU/SA",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -1191,18 +983,15 @@
       "name_en": "Tasmania",
       "country": "AU",
       "law": "Co-operatives National Law (Tasmania) Act 2015",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-15",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=au-tas",
       "path": "AU/TAS",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -1212,18 +1001,15 @@
       "name_en": "Victoria",
       "country": "AU",
       "law": "Co-operatives National Law Application Act 2013 (Vic)",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-15",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=au-vic",
       "path": "AU/VIC",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -1233,18 +1019,15 @@
       "name_en": "Western Australia",
       "country": "AU",
       "law": "Co-operatives Act 2009 (WA) / CNL transition — verify",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-15",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=au-wa",
       "path": "AU/WA",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -1254,17 +1037,15 @@
       "name_en": "British Columbia",
       "country": "CA",
       "law": "Cooperative Association Act",
-      "grade": "S2",
+      "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-15",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=bc",
       "path": "CA/BC",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -1274,18 +1055,15 @@
       "name_en": "Brasil",
       "country": "BR",
       "law": "Lei nº 5.764/1971 (Política Nacional de Cooperativismo) e alterações",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-15",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=br",
       "path": "BR",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -1295,18 +1073,15 @@
       "name_en": "Switzerland",
       "country": "CH",
       "law": "Code des obligations — société coopérative, art. 828 ss",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": null,
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=ch",
       "path": "CH",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -1316,18 +1091,15 @@
       "name_en": "中国",
       "country": "CN",
       "law": "Law of the People's Republic of China on Farmers' Professional Cooperatives (and related co-op forms)",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-13",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=cn",
       "path": "CN",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -1337,18 +1109,15 @@
       "name_en": "Deutschland",
       "country": "DE",
       "law": "Genossenschaftsgesetz (GenG)",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-15",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=de",
       "path": "DE",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -1358,18 +1127,15 @@
       "name_en": "España (ámbito estatal)",
       "country": "ES",
       "law": "Ley 27/1999, de 16 de julio, de Cooperativas",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": null,
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=es",
       "path": "ES",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -1379,18 +1145,15 @@
       "name_en": "SCE — Société coopérative européenne",
       "country": "EU",
       "law": "Council Regulation (EC) No 1435/2003 on the Statute for a European Cooperative Society (SCE)",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-15",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=eu-sce",
       "path": "EU/SCE",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -1400,18 +1163,15 @@
       "name_en": "Canada (fédéral)",
       "country": "CA",
       "law": "Canada Cooperatives Act (S.C. 1998, c. 1)",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-15",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=fed",
       "path": "CA/FED",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -1421,18 +1181,15 @@
       "name_en": "Suomi",
       "country": "FI",
       "law": "Osuuskuntalaki 421/2013",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": null,
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=fi",
       "path": "FI",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -1442,18 +1199,15 @@
       "name_en": "France (national)",
       "country": "FR",
       "law": "Loi n° 47-1775 du 10 septembre 1947 portant statut de la coopération (et Code de commerce)",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-13",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=fr",
       "path": "FR",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -1463,18 +1217,15 @@
       "name_en": "England and Wales",
       "country": "GB",
       "law": "Co-operative and Community Benefit Societies Act 2014",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-15",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=gb-ews",
       "path": "GB/EWS",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -1484,18 +1235,15 @@
       "name_en": "Alba / Scotland",
       "country": "GB",
       "law": "UK societies framework as applied in Scotland — verify",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-15",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=gb-sct",
       "path": "GB/SCT",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -1505,18 +1253,15 @@
       "name_en": "Indonesia",
       "country": "ID",
       "law": "Undang-Undang Perkoperasian (Cooperative Law — verify current number)",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-13",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=id",
       "path": "ID",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -1526,18 +1271,15 @@
       "name_en": "महाराष्ट्र / Maharashtra",
       "country": "IN",
       "law": "Maharashtra Co-operative Societies Act, 1960",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": null,
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=in-mh",
       "path": "IN/MH",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -1547,18 +1289,15 @@
       "name_en": "भारत — multi-State",
       "country": "IN",
       "law": "Multi-State Cooperative Societies Act, 2002",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-13",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=in-multi",
       "path": "IN/MULTI",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -1568,18 +1307,15 @@
       "name_en": "Italia",
       "country": "IT",
       "law": "Codice civile (titolo VI società cooperative) e leggi speciali",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": null,
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=it",
       "path": "IT",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -1589,18 +1325,15 @@
       "name_en": "日本",
       "country": "JP",
       "law": "Sectoral co-op acts (e.g. Agricultural Co-operatives Act, Consumer Co-operative Act) — map by type",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-13",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=jp",
       "path": "JP",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -1610,18 +1343,15 @@
       "name_en": "Kenya",
       "country": "KE",
       "law": "Co-operative Societies Act",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": null,
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=ke",
       "path": "KE",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -1631,18 +1361,33 @@
       "name_en": "대한민국",
       "country": "KR",
       "law": "Framework Act on Cooperatives / related sectoral acts",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-13",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=kr",
       "path": "KR",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "mb",
+      "key": "mb",
+      "name": "Manitoba",
+      "name_en": "Manitoba",
+      "country": "CA",
+      "law": "The Cooperatives Act",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
+      "generatorUrl": "web/generate.html?jur=mb",
+      "path": "CA/MB",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -1652,18 +1397,15 @@
       "name_en": "México",
       "country": "MX",
       "law": "Ley General de Sociedades Cooperativas",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-13",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=mx",
       "path": "MX",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -1673,18 +1415,33 @@
       "name_en": "New Zealand",
       "country": "NZ",
       "law": "Co-operative Companies Act 1996",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": null,
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=nz",
       "path": "NZ",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "on",
+      "key": "on",
+      "name": "Ontario",
+      "name_en": "Ontario",
+      "country": "CA",
+      "law": "Co-operative Corporations Act",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
+      "generatorUrl": "web/generate.html?jur=on",
+      "path": "CA/ON",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -1694,18 +1451,15 @@
       "name_en": "Philippines",
       "country": "PH",
       "law": "Philippine Cooperative Code of 2008",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": null,
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=ph",
       "path": "PH",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -1715,18 +1469,33 @@
       "name_en": "Portugal",
       "country": "PT",
       "law": "Código Cooperativo — Lei n.º 119/2015, de 31 de agosto",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": null,
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=pt",
       "path": "PT",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "qc",
+      "key": "qc",
+      "name": "Québec",
+      "name_en": "Québec",
+      "country": "CA",
+      "law": "Loi sur les coopératives",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
+      "generatorUrl": "web/generate.html?jur=qc",
+      "path": "CA/QC",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -1736,18 +1505,15 @@
       "name_en": "Россия",
       "country": "RU",
       "law": "Federal laws on production / consumer cooperatives (verify current titles)",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": null,
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=ru",
       "path": "RU",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -1757,18 +1523,15 @@
       "name_en": "السعودية",
       "country": "SA",
       "law": "Cooperative Societies Law / related regulations (verify official title)",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-13",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=sa",
       "path": "SA",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -1778,18 +1541,15 @@
       "name_en": "Singapore",
       "country": "SG",
       "law": "Co-operative Societies Act 1979",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": null,
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=sg",
       "path": "SG",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -1799,18 +1559,15 @@
       "name_en": "Saskatchewan",
       "country": "CA",
       "law": "The Co-operatives Act, 1996 (Saskatchewan)",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-15",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=sk",
       "path": "CA/SK",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -1820,18 +1577,15 @@
       "name_en": "Türkiye",
       "country": "TR",
       "law": "Kooperatifler Kanunu (Cooperatives Law — verify number)",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-13",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=tr",
       "path": "TR",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -1841,18 +1595,15 @@
       "name_en": "California",
       "country": "US",
       "law": "California Corporations Code — Cooperative Corporations",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": null,
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=us-ca",
       "path": "US/CA",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -1862,18 +1613,15 @@
       "name_en": "United States (federal)",
       "country": "US",
       "law": "Sectoral federal (e.g. farm credit, credit unions) — not general business co-ops",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-13",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=us-fed",
       "path": "US/FED",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -1883,18 +1631,15 @@
       "name_en": "New York",
       "country": "US",
       "law": "New York Cooperative Corporations Law",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-13",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=us-ny",
       "path": "US/NY",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     },
     {
@@ -1904,27 +1649,23 @@
       "name_en": "South Africa",
       "country": "ZA",
       "law": "Co-operatives Act 14 of 2005 (as amended)",
-      "grade": "S0",
-      "status": "scaffold",
-      "last_verified": "2026-07-13",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=za",
       "path": "ZA",
-      "usable_in_studio": false,
+      "usable_in_studio": true,
       "runtime_readiness": {
-        "status": "incomplete",
-        "missing": [
-          "formOptions",
-          "formOptions.language_options"
-        ]
+        "status": "ready",
+        "missing": []
       }
     }
   ],
+  "draft": [],
   "counts": {
     "total": 46,
-    "S0": 42,
-    "S1": 0,
-    "S2": 4,
-    "S3": 0,
-    "SX": 0
+    "peer": 46,
+    "SX": 0,
+    "ready": 46
   }
 }
