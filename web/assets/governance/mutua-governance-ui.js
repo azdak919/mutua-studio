@@ -152,14 +152,35 @@
       openQuestions: [],
     };
 
-    if (document.getElementById('membres-travailleurs')?.checked) {
+    // Prefer type-driven defaults when checkboxes are hidden/locked (worker-only QC, etc.)
+    var typeSel = document.getElementById('coop-type');
+    var typeId = typeSel && typeSel.value;
+    var typeIr = '';
+    if (typeSel && typeSel.selectedOptions && typeSel.selectedOptions[0]) {
+      typeIr = typeSel.selectedOptions[0].dataset.ir || '';
+    }
+    var workerOnly = typeIr === 'worker' || typeIr === 'worker_shareholder' ||
+      typeId === 'travail' || typeId === 'travailleurs_actionnaire';
+    var userOnly = typeIr === 'consumer' || typeIr === 'producer' ||
+      typeId === 'consommateurs' || typeId === 'producteurs';
+
+    if (workerOnly) {
       model.memberClasses.push({ id: 'workers', canonical_id: 'worker', legal_label: 'Membres travailleurs', voting: true, countsInQuorum: true, normative_level: 'articles', source: 'local_law' });
-    }
-    if (document.getElementById('membres-utilisateurs')?.checked) {
+    } else if (userOnly) {
       model.memberClasses.push({ id: 'users', canonical_id: 'user', legal_label: 'Membres utilisateurs', voting: true, countsInQuorum: true, normative_level: 'articles', source: 'local_law' });
-    }
-    if (document.getElementById('membres-soutien')?.checked) {
-      model.memberClasses.push({ id: 'support', canonical_id: 'support', legal_label: 'Membres de soutien', voting: false, countsInQuorum: false, normative_level: 'articles', source: 'organization_choice' });
+      if (document.getElementById('membres-soutien')?.checked) {
+        model.memberClasses.push({ id: 'support', canonical_id: 'support', legal_label: 'Membres de soutien', voting: false, countsInQuorum: false, normative_level: 'articles', source: 'organization_choice' });
+      }
+    } else {
+      if (document.getElementById('membres-travailleurs')?.checked) {
+        model.memberClasses.push({ id: 'workers', canonical_id: 'worker', legal_label: 'Membres travailleurs', voting: true, countsInQuorum: true, normative_level: 'articles', source: 'local_law' });
+      }
+      if (document.getElementById('membres-utilisateurs')?.checked) {
+        model.memberClasses.push({ id: 'users', canonical_id: 'user', legal_label: 'Membres utilisateurs', voting: true, countsInQuorum: true, normative_level: 'articles', source: 'local_law' });
+      }
+      if (document.getElementById('membres-soutien')?.checked) {
+        model.memberClasses.push({ id: 'support', canonical_id: 'support', legal_label: 'Membres de soutien', voting: false, countsInQuorum: false, normative_level: 'articles', source: 'organization_choice' });
+      }
     }
     if (!model.memberClasses.length) {
       model.memberClasses.push({ id: 'workers', canonical_id: 'worker', legal_label: 'Membres travailleurs', voting: true, countsInQuorum: true, normative_level: 'articles', source: 'local_law' });
@@ -183,8 +204,9 @@
     host.innerHTML = '';
     var sum = report.summary || {};
     host.appendChild(el('div', { className: 'coherence-box' }, [
-      el('p', { text: 'Rapport de résilience — signaux de conception.' }),
-      el('p', { text: 'COVERED ' + (sum.covered || 0) + ' · PARTIAL ' + (sum.partial || 0) + ' · NOT_COVERED ' + (sum.notCovered || 0) + ' · CONTRADICTORY ' + (sum.contradictory || 0) }),
+      el('p', { text: 'Contrôle de résilience — signaux de conception (pas un avis juridique).' }),
+      el('p', { text: 'Couverts : ' + (sum.covered || 0) + ' · Partiels : ' + (sum.partial || 0) +
+        ' · Non couverts : ' + (sum.notCovered || 0) + ' · Contradictions : ' + (sum.contradictory || 0) }),
     ]));
 
     var ul = el('ul', { className: 'gov-scenario-list' });

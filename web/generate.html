@@ -195,8 +195,9 @@
           <span class="chip chip--law">Obligation légale</span>
           <span class="chip chip--user">Préférence utilisateur</span>
         </div>
-        <p class="journey-intro">Qui appartient, et sur quelles bases. Les cases s’adaptent au type choisi.</p>
-        <div class="stack-3">
+        <p class="journey-intro">Qui appartient, et sur quelles bases. Les catégories s’adaptent au type choisi.</p>
+        <p class="field-hint" id="membres-hint">Choisissez d’abord le type de coopérative.</p>
+        <div class="stack-3" id="membres-cards">
           <label class="checkbox-card">
             <input type="checkbox" id="membres-utilisateurs" class="mt-1">
             <div class="flex-1"><span class="fw-600">Membres utilisateurs</span>
@@ -213,7 +214,6 @@
             <p class="text-sm text-muted" style="margin:2px 0 0">Ils appuient le projet (souvent sans ristourne).</p></div>
           </label>
         </div>
-        
       </div>
 
       
@@ -286,10 +286,10 @@
           <span class="chip chip--mutua">Choix Mutua</span>
           <span class="chip chip--pro">À valider professionnellement</span>
         </div>
-        <p class="journey-intro">Vacances, succession, urgences, dissolution — ce qui fait tenir l’organisation dans le temps.</p>
+        <p class="journey-intro">Quelques choix essentiels. Les garde-fous Mutua (urgence, discipline, dissolution) sont appliqués par défaut — vous pouvez les ajuster si besoin.</p>
         <div class="form-grid form-grid--2">
           <div>
-            <label class="field-label" for="mandat-annees">Durée du mandat (ans)</label>
+            <label class="field-label" for="mandat-annees">Durée du mandat des administrateurs (ans)</label>
             <select id="mandat-annees" class="form-input select">
               <option value="1">1</option>
               <option value="2">2</option>
@@ -300,29 +300,33 @@
         <label class="checkbox-card mt-3">
           <input type="checkbox" id="gov-staggered" class="mt-1" checked>
           <div class="flex-1"><span class="fw-600">Élections alternées (recommandé)</span>
-          <p class="text-sm text-muted" style="margin:2px 0 0">Compromis : continuité du conseil vs renouvellement démocratique vs concentration du pouvoir.</p></div>
+          <p class="text-sm text-muted" style="margin:2px 0 0">Continuité du conseil et renouvellement démocratique.</p></div>
         </label>
-        <label class="checkbox-card mt-2">
-          <input type="checkbox" id="gov-emergency" class="mt-1" checked>
-          <div class="flex-1"><span class="fw-600">Pouvoir d’urgence limité</span></div>
-        </label>
-        <label class="checkbox-card mt-2">
-          <input type="checkbox" id="gov-emergency-ratify" class="mt-1" checked>
-          <div class="flex-1"><span class="fw-600">Ratification obligatoire des mesures urgentes</span></div>
-        </label>
-        <label class="checkbox-card mt-2">
-          <input type="checkbox" id="gov-discipline-full" class="mt-1" checked>
-          <div class="flex-1"><span class="fw-600">Procédure disciplinaire complète (avis, réponse, appel)</span>
-          <p class="text-sm text-muted" style="margin:2px 0 0">Modèle procédural adaptable — ne remplace pas le droit local.</p></div>
-        </label>
-        <label class="checkbox-card mt-2">
-          <input type="checkbox" id="gov-dissolution-assets" class="mt-1" checked>
-          <div class="flex-1"><span class="fw-600">Destination des actifs en cas de dissolution</span></div>
-        </label>
-        <label class="checkbox-card mt-2">
-          <input type="checkbox" id="gov-founder-plan" class="mt-1">
-          <div class="flex-1"><span class="fw-600">Plan de départ du fondateur (accès, banque, archives)</span></div>
-        </label>
+        <details class="mt-4">
+          <summary class="text-sm text-muted" style="cursor:pointer">Options avancées (optionnel)</summary>
+          <div class="stack-2 mt-2">
+            <label class="checkbox-card">
+              <input type="checkbox" id="gov-emergency" class="mt-1" checked>
+              <div class="flex-1"><span class="fw-600">Pouvoir d’urgence limité</span></div>
+            </label>
+            <label class="checkbox-card">
+              <input type="checkbox" id="gov-emergency-ratify" class="mt-1" checked>
+              <div class="flex-1"><span class="fw-600">Ratification des mesures urgentes</span></div>
+            </label>
+            <label class="checkbox-card">
+              <input type="checkbox" id="gov-discipline-full" class="mt-1" checked>
+              <div class="flex-1"><span class="fw-600">Procédure disciplinaire complète</span></div>
+            </label>
+            <label class="checkbox-card">
+              <input type="checkbox" id="gov-dissolution-assets" class="mt-1" checked>
+              <div class="flex-1"><span class="fw-600">Destination des actifs à la dissolution</span></div>
+            </label>
+            <label class="checkbox-card">
+              <input type="checkbox" id="gov-founder-plan" class="mt-1">
+              <div class="flex-1"><span class="fw-600">Plan de départ du fondateur</span></div>
+            </label>
+          </div>
+        </details>
       </div>
 
       <!-- 9. Politiques optionnelles -->
@@ -330,23 +334,15 @@
         <div class="section-head"><h3>Politiques optionnelles</h3></div>
         <div class="chip-row">
           <span class="chip chip--user">Préférence utilisateur</span>
-          <span class="chip chip--mutua">Choix Mutua</span>
         </div>
-        <p class="journey-intro">Engagements volontaires en modules — ils ne capturent pas la mission et ne vont pas dans le Core.</p>
-        <p class="gov-layer-hint">Couche recommandée : <strong>politique</strong> (pas charte). Ex. remboursement de dépenses → politique financière ; outils de communication → procédure.</p>
+        <p class="journey-intro">Une seule question volontaire. Le guide de fonctionnement est inclus par défaut.</p>
         <label class="checkbox-card mt-3">
           <input type="checkbox" id="gov-policy-env" class="mt-1">
-          <div class="flex-1"><span class="fw-600">Module environnement (volontaire)</span>
+          <div class="flex-1"><span class="fw-600">Ajouter un module environnement (volontaire)</span>
           <p class="text-sm text-muted" style="margin:2px 0 0">Préférences d’achat — niveau politique, révisable.</p></div>
         </label>
-        <label class="checkbox-card mt-2">
-          <input type="checkbox" id="accept-guide" checked class="mt-1">
-          <div class="flex-1"><span class="fw-600">Inclure le guide de fonctionnement</span></div>
-        </label>
-        <label class="checkbox-card mt-2">
-          <input type="checkbox" id="analytics-optin" checked class="mt-1">
-          <div class="flex-1"><span class="fw-600">Mémoriser mon type de projet anonymement sur cet appareil</span></div>
-        </label>
+        <input type="checkbox" id="accept-guide" checked hidden aria-hidden="true">
+        <input type="checkbox" id="analytics-optin" hidden aria-hidden="true">
       </div>
 
       <!-- 10. Test de résilience -->
@@ -356,8 +352,8 @@
           <span class="chip chip--mutua">Choix Mutua</span>
           <span class="chip chip--pro">À valider professionnellement</span>
         </div>
-        <p class="journey-intro">Governance Resilience Review — 20 scénarios structurels (démission, quorum, urgence, capture de mission…).</p>
-        <button type="button" class="btn btn--secondary" id="gov-run-resilience">Lancer l’analyse</button>
+        <p class="journey-intro">Analyse automatique des situations de crise (démission, quorum, urgence…). Relancez si vous changez des choix plus haut.</p>
+        <button type="button" class="btn btn--secondary" id="gov-run-resilience">Relancer l’analyse</button>
         <div id="gov-resilience-panel" class="mt-4" aria-live="polite"></div>
       </div>
 
@@ -450,15 +446,23 @@ window.addEventListener('DOMContentLoaded', function () {
     });
     if (window.MutuaGovernanceUI) MutuaGovernanceUI.renderRoleMapping(document.getElementById('gov-role-mapping'));
   }
+  function runResilienceNow() {
+    if (!window.MutuaGovernanceUI || !window.MutuaGovernance) return;
+    var model = MutuaGovernanceUI.collectGovernanceFromForm();
+    var report = MutuaGovernanceUI.renderResiliencePanel(document.getElementById('gov-resilience-panel'), model);
+    window.__mutuaGovReport = report;
+    window.__mutuaGovModel = model;
+    return report;
+  }
   var runBtn = document.getElementById('gov-run-resilience');
-  if (runBtn) {
-    runBtn.addEventListener('click', function () {
-      if (!window.MutuaGovernanceUI || !window.MutuaGovernance) return;
-      var model = MutuaGovernanceUI.collectGovernanceFromForm();
-      var report = MutuaGovernanceUI.renderResiliencePanel(document.getElementById('gov-resilience-panel'), model);
-      window.__mutuaGovReport = report;
-      window.__mutuaGovModel = model;
+  if (runBtn) runBtn.addEventListener('click', runResilienceNow);
+  // Auto-run when the resilience step becomes active (less checkbox / button fatigue)
+  var resStep = document.getElementById('s10');
+  if (resStep && typeof MutationObserver !== 'undefined') {
+    var mo = new MutationObserver(function () {
+      if (!resStep.hidden && resStep.classList.contains('is-active-step')) runResilienceNow();
     });
+    mo.observe(resStep, { attributes: true, attributeFilter: ['class', 'hidden', 'style'] });
   }
   var pdb = document.getElementById('preview-download-btn');
   if (pdb) {

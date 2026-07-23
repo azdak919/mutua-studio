@@ -631,9 +631,9 @@
           ? `Région de ${regionLabel} (siège : ${ville})`
           : `${regionLabel} region (registered office: ${ville})`)
         : (lang === 'fr' ? `Région de ${ville}` : `Area of ${ville}`),
-      membresUtilisateurs: !!document.getElementById('membres-utilisateurs')?.checked,
-      membresTravailleurs: !!document.getElementById('membres-travailleurs')?.checked,
-      membresSoutien: !!document.getElementById('membres-soutien')?.checked,
+      membresUtilisateurs: false,
+      membresTravailleurs: false,
+      membresSoutien: false,
       partsSociales: val('parts-sociales', '1'),
       valeurPart: val('valeur-part', '10'),
       essaiMois: val('essai-mois', ''),
@@ -648,6 +648,28 @@
       taillePrevue: val('taille-prevue', 'micro'),
       analyticsOptIn: !!document.getElementById('analytics-optin')?.checked,
     };
+    // Member classes from type (worker co-ops = workers only; never invent multi)
+    {
+      const typeDef = (meta.types || []).find(function (x) { return x.id === data.coopType; });
+      const ir = (typeDef && typeDef.ir) || data.coopType;
+      const workerOnly = ir === 'worker' || ir === 'worker_shareholder' ||
+        data.coopType === 'travail' || data.coopType === 'travailleurs_actionnaire';
+      const userOnly = ir === 'consumer' || ir === 'producer' ||
+        data.coopType === 'consommateurs' || data.coopType === 'producteurs';
+      if (workerOnly) {
+        data.membresTravailleurs = true;
+        data.membresUtilisateurs = false;
+        data.membresSoutien = false;
+      } else if (userOnly) {
+        data.membresUtilisateurs = true;
+        data.membresTravailleurs = false;
+        data.membresSoutien = !!document.getElementById('membres-soutien')?.checked;
+      } else {
+        data.membresUtilisateurs = !!document.getElementById('membres-utilisateurs')?.checked;
+        data.membresTravailleurs = !!document.getElementById('membres-travailleurs')?.checked;
+        data.membresSoutien = !!document.getElementById('membres-soutien')?.checked;
+      }
+    }
     data.mission = buildMission(data, lang);
     data.sizeLabelResolved = sizeLabel(data.taillePrevue, lang);
     // Pack provenance for exports (OUTPUTS.md)
@@ -1355,46 +1377,102 @@
     } catch (_) { /* ignore */ }
   }
 
+  /**
+   * Apply member classes from coop type.
+   * Worker co-ops (QC travail / travailleurs actionnaire): workers only —
+   * no user/support categories to tick (other classes would invent a multi-stakeholder form).
+   * Solidarity: free multi with at least two classes enforced at collect time.
+   */
   function syncMembersToType() {
     const t = val('coop-type', '');
     const u = document.getElementById('membres-utilisateurs');
     const w = document.getElementById('membres-travailleurs');
     const s = document.getElementById('membres-soutien');
     if (!u || !w || !s) return;
-    if (!t) return;
+
+    const wrapU = u.closest('label') || u.parentElement;
+    const wrapW = w.closest('label') || w.parentElement;
+    const wrapS = s.closest('label') || s.parentElement;
+
+    function setCard(el, wrap, checked, locked, visible) {
+      el.checked = !!checked;
+      el.disabled = !!locked;
+      el.setAttribute('aria-readonly', locked ? 'true' : 'false');
+      if (wrap) {
+        wrap.hidden = !visible;
+        wrap.style.display = visible ? '' : 'none';
+        wrap.classList.toggle('checkbox-card--locked', !!locked && !!visible);
+      }
+    }
+
+    if (!t) {
+      setCard(u, wrapU, false, false, true);
+      setCard(w, wrapW, true, false, true);
+      setCard(s, wrapS, false, false, true);
+      return;
+    }
 
     const jurKey = resolveJurKey('');
     const meta = getJurMeta(jurKey);
     const typeDef = (meta.types || []).find(function (x) { return x.id === t; }) || null;
     const dm = (typeDef && typeDef.defaultMembers) || null;
+    const ir = (typeDef && typeDef.ir) || t;
 
+    let wantU = false;
+    let wantW = true;
+    let wantS = false;
     if (dm) {
-      u.checked = !!dm.user;
-      w.checked = !!dm.worker;
-      s.checked = !!dm.support;
+      wantU = !!dm.user;
+      wantW = !!dm.worker;
+      wantS = !!dm.support;
+    } else if (ir === 'worker' || ir === 'worker_shareholder' || t === 'travail' || t === 'travailleurs' || t === 'travailleurs_actionnaire' || t === 'scop') {
+      wantU = false; wantW = true; wantS = false;
+    } else if (ir === 'consumer' || ir === 'producer' || t === 'consommateurs' || t === 'producteurs') {
+      wantU = true; wantW = false; wantS = false;
+    } else if (ir === 'multi_stakeholder' || t === 'solidarite' || t === 'scic') {
+      wantU = true; wantW = true; wantS = false;
     } else {
-      // IR-neutral defaults by id/ir — no QC-only labels
-      const ir = (typeDef && typeDef.ir) || t;
-      if (ir === 'worker' || t === 'travailleurs' || t === 'scop' || t === 'trabalho' || t === 'trabajo' || t === 'produktiv') {
-        u.checked = false; w.checked = true; s.checked = false;
-      } else if (ir === 'consumer' || t === 'consommateurs' || t === 'consumo' || t === 'consommation' || t === 'konsum') {
-        u.checked = true; w.checked = false; s.checked = false;
-      } else if (ir === 'multi_stakeholder' || t === 'solidarite' || t === 'scic') {
-        u.checked = true; w.checked = true; s.checked = false;
-      } else {
-        u.checked = true; w.checked = false; s.checked = false;
-      }
+      wantU = true; wantW = false; wantS = false;
+    }
+
+    const isWorkerOnly = ir === 'worker' || ir === 'worker_shareholder' || t === 'travail' || t === 'travailleurs_actionnaire';
+    const isUserOnly = ir === 'consumer' || ir === 'producer' || t === 'consommateurs' || t === 'producteurs';
+    const isMulti = ir === 'multi_stakeholder' || t === 'solidarite';
+
+    if (isWorkerOnly) {
+      // No other member categories offered for pure worker forms
+      setCard(w, wrapW, true, true, true);
+      setCard(u, wrapU, false, true, false);
+      setCard(s, wrapS, false, true, false);
+    } else if (isUserOnly) {
+      setCard(u, wrapU, true, true, true);
+      setCard(w, wrapW, false, true, false);
+      setCard(s, wrapS, false, false, true); // support optional, unlocked
+      s.checked = wantS;
+      s.disabled = false;
+    } else if (isMulti) {
+      setCard(u, wrapU, wantU, false, true);
+      setCard(w, wrapW, wantW, false, true);
+      setCard(s, wrapS, wantS, false, true);
+    } else {
+      setCard(u, wrapU, wantU, false, true);
+      setCard(w, wrapW, wantW, false, true);
+      setCard(s, wrapS, wantS, false, true);
     }
 
     const hint = document.getElementById('membres-hint');
-    if (!hint) return;
-    // Always use pack-local hint — never inject « loi du Québec » outside QC
-    if (typeDef && typeDef.hint) {
-      hint.textContent = typeDef.hint;
-    } else if (meta.langDefault === 'fr') {
-      hint.textContent = 'Cochez les catégories de membres prévues par votre type et la loi locale.';
-    } else {
-      hint.textContent = 'Select member classes that match your type and local law.';
+    if (hint) {
+      if (isWorkerOnly) {
+        hint.textContent = (meta.langDefault === 'fr' || resolveUiLang(meta) === 'fr')
+          ? 'Coopérative de travail : les membres sont des travailleurs. Aucune autre catégorie n’est proposée ici.'
+          : 'Worker co-operative: members are workers. No other member class is offered here.';
+      } else if (typeDef && typeDef.hint) {
+        hint.textContent = typeDef.hint;
+      } else if (resolveUiLang(meta) === 'fr') {
+        hint.textContent = 'Catégories de membres prévues par votre type et la loi locale.';
+      } else {
+        hint.textContent = 'Member classes that match your type and local law.';
+      }
     }
   }
 
