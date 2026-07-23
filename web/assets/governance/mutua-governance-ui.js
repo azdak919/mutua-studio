@@ -183,7 +183,7 @@
     host.innerHTML = '';
     var sum = report.summary || {};
     host.appendChild(el('div', { className: 'coherence-box' }, [
-      el('p', { text: 'Rapport de résilience — signaux de conception, pas un avis juridique.' }),
+      el('p', { text: 'Rapport de résilience — signaux de conception.' }),
       el('p', { text: 'COVERED ' + (sum.covered || 0) + ' · PARTIAL ' + (sum.partial || 0) + ' · NOT_COVERED ' + (sum.notCovered || 0) + ' · CONTRADICTORY ' + (sum.contradictory || 0) }),
     ]));
 

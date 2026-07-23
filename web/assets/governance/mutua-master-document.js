@@ -115,8 +115,8 @@
     // ── 2 Important notice ──
     H1('1', fr ? 'Avis important et limites' : 'Important notice and limits');
     CO('professional', fr
-      ? 'Ce dossier n’est pas un avis juridique et ne remplace pas la loi du lieu ni l’accompagnement d’un professionnel compétent.'
-      : 'This dossier is not legal advice and does not replace local law or advice from a competent professional.');
+      ? 'Dossier de travail Mutua — à faire valider avant dépôt officiel, selon la loi du lieu.'
+      : 'Mutua working dossier — have it validated before filing, under the law of the place.');
     P(fr
       ? 'La loi locale prime toujours. Mutua assemble une conception cohérente à partir de vos choix, du pack juridictionnel et des garde-fous Mutua Standard.'
       : 'Local law always prevails. Mutua assembles a coherent design from your choices, the jurisdiction pack, and Mutua Standard safeguards.');
@@ -131,7 +131,6 @@
       ['Leaf ID', packMeta.leafId || model.jurisdictionLeafId || '—'],
       [fr ? 'Version leaf / pack' : 'Leaf / pack version', packMeta.packVersion || packMeta.leafVersion || '—'],
       [fr ? 'Version du Standard' : 'Standard version', packMeta.specVersion || '1.0.0'],
-      ['Grade', packMeta.grade || '—'],
       [fr ? 'Hash du pack' : 'Pack hash', packMeta.contentHash || packMeta.packHash || '—'],
       [fr ? 'Commit source' : 'Source commit', packMeta.sourceCommit || '—'],
       [fr ? 'Dernière vérification pack' : 'Pack last verified', packMeta.lastVerified || '—'],
@@ -235,7 +234,6 @@
       : 'Local law prevails. Wording follows the loaded pack; it does not create law.');
     KV([
       [fr ? 'Leaf' : 'Leaf', packMeta.leafId || '—'],
-      [fr ? 'Grade du pack' : 'Pack grade', packMeta.grade || '—'],
       [fr ? 'Hash' : 'Hash', packMeta.contentHash || packMeta.packHash || '—'],
     ]);
 
@@ -483,8 +481,8 @@
     // ── 20 Resilience report (annex-like but numbered) ──
     H1('18', fr ? 'Rapport de résilience' : 'Resilience report');
     CO('recommendation', fr
-      ? 'Signaux de conception uniquement — pas une certification ni un avis juridique.'
-      : 'Design signals only — not certification or legal advice.');
+      ? 'Signaux de conception pour la discussion d’équipe.'
+      : 'Design signals for team discussion.');
     var report = modules.resilienceReport || {};
     var sum = report.summary || {};
     P((fr ? 'Synthèse : ' : 'Summary: ') +
@@ -540,7 +538,6 @@
       'Mutua Standard (SOUL + schemas gouvernance)',
       (fr ? 'Pack juridictionnel : ' : 'Jurisdiction pack: ') + (packMeta.leafId || '—') + ' @ ' + (packMeta.packVersion || '—'),
       (fr ? 'Hash : ' : 'Hash: ') + (packMeta.contentHash || packMeta.packHash || '—'),
-      (fr ? 'Grade : ' : 'Grade: ') + (packMeta.grade || '—'),
     ]);
 
     // ── 24 Version history ──
@@ -581,7 +578,7 @@
       lines: [
         title,
         (fr ? 'Statut : ' : 'Status: ') + docStatus + ' · v' + docVersion,
-        (fr ? 'Leaf ' : 'Leaf ') + (packMeta.leafId || '—') + ' · ' + (packMeta.grade || '—'),
+        (fr ? 'Leaf ' : 'Leaf ') + (packMeta.leafId || '—'),
         (packMeta.contentHash || packMeta.packHash || '').slice(0, 24) + ((packMeta.contentHash || '').length > 24 ? '…' : ''),
         fr
           ? 'Document maître unique Mutua — modularité interne, sortie unique.'
