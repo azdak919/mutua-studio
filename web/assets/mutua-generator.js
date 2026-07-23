@@ -515,6 +515,24 @@
     return /^[aeiouàâäéèêëïîôùûü]/i.test(act) ? ("d'" + act) : ('de ' + act);
   }
 
+  /**
+   * Purpose clause after "dont le but est …" — avoids broken FR like
+   * "produire et de vendre de construction de voiliers".
+   */
+  function frPurposeClause(act) {
+    act = String(act || '').trim();
+    if (!act) return 'ses activités';
+    if (looksLikeSentence(act)) {
+      return act.charAt(0).toLowerCase() + act.slice(1);
+    }
+    // Noun phrases that already name the activity (construction de…, production de…)
+    if (/^(construction|production|fabrication|vente|distribution|réparation|entretien|prestation|gestion|développement|création|exploitation|conception|assemblage|formation|édition)\b/i.test(act)) {
+      return 'la ' + act.charAt(0).toLowerCase() + act.slice(1);
+    }
+    if (/^(de |d'|du |des |de la |de l'|la |le |les |l')/i.test(act)) return act;
+    return 'de produire, fournir ou commercialiser ' + frObjectPhrase(act);
+  }
+
   function looksLikeSentence(s) {
     const words = s.split(/\s+/).filter(Boolean);
     return words.length >= 6 || /^(on |nous |fournir|offrir|produire|créer|exploiter|to |we |provide|make|brew)/i.test(s);
@@ -544,25 +562,31 @@
     const ir = coopTypeIr(data);
     if (lang === 'fr') {
       const act = sentence ? raw.charAt(0).toLowerCase() + raw.slice(1) : raw;
-      const obj = frObjectPhrase(act);
+      const purpose = frPurposeClause(act);
+      const sectorNote = s ? ' (secteur : ' + s + ')' : '';
       if (ir === 'worker' || ir === 'worker_shareholder') {
         if (sentence && !/^(de |d'|du |des |de la |de l')/i.test(act)) {
           return 'Offrir du travail digne à ses membres travailleurs. But de la coopérative : '
-            + act + ' (secteur : ' + s + ').';
+            + act + sectorNote + '.';
         }
-        return 'Offrir du travail digne à ses membres travailleurs en exploitant une entreprise dont le but est de produire et de vendre '
-          + obj + ' (secteur : ' + s + ').';
+        return 'Offrir du travail digne à ses membres travailleurs en exploitant une entreprise dont le but est '
+          + purpose + sectorNote + '.';
       }
       if (ir === 'consumer') {
         return 'Fournir à ses membres des biens ou services de qualité liés à '
-          + obj + ' (secteur : ' + s + ').';
+          + frObjectPhrase(act) + sectorNote + '.';
       }
-      return 'Poursuivre la mission coopérative de produire, fournir ou regrouper des activités liées à '
-        + obj + ' (secteur : ' + s + '), au service des membres.';
+      return 'Poursuivre la mission coopérative dont le but est '
+        + purpose + sectorNote + ', au service des membres.';
     }
     let act = raw.replace(/^(de la |de l'|du |des |de |d')/i, '').trim();
     if (sentence) act = act.charAt(0).toLowerCase() + act.slice(1);
     if (ir === 'worker' || ir === 'worker_shareholder') {
+      // Prefer "whose purpose is X" when X is already an activity noun phrase
+      if (!sentence && /^(construction|production|manufacture|sale|distribution|repair|design|training)\b/i.test(act)) {
+        return 'Provide fair work to worker-members by running an enterprise whose purpose is '
+          + act + ' (sector: ' + s + ').';
+      }
       return sentence
         ? ('Provide fair work to worker-members. Co-operative purpose: ' + act + ' (sector: ' + s + ').')
         : ('Provide fair work to worker-members by producing and selling ' + act + ' (sector: ' + s + ').');
