@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "a1610077b6615e319629bcc087ea560db3830b44",
-  "generatedAt": "2026-07-23T10:48:42Z",
+  "sourceCommit": "7b22c097ac084d898287ebabc63d03686604bf4e",
+  "generatedAt": "2026-07-23T11:13:53Z",
   "lastVerified": "2026-07-23",
   "status": "live",
   "path": "CA/MB",
@@ -156,7 +156,8 @@
           "user": false,
           "worker": true,
           "support": false
-        }
+        },
+        "memberMode": "worker_only"
       },
       {
         "id": "consumer",
@@ -168,7 +169,8 @@
           "user": true,
           "worker": false,
           "support": false
-        }
+        },
+        "memberMode": "user_only"
       },
       {
         "id": "multi",
@@ -180,7 +182,8 @@
           "user": true,
           "worker": true,
           "support": true
-        }
+        },
+        "memberMode": "multi"
       },
       {
         "id": "producer",
@@ -192,7 +195,8 @@
           "user": true,
           "worker": false,
           "support": false
-        }
+        },
+        "memberMode": "user_only"
       },
       {
         "id": "other",
@@ -204,10 +208,16 @@
           "user": true,
           "worker": false,
           "support": false
-        }
+        },
+        "memberMode": "free"
       }
     ],
-    "mission_legal_note": "Objects under local co-operative law — CA/MB."
+    "mission_legal_note": "Objects under local co-operative law — CA/MB.",
+    "journey": {
+      "style": "question_choices",
+      "document_role": "founding_assembly_dossier",
+      "notes": "Types and membership come from cooperative_types; UI is single-choice questions with explanations."
+    }
   },
   "types": [
     {
@@ -220,7 +230,8 @@
         "user": false,
         "worker": true,
         "support": false
-      }
+      },
+      "memberMode": "worker_only"
     },
     {
       "id": "consumer",
@@ -232,7 +243,8 @@
         "user": true,
         "worker": false,
         "support": false
-      }
+      },
+      "memberMode": "user_only"
     },
     {
       "id": "multi",
@@ -244,7 +256,8 @@
         "user": true,
         "worker": true,
         "support": true
-      }
+      },
+      "memberMode": "multi"
     },
     {
       "id": "producer",
@@ -256,7 +269,8 @@
         "user": true,
         "worker": false,
         "support": false
-      }
+      },
+      "memberMode": "user_only"
     },
     {
       "id": "other",
@@ -268,7 +282,8 @@
         "user": true,
         "worker": false,
         "support": false
-      }
+      },
+      "memberMode": "free"
     }
   ],
   "typeLabels": {
@@ -343,5 +358,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:fc42858f2d0623c09e7cad25aa93398581d15c5401640adef2e368fc67ebedd8"
+  "contentHash": "sha256:0b6f4c367a9e2f19b708324b50bd90c33d4b1fb95face27206cb37785c12a371"
 }
