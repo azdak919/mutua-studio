@@ -1,283 +1,283 @@
 {
   "schema_version": "1",
-  "generated_at": "2026-07-16T02:58:32Z",
-  "source_commit": "f07a881b3a350804c3aaad48ef06c33e34c2935f",
+  "generated_at": "2026-07-23T09:36:05Z",
+  "source_commit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
   "packs": {
     "ab": {
-      "grade": "S0",
-      "version": "0.1.0",
-      "path": "packs/ab/ab@0.1.0.json",
-      "content_hash": "sha256:72967c39dab3c160632f1182c2c7006618d58758118f3e0fc215f03edf66e6c4"
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/ab/ab@1.0.0.json",
+      "content_hash": "sha256:40871cfea4b7354625ca278d540d794a5bfe0b83a6b206bbed53cadbcac7b77c"
     },
     "ar": {
-      "grade": "S0",
-      "version": "0.1.0",
-      "path": "packs/ar/ar@0.1.0.json",
-      "content_hash": "sha256:86160c97ffd9da7b58dcd6a441f737680c56067e0d280665e3cc9bb4a137e300"
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/ar/ar@1.0.0.json",
+      "content_hash": "sha256:2fe7f34abb33636e1aec29c809f348e6c245854e66e337812bc6b5cbf8491ff0"
     },
     "au": {
-      "grade": "S0",
-      "version": "0.1.0",
-      "path": "packs/au/au@0.1.0.json",
-      "content_hash": "sha256:1b45440a7f3b4b34568999cfb794d597672a7647b464c0902ae16e8609fce51d"
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/au/au@1.0.0.json",
+      "content_hash": "sha256:7f3c0e76a9d31122eb1dcdff60fd10962eb4c54cdaadc1abe3a85f1c33372265"
     },
     "au-act": {
-      "grade": "S0",
-      "version": "0.1.0",
-      "path": "packs/au-act/au-act@0.1.0.json",
-      "content_hash": "sha256:62569bbbd532366dc6e82dfc6b3c4acdb762c1fd1efe5439c366572327ce6992"
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/au-act/au-act@1.0.0.json",
+      "content_hash": "sha256:6e951afc1e35be54bdce5430bce809bcfe9f6942890e66421b5802b563cb6654"
     },
     "au-nsw": {
-      "grade": "S0",
-      "version": "0.1.0",
-      "path": "packs/au-nsw/au-nsw@0.1.0.json",
-      "content_hash": "sha256:9a4ad76d8d61117418fa0545c24b5ee7df848b1a17cc0ead87292933ac797ff3"
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/au-nsw/au-nsw@1.0.0.json",
+      "content_hash": "sha256:1b59b40d22f26b655988f216862d023e34e818a5508e8a4e49fb3e73e0ad4092"
     },
     "au-nt": {
-      "grade": "S0",
-      "version": "0.1.0",
-      "path": "packs/au-nt/au-nt@0.1.0.json",
-      "content_hash": "sha256:30dd6d63b0d5e6f9bc27a4af0e6b6f5db3f4f400f6397fddc4d975b63690b70c"
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/au-nt/au-nt@1.0.0.json",
+      "content_hash": "sha256:34583f4d40b6f4a476e99fdbde37fac7f05bcdecbba820070318f6816910656b"
     },
     "au-qld": {
-      "grade": "S0",
-      "version": "0.1.0",
-      "path": "packs/au-qld/au-qld@0.1.0.json",
-      "content_hash": "sha256:d1ab71059f7f5edb5ac86e2b4232930087330abcc585eaa82a0ba1a25d49ec37"
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/au-qld/au-qld@1.0.0.json",
+      "content_hash": "sha256:cff727048c4a821e06f672a8b26b660a089069c7008b158d088bbdda770ded62"
     },
     "au-sa": {
-      "grade": "S0",
-      "version": "0.1.0",
-      "path": "packs/au-sa/au-sa@0.1.0.json",
-      "content_hash": "sha256:6d5b26ecd86761facda0d257c57bd0f7421b920e409377d155d76954e40f7c58"
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/au-sa/au-sa@1.0.0.json",
+      "content_hash": "sha256:dd4bd592f2ecd60132c88558c9ec7b1b0c64b7a8c8c54d9ab408bc64e0577b3f"
     },
     "au-tas": {
-      "grade": "S0",
-      "version": "0.1.0",
-      "path": "packs/au-tas/au-tas@0.1.0.json",
-      "content_hash": "sha256:be7074b5d851c3ddab37a8756029f50dc4f031aae0276353256366eb3e1fa878"
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/au-tas/au-tas@1.0.0.json",
+      "content_hash": "sha256:d2fb261b0311c11c3e455b2e5055b33751b5ad543a89dc027cd66833dffe852e"
     },
     "au-vic": {
-      "grade": "S0",
-      "version": "0.1.0",
-      "path": "packs/au-vic/au-vic@0.1.0.json",
-      "content_hash": "sha256:092c1d818bf8e07882d1ce12069f05ad40c09bb06dbaaa3a3ec218f72cfa5eff"
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/au-vic/au-vic@1.0.0.json",
+      "content_hash": "sha256:bdd3acb82695c4fc97fb778e4717b1b69d04ee45a5ff5d3c8b89159380f6c99f"
     },
     "au-wa": {
-      "grade": "S0",
-      "version": "0.1.0",
-      "path": "packs/au-wa/au-wa@0.1.0.json",
-      "content_hash": "sha256:2989a5421f89cd1d24cdda6ddb35fedacc6868627ec8c1e88f7f1e7a8ca36ee9"
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/au-wa/au-wa@1.0.0.json",
+      "content_hash": "sha256:d6fdff28433a16b8f5b04e0bba93f994c6aeff64f85d812df6438dd939bca640"
     },
     "bc": {
-      "grade": "S2",
-      "version": "1.2.0",
-      "path": "packs/bc/bc@1.2.0.json",
-      "content_hash": "sha256:1ce8fccbe4bbfb372cc9c8097b97b13de2c3006c069a7d942aa6da3dbc530c04"
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/bc/bc@1.0.0.json",
+      "content_hash": "sha256:bd515fed129d3f23fd80f45cff77d90088dae352d03071efd7764cc2c8246db3"
     },
     "br": {
-      "grade": "S0",
-      "version": "0.1.0",
-      "path": "packs/br/br@0.1.0.json",
-      "content_hash": "sha256:9d0dd5b0acf808cf24a3e659ed54b7297e9ed8bc107f34b9d42ddcebd85f8f07"
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/br/br@1.0.0.json",
+      "content_hash": "sha256:4ec794645b33eb898dfb93905005b8a57bac45d4a969c93d2023581c0fec915f"
     },
     "ch": {
-      "grade": "S0",
-      "version": "0.1.0",
-      "path": "packs/ch/ch@0.1.0.json",
-      "content_hash": "sha256:8ca06a5f6abf9ba7b65c0426acfd4b0ada084ca57e81c1f89f6b0ca3dc2b1c42"
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/ch/ch@1.0.0.json",
+      "content_hash": "sha256:eaddda34a670f0cf95c1a30a5ecec8fe43643164bdeb3e73d808c4b1e2abccc7"
     },
     "cn": {
-      "grade": "S0",
-      "version": "0.1.0",
-      "path": "packs/cn/cn@0.1.0.json",
-      "content_hash": "sha256:b5fc69f517006223171d624d3a5b678c65a7963c7eeaec41646da69edbaaf10a"
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/cn/cn@1.0.0.json",
+      "content_hash": "sha256:8d15dae42b7edd2c734b35224f196900d1c55f4dcd85efad766753642c41cd7a"
     },
     "de": {
-      "grade": "S0",
-      "version": "0.1.0",
-      "path": "packs/de/de@0.1.0.json",
-      "content_hash": "sha256:6c386cff74c576386bbc58563d6e8bdb00cb9a8944bcea5bd87d0129f289138e"
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/de/de@1.0.0.json",
+      "content_hash": "sha256:5c1f4dce3d90c99809c819334cacce3552a43ee03f137ee3be0579e3b9665483"
     },
     "es": {
-      "grade": "S0",
-      "version": "0.1.0",
-      "path": "packs/es/es@0.1.0.json",
-      "content_hash": "sha256:bcecb31cb1c0ae871d32cf5d23b25b4838ef183d9b236c11f3f7d867a12f03fb"
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/es/es@1.0.0.json",
+      "content_hash": "sha256:f401df31b02df3b8239be4f253690264b2adf70f8d6483569dc19add7a005ef4"
     },
     "eu-sce": {
-      "grade": "S0",
-      "version": "0.1.0",
-      "path": "packs/eu-sce/eu-sce@0.1.0.json",
-      "content_hash": "sha256:10a4686b1fa182e564a7cecb96f0f84f97b857410a5a121a9eefa941606c4b7e"
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/eu-sce/eu-sce@1.0.0.json",
+      "content_hash": "sha256:f399f522544bc97906dbf553a7d77532611bf1cdeadebcdbe0f0e03bc46d51e7"
     },
     "fed": {
-      "grade": "S0",
-      "version": "0.1.0",
-      "path": "packs/fed/fed@0.1.0.json",
-      "content_hash": "sha256:04c5ce8c95baa01f2cc0800f48fd5fd3048173d12ffe8a7a4341fe68a4bd5ecb"
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/fed/fed@1.0.0.json",
+      "content_hash": "sha256:dbe5dcd95654c321a28019b9c823dfc2fb6c89904acb94689844a985769588c4"
     },
     "fi": {
-      "grade": "S0",
-      "version": "0.1.0",
-      "path": "packs/fi/fi@0.1.0.json",
-      "content_hash": "sha256:6cedc9a3f0a64aaf3fd290a2833803a0e7eb62f5a348f29f3af822f1369345f4"
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/fi/fi@1.0.0.json",
+      "content_hash": "sha256:d707100e542c0f6535b0638e7395173b6b0e27cebb727727e6e1dc905aa0eccd"
     },
     "fr": {
-      "grade": "S0",
-      "version": "0.1.0",
-      "path": "packs/fr/fr@0.1.0.json",
-      "content_hash": "sha256:24e0d22a696f27245d88e111a454672e88fe1c751d6aac8a3526f2fbd08f811e"
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/fr/fr@1.0.0.json",
+      "content_hash": "sha256:a8b2ad71b48fc81fb8e861c9a4f7739334a534a4ed15d0298264c70e1a6224b7"
     },
     "gb-ews": {
-      "grade": "S0",
-      "version": "0.1.0",
-      "path": "packs/gb-ews/gb-ews@0.1.0.json",
-      "content_hash": "sha256:bec9c42e1f69c551c4de1d05e140ec334666f7cbf06db79b19c92c365c0738df"
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/gb-ews/gb-ews@1.0.0.json",
+      "content_hash": "sha256:4b17d7490ea65ab740b90afadb28b9dc64f7cda614a3269992f39e7d08c75a23"
     },
     "gb-sct": {
-      "grade": "S0",
-      "version": "0.1.0",
-      "path": "packs/gb-sct/gb-sct@0.1.0.json",
-      "content_hash": "sha256:703c7163f4cfd706c5986446f9c5d94bbbad70db567e769bb8d265c5a4fae1b4"
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/gb-sct/gb-sct@1.0.0.json",
+      "content_hash": "sha256:e5697ba280e001039bc9621777936dead3775573c5d0349deb6d639c3b7184e5"
     },
     "id": {
-      "grade": "S0",
-      "version": "0.1.0",
-      "path": "packs/id/id@0.1.0.json",
-      "content_hash": "sha256:226e84e09462effb2365d4e04f5b07c6e3aa51a9a5d08b0cbbb59ccb8a3c75e8"
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/id/id@1.0.0.json",
+      "content_hash": "sha256:dab7a3a4039d176424a022a4452fd2d5c86ffae3e3421b9ac8d4ec132dd6b352"
     },
     "in-mh": {
-      "grade": "S0",
-      "version": "0.1.0",
-      "path": "packs/in-mh/in-mh@0.1.0.json",
-      "content_hash": "sha256:45f6db1f4cbc68cb996b95af3b6267f335cbdfe1528cdf6f174590910679cbe0"
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/in-mh/in-mh@1.0.0.json",
+      "content_hash": "sha256:5cfc66d1f8634fbd224ddd1313978822b136e7543d99838f66cff59d3cb8070e"
     },
     "in-multi": {
-      "grade": "S0",
-      "version": "0.1.0",
-      "path": "packs/in-multi/in-multi@0.1.0.json",
-      "content_hash": "sha256:ba8d125a4d2c258850cca3cbf580fa7ac7e5761573b42cce6279eeaaef327df3"
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/in-multi/in-multi@1.0.0.json",
+      "content_hash": "sha256:f53ec0aedb29e8d5afec9e882b2e6b0c082dfdd5286e4d7583db4d23be3ae9c4"
     },
     "it": {
-      "grade": "S0",
-      "version": "0.1.0",
-      "path": "packs/it/it@0.1.0.json",
-      "content_hash": "sha256:705f530e2fa71ac0a516e8c30e9314b6b1eece17fd381ec7e202c436c717a74a"
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/it/it@1.0.0.json",
+      "content_hash": "sha256:0a2bac7c9b870ff6516cad89a8c4fa1b7ec623aa25326801d0cd1580c265c06b"
     },
     "jp": {
-      "grade": "S0",
-      "version": "0.1.0",
-      "path": "packs/jp/jp@0.1.0.json",
-      "content_hash": "sha256:2faa717f7f326e698ef805adb87735ed87cf506fe29c6e20f8996b494e076e20"
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/jp/jp@1.0.0.json",
+      "content_hash": "sha256:a2ac82efbccc6ca98b457a5b583337cad22f8f3f013c4446ba66c2a52e150112"
     },
     "ke": {
-      "grade": "S0",
-      "version": "0.1.0",
-      "path": "packs/ke/ke@0.1.0.json",
-      "content_hash": "sha256:dea060f11e5a3e1c7115cb9c289c7fd9d4aa80fd844d4393af1586a950aa03fa"
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/ke/ke@1.0.0.json",
+      "content_hash": "sha256:b5f6607fe55c0f6de3ed4c0c3c97b9762287348b5f6d8e9c7c39f01eaf080b09"
     },
     "kr": {
-      "grade": "S0",
-      "version": "0.1.0",
-      "path": "packs/kr/kr@0.1.0.json",
-      "content_hash": "sha256:711a63a34fcbf69be91431a8b5c7cac6da949725785c44103fc57c49c083e3b6"
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/kr/kr@1.0.0.json",
+      "content_hash": "sha256:bffb5892a76ece161e246c66c74a8e2180bb8c535c46682f42ec6a960798d594"
     },
     "mb": {
-      "grade": "S2",
-      "version": "1.2.0",
-      "path": "packs/mb/mb@1.2.0.json",
-      "content_hash": "sha256:d368742a7170b882d8295bcda2fddde5a980dccd8e7315cdb86702b75c36ba43"
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/mb/mb@1.0.0.json",
+      "content_hash": "sha256:4b4e0407b848f503ddab750d2a5b719e2c3a700493cdbc5b7c06cf7c9cd4d416"
     },
     "mx": {
-      "grade": "S0",
-      "version": "0.1.0",
-      "path": "packs/mx/mx@0.1.0.json",
-      "content_hash": "sha256:05cba073662b5494b417275ef0cf148c54e8706c37b97e8491872bf1aea9892a"
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/mx/mx@1.0.0.json",
+      "content_hash": "sha256:2de7ebfb2807e1398eb777b3b7e55c2d5839d43f0cde95f3b11cfb50a5f98549"
     },
     "nz": {
-      "grade": "S0",
-      "version": "0.1.0",
-      "path": "packs/nz/nz@0.1.0.json",
-      "content_hash": "sha256:db261b47b36a0c603e0ca0fbc423a8f865a053ab101b024cdc9137a9701555bb"
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/nz/nz@1.0.0.json",
+      "content_hash": "sha256:312dad7465712afa0738896a599ef2246f2dcc6ff9355b83f7fc1f52d795cafd"
     },
     "on": {
-      "grade": "S2",
-      "version": "1.2.0",
-      "path": "packs/on/on@1.2.0.json",
-      "content_hash": "sha256:655e0cdddf7ea6ca3d5295173c5de14ff314a6e4cfe81ffb9c7413ad7569a447"
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/on/on@1.0.0.json",
+      "content_hash": "sha256:9c8039a78f893110e481ac0e87d7600dc34a97ed3e60fb389c6169952559c741"
     },
     "ph": {
-      "grade": "S0",
-      "version": "0.1.0",
-      "path": "packs/ph/ph@0.1.0.json",
-      "content_hash": "sha256:dd0974f44af5545488ee473e17fecfe8a38454057160469daad738748661c464"
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/ph/ph@1.0.0.json",
+      "content_hash": "sha256:f1a737e6bee4e03fe113660834a996f8337fb1a18e6e6acc8b5f86ad1c8dbc10"
     },
     "pt": {
-      "grade": "S0",
-      "version": "0.1.0",
-      "path": "packs/pt/pt@0.1.0.json",
-      "content_hash": "sha256:c231b89e44e4ae3621ed2f66576d2322833bed5913ea0489b7e58a947947700b"
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/pt/pt@1.0.0.json",
+      "content_hash": "sha256:b77f1426465b9938d56326c5f920969c13230489fe15b7a3e975c7187077de34"
     },
     "qc": {
-      "grade": "S2",
-      "version": "1.2.0",
-      "path": "packs/qc/qc@1.2.0.json",
-      "content_hash": "sha256:9d134937f9a0a344029a644e8ad066289d31d8762ccdc984a525f5544c52a33c"
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/qc/qc@1.0.0.json",
+      "content_hash": "sha256:397b529acb2be90d15154f6c755787bb2b8a7e2431e177f65a92d184f4d82370"
     },
     "ru": {
-      "grade": "S0",
-      "version": "0.1.0",
-      "path": "packs/ru/ru@0.1.0.json",
-      "content_hash": "sha256:d0e671e643afe3191e9ae30d4329c5ad1bc56ef3524db8e7a189573236e94921"
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/ru/ru@1.0.0.json",
+      "content_hash": "sha256:603798503d6c821bcbe1ecd3afd36a0f3d90c3aebc452f98dd07f7460f8d5677"
     },
     "sa": {
-      "grade": "S0",
-      "version": "0.1.0",
-      "path": "packs/sa/sa@0.1.0.json",
-      "content_hash": "sha256:42a59e8c9d31112f441c36e55633d4af4caf578997f4219410604e4c88e45366"
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/sa/sa@1.0.0.json",
+      "content_hash": "sha256:a97917e621ed8ffe97dc3caaa5c7a76c7db68095d8c7b691dbdd6d9fe55940e2"
     },
     "sg": {
-      "grade": "S0",
-      "version": "0.1.0",
-      "path": "packs/sg/sg@0.1.0.json",
-      "content_hash": "sha256:9bf3af588276eb91ffad07254d9a2f337b94d843d398904b30f2f0a5e37703de"
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/sg/sg@1.0.0.json",
+      "content_hash": "sha256:a3a87b52d4d50a9c5e39414c0ba47b2cecc665b024b5fc5ee9b9581d6d2098dc"
     },
     "sk": {
-      "grade": "S0",
-      "version": "0.1.0",
-      "path": "packs/sk/sk@0.1.0.json",
-      "content_hash": "sha256:c02d3b725ba96077d83e8772f31ba8246561062cdd0a3816ba8c10886d55d7c4"
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/sk/sk@1.0.0.json",
+      "content_hash": "sha256:7ad0ffb039a106b41557180d05d60fb29cdf846865d23d95904c74f637982b6c"
     },
     "tr": {
-      "grade": "S0",
-      "version": "0.1.0",
-      "path": "packs/tr/tr@0.1.0.json",
-      "content_hash": "sha256:15bae24cf0d5e142932416774076dac3648590d702cf53cda27d211fac529a83"
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/tr/tr@1.0.0.json",
+      "content_hash": "sha256:fb4d5363b18e415d99e2d0b2504cc40d80d65862525fe3d7f59a071c72a3d07a"
     },
     "us-ca": {
-      "grade": "S0",
-      "version": "0.1.0",
-      "path": "packs/us-ca/us-ca@0.1.0.json",
-      "content_hash": "sha256:d5a80332bada7ddddca1078f1652285f6272f7df3fa0002bbee42a32ce5d8f5f"
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-ca/us-ca@1.0.0.json",
+      "content_hash": "sha256:a95360f0c7c05adaaba6005ea71aefd80acd5a87ebf2e6fdc1f3645c31e30677"
     },
     "us-fed": {
-      "grade": "S0",
-      "version": "0.1.0",
-      "path": "packs/us-fed/us-fed@0.1.0.json",
-      "content_hash": "sha256:2a9f3635cd8b081999eb3a5e82f4aad8649ec740ecb14c9fe6868ec34a3fe578"
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-fed/us-fed@1.0.0.json",
+      "content_hash": "sha256:eae864db041053f22ee795fc9c24362bf9abb552aba0bdb8e86ac4a9f8d925d1"
     },
     "us-ny": {
-      "grade": "S0",
-      "version": "0.1.0",
-      "path": "packs/us-ny/us-ny@0.1.0.json",
-      "content_hash": "sha256:481d7253f8c037fc3cc16678c0637236f37620a822fca69bf7bd975f5ebfd421"
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-ny/us-ny@1.0.0.json",
+      "content_hash": "sha256:62657c0fc0c1a8ab532b0ee252b54cda6db97fb66c85e859045b6bdd4da109ba"
     },
     "za": {
-      "grade": "S0",
-      "version": "0.1.0",
-      "path": "packs/za/za@0.1.0.json",
-      "content_hash": "sha256:b7adb71b66283dbddc8f0c89a71001648c2e2dbda4be8b9d1f314b823f324f37"
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/za/za@1.0.0.json",
+      "content_hash": "sha256:d39806e5088095ffc7b4ee93ad8c1c814e4187c48c88de8870aff96148cad567"
     }
   }
 }

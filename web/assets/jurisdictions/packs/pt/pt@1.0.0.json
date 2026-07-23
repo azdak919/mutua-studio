@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "leafId": "pt",
+  "leafVersion": "1.0.0",
+  "packVersion": "1.0.0",
+  "specVersion": "1.0.0",
+  "grade": "peer",
+  "sourceCommit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
+  "generatedAt": "2026-07-23T09:36:05Z",
+  "lastVerified": "2026-07-23",
+  "status": "scaffold",
+  "path": "PT",
+  "id": "PT",
+  "key": "pt",
+  "name": "Portugal",
+  "name_en": "Portugal",
+  "countryName": "Portugal",
+  "countryName_en": "Portugal",
+  "law": {
+    "name": "Código Cooperativo — Lei n.º 119/2015, de 31 de agosto",
+    "source_url": "https://diariodarepublica.pt/dr/detalhe/lei/119-2015-70139955",
+    "registry": "Local co-operative registry (verify)"
+  },
+  "legalSources": [
+    {
+      "name": "Código Cooperativo — Lei n.º 119/2015, de 31 de agosto",
+      "url": "https://diariodarepublica.pt/dr/detalhe/lei/119-2015-70139955"
+    }
+  ],
+  "lexicon": {
+    "mission": "missão",
+    "missionLegal": "missão",
+    "articles": "estatuto",
+    "bylaws": "regimento interno",
+    "board": "conselho de administração",
+    "shares": "quotas",
+    "patronage": "sobras",
+    "reserve": "reserva",
+    "office": "sede",
+    "meeting": "assembleia"
+  },
+  "constraints": {
+    "solidarityMinClasses": 0,
+    "supportBoardMaxThird": false,
+    "reserveMinPercent": null,
+    "languageCharter": false
+  },
+  "formOptions": {
+    "language_options": [
+      {
+        "value": "en",
+        "label": "English"
+      },
+      {
+        "value": "fr",
+        "label": "Français"
+      },
+      {
+        "value": "local",
+        "label": "Local official language"
+      }
+    ],
+    "lexicon": {
+      "mission": "missão",
+      "missionLegal": "missão",
+      "articles": "estatuto",
+      "bylaws": "regimento interno",
+      "board": "conselho de administração",
+      "shares": "quotas",
+      "patronage": "sobras",
+      "reserve": "reserva",
+      "office": "sede",
+      "meeting": "assembleia"
+    },
+    "cooperative_types": [
+      {
+        "id": "trabalho",
+        "ir": "worker",
+        "label": "Trabalho",
+        "hint": "Os associados trabalham na cooperativa",
+        "defaultMembers": {
+          "user": false,
+          "worker": true,
+          "support": false
+        }
+      },
+      {
+        "id": "consumo",
+        "ir": "consumer",
+        "label": "Consumo",
+        "hint": "Os associados usam bens ou serviços",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        }
+      },
+      {
+        "id": "habitacao",
+        "ir": "housing",
+        "label": "Habitacional",
+        "hint": "Habitação ou gestão imobiliária",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        }
+      },
+      {
+        "id": "agropecuaria",
+        "ir": "agricultural",
+        "label": "Agropecuária",
+        "hint": "Produção ou comercialização rural",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        }
+      },
+      {
+        "id": "credito",
+        "ir": "purchasing",
+        "label": "Crédito",
+        "hint": "Cooperativa de crédito / finanças",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        }
+      }
+    ]
+  },
+  "types": [
+    {
+      "id": "trabalho",
+      "ir": "worker",
+      "label": "Trabalho",
+      "hint": "Os associados trabalham na cooperativa",
+      "defaultMembers": {
+        "user": false,
+        "worker": true,
+        "support": false
+      }
+    },
+    {
+      "id": "consumo",
+      "ir": "consumer",
+      "label": "Consumo",
+      "hint": "Os associados usam bens ou serviços",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "habitacao",
+      "ir": "housing",
+      "label": "Habitacional",
+      "hint": "Habitação ou gestão imobiliária",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "agropecuaria",
+      "ir": "agricultural",
+      "label": "Agropecuária",
+      "hint": "Produção ou comercialização rural",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "credito",
+      "ir": "purchasing",
+      "label": "Crédito",
+      "hint": "Cooperativa de crédito / finanças",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    }
+  ],
+  "typeLabels": {
+    "worker": "de trabalho",
+    "consumer": "de consumo",
+    "multi_stakeholder": "mista",
+    "producer": "de produção",
+    "housing": "habitacional",
+    "agricultural": "agropecuária",
+    "purchasing": "de compras",
+    "general": ""
+  },
+  "missionLegalNote": "",
+  "examples": {
+    "cities": "Portugal…",
+    "regions": [
+      "Portugal"
+    ],
+    "name": "Portugal Co-op",
+    "activity": "local services"
+  },
+  "coverage": {
+    "has_concordance": false,
+    "has_statuts": false,
+    "has_intent_map": false,
+    "has_form_options": false
+  },
+  "templates": {},
+  "lang": "en",
+  "langDefault": "en",
+  "uiLang": "pt",
+  "province": "Portugal",
+  "countryCodes": "pt",
+  "stateNames": [
+    "portugal"
+  ],
+  "regionMode": "text",
+  "regionLabelFr": "Région",
+  "regionLabelEn": "Region",
+  "fieldReady": true,
+  "disclaimerLevel": "standard",
+  "hierarchy": "local_law_first_then_core",
+  "licenses": {
+    "jurisdictionKnowledge": "CC-BY-SA-4.0",
+    "templates": "CC-BY-4.0",
+    "schemas": "Apache-2.0",
+    "software": "MPL-2.0",
+    "thirdPartyMaterials": "SEE-THIRD-PARTY-NOTICES"
+  },
+  "attribution": "Based on Mutua — see https://github.com/azdak919/mutua/blob/main/LICENSING.md",
+  "matrix_url": "https://github.com/azdak919/mutua/blob/main/LICENSING.md",
+  "publication": {
+    "visible_in_atlas": true,
+    "visible_in_studio": true
+  },
+  "generatorUrl": "web/generate.html?jur=pt",
+  "usableInStudio": true,
+  "runtimeReadiness": {
+    "status": "ready",
+    "missing": []
+  },
+  "contentHash": "sha256:b77f1426465b9938d56326c5f920969c13230489fe15b7a3e975c7187077de34"
+}
