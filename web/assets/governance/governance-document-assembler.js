@@ -285,8 +285,8 @@
     var tpl = (packMeta && packMeta.masterDocumentTitleTemplate) ||
       profile.title_template ||
       (lang === 'fr'
-        ? 'Dossier de constitution et de gouvernance de {name}'
-        : 'Incorporation and governance dossier for {name}');
+        ? 'Dossier pour l’assemblée de constitution — {name}'
+        : 'Founding assembly dossier — {name}');
     return String(tpl).replace(/\{name\}/g, name);
   }
 
@@ -552,7 +552,9 @@
         title: ctx.title,
         subtitle: ctx.isAdopted
           ? (fr ? 'Version adoptée — conserver les preuves d’adoption' : 'Adopted version — retain adoption records')
-          : (fr ? 'Brouillon de conception — non adopté' : 'Design draft — not adopted'),
+          : (fr
+            ? 'Projet pour la première assemblée de constitution — non adopté'
+            : 'Draft for the first founding assembly — not adopted'),
         meta: [
           [fr ? 'Organisation' : 'Organization', identity.legalName || identity.displayName || '—'],
           [fr ? 'Territoire' : 'Territory', territoryLabel(packMeta.leafId || model.jurisdictionLeafId, lang)],

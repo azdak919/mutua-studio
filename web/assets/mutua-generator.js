@@ -108,11 +108,12 @@
     const typeSel = document.getElementById('coop-type');
     if (!typeSel) return;
     const lang = resolveUiLang(meta);
+    const fr = lang === 'fr';
     const types = (meta.types && meta.types.length) ? meta.types : GENERIC_TYPES_EN;
     const cur = typeSel.value;
     const choose =
       (global.MutuaJurUI && MutuaJurUI.t(lang, 'typeChoose')) ||
-      (lang === 'fr' ? '— Choisissez le type —' : lang === 'es' ? '— Elija un tipo —' : '— Choose a type —');
+      (fr ? '— Choisissez le type —' : lang === 'es' ? '— Elija un tipo —' : '— Choose a type —');
     typeSel.innerHTML = '';
     const blank = document.createElement('option');
     blank.value = '';
@@ -121,7 +122,6 @@
     types.forEach(function (t) {
       const o = document.createElement('option');
       o.value = t.id;
-      // Label only in the closed control; full hint in title + field-hint below
       o.textContent = t.label;
       o.title = t.hint || t.label;
       o.dataset.ir = t.ir || t.id;
@@ -130,16 +130,58 @@
     });
     if (cur && types.some(function (t) { return t.id === cur; })) typeSel.value = cur;
 
+    // Render as explained single-choice cards (preferred UX)
+    const host = document.getElementById('coop-type-choices');
+    if (host) {
+      host.innerHTML = '';
+      types.forEach(function (t, i) {
+        const id = 'coop-type-choice-' + t.id;
+        const lab = document.createElement('label');
+        lab.className = 'choice-card';
+        lab.htmlFor = id;
+        const radio = document.createElement('input');
+        radio.type = 'radio';
+        radio.name = 'coop-type-choice';
+        radio.id = id;
+        radio.value = t.id;
+        radio.required = i === 0;
+        radio.checked = typeSel.value === t.id;
+        radio.dataset.ir = t.ir || t.id;
+        radio.addEventListener('change', function () {
+          if (!radio.checked) return;
+          typeSel.value = t.id;
+          typeSel.dispatchEvent(new Event('change', { bubbles: true }));
+          host.querySelectorAll('.choice-card').forEach(function (c) {
+            c.classList.toggle('is-selected', c.contains(radio) && radio.checked);
+          });
+        });
+        const body = document.createElement('div');
+        body.className = 'choice-card__body';
+        body.innerHTML =
+          '<span class="choice-card__label"></span><p class="choice-card__desc"></p>';
+        body.querySelector('.choice-card__label').textContent = t.label;
+        body.querySelector('.choice-card__desc').textContent =
+          t.hint || (fr ? 'Forme prévue par la loi locale.' : 'Form under local law.');
+        lab.appendChild(radio);
+        lab.appendChild(body);
+        host.appendChild(lab);
+      });
+      if (typeSel.value) {
+        const match = host.querySelector('input[value="' + String(typeSel.value).replace(/"/g, '') + '"]');
+        if (match) {
+          match.checked = true;
+          if (match.closest) match.closest('.choice-card')?.classList.add('is-selected');
+        }
+      }
+    }
+
     const hintEl = document.getElementById('coop-type-hint');
     if (hintEl) {
       const lawBit = meta.law ? String(meta.law).split('(')[0].trim() : '';
-      const base =
-        (global.MutuaJurUI && MutuaJurUI.t(lang, 'typeHint')) ||
-        'Types follow local co-op law for this jurisdiction.';
       const place = meta.name || jurKey;
-      hintEl.textContent = lawBit
-        ? (base + ' · ' + place + ' — ' + lawBit)
-        : (base + ' · ' + place);
+      hintEl.textContent = fr
+        ? ('Formes prévues pour ' + place + (lawBit ? ' — ' + lawBit : '') + '.')
+        : ('Forms for ' + place + (lawBit ? ' — ' + lawBit : '') + '.');
     }
   }
 
@@ -1439,39 +1481,149 @@
     const isUserOnly = ir === 'consumer' || ir === 'producer' || t === 'consommateurs' || t === 'producteurs';
     const isMulti = ir === 'multi_stakeholder' || t === 'solidarite';
 
-    if (isWorkerOnly) {
-      // No other member categories offered for pure worker forms
-      setCard(w, wrapW, true, true, true);
-      setCard(u, wrapU, false, true, false);
-      setCard(s, wrapS, false, true, false);
-    } else if (isUserOnly) {
-      setCard(u, wrapU, true, true, true);
-      setCard(w, wrapW, false, true, false);
-      setCard(s, wrapS, false, false, true); // support optional, unlocked
-      s.checked = wantS;
-      s.disabled = false;
-    } else if (isMulti) {
-      setCard(u, wrapU, wantU, false, true);
-      setCard(w, wrapW, wantW, false, true);
-      setCard(s, wrapS, wantS, false, true);
+    // Always set underlying checkboxes for the data model
+    u.checked = wantU;
+    w.checked = wantW;
+    s.checked = wantS;
+
+    // Hide raw checkbox list; use explained choice UI when present
+    const cards = document.getElementById('membres-cards');
+    const choiceHost = document.getElementById('membres-choices');
+    const fr = resolveUiLang(meta) === 'fr';
+
+    if (choiceHost) {
+      if (cards) cards.hidden = true;
+      choiceHost.hidden = false;
+      choiceHost.innerHTML = '';
+
+      function addChoice(value, label, desc, selected) {
+        const id = 'membres-choice-' + value;
+        const lab = document.createElement('label');
+        lab.className = 'choice-card' + (selected ? ' is-selected' : '');
+        lab.htmlFor = id;
+        const radio = document.createElement('input');
+        radio.type = 'radio';
+        radio.name = 'membres-choice';
+        radio.id = id;
+        radio.value = value;
+        radio.checked = !!selected;
+        radio.required = true;
+        radio.addEventListener('change', function () {
+          if (!radio.checked) return;
+          applyMemberChoice(value);
+          choiceHost.querySelectorAll('.choice-card').forEach(function (c) {
+            c.classList.toggle('is-selected', c.contains(radio));
+          });
+        });
+        const body = document.createElement('div');
+        body.className = 'choice-card__body';
+        body.innerHTML = '<span class="choice-card__label"></span><p class="choice-card__desc"></p>';
+        body.querySelector('.choice-card__label').textContent = label;
+        body.querySelector('.choice-card__desc').textContent = desc;
+        lab.appendChild(radio);
+        lab.appendChild(body);
+        choiceHost.appendChild(lab);
+      }
+
+      function applyMemberChoice(value) {
+        if (value === 'workers') {
+          u.checked = false; w.checked = true; s.checked = false;
+        } else if (value === 'users') {
+          u.checked = true; w.checked = false; s.checked = false;
+        } else if (value === 'users_support') {
+          u.checked = true; w.checked = false; s.checked = true;
+        } else if (value === 'uw') {
+          u.checked = true; w.checked = true; s.checked = false;
+        } else if (value === 'uws') {
+          u.checked = true; w.checked = true; s.checked = true;
+        }
+      }
+
+      if (isWorkerOnly) {
+        addChoice(
+          'workers',
+          fr ? 'Membres travailleurs uniquement' : 'Worker members only',
+          fr
+            ? 'Pour une coopérative de travail (ou de travailleurs actionnaire), les membres sont des personnes qui travaillent dans l’entreprise. Aucune autre catégorie n’est proposée ici.'
+            : 'For a worker co-op, members are people who work in the enterprise. No other class is offered here.',
+          true
+        );
+        // lock single choice
+        choiceHost.querySelectorAll('input').forEach(function (r) { r.disabled = true; });
+        choiceHost.querySelectorAll('.choice-card').forEach(function (c) { c.classList.add('choice-card--locked'); });
+        applyMemberChoice('workers');
+      } else if (isUserOnly) {
+        addChoice(
+          'users',
+          fr ? 'Membres utilisateurs uniquement' : 'User members only',
+          fr
+            ? 'Les membres utilisent les biens ou services. Adapté aux coopératives de consommateurs ou de producteurs.'
+            : 'Members use the goods or services. Fits consumer or producer co-ops.',
+          true
+        );
+        addChoice(
+          'users_support',
+          fr ? 'Utilisateurs + membres de soutien' : 'Users + supporting members',
+          fr
+            ? 'Les membres de soutien appuient le projet, souvent sans ristourne. À confirmer avec un professionnel.'
+            : 'Supporting members back the project, often without patronage returns. Confirm with a professional.',
+          false
+        );
+        applyMemberChoice('users');
+      } else if (isMulti) {
+        addChoice(
+          'uw',
+          fr ? 'Utilisateurs et travailleurs' : 'Users and workers',
+          fr
+            ? 'Minimum légal typique pour une coopérative de solidarité : au moins deux catégories de membres.'
+            : 'Typical minimum for a multi-stakeholder co-op: at least two member classes.',
+          true
+        );
+        addChoice(
+          'uws',
+          fr ? 'Utilisateurs, travailleurs et soutien' : 'Users, workers and support',
+          fr
+            ? 'Trois catégories : utile si des alliés non-usagers et non-travailleurs participent à la gouvernance.'
+            : 'Three classes: useful when allies who are neither users nor workers take part in governance.',
+          false
+        );
+        applyMemberChoice('uw');
+      } else {
+        if (cards) cards.hidden = false;
+        choiceHost.hidden = true;
+        setCard(u, wrapU, wantU, false, true);
+        setCard(w, wrapW, wantW, false, true);
+        setCard(s, wrapS, wantS, false, true);
+      }
     } else {
-      setCard(u, wrapU, wantU, false, true);
-      setCard(w, wrapW, wantW, false, true);
-      setCard(s, wrapS, wantS, false, true);
+      // Fallback: checkbox cards
+      if (isWorkerOnly) {
+        setCard(w, wrapW, true, true, true);
+        setCard(u, wrapU, false, true, false);
+        setCard(s, wrapS, false, true, false);
+      } else if (isUserOnly) {
+        setCard(u, wrapU, true, true, true);
+        setCard(w, wrapW, false, true, false);
+        setCard(s, wrapS, false, false, true);
+      } else {
+        setCard(u, wrapU, wantU, false, true);
+        setCard(w, wrapW, wantW, false, true);
+        setCard(s, wrapS, wantS, false, true);
+      }
     }
 
     const hint = document.getElementById('membres-hint');
     if (hint) {
       if (isWorkerOnly) {
-        hint.textContent = (meta.langDefault === 'fr' || resolveUiLang(meta) === 'fr')
-          ? 'Coopérative de travail : les membres sont des travailleurs. Aucune autre catégorie n’est proposée ici.'
-          : 'Worker co-operative: members are workers. No other member class is offered here.';
+        hint.textContent = fr
+          ? 'Ce type de coopérative fixe les membres : travailleurs seulement.'
+          : 'This co-op type fixes membership: workers only.';
       } else if (typeDef && typeDef.hint) {
         hint.textContent = typeDef.hint;
-      } else if (resolveUiLang(meta) === 'fr') {
-        hint.textContent = 'Catégories de membres prévues par votre type et la loi locale.';
       } else {
-        hint.textContent = 'Member classes that match your type and local law.';
+        hint.textContent = fr
+          ? 'Choisissez la composition des membres adaptée à votre projet et à la loi locale.'
+          : 'Choose the membership composition that fits your project and local law.';
       }
     }
   }
