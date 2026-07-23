@@ -5,9 +5,9 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
-  "generatedAt": "2026-07-23T09:36:05Z",
-  "lastVerified": "2026-07-23",
+  "sourceCommit": "40a1c7b43570e3f7ef4974199046ca148cc14894",
+  "generatedAt": "2026-07-23T09:36:27Z",
+  "lastVerified": "2026-07-13",
   "status": "scaffold",
   "path": "FR",
   "id": "FR",
@@ -28,16 +28,16 @@
     }
   ],
   "lexicon": {
-    "mission": "mission",
-    "missionLegal": "objects",
-    "articles": "articles / constitution",
-    "bylaws": "bylaws / internal rules",
-    "board": "board / directors",
-    "shares": "shares / capital",
-    "patronage": "patronage / surplus allocation",
-    "reserve": "reserve",
-    "office": "registered office",
-    "meeting": "general meeting"
+    "mission": "but",
+    "missionLegal": "but",
+    "articles": "statuts",
+    "bylaws": "règlement interne",
+    "board": "conseil d’administration",
+    "shares": "parts",
+    "patronage": "ristournes",
+    "reserve": "réserve impartageable",
+    "office": "siège social",
+    "meeting": "assemblée des membres"
   },
   "constraints": {
     "solidarityMinClasses": 0,
@@ -46,19 +46,6 @@
     "languageCharter": false
   },
   "formOptions": {
-    "schema_version": "1.0",
-    "lexicon": {
-      "mission": "mission",
-      "missionLegal": "objects",
-      "articles": "articles / constitution",
-      "bylaws": "bylaws / internal rules",
-      "board": "board / directors",
-      "shares": "shares / capital",
-      "patronage": "patronage / surplus allocation",
-      "reserve": "reserve",
-      "office": "registered office",
-      "meeting": "general meeting"
-    },
     "language_options": [
       {
         "value": "en",
@@ -73,13 +60,24 @@
         "label": "Local official language"
       }
     ],
+    "lexicon": {
+      "mission": "but",
+      "missionLegal": "but",
+      "articles": "statuts",
+      "bylaws": "règlement interne",
+      "board": "conseil d’administration",
+      "shares": "parts",
+      "patronage": "ristournes",
+      "reserve": "réserve impartageable",
+      "office": "siège social",
+      "meeting": "assemblée des membres"
+    },
     "cooperative_types": [
       {
-        "id": "worker",
-        "label": "Worker co-operative",
-        "label_fr": "Coopérative de travailleurs",
+        "id": "scop",
         "ir": "worker",
-        "hint": "Members work in the co-operative.",
+        "label": "SCOP",
+        "hint": "Société coopérative et participative — salariés associés",
         "defaultMembers": {
           "user": false,
           "worker": true,
@@ -87,23 +85,10 @@
         }
       },
       {
-        "id": "consumer",
-        "label": "Consumer / user co-operative",
-        "label_fr": "Coopérative de consommateurs",
-        "ir": "consumer",
-        "hint": "Members use the co-operative's goods or services.",
-        "defaultMembers": {
-          "user": true,
-          "worker": false,
-          "support": false
-        }
-      },
-      {
-        "id": "multi",
-        "label": "Multi-stakeholder co-operative",
-        "label_fr": "Coopérative multi-parties",
+        "id": "scic",
         "ir": "multi_stakeholder",
-        "hint": "Several member classes share governance.",
+        "label": "SCIC",
+        "hint": "Société coopérative d’intérêt collectif — multi-sociétariat",
         "defaultMembers": {
           "user": true,
           "worker": true,
@@ -111,11 +96,10 @@
         }
       },
       {
-        "id": "producer",
-        "label": "Producer co-operative",
-        "label_fr": "Coopérative de producteurs",
-        "ir": "producer",
-        "hint": "Members are independent producers using shared services.",
+        "id": "consommation",
+        "ir": "consumer",
+        "label": "Consommation",
+        "hint": "Coopérative de consommateurs",
         "defaultMembers": {
           "user": true,
           "worker": false,
@@ -123,27 +107,35 @@
         }
       },
       {
-        "id": "other",
-        "label": "Other co-operative form",
-        "label_fr": "Autre forme coopérative",
-        "ir": "other",
-        "hint": "Local statute may define additional forms.",
+        "id": "habitation",
+        "ir": "housing",
+        "label": "Habitation",
+        "hint": "Coopérative d’habitants / HLM coopératif",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        }
+      },
+      {
+        "id": "agricole",
+        "ir": "agricultural",
+        "label": "Agricole",
+        "hint": "Coopérative agricole / CUMA (à préciser)",
         "defaultMembers": {
           "user": true,
           "worker": false,
           "support": false
         }
       }
-    ],
-    "mission_legal_note": "Objects under local co-operative law — FR."
+    ]
   },
   "types": [
     {
-      "id": "worker",
-      "label": "Worker co-operative",
-      "label_fr": "Coopérative de travailleurs",
+      "id": "scop",
       "ir": "worker",
-      "hint": "Members work in the co-operative.",
+      "label": "SCOP",
+      "hint": "Société coopérative et participative — salariés associés",
       "defaultMembers": {
         "user": false,
         "worker": true,
@@ -151,23 +143,10 @@
       }
     },
     {
-      "id": "consumer",
-      "label": "Consumer / user co-operative",
-      "label_fr": "Coopérative de consommateurs",
-      "ir": "consumer",
-      "hint": "Members use the co-operative's goods or services.",
-      "defaultMembers": {
-        "user": true,
-        "worker": false,
-        "support": false
-      }
-    },
-    {
-      "id": "multi",
-      "label": "Multi-stakeholder co-operative",
-      "label_fr": "Coopérative multi-parties",
+      "id": "scic",
       "ir": "multi_stakeholder",
-      "hint": "Several member classes share governance.",
+      "label": "SCIC",
+      "hint": "Société coopérative d’intérêt collectif — multi-sociétariat",
       "defaultMembers": {
         "user": true,
         "worker": true,
@@ -175,11 +154,10 @@
       }
     },
     {
-      "id": "producer",
-      "label": "Producer co-operative",
-      "label_fr": "Coopérative de producteurs",
-      "ir": "producer",
-      "hint": "Members are independent producers using shared services.",
+      "id": "consommation",
+      "ir": "consumer",
+      "label": "Consommation",
+      "hint": "Coopérative de consommateurs",
       "defaultMembers": {
         "user": true,
         "worker": false,
@@ -187,11 +165,21 @@
       }
     },
     {
-      "id": "other",
-      "label": "Other co-operative form",
-      "label_fr": "Autre forme coopérative",
-      "ir": "other",
-      "hint": "Local statute may define additional forms.",
+      "id": "habitation",
+      "ir": "housing",
+      "label": "Habitation",
+      "hint": "Coopérative d’habitants / HLM coopératif",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "agricole",
+      "ir": "agricultural",
+      "label": "Agricole",
+      "hint": "Coopérative agricole / CUMA (à préciser)",
       "defaultMembers": {
         "user": true,
         "worker": false,
@@ -207,10 +195,9 @@
     "housing": "d’habitation",
     "agricultural": "agricole",
     "purchasing": "d’achat groupé",
-    "general": "",
-    "other": "Other co-operative form"
+    "general": ""
   },
-  "missionLegalNote": "Objects under local co-operative law — FR.",
+  "missionLegalNote": "",
   "examples": {
     "cities": "Lyon, Nantes, Toulouse…",
     "regions": [
@@ -226,7 +213,7 @@
     "has_concordance": true,
     "has_statuts": true,
     "has_intent_map": true,
-    "has_form_options": true
+    "has_form_options": false
   },
   "templates": {},
   "lang": "fr",
@@ -262,5 +249,5 @@
     "status": "ready",
     "missing": []
   },
-  "contentHash": "sha256:a8b2ad71b48fc81fb8e861c9a4f7739334a534a4ed15d0298264c70e1a6224b7"
+  "contentHash": "sha256:37ee79269a40a9b87c22db6464e8b54b5a4c4ee25418e49557b0e62af8764e2e"
 }
