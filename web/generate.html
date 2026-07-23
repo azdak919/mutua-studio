@@ -151,251 +151,260 @@
         </div>
       </div>
 
-      <!-- 3. Type coopératif local -->
+      <!-- 3. Type -->
       <div id="s3" class="section section-card wizard-step">
         <div class="section-head"><h3>Type de coopérative</h3></div>
-        <div class="chip-row">
-          <span class="chip chip--law">Obligation légale</span>
-          <span class="chip chip--pro">À valider professionnellement</span>
-        </div>
-        <p class="journey-intro">Les types proposés suivent la loi du lieu choisi — pas un modèle universel inventé.</p>
-        <div class="form-grid form-grid--2">
-          <div style="grid-column:1/-1">
-            <label class="field-label" for="coop-type">Type coopératif local *</label>
-            <select id="coop-type" required class="form-input select">
-              <option value="">— … —</option>
-            </select>
-            <p class="field-hint" id="coop-type-hint">Formes prévues par le module juridique de ce territoire.</p>
-          </div>
+        <div class="q-block">
+          <p class="q-block__title">Quelle forme légale correspond à votre projet&nbsp;?</p>
+          <p class="q-block__help" id="coop-type-hint">Chaque choix suit la loi du territoire. Lisez l’explication avant de choisir.</p>
+          <select id="coop-type" required class="form-input select" hidden aria-hidden="true" tabindex="-1">
+            <option value="">—</option>
+          </select>
+          <div class="choice-list" id="coop-type-choices" role="radiogroup" aria-label="Type de coopérative"></div>
         </div>
       </div>
 
       <!-- 4. Mission -->
       <div id="s4" class="section section-card wizard-step">
-        <div class="section-head"><h3>Mission</h3></div>
-        <div class="chip-row">
-          <span class="chip chip--mutua">Choix Mutua</span>
-          <span class="chip chip--user">Préférence utilisateur</span>
-        </div>
-        <p class="journey-intro">Un but clair oriente la suite. Mutua propose une formulation à partir de votre description ; vous pouvez l’ajuster plus tard avec vos professionnels.</p>
-        <div class="form-grid">
-          <div style="grid-column:1/-1">
-            <label class="field-label" for="mission-preview">But proposé (aperçu)</label>
-            <textarea id="mission-preview" class="form-input input" rows="3" readonly
-              placeholder="Sera généré à partir de votre activité et du type choisi."></textarea>
-            <p class="field-hint">Le but définitif apparaîtra dans le dossier. Hors but = hors mandat.</p>
-          </div>
+        <div class="section-head"><h3>But de la coopérative</h3></div>
+        <div class="q-block">
+          <p class="q-block__title">Voici le but proposé à partir de votre description</p>
+          <p class="q-block__help">Il figurera dans le dossier pour l’assemblée de constitution. Vous pourrez le peaufiner avec un professionnel.</p>
+          <textarea id="mission-preview" class="form-input input" rows="4" readonly
+            placeholder="Sera généré à partir de votre activité et du type choisi."></textarea>
         </div>
       </div>
 
       <!-- 5. Membres -->
       <div id="s5" class="section section-card wizard-step">
-        <div class="section-head"><h3>Membres et pouvoir</h3></div>
-        <div class="chip-row">
-          <span class="chip chip--law">Obligation légale</span>
-          <span class="chip chip--user">Préférence utilisateur</span>
-        </div>
-        <p class="journey-intro">Qui appartient, et sur quelles bases. Les catégories s’adaptent au type choisi.</p>
-        <p class="field-hint" id="membres-hint">Choisissez d’abord le type de coopérative.</p>
-        <div class="stack-3" id="membres-cards">
-          <label class="checkbox-card">
-            <input type="checkbox" id="membres-utilisateurs" class="mt-1">
-            <div class="flex-1"><span class="fw-600">Membres utilisateurs</span>
-            <p class="text-sm text-muted" style="margin:2px 0 0">Ils utilisent les biens ou services.</p></div>
-          </label>
-          <label class="checkbox-card">
-            <input type="checkbox" id="membres-travailleurs" class="mt-1" checked>
-            <div class="flex-1"><span class="fw-600">Membres travailleurs</span>
-            <p class="text-sm text-muted" style="margin:2px 0 0">Ils travaillent dans la coopérative.</p></div>
-          </label>
-          <label class="checkbox-card">
-            <input type="checkbox" id="membres-soutien" class="mt-1">
-            <div class="flex-1"><span class="fw-600">Membres de soutien</span>
-            <p class="text-sm text-muted" style="margin:2px 0 0">Ils appuient le projet (souvent sans ristourne).</p></div>
-          </label>
+        <div class="section-head"><h3>Qui sont les membres&nbsp;?</h3></div>
+        <div class="q-block">
+          <p class="q-block__title">Quelle composition des membres voulez-vous&nbsp;?</p>
+          <p class="q-block__help" id="membres-hint">Le type choisi détermine les options possibles.</p>
+          <div class="choice-list" id="membres-choices" role="radiogroup" aria-label="Composition des membres"></div>
+          <!-- Hidden model fields (driven by choices) -->
+          <div id="membres-cards" hidden>
+            <input type="checkbox" id="membres-utilisateurs">
+            <input type="checkbox" id="membres-travailleurs" checked>
+            <input type="checkbox" id="membres-soutien">
+          </div>
         </div>
       </div>
 
-      
-      <!-- 6. Organes, rôles et pouvoir -->
+      <!-- 6. Conseil -->
       <div id="s6" class="section section-card wizard-step">
-        <div class="section-head"><h3>Organes, rôles et pouvoir</h3></div>
-        <div class="chip-row">
-          <span class="chip chip--mutua">Choix Mutua</span>
-          <span class="chip chip--law">Obligation légale</span>
-        </div>
-        <p class="journey-intro">Qui décide quoi. Les compétences réservées de l’assemblée ne se délèguent pas.</p>
-        <div class="form-grid form-grid--2">
-          <div>
-            <label class="field-label" for="nb-admin">Taille du conseil</label>
-            <select id="nb-admin" class="form-input select">
-              <option value="3">3</option>
-              <option value="5" selected>5</option>
-              <option value="7">7</option>
-              <option value="9">9</option>
-            </select>
+        <div class="section-head"><h3>Conseil d’administration</h3></div>
+        <div class="q-block">
+          <p class="q-block__title">Combien d’administrateurs prévoyez-vous&nbsp;?</p>
+          <p class="q-block__help">L’assemblée des membres garde la mission et la dissolution. Le conseil gère le courant.</p>
+          <div class="choice-list" role="radiogroup" aria-label="Taille du conseil">
+            <label class="choice-card" for="nb-admin-3">
+              <input type="radio" name="nb-admin-choice" id="nb-admin-3" value="3">
+              <div class="choice-card__body">
+                <span class="choice-card__label">3 administrateurs</span>
+                <p class="choice-card__desc">Conseil compact, adapté aux toutes petites équipes. Chaque siège compte beaucoup.</p>
+              </div>
+            </label>
+            <label class="choice-card is-selected" for="nb-admin-5">
+              <input type="radio" name="nb-admin-choice" id="nb-admin-5" value="5" checked>
+              <div class="choice-card__body">
+                <span class="choice-card__label">5 administrateurs</span>
+                <p class="choice-card__desc">Équilibre courant pour une première constitution : diversité de regards sans lourdeur.</p>
+              </div>
+            </label>
+            <label class="choice-card" for="nb-admin-7">
+              <input type="radio" name="nb-admin-choice" id="nb-admin-7" value="7">
+              <div class="choice-card__body">
+                <span class="choice-card__label">7 administrateurs</span>
+                <p class="choice-card__desc">Plus de représentation (ex. plusieurs catégories de membres). Demande plus de coordination.</p>
+              </div>
+            </label>
+            <label class="choice-card" for="nb-admin-9">
+              <input type="radio" name="nb-admin-choice" id="nb-admin-9" value="9">
+              <div class="choice-card__body">
+                <span class="choice-card__label">9 administrateurs</span>
+                <p class="choice-card__desc">Conseil large. Utile seulement si la gouvernance multi-parties l’exige vraiment.</p>
+              </div>
+            </label>
           </div>
-          <div>
-            <label class="field-label" for="gov-chair-org-label">Nom interne de la présidence</label>
-            <input type="text" id="gov-chair-org-label" class="form-input input" placeholder="ex. Présidence (ou un nom propre à votre culture)">
-            <p class="gov-layer-hint">Fonction juridique : Présidence du conseil — l’appellation interne ne masque pas la responsabilité.</p>
-          </div>
+          <select id="nb-admin" hidden aria-hidden="true" tabindex="-1">
+            <option value="3">3</option>
+            <option value="5" selected>5</option>
+            <option value="7">7</option>
+            <option value="9">9</option>
+          </select>
         </div>
-        <div id="gov-role-mapping" class="mt-4"></div>
-        <div id="gov-power-preview" class="coherence-box mt-4">
-          <p><strong>Assemblée conserve</strong> : mission, charte, dissolution (compétences réservées).</p>
-          <p><strong>Conseil</strong> : gestion courante (délégable dans les limites).</p>
+        <div class="q-block">
+          <p class="q-block__title">Comment appeler la présidence en interne&nbsp;? <span class="text-muted fw-400">(optionnel)</span></p>
+          <p class="q-block__help">Le terme juridique reste « présidence du conseil ». Le nom interne ne masque pas la responsabilité.</p>
+          <input type="text" id="gov-chair-org-label" class="form-input input" placeholder="ex. Présidence">
+        </div>
+        <div id="gov-role-mapping" class="mt-2"></div>
+        <div id="gov-power-preview" class="coherence-box mt-3">
+          <p><strong>Assemblée</strong> : mission, règles fondamentales, dissolution.</p>
+          <p><strong>Conseil</strong> : gestion courante, dans les limites fixées.</p>
         </div>
       </div>
 
-      <!-- 7. Économie collective -->
+      <!-- 7. Économie -->
       <div id="s7" class="section section-card wizard-step">
-        <div class="section-head"><h3>Économie collective</h3></div>
-        <div class="chip-row">
-          <span class="chip chip--mutua">Choix Mutua</span>
-          <span class="chip chip--law">Obligation légale</span>
-        </div>
-        <p class="journey-intro">Réserves, ristournes et fin d’exercice — pour que l’économie serve la mission.</p>
-        <div class="form-grid form-grid--2">
-          <div>
-            <label class="field-label" for="exercice-fin">Fin d’exercice</label>
-            <select id="exercice-fin" class="form-input select"></select>
+        <div class="section-head"><h3>Parts et exercice</h3></div>
+        <div class="q-block">
+          <p class="q-block__title">Quelles règles de parts et de calendrier&nbsp;?</p>
+          <p class="q-block__help">Valeurs indicatives pour le dossier d’assemblée. Un professionnel confirmera les montants et la réserve selon la loi.</p>
+          <div class="form-grid form-grid--2">
+            <div>
+              <label class="field-label" for="exercice-fin">Fin d’exercice</label>
+              <select id="exercice-fin" class="form-input select"></select>
+            </div>
+            <div>
+              <label class="field-label" for="parts-sociales">Parts sociales requises (nombre)</label>
+              <input type="number" id="parts-sociales" value="1" min="1" class="form-input input">
+            </div>
+            <div>
+              <label class="field-label" for="valeur-part">Valeur d’une part ($)</label>
+              <input type="text" id="valeur-part" value="10" class="form-input input">
+            </div>
           </div>
-          <div>
-            <label class="field-label" for="parts-sociales">Parts sociales (nombre)</label>
-            <input type="number" id="parts-sociales" value="1" min="1" class="form-input input">
-          </div>
-          <div>
-            <label class="field-label" for="valeur-part">Valeur d’une part</label>
-            <input type="text" id="valeur-part" value="10" class="form-input input">
-          </div>
-          <div style="grid-column:1/-1">
-            <label class="checkbox-card">
-              <input type="checkbox" id="reserve-impartageable" class="mt-1" checked disabled>
-              <div class="flex-1"><span class="fw-600">Réserve impartageable (recommandée Mutua)</span>
-              <p class="text-sm text-muted" style="margin:2px 0 0">Expression locale à confirmer avec un professionnel.</p></div>
-            </label>
-          </div>
+          <p class="field-hint mt-3">Réserve impartageable : prévue par défaut dans le dossier (à confirmer localement).</p>
+          <input type="checkbox" id="reserve-impartageable" checked hidden aria-hidden="true">
         </div>
       </div>
 
-      <!-- 8. Continuité et crises -->
+      <!-- 8. Mandats -->
       <div id="s8" class="section section-card wizard-step">
-        <div class="section-head"><h3>Continuité et situations de crise</h3></div>
-        <div class="chip-row">
-          <span class="chip chip--mutua">Choix Mutua</span>
-          <span class="chip chip--pro">À valider professionnellement</span>
-        </div>
-        <p class="journey-intro">Quelques choix essentiels. Les garde-fous Mutua (urgence, discipline, dissolution) sont appliqués par défaut — vous pouvez les ajuster si besoin.</p>
-        <div class="form-grid form-grid--2">
-          <div>
-            <label class="field-label" for="mandat-annees">Durée du mandat des administrateurs (ans)</label>
-            <select id="mandat-annees" class="form-input select">
-              <option value="1">1</option>
-              <option value="2">2</option>
-              <option value="3" selected>3</option>
-            </select>
-          </div>
-        </div>
-        <label class="checkbox-card mt-3">
-          <input type="checkbox" id="gov-staggered" class="mt-1" checked>
-          <div class="flex-1"><span class="fw-600">Élections alternées (recommandé)</span>
-          <p class="text-sm text-muted" style="margin:2px 0 0">Continuité du conseil et renouvellement démocratique.</p></div>
-        </label>
-        <details class="mt-4">
-          <summary class="text-sm text-muted" style="cursor:pointer">Options avancées (optionnel)</summary>
-          <div class="stack-2 mt-2">
-            <label class="checkbox-card">
-              <input type="checkbox" id="gov-emergency" class="mt-1" checked>
-              <div class="flex-1"><span class="fw-600">Pouvoir d’urgence limité</span></div>
+        <div class="section-head"><h3>Mandats et continuité</h3></div>
+        <div class="q-block">
+          <p class="q-block__title">Quelle durée de mandat pour les administrateurs&nbsp;?</p>
+          <p class="q-block__help">Plus long = plus de stabilité. Plus court = renouvellement plus fréquent.</p>
+          <div class="choice-list" role="radiogroup" aria-label="Durée du mandat">
+            <label class="choice-card" for="mandat-1">
+              <input type="radio" name="mandat-choice" id="mandat-1" value="1">
+              <div class="choice-card__body">
+                <span class="choice-card__label">1 an</span>
+                <p class="choice-card__desc">Renouvellement fréquent. Utile en phase de démarrage très expérimentale.</p>
+              </div>
             </label>
-            <label class="checkbox-card">
-              <input type="checkbox" id="gov-emergency-ratify" class="mt-1" checked>
-              <div class="flex-1"><span class="fw-600">Ratification des mesures urgentes</span></div>
+            <label class="choice-card" for="mandat-2">
+              <input type="radio" name="mandat-choice" id="mandat-2" value="2">
+              <div class="choice-card__body">
+                <span class="choice-card__label">2 ans</span>
+                <p class="choice-card__desc">Compromis entre apprentissage et redevabilité.</p>
+              </div>
             </label>
-            <label class="checkbox-card">
-              <input type="checkbox" id="gov-discipline-full" class="mt-1" checked>
-              <div class="flex-1"><span class="fw-600">Procédure disciplinaire complète</span></div>
-            </label>
-            <label class="checkbox-card">
-              <input type="checkbox" id="gov-dissolution-assets" class="mt-1" checked>
-              <div class="flex-1"><span class="fw-600">Destination des actifs à la dissolution</span></div>
-            </label>
-            <label class="checkbox-card">
-              <input type="checkbox" id="gov-founder-plan" class="mt-1">
-              <div class="flex-1"><span class="fw-600">Plan de départ du fondateur</span></div>
+            <label class="choice-card is-selected" for="mandat-3">
+              <input type="radio" name="mandat-choice" id="mandat-3" value="3" checked>
+              <div class="choice-card__body">
+                <span class="choice-card__label">3 ans</span>
+                <p class="choice-card__desc">Durée courante pour une première constitution : le conseil a le temps d’agir.</p>
+              </div>
             </label>
           </div>
-        </details>
+          <select id="mandat-annees" hidden aria-hidden="true" tabindex="-1">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3" selected>3</option>
+          </select>
+        </div>
+        <div class="q-block">
+          <p class="q-block__title">Voulez-vous des élections alternées&nbsp;?</p>
+          <p class="q-block__help">Une partie du conseil est élue à chaque assemblée, pour éviter un renouvellement total d’un coup.</p>
+          <div class="choice-list" role="radiogroup" aria-label="Élections alternées">
+            <label class="choice-card is-selected" for="stagger-yes">
+              <input type="radio" name="stagger-choice" id="stagger-yes" value="yes" checked>
+              <div class="choice-card__body">
+                <span class="choice-card__label">Oui — élections alternées</span>
+                <p class="choice-card__desc">Recommandé : continuité du savoir-faire et renouvellement démocratique progressif.</p>
+              </div>
+            </label>
+            <label class="choice-card" for="stagger-no">
+              <input type="radio" name="stagger-choice" id="stagger-no" value="no">
+              <div class="choice-card__body">
+                <span class="choice-card__label">Non — mandat simultané</span>
+                <p class="choice-card__desc">Tous les sièges peuvent arriver à terme ensemble. Plus simple, mais risque de rupture de continuité.</p>
+              </div>
+            </label>
+          </div>
+          <input type="checkbox" id="gov-staggered" checked hidden aria-hidden="true">
+        </div>
+        <!-- Sane defaults for assembly dossier (no checkbox fatigue) -->
+        <input type="checkbox" id="gov-emergency" checked hidden>
+        <input type="checkbox" id="gov-emergency-ratify" checked hidden>
+        <input type="checkbox" id="gov-discipline-full" checked hidden>
+        <input type="checkbox" id="gov-dissolution-assets" checked hidden>
+        <input type="checkbox" id="gov-founder-plan" hidden>
       </div>
 
-      <!-- 9. Politiques optionnelles -->
+      <!-- 9. Politique -->
       <div id="s9" class="section section-card wizard-step">
-        <div class="section-head"><h3>Politiques optionnelles</h3></div>
-        <div class="chip-row">
-          <span class="chip chip--user">Préférence utilisateur</span>
+        <div class="section-head"><h3>Engagements volontaires</h3></div>
+        <div class="q-block">
+          <p class="q-block__title">Souhaitez-vous un module environnement dans le dossier&nbsp;?</p>
+          <p class="q-block__help">Ce n’est pas une règle de constitution. C’est une politique révisable par le conseil.</p>
+          <div class="choice-list" role="radiogroup" aria-label="Module environnement">
+            <label class="choice-card" for="env-yes">
+              <input type="radio" name="env-choice" id="env-yes" value="yes">
+              <div class="choice-card__body">
+                <span class="choice-card__label">Oui — inclure le module</span>
+                <p class="choice-card__desc">Ajoute une politique de préférences d’achat / environnement, hors Core, non constitutionnelle.</p>
+              </div>
+            </label>
+            <label class="choice-card is-selected" for="env-no">
+              <input type="radio" name="env-choice" id="env-no" value="no" checked>
+              <div class="choice-card__body">
+                <span class="choice-card__label">Non — plus tard</span>
+                <p class="choice-card__desc">Le dossier reste centré sur la constitution. Vous pourrez ajouter des politiques après l’assemblée.</p>
+              </div>
+            </label>
+          </div>
+          <input type="checkbox" id="gov-policy-env" hidden aria-hidden="true">
+          <input type="checkbox" id="accept-guide" checked hidden aria-hidden="true">
+          <input type="checkbox" id="analytics-optin" hidden aria-hidden="true">
         </div>
-        <p class="journey-intro">Une seule question volontaire. Le guide de fonctionnement est inclus par défaut.</p>
-        <label class="checkbox-card mt-3">
-          <input type="checkbox" id="gov-policy-env" class="mt-1">
-          <div class="flex-1"><span class="fw-600">Ajouter un module environnement (volontaire)</span>
-          <p class="text-sm text-muted" style="margin:2px 0 0">Préférences d’achat — niveau politique, révisable.</p></div>
-        </label>
-        <input type="checkbox" id="accept-guide" checked hidden aria-hidden="true">
-        <input type="checkbox" id="analytics-optin" hidden aria-hidden="true">
       </div>
 
-      <!-- 10. Test de résilience -->
+      <!-- 10. Résilience (auto) -->
       <div id="s10" class="section section-card wizard-step">
-        <div class="section-head"><h3>Test de résilience</h3></div>
-        <div class="chip-row">
-          <span class="chip chip--mutua">Choix Mutua</span>
-          <span class="chip chip--pro">À valider professionnellement</span>
+        <div class="section-head"><h3>Contrôle de résilience</h3></div>
+        <div class="q-block">
+          <p class="q-block__title">Votre dossier résiste-t-il aux situations de crise&nbsp;?</p>
+          <p class="q-block__help">Analyse automatique (démission, quorum, urgence…). Aucune case à cocher — relancez seulement si vous changez des choix plus haut.</p>
+          <button type="button" class="btn btn--secondary" id="gov-run-resilience">Relancer l’analyse</button>
+          <div id="gov-resilience-panel" class="mt-4" aria-live="polite"></div>
         </div>
-        <p class="journey-intro">Analyse automatique des situations de crise (démission, quorum, urgence…). Relancez si vous changez des choix plus haut.</p>
-        <button type="button" class="btn btn--secondary" id="gov-run-resilience">Relancer l’analyse</button>
-        <div id="gov-resilience-panel" class="mt-4" aria-live="polite"></div>
       </div>
 
-      <!-- 11. Revue de cohérence -->
+      <!-- 11. Synthèse -->
       <div id="s11" class="section section-card wizard-step">
-        <div class="section-head"><h3>Revue de cohérence</h3></div>
-        <div class="chip-row">
-          <span class="chip chip--mutua">Choix Mutua</span>
-          <span class="chip chip--pro">À valider professionnellement</span>
-        </div>
-        <p class="journey-intro">Alignement lieu · type · mission · membres · pouvoir · économie · continuité.</p>
-        <div class="coherence-box" id="coherence-summary" aria-live="polite">
-          <ul id="coherence-list"></ul>
+        <div class="section-head"><h3>Synthèse avant dossier</h3></div>
+        <div class="q-block">
+          <p class="q-block__title">Vérifiez l’alignement de vos réponses</p>
+          <p class="q-block__help">Lieu, type, mission, membres, conseil, économie, continuité.</p>
+          <div class="coherence-box" id="coherence-summary" aria-live="polite">
+            <ul id="coherence-list"></ul>
+          </div>
         </div>
       </div>
 
-      <!-- 12. Dossier final -->
+      <!-- 12. Assemblée de constitution -->
       <div id="s12" class="section section-card wizard-step">
-        <div class="section-head"><h3>Dossier final</h3></div>
-        <div class="chip-row">
-          <span class="chip chip--user">Vos documents restent les vôtres</span>
-          <span class="chip chip--pro">À valider professionnellement</span>
+        <div class="section-head"><h3>Dossier d’assemblée</h3></div>
+        <div class="assembly-ready-box">
+          <h4>Prêt pour la première assemblée de constitution</h4>
+          <p>Un document unique, propre et cohérent, à présenter aux membres fondateurs puis à faire relire par un professionnel avant tout dépôt officiel. Ce n’est pas un avis juridique ni un formulaire de registre déjà rempli.</p>
         </div>
-        <p class="journey-intro">
-          <strong>Livrable principal :</strong> un <em>document maître unique</em>
-          (« Dossier de constitution et de gouvernance de [coopérative] »), cohérent et professionnel.
-          Les modules internes (résumé, charte, résilience, etc.) restent structurés dans le modèle,
-          mais sont assemblés en <strong>sections et annexes d’un seul document</strong> — pas treize fichiers.
-        </p>
         <div id="gov-docs-preview" class="coherence-box" style="margin-bottom:1rem"></div>
         <div class="generator-sticky-actions" style="flex-wrap:wrap;gap:0.5rem">
-          <button type="button" id="gov-preview-master" class="btn btn--secondary">Aperçu du document maître</button>
-          <button type="button" id="gov-export-master-odt" class="btn btn--primary btn--lg">Télécharger le dossier complet</button>
+          <button type="button" id="gov-preview-master" class="btn btn--secondary">Aperçu</button>
+          <button type="button" id="gov-export-master-odt" class="btn btn--primary btn--lg">Télécharger le dossier (ODT)</button>
           <details id="gov-advanced-exports" style="width:100%;margin-top:0.5rem">
-            <summary class="text-sm" style="cursor:pointer">Options avancées</summary>
+            <summary class="text-sm" style="cursor:pointer">Autres formats</summary>
             <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.5rem">
               <button type="button" id="gov-export-master-html" class="btn btn--secondary">HTML imprimable</button>
-              <button type="button" id="gov-export-json" class="btn btn--ghost">Données structurées (governance-data.json)</button>
+              <button type="button" id="gov-export-json" class="btn btn--ghost">Données techniques (JSON)</button>
             </div>
           </details>
         </div>
-        <p class="field-hint" style="margin-top:0.75rem">Le JSON est une sauvegarde technique du modèle, pas le livrable entrepreneur.</p>
       </div>
 
     </form>
@@ -439,6 +448,37 @@ window.addEventListener('DOMContentLoaded', function () {
     var el = document.getElementById(id);
     if (el) { el.addEventListener('change', refreshMission); el.addEventListener('input', refreshMission); }
   });
+
+  // Sync explained radio choices → hidden model fields
+  function wireRadios(name, apply) {
+    document.querySelectorAll('input[name="' + name + '"]').forEach(function (r) {
+      r.addEventListener('change', function () {
+        if (!r.checked) return;
+        apply(r.value);
+        document.querySelectorAll('input[name="' + name + '"]').forEach(function (x) {
+          var card = x.closest('.choice-card');
+          if (card) card.classList.toggle('is-selected', x.checked);
+        });
+      });
+    });
+  }
+  wireRadios('nb-admin-choice', function (v) {
+    var s = document.getElementById('nb-admin');
+    if (s) s.value = v;
+  });
+  wireRadios('mandat-choice', function (v) {
+    var s = document.getElementById('mandat-annees');
+    if (s) s.value = v;
+  });
+  wireRadios('stagger-choice', function (v) {
+    var c = document.getElementById('gov-staggered');
+    if (c) c.checked = v === 'yes';
+  });
+  wireRadios('env-choice', function (v) {
+    var c = document.getElementById('gov-policy-env');
+    if (c) c.checked = v === 'yes';
+  });
+
   var chair = document.getElementById('gov-chair-org-label');
   if (chair) {
     chair.addEventListener('input', function () {

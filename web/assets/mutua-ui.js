@@ -246,10 +246,36 @@
     }
 
     function validateStep(stepEl) {
+      // Explained radio groups: require one selection when present
+      const groups = {};
+      stepEl.querySelectorAll('input[type="radio"]').forEach(function (r) {
+        if (r.disabled || r.hidden) return;
+        if (!groups[r.name]) groups[r.name] = [];
+        groups[r.name].push(r);
+      });
+      for (const name of Object.keys(groups)) {
+        const radios = groups[name];
+        const visible = radios.some(function (r) {
+          return r.offsetParent !== null || (r.closest && r.closest('.choice-list') && !r.closest('[hidden]'));
+        });
+        if (!visible) continue;
+        if (!radios.some(function (r) { return r.checked; })) {
+          if (feedback) {
+            feedback.hidden = false;
+            feedback.dataset.kind = 'user-error';
+            feedback.textContent = isFr
+              ? 'Choisissez une option pour continuer.'
+              : 'Please choose an option to continue.';
+          }
+          radios[0].focus();
+          return false;
+        }
+      }
       const fields = stepEl.querySelectorAll('input, select, textarea');
       for (const f of fields) {
-        if (f.disabled || f.type === 'hidden') continue;
-        if (f.offsetParent === null && !f.required) continue;
+        if (f.disabled || f.type === 'hidden' || f.type === 'radio') continue;
+        // Skip visually hidden model fields driven by choice cards
+        if (f.offsetParent === null) continue;
         if (typeof f.checkValidity === 'function' && !f.checkValidity()) {
           const label = stepEl.querySelector('label[for="' + f.id + '"]');
           if (feedback) {
@@ -262,6 +288,18 @@
           f.reportValidity();
           return false;
         }
+      }
+      // Hidden coop-type select still needs a value when choices exist
+      const typeSel = stepEl.querySelector('#coop-type');
+      if (typeSel && stepEl.querySelector('#coop-type-choices') && !typeSel.value) {
+        if (feedback) {
+          feedback.hidden = false;
+          feedback.dataset.kind = 'user-error';
+          feedback.textContent = isFr
+            ? 'Choisissez le type de coopérative pour continuer.'
+            : 'Choose a co-operative type to continue.';
+        }
+        return false;
       }
       if (feedback) {
         feedback.hidden = true;
