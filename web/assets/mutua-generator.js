@@ -1785,8 +1785,14 @@
         btn.type = 'button';
         btn.setAttribute('role', 'option');
         const city = cityLabelFromResult(r);
-        btn.innerHTML = '<span>' + city.replace(/</g, '') + '</span>' +
-          '<span class="city-suggestions__meta">' + (r.display_name || '').replace(/</g, '') + '</span>';
+        // External geo data: build text nodes, never markup.
+        const cityEl = document.createElement('span');
+        cityEl.textContent = city;
+        const metaEl = document.createElement('span');
+        metaEl.className = 'city-suggestions__meta';
+        metaEl.textContent = r.display_name || '';
+        btn.appendChild(cityEl);
+        btn.appendChild(metaEl);
         btn.addEventListener('click', () => {
           cityInput.value = city;
           const region = resolveRegionFromResult(r, jurKey);

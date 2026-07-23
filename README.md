@@ -10,7 +10,7 @@ Founder product: choose a place, describe a co-operative project, complete a gui
 
 - Studio **consumes** jurisdiction packs; it is not the source of law.
 - Jurisdiction truth loads only from the Registry and versioned packs (`mutua-jurisdictions` / generation by `mutua-ops`).
-- Display pack grades S0–S3 honestly.
+- Show each territory's coverage status honestly (`live` / `scaffold`); **no founder-facing grade ladder** (see hub `GOVERNANCE.md`).
 - User documents remain under the user’s control — see [OUTPUTS](https://github.com/azdak919/mutua/blob/main/OUTPUTS.md).
 
 ## Run
@@ -18,7 +18,7 @@ Founder product: choose a place, describe a co-operative project, complete a gui
 ```bash
 python3 -m http.server 8080
 # open http://localhost:8080
-node --test tests/pack-loader.test.js
+node --test tests/*.test.js
 ```
 
 ## Ecosystem

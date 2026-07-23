@@ -462,6 +462,20 @@ a:hover { color: var(--accent-hover); }
   border-color: color-mix(in srgb, #f59e0b 40%, var(--border));
   background: color-mix(in srgb, #f59e0b 12%, transparent);
 }
+.jur-identity__draft-note {
+  margin: 0.6rem 0 0;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--muted);
+  border: 1px solid color-mix(in srgb, #f59e0b 30%, var(--border));
+  border-radius: 10px;
+  background: color-mix(in srgb, #f59e0b 7%, transparent);
+}
+.jur-identity__draft-note a {
+  color: var(--accent);
+  font-weight: 600;
+}
 .jur-identity__change {
   margin-left: auto;
   color: var(--accent);
