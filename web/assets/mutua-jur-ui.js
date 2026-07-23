@@ -259,53 +259,163 @@
     },
   };
 
-  /** Subnational emblems (no reliable Unicode flag) — creative but consistent. */
-  const EMBLEMS = {
-    qc: {
-      kind: 'emblem',
-      className: 'jur-flag--qc',
-      glyph: '⚜',
+  /**
+   * Legacy short Canadian leaf ids → hierarchical (like au-nsw).
+   * Bookmarks ?jur=qc still resolve.
+   */
+  const LEGACY_LEAF_ALIASES = {
+    qc: 'ca-qc',
+    on: 'ca-on',
+    mb: 'ca-mb',
+    bc: 'ca-bc',
+    ab: 'ca-ab',
+    sk: 'ca-sk',
+    fed: 'ca-fed',
+  };
+
+  function canonicalLeafKey(jurKey) {
+    const k = String(jurKey || '').toLowerCase();
+    return LEGACY_LEAF_ALIASES[k] || k;
+  }
+
+  /**
+   * Country flags — lipis/flag-icons (MIT) via jsDelivr.
+   * https://github.com/lipis/flag-icons
+   */
+  function countryFlagSrc(iso2) {
+    const cc = String(iso2 || '').toLowerCase();
+    if (!/^[a-z]{2}$/.test(cc)) return null;
+    // 4x3 SVG — crisp at any size; PNG fallback via flagcdn
+    return {
+      src: 'https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/flags/4x3/' + cc + '.svg',
+      srcPng: 'https://flagcdn.com/w80/' + cc + '.png',
+      srcPng2x: 'https://flagcdn.com/w160/' + cc + '.png',
+    };
+  }
+
+  /**
+   * Subnational flags — Wikimedia Commons (public domain / free licenses).
+   * Prefer real flags over monograms; emoji only when widely supported (GB nations).
+   */
+  const SUBDIVISION_FLAGS = {
+    // Canada — provinces & territories (path CA/* → ca-*)
+    'ca-qc': {
+      kind: 'image',
+      src: 'https://upload.wikimedia.org/wikipedia/commons/5/5f/Flag_of_Quebec.svg',
       title: 'Québec',
-      aria: 'Emblème du Québec (fleur de lys)',
+      credit: 'Wikimedia Commons',
     },
-    on: {
-      kind: 'emblem',
-      className: 'jur-flag--on',
-      glyph: 'ON',
+    'ca-on': {
+      kind: 'image',
+      src: 'https://upload.wikimedia.org/wikipedia/commons/8/88/Flag_of_Ontario.svg',
       title: 'Ontario',
-      aria: 'Drapeau stylisé de l’Ontario',
+      credit: 'Wikimedia Commons',
     },
-    mb: {
-      kind: 'emblem',
-      className: 'jur-flag--mb',
-      glyph: 'MB',
+    'ca-mb': {
+      kind: 'image',
+      src: 'https://upload.wikimedia.org/wikipedia/commons/c/c4/Flag_of_Manitoba.svg',
       title: 'Manitoba',
-      aria: 'Emblème Manitoba',
+      credit: 'Wikimedia Commons',
     },
-    bc: {
-      kind: 'emblem',
-      className: 'jur-flag--bc',
-      glyph: 'BC',
+    'ca-bc': {
+      kind: 'image',
+      src: 'https://upload.wikimedia.org/wikipedia/commons/b/b8/Flag_of_British_Columbia.svg',
       title: 'British Columbia',
-      aria: 'Emblème British Columbia',
+      credit: 'Wikimedia Commons',
     },
-    ab: {
-      kind: 'emblem',
-      className: 'jur-flag--ab',
-      glyph: 'AB',
+    'ca-ab': {
+      kind: 'image',
+      src: 'https://upload.wikimedia.org/wikipedia/commons/f/f5/Flag_of_Alberta.svg',
       title: 'Alberta',
-      aria: 'Emblème Alberta',
+      credit: 'Wikimedia Commons',
     },
-    sk: {
-      kind: 'emblem',
-      className: 'jur-flag--sk',
-      glyph: 'SK',
+    'ca-sk': {
+      kind: 'image',
+      src: 'https://upload.wikimedia.org/wikipedia/commons/b/bb/Flag_of_Saskatchewan.svg',
       title: 'Saskatchewan',
-      aria: 'Emblème Saskatchewan',
+      credit: 'Wikimedia Commons',
     },
-    // UK nations — Unicode subdivision flags where widely supported
-    'gb-ews': { kind: 'emoji', emoji: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', title: 'England' },
-    'gb-sct': { kind: 'emoji', emoji: '🏴󠁧󠁢󠁳󠁣󠁴󠁿', title: 'Scotland' },
+    'ca-fed': {
+      kind: 'country',
+      iso: 'ca',
+      title: 'Canada (fédéral)',
+    },
+    // Australia
+    'au-nsw': {
+      kind: 'image',
+      src: 'https://upload.wikimedia.org/wikipedia/commons/0/00/Flag_of_New_South_Wales.svg',
+      title: 'New South Wales',
+    },
+    'au-vic': {
+      kind: 'image',
+      src: 'https://upload.wikimedia.org/wikipedia/commons/0/08/Flag_of_Victoria_%28Australia%29.svg',
+      title: 'Victoria',
+    },
+    'au-qld': {
+      kind: 'image',
+      src: 'https://upload.wikimedia.org/wikipedia/commons/0/04/Flag_of_Queensland.svg',
+      title: 'Queensland',
+    },
+    'au-wa': {
+      kind: 'image',
+      src: 'https://upload.wikimedia.org/wikipedia/commons/a/a5/Flag_of_Western_Australia.svg',
+      title: 'Western Australia',
+    },
+    'au-sa': {
+      kind: 'image',
+      src: 'https://upload.wikimedia.org/wikipedia/commons/f/fd/Flag_of_South_Australia.svg',
+      title: 'South Australia',
+    },
+    'au-tas': {
+      kind: 'image',
+      src: 'https://upload.wikimedia.org/wikipedia/commons/4/46/Flag_of_Tasmania.svg',
+      title: 'Tasmania',
+    },
+    'au-act': {
+      kind: 'image',
+      src: 'https://upload.wikimedia.org/wikipedia/commons/8/8c/Flag_of_the_Australian_Capital_Territory.svg',
+      title: 'Australian Capital Territory',
+    },
+    'au-nt': {
+      kind: 'image',
+      src: 'https://upload.wikimedia.org/wikipedia/commons/b/b7/Flag_of_the_Northern_Territory.svg',
+      title: 'Northern Territory',
+    },
+    // US
+    'us-ny': {
+      kind: 'image',
+      src: 'https://upload.wikimedia.org/wikipedia/commons/1/1a/Flag_of_New_York.svg',
+      title: 'New York',
+    },
+    'us-ca': {
+      kind: 'image',
+      src: 'https://upload.wikimedia.org/wikipedia/commons/0/01/Flag_of_California.svg',
+      title: 'California',
+    },
+    'us-fed': {
+      kind: 'country',
+      iso: 'us',
+      title: 'United States (federal)',
+    },
+    // UK nations — regional indicator sequences + image fallback
+    'gb-ews': {
+      kind: 'emoji',
+      emoji: '🏴󠁧󠁢󠁥󠁮󠁧󠁿',
+      title: 'England',
+      src: 'https://upload.wikimedia.org/wikipedia/commons/b/be/Flag_of_England.svg',
+    },
+    'gb-sct': {
+      kind: 'emoji',
+      emoji: '🏴󠁧󠁢󠁳󠁣󠁴󠁿',
+      title: 'Scotland',
+      src: 'https://upload.wikimedia.org/wikipedia/commons/1/10/Flag_of_Scotland.svg',
+    },
+    // EU SCE — EU flag
+    'eu-sce': {
+      kind: 'country',
+      iso: 'eu',
+      title: 'European Union (SCE)',
+    },
   };
 
   /** Default place examples by ISO country (future packs inherit automatically). */
@@ -386,25 +496,25 @@
 
   /** Jurisdiction-specific overrides (law-local examples). Never cross-bleed (no Ontario on AU). */
   const JUR_EXAMPLES = {
-    qc: {
+    'ca-qc': {
       cities: 'Montréal, Rimouski, Gatineau…',
       regions: [], // filled by admin regions select
       name: 'Ferme des Quatre Vents',
       activity: 'culture maraîchère et vente locale',
     },
-    on: {
+    'ca-on': {
       cities: 'Toronto, Thunder Bay, Ottawa…',
       regions: ['Northern Ontario', 'Eastern Ontario', 'Southwestern Ontario', 'Central Ontario', 'Greater Toronto Area', 'Ottawa'],
       name: 'Lakeside Worker Co-op',
       activity: 'vegetable farming and local sales',
     },
-    mb: {
+    'ca-mb': {
       cities: 'Winnipeg, Brandon, Thompson…',
       regions: ['Winnipeg Capital', 'Southern Manitoba', 'Northern Manitoba'],
       name: 'Prairie Worker Co-op',
       activity: 'local food and services',
     },
-    bc: {
+    'ca-bc': {
       cities: 'Vancouver, Victoria, Prince George…',
       regions: ['Lower Mainland', 'Vancouver Island', 'Interior', 'Northern BC'],
       name: 'Coastal Worker Co-op',
@@ -525,62 +635,100 @@
 
   /**
    * Resolve flag presentation for any pack (auto for future leaves).
-   * Priority: known emblem → country flag image + emoji → monogram.
+   * Priority: subdivision open image → country flag (flag-icons MIT) → monogram.
    */
   function resolveFlag(jurKey, meta) {
-    const key = String(jurKey || '').toLowerCase();
-    if (EMBLEMS[key]) {
-      return Object.assign({ key: key }, EMBLEMS[key]);
+    const key = canonicalLeafKey(jurKey);
+    const sub = SUBDIVISION_FLAGS[key];
+    if (sub) {
+      if (sub.kind === 'image' || sub.kind === 'emoji') {
+        return Object.assign({ key: key }, sub);
+      }
+      if (sub.kind === 'country' && sub.iso) {
+        const assets = countryFlagSrc(sub.iso);
+        return {
+          kind: 'country',
+          key: key,
+          iso: sub.iso,
+          emoji: countryFlagEmoji(sub.iso),
+          src: assets && assets.src,
+          srcPng: assets && assets.srcPng,
+          src2x: assets && assets.srcPng2x,
+          title: sub.title || sub.iso.toUpperCase(),
+        };
+      }
     }
     const cc = iso2(meta);
     if (cc) {
+      const assets = countryFlagSrc(cc);
       return {
         kind: 'country',
+        key: key,
         iso: cc,
         emoji: countryFlagEmoji(cc),
-        // flagcdn covers ISO 3166-1; future packs with countryCodes just work
-        src: 'https://flagcdn.com/w80/' + cc + '.png',
-        src2x: 'https://flagcdn.com/w160/' + cc + '.png',
+        src: assets && assets.src,
+        srcPng: assets && assets.srcPng,
+        src2x: assets && assets.srcPng2x,
         title: (meta && (meta.countryName || meta.name)) || cc.toUpperCase(),
       };
     }
     const id = (meta && meta.id) || key.toUpperCase() || '?';
     return {
       kind: 'mono',
-      glyph: String(id).slice(0, 3),
+      key: key,
+      glyph: String(id).replace(/^ca-|^au-|^us-|^gb-|^eu-/i, '').slice(0, 3).toUpperCase() || '?',
       title: (meta && meta.name) || id,
     };
   }
 
   function flagHtml(flag) {
     if (!flag) return '';
-    if (flag.kind === 'country') {
+    const title = esc(flag.title || '');
+    // Real subdivision flag image (Wikimedia / free)
+    if (flag.kind === 'image' && flag.src) {
       return (
-        '<span class="jur-flag jur-flag--country notranslate" translate="no" title="' + esc(flag.title) + '">' +
-          '<img class="jur-flag__img" src="' + esc(flag.src) + '" srcset="' + esc(flag.src2x) + ' 2x" ' +
-            'width="40" height="30" alt="" loading="lazy" decoding="async" ' +
-            'onerror="this.style.display=\'none\';this.nextElementSibling.hidden=false">' +
-          '<span class="jur-flag__emoji" hidden aria-hidden="true">' + (flag.emoji || '🏳️') + '</span>' +
+        '<span class="jur-flag jur-flag--image notranslate" translate="no" title="' + title + '" role="img" aria-label="' + title + '">' +
+          '<img class="jur-flag__img" src="' + esc(flag.src) + '" width="40" height="30" alt="" ' +
+            'loading="lazy" decoding="async" referrerpolicy="no-referrer" ' +
+            'onerror="this.closest(\'.jur-flag\').classList.add(\'jur-flag--broken\')">' +
+        '</span>'
+      );
+    }
+    if (flag.kind === 'country') {
+      const emoji = flag.emoji || '🏳️';
+      // SVG (flag-icons) first; PNG (flagcdn) then emoji
+      return (
+        '<span class="jur-flag jur-flag--country notranslate" translate="no" title="' + title + '">' +
+          (flag.src
+            ? '<img class="jur-flag__img" src="' + esc(flag.src) + '" width="40" height="30" alt="" ' +
+              'loading="lazy" decoding="async" referrerpolicy="no-referrer" ' +
+              'onerror="this.onerror=null;this.src=\'' + esc(flag.srcPng || '') + '\';' +
+              'if(!this.src){this.style.display=\'none\';var e=this.nextElementSibling;if(e)e.hidden=false;}">'
+            : '') +
+          '<span class="jur-flag__emoji" ' + (flag.src ? 'hidden ' : '') + 'aria-hidden="true">' + emoji + '</span>' +
         '</span>'
       );
     }
     if (flag.kind === 'emoji') {
+      // Prefer image when available (Linux emoji fonts are uneven)
+      if (flag.src) {
+        return (
+          '<span class="jur-flag jur-flag--image notranslate" translate="no" title="' + title + '" aria-label="' + title + '">' +
+            '<img class="jur-flag__img" src="' + esc(flag.src) + '" width="40" height="30" alt="" ' +
+              'loading="lazy" decoding="async" referrerpolicy="no-referrer" ' +
+              'onerror="this.style.display=\'none\';var e=this.nextElementSibling;if(e)e.hidden=false">' +
+            '<span class="jur-flag__emoji-lg" hidden aria-hidden="true">' + (flag.emoji || '') + '</span>' +
+          '</span>'
+        );
+      }
       return (
-        '<span class="jur-flag jur-flag--emoji notranslate" translate="no" title="' + esc(flag.title || '') + '" aria-label="' + esc(flag.title || '') + '">' +
+        '<span class="jur-flag jur-flag--emoji notranslate" translate="no" title="' + title + '" aria-label="' + title + '">' +
           '<span class="jur-flag__emoji-lg" aria-hidden="true">' + flag.emoji + '</span>' +
         '</span>'
       );
     }
-    if (flag.kind === 'emblem') {
-      return (
-        '<span class="jur-flag jur-flag--emblem ' + esc(flag.className || '') + ' notranslate" translate="no" ' +
-          'title="' + esc(flag.title || '') + '" role="img" aria-label="' + esc(flag.aria || flag.title || '') + '">' +
-          '<span class="jur-flag__glyph" aria-hidden="true">' + esc(flag.glyph || '') + '</span>' +
-        '</span>'
-      );
-    }
     return (
-      '<span class="jur-flag jur-flag--mono notranslate" translate="no" title="' + esc(flag.title || '') + '">' +
+      '<span class="jur-flag jur-flag--mono notranslate" translate="no" title="' + title + '">' +
         '<span class="jur-flag__glyph">' + esc(flag.glyph || '?') + '</span>' +
       '</span>'
     );
@@ -595,7 +743,7 @@
   }
 
   function examplesFor(jurKey, meta) {
-    const key = String(jurKey || '').toLowerCase();
+    const key = canonicalLeafKey(jurKey);
     // 1) Pack from bots (build_pack_projections.py) — source of truth
     if (meta && meta.examples && typeof meta.examples === 'object' && (meta.examples.cities || meta.examples.name)) {
       return meta.examples;
@@ -975,5 +1123,7 @@
     flagMarkupForEntry: flagMarkupForEntry,
     examplesFor: examplesFor,
     iso2: iso2,
+    canonicalLeafKey: canonicalLeafKey,
+    LEGACY_LEAF_ALIASES: LEGACY_LEAF_ALIASES,
   };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -5,7 +5,7 @@ const loader = require('../web/assets/pack-loader.js');
 function packFixture() {
   return {
     schemaVersion: 1,
-    leafId: 'qc',
+    leafId: 'ca-qc',
     leafVersion: '1.2.0',
     packVersion: '1.2.0',
     specVersion: '1.0.0',
@@ -13,7 +13,7 @@ function packFixture() {
     sourceCommit: 'abc123',
     path: 'CA/QC',
     id: 'CA-QC',
-    key: 'qc',
+    key: 'ca-qc',
     name: 'Québec',
     law: { name: 'Loi locale', registry: 'Registre', source_url: 'https://example.test/law' },
     lexicon: {
@@ -48,7 +48,7 @@ async function signedPack() {
 test('valid pack is ready only after hash and compatibility checks', async () => {
   const pack = await signedPack();
   const result = await loader.validateRuntimePack(pack, {
-    leafId: 'qc', version: '1.2.0', contentHash: pack.contentHash, manifestHash: pack.contentHash,
+    leafId: 'ca-qc', version: '1.2.0', contentHash: pack.contentHash, manifestHash: pack.contentHash,
   });
   assert.equal(result.status, 'ready');
 });
@@ -86,16 +86,16 @@ test('unknown leaf is not-found without a network request', async () => {
 
 test('transport failure is distinct from an incomplete pack', async () => {
   const registry = {
-    jurisdictions: [{ id: 'qc', current_pack_version: '1.2.0', pack: { path: 'packs/qc/qc@1.2.0.json' } }],
+    jurisdictions: [{ id: 'ca-qc', current_pack_version: '1.2.0', pack: { path: 'packs/ca-qc/ca-qc@1.2.0.json' } }],
   };
   const network = await loader.loadPack({
-    leafId: 'qc', registry, registryUrl: 'https://example.test/registry.json',
+    leafId: 'ca-qc', registry, registryUrl: 'https://example.test/registry.json',
     fetchImpl: async () => { throw new Error('offline'); },
   });
   assert.equal(network.status, 'network-error');
 
   const incomplete = await loader.loadPack({
-    leafId: 'qc', registry, registryUrl: 'https://example.test/registry.json',
+    leafId: 'ca-qc', registry, registryUrl: 'https://example.test/registry.json',
     fetchImpl: async () => ({ status: 404, ok: false }),
   });
   assert.deepEqual(incomplete, { status: 'incomplete', missing: ['distribution.manifest'] });

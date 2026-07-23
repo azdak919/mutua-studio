@@ -179,7 +179,7 @@
     shell.insertBefore(workspace, modal || null);
     form.dataset.studioShellReady = '1';
 
-    const jur = new URLSearchParams(location.search).get('jur') || 'qc';
+    const jur = new URLSearchParams(location.search).get('jur') || 'ca-qc';
     const storageKey = 'mutua-studio-project:' + jur;
     let restored = false;
     try { restored = restoreSnapshot(form, JSON.parse(localStorage.getItem(storageKey) || 'null')); } catch (_) {}

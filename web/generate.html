@@ -428,13 +428,13 @@
 <script>
 window.addEventListener('DOMContentLoaded', function () {
   if (window.MutuaGen) {
-    MutuaGen.bootGenerator((new URLSearchParams(location.search)).get('jur') || 'qc');
+    MutuaGen.bootGenerator((new URLSearchParams(location.search)).get('jur') || 'ca-qc');
   }
   function refreshMission() {
     var ta = document.getElementById('mission-preview');
     if (!ta || !window.MutuaGen || !MutuaGen.collectData) return;
     try {
-      var jur = (new URLSearchParams(location.search)).get('jur') || 'qc';
+      var jur = (new URLSearchParams(location.search)).get('jur') || 'ca-qc';
       var data = MutuaGen.collectData(jur);
       if (data && data.mission) ta.value = data.mission;
     } catch (e) {}
@@ -483,7 +483,7 @@ window.addEventListener('DOMContentLoaded', function () {
     window.__mutuaGovReport = report;
     var packMeta = {};
     try {
-      var jur = (new URLSearchParams(location.search)).get('jur') || 'qc';
+      var jur = (new URLSearchParams(location.search)).get('jur') || 'ca-qc';
       var pack = (window.MutuaRuntimePacks && MutuaRuntimePacks[jur]) || {};
       packMeta = {
         leafId: pack.leafId || jur,

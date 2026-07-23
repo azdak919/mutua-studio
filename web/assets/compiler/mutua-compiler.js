@@ -777,7 +777,7 @@
     var blob = JSON.stringify(legal);
 
     // QC-only fingerprints
-    if (key !== 'qc') {
+    if (key !== 'ca-qc' && key !== 'qc') {
       if (/C-67\.2/.test(blob) || /Charte de la langue française/.test(blob)) {
         issues.push({
           level: 'error',

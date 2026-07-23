@@ -49,7 +49,7 @@
 
     var model = {
       schemaVersion: '1.0.0',
-      jurisdictionLeafId: (new URLSearchParams(location.search)).get('jur') || 'qc',
+      jurisdictionLeafId: (new URLSearchParams(location.search)).get('jur') || 'ca-qc',
       identity: {
         legalName: val('coop-name', 'Coopérative'),
         displayName: val('coop-name', 'Coopérative'),
