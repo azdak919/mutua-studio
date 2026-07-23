@@ -234,41 +234,16 @@
 
 
   function showGradeBanner(jurKey, pack) {
-    const host = document.getElementById('wizard-root') || document.getElementById('survey-form') || document.querySelector('main') || document.body;
-    let el = document.getElementById('mutua-grade-banner');
-    if (!el) {
-      el = document.createElement('div');
-      el.id = 'mutua-grade-banner';
-      el.className = 'pack-grade-banner';
-      el.setAttribute('role', 'status');
-      const form = document.getElementById('survey-form');
-      if (form && form.parentNode) form.parentNode.insertBefore(el, form);
-      else host.insertBefore(el, host.firstChild);
-    }
-    const grade = (pack && pack.grade) || 'S0';
-    el.dataset.grade = grade;
-    const lang = document.documentElement.lang || 'fr';
-    const hash = (pack && (pack.contentHash || pack.content_hash)) || '';
-    const ver = (pack && (pack.packVersion || pack.leafVersion)) || '';
-    const lv = (pack && pack.lastVerified) || (pack && pack.last_verified) || '';
-    const gradeLabel = {
-      S0: 'Source repérée', S1: 'Structure locale amorcée',
-      S2: 'Revue structurée', S3: 'Revue locale attestée', SX: 'Non maintenu',
-    }[grade] || 'Maturité à confirmer';
-    el.innerHTML = '<strong>Grade ' + grade + ' — ' + gradeLabel + '</strong>' +
-      (lv ? ' · vérifié ' + lv : '') +
-      '<br>' + gradeMessage(grade, lang) +
-      ((grade === 'S0' || grade === 'S1') ? '<br><strong>Non prêt pour dépôt officiel.</strong>' : '') +
-      '<details class="pack-provenance"><summary>Provenance technique</summary>' +
-      (ver ? '<span>Version du module : <code>' + ver + '</code></span>' : '') +
-      (hash ? '<span>Empreinte : <code>' + String(hash).slice(0, 18) + '…</code></span>' : '') +
-      '</details>';
+    /* Grades are internal (bots / Forge). Not shown to founders. */
+    var el = document.getElementById('mutua-grade-banner');
+    if (el) el.remove();
+    return;
   }
 
   function packFailureCopy(result, lang) {
     const fr = String(lang || 'fr').startsWith('fr');
     const copy = {
-      incomplete: fr ? ['Parcours non disponible pour ce territoire', 'Mutua connaît ce territoire, mais les informations locales nécessaires ne sont pas encore assez complètes pour vous guider sans risque.'] : ['Journey unavailable for this place', 'Mutua knows this place, but the local information needed for safe guidance is not complete yet.'],
+      incomplete: fr ? ['Données locales en cours', 'Les bots enrichissent encore ce territoire. Réessayez bientôt, ou continuez avec les modules déjà disponibles.'] : ['Local data still growing', 'Bots are still enriching this place. Try again soon, or continue with modules already available.'],
       incompatible: fr ? ['Mise à jour nécessaire', 'Cette version de Studio ne peut pas ouvrir les données publiées pour ce territoire.'] : ['Update required', 'This Studio version cannot open the data published for this place.'],
       corrupt: fr ? ['Données non vérifiables', 'Studio ne peut pas confirmer l’intégrité des informations reçues et refuse donc d’ouvrir le parcours.'] : ['Data cannot be verified', 'Studio cannot confirm the integrity of the received information and will not open the journey.'],
       'network-error': fr ? ['Connexion impossible', 'Studio n’a pas pu joindre les données publiques du territoire. Votre saisie n’est pas en cause.'] : ['Unable to connect', 'Studio could not reach the public place data. Your input is not the cause.'],
@@ -744,7 +719,7 @@
         '6.0  Hiérarchie des règles (top-down)',
       ],
     });
-    B('note', { text: 'Ce document n’est pas un avis juridique. Faites-le valider avant tout dépôt officiel. Structure identique dans toutes les juridictions Mutua — seul le droit local change l’expression.' });
+    B('note', { text: 'Document de travail Mutua — même structure partout; le droit local guide l’expression. À faire valider avant dépôt officiel.' });
 
     B('h1', { n: '1.0', title: 'Fiche d’identité' });
     B('kv', { rows: [
@@ -917,7 +892,7 @@
       ],
     });
     B('toc', { title: 'Contents', items: ['1.0  Snapshot', '2.0  Purpose (mission)', '3.0  Articles', '4.0  Field manual', '5.0  In short', '6.0  Rule hierarchy (top-down)'] });
-    B('note', { text: 'This document is not legal advice. Have it reviewed before any official filing. Same structure in every Mutua jurisdiction — only local law changes the expression.' });
+    B('note', { text: 'Mutua working document — same structure everywhere; local law guides expression. Have it reviewed before official filing.' });
     B('h1', { n: '1.0', title: 'Snapshot' });
     B('kv', { rows: [
       ['Name', nom], ['Type', tLab + ' co-operative'],
@@ -1167,7 +1142,7 @@
     if (p.leafId) lines.push((fr ? 'Leaf : ' : 'Leaf: ') + p.leafId + (p.leafVersion ? ' @ ' + p.leafVersion : ''));
     if (p.specVersion) lines.push((fr ? 'Standard : ' : 'Standard: ') + p.specVersion);
     if (p.contentHash) lines.push((fr ? 'Hash pack : ' : 'Pack hash: ') + p.contentHash);
-    if (p.grade) lines.push((fr ? 'Grade : ' : 'Grade: ') + p.grade);
+    /* grade internal — not shown in founder export text */
     if (p.lastVerified) lines.push((fr ? 'Dernière vérification pack : ' : 'Pack last verified: ') + p.lastVerified);
     lines.push((fr ? 'Généré : ' : 'Generated: ') + (p.generatedAt || new Date().toISOString()));
     lines.push(fr
