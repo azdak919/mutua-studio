@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "a1610077b6615e319629bcc087ea560db3830b44",
-  "generatedAt": "2026-07-23T10:48:42Z",
+  "sourceCommit": "7b22c097ac084d898287ebabc63d03686604bf4e",
+  "generatedAt": "2026-07-23T11:13:53Z",
   "lastVerified": "2026-07-23",
   "status": "scaffold",
   "path": "SG",
@@ -28,16 +28,16 @@
     }
   ],
   "lexicon": {
-    "mission": "purpose",
-    "missionLegal": "purpose",
-    "articles": "articles",
-    "bylaws": "bylaws",
-    "board": "board of directors",
-    "shares": "shares",
-    "patronage": "patronage returns",
-    "reserve": "indivisible reserve",
+    "mission": "mission",
+    "missionLegal": "objects",
+    "articles": "articles / constitution",
+    "bylaws": "bylaws / internal rules",
+    "board": "board / directors",
+    "shares": "shares / capital",
+    "patronage": "patronage / surplus allocation",
+    "reserve": "reserve",
     "office": "registered office",
-    "meeting": "members’ meeting"
+    "meeting": "general meeting"
   },
   "constraints": {
     "solidarityMinClasses": 0,
@@ -46,6 +46,20 @@
     "languageCharter": false
   },
   "formOptions": {
+    "schema_version": "1.0",
+    "jurisdiction": "SG",
+    "lexicon": {
+      "mission": "mission",
+      "missionLegal": "objects",
+      "articles": "articles / constitution",
+      "bylaws": "bylaws / internal rules",
+      "board": "board / directors",
+      "shares": "shares / capital",
+      "patronage": "patronage / surplus allocation",
+      "reserve": "reserve",
+      "office": "registered office",
+      "meeting": "general meeting"
+    },
     "language_options": [
       {
         "value": "en",
@@ -60,131 +74,145 @@
         "label": "Local official language"
       }
     ],
-    "lexicon": {
-      "mission": "purpose",
-      "missionLegal": "purpose",
-      "articles": "articles",
-      "bylaws": "bylaws",
-      "board": "board of directors",
-      "shares": "shares",
-      "patronage": "patronage returns",
-      "reserve": "indivisible reserve",
-      "office": "registered office",
-      "meeting": "members’ meeting"
-    },
     "cooperative_types": [
       {
         "id": "worker",
+        "label": "Worker co-operative",
+        "label_fr": "Coopérative de travailleurs",
         "ir": "worker",
-        "label": "Worker",
-        "hint": "Members work in the co-op",
+        "hint": "Members work in the co-operative.",
         "defaultMembers": {
           "user": false,
           "worker": true,
           "support": false
-        }
+        },
+        "memberMode": "worker_only"
       },
       {
         "id": "consumer",
+        "label": "Consumer / user co-operative",
+        "label_fr": "Coopérative de consommateurs",
         "ir": "consumer",
-        "label": "Consumer / user",
-        "hint": "Members use goods or services",
+        "hint": "Members use the co-operative's goods or services.",
         "defaultMembers": {
           "user": true,
           "worker": false,
           "support": false
-        }
+        },
+        "memberMode": "user_only"
       },
       {
-        "id": "producer",
-        "ir": "producer",
-        "label": "Producer / marketing",
-        "hint": "Members market or process what they produce",
-        "defaultMembers": {
-          "user": true,
-          "worker": false,
-          "support": false
-        }
-      },
-      {
-        "id": "housing",
-        "ir": "housing",
-        "label": "Housing",
-        "hint": "Members occupy or manage housing",
-        "defaultMembers": {
-          "user": true,
-          "worker": false,
-          "support": false
-        }
-      },
-      {
-        "id": "multi_stakeholder",
+        "id": "multi",
+        "label": "Multi-stakeholder co-operative",
+        "label_fr": "Coopérative multi-parties",
         "ir": "multi_stakeholder",
-        "label": "Multi-stakeholder",
-        "hint": "More than one member class",
+        "hint": "Several member classes share governance.",
         "defaultMembers": {
           "user": true,
           "worker": true,
           "support": false
-        }
+        },
+        "memberMode": "multi"
+      },
+      {
+        "id": "producer",
+        "label": "Producer co-operative",
+        "label_fr": "Coopérative de producteurs",
+        "ir": "producer",
+        "hint": "Members are independent producers using shared services.",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "user_only"
+      },
+      {
+        "id": "other",
+        "label": "Other co-operative form",
+        "label_fr": "Autre forme coopérative",
+        "ir": "other",
+        "hint": "Local statute may define additional forms.",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
       }
-    ]
+    ],
+    "mission_legal_note": "Objects under local co-operative law — SG.",
+    "journey": {
+      "style": "question_choices",
+      "document_role": "founding_assembly_dossier",
+      "notes": "Types and membership come from cooperative_types; UI is single-choice questions with explanations."
+    }
   },
   "types": [
     {
       "id": "worker",
+      "label": "Worker co-operative",
+      "label_fr": "Coopérative de travailleurs",
       "ir": "worker",
-      "label": "Worker",
-      "hint": "Members work in the co-op",
+      "hint": "Members work in the co-operative.",
       "defaultMembers": {
         "user": false,
         "worker": true,
         "support": false
-      }
+      },
+      "memberMode": "worker_only"
     },
     {
       "id": "consumer",
+      "label": "Consumer / user co-operative",
+      "label_fr": "Coopérative de consommateurs",
       "ir": "consumer",
-      "label": "Consumer / user",
-      "hint": "Members use goods or services",
+      "hint": "Members use the co-operative's goods or services.",
       "defaultMembers": {
         "user": true,
         "worker": false,
         "support": false
-      }
+      },
+      "memberMode": "user_only"
     },
     {
-      "id": "producer",
-      "ir": "producer",
-      "label": "Producer / marketing",
-      "hint": "Members market or process what they produce",
-      "defaultMembers": {
-        "user": true,
-        "worker": false,
-        "support": false
-      }
-    },
-    {
-      "id": "housing",
-      "ir": "housing",
-      "label": "Housing",
-      "hint": "Members occupy or manage housing",
-      "defaultMembers": {
-        "user": true,
-        "worker": false,
-        "support": false
-      }
-    },
-    {
-      "id": "multi_stakeholder",
+      "id": "multi",
+      "label": "Multi-stakeholder co-operative",
+      "label_fr": "Coopérative multi-parties",
       "ir": "multi_stakeholder",
-      "label": "Multi-stakeholder",
-      "hint": "More than one member class",
+      "hint": "Several member classes share governance.",
       "defaultMembers": {
         "user": true,
         "worker": true,
         "support": false
-      }
+      },
+      "memberMode": "multi"
+    },
+    {
+      "id": "producer",
+      "label": "Producer co-operative",
+      "label_fr": "Coopérative de producteurs",
+      "ir": "producer",
+      "hint": "Members are independent producers using shared services.",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "user_only"
+    },
+    {
+      "id": "other",
+      "label": "Other co-operative form",
+      "label_fr": "Autre forme coopérative",
+      "ir": "other",
+      "hint": "Local statute may define additional forms.",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
     }
   ],
   "typeLabels": {
@@ -195,9 +223,10 @@
     "housing": "Housing",
     "agricultural": "Agricultural",
     "purchasing": "Purchasing",
-    "general": "Co-operative"
+    "general": "Co-operative",
+    "other": "Other co-operative form"
   },
-  "missionLegalNote": "",
+  "missionLegalNote": "Objects under local co-operative law — SG.",
   "examples": {
     "cities": "Singapore…",
     "regions": [
@@ -210,7 +239,7 @@
     "has_concordance": false,
     "has_statuts": false,
     "has_intent_map": false,
-    "has_form_options": false
+    "has_form_options": true
   },
   "templates": {},
   "lang": "en",
@@ -257,5 +286,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:7ed4466c3386ec9b3da030e5ed4e47ce2bcf950093fbb76aaaf7b95c3fe575d6"
+  "contentHash": "sha256:1f99bf14671a9998a919a723e7495248379820df0d4e7184fdf4015a6da6f123"
 }

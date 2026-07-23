@@ -1477,9 +1477,14 @@
       wantU = true; wantW = false; wantS = false;
     }
 
-    const isWorkerOnly = ir === 'worker' || ir === 'worker_shareholder' || t === 'travail' || t === 'travailleurs_actionnaire';
-    const isUserOnly = ir === 'consumer' || ir === 'producer' || t === 'consommateurs' || t === 'producteurs';
-    const isMulti = ir === 'multi_stakeholder' || t === 'solidarite';
+    // Prefer pack-provided memberMode (peer_adapt / form_options), else IR
+    const mode = (typeDef && typeDef.memberMode) || '';
+    const isWorkerOnly = mode === 'worker_only' || ir === 'worker' || ir === 'worker_shareholder' ||
+      t === 'travail' || t === 'travailleurs_actionnaire' || t === 'worker';
+    const isUserOnly = mode === 'user_only' || ir === 'consumer' || ir === 'producer' ||
+      t === 'consommateurs' || t === 'producteurs' || t === 'consumer' || t === 'producer';
+    const isMulti = mode === 'multi' || ir === 'multi_stakeholder' || ir === 'multi' ||
+      t === 'solidarite' || t === 'multi';
 
     // Always set underlying checkboxes for the data model
     u.checked = wantU;

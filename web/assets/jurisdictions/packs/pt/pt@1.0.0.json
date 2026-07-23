@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "a1610077b6615e319629bcc087ea560db3830b44",
-  "generatedAt": "2026-07-23T10:48:42Z",
+  "sourceCommit": "7b22c097ac084d898287ebabc63d03686604bf4e",
+  "generatedAt": "2026-07-23T11:13:53Z",
   "lastVerified": "2026-07-23",
   "status": "scaffold",
   "path": "PT",
@@ -28,16 +28,16 @@
     }
   ],
   "lexicon": {
-    "mission": "missão",
-    "missionLegal": "missão",
-    "articles": "estatuto",
-    "bylaws": "regimento interno",
-    "board": "conselho de administração",
-    "shares": "quotas",
-    "patronage": "sobras",
-    "reserve": "reserva",
-    "office": "sede",
-    "meeting": "assembleia"
+    "mission": "mission",
+    "missionLegal": "objects",
+    "articles": "articles / constitution",
+    "bylaws": "bylaws / internal rules",
+    "board": "board / directors",
+    "shares": "shares / capital",
+    "patronage": "patronage / surplus allocation",
+    "reserve": "reserve",
+    "office": "registered office",
+    "meeting": "general meeting"
   },
   "constraints": {
     "solidarityMinClasses": 0,
@@ -46,6 +46,20 @@
     "languageCharter": false
   },
   "formOptions": {
+    "schema_version": "1.0",
+    "jurisdiction": "PT",
+    "lexicon": {
+      "mission": "mission",
+      "missionLegal": "objects",
+      "articles": "articles / constitution",
+      "bylaws": "bylaws / internal rules",
+      "board": "board / directors",
+      "shares": "shares / capital",
+      "patronage": "patronage / surplus allocation",
+      "reserve": "reserve",
+      "office": "registered office",
+      "meeting": "general meeting"
+    },
     "language_options": [
       {
         "value": "en",
@@ -60,131 +74,145 @@
         "label": "Local official language"
       }
     ],
-    "lexicon": {
-      "mission": "missão",
-      "missionLegal": "missão",
-      "articles": "estatuto",
-      "bylaws": "regimento interno",
-      "board": "conselho de administração",
-      "shares": "quotas",
-      "patronage": "sobras",
-      "reserve": "reserva",
-      "office": "sede",
-      "meeting": "assembleia"
-    },
     "cooperative_types": [
       {
-        "id": "trabalho",
+        "id": "worker",
+        "label": "Worker co-operative",
+        "label_fr": "Coopérative de travailleurs",
         "ir": "worker",
-        "label": "Trabalho",
-        "hint": "Os associados trabalham na cooperativa",
+        "hint": "Members work in the co-operative.",
         "defaultMembers": {
           "user": false,
           "worker": true,
           "support": false
-        }
+        },
+        "memberMode": "worker_only"
       },
       {
-        "id": "consumo",
+        "id": "consumer",
+        "label": "Consumer / user co-operative",
+        "label_fr": "Coopérative de consommateurs",
         "ir": "consumer",
-        "label": "Consumo",
-        "hint": "Os associados usam bens ou serviços",
+        "hint": "Members use the co-operative's goods or services.",
         "defaultMembers": {
           "user": true,
           "worker": false,
           "support": false
-        }
+        },
+        "memberMode": "user_only"
       },
       {
-        "id": "habitacao",
-        "ir": "housing",
-        "label": "Habitacional",
-        "hint": "Habitação ou gestão imobiliária",
+        "id": "multi",
+        "label": "Multi-stakeholder co-operative",
+        "label_fr": "Coopérative multi-parties",
+        "ir": "multi_stakeholder",
+        "hint": "Several member classes share governance.",
         "defaultMembers": {
           "user": true,
-          "worker": false,
+          "worker": true,
           "support": false
-        }
+        },
+        "memberMode": "multi"
       },
       {
-        "id": "agropecuaria",
-        "ir": "agricultural",
-        "label": "Agropecuária",
-        "hint": "Produção ou comercialização rural",
+        "id": "producer",
+        "label": "Producer co-operative",
+        "label_fr": "Coopérative de producteurs",
+        "ir": "producer",
+        "hint": "Members are independent producers using shared services.",
         "defaultMembers": {
           "user": true,
           "worker": false,
           "support": false
-        }
+        },
+        "memberMode": "user_only"
       },
       {
-        "id": "credito",
-        "ir": "purchasing",
-        "label": "Crédito",
-        "hint": "Cooperativa de crédito / finanças",
+        "id": "other",
+        "label": "Other co-operative form",
+        "label_fr": "Autre forme coopérative",
+        "ir": "other",
+        "hint": "Local statute may define additional forms.",
         "defaultMembers": {
           "user": true,
           "worker": false,
           "support": false
-        }
+        },
+        "memberMode": "free"
       }
-    ]
+    ],
+    "mission_legal_note": "Objects under local co-operative law — PT.",
+    "journey": {
+      "style": "question_choices",
+      "document_role": "founding_assembly_dossier",
+      "notes": "Types and membership come from cooperative_types; UI is single-choice questions with explanations."
+    }
   },
   "types": [
     {
-      "id": "trabalho",
+      "id": "worker",
+      "label": "Worker co-operative",
+      "label_fr": "Coopérative de travailleurs",
       "ir": "worker",
-      "label": "Trabalho",
-      "hint": "Os associados trabalham na cooperativa",
+      "hint": "Members work in the co-operative.",
       "defaultMembers": {
         "user": false,
         "worker": true,
         "support": false
-      }
+      },
+      "memberMode": "worker_only"
     },
     {
-      "id": "consumo",
+      "id": "consumer",
+      "label": "Consumer / user co-operative",
+      "label_fr": "Coopérative de consommateurs",
       "ir": "consumer",
-      "label": "Consumo",
-      "hint": "Os associados usam bens ou serviços",
+      "hint": "Members use the co-operative's goods or services.",
       "defaultMembers": {
         "user": true,
         "worker": false,
         "support": false
-      }
+      },
+      "memberMode": "user_only"
     },
     {
-      "id": "habitacao",
-      "ir": "housing",
-      "label": "Habitacional",
-      "hint": "Habitação ou gestão imobiliária",
+      "id": "multi",
+      "label": "Multi-stakeholder co-operative",
+      "label_fr": "Coopérative multi-parties",
+      "ir": "multi_stakeholder",
+      "hint": "Several member classes share governance.",
       "defaultMembers": {
         "user": true,
-        "worker": false,
+        "worker": true,
         "support": false
-      }
+      },
+      "memberMode": "multi"
     },
     {
-      "id": "agropecuaria",
-      "ir": "agricultural",
-      "label": "Agropecuária",
-      "hint": "Produção ou comercialização rural",
+      "id": "producer",
+      "label": "Producer co-operative",
+      "label_fr": "Coopérative de producteurs",
+      "ir": "producer",
+      "hint": "Members are independent producers using shared services.",
       "defaultMembers": {
         "user": true,
         "worker": false,
         "support": false
-      }
+      },
+      "memberMode": "user_only"
     },
     {
-      "id": "credito",
-      "ir": "purchasing",
-      "label": "Crédito",
-      "hint": "Cooperativa de crédito / finanças",
+      "id": "other",
+      "label": "Other co-operative form",
+      "label_fr": "Autre forme coopérative",
+      "ir": "other",
+      "hint": "Local statute may define additional forms.",
       "defaultMembers": {
         "user": true,
         "worker": false,
         "support": false
-      }
+      },
+      "memberMode": "free"
     }
   ],
   "typeLabels": {
@@ -195,9 +223,10 @@
     "housing": "habitacional",
     "agricultural": "agropecuária",
     "purchasing": "de compras",
-    "general": ""
+    "general": "",
+    "other": "Other co-operative form"
   },
-  "missionLegalNote": "",
+  "missionLegalNote": "Objects under local co-operative law — PT.",
   "examples": {
     "cities": "Portugal…",
     "regions": [
@@ -210,7 +239,7 @@
     "has_concordance": false,
     "has_statuts": false,
     "has_intent_map": false,
-    "has_form_options": false
+    "has_form_options": true
   },
   "templates": {},
   "lang": "en",
@@ -257,5 +286,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:a4ffd91af854c865f2db6482ac27e38d4bcc486aceece8f8ff8aa68fcec26b1a"
+  "contentHash": "sha256:e81ef6651dc2157ed01cd06483a6a79d88c1b0d57d47bdcb06dee274a7b507e7"
 }
