@@ -3075,3 +3075,12 @@ pre.handbook-preview {
   .translate-toggle { max-width: 10.5rem; }
   .translate-toggle__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
+
+/* Member class locked by coop type (e.g. QC worker co-op) */
+.checkbox-card--locked {
+  opacity: 0.92;
+  border-style: dashed;
+}
+.checkbox-card--locked input:disabled {
+  cursor: not-allowed;
+}
