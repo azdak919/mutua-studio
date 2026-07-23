@@ -484,7 +484,6 @@
     return {
       schemaVersion: '1.0.0',
       kind: 'mutua-governance-master-document',
-      assembler: 'GovernanceDocumentAssembler',
       lang: lang,
       title: title,
       pageFormat: pageFormat === 'a4' ? 'a4' : 'letter',
@@ -1111,7 +1110,7 @@
     if (!(doc.meta && doc.meta.adopted)) {
       parts.push('<div class="draft-banner" role="status">' + esc(doc.documentStatusLabel || 'DRAFT') + '</div>');
     }
-    parts.push('<article class="mutua-master" data-assembler="GovernanceDocumentAssembler" data-page="' + esc(page) + '">');
+    parts.push('<article class="mutua-master" data-page="' + esc(page) + '">');
     (doc.blocks || []).forEach(function (b) {
       if (b.type === 'docHeader') {
         parts.push('<header class="master-cover">');
@@ -1339,7 +1338,7 @@
       '<?xml version="1.0" encoding="UTF-8"?>\n'
       + '<office:document-meta xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:meta="urn:oasis:names:tc:opendocument:xmlns:meta:1.0" office:version="1.2">\n'
       + '<office:meta>\n'
-      + '<meta:generator>Mutua GovernanceDocumentAssembler</meta:generator>\n'
+      + '<meta:generator>Mutua Studio</meta:generator>\n'
       + '<meta:title>' + escXml(doc.title) + '</meta:title>\n'
       + '<meta:creation-date>' + escXml(m.generatedAt || new Date().toISOString()) + '</meta:creation-date>\n'
       + '<meta:keyword>mutua master governance dossier</meta:keyword>\n'
@@ -1348,7 +1347,6 @@
       + '<meta:user-defined meta:name="mutua:grade">' + escXml(m.grade || '') + '</meta:user-defined>\n'
       + '<meta:user-defined meta:name="mutua:documentStatus">' + escXml(m.status || '') + '</meta:user-defined>\n'
       + '<meta:user-defined meta:name="mutua:documentVersion">' + escXml(m.version || '') + '</meta:user-defined>\n'
-      + '<meta:user-defined meta:name="mutua:assembler">GovernanceDocumentAssembler</meta:user-defined>\n'
       + '</office:meta></office:document-meta>');
     zip.file('styles.xml', odtStyles(doc.pageFormat || m.pageFormat || 'letter'));
     zip.file('content.xml',

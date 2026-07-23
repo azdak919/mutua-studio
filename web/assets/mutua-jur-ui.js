@@ -60,6 +60,8 @@
       law: 'Governing statute',
       change: 'Change territory',
       titleCreate: 'Start a co-operative',
+      draftNote: 'The local legal templates for this place are still being built. You can complete the whole journey; the exported dossier is a structured working draft to review with a local professional before filing.',
+      officialSource: 'Official source',
     },
     fr: {
       home: '← Accueil',
@@ -109,6 +111,8 @@
       law: 'Loi applicable',
       change: 'Changer de territoire',
       titleCreate: 'Créer une coopérative',
+      draftNote: 'Les modèles juridiques locaux de ce territoire sont encore en construction. Vous pouvez compléter tout le parcours ; le dossier exporté est un brouillon de travail structuré, à faire réviser par un professionnel local avant dépôt.',
+      officialSource: 'Source officielle',
     },
     es: {
       home: '← Inicio',
@@ -158,6 +162,8 @@
       law: 'Norma aplicable',
       change: 'Cambiar territorio',
       titleCreate: 'Crear una cooperativa',
+      draftNote: 'Las plantillas legales locales de este territorio aún están en construcción. Puede completar todo el recorrido; el expediente exportado es un borrador de trabajo estructurado, a revisar con un profesional local antes de presentarlo.',
+      officialSource: 'Fuente oficial',
     },
     de: {
       home: '← Start',
@@ -207,6 +213,8 @@
       law: 'Maßgebliches Gesetz',
       change: 'Gebiet wechseln',
       titleCreate: 'Genossenschaft gründen',
+      draftNote: 'Die lokalen Rechtsvorlagen für dieses Gebiet befinden sich noch im Aufbau. Sie können den gesamten Weg abschließen; das exportierte Dossier ist ein strukturierter Arbeitsentwurf, der vor der Einreichung von einer lokalen Fachperson geprüft werden sollte.',
+      officialSource: 'Offizielle Quelle',
     },
     pt: {
       home: '← Início',
@@ -256,6 +264,8 @@
       law: 'Norma aplicável',
       change: 'Mudar território',
       titleCreate: 'Criar uma cooperativa',
+      draftNote: 'Os modelos jurídicos locais deste território ainda estão em construção. Pode concluir todo o percurso; o dossiê exportado é um rascunho de trabalho estruturado, a rever com um profissional local antes do registo.',
+      officialSource: 'Fonte oficial',
     },
   };
 
@@ -980,6 +990,19 @@
             : '') +
           '<a class="jur-identity__change" href="../index.html">' + esc(t(lang, 'change')) + '</a>' +
         '</p>' +
+        (function () {
+          // Honest coverage: a scaffold territory opens the same journey,
+          // but the founder must know the local templates are unfinished.
+          if (status !== 'scaffold') return '';
+          const runtimePack = (global.MutuaRuntimePacks && global.MutuaRuntimePacks[jurKey]) || {};
+          const sourceUrl = (runtimePack.law && runtimePack.law.source_url) || '';
+          let noteHtml = '<p class="jur-identity__draft-note">' + esc(t(lang, 'draftNote'));
+          if (sourceUrl && /^https:\/\//.test(sourceUrl)) {
+            noteHtml += ' <a href="' + esc(sourceUrl) + '" target="_blank" rel="noopener noreferrer">' +
+              esc(t(lang, 'officialSource')) + '</a>.';
+          }
+          return noteHtml + '</p>';
+        })() +
       '</div>';
 
     // Topnav: flag + full place name (never bare “AU-NT”)
