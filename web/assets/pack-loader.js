@@ -11,6 +11,15 @@
 
   const EXPECTED_SCHEMA = 1;
   const EXPECTED_SPEC = '>=1.0.0 <2.0.0';
+  /** Legacy short Canadian ids → hierarchical (ca-qc like au-nsw). */
+  const LEGACY_LEAF_ALIASES = {
+    qc: 'ca-qc', on: 'ca-on', mb: 'ca-mb', bc: 'ca-bc',
+    ab: 'ca-ab', sk: 'ca-sk', fed: 'ca-fed',
+  };
+  function resolveLeafId(leafId) {
+    const id = String(leafId || '').toLowerCase();
+    return LEGACY_LEAF_ALIASES[id] || id;
+  }
   const BASE_REQUIRED = [
     'schemaVersion', 'leafId', 'leafVersion', 'packVersion', 'specVersion',
     'grade', 'sourceCommit', 'path', 'id', 'key', 'name', 'law.name',
@@ -134,8 +143,8 @@
     if (majorOf(pack.specVersion) !== 1) {
       return { status: 'incompatible', expected: EXPECTED_SPEC, received: String(pack.specVersion) };
     }
-    if (expected.leafId && pack.leafId !== expected.leafId) {
-      return { status: 'corrupt', reason: 'leafId attendu ' + expected.leafId + ', reçu ' + pack.leafId + '.' };
+    if (expected.leafId && pack.leafId !== resolveLeafId(expected.leafId)) {
+      return { status: 'corrupt', reason: 'leafId attendu ' + resolveLeafId(expected.leafId) + ', reçu ' + pack.leafId + '.' };
     }
     if (pack.key !== pack.leafId) {
       return { status: 'corrupt', reason: 'Le key du pack ne correspond pas à son leafId.' };
@@ -179,7 +188,7 @@
 
   /** @returns {Promise<PackLoadResult>} */
   async function loadPack(options) {
-    const leafId = String(options && options.leafId || '').toLowerCase();
+    const leafId = resolveLeafId(options && options.leafId);
     const registry = options && options.registry;
     const registryUrl = options && options.registryUrl;
     const fetchImpl = options && options.fetchImpl || (typeof fetch === 'function' ? fetch.bind(globalThis) : null);
@@ -235,6 +244,8 @@
   return {
     EXPECTED_SCHEMA: EXPECTED_SCHEMA,
     EXPECTED_SPEC: EXPECTED_SPEC,
+    LEGACY_LEAF_ALIASES: LEGACY_LEAF_ALIASES,
+    resolveLeafId: resolveLeafId,
     canonicalJson: canonicalJson,
     contentHash: contentHash,
     missingFields: missingFields,

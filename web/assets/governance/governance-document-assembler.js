@@ -162,11 +162,16 @@
 
   var LEAF_LABELS = {
     fr: {
+      'ca-qc': 'Québec (Canada)', 'ca-on': 'Ontario (Canada)', 'ca-bc': 'Colombie-Britannique',
+      'ca-ab': 'Alberta', 'ca-mb': 'Manitoba', 'ca-sk': 'Saskatchewan', 'ca-fed': 'Fédéral (Canada)',
+      // legacy short ids
       qc: 'Québec (Canada)', on: 'Ontario (Canada)', bc: 'Colombie-Britannique',
       ab: 'Alberta', mb: 'Manitoba', sk: 'Saskatchewan', fed: 'Fédéral (Canada)',
       fr: 'France', de: 'Allemagne', es: 'Espagne',
     },
     en: {
+      'ca-qc': 'Quebec (Canada)', 'ca-on': 'Ontario (Canada)', 'ca-bc': 'British Columbia',
+      'ca-ab': 'Alberta', 'ca-mb': 'Manitoba', 'ca-sk': 'Saskatchewan', 'ca-fed': 'Federal (Canada)',
       qc: 'Quebec (Canada)', on: 'Ontario (Canada)', bc: 'British Columbia',
       ab: 'Alberta', mb: 'Manitoba', sk: 'Saskatchewan', fed: 'Federal (Canada)',
       fr: 'France', de: 'Germany', es: 'Spain',

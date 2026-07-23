@@ -503,6 +503,21 @@ a:hover { color: var(--accent-hover); }
   background: var(--surface-2);
   box-shadow: var(--shadow-xs);
 }
+.jur-flag--image {
+  background: #e2e8f0;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+.jur-flag--image .jur-flag__img,
+.jur-flag--country .jur-flag__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.jur-flag--broken {
+  background: #edf2f7;
+}
 .jur-flag__img {
   width: 100%;
   height: 100%;

@@ -1,0 +1,519 @@
+{
+  "schemaVersion": 1,
+  "leafId": "ca-qc",
+  "leafVersion": "1.0.0",
+  "packVersion": "1.0.0",
+  "specVersion": "1.0.0",
+  "grade": "peer",
+  "sourceCommit": "fcb3d978da749be7b4dc43765961e154fa4401f4",
+  "generatedAt": "2026-07-23T10:35:39Z",
+  "lastVerified": "2026-07-23",
+  "status": "live",
+  "path": "CA/QC",
+  "id": "CA-QC",
+  "key": "ca-qc",
+  "name": "Québec",
+  "name_en": "Québec",
+  "countryName": "Canada",
+  "countryName_en": "Canada",
+  "law": {
+    "name": "Loi sur les coopératives",
+    "source_url": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-67.2",
+    "registry": "Registraire des entreprises du Québec (REQ)"
+  },
+  "legalSources": [
+    {
+      "name": "Loi sur les coopératives",
+      "url": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-67.2"
+    }
+  ],
+  "lexicon": {
+    "mission": "but",
+    "missionLegal": "objet",
+    "articles": "statuts",
+    "bylaws": "règlement de régie interne",
+    "board": "conseil d’administration",
+    "shares": "parts",
+    "patronage": "ristournes",
+    "reserve": "réserve générale",
+    "office": "siège social",
+    "meeting": "assemblée des membres"
+  },
+  "constraints": {
+    "solidarityMinClasses": 2,
+    "supportBoardMaxThird": true,
+    "reserveMinPercent": 10,
+    "languageCharter": true
+  },
+  "formOptions": {
+    "schema_version": "1.0",
+    "_comment": "Contrat de formulaire Québec — projection d’interface dérivée de la leaf CA/QC.",
+    "jurisdiction": "CA/QC",
+    "inherits": "../../TEMPLATE/form_options.json",
+    "ui": {
+      "language": "fr",
+      "region": {
+        "mode": "select",
+        "label": "Région administrative",
+        "auto_detect": true
+      }
+    },
+    "cooperative_types": [
+      {
+        "id": "producteurs",
+        "ir": "producer",
+        "label": "Coopérative de producteurs",
+        "hint": "Les membres utilisent les services de la coopérative pour leur profession ou leur entreprise.",
+        "legal_reference": "Loi sur les coopératives, titre II, chapitre I",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        }
+      },
+      {
+        "id": "consommateurs",
+        "ir": "consumer",
+        "label": "Coopérative de consommateurs",
+        "hint": "La coopérative fournit à ses membres des biens ou services pour leur usage personnel.",
+        "legal_reference": "Loi sur les coopératives, titre II, chapitre IV",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        }
+      },
+      {
+        "id": "travail",
+        "ir": "worker",
+        "label": "Coopérative de travail",
+        "hint": "La coopérative fournit du travail à ses membres et membres auxiliaires.",
+        "legal_reference": "Loi sur les coopératives, art. 222",
+        "defaultMembers": {
+          "user": false,
+          "worker": true,
+          "support": false
+        }
+      },
+      {
+        "id": "travailleurs_actionnaire",
+        "ir": "worker_shareholder",
+        "label": "Coopérative de travailleurs actionnaire",
+        "hint": "Les membres acquièrent et détiennent collectivement des actions de la société qui les emploie.",
+        "legal_reference": "Loi sur les coopératives, art. 225",
+        "defaultMembers": {
+          "user": false,
+          "worker": true,
+          "support": false
+        }
+      },
+      {
+        "id": "solidarite",
+        "ir": "multi_stakeholder",
+        "label": "Coopérative de solidarité",
+        "hint": "Au moins deux catégories parmi les membres utilisateurs, travailleurs et de soutien.",
+        "legal_reference": "Loi sur les coopératives, art. 226.1",
+        "defaultMembers": {
+          "user": true,
+          "worker": true,
+          "support": false
+        }
+      }
+    ],
+    "type_labels": {
+      "producer": "de producteurs",
+      "consumer": "de consommateurs",
+      "worker": "de travail",
+      "worker_shareholder": "de travailleurs actionnaire",
+      "multi_stakeholder": "de solidarité",
+      "general": ""
+    },
+    "lexicon": {
+      "mission": "but",
+      "missionLegal": "objet",
+      "articles": "statuts",
+      "bylaws": "règlement de régie interne",
+      "board": "conseil d’administration",
+      "shares": "parts",
+      "patronage": "ristournes",
+      "reserve": "réserve générale",
+      "office": "siège social",
+      "meeting": "assemblée des membres"
+    },
+    "constraints": {
+      "solidarityMinClasses": 2,
+      "supportBoardMaxThird": true,
+      "reserveMinPercent": 10,
+      "languageCharter": true
+    },
+    "mission_legal_note": "En droit québécois, ce but constitue l’« objet » de la coopérative au sens de la Loi sur les coopératives (C-67.2).",
+    "registry_label": "Registraire des entreprises du Québec (REQ)",
+    "defaults": {
+      "document_language": "français",
+      "board_size": 5,
+      "term_years": 3,
+      "fiscal_year_end": "31 décembre",
+      "share_value": 10
+    },
+    "regions": [
+      {
+        "code": "01",
+        "label": "Bas-Saint-Laurent"
+      },
+      {
+        "code": "02",
+        "label": "Saguenay–Lac-Saint-Jean"
+      },
+      {
+        "code": "03",
+        "label": "Capitale-Nationale"
+      },
+      {
+        "code": "04",
+        "label": "Mauricie"
+      },
+      {
+        "code": "05",
+        "label": "Estrie"
+      },
+      {
+        "code": "06",
+        "label": "Montréal"
+      },
+      {
+        "code": "07",
+        "label": "Outaouais"
+      },
+      {
+        "code": "08",
+        "label": "Abitibi-Témiscamingue"
+      },
+      {
+        "code": "09",
+        "label": "Côte-Nord"
+      },
+      {
+        "code": "10",
+        "label": "Nord-du-Québec"
+      },
+      {
+        "code": "11",
+        "label": "Gaspésie–Îles-de-la-Madeleine"
+      },
+      {
+        "code": "12",
+        "label": "Chaudière-Appalaches"
+      },
+      {
+        "code": "13",
+        "label": "Laval"
+      },
+      {
+        "code": "14",
+        "label": "Lanaudière"
+      },
+      {
+        "code": "15",
+        "label": "Laurentides"
+      },
+      {
+        "code": "16",
+        "label": "Montérégie"
+      },
+      {
+        "code": "17",
+        "label": "Centre-du-Québec"
+      }
+    ],
+    "scian_sectors": [
+      {
+        "code": "111",
+        "label": "Agriculture, foresterie, pêche",
+        "scian": "11"
+      },
+      {
+        "code": "311",
+        "label": "Fabrication d'aliments et boissons",
+        "scian": "311-312"
+      },
+      {
+        "code": "23",
+        "label": "Construction",
+        "scian": "23"
+      },
+      {
+        "code": "44",
+        "label": "Commerce de détail",
+        "scian": "44-45"
+      },
+      {
+        "code": "48",
+        "label": "Transport et entreposage",
+        "scian": "48-49"
+      },
+      {
+        "code": "51",
+        "label": "Information et culture",
+        "scian": "51"
+      },
+      {
+        "code": "52",
+        "label": "Finance et assurances",
+        "scian": "52"
+      },
+      {
+        "code": "53",
+        "label": "Immobilier et location",
+        "scian": "53"
+      },
+      {
+        "code": "54",
+        "label": "Services professionnels",
+        "scian": "54"
+      },
+      {
+        "code": "56",
+        "label": "Services administratifs et soutien",
+        "scian": "56"
+      },
+      {
+        "code": "61",
+        "label": "Services d'enseignement",
+        "scian": "61"
+      },
+      {
+        "code": "62",
+        "label": "Soins de santé et assistance sociale",
+        "scian": "62"
+      },
+      {
+        "code": "71",
+        "label": "Arts, spectacles et loisirs",
+        "scian": "71"
+      },
+      {
+        "code": "72",
+        "label": "Hébergement et restauration",
+        "scian": "72"
+      },
+      {
+        "code": "81",
+        "label": "Autres services",
+        "scian": "81"
+      }
+    ],
+    "size_bands_statcan_inspired": [
+      {
+        "id": "startup",
+        "label": "En démarrage (0–4 personnes)"
+      },
+      {
+        "id": "micro",
+        "label": "Micro (5–19)"
+      },
+      {
+        "id": "petite",
+        "label": "Petite (20–49)"
+      },
+      {
+        "id": "moyenne",
+        "label": "Moyenne (50–99)"
+      },
+      {
+        "id": "grande",
+        "label": "100 et plus"
+      }
+    ],
+    "member_categories": {
+      "options": [
+        {
+          "id": "user",
+          "label": "Membres utilisateurs",
+          "description": "Utilisent les biens ou services de la coopérative."
+        },
+        {
+          "id": "worker",
+          "label": "Membres travailleurs",
+          "description": "Travaillent dans la coopérative."
+        },
+        {
+          "id": "supporting",
+          "label": "Membres de soutien",
+          "description": "Intérêt dans l'objet ; pas de ristourne ; minoritaires si fondateurs."
+        }
+      ],
+      "minimum_required_solidarity": 2
+    },
+    "board_size_suggestions": [
+      3,
+      5,
+      7
+    ],
+    "term_length_suggestions": [
+      1,
+      2,
+      3
+    ],
+    "fiscal_year_end_suggestions": [
+      "31 décembre",
+      "31 mars",
+      "30 juin"
+    ],
+    "share_value_suggestions": [
+      5,
+      10,
+      25,
+      50,
+      100
+    ],
+    "language_options": [
+      {
+        "value": "français",
+        "label": "Français"
+      },
+      {
+        "value": "bilingue",
+        "label": "Bilingue (FR prioritaire)"
+      }
+    ],
+    "analytics": {
+      "storage_key": "mutua-insights-v1",
+      "fields": [
+        "type",
+        "scian",
+        "region",
+        "taille"
+      ],
+      "note": "Local only by default — no PII, no coop name. Enables StatCan/QC comparable rollups."
+    }
+  },
+  "types": [
+    {
+      "id": "producteurs",
+      "ir": "producer",
+      "label": "Coopérative de producteurs",
+      "hint": "Les membres utilisent les services de la coopérative pour leur profession ou leur entreprise.",
+      "legal_reference": "Loi sur les coopératives, titre II, chapitre I",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "consommateurs",
+      "ir": "consumer",
+      "label": "Coopérative de consommateurs",
+      "hint": "La coopérative fournit à ses membres des biens ou services pour leur usage personnel.",
+      "legal_reference": "Loi sur les coopératives, titre II, chapitre IV",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      }
+    },
+    {
+      "id": "travail",
+      "ir": "worker",
+      "label": "Coopérative de travail",
+      "hint": "La coopérative fournit du travail à ses membres et membres auxiliaires.",
+      "legal_reference": "Loi sur les coopératives, art. 222",
+      "defaultMembers": {
+        "user": false,
+        "worker": true,
+        "support": false
+      }
+    },
+    {
+      "id": "travailleurs_actionnaire",
+      "ir": "worker_shareholder",
+      "label": "Coopérative de travailleurs actionnaire",
+      "hint": "Les membres acquièrent et détiennent collectivement des actions de la société qui les emploie.",
+      "legal_reference": "Loi sur les coopératives, art. 225",
+      "defaultMembers": {
+        "user": false,
+        "worker": true,
+        "support": false
+      }
+    },
+    {
+      "id": "solidarite",
+      "ir": "multi_stakeholder",
+      "label": "Coopérative de solidarité",
+      "hint": "Au moins deux catégories parmi les membres utilisateurs, travailleurs et de soutien.",
+      "legal_reference": "Loi sur les coopératives, art. 226.1",
+      "defaultMembers": {
+        "user": true,
+        "worker": true,
+        "support": false
+      }
+    }
+  ],
+  "typeLabels": {
+    "producer": "de producteurs",
+    "consumer": "de consommateurs",
+    "worker": "de travail",
+    "worker_shareholder": "de travailleurs actionnaire",
+    "multi_stakeholder": "de solidarité",
+    "general": ""
+  },
+  "missionLegalNote": "En droit québécois, ce but constitue l’« objet » de la coopérative au sens de la Loi sur les coopératives (C-67.2).",
+  "examples": {
+    "cities": "Montréal, Rimouski, Gatineau…",
+    "regions": [],
+    "name": "Coop Montréal",
+    "activity": "culture maraîchère et vente locale"
+  },
+  "coverage": {
+    "has_concordance": true,
+    "has_statuts": true,
+    "has_intent_map": true,
+    "has_form_options": true
+  },
+  "templates": {},
+  "lang": "fr",
+  "langDefault": "fr",
+  "uiLang": "fr",
+  "province": "Québec",
+  "countryCodes": "ca",
+  "stateNames": [
+    "québec"
+  ],
+  "regionMode": "select",
+  "regionLabelFr": "Région administrative",
+  "regionLabelEn": "Region",
+  "fieldReady": true,
+  "disclaimerLevel": "standard",
+  "hierarchy": "local_law_first_then_core",
+  "licenses": {
+    "jurisdictionKnowledge": "CC-BY-SA-4.0",
+    "templates": "CC-BY-4.0",
+    "schemas": "Apache-2.0",
+    "software": "MPL-2.0",
+    "thirdPartyMaterials": "SEE-THIRD-PARTY-NOTICES"
+  },
+  "attribution": "Based on Mutua — see https://github.com/azdak919/mutua/blob/main/LICENSING.md",
+  "matrix_url": "https://github.com/azdak919/mutua/blob/main/LICENSING.md",
+  "publication": {
+    "visible_in_atlas": true,
+    "visible_in_studio": true
+  },
+  "generatorUrl": "web/generate.html?jur=ca-qc",
+  "usableInStudio": true,
+  "runtimeReadiness": {
+    "status": "ready",
+    "missing": []
+  },
+  "depthSignal": {
+    "label": "enriched",
+    "label_fr": "données locales enrichies",
+    "label_en": "locally enriched data",
+    "signals": {
+      "concordance": true,
+      "statuts": true,
+      "intent_map": true,
+      "form_options": true
+    }
+  },
+  "contentHash": "sha256:56de23c4363cf0d361e3059780a270212567bb3a0aeea77c7e873e3c58c7e255"
+}

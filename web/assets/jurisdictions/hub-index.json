@@ -1,25 +1,7 @@
 {
   "schema_version": "1",
-  "generated_at": "2026-07-23T09:49:39Z",
+  "generated_at": "2026-07-23T10:35:39Z",
   "jurisdictions": [
-    {
-      "id": "ab",
-      "key": "ab",
-      "name": "Alberta",
-      "name_en": "Alberta",
-      "country": "CA",
-      "law": "Cooperatives Act (Alberta)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-23",
-      "generatorUrl": "web/generate.html?jur=ab",
-      "path": "CA/AB",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
     {
       "id": "ar",
       "key": "ar",
@@ -201,24 +183,6 @@
       }
     },
     {
-      "id": "bc",
-      "key": "bc",
-      "name": "British Columbia",
-      "name_en": "British Columbia",
-      "country": "CA",
-      "law": "Cooperative Association Act",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-23",
-      "generatorUrl": "web/generate.html?jur=bc",
-      "path": "CA/BC",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
       "id": "br",
       "key": "br",
       "name": "Brasil",
@@ -230,6 +194,132 @@
       "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=br",
       "path": "BR",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "ca-ab",
+      "key": "ca-ab",
+      "name": "Alberta",
+      "name_en": "Alberta",
+      "country": "CA",
+      "law": "Cooperatives Act (Alberta)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
+      "generatorUrl": "web/generate.html?jur=ca-ab",
+      "path": "CA/AB",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "ca-bc",
+      "key": "ca-bc",
+      "name": "British Columbia",
+      "name_en": "British Columbia",
+      "country": "CA",
+      "law": "Cooperative Association Act",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
+      "generatorUrl": "web/generate.html?jur=ca-bc",
+      "path": "CA/BC",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "ca-fed",
+      "key": "ca-fed",
+      "name": "Canada (fédéral)",
+      "name_en": "Canada (fédéral)",
+      "country": "CA",
+      "law": "Canada Cooperatives Act (S.C. 1998, c. 1)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
+      "generatorUrl": "web/generate.html?jur=ca-fed",
+      "path": "CA/FED",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "ca-mb",
+      "key": "ca-mb",
+      "name": "Manitoba",
+      "name_en": "Manitoba",
+      "country": "CA",
+      "law": "The Cooperatives Act",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
+      "generatorUrl": "web/generate.html?jur=ca-mb",
+      "path": "CA/MB",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "ca-on",
+      "key": "ca-on",
+      "name": "Ontario",
+      "name_en": "Ontario",
+      "country": "CA",
+      "law": "Co-operative Corporations Act",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
+      "generatorUrl": "web/generate.html?jur=ca-on",
+      "path": "CA/ON",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "ca-qc",
+      "key": "ca-qc",
+      "name": "Québec",
+      "name_en": "Québec",
+      "country": "CA",
+      "law": "Loi sur les coopératives",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
+      "generatorUrl": "web/generate.html?jur=ca-qc",
+      "path": "CA/QC",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "ca-sk",
+      "key": "ca-sk",
+      "name": "Saskatchewan",
+      "name_en": "Saskatchewan",
+      "country": "CA",
+      "law": "The Co-operatives Act, 1996 (Saskatchewan)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
+      "generatorUrl": "web/generate.html?jur=ca-sk",
+      "path": "CA/SK",
       "usable_in_studio": true,
       "runtime_readiness": {
         "status": "ready",
@@ -320,24 +410,6 @@
       "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=eu-sce",
       "path": "EU/SCE",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "fed",
-      "key": "fed",
-      "name": "Canada (fédéral)",
-      "name_en": "Canada (fédéral)",
-      "country": "CA",
-      "law": "Canada Cooperatives Act (S.C. 1998, c. 1)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-23",
-      "generatorUrl": "web/generate.html?jur=fed",
-      "path": "CA/FED",
       "usable_in_studio": true,
       "runtime_readiness": {
         "status": "ready",
@@ -543,24 +615,6 @@
       }
     },
     {
-      "id": "mb",
-      "key": "mb",
-      "name": "Manitoba",
-      "name_en": "Manitoba",
-      "country": "CA",
-      "law": "The Cooperatives Act",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-23",
-      "generatorUrl": "web/generate.html?jur=mb",
-      "path": "CA/MB",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
       "id": "mx",
       "key": "mx",
       "name": "México",
@@ -597,24 +651,6 @@
       }
     },
     {
-      "id": "on",
-      "key": "on",
-      "name": "Ontario",
-      "name_en": "Ontario",
-      "country": "CA",
-      "law": "Co-operative Corporations Act",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-23",
-      "generatorUrl": "web/generate.html?jur=on",
-      "path": "CA/ON",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
       "id": "ph",
       "key": "ph",
       "name": "Philippines",
@@ -644,24 +680,6 @@
       "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=pt",
       "path": "PT",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "qc",
-      "key": "qc",
-      "name": "Québec",
-      "name_en": "Québec",
-      "country": "CA",
-      "law": "Loi sur les coopératives",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-23",
-      "generatorUrl": "web/generate.html?jur=qc",
-      "path": "CA/QC",
       "usable_in_studio": true,
       "runtime_readiness": {
         "status": "ready",
@@ -716,24 +734,6 @@
       "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=sg",
       "path": "SG",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "sk",
-      "key": "sk",
-      "name": "Saskatchewan",
-      "name_en": "Saskatchewan",
-      "country": "CA",
-      "law": "The Co-operatives Act, 1996 (Saskatchewan)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-23",
-      "generatorUrl": "web/generate.html?jur=sk",
-      "path": "CA/SK",
       "usable_in_studio": true,
       "runtime_readiness": {
         "status": "ready",
@@ -833,24 +833,6 @@
   ],
   "live": [
     {
-      "id": "ab",
-      "key": "ab",
-      "name": "Alberta",
-      "name_en": "Alberta",
-      "country": "CA",
-      "law": "Cooperatives Act (Alberta)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-23",
-      "generatorUrl": "web/generate.html?jur=ab",
-      "path": "CA/AB",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
       "id": "ar",
       "key": "ar",
       "name": "Argentina",
@@ -1031,24 +1013,6 @@
       }
     },
     {
-      "id": "bc",
-      "key": "bc",
-      "name": "British Columbia",
-      "name_en": "British Columbia",
-      "country": "CA",
-      "law": "Cooperative Association Act",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-23",
-      "generatorUrl": "web/generate.html?jur=bc",
-      "path": "CA/BC",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
       "id": "br",
       "key": "br",
       "name": "Brasil",
@@ -1060,6 +1024,132 @@
       "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=br",
       "path": "BR",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "ca-ab",
+      "key": "ca-ab",
+      "name": "Alberta",
+      "name_en": "Alberta",
+      "country": "CA",
+      "law": "Cooperatives Act (Alberta)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
+      "generatorUrl": "web/generate.html?jur=ca-ab",
+      "path": "CA/AB",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "ca-bc",
+      "key": "ca-bc",
+      "name": "British Columbia",
+      "name_en": "British Columbia",
+      "country": "CA",
+      "law": "Cooperative Association Act",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
+      "generatorUrl": "web/generate.html?jur=ca-bc",
+      "path": "CA/BC",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "ca-fed",
+      "key": "ca-fed",
+      "name": "Canada (fédéral)",
+      "name_en": "Canada (fédéral)",
+      "country": "CA",
+      "law": "Canada Cooperatives Act (S.C. 1998, c. 1)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
+      "generatorUrl": "web/generate.html?jur=ca-fed",
+      "path": "CA/FED",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "ca-mb",
+      "key": "ca-mb",
+      "name": "Manitoba",
+      "name_en": "Manitoba",
+      "country": "CA",
+      "law": "The Cooperatives Act",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
+      "generatorUrl": "web/generate.html?jur=ca-mb",
+      "path": "CA/MB",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "ca-on",
+      "key": "ca-on",
+      "name": "Ontario",
+      "name_en": "Ontario",
+      "country": "CA",
+      "law": "Co-operative Corporations Act",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
+      "generatorUrl": "web/generate.html?jur=ca-on",
+      "path": "CA/ON",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "ca-qc",
+      "key": "ca-qc",
+      "name": "Québec",
+      "name_en": "Québec",
+      "country": "CA",
+      "law": "Loi sur les coopératives",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
+      "generatorUrl": "web/generate.html?jur=ca-qc",
+      "path": "CA/QC",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "ca-sk",
+      "key": "ca-sk",
+      "name": "Saskatchewan",
+      "name_en": "Saskatchewan",
+      "country": "CA",
+      "law": "The Co-operatives Act, 1996 (Saskatchewan)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-23",
+      "generatorUrl": "web/generate.html?jur=ca-sk",
+      "path": "CA/SK",
       "usable_in_studio": true,
       "runtime_readiness": {
         "status": "ready",
@@ -1150,24 +1240,6 @@
       "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=eu-sce",
       "path": "EU/SCE",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "fed",
-      "key": "fed",
-      "name": "Canada (fédéral)",
-      "name_en": "Canada (fédéral)",
-      "country": "CA",
-      "law": "Canada Cooperatives Act (S.C. 1998, c. 1)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-23",
-      "generatorUrl": "web/generate.html?jur=fed",
-      "path": "CA/FED",
       "usable_in_studio": true,
       "runtime_readiness": {
         "status": "ready",
@@ -1373,24 +1445,6 @@
       }
     },
     {
-      "id": "mb",
-      "key": "mb",
-      "name": "Manitoba",
-      "name_en": "Manitoba",
-      "country": "CA",
-      "law": "The Cooperatives Act",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-23",
-      "generatorUrl": "web/generate.html?jur=mb",
-      "path": "CA/MB",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
       "id": "mx",
       "key": "mx",
       "name": "México",
@@ -1427,24 +1481,6 @@
       }
     },
     {
-      "id": "on",
-      "key": "on",
-      "name": "Ontario",
-      "name_en": "Ontario",
-      "country": "CA",
-      "law": "Co-operative Corporations Act",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-23",
-      "generatorUrl": "web/generate.html?jur=on",
-      "path": "CA/ON",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
       "id": "ph",
       "key": "ph",
       "name": "Philippines",
@@ -1474,24 +1510,6 @@
       "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=pt",
       "path": "PT",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "qc",
-      "key": "qc",
-      "name": "Québec",
-      "name_en": "Québec",
-      "country": "CA",
-      "law": "Loi sur les coopératives",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-23",
-      "generatorUrl": "web/generate.html?jur=qc",
-      "path": "CA/QC",
       "usable_in_studio": true,
       "runtime_readiness": {
         "status": "ready",
@@ -1546,24 +1564,6 @@
       "last_verified": "2026-07-23",
       "generatorUrl": "web/generate.html?jur=sg",
       "path": "SG",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "sk",
-      "key": "sk",
-      "name": "Saskatchewan",
-      "name_en": "Saskatchewan",
-      "country": "CA",
-      "law": "The Co-operatives Act, 1996 (Saskatchewan)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-23",
-      "generatorUrl": "web/generate.html?jur=sk",
-      "path": "CA/SK",
       "usable_in_studio": true,
       "runtime_readiness": {
         "status": "ready",

@@ -782,7 +782,7 @@
     B('p', { text: 'Le siège social est situé à ' + data.siegeVille + ', ' + data.meta.province + '.' });
     B('h2', { n: '3.3', title: 'But de la coopérative (mission)' });
     B('mission', { text: missionText });
-    if (data.jurKey === 'qc') {
+    if ((data.jurKey === 'ca-qc' || data.jurKey === 'qc')) {
       B('p', { text: 'En droit québécois, ce but constitue l’« objet » de la coopérative au sens de la Loi sur les coopératives (C-67.2).' });
     }
     // Other jurisdictions: no invented statutory synonym (objects / objeto / …)
@@ -790,7 +790,7 @@
     B('p', { text: 'Les opérations s’exercent principalement sur le territoire suivant : ' + data.territoire + '.' });
     B('h2', { n: '3.5', title: 'Membres' });
     B('ul', { items: members });
-    if (data.coopType === 'solidarite' && data.jurKey === 'qc') {
+    if (data.coopType === 'solidarite' && (data.jurKey === 'ca-qc' || data.jurKey === 'qc')) {
       B('p', { text: 'Note (Québec) : une coopérative de solidarité doit comporter au moins deux catégories de membres.' });
     }
     B('h2', { n: '3.6', title: 'Adhésion' });
@@ -823,7 +823,7 @@
     B('h2', { n: '3.13', title: 'Règlement interne' });
     B('p', { text: 'L’assemblée générale adopte un règlement de régie interne pour les règles détaillées de fonctionnement.' });
     B('h2', { n: '3.14', title: 'Langue' });
-    B('p', { text: data.jurKey === 'qc'
+    B('p', { text: (data.jurKey === 'ca-qc' || data.jurKey === 'qc')
       ? 'La coopérative respecte la Charte de la langue française et les obligations applicables. Langue principale des documents de gouvernance : ' + data.langue + '.'
       : 'Langue des documents de gouvernance : ' + data.langue + '.' });
     B('h2', { n: '3.15', title: 'Modifications' });
@@ -945,7 +945,7 @@
     B('h2', { n: '3.2', title: 'Registered office' }); B('p', { text: 'The registered office is in ' + data.siegeVille + ', ' + data.meta.province + '.' });
     B('h2', { n: '3.3', title: 'Purpose (mission)' });
     B('mission', { text: missionText });
-    if (data.jurKey === 'on') {
+    if (data.jurKey === 'ca-on' || data.jurKey === 'on') {
       B('p', { text: 'Under the Co-operative Corporations Act (Ontario), the co-operative’s purpose is commonly expressed as its “objects” in the articles.' });
     }
     B('h2', { n: '3.4', title: 'Territory' }); B('p', { text: 'Operations are carried on mainly in: ' + data.territoire + '.' });
@@ -1625,7 +1625,7 @@
       const j = (q.get('jur') || q.get('jurisdiction') || q.get('j') || '').toLowerCase().trim();
       if (j) return j;
     } catch (_) { /* ignore */ }
-    return fallback || 'qc';
+    return fallback || 'ca-qc';
   }
 
   async function bootGenerator(jurKey) {
