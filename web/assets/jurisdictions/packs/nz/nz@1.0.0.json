@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
-  "generatedAt": "2026-07-23T09:36:05Z",
+  "sourceCommit": "e2b80445f9cca6f8befd71a3cd22bb29d54f8ca7",
+  "generatedAt": "2026-07-23T09:49:39Z",
   "lastVerified": "2026-07-23",
   "status": "scaffold",
   "path": "NZ",
@@ -246,5 +246,16 @@
     "status": "ready",
     "missing": []
   },
-  "contentHash": "sha256:312dad7465712afa0738896a599ef2246f2dcc6ff9355b83f7fc1f52d795cafd"
+  "depthSignal": {
+    "label": "base",
+    "label_fr": "structure de base",
+    "label_en": "base structure",
+    "signals": {
+      "concordance": false,
+      "statuts": false,
+      "intent_map": false,
+      "form_options": true
+    }
+  },
+  "contentHash": "sha256:cea3a751e1e0b857e79111b488c0c068288b798062b66b178a6f448d37eaa4c1"
 }

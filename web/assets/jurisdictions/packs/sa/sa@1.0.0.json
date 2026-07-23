@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
-  "generatedAt": "2026-07-23T09:36:05Z",
+  "sourceCommit": "e2b80445f9cca6f8befd71a3cd22bb29d54f8ca7",
+  "generatedAt": "2026-07-23T09:49:39Z",
   "lastVerified": "2026-07-23",
   "status": "scaffold",
   "path": "SA",
@@ -262,5 +262,16 @@
     "status": "ready",
     "missing": []
   },
-  "contentHash": "sha256:a97917e621ed8ffe97dc3caaa5c7a76c7db68095d8c7b691dbdd6d9fe55940e2"
+  "depthSignal": {
+    "label": "enriched",
+    "label_fr": "données locales enrichies",
+    "label_en": "locally enriched data",
+    "signals": {
+      "concordance": true,
+      "statuts": true,
+      "intent_map": true,
+      "form_options": true
+    }
+  },
+  "contentHash": "sha256:779ac857caaa169a3b089cdcd99e60ef58d6a2b6b4f145f9bbd7b1b8a69b5bf7"
 }
