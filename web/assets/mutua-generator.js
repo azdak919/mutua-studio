@@ -183,27 +183,22 @@
     }
   }
 
+  /**
+   * Soft transparency only (peer equity). No S0–S3 founder ladder.
+   * Kept as gradeMessage for API stability; values are not a rank.
+   */
   function gradeMessage(grade, lang) {
     const fr = (lang || 'en').indexOf('fr') === 0;
-    const g = String(grade || 'S0').toUpperCase();
-    const map = {
-      S0: fr
-        ? 'Structure initiale — Mutua connaît ce lieu, mais le module juridique n’est pas encore suffisamment développé. Une validation professionnelle est indispensable.'
-        : 'Initial structure — Mutua knows this place exists, but the legal module is not yet developed enough. Professional validation is essential.',
-      S1: fr
-        ? 'Cartographie initiale — une première cartographie existe, sans revue complète. Validation professionnelle recommandée.'
-        : 'Initial mapping — a first map exists without full review. Professional validation recommended.',
-      S2: fr
-        ? 'Revu par les mainteneurs Mutua — revue structurée effectuée. Une validation professionnelle demeure recommandée selon votre situation.'
-        : 'Reviewed by Mutua maintainers — structured review done. Professional validation remains recommended for your situation.',
-      S3: fr
-        ? 'Revue locale attestée — attestation selon le processus Mutua. Ce n’est toujours pas un avis juridique individuel.'
-        : 'Local review attested — per Mutua process. Still not individual legal advice.',
-      SX: fr
-        ? 'Déprécié ou non maintenu — non proposé par défaut dans Studio.'
-        : 'Deprecated or unmaintained — hidden from Studio by default.',
-    };
-    return map[g] || map.S0;
+    const g = String(grade || 'peer').toLowerCase();
+    if (g === 'sx' || g === 'deprecated') {
+      return fr
+        ? 'Territoire non proposé par défaut — non maintenu ou déprécié.'
+        : 'Place not offered by default — unmaintained or deprecated.';
+    }
+    // peer / ready / anything else: equal journey
+    return fr
+      ? 'Parcours égal pour ce territoire. Validation professionnelle recommandée avant dépôt — Mutua n’est pas un avis juridique.'
+      : 'Equal journey for this place. Professional validation recommended before filing — Mutua is not legal advice.';
   }
 
   async function loadJurisdictionPack(leafId) {

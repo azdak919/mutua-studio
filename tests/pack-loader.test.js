@@ -9,7 +9,7 @@ function packFixture() {
     leafVersion: '1.2.0',
     packVersion: '1.2.0',
     specVersion: '1.0.0',
-    grade: 'S2',
+    grade: 'peer',
     sourceCommit: 'abc123',
     path: 'CA/QC',
     id: 'CA-QC',

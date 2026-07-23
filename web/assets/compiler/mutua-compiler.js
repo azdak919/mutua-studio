@@ -161,7 +161,7 @@
         id: 'UNKNOWN',
         key: '',
         lang: 'en',
-        grade: 'S0',
+        grade: 'peer',
         law: { name: 'No jurisdiction selected', registry: '' },
         lexicon: { mission: 'purpose', missionLegal: 'purpose', articles: 'articles', bylaws: 'bylaws', board: 'board', shares: 'shares', patronage: 'patronage', reserve: 'reserve', office: 'office', meeting: 'meeting' },
         typeLabels: {},
@@ -178,7 +178,7 @@
       id: k.toUpperCase(),
       key: k,
       lang: 'en',
-      grade: 'S0',
+      grade: 'peer',
       law: {
         name: 'Local co-operative statute (verify citation)',
         registry: 'Local registry (verify)',
