@@ -1,11 +1,12 @@
 /** SPDX-License-Identifier: AGPL-3.0-only */
 /**
- * Studio home — every jurisdiction is a peer. Grades stay in data for bots only.
+ * Studio home — peer places + soft depth + official source (no nested anchors).
  */
 (async function () {
   'use strict';
   var host = document.getElementById('studio-ready-list');
   if (!host) return;
+  var fr = !((document.documentElement.lang || 'fr').indexOf('en') === 0);
   try {
     var registry = await MutuaDesign.fetchJson('web/assets/jurisdictions/registry.json');
     var places = (registry.jurisdictions || []).slice().sort(function (a, b) {
@@ -20,10 +21,23 @@
     host.innerHTML = places.map(function (entry) {
       var name = entry.names && (entry.names.fr || entry.names.en) || entry.id;
       var law = entry.law_name || '';
-      return '<a class="m-card m-card--action" href="web/generate.html?jur=' + encodeURIComponent(entry.id) + '">' +
+      var ds = (entry.pack && entry.pack.depth_signal) || {};
+      var depth = ds.label === 'enriched'
+        ? (fr ? 'Données locales' : 'Local data')
+        : (fr ? 'Structure de base' : 'Base structure');
+      var src = entry.source_url || '';
+      var start = 'web/generate.html?jur=' + encodeURIComponent(entry.id);
+      return '<article class="m-card">' +
         '<h3 style="margin:0">' + MutuaDesign.escapeHtml(name) + '</h3>' +
         (law ? '<p class="m-card__meta">' + MutuaDesign.escapeHtml(law) + '</p>' : '') +
-        '<span class="m-card__arrow">Commencer →</span></a>';
+        '<p class="m-hint">' + MutuaDesign.escapeHtml(depth) + '</p>' +
+        '<div class="m-actions" style="margin-top:0.75rem">' +
+        '<a class="m-button" href="' + start + '">' + (fr ? 'Commencer' : 'Start') + '</a>' +
+        (src
+          ? '<a class="m-button m-button--quiet" href="' + MutuaDesign.escapeHtml(src) +
+            '" rel="noopener" target="_blank">' + (fr ? 'Source officielle ↗' : 'Official source ↗') + '</a>'
+          : '') +
+        '</div></article>';
     }).join('');
   } catch (_) {
     host.innerHTML = '<div class="m-alert m-alert--danger"><h3>Catalogue indisponible</h3>' +

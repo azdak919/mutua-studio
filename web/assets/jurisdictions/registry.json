@@ -1,11 +1,12 @@
 {
   "schema_version": "1",
   "github_owner": "azdak919",
-  "generated_at": "2026-07-23T09:36:05Z",
+  "generated_at": "2026-07-23T09:49:39Z",
   "notes": [
     "Registry is a catalogue only — legal expression lives in jurisdiction leaves.",
     "Packs are derived projections built by mutua-ops bots.",
     "Peer model: every non-deprecated leaf is fully Studio-usable.",
+    "Soft transparency: depthSignal base|enriched (not a grade ladder).",
     "Missing form/lexicon fields are auto-completed with neutral defaults.",
     "Global coverage — no grade ladder, no regional-club filter."
   ],
@@ -48,11 +49,22 @@
       },
       "pack": {
         "path": "packs/ab/ab@1.0.0.json",
-        "content_hash": "sha256:40871cfea4b7354625ca278d540d794a5bfe0b83a6b206bbed53cadbcac7b77c",
-        "source_commit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
+        "content_hash": "sha256:f519c9af5631c535a871caa04def09cdd6c4518d8f5c6a1f10626b925e8dd7b2",
+        "source_commit": "e2b80445f9cca6f8befd71a3cd22bb29d54f8ca7",
         "readiness": {
           "status": "ready",
           "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
         }
       }
     },
@@ -88,11 +100,22 @@
       },
       "pack": {
         "path": "packs/ar/ar@1.0.0.json",
-        "content_hash": "sha256:2fe7f34abb33636e1aec29c809f348e6c245854e66e337812bc6b5cbf8491ff0",
-        "source_commit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
+        "content_hash": "sha256:a7fef49e48c2e5caf1290489c9e46b003a21e1e6dbcdbf18fe7ec36dc0a6deed",
+        "source_commit": "e2b80445f9cca6f8befd71a3cd22bb29d54f8ca7",
         "readiness": {
           "status": "ready",
           "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
         }
       }
     },
@@ -128,11 +151,22 @@
       },
       "pack": {
         "path": "packs/au/au@1.0.0.json",
-        "content_hash": "sha256:7f3c0e76a9d31122eb1dcdff60fd10962eb4c54cdaadc1abe3a85f1c33372265",
-        "source_commit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
+        "content_hash": "sha256:233dbc731f3405d7d2ca610b563d3f09a02280aea23ae0e3d1827236123145f0",
+        "source_commit": "e2b80445f9cca6f8befd71a3cd22bb29d54f8ca7",
         "readiness": {
           "status": "ready",
           "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
         }
       }
     },
@@ -168,11 +202,22 @@
       },
       "pack": {
         "path": "packs/au-act/au-act@1.0.0.json",
-        "content_hash": "sha256:6e951afc1e35be54bdce5430bce809bcfe9f6942890e66421b5802b563cb6654",
-        "source_commit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
+        "content_hash": "sha256:3bb422165afae50dd3dc52bca6493cb32b7d1e951a2594cd536cb0929295b29e",
+        "source_commit": "e2b80445f9cca6f8befd71a3cd22bb29d54f8ca7",
         "readiness": {
           "status": "ready",
           "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
         }
       }
     },
@@ -208,11 +253,22 @@
       },
       "pack": {
         "path": "packs/au-nsw/au-nsw@1.0.0.json",
-        "content_hash": "sha256:1b59b40d22f26b655988f216862d023e34e818a5508e8a4e49fb3e73e0ad4092",
-        "source_commit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
+        "content_hash": "sha256:f1fb01ffc6d6ef3003e8a7aaf1d1f20a8e7dc9d63a2e1af46a0f62da9c3fe581",
+        "source_commit": "e2b80445f9cca6f8befd71a3cd22bb29d54f8ca7",
         "readiness": {
           "status": "ready",
           "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
         }
       }
     },
@@ -248,11 +304,22 @@
       },
       "pack": {
         "path": "packs/au-nt/au-nt@1.0.0.json",
-        "content_hash": "sha256:34583f4d40b6f4a476e99fdbde37fac7f05bcdecbba820070318f6816910656b",
-        "source_commit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
+        "content_hash": "sha256:74aa4ad1284724601b8b30958e6783c4ab7f8b8a9f68440546783aafd6996f05",
+        "source_commit": "e2b80445f9cca6f8befd71a3cd22bb29d54f8ca7",
         "readiness": {
           "status": "ready",
           "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
         }
       }
     },
@@ -288,11 +355,22 @@
       },
       "pack": {
         "path": "packs/au-qld/au-qld@1.0.0.json",
-        "content_hash": "sha256:cff727048c4a821e06f672a8b26b660a089069c7008b158d088bbdda770ded62",
-        "source_commit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
+        "content_hash": "sha256:491d6a21d6780fce9e6ac1f86fc52e90a71b534422c796c38439c7b02b5621c2",
+        "source_commit": "e2b80445f9cca6f8befd71a3cd22bb29d54f8ca7",
         "readiness": {
           "status": "ready",
           "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
         }
       }
     },
@@ -328,11 +406,22 @@
       },
       "pack": {
         "path": "packs/au-sa/au-sa@1.0.0.json",
-        "content_hash": "sha256:dd4bd592f2ecd60132c88558c9ec7b1b0c64b7a8c8c54d9ab408bc64e0577b3f",
-        "source_commit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
+        "content_hash": "sha256:c3990c154097ae2fd6977e42de5d0ef9f7e632ef4f35787c2894e2101d6ed44c",
+        "source_commit": "e2b80445f9cca6f8befd71a3cd22bb29d54f8ca7",
         "readiness": {
           "status": "ready",
           "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
         }
       }
     },
@@ -368,11 +457,22 @@
       },
       "pack": {
         "path": "packs/au-tas/au-tas@1.0.0.json",
-        "content_hash": "sha256:d2fb261b0311c11c3e455b2e5055b33751b5ad543a89dc027cd66833dffe852e",
-        "source_commit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
+        "content_hash": "sha256:e2af008cce797146df3ac2cebed1d06f76b34a27ab79668cd00eb417db8f556d",
+        "source_commit": "e2b80445f9cca6f8befd71a3cd22bb29d54f8ca7",
         "readiness": {
           "status": "ready",
           "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
         }
       }
     },
@@ -408,11 +508,22 @@
       },
       "pack": {
         "path": "packs/au-vic/au-vic@1.0.0.json",
-        "content_hash": "sha256:bdd3acb82695c4fc97fb778e4717b1b69d04ee45a5ff5d3c8b89159380f6c99f",
-        "source_commit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
+        "content_hash": "sha256:3fc6d777d4f016c811a055801af41a46b270c7d90ace8fb4775eaba749e48b67",
+        "source_commit": "e2b80445f9cca6f8befd71a3cd22bb29d54f8ca7",
         "readiness": {
           "status": "ready",
           "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
         }
       }
     },
@@ -448,11 +559,22 @@
       },
       "pack": {
         "path": "packs/au-wa/au-wa@1.0.0.json",
-        "content_hash": "sha256:d6fdff28433a16b8f5b04e0bba93f994c6aeff64f85d812df6438dd939bca640",
-        "source_commit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
+        "content_hash": "sha256:5e36b09d3f5541e35e2a80b56cf41f4dd51e4a08b35141da278aade93b3660bb",
+        "source_commit": "e2b80445f9cca6f8befd71a3cd22bb29d54f8ca7",
         "readiness": {
           "status": "ready",
           "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
         }
       }
     },
@@ -488,11 +610,22 @@
       },
       "pack": {
         "path": "packs/bc/bc@1.0.0.json",
-        "content_hash": "sha256:bd515fed129d3f23fd80f45cff77d90088dae352d03071efd7764cc2c8246db3",
-        "source_commit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
+        "content_hash": "sha256:282079bf8f173576dbd3c178d77b5bb65c9ab22aca636643329e4e4dd29d6ae5",
+        "source_commit": "e2b80445f9cca6f8befd71a3cd22bb29d54f8ca7",
         "readiness": {
           "status": "ready",
           "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
         }
       }
     },
@@ -528,11 +661,22 @@
       },
       "pack": {
         "path": "packs/br/br@1.0.0.json",
-        "content_hash": "sha256:4ec794645b33eb898dfb93905005b8a57bac45d4a969c93d2023581c0fec915f",
-        "source_commit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
+        "content_hash": "sha256:f6559362b61bc9b56929aa1abb6772098ed8cc1e814e8f2d5c7a5c7efbe0350c",
+        "source_commit": "e2b80445f9cca6f8befd71a3cd22bb29d54f8ca7",
         "readiness": {
           "status": "ready",
           "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
         }
       }
     },
@@ -568,11 +712,22 @@
       },
       "pack": {
         "path": "packs/ch/ch@1.0.0.json",
-        "content_hash": "sha256:eaddda34a670f0cf95c1a30a5ecec8fe43643164bdeb3e73d808c4b1e2abccc7",
-        "source_commit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
+        "content_hash": "sha256:3527dfd56538910398328b6161cbd3f8e87865fe6dd73ce3ff5cf75fcc9f1e83",
+        "source_commit": "e2b80445f9cca6f8befd71a3cd22bb29d54f8ca7",
         "readiness": {
           "status": "ready",
           "missing": []
+        },
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
         }
       }
     },
@@ -608,11 +763,22 @@
       },
       "pack": {
         "path": "packs/cn/cn@1.0.0.json",
-        "content_hash": "sha256:8d15dae42b7edd2c734b35224f196900d1c55f4dcd85efad766753642c41cd7a",
-        "source_commit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
+        "content_hash": "sha256:8cfe8e6669208de57f6137e57ced6562889b3d4ccb7fbd5736afa1fe943f7a52",
+        "source_commit": "e2b80445f9cca6f8befd71a3cd22bb29d54f8ca7",
         "readiness": {
           "status": "ready",
           "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
         }
       }
     },
@@ -648,11 +814,22 @@
       },
       "pack": {
         "path": "packs/de/de@1.0.0.json",
-        "content_hash": "sha256:5c1f4dce3d90c99809c819334cacce3552a43ee03f137ee3be0579e3b9665483",
-        "source_commit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
+        "content_hash": "sha256:5bb4972a1b48b4a890e2378b967ff2036334d08d8599ecdc7d1c53497382ae46",
+        "source_commit": "e2b80445f9cca6f8befd71a3cd22bb29d54f8ca7",
         "readiness": {
           "status": "ready",
           "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
         }
       }
     },
@@ -688,11 +865,22 @@
       },
       "pack": {
         "path": "packs/es/es@1.0.0.json",
-        "content_hash": "sha256:f401df31b02df3b8239be4f253690264b2adf70f8d6483569dc19add7a005ef4",
-        "source_commit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
+        "content_hash": "sha256:74716db825f0a532a76c6316e95901b13c4b68ee317566b931850cc0f113f26c",
+        "source_commit": "e2b80445f9cca6f8befd71a3cd22bb29d54f8ca7",
         "readiness": {
           "status": "ready",
           "missing": []
+        },
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
         }
       }
     },
@@ -728,11 +916,22 @@
       },
       "pack": {
         "path": "packs/eu-sce/eu-sce@1.0.0.json",
-        "content_hash": "sha256:f399f522544bc97906dbf553a7d77532611bf1cdeadebcdbe0f0e03bc46d51e7",
-        "source_commit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
+        "content_hash": "sha256:d5a26d0a879f6438f252771d6be50f3790db1c21ac786e1c2a624db899f74673",
+        "source_commit": "e2b80445f9cca6f8befd71a3cd22bb29d54f8ca7",
         "readiness": {
           "status": "ready",
           "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
         }
       }
     },
@@ -768,11 +967,22 @@
       },
       "pack": {
         "path": "packs/fed/fed@1.0.0.json",
-        "content_hash": "sha256:dbe5dcd95654c321a28019b9c823dfc2fb6c89904acb94689844a985769588c4",
-        "source_commit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
+        "content_hash": "sha256:db6be6b3efadce7c07497c8bc4d5dae470fb17b619c3f03357b3617cb457e7fc",
+        "source_commit": "e2b80445f9cca6f8befd71a3cd22bb29d54f8ca7",
         "readiness": {
           "status": "ready",
           "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
         }
       }
     },
@@ -808,11 +1018,22 @@
       },
       "pack": {
         "path": "packs/fi/fi@1.0.0.json",
-        "content_hash": "sha256:d707100e542c0f6535b0638e7395173b6b0e27cebb727727e6e1dc905aa0eccd",
-        "source_commit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
+        "content_hash": "sha256:fe0d5311c0772fc91aa246353bdc7045555379bd495fac62fa99110296811a2b",
+        "source_commit": "e2b80445f9cca6f8befd71a3cd22bb29d54f8ca7",
         "readiness": {
           "status": "ready",
           "missing": []
+        },
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
         }
       }
     },
@@ -848,11 +1069,22 @@
       },
       "pack": {
         "path": "packs/fr/fr@1.0.0.json",
-        "content_hash": "sha256:a8b2ad71b48fc81fb8e861c9a4f7739334a534a4ed15d0298264c70e1a6224b7",
-        "source_commit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
+        "content_hash": "sha256:340faa535b9fa2e02133c3f7c72976b99a89ce46417eff65d38a106e4f40051d",
+        "source_commit": "e2b80445f9cca6f8befd71a3cd22bb29d54f8ca7",
         "readiness": {
           "status": "ready",
           "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
         }
       }
     },
@@ -888,11 +1120,22 @@
       },
       "pack": {
         "path": "packs/gb-ews/gb-ews@1.0.0.json",
-        "content_hash": "sha256:4b17d7490ea65ab740b90afadb28b9dc64f7cda614a3269992f39e7d08c75a23",
-        "source_commit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
+        "content_hash": "sha256:b3cb72f682515ccd929cbb222ef1bbe04f5510deb2c546582eb91c365ead96c7",
+        "source_commit": "e2b80445f9cca6f8befd71a3cd22bb29d54f8ca7",
         "readiness": {
           "status": "ready",
           "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
         }
       }
     },
@@ -928,11 +1171,22 @@
       },
       "pack": {
         "path": "packs/gb-sct/gb-sct@1.0.0.json",
-        "content_hash": "sha256:e5697ba280e001039bc9621777936dead3775573c5d0349deb6d639c3b7184e5",
-        "source_commit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
+        "content_hash": "sha256:cda4736a8171003b951b2e8a8c92b94272baa08077ba910654d7290d8cab07c5",
+        "source_commit": "e2b80445f9cca6f8befd71a3cd22bb29d54f8ca7",
         "readiness": {
           "status": "ready",
           "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
         }
       }
     },
@@ -968,11 +1222,22 @@
       },
       "pack": {
         "path": "packs/id/id@1.0.0.json",
-        "content_hash": "sha256:dab7a3a4039d176424a022a4452fd2d5c86ffae3e3421b9ac8d4ec132dd6b352",
-        "source_commit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
+        "content_hash": "sha256:050d4258dad46e446abc896bb291f83d306e300751410ff2984a039053f0f735",
+        "source_commit": "e2b80445f9cca6f8befd71a3cd22bb29d54f8ca7",
         "readiness": {
           "status": "ready",
           "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
         }
       }
     },
@@ -1008,11 +1273,22 @@
       },
       "pack": {
         "path": "packs/in-mh/in-mh@1.0.0.json",
-        "content_hash": "sha256:5cfc66d1f8634fbd224ddd1313978822b136e7543d99838f66cff59d3cb8070e",
-        "source_commit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
+        "content_hash": "sha256:1a151253cd06690306393395fcf23f3ad683389fe3d1866057e3dd64c28345d5",
+        "source_commit": "e2b80445f9cca6f8befd71a3cd22bb29d54f8ca7",
         "readiness": {
           "status": "ready",
           "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
         }
       }
     },
@@ -1048,11 +1324,22 @@
       },
       "pack": {
         "path": "packs/in-multi/in-multi@1.0.0.json",
-        "content_hash": "sha256:f53ec0aedb29e8d5afec9e882b2e6b0c082dfdd5286e4d7583db4d23be3ae9c4",
-        "source_commit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
+        "content_hash": "sha256:a2074a97813e27fd6a77c029d269a1f427d59ed4a1056dad25c7432c7d7cea59",
+        "source_commit": "e2b80445f9cca6f8befd71a3cd22bb29d54f8ca7",
         "readiness": {
           "status": "ready",
           "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
         }
       }
     },
@@ -1088,11 +1375,22 @@
       },
       "pack": {
         "path": "packs/it/it@1.0.0.json",
-        "content_hash": "sha256:0a2bac7c9b870ff6516cad89a8c4fa1b7ec623aa25326801d0cd1580c265c06b",
-        "source_commit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
+        "content_hash": "sha256:f36d4f3f0931a6f1c97048736ea1603d2c5a4730d8a302f0e912bcdf4f2af434",
+        "source_commit": "e2b80445f9cca6f8befd71a3cd22bb29d54f8ca7",
         "readiness": {
           "status": "ready",
           "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
         }
       }
     },
@@ -1128,11 +1426,22 @@
       },
       "pack": {
         "path": "packs/jp/jp@1.0.0.json",
-        "content_hash": "sha256:a2ac82efbccc6ca98b457a5b583337cad22f8f3f013c4446ba66c2a52e150112",
-        "source_commit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
+        "content_hash": "sha256:b8b913573d44d3f9d06f86dd41f10397fa95e55973bf3d9509f6ec2bc4624aaa",
+        "source_commit": "e2b80445f9cca6f8befd71a3cd22bb29d54f8ca7",
         "readiness": {
           "status": "ready",
           "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
         }
       }
     },
@@ -1168,11 +1477,22 @@
       },
       "pack": {
         "path": "packs/ke/ke@1.0.0.json",
-        "content_hash": "sha256:b5f6607fe55c0f6de3ed4c0c3c97b9762287348b5f6d8e9c7c39f01eaf080b09",
-        "source_commit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
+        "content_hash": "sha256:663b563ae67cd7071ad9da579041fd7cee93c27e5d986f6e3d641d6db694c2eb",
+        "source_commit": "e2b80445f9cca6f8befd71a3cd22bb29d54f8ca7",
         "readiness": {
           "status": "ready",
           "missing": []
+        },
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
         }
       }
     },
@@ -1208,11 +1528,22 @@
       },
       "pack": {
         "path": "packs/kr/kr@1.0.0.json",
-        "content_hash": "sha256:bffb5892a76ece161e246c66c74a8e2180bb8c535c46682f42ec6a960798d594",
-        "source_commit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
+        "content_hash": "sha256:e1fe2850837dcedfcb46a3cd5027ef5f1f4567b5f55564f776cce10d1f0c706e",
+        "source_commit": "e2b80445f9cca6f8befd71a3cd22bb29d54f8ca7",
         "readiness": {
           "status": "ready",
           "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
         }
       }
     },
@@ -1248,11 +1579,22 @@
       },
       "pack": {
         "path": "packs/mb/mb@1.0.0.json",
-        "content_hash": "sha256:4b4e0407b848f503ddab750d2a5b719e2c3a700493cdbc5b7c06cf7c9cd4d416",
-        "source_commit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
+        "content_hash": "sha256:ddf951b5e2767e2950d1ae2d7fd48d420937fac81aa1b66ec08a51a3c48688e8",
+        "source_commit": "e2b80445f9cca6f8befd71a3cd22bb29d54f8ca7",
         "readiness": {
           "status": "ready",
           "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
         }
       }
     },
@@ -1288,11 +1630,22 @@
       },
       "pack": {
         "path": "packs/mx/mx@1.0.0.json",
-        "content_hash": "sha256:2de7ebfb2807e1398eb777b3b7e55c2d5839d43f0cde95f3b11cfb50a5f98549",
-        "source_commit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
+        "content_hash": "sha256:a2c6e4d54e8c63e9d0e097442c8ca7273be652ec6b32a25c27a3b0044462e373",
+        "source_commit": "e2b80445f9cca6f8befd71a3cd22bb29d54f8ca7",
         "readiness": {
           "status": "ready",
           "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
         }
       }
     },
@@ -1328,11 +1681,22 @@
       },
       "pack": {
         "path": "packs/nz/nz@1.0.0.json",
-        "content_hash": "sha256:312dad7465712afa0738896a599ef2246f2dcc6ff9355b83f7fc1f52d795cafd",
-        "source_commit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
+        "content_hash": "sha256:cea3a751e1e0b857e79111b488c0c068288b798062b66b178a6f448d37eaa4c1",
+        "source_commit": "e2b80445f9cca6f8befd71a3cd22bb29d54f8ca7",
         "readiness": {
           "status": "ready",
           "missing": []
+        },
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
         }
       }
     },
@@ -1368,11 +1732,22 @@
       },
       "pack": {
         "path": "packs/on/on@1.0.0.json",
-        "content_hash": "sha256:9c8039a78f893110e481ac0e87d7600dc34a97ed3e60fb389c6169952559c741",
-        "source_commit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
+        "content_hash": "sha256:a8fbb2efa7816f445864927bf32b5363ac6a20bef5d9bdbe48febd9bdfa98efd",
+        "source_commit": "e2b80445f9cca6f8befd71a3cd22bb29d54f8ca7",
         "readiness": {
           "status": "ready",
           "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
         }
       }
     },
@@ -1408,11 +1783,22 @@
       },
       "pack": {
         "path": "packs/ph/ph@1.0.0.json",
-        "content_hash": "sha256:f1a737e6bee4e03fe113660834a996f8337fb1a18e6e6acc8b5f86ad1c8dbc10",
-        "source_commit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
+        "content_hash": "sha256:5a452058c3b36b624e03c2e0c3ab372810139fb4199ddc394009be753504bd0c",
+        "source_commit": "e2b80445f9cca6f8befd71a3cd22bb29d54f8ca7",
         "readiness": {
           "status": "ready",
           "missing": []
+        },
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
         }
       }
     },
@@ -1448,11 +1834,22 @@
       },
       "pack": {
         "path": "packs/pt/pt@1.0.0.json",
-        "content_hash": "sha256:b77f1426465b9938d56326c5f920969c13230489fe15b7a3e975c7187077de34",
-        "source_commit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
+        "content_hash": "sha256:299a0174d4007bcfdf2b22e4e7f12d3b835968296400864abcb004553b5bc6d5",
+        "source_commit": "e2b80445f9cca6f8befd71a3cd22bb29d54f8ca7",
         "readiness": {
           "status": "ready",
           "missing": []
+        },
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
         }
       }
     },
@@ -1488,11 +1885,22 @@
       },
       "pack": {
         "path": "packs/qc/qc@1.0.0.json",
-        "content_hash": "sha256:397b529acb2be90d15154f6c755787bb2b8a7e2431e177f65a92d184f4d82370",
-        "source_commit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
+        "content_hash": "sha256:07da65a0aa612957bd8f4c2dec6a94aa098b5e88a774f89da9079f5b7587482f",
+        "source_commit": "e2b80445f9cca6f8befd71a3cd22bb29d54f8ca7",
         "readiness": {
           "status": "ready",
           "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
         }
       }
     },
@@ -1528,11 +1936,22 @@
       },
       "pack": {
         "path": "packs/ru/ru@1.0.0.json",
-        "content_hash": "sha256:603798503d6c821bcbe1ecd3afd36a0f3d90c3aebc452f98dd07f7460f8d5677",
-        "source_commit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
+        "content_hash": "sha256:b2842fb3fa7b14e4efd9457a558e699f27c9a155b5171cb8fb6e5af06218a80d",
+        "source_commit": "e2b80445f9cca6f8befd71a3cd22bb29d54f8ca7",
         "readiness": {
           "status": "ready",
           "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
         }
       }
     },
@@ -1568,11 +1987,22 @@
       },
       "pack": {
         "path": "packs/sa/sa@1.0.0.json",
-        "content_hash": "sha256:a97917e621ed8ffe97dc3caaa5c7a76c7db68095d8c7b691dbdd6d9fe55940e2",
-        "source_commit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
+        "content_hash": "sha256:779ac857caaa169a3b089cdcd99e60ef58d6a2b6b4f145f9bbd7b1b8a69b5bf7",
+        "source_commit": "e2b80445f9cca6f8befd71a3cd22bb29d54f8ca7",
         "readiness": {
           "status": "ready",
           "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
         }
       }
     },
@@ -1608,11 +2038,22 @@
       },
       "pack": {
         "path": "packs/sg/sg@1.0.0.json",
-        "content_hash": "sha256:a3a87b52d4d50a9c5e39414c0ba47b2cecc665b024b5fc5ee9b9581d6d2098dc",
-        "source_commit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
+        "content_hash": "sha256:33093da230b9548ef86471dee4bfecc1b599eff67da71ec5833b46e7be27f4e2",
+        "source_commit": "e2b80445f9cca6f8befd71a3cd22bb29d54f8ca7",
         "readiness": {
           "status": "ready",
           "missing": []
+        },
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
         }
       }
     },
@@ -1648,11 +2089,22 @@
       },
       "pack": {
         "path": "packs/sk/sk@1.0.0.json",
-        "content_hash": "sha256:7ad0ffb039a106b41557180d05d60fb29cdf846865d23d95904c74f637982b6c",
-        "source_commit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
+        "content_hash": "sha256:b3c91ebaec21c00546d72545024a021d86d3dc16655f0f6ae8b9c554400a528f",
+        "source_commit": "e2b80445f9cca6f8befd71a3cd22bb29d54f8ca7",
         "readiness": {
           "status": "ready",
           "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
         }
       }
     },
@@ -1688,11 +2140,22 @@
       },
       "pack": {
         "path": "packs/tr/tr@1.0.0.json",
-        "content_hash": "sha256:fb4d5363b18e415d99e2d0b2504cc40d80d65862525fe3d7f59a071c72a3d07a",
-        "source_commit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
+        "content_hash": "sha256:c27fe1a6d55f092bf6928d8113f7cdcd1ed28c1680c508915e74698214f5ae32",
+        "source_commit": "e2b80445f9cca6f8befd71a3cd22bb29d54f8ca7",
         "readiness": {
           "status": "ready",
           "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
         }
       }
     },
@@ -1728,11 +2191,22 @@
       },
       "pack": {
         "path": "packs/us-ca/us-ca@1.0.0.json",
-        "content_hash": "sha256:a95360f0c7c05adaaba6005ea71aefd80acd5a87ebf2e6fdc1f3645c31e30677",
-        "source_commit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
+        "content_hash": "sha256:44f6f19a13bc2efa78b878c4573164a6caebc0a837d9612a62c01de7dc2c83da",
+        "source_commit": "e2b80445f9cca6f8befd71a3cd22bb29d54f8ca7",
         "readiness": {
           "status": "ready",
           "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
         }
       }
     },
@@ -1768,11 +2242,22 @@
       },
       "pack": {
         "path": "packs/us-fed/us-fed@1.0.0.json",
-        "content_hash": "sha256:eae864db041053f22ee795fc9c24362bf9abb552aba0bdb8e86ac4a9f8d925d1",
-        "source_commit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
+        "content_hash": "sha256:942b245fa4fa00cb423acd63dd7ce5d174e538722122da7e45cc34f1f6d27c9b",
+        "source_commit": "e2b80445f9cca6f8befd71a3cd22bb29d54f8ca7",
         "readiness": {
           "status": "ready",
           "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
         }
       }
     },
@@ -1808,11 +2293,22 @@
       },
       "pack": {
         "path": "packs/us-ny/us-ny@1.0.0.json",
-        "content_hash": "sha256:62657c0fc0c1a8ab532b0ee252b54cda6db97fb66c85e859045b6bdd4da109ba",
-        "source_commit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
+        "content_hash": "sha256:94bcd35fb8d4df02a2addae9871b65986ab5758397ba3090fb802717c66c7fe6",
+        "source_commit": "e2b80445f9cca6f8befd71a3cd22bb29d54f8ca7",
         "readiness": {
           "status": "ready",
           "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
         }
       }
     },
@@ -1848,11 +2344,22 @@
       },
       "pack": {
         "path": "packs/za/za@1.0.0.json",
-        "content_hash": "sha256:d39806e5088095ffc7b4ee93ad8c1c814e4187c48c88de8870aff96148cad567",
-        "source_commit": "2d4981b93e6a7de6d6fd3aedb5d84f1b1d23d129",
+        "content_hash": "sha256:bee2ddb5c5d851106cf098fd7fb4e195dd1718c4fb256d577cd609f92d6b6465",
+        "source_commit": "e2b80445f9cca6f8befd71a3cd22bb29d54f8ca7",
         "readiness": {
           "status": "ready",
           "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
         }
       }
     }
