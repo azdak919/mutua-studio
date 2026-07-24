@@ -1,0 +1,358 @@
+{
+  "schemaVersion": 1,
+  "leafId": "ca-bc",
+  "leafVersion": "1.0.0",
+  "packVersion": "1.0.0",
+  "specVersion": "1.0.0",
+  "grade": "peer",
+  "sourceCommit": "5f94be5753a15dd8bcc2b100313d1f6fbd5fc317",
+  "generatedAt": "2026-07-24T06:04:12Z",
+  "lastVerified": "2026-07-15",
+  "status": "live",
+  "path": "CA/BC",
+  "id": "CA-BC",
+  "key": "ca-bc",
+  "name": "British Columbia",
+  "name_en": "British Columbia",
+  "countryName": "Canada",
+  "countryName_en": "Canada",
+  "law": {
+    "name": "Cooperative Association Act",
+    "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/99028_01",
+    "registry": "BC Registries"
+  },
+  "legalSources": [
+    {
+      "name": "Cooperative Association Act",
+      "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/99028_01"
+    }
+  ],
+  "lexicon": {
+    "mission": "mission",
+    "missionLegal": "objects",
+    "articles": "articles / constitution",
+    "bylaws": "bylaws / internal rules",
+    "board": "board / directors",
+    "shares": "shares / capital",
+    "patronage": "patronage / surplus allocation",
+    "reserve": "reserve",
+    "office": "registered office",
+    "meeting": "general meeting"
+  },
+  "constraints": {
+    "solidarityMinClasses": 0,
+    "supportBoardMaxThird": false,
+    "reserveMinPercent": null,
+    "languageCharter": false
+  },
+  "formOptions": {
+    "jurisdiction": "CA/BC",
+    "generated_by": "form_options_catalog_bot.py",
+    "generated_on": "2026-06-14",
+    "member_categories": {
+      "options": [
+        {
+          "id": "user",
+          "label": "User members",
+          "legal_note": "Persons or corporations that use the services."
+        },
+        {
+          "id": "worker",
+          "label": "Worker members",
+          "legal_note": "Natural persons working within the co-operative."
+        },
+        {
+          "id": "supporting",
+          "label": "Supporting members",
+          "legal_note": "Economic, social or cultural interest in the object."
+        }
+      ],
+      "minimum_required": 0,
+      "note": "See STATUTS_TYPE.md and CONCORDANCE.md for legal details."
+    },
+    "object_templates": [
+      {
+        "id": "standard_coop",
+        "label": "Standard co-operative enterprise providing goods/services",
+        "text": "To carry on a co-operative enterprise for the purpose of providing [SERVICES] to its members in the field of [ACTIVITY], while bringing together persons having an economic, social or cultural interest, in accordance with co-operative principles and the Mutua framework."
+      }
+    ],
+    "common_activities": [
+      "Agriculture and local food",
+      "Housing",
+      "Childcare and education",
+      "Renewable energy",
+      "Social services and healthcare"
+    ],
+    "board_size_suggestions": [
+      3,
+      5,
+      7
+    ],
+    "term_length_suggestions": [
+      1,
+      2,
+      3
+    ],
+    "territory_suggestions": [
+      "Province / entire jurisdiction",
+      "Major city and region"
+    ],
+    "commitment_suggestions": [
+      "Improve access to essential services",
+      "Create dignified jobs",
+      "Promote sustainable and local practices"
+    ],
+    "_comment": "Generator options: plain language, SCIAN-aligned sectors for StatCan-comparable insight. Local analytics only (no PII).",
+    "analytics": {
+      "storage_key": "mutua-insights-v1",
+      "fields": [
+        "type",
+        "scian",
+        "region",
+        "taille"
+      ]
+    },
+    "schema_version": "1.0",
+    "lexicon": {
+      "mission": "mission",
+      "missionLegal": "objects",
+      "articles": "articles / constitution",
+      "bylaws": "bylaws / internal rules",
+      "board": "board / directors",
+      "shares": "shares / capital",
+      "patronage": "patronage / surplus allocation",
+      "reserve": "reserve",
+      "office": "registered office",
+      "meeting": "general meeting"
+    },
+    "language_options": [
+      {
+        "value": "en",
+        "label": "English"
+      },
+      {
+        "value": "fr",
+        "label": "Français"
+      },
+      {
+        "value": "local",
+        "label": "Local official language"
+      }
+    ],
+    "cooperative_types": [
+      {
+        "id": "worker",
+        "label": "Worker co-operative",
+        "label_fr": "Coopérative de travailleurs",
+        "ir": "worker",
+        "hint": "Members work in the co-operative.",
+        "defaultMembers": {
+          "user": false,
+          "worker": true,
+          "support": false
+        },
+        "memberMode": "worker_only"
+      },
+      {
+        "id": "consumer",
+        "label": "Consumer / user co-operative",
+        "label_fr": "Coopérative de consommateurs",
+        "ir": "consumer",
+        "hint": "Members use the co-operative's goods or services.",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "user_only"
+      },
+      {
+        "id": "multi",
+        "label": "Multi-stakeholder co-operative",
+        "label_fr": "Coopérative multi-parties",
+        "ir": "multi_stakeholder",
+        "hint": "Several member classes share governance.",
+        "defaultMembers": {
+          "user": true,
+          "worker": true,
+          "support": true
+        },
+        "memberMode": "multi"
+      },
+      {
+        "id": "producer",
+        "label": "Producer co-operative",
+        "label_fr": "Coopérative de producteurs",
+        "ir": "producer",
+        "hint": "Members are independent producers using shared services.",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "user_only"
+      },
+      {
+        "id": "other",
+        "label": "Other co-operative form",
+        "label_fr": "Autre forme coopérative",
+        "ir": "other",
+        "hint": "Local statute may define additional forms.",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      }
+    ],
+    "mission_legal_note": "Objects under local co-operative law — CA/BC.",
+    "journey": {
+      "style": "question_choices",
+      "document_role": "founding_assembly_dossier",
+      "notes": "Types and membership come from cooperative_types; UI is single-choice questions with explanations."
+    }
+  },
+  "types": [
+    {
+      "id": "worker",
+      "label": "Worker co-operative",
+      "label_fr": "Coopérative de travailleurs",
+      "ir": "worker",
+      "hint": "Members work in the co-operative.",
+      "defaultMembers": {
+        "user": false,
+        "worker": true,
+        "support": false
+      },
+      "memberMode": "worker_only"
+    },
+    {
+      "id": "consumer",
+      "label": "Consumer / user co-operative",
+      "label_fr": "Coopérative de consommateurs",
+      "ir": "consumer",
+      "hint": "Members use the co-operative's goods or services.",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "user_only"
+    },
+    {
+      "id": "multi",
+      "label": "Multi-stakeholder co-operative",
+      "label_fr": "Coopérative multi-parties",
+      "ir": "multi_stakeholder",
+      "hint": "Several member classes share governance.",
+      "defaultMembers": {
+        "user": true,
+        "worker": true,
+        "support": true
+      },
+      "memberMode": "multi"
+    },
+    {
+      "id": "producer",
+      "label": "Producer co-operative",
+      "label_fr": "Coopérative de producteurs",
+      "ir": "producer",
+      "hint": "Members are independent producers using shared services.",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "user_only"
+    },
+    {
+      "id": "other",
+      "label": "Other co-operative form",
+      "label_fr": "Autre forme coopérative",
+      "ir": "other",
+      "hint": "Local statute may define additional forms.",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    }
+  ],
+  "typeLabels": {
+    "worker": "Worker",
+    "consumer": "Consumer",
+    "multi_stakeholder": "Multi-stakeholder",
+    "producer": "Producer",
+    "housing": "Housing",
+    "agricultural": "Agricultural",
+    "purchasing": "Purchasing",
+    "general": "Co-operative"
+  },
+  "missionLegalNote": "Objects under local co-operative law — CA/BC.",
+  "examples": {
+    "cities": "Vancouver, Victoria, Prince George…",
+    "regions": [
+      "Lower Mainland",
+      "Vancouver Island",
+      "Interior",
+      "Northern BC"
+    ],
+    "name": "Vancouver Worker Co-op",
+    "activity": "local food production and sales"
+  },
+  "coverage": {
+    "has_concordance": true,
+    "has_statuts": true,
+    "has_intent_map": true,
+    "has_form_options": true
+  },
+  "templates": {},
+  "lang": "en",
+  "langDefault": "en",
+  "uiLang": "en",
+  "province": "British Columbia",
+  "countryCodes": "ca",
+  "stateNames": [
+    "british columbia"
+  ],
+  "regionMode": "text",
+  "regionLabelFr": "Région",
+  "regionLabelEn": "Region",
+  "fieldReady": true,
+  "disclaimerLevel": "standard",
+  "hierarchy": "local_law_first_then_core",
+  "licenses": {
+    "jurisdictionKnowledge": "CC-BY-SA-4.0",
+    "templates": "CC-BY-4.0",
+    "schemas": "Apache-2.0",
+    "software": "MPL-2.0",
+    "thirdPartyMaterials": "SEE-THIRD-PARTY-NOTICES"
+  },
+  "attribution": "Based on Mutua — see https://github.com/azdak919/mutua/blob/main/LICENSING.md",
+  "matrix_url": "https://github.com/azdak919/mutua/blob/main/LICENSING.md",
+  "publication": {
+    "visible_in_atlas": true,
+    "visible_in_studio": true
+  },
+  "generatorUrl": "web/generate.html?jur=ca-bc",
+  "usableInStudio": true,
+  "runtimeReadiness": {
+    "status": "ready",
+    "missing": []
+  },
+  "depthSignal": {
+    "label": "enriched",
+    "label_fr": "données locales enrichies",
+    "label_en": "locally enriched data",
+    "signals": {
+      "concordance": true,
+      "statuts": true,
+      "intent_map": true,
+      "form_options": true
+    }
+  },
+  "contentHash": "sha256:624455fc19eab906dca2c310fee1ad3f0c2329e1708b93dd3b1a1e2de69a95b1"
+}
