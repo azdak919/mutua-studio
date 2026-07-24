@@ -1,0 +1,2367 @@
+{
+  "schema_version": "1",
+  "github_owner": "azdak919",
+  "generated_at": "2026-07-24T06:03:40Z",
+  "notes": [
+    "Registry is a catalogue only — legal expression lives in jurisdiction leaves.",
+    "Packs are derived projections built by mutua-ops bots.",
+    "Peer model: every non-deprecated leaf is fully Studio-usable.",
+    "Soft transparency: depthSignal base|enriched (not a grade ladder).",
+    "Missing form/lexicon fields are auto-completed with neutral defaults.",
+    "Global coverage — no grade ladder, no regional-club filter."
+  ],
+  "counts": {
+    "total": 46,
+    "peer": 46,
+    "SX": 0,
+    "ready": 46
+  },
+  "jurisdictions": [
+    {
+      "id": "ar",
+      "country": "AR",
+      "subdivision": null,
+      "names": {
+        "en": "Argentina",
+        "fr": "Argentina"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "AR",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": "2026-07-15",
+      "maintainer_status": "maintained",
+      "law_name": "Ley de Cooperativas (Ley 20.337 y modificatorias)",
+      "source_url": "https://www.argentina.gob.ar/",
+      "legal_system": "civil_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/ar/ar@1.0.0.json",
+        "content_hash": "sha256:3b34100a007af388964ac6f6ca1a0f6827509b0502e36397423833ef34e0bf7d",
+        "source_commit": "5f94be5753a15dd8bcc2b100313d1f6fbd5fc317",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "au",
+      "country": "AU",
+      "subdivision": null,
+      "names": {
+        "en": "Union africaine (coordination)",
+        "fr": "Union africaine (coordination)"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "AU",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": "2026-07-15",
+      "maintainer_status": "maintained",
+      "law_name": "No single AU co-op statute — member states keep national laws (e.g. ZA already listed)",
+      "source_url": "https://au.int/",
+      "legal_system": "mixed",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/au/au@1.0.0.json",
+        "content_hash": "sha256:983b15cd06c708b9f080dcd11c902a2d37cdc2e7e1465d8b440e08bf01c33892",
+        "source_commit": "5f94be5753a15dd8bcc2b100313d1f6fbd5fc317",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "au-act",
+      "country": "AU",
+      "subdivision": "ACT",
+      "names": {
+        "en": "Australian Capital Territory",
+        "fr": "Australian Capital Territory"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "AU/ACT",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": "2026-07-15",
+      "maintainer_status": "maintained",
+      "law_name": "Co-operatives National Law (ACT) Act 2017",
+      "source_url": "https://www.legislation.act.gov.au/",
+      "legal_system": "common_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/au-act/au-act@1.0.0.json",
+        "content_hash": "sha256:78d26d35863245cf80e0a1b1243e9369c2c06d806972c4f70bf1a71196fefeac",
+        "source_commit": "5f94be5753a15dd8bcc2b100313d1f6fbd5fc317",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "au-nsw",
+      "country": "AU",
+      "subdivision": "NSW",
+      "names": {
+        "en": "New South Wales",
+        "fr": "New South Wales"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "AU/NSW",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": "2026-07-13",
+      "maintainer_status": "maintained",
+      "law_name": "Co-operatives National Law (NSW) / Co-operatives Act (as applied)",
+      "source_url": "https://legislation.nsw.gov.au/",
+      "legal_system": "common_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/au-nsw/au-nsw@1.0.0.json",
+        "content_hash": "sha256:0691cac4650fa26276bd8fc828ce2d72e261b21329ad7e2cb67d4dd2efac1ecd",
+        "source_commit": "5f94be5753a15dd8bcc2b100313d1f6fbd5fc317",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "au-nt",
+      "country": "AU",
+      "subdivision": "NT",
+      "names": {
+        "en": "Northern Territory",
+        "fr": "Northern Territory"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "AU/NT",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": "2026-07-15",
+      "maintainer_status": "maintained",
+      "law_name": "Co-operatives (National Uniform Legislation) Act 2015 (NT)",
+      "source_url": "https://legislation.nt.gov.au/",
+      "legal_system": "common_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/au-nt/au-nt@1.0.0.json",
+        "content_hash": "sha256:40fd621e9c13efcd3ce29178ce7f4bc7643a513efd05fa49c8a9b369bf887e0f",
+        "source_commit": "5f94be5753a15dd8bcc2b100313d1f6fbd5fc317",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "au-qld",
+      "country": "AU",
+      "subdivision": "QLD",
+      "names": {
+        "en": "Queensland",
+        "fr": "Queensland"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "AU/QLD",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": "2026-07-15",
+      "maintainer_status": "maintained",
+      "law_name": "Co-operatives National Law Act 2020 (Qld) / CNL application",
+      "source_url": "https://www.legislation.qld.gov.au/",
+      "legal_system": "common_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/au-qld/au-qld@1.0.0.json",
+        "content_hash": "sha256:8b92ee8e45152ef43f6d7512bab50fc515c0c04005392f5f753c763e67fce77f",
+        "source_commit": "5f94be5753a15dd8bcc2b100313d1f6fbd5fc317",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "au-sa",
+      "country": "AU",
+      "subdivision": "SA",
+      "names": {
+        "en": "South Australia",
+        "fr": "South Australia"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "AU/SA",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": "2026-07-15",
+      "maintainer_status": "maintained",
+      "law_name": "Co-operatives National Law (South Australia) Act 2013",
+      "source_url": "https://www.legislation.sa.gov.au/",
+      "legal_system": "common_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/au-sa/au-sa@1.0.0.json",
+        "content_hash": "sha256:12bc225bcec24c2eb9c3f2005f15ae5457597ecdd7c7a5ea4ae7a599c713c14a",
+        "source_commit": "5f94be5753a15dd8bcc2b100313d1f6fbd5fc317",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "au-tas",
+      "country": "AU",
+      "subdivision": "TAS",
+      "names": {
+        "en": "Tasmania",
+        "fr": "Tasmania"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "AU/TAS",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": "2026-07-15",
+      "maintainer_status": "maintained",
+      "law_name": "Co-operatives National Law (Tasmania) Act 2015",
+      "source_url": "https://www.legislation.tas.gov.au/",
+      "legal_system": "common_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/au-tas/au-tas@1.0.0.json",
+        "content_hash": "sha256:d6e57f86a4ae5eff3f102989691344094fa85033521d69193d132b3fac3053a0",
+        "source_commit": "5f94be5753a15dd8bcc2b100313d1f6fbd5fc317",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "au-vic",
+      "country": "AU",
+      "subdivision": "VIC",
+      "names": {
+        "en": "Victoria",
+        "fr": "Victoria"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "AU/VIC",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": "2026-07-15",
+      "maintainer_status": "maintained",
+      "law_name": "Co-operatives National Law Application Act 2013 (Vic)",
+      "source_url": "https://www.legislation.vic.gov.au/",
+      "legal_system": "common_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/au-vic/au-vic@1.0.0.json",
+        "content_hash": "sha256:55482f48f4cf62ac93d65fbbb18e02ea08922d5a936b36dc30b058c2fe13c372",
+        "source_commit": "5f94be5753a15dd8bcc2b100313d1f6fbd5fc317",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "au-wa",
+      "country": "AU",
+      "subdivision": "WA",
+      "names": {
+        "en": "Western Australia",
+        "fr": "Western Australia"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "AU/WA",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": "2026-07-15",
+      "maintainer_status": "maintained",
+      "law_name": "Co-operatives Act 2009 (WA) / CNL transition — verify",
+      "source_url": "https://www.legislation.wa.gov.au/",
+      "legal_system": "common_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/au-wa/au-wa@1.0.0.json",
+        "content_hash": "sha256:9a78c1cdc66c890bcc54a0683d2ca10c8f6f86d7b90fa8f060459671ca3cb93f",
+        "source_commit": "5f94be5753a15dd8bcc2b100313d1f6fbd5fc317",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "br",
+      "country": "BR",
+      "subdivision": null,
+      "names": {
+        "en": "Brasil",
+        "fr": "Brasil"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "BR",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": "2026-07-15",
+      "maintainer_status": "maintained",
+      "law_name": "Lei nº 5.764/1971 (Política Nacional de Cooperativismo) e alterações",
+      "source_url": "https://www.planalto.gov.br/ccivil_03/leis/l5764.htm",
+      "legal_system": "civil_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/br/br@1.0.0.json",
+        "content_hash": "sha256:d15410bb1b3e77a1bba9b014ce471b7a528afa410f072a331cf9e7724f49aa53",
+        "source_commit": "5f94be5753a15dd8bcc2b100313d1f6fbd5fc317",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "ca-ab",
+      "country": "CA",
+      "subdivision": "AB",
+      "names": {
+        "en": "Alberta",
+        "fr": "Alberta"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "CA/AB",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": "2026-07-15",
+      "maintainer_status": "maintained",
+      "law_name": "Cooperatives Act (Alberta)",
+      "source_url": "https://www.alberta.ca/",
+      "legal_system": "common_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/ca-ab/ca-ab@1.0.0.json",
+        "content_hash": "sha256:7d1436f7da0db896f6e6e6779790a08066c7b4fa665d759c70bf5442115b6d11",
+        "source_commit": "5f94be5753a15dd8bcc2b100313d1f6fbd5fc317",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "ca-bc",
+      "country": "CA",
+      "subdivision": "BC",
+      "names": {
+        "en": "British Columbia",
+        "fr": "British Columbia"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "CA/BC",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": "2026-07-15",
+      "maintainer_status": "maintained",
+      "law_name": "Cooperative Association Act",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/99028_01",
+      "legal_system": "common_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/ca-bc/ca-bc@1.0.0.json",
+        "content_hash": "sha256:ea89f5d8f71f6686712527b00507ebefe14a5a0f9775366276be209c3f5bfbcb",
+        "source_commit": "5f94be5753a15dd8bcc2b100313d1f6fbd5fc317",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "ca-fed",
+      "country": "CA",
+      "subdivision": "FED",
+      "names": {
+        "en": "Canada (fédéral)",
+        "fr": "Canada (fédéral)"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "CA/FED",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": "2026-07-15",
+      "maintainer_status": "maintained",
+      "law_name": "Canada Cooperatives Act (S.C. 1998, c. 1)",
+      "source_url": "https://laws-lois.justice.gc.ca/eng/acts/C-1.7/",
+      "legal_system": "common_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/ca-fed/ca-fed@1.0.0.json",
+        "content_hash": "sha256:5da1b5221430757f6e079f4d0c59e0e74899216b63ba983b759e841f2fc01b47",
+        "source_commit": "5f94be5753a15dd8bcc2b100313d1f6fbd5fc317",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "ca-mb",
+      "country": "CA",
+      "subdivision": "MB",
+      "names": {
+        "en": "Manitoba",
+        "fr": "Manitoba"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "CA/MB",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": "2026-07-15",
+      "maintainer_status": "maintained",
+      "law_name": "The Cooperatives Act",
+      "source_url": "https://web2.gov.mb.ca/laws/statutes/ccsm/c223.php",
+      "legal_system": "common_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/ca-mb/ca-mb@1.0.0.json",
+        "content_hash": "sha256:4b25ad239d9553a82215ca480710ae5484c7bacb425d4d9bd120bd8c5d455744",
+        "source_commit": "5f94be5753a15dd8bcc2b100313d1f6fbd5fc317",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "ca-on",
+      "country": "CA",
+      "subdivision": "ON",
+      "names": {
+        "en": "Ontario",
+        "fr": "Ontario"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "CA/ON",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": "2026-07-15",
+      "maintainer_status": "maintained",
+      "law_name": "Co-operative Corporations Act",
+      "source_url": "https://www.ontario.ca/laws/statute/90c35",
+      "legal_system": "common_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/ca-on/ca-on@1.0.0.json",
+        "content_hash": "sha256:72f4e156c58a497c6064e8a387b2c8641b883b3ae3db662384e3d66e3b956285",
+        "source_commit": "5f94be5753a15dd8bcc2b100313d1f6fbd5fc317",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "ca-qc",
+      "country": "CA",
+      "subdivision": "QC",
+      "names": {
+        "en": "Québec",
+        "fr": "Québec"
+      },
+      "deposit_languages": [
+        "fr"
+      ],
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "CA/QC",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": "2026-07-15",
+      "maintainer_status": "maintained",
+      "law_name": "Loi sur les coopératives",
+      "source_url": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-67.2",
+      "legal_system": "civil_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/ca-qc/ca-qc@1.0.0.json",
+        "content_hash": "sha256:acc2aa2c3c9d8a4ff35174ebcc2f07563b5cb8cb91113c24aefd679685d789ad",
+        "source_commit": "5f94be5753a15dd8bcc2b100313d1f6fbd5fc317",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "ca-sk",
+      "country": "CA",
+      "subdivision": "SK",
+      "names": {
+        "en": "Saskatchewan",
+        "fr": "Saskatchewan"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "CA/SK",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": "2026-07-15",
+      "maintainer_status": "maintained",
+      "law_name": "The Co-operatives Act, 1996 (Saskatchewan)",
+      "source_url": "https://www.saskatchewan.ca/",
+      "legal_system": "common_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/ca-sk/ca-sk@1.0.0.json",
+        "content_hash": "sha256:e5a5538bac492d47ba42f14fb189a08fdb7274c27c99779aeede12f6dc033cc1",
+        "source_commit": "5f94be5753a15dd8bcc2b100313d1f6fbd5fc317",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "ch",
+      "country": "CH",
+      "subdivision": null,
+      "names": {
+        "en": "Switzerland",
+        "fr": "Suisse"
+      },
+      "deposit_languages": [
+        "fr"
+      ],
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "CH",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": "2026-07-24",
+      "maintainer_status": "maintained",
+      "law_name": "Code des obligations — société coopérative, art. 828 ss",
+      "source_url": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/fr#art_828",
+      "legal_system": "civil_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/ch/ch@1.0.0.json",
+        "content_hash": "sha256:0b26b0ca87d03f7c68ffe9c36fd2c74f53ffb1dc9e7ab831caf2a9022df9324a",
+        "source_commit": "5f94be5753a15dd8bcc2b100313d1f6fbd5fc317",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "cn",
+      "country": "CN",
+      "subdivision": null,
+      "names": {
+        "en": "中国",
+        "fr": "中国"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "CN",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": "2026-07-13",
+      "maintainer_status": "maintained",
+      "law_name": "Law of the People's Republic of China on Farmers' Professional Cooperatives (and related co-op forms)",
+      "source_url": "https://www.npc.gov.cn/",
+      "legal_system": "civil_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/cn/cn@1.0.0.json",
+        "content_hash": "sha256:2f87a0f8ac12215d0a9d5c88958d927ddc3d83027c47361444996e97e255e931",
+        "source_commit": "5f94be5753a15dd8bcc2b100313d1f6fbd5fc317",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "de",
+      "country": "DE",
+      "subdivision": null,
+      "names": {
+        "en": "Deutschland",
+        "fr": "Deutschland"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "DE",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": "2026-07-15",
+      "maintainer_status": "maintained",
+      "law_name": "Genossenschaftsgesetz (GenG)",
+      "source_url": "https://www.gesetze-im-internet.de/geng/",
+      "legal_system": "civil_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/de/de@1.0.0.json",
+        "content_hash": "sha256:feece18548ff4774efc5eacc38951ccc4c851c8eef9edc0cc4a2d6030c816891",
+        "source_commit": "5f94be5753a15dd8bcc2b100313d1f6fbd5fc317",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "es",
+      "country": "ES",
+      "subdivision": null,
+      "names": {
+        "en": "España (ámbito estatal)",
+        "fr": "España (ámbito estatal)"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "ES",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": "2026-07-24",
+      "maintainer_status": "maintained",
+      "law_name": "Ley 27/1999, de 16 de julio, de Cooperativas",
+      "source_url": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-15681",
+      "legal_system": "civil_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/es/es@1.0.0.json",
+        "content_hash": "sha256:719e7916873255e61b0a89f880e7d862ac6a2e2ae863ae7f9d0cd3830ff9781a",
+        "source_commit": "5f94be5753a15dd8bcc2b100313d1f6fbd5fc317",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "eu-sce",
+      "country": "EU",
+      "subdivision": "SCE",
+      "names": {
+        "en": "SCE — Société coopérative européenne",
+        "fr": "SCE — Société coopérative européenne"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "EU/SCE",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": "2026-07-15",
+      "maintainer_status": "maintained",
+      "law_name": "Council Regulation (EC) No 1435/2003 on the Statute for a European Cooperative Society (SCE)",
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003R1435",
+      "legal_system": "civil_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/eu-sce/eu-sce@1.0.0.json",
+        "content_hash": "sha256:be13ff4cf46219430332eeee7ed93d4c927ce97e6fcbe5b440cde9295a6cbf7d",
+        "source_commit": "5f94be5753a15dd8bcc2b100313d1f6fbd5fc317",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "fi",
+      "country": "FI",
+      "subdivision": null,
+      "names": {
+        "en": "Suomi",
+        "fr": "Suomi"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "FI",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": "2026-07-24",
+      "maintainer_status": "maintained",
+      "law_name": "Osuuskuntalaki 421/2013",
+      "source_url": "https://finlex.fi/fi/lainsaadanto/2013/421",
+      "legal_system": "civil_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/fi/fi@1.0.0.json",
+        "content_hash": "sha256:b28b80fdc753ddc04ce58cc60e7c2af6d668295f6b3509894ef2f27ca59a19cd",
+        "source_commit": "5f94be5753a15dd8bcc2b100313d1f6fbd5fc317",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "fr",
+      "country": "FR",
+      "subdivision": null,
+      "names": {
+        "en": "France (national)",
+        "fr": "France"
+      },
+      "deposit_languages": [
+        "fr"
+      ],
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "FR",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": "2026-07-13",
+      "maintainer_status": "maintained",
+      "law_name": "Loi n° 47-1775 du 10 septembre 1947 portant statut de la coopération (et Code de commerce)",
+      "source_url": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000684004",
+      "legal_system": "civil_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/fr/fr@1.0.0.json",
+        "content_hash": "sha256:c2912afb3a1ec225dde5b9cd246570fd608e10ff401d47fa1167eed7f0fd9c21",
+        "source_commit": "5f94be5753a15dd8bcc2b100313d1f6fbd5fc317",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gb-ews",
+      "country": "GB",
+      "subdivision": "EWS",
+      "names": {
+        "en": "England and Wales",
+        "fr": "England and Wales"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "GB/EWS",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": "2026-07-15",
+      "maintainer_status": "maintained",
+      "law_name": "Co-operative and Community Benefit Societies Act 2014",
+      "source_url": "https://www.legislation.gov.uk/ukpga/2014/14",
+      "legal_system": "common_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/gb-ews/gb-ews@1.0.0.json",
+        "content_hash": "sha256:0aec8bd84486cd233729c15734eae17ae06794b0150c26b673c6d637fb1026c2",
+        "source_commit": "5f94be5753a15dd8bcc2b100313d1f6fbd5fc317",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gb-sct",
+      "country": "GB",
+      "subdivision": "SCT",
+      "names": {
+        "en": "Alba / Scotland",
+        "fr": "Alba / Scotland"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "GB/SCT",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": "2026-07-15",
+      "maintainer_status": "maintained",
+      "law_name": "UK societies framework as applied in Scotland — verify",
+      "source_url": "https://www.legislation.gov.uk/",
+      "legal_system": "common_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/gb-sct/gb-sct@1.0.0.json",
+        "content_hash": "sha256:f41b13f712fa33ee3496b975857b8998e81040ec536cd693a155d3a627f9a64d",
+        "source_commit": "5f94be5753a15dd8bcc2b100313d1f6fbd5fc317",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "id",
+      "country": "ID",
+      "subdivision": null,
+      "names": {
+        "en": "Indonesia",
+        "fr": "Indonesia"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "ID",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": "2026-07-13",
+      "maintainer_status": "maintained",
+      "law_name": "Undang-Undang Perkoperasian (Cooperative Law — verify current number)",
+      "source_url": "https://www.peraturan.go.id/",
+      "legal_system": "civil_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/id/id@1.0.0.json",
+        "content_hash": "sha256:9b7577b880f4f1f0d73d4d7b936c12589f73464063c1f3b8c04e6850e65ad34b",
+        "source_commit": "5f94be5753a15dd8bcc2b100313d1f6fbd5fc317",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "in-mh",
+      "country": "IN",
+      "subdivision": "MH",
+      "names": {
+        "en": "महाराष्ट्र / Maharashtra",
+        "fr": "महाराष्ट्र / Maharashtra"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "IN/MH",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": "2026-07-24",
+      "maintainer_status": "maintained",
+      "law_name": "Maharashtra Co-operative Societies Act, 1960",
+      "source_url": "https://www.maharashtra.gov.in/",
+      "legal_system": "common_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/in-mh/in-mh@1.0.0.json",
+        "content_hash": "sha256:46ae003d65c5bdbfe56ce2f1dd3eaca3134c63a66d3c9bcc812fe090a73b5c2b",
+        "source_commit": "5f94be5753a15dd8bcc2b100313d1f6fbd5fc317",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "in-multi",
+      "country": "IN",
+      "subdivision": "MULTI",
+      "names": {
+        "en": "भारत — multi-State",
+        "fr": "भारत — multi-State"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "IN/MULTI",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": "2026-07-13",
+      "maintainer_status": "maintained",
+      "law_name": "Multi-State Cooperative Societies Act, 2002",
+      "source_url": "https://www.india.gov.in/",
+      "legal_system": "common_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/in-multi/in-multi@1.0.0.json",
+        "content_hash": "sha256:492411bb7c14ffa6f2cf64e787491b63e71d4be59ab3e699dabb60ac98c225e4",
+        "source_commit": "5f94be5753a15dd8bcc2b100313d1f6fbd5fc317",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "it",
+      "country": "IT",
+      "subdivision": null,
+      "names": {
+        "en": "Italia",
+        "fr": "Italia"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "IT",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": "2026-07-24",
+      "maintainer_status": "maintained",
+      "law_name": "Codice civile (titolo VI società cooperative) e leggi speciali",
+      "source_url": "https://www.normattiva.it/",
+      "legal_system": "civil_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/it/it@1.0.0.json",
+        "content_hash": "sha256:92cc70f03cbfffc0d8ba9b508d1d80b9702e869c1ecfa1e4e7937e65f7aa1b69",
+        "source_commit": "5f94be5753a15dd8bcc2b100313d1f6fbd5fc317",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "jp",
+      "country": "JP",
+      "subdivision": null,
+      "names": {
+        "en": "日本",
+        "fr": "日本"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "JP",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": "2026-07-13",
+      "maintainer_status": "maintained",
+      "law_name": "Sectoral co-op acts (e.g. Agricultural Co-operatives Act, Consumer Co-operative Act) — map by type",
+      "source_url": "https://www.japaneselawtranslation.go.jp/",
+      "legal_system": "civil_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/jp/jp@1.0.0.json",
+        "content_hash": "sha256:ed2a2647822775ed510456a01cdb83835f366df62681da27bbc974d0f34c6eaf",
+        "source_commit": "5f94be5753a15dd8bcc2b100313d1f6fbd5fc317",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "ke",
+      "country": "KE",
+      "subdivision": null,
+      "names": {
+        "en": "Kenya",
+        "fr": "Kenya"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "KE",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": "2026-07-24",
+      "maintainer_status": "maintained",
+      "law_name": "Co-operative Societies Act",
+      "source_url": "https://new.kenyalaw.org/akn/ke/act/1997/12/eng@2023-12-11",
+      "legal_system": "mixed",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/ke/ke@1.0.0.json",
+        "content_hash": "sha256:b2676c9aa2983f90a32ec737a1ae59ca231cef63afba9ed0fdeb332ed1d12e75",
+        "source_commit": "5f94be5753a15dd8bcc2b100313d1f6fbd5fc317",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "kr",
+      "country": "KR",
+      "subdivision": null,
+      "names": {
+        "en": "대한민국",
+        "fr": "대한민국"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "KR",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": "2026-07-13",
+      "maintainer_status": "maintained",
+      "law_name": "Framework Act on Cooperatives / related sectoral acts",
+      "source_url": "https://www.law.go.kr/",
+      "legal_system": "civil_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/kr/kr@1.0.0.json",
+        "content_hash": "sha256:a2bd9d7cf9f7ebb50a2a1f1e380327d9a0595675b1d632a2f966a1b34e264ac3",
+        "source_commit": "5f94be5753a15dd8bcc2b100313d1f6fbd5fc317",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "mx",
+      "country": "MX",
+      "subdivision": null,
+      "names": {
+        "en": "México",
+        "fr": "México"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "MX",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": "2026-07-13",
+      "maintainer_status": "maintained",
+      "law_name": "Ley General de Sociedades Cooperativas",
+      "source_url": "https://www.diputados.gob.mx/LeyesBiblio/",
+      "legal_system": "civil_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/mx/mx@1.0.0.json",
+        "content_hash": "sha256:4f4942724c7f670c8c9722945eb9007c652f5279cf48c417bedc6ae67261ff96",
+        "source_commit": "5f94be5753a15dd8bcc2b100313d1f6fbd5fc317",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "nz",
+      "country": "NZ",
+      "subdivision": null,
+      "names": {
+        "en": "New Zealand",
+        "fr": "New Zealand"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "NZ",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": "2026-07-24",
+      "maintainer_status": "maintained",
+      "law_name": "Co-operative Companies Act 1996",
+      "source_url": "https://www.legislation.govt.nz/act/public/1996/0024/latest/whole.html",
+      "legal_system": "common_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/nz/nz@1.0.0.json",
+        "content_hash": "sha256:dbcf38f2e6cf8860d76e907dcc8de29056c6701301c303510e3c21e2bd3ed098",
+        "source_commit": "5f94be5753a15dd8bcc2b100313d1f6fbd5fc317",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "ph",
+      "country": "PH",
+      "subdivision": null,
+      "names": {
+        "en": "Philippines",
+        "fr": "Philippines"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "PH",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": "2026-07-24",
+      "maintainer_status": "maintained",
+      "law_name": "Philippine Cooperative Code of 2008",
+      "source_url": "https://lawphil.net/statutes/repacts/ra2009/ra_9520_2009.html",
+      "legal_system": "mixed",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/ph/ph@1.0.0.json",
+        "content_hash": "sha256:3d7541a30a08c4fb7cfa763517d4c4b804ddb462fa1cccdc9a0ea415fe8a92e6",
+        "source_commit": "5f94be5753a15dd8bcc2b100313d1f6fbd5fc317",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "pt",
+      "country": "PT",
+      "subdivision": null,
+      "names": {
+        "en": "Portugal",
+        "fr": "Portugal"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "PT",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": "2026-07-24",
+      "maintainer_status": "maintained",
+      "law_name": "Código Cooperativo — Lei n.º 119/2015, de 31 de agosto",
+      "source_url": "https://diariodarepublica.pt/dr/detalhe/lei/119-2015-70139955",
+      "legal_system": "civil_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/pt/pt@1.0.0.json",
+        "content_hash": "sha256:80fe3570cd8e3baea3905461aba1951ee8853ffde8fdd471b6e8efa3f3c10231",
+        "source_commit": "5f94be5753a15dd8bcc2b100313d1f6fbd5fc317",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "ru",
+      "country": "RU",
+      "subdivision": null,
+      "names": {
+        "en": "Россия",
+        "fr": "Россия"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "RU",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": "2026-07-24",
+      "maintainer_status": "maintained",
+      "law_name": "Federal laws on production / consumer cooperatives (verify current titles)",
+      "source_url": "http://pravo.gov.ru/",
+      "legal_system": "civil_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/ru/ru@1.0.0.json",
+        "content_hash": "sha256:20a81f5a706bd2943dee14da760848791823998b78f98b02173ad64c25591011",
+        "source_commit": "5f94be5753a15dd8bcc2b100313d1f6fbd5fc317",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "sa",
+      "country": "SA",
+      "subdivision": null,
+      "names": {
+        "en": "السعودية",
+        "fr": "السعودية"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "SA",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": "2026-07-13",
+      "maintainer_status": "maintained",
+      "law_name": "Cooperative Societies Law / related regulations (verify official title)",
+      "source_url": "https://www.my.gov.sa/",
+      "legal_system": "islamic_civil_mix",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/sa/sa@1.0.0.json",
+        "content_hash": "sha256:199ca601337a64e9fde4eeff1b6ec60ff39361b6eae6ac58d4406bafca62f34a",
+        "source_commit": "5f94be5753a15dd8bcc2b100313d1f6fbd5fc317",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "sg",
+      "country": "SG",
+      "subdivision": null,
+      "names": {
+        "en": "Singapore",
+        "fr": "Singapore"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "SG",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": "2026-07-24",
+      "maintainer_status": "maintained",
+      "law_name": "Co-operative Societies Act 1979",
+      "source_url": "https://sso.agc.gov.sg/Act/CSA1979",
+      "legal_system": "common_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/sg/sg@1.0.0.json",
+        "content_hash": "sha256:8325e1ceabe6bc67b641986240a38b21bb0d194ed862b57d37397e6ddfd7bf86",
+        "source_commit": "5f94be5753a15dd8bcc2b100313d1f6fbd5fc317",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "tr",
+      "country": "TR",
+      "subdivision": null,
+      "names": {
+        "en": "Türkiye",
+        "fr": "Türkiye"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "TR",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": "2026-07-13",
+      "maintainer_status": "maintained",
+      "law_name": "Kooperatifler Kanunu (Cooperatives Law — verify number)",
+      "source_url": "https://www.mevzuat.gov.tr/",
+      "legal_system": "civil_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/tr/tr@1.0.0.json",
+        "content_hash": "sha256:947990bf9b66f7833874e4f94fc5f1140c0cf2d9539e4e4d59a6590857db4a3e",
+        "source_commit": "5f94be5753a15dd8bcc2b100313d1f6fbd5fc317",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "us-ca",
+      "country": "US",
+      "subdivision": "CA",
+      "names": {
+        "en": "California",
+        "fr": "California"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "US/CA",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": "2026-07-24",
+      "maintainer_status": "maintained",
+      "law_name": "California Corporations Code — Cooperative Corporations",
+      "source_url": "https://leginfo.legislature.ca.gov/",
+      "legal_system": "common_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/us-ca/us-ca@1.0.0.json",
+        "content_hash": "sha256:f372807beef336b07fdc5f7812f20dbf6a746a6fae5b8915210c47478b8515fd",
+        "source_commit": "5f94be5753a15dd8bcc2b100313d1f6fbd5fc317",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "us-fed",
+      "country": "US",
+      "subdivision": "FED",
+      "names": {
+        "en": "United States (federal)",
+        "fr": "United States (federal)"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "US/FED",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": "2026-07-13",
+      "maintainer_status": "maintained",
+      "law_name": "Sectoral federal (e.g. farm credit, credit unions) — not general business co-ops",
+      "source_url": "https://www.congress.gov/",
+      "legal_system": "common_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/us-fed/us-fed@1.0.0.json",
+        "content_hash": "sha256:6ace98f2af624be5191cca540aa3670739f0d0d35137706f8137447f5d7aeb81",
+        "source_commit": "5f94be5753a15dd8bcc2b100313d1f6fbd5fc317",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "us-ny",
+      "country": "US",
+      "subdivision": "NY",
+      "names": {
+        "en": "New York",
+        "fr": "New York"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "US/NY",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": "2026-07-13",
+      "maintainer_status": "maintained",
+      "law_name": "New York Cooperative Corporations Law",
+      "source_url": "https://www.nysenate.gov/legislation/laws/CCO",
+      "legal_system": "common_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/us-ny/us-ny@1.0.0.json",
+        "content_hash": "sha256:6537ae6da308579442c807030bdbada0f3092baaebe4dd5cbad37fc3c608e5b5",
+        "source_commit": "5f94be5753a15dd8bcc2b100313d1f6fbd5fc317",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "za",
+      "country": "ZA",
+      "subdivision": null,
+      "names": {
+        "en": "South Africa",
+        "fr": "South Africa"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "ZA",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": "2026-07-13",
+      "maintainer_status": "maintained",
+      "law_name": "Co-operatives Act 14 of 2005 (as amended)",
+      "source_url": "https://www.gov.za/",
+      "legal_system": "mixed",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/za/za@1.0.0.json",
+        "content_hash": "sha256:5afc8375b4b9b8e22dc30b3ecead4d5ca47fcc88440907f6200f4bd3c98de4b9",
+        "source_commit": "5f94be5753a15dd8bcc2b100313d1f6fbd5fc317",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    }
+  ]
+}
