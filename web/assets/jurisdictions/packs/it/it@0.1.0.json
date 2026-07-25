@@ -45,7 +45,11 @@
     "reserveMinPercent": null,
     "languageCharter": false
   },
-  "formOptions": {},
+  "formOptions": {
+    "ui": {
+      "language": "it"
+    }
+  },
   "types": [
     {
       "id": "worker",
@@ -132,8 +136,8 @@
     "has_form_options": false
   },
   "templates": {},
-  "lang": "en",
-  "langDefault": "en",
+  "lang": "it",
+  "langDefault": "it",
   "uiLang": "it",
   "province": "Italia",
   "countryCodes": "it",
@@ -168,5 +172,5 @@
     ]
   },
   "usableInStudio": false,
-  "contentHash": "sha256:705f530e2fa71ac0a516e8c30e9314b6b1eece17fd381ec7e202c436c717a74a"
+  "contentHash": "sha256:da3355f7624a7f8c70d36fc2f24670152704f79dccdd5c963a67b843209c011d"
 }

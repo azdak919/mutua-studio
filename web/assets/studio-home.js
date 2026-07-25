@@ -21,6 +21,13 @@
     host.innerHTML = places.map(function (entry) {
       var name = entry.names && (entry.names.fr || entry.names.en) || entry.id;
       var law = entry.law_name || '';
+      var country = entry.country || '';
+      var placeLine = name;
+      if (country && country.length <= 3) {
+        placeLine = name + (country ? ' · ' + country : '');
+      } else if (country && String(name).indexOf(country) < 0) {
+        placeLine = name + ' · ' + country;
+      }
       var ds = (entry.pack && entry.pack.depth_signal) || {};
       var depth = ds.label === 'enriched'
         ? (fr ? 'Données locales' : 'Local data')
@@ -28,7 +35,7 @@
       var src = entry.source_url || '';
       var start = 'web/generate.html?jur=' + encodeURIComponent(entry.id);
       return '<article class="m-card">' +
-        '<h3 style="margin:0">' + MutuaDesign.escapeHtml(name) + '</h3>' +
+        '<h3 style="margin:0">' + MutuaDesign.escapeHtml(placeLine) + '</h3>' +
         (law ? '<p class="m-card__meta">' + MutuaDesign.escapeHtml(law) + '</p>' : '') +
         '<p class="m-hint">' + MutuaDesign.escapeHtml(depth) + '</p>' +
         '<div class="m-actions" style="margin-top:0.75rem">' +

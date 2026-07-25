@@ -45,7 +45,11 @@
     "reserveMinPercent": null,
     "languageCharter": false
   },
-  "formOptions": {},
+  "formOptions": {
+    "ui": {
+      "language": "pt"
+    }
+  },
   "types": [
     {
       "id": "trabalho",
@@ -134,8 +138,8 @@
     "has_form_options": false
   },
   "templates": {},
-  "lang": "en",
-  "langDefault": "en",
+  "lang": "pt",
+  "langDefault": "pt",
   "uiLang": "pt",
   "province": "Brasil",
   "countryCodes": "br",
@@ -170,5 +174,5 @@
     ]
   },
   "usableInStudio": false,
-  "contentHash": "sha256:9d0dd5b0acf808cf24a3e659ed54b7297e9ed8bc107f34b9d42ddcebd85f8f07"
+  "contentHash": "sha256:bb26ab07e620d494bf597658d71dbfd4696d4b43b92872e8f4ed2123af8d2bad"
 }

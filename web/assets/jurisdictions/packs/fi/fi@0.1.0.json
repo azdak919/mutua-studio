@@ -45,7 +45,11 @@
     "reserveMinPercent": null,
     "languageCharter": false
   },
-  "formOptions": {},
+  "formOptions": {
+    "ui": {
+      "language": "fi"
+    }
+  },
   "types": [
     {
       "id": "worker",
@@ -129,8 +133,8 @@
     "has_form_options": false
   },
   "templates": {},
-  "lang": "en",
-  "langDefault": "en",
+  "lang": "fi",
+  "langDefault": "fi",
   "uiLang": "fi",
   "province": "Suomi",
   "countryCodes": "fi",
@@ -165,5 +169,5 @@
     ]
   },
   "usableInStudio": false,
-  "contentHash": "sha256:6cedc9a3f0a64aaf3fd290a2833803a0e7eb62f5a348f29f3af822f1369345f4"
+  "contentHash": "sha256:97a9ee53a36ef768842e007cdd3b93a7e9788756196d6bc138ec024e143b31bf"
 }

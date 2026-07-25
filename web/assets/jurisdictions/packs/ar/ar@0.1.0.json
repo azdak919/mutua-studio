@@ -45,7 +45,11 @@
     "reserveMinPercent": null,
     "languageCharter": false
   },
-  "formOptions": {},
+  "formOptions": {
+    "ui": {
+      "language": "es"
+    }
+  },
   "types": [
     {
       "id": "trabajo",
@@ -133,8 +137,8 @@
     "has_form_options": false
   },
   "templates": {},
-  "lang": "en",
-  "langDefault": "en",
+  "lang": "es",
+  "langDefault": "es",
   "uiLang": "es",
   "province": "Argentina",
   "countryCodes": "ar",
@@ -169,5 +173,5 @@
     ]
   },
   "usableInStudio": false,
-  "contentHash": "sha256:86160c97ffd9da7b58dcd6a441f737680c56067e0d280665e3cc9bb4a137e300"
+  "contentHash": "sha256:af785b8c23bb1259d758da2539502ab43854103446ada0adaa7104c1205d106b"
 }

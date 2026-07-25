@@ -45,7 +45,11 @@
     "reserveMinPercent": null,
     "languageCharter": false
   },
-  "formOptions": {},
+  "formOptions": {
+    "ui": {
+      "language": "es"
+    }
+  },
   "types": [
     {
       "id": "trabajo",
@@ -132,8 +136,8 @@
     "has_form_options": false
   },
   "templates": {},
-  "lang": "en",
-  "langDefault": "en",
+  "lang": "es",
+  "langDefault": "es",
   "uiLang": "es",
   "province": "España (ámbito estatal)",
   "countryCodes": "es",
@@ -168,5 +172,5 @@
     ]
   },
   "usableInStudio": false,
-  "contentHash": "sha256:bcecb31cb1c0ae871d32cf5d23b25b4838ef183d9b236c11f3f7d867a12f03fb"
+  "contentHash": "sha256:bfefc7b12933c1d588c0e361813765de85114316f9c7ca04dd9e7349bb23e007"
 }

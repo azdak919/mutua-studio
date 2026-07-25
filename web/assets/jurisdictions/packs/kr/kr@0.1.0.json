@@ -45,7 +45,11 @@
     "reserveMinPercent": null,
     "languageCharter": false
   },
-  "formOptions": {},
+  "formOptions": {
+    "ui": {
+      "language": "ko"
+    }
+  },
   "types": [
     {
       "id": "worker",
@@ -132,8 +136,8 @@
     "has_form_options": false
   },
   "templates": {},
-  "lang": "en",
-  "langDefault": "en",
+  "lang": "ko",
+  "langDefault": "ko",
   "uiLang": "ko",
   "province": "대한민국",
   "countryCodes": "kr",
@@ -168,5 +172,5 @@
     ]
   },
   "usableInStudio": false,
-  "contentHash": "sha256:711a63a34fcbf69be91431a8b5c7cac6da949725785c44103fc57c49c083e3b6"
+  "contentHash": "sha256:e6c8399b47136822036cad70f110aa36926a56899401b779d8a49754f719f59f"
 }

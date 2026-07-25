@@ -5,9 +5,9 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "288bc1f936ae4933193dd48d1497872d6d6fa4ca",
-  "generatedAt": "2026-07-25T10:17:31Z",
-  "lastVerified": "2026-07-13",
+  "sourceCommit": "scaffold-local",
+  "generatedAt": "2026-07-23T11:34:31Z",
+  "lastVerified": null,
   "status": "scaffold",
   "path": "US/NY",
   "id": "US-NY",
@@ -19,7 +19,7 @@
   "law": {
     "name": "New York Cooperative Corporations Law",
     "source_url": "https://www.nysenate.gov/legislation/laws/CCO",
-    "registry": "Local co-operative registry (verify)"
+    "registry": "New York co-operative / business registry (verify)"
   },
   "legalSources": [
     {
@@ -219,26 +219,20 @@
     }
   ],
   "typeLabels": {
-    "worker": "Worker",
-    "consumer": "Consumer",
-    "multi_stakeholder": "Multi-stakeholder",
-    "producer": "Producer",
-    "housing": "Housing",
-    "agricultural": "Agricultural",
-    "purchasing": "Purchasing",
-    "general": "Co-operative",
+    "worker": "Worker co-operative",
+    "consumer": "Consumer / user co-operative",
+    "multi": "Multi-stakeholder co-operative",
+    "producer": "Producer co-operative",
     "other": "Other co-operative form"
   },
   "missionLegalNote": "Objects under local co-operative law — US/NY.",
   "examples": {
-    "cities": "Brooklyn, Buffalo, Albany…",
+    "cities": "New York cities…",
     "regions": [
-      "New York City",
-      "Hudson Valley",
-      "Western New York"
+      "New York"
     ],
-    "name": "Brooklyn Worker Cooperative",
-    "activity": "urban farming and local sales"
+    "name": "New York Worker Co-op",
+    "activity": "local goods and services"
   },
   "coverage": {
     "has_concordance": true,
@@ -256,40 +250,14 @@
     "new york"
   ],
   "regionMode": "text",
-  "regionLabelFr": "Région",
-  "regionLabelEn": "Region",
+  "regionLabelFr": "État / région",
+  "regionLabelEn": "State / region",
   "fieldReady": true,
   "disclaimerLevel": "standard",
   "hierarchy": "local_law_first_then_core",
-  "licenses": {
-    "jurisdictionKnowledge": "CC-BY-SA-4.0",
-    "templates": "CC-BY-4.0",
-    "schemas": "Apache-2.0",
-    "software": "MPL-2.0",
-    "thirdPartyMaterials": "SEE-THIRD-PARTY-NOTICES"
-  },
-  "attribution": "Based on Mutua — see https://github.com/azdak919/mutua/blob/main/LICENSING.md",
-  "matrix_url": "https://github.com/azdak919/mutua/blob/main/LICENSING.md",
-  "publication": {
-    "visible_in_atlas": true,
-    "visible_in_studio": true
-  },
   "generatorUrl": "web/generate.html?jur=us-ny",
-  "usableInStudio": true,
-  "runtimeReadiness": {
-    "status": "ready",
-    "missing": []
-  },
-  "depthSignal": {
-    "label": "enriched",
-    "label_fr": "données locales enrichies",
-    "label_en": "locally enriched data",
-    "signals": {
-      "concordance": true,
-      "statuts": true,
-      "intent_map": true,
-      "form_options": true
-    }
-  },
-  "contentHash": "sha256:8683497e8e7d5dc536c07b6d1d9d4198a9719f97cafb21cbc8d7fdda68e8a6e9"
+  "legal_system": "common_law",
+  "tier": "subnational",
+  "notes": "US state co-op law scaffold for New York. Local statute must be verified before filing.",
+  "contentHash": "sha256:e086bd305bba62836b51fb8f5d20139ccee0933ece58d17c3ecedbc494ca581c"
 }

@@ -45,7 +45,11 @@
     "reserveMinPercent": null,
     "languageCharter": false
   },
-  "formOptions": {},
+  "formOptions": {
+    "ui": {
+      "language": "ru"
+    }
+  },
   "types": [
     {
       "id": "worker",
@@ -132,8 +136,8 @@
     "has_form_options": false
   },
   "templates": {},
-  "lang": "en",
-  "langDefault": "en",
+  "lang": "ru",
+  "langDefault": "ru",
   "uiLang": "ru",
   "province": "Россия",
   "countryCodes": "ru",
@@ -168,5 +172,5 @@
     ]
   },
   "usableInStudio": false,
-  "contentHash": "sha256:d0e671e643afe3191e9ae30d4329c5ad1bc56ef3524db8e7a189573236e94921"
+  "contentHash": "sha256:26c001287ac22668389af9f706e41a7b840375465fb1e5858bd1bbaa1bb77932"
 }

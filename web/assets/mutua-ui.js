@@ -131,6 +131,10 @@
     ).join('');
   }
 
+  function uiFr() {
+    return (document.documentElement.lang || 'en').toLowerCase().indexOf('fr') === 0;
+  }
+
   function enhanceStudioShell(form, steps) {
     if (form.dataset.studioShellReady === '1') return;
     const shell = form.closest('.wizard-shell');
@@ -138,6 +142,7 @@
     const nav = document.querySelector('.wizard-nav');
     if (!shell || !toolbar || !nav) return;
 
+    const fr = uiFr();
     const workspace = document.createElement('div');
     workspace.className = 'studio-workspace';
 
@@ -145,7 +150,7 @@
     stepPane.className = 'studio-steps';
     stepPane.open = window.innerWidth >= 1100;
     const stepSummary = document.createElement('summary');
-    stepSummary.textContent = (document.documentElement.lang || 'fr').startsWith('fr') ? 'Voir les 12 étapes' : 'View the 12 steps';
+    stepSummary.textContent = fr ? 'Voir les 12 étapes' : 'View the 12 steps';
     stepPane.appendChild(stepSummary);
     const rail = document.createElement('ol');
     rail.className = 'step-rail';
@@ -153,25 +158,34 @@
       const item = document.createElement('li');
       const link = document.createElement('a');
       link.href = '#' + step.id;
-      link.innerHTML = '<span class="step-rail__number">' + (index + 1) + '</span><span>' + (step.querySelector('h3')?.textContent || ('Étape ' + (index + 1))) + '</span>';
+      const stepTitle = step.querySelector('h3')?.textContent
+        || ((fr ? 'Étape ' : 'Step ') + (index + 1));
+      link.innerHTML = '<span class="step-rail__number">' + (index + 1) + '</span><span>' + stepTitle + '</span>';
       item.appendChild(link); rail.appendChild(item);
     });
     stepPane.appendChild(rail);
 
     const question = document.createElement('section');
     question.className = 'studio-question';
-    question.setAttribute('aria-label', 'Question active');
+    question.setAttribute('aria-label', fr ? 'Question active' : 'Active question');
     question.appendChild(toolbar); question.appendChild(form); question.appendChild(nav);
 
     const summaryPane = document.createElement('details');
     summaryPane.className = 'studio-summary';
     summaryPane.open = window.innerWidth >= 1100;
-    summaryPane.innerHTML = '<summary>Résumé du projet</summary>' +
-      '<div class="studio-summary__body"><p class="studio-save-state" id="studio-save-state" role="status">Sauvegarde locale active</p>' +
-      '<dl class="studio-summary-list"></dl>' +
-      '<div class="studio-layer-key"><h3>Origine des règles</h3>' +
-      '<span class="chip chip--law">Loi locale</span><span class="chip chip--mutua">Garde-fou Mutua</span>' +
-      '<span class="chip chip--user">Votre choix</span><span class="chip chip--pro">À valider</span></div></div>';
+    summaryPane.innerHTML = (fr
+      ? '<summary>Résumé du projet</summary>'
+        + '<div class="studio-summary__body"><p class="studio-save-state" id="studio-save-state" role="status">Sauvegarde locale active</p>'
+        + '<dl class="studio-summary-list"></dl>'
+        + '<div class="studio-layer-key"><h3>Origine des règles</h3>'
+        + '<span class="chip chip--law">Loi locale</span><span class="chip chip--mutua">Garde-fou Mutua</span>'
+        + '<span class="chip chip--user">Votre choix</span><span class="chip chip--pro">À valider</span></div></div>'
+      : '<summary>Project summary</summary>'
+        + '<div class="studio-summary__body"><p class="studio-save-state" id="studio-save-state" role="status">Local save active</p>'
+        + '<dl class="studio-summary-list"></dl>'
+        + '<div class="studio-layer-key"><h3>Where rules come from</h3>'
+        + '<span class="chip chip--law">Local law</span><span class="chip chip--mutua">Mutua safeguard</span>'
+        + '<span class="chip chip--user">Your choice</span><span class="chip chip--pro">To verify</span></div></div>');
     form._studioSummary = summaryPane.querySelector('.studio-summary-list');
 
     workspace.appendChild(stepPane); workspace.appendChild(question); workspace.appendChild(summaryPane);
@@ -185,7 +199,7 @@
     try { restored = restoreSnapshot(form, JSON.parse(localStorage.getItem(storageKey) || 'null')); } catch (_) {}
     if (restored) {
       const state = document.getElementById('studio-save-state');
-      if (state) state.textContent = 'Projet repris sur cet appareil';
+      if (state) state.textContent = fr ? 'Projet repris sur cet appareil' : 'Project restored on this device';
     }
     let saveTimer = null;
     form.addEventListener('input', () => {
@@ -195,7 +209,7 @@
         try {
           localStorage.setItem(storageKey, JSON.stringify(fieldSnapshot(form)));
           const state = document.getElementById('studio-save-state');
-          if (state) state.textContent = 'Sauvegardé sur cet appareil';
+          if (state) state.textContent = fr ? 'Sauvegardé sur cet appareil' : 'Saved on this device';
         } catch (_) {}
       }, 250);
     });
@@ -232,8 +246,9 @@
     const labelEl = document.getElementById('wizard-step-label');
     const progressBar = document.getElementById('progress-bar');
     const progressText = document.getElementById('progress-text');
-    const isFr = (document.documentElement.lang || 'fr').startsWith('fr');
     const feedback = document.getElementById('wizard-feedback');
+    // Re-read language each render so territory mode / locale toggle stay in sync
+    function isFr() { return uiFr(); }
 
     // Hide sticky generate actions until last step
     const sticky = form.querySelector('.generator-sticky-actions');
@@ -241,7 +256,7 @@
     function titles() {
       return steps.map((s, i) => {
         const h = s.querySelector('h3');
-        return h ? h.textContent.trim() : (isFr ? 'Étape ' : 'Step ') + (i + 1);
+        return h ? h.textContent.trim() : (isFr() ? 'Étape ' : 'Step ') + (i + 1);
       });
     }
 
@@ -263,7 +278,7 @@
           if (feedback) {
             feedback.hidden = false;
             feedback.dataset.kind = 'user-error';
-            feedback.textContent = isFr
+            feedback.textContent = isFr()
               ? 'Choisissez une option pour continuer.'
               : 'Please choose an option to continue.';
           }
@@ -281,7 +296,7 @@
           if (feedback) {
             feedback.hidden = false;
             feedback.dataset.kind = 'user-error';
-            feedback.textContent = isFr
+            feedback.textContent = isFr()
               ? 'Champ à compléter : ' + ((label && label.textContent) || f.name || f.id) + '.'
               : 'Please complete: ' + ((label && label.textContent) || f.name || f.id) + '.';
           }
@@ -295,7 +310,7 @@
         if (feedback) {
           feedback.hidden = false;
           feedback.dataset.kind = 'user-error';
-          feedback.textContent = isFr
+          feedback.textContent = isFr()
             ? 'Choisissez le type de coopérative pour continuer.'
             : 'Choose a co-operative type to continue.';
         }
@@ -318,8 +333,9 @@
       });
 
       const t = titles();
+      const frNow = isFr();
       if (labelEl) {
-        labelEl.textContent = isFr
+        labelEl.textContent = frNow
           ? ('Étape ' + (index + 1) + ' sur ' + steps.length + ' — ' + t[index])
           : ('Step ' + (index + 1) + ' of ' + steps.length + ' — ' + t[index]);
       }
@@ -334,12 +350,12 @@
       if (prevBtn) {
         prevBtn.disabled = index === 0;
         prevBtn.hidden = false;
-        prevBtn.textContent = isFr ? 'Retour' : 'Back';
+        prevBtn.textContent = frNow ? 'Retour' : 'Back';
       }
       if (nextBtn) {
         const last = index === steps.length - 1;
         nextBtn.hidden = last;
-        nextBtn.textContent = isFr ? 'Continuer →' : 'Continue →';
+        nextBtn.textContent = frNow ? 'Continuer →' : 'Continue →';
       }
       if (sticky) {
         sticky.style.display = index === steps.length - 1 ? 'flex' : 'none';

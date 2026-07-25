@@ -494,6 +494,27 @@
       { id: 'moyenne', label: 'Established (50–99)' },
       { id: 'grande', label: '100+ people' },
     ],
+    es: [
+      { id: 'startup', label: 'Empezando (1–4 personas)' },
+      { id: 'micro', label: 'Equipo pequeño (5–19)' },
+      { id: 'petite', label: 'En crecimiento (20–49)' },
+      { id: 'moyenne', label: 'Establecida (50–99)' },
+      { id: 'grande', label: '100+ personas' },
+    ],
+    de: [
+      { id: 'startup', label: 'Am Anfang (1–4 Personen)' },
+      { id: 'micro', label: 'Kleines Team (5–19)' },
+      { id: 'petite', label: 'Wachsend (20–49)' },
+      { id: 'moyenne', label: 'Etabliert (50–99)' },
+      { id: 'grande', label: '100+ Personen' },
+    ],
+    pt: [
+      { id: 'startup', label: 'Começando (1–4 pessoas)' },
+      { id: 'micro', label: 'Equipe pequena (5–19)' },
+      { id: 'petite', label: 'Em crescimento (20–49)' },
+      { id: 'moyenne', label: 'Estabelecida (50–99)' },
+      { id: 'grande', label: '100+ pessoas' },
+    ],
   };
 
   function val(id, fallback) {
@@ -638,9 +659,30 @@
       : ('Advance a co-operative mission focused on ' + act + ' (sector: ' + s + ').');
   }
 
+  /**
+   * Document / mission language = jurisdiction official language (pack uiLang).
+   * Presentation templates that only exist in fr|en fall back via presentLang().
+   */
+  function resolveDocLang(meta) {
+    if (global.CoopTranslate && typeof global.CoopTranslate.resolveDocumentLang === 'function') {
+      const fromCtl = global.CoopTranslate.resolveDocumentLang();
+      if (fromCtl) return String(fromCtl).toLowerCase().split('-')[0];
+    }
+    const raw = String(
+      (meta && (meta.uiLang || meta.lang || meta.langDefault)) || 'en'
+    ).toLowerCase();
+    return raw.split('-')[0] || 'en';
+  }
+
+  /** Structural templates (assembler/compiler): fr native, else English base. */
+  function presentLang(docLang) {
+    return String(docLang || 'en').indexOf('fr') === 0 ? 'fr' : 'en';
+  }
+
   function collectData(jurKey) {
     const meta = getJurMeta(jurKey);
-    const lang = meta.langDefault === 'fr' ? 'fr' : 'en';
+    const docLang = resolveDocLang(meta);
+    const lang = presentLang(docLang);
     const scianRaw = val('secteur-scian');
     const [scianCode, scianLabel] = scianRaw.includes('|') ? scianRaw.split('|') : ['', scianRaw];
     const regionEl = document.getElementById('region-admin');
@@ -656,10 +698,19 @@
     }
     const ville = val('siege-ville', lang === 'fr' ? '[Ville]' : '[City]');
     const domaine = val('domaine', lang === 'fr' ? '[activité]' : '[activity]');
+    const defaultDocLanguageLabel = (function () {
+      const map = {
+        fr: 'français', en: 'english', es: 'español', de: 'deutsch',
+        pt: 'português', it: 'italiano', ar: 'العربية', zh: '中文',
+        ja: '日本語', ko: '한국어', ru: 'русский',
+      };
+      return map[docLang] || docLang || 'english';
+    })();
     const data = {
       jurKey,
       meta,
       lang,
+      docLang,
       coopName: val('coop-name', lang === 'fr' ? '[NOM]' : '[NAME]'),
       coopType: val('coop-type', ''),
       siegeVille: ville,
@@ -682,7 +733,7 @@
       nbAdmin: val('nb-admin', '5'),
       mandatAnnees: val('mandat-annees', '3'),
       exerciceFin: val('exercice-fin', lang === 'fr' ? '31 décembre' : 'December 31'),
-      langue: val('langue', lang === 'fr' ? 'français' : 'english'),
+      langue: val('langue', defaultDocLanguageLabel),
       acceptGuide: !!document.getElementById('accept-guide')?.checked,
       conformiteLangue: document.getElementById('conformite-langue')
         ? !!document.getElementById('conformite-langue').checked
@@ -1238,7 +1289,13 @@
     if (global.MutuaCompiler && global.MutuaCompiler.render && global.MutuaCompiler.render.odt) {
       return global.MutuaCompiler.render.odt(data, doc);
     }
-    if (!global.JSZip) throw new Error('JSZip missing');
+    if (!global.JSZip) {
+      throw new Error(
+        (document.documentElement.lang || '').indexOf('fr') === 0
+          ? 'Bibliothèque d’export ODT indisponible (JSZip). Rechargez la page.'
+          : 'ODT export library unavailable (JSZip). Reload the page.'
+      );
+    }
     const zip = new global.JSZip();
     zip.file('mimetype', 'application/vnd.oasis.opendocument.text', { compression: 'STORE' });
     zip.file('META-INF/manifest.xml', '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -1873,14 +1930,20 @@
     const pack = packResult.pack;
     const meta = getJurMeta(jurKey);
 
-    // Original UI language = pack language (es for AR, fr for QC, …)
-    // Handbook render still prefers fr/en when compiler supports only those.
+    // Territory language = pack uiLang (es for AR, fr for QC, en for NSW, …).
+    // Platform base English lives in the HTML shell; CoopTranslate modes:
+    //   territory | platform (EN original) | user-chosen ecosystem MT.
     const uiLang = resolveUiLang(meta);
-    const lang = (meta.langDefault === 'fr' || uiLang === 'fr') ? (meta.langDefault === 'fr' ? 'fr' : (uiLang === 'fr' ? 'fr' : 'en')) : (uiLang === 'fr' ? 'fr' : 'en');
-    // Prefer uiLang for chrome; handbook collectData uses langDefault/fr|en
+    const docLang = resolveDocLang(meta);
     document.documentElement.lang = uiLang;
-    if (global.CoopTranslate && typeof global.CoopTranslate.setSourceLanguage === 'function') {
-      global.CoopTranslate.setSourceLanguage(uiLang, meta.name || jurKey);
+    document.documentElement.dataset.territoryLang = uiLang;
+    document.documentElement.dataset.docLang = docLang;
+    if (global.CoopTranslate) {
+      if (typeof global.CoopTranslate.setTerritoryLanguage === 'function') {
+        global.CoopTranslate.setTerritoryLanguage(uiLang, meta.name || jurKey);
+      } else if (typeof global.CoopTranslate.setSourceLanguage === 'function') {
+        global.CoopTranslate.setSourceLanguage(uiLang, meta.name || jurKey);
+      }
     }
 
     const oldBanner = document.getElementById('jur-status-banner');
@@ -2046,5 +2109,7 @@
     nominatimSearch,
     applyPlaceFromQuery,
     applyPackFormOptions,
+    resolveDocLang,
+    presentLang,
   };
 })(typeof window !== 'undefined' ? window : globalThis);

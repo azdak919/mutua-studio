@@ -2,7 +2,8 @@
  * Mutua — jurisdiction chrome
  *
  * Local law first in the UI:
- *  - Original language = pack uiLang (es for AR, fr for QC, …)
+ *  - Territory language = pack uiLang (es for AR, fr for QC, en for NSW, …)
+ *  - Platform base English is the HTML shell; CoopTranslate can restore it
  *  - Placeholders & examples from the pack / country (never Ontario on AR)
  *  - Clear jurisdiction header + flags / emblems (incl. subnational without Unicode flags)
  *  - Future packs auto-adapt from path + countryCodes + uiLang + examples

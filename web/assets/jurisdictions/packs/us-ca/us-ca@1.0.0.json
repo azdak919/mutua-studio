@@ -5,9 +5,9 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "288bc1f936ae4933193dd48d1497872d6d6fa4ca",
-  "generatedAt": "2026-07-25T10:17:31Z",
-  "lastVerified": "2026-07-23",
+  "sourceCommit": "scaffold-local",
+  "generatedAt": "2026-07-23T11:34:31Z",
+  "lastVerified": null,
   "status": "scaffold",
   "path": "US/CA",
   "id": "US-CA",
@@ -19,7 +19,7 @@
   "law": {
     "name": "California Corporations Code — Cooperative Corporations",
     "source_url": "https://leginfo.legislature.ca.gov/",
-    "registry": "Local co-operative registry (verify)"
+    "registry": "California co-operative / business registry (verify)"
   },
   "legalSources": [
     {
@@ -219,26 +219,20 @@
     }
   ],
   "typeLabels": {
-    "worker": "Worker",
-    "consumer": "Consumer",
-    "multi_stakeholder": "Multi-stakeholder",
-    "producer": "Producer",
-    "housing": "Housing",
-    "agricultural": "Agricultural",
-    "purchasing": "Purchasing",
-    "general": "Co-operative",
+    "worker": "Worker co-operative",
+    "consumer": "Consumer / user co-operative",
+    "multi": "Multi-stakeholder co-operative",
+    "producer": "Producer co-operative",
     "other": "Other co-operative form"
   },
   "missionLegalNote": "Objects under local co-operative law — US/CA.",
   "examples": {
-    "cities": "Oakland, Los Angeles, Fresno…",
+    "cities": "California cities…",
     "regions": [
-      "Bay Area",
-      "Southern California",
-      "Central Valley"
+      "California"
     ],
-    "name": "Oakland Worker Cooperative",
-    "activity": "urban farming and local sales"
+    "name": "California Worker Co-op",
+    "activity": "local goods and services"
   },
   "coverage": {
     "has_concordance": true,
@@ -256,40 +250,14 @@
     "california"
   ],
   "regionMode": "text",
-  "regionLabelFr": "Région",
-  "regionLabelEn": "Region",
+  "regionLabelFr": "État / région",
+  "regionLabelEn": "State / region",
   "fieldReady": true,
   "disclaimerLevel": "standard",
   "hierarchy": "local_law_first_then_core",
-  "licenses": {
-    "jurisdictionKnowledge": "CC-BY-SA-4.0",
-    "templates": "CC-BY-4.0",
-    "schemas": "Apache-2.0",
-    "software": "MPL-2.0",
-    "thirdPartyMaterials": "SEE-THIRD-PARTY-NOTICES"
-  },
-  "attribution": "Based on Mutua — see https://github.com/azdak919/mutua/blob/main/LICENSING.md",
-  "matrix_url": "https://github.com/azdak919/mutua/blob/main/LICENSING.md",
-  "publication": {
-    "visible_in_atlas": true,
-    "visible_in_studio": true
-  },
   "generatorUrl": "web/generate.html?jur=us-ca",
-  "usableInStudio": true,
-  "runtimeReadiness": {
-    "status": "ready",
-    "missing": []
-  },
-  "depthSignal": {
-    "label": "enriched",
-    "label_fr": "données locales enrichies",
-    "label_en": "locally enriched data",
-    "signals": {
-      "concordance": true,
-      "statuts": true,
-      "intent_map": true,
-      "form_options": true
-    }
-  },
-  "contentHash": "sha256:87c6e071f34d354c93e49732d26a53568dcc3ff772cfa77c86788e20148f54bd"
+  "legal_system": "common_law",
+  "tier": "subnational",
+  "notes": "US state co-op law scaffold for California. Local statute must be verified before filing.",
+  "contentHash": "sha256:cbc26f21a85d856d8926b1d37ff1b412b5967187a0dc25b791778a4918d1b48a"
 }

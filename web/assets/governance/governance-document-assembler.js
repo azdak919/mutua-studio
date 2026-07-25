@@ -316,7 +316,11 @@
     var model = options.model || {};
     var packMeta = options.packMeta || modulesIn.provenance || {};
     var profile = mergeProfile(options.documentProfile || packMeta.document_profile || model.document_profile);
-    var lang = langBase(options.lang || profile.default_language || packMeta.language || 'fr');
+    var lang = langBase(options.lang || profile.default_language || packMeta.language || 'en');
+    // Official territory language (may differ from render template lang fr|en)
+    var documentLanguage = langBase(
+      options.documentLanguage || packMeta.uiLang || packMeta.language || lang
+    );
     var fr = lang === 'fr';
     var pageFormat = options.pageFormat || packMeta.pageFormat || profile.default_page_size || 'letter';
     var docStatus = options.documentStatus || 'design_draft';
@@ -485,6 +489,7 @@
       schemaVersion: '1.0.0',
       kind: 'mutua-governance-master-document',
       lang: lang,
+      documentLanguage: documentLanguage,
       title: title,
       pageFormat: pageFormat === 'a4' ? 'a4' : 'letter',
       documentStatus: docStatus,
@@ -1318,8 +1323,14 @@
       + '</office:document-styles>';
   }
 
+  async function resolveJSZip(JSZip) {
+    if (JSZip) return JSZip;
+    if (typeof globalThis !== 'undefined' && globalThis.JSZip) return globalThis.JSZip;
+    throw new Error('JSZip missing');
+  }
+
   async function renderOdt(doc, JSZip) {
-    if (!JSZip) throw new Error('JSZip missing');
+    JSZip = await resolveJSZip(JSZip);
     var zip = new JSZip();
     function escXml(s) {
       return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
