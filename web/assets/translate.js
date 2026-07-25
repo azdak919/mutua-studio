@@ -11,8 +11,8 @@
  * official language (territory mode).
  *
  * Transport (no Google Website Translator widget):
- *   1. Google gtx (translate.googleapis.com, no API key)
- *   2. MyMemory (fallback)
+ *   mutua-translate-proxy (Cloudflare Worker) — edge-cached, tries gtx then
+ *   MyMemory server-side. See workers/mutua-translate-proxy/README.md.
  *
  * This file is Mutua-only.
  */
@@ -449,26 +449,18 @@
     return parts;
   }
 
-  async function translateViaGtx(core, tl) {
-    const url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl='
-      + encodeURIComponent(tl) + '&dt=t&q=' + encodeURIComponent(core);
-    const res = await fetch(url);
-    if (!res.ok) throw new Error('gtx ' + res.status);
-    const data = await res.json();
-    const chunks = (data && data[0]) || [];
-    return cleanTranslation(chunks.map(function (c) { return c[0] || ''; }).join(''));
-  }
+  // Edge cache + gtx→MyMemory fallback chain moved server-side.
+  // See workers/mutua-translate-proxy/ (shields both upstreams' quotas from
+  // being hit independently by every visitor's browser).
+  const TRANSLATE_PROXY_URL = 'https://mutua-translate-proxy.azdak.workers.dev/v1/translate';
 
-  async function translateViaMyMemory(core, tl) {
-    const url = 'https://api.mymemory.translated.net/get?q='
-      + encodeURIComponent(core.slice(0, 450))
-      + '&langpair=autodetect|' + encodeURIComponent(tl);
+  async function translateViaProxy(core, tl) {
+    const url = TRANSLATE_PROXY_URL + '?tl=' + encodeURIComponent(tl) + '&q=' + encodeURIComponent(core);
     const res = await fetch(url);
-    if (!res.ok) throw new Error('mymemory ' + res.status);
+    if (!res.ok) throw new Error('translate-proxy ' + res.status);
     const data = await res.json();
-    const t = data && data.responseData && data.responseData.translatedText;
-    if (!t) throw new Error('mymemory empty');
-    return cleanTranslation(t);
+    if (!data || !data.text) throw new Error('translate-proxy empty');
+    return cleanTranslation(data.text);
   }
 
   async function translateText(text, targetLang) {
@@ -496,15 +488,7 @@
     }
 
     try {
-      const t = await translateViaGtx(core, tl);
-      if (t) {
-        translationCache[key] = t;
-        return finish(t);
-      }
-    } catch (_) { /* try fallback */ }
-
-    try {
-      const t = await translateViaMyMemory(core, tl);
+      const t = await translateViaProxy(core, tl);
       if (t) {
         translationCache[key] = t;
         return finish(t);
