@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "5f94be5753a15dd8bcc2b100313d1f6fbd5fc317",
-  "generatedAt": "2026-07-25T05:59:33Z",
+  "sourceCommit": "288bc1f936ae4933193dd48d1497872d6d6fa4ca",
+  "generatedAt": "2026-07-25T10:16:41Z",
   "lastVerified": "2026-07-25",
   "status": "scaffold",
   "path": "ES",
@@ -146,6 +146,9 @@
       "style": "question_choices",
       "document_role": "founding_assembly_dossier",
       "notes": "Types and membership come from cooperative_types; UI is single-choice questions with explanations."
+    },
+    "ui": {
+      "language": "es"
     }
   },
   "types": [
@@ -245,8 +248,8 @@
     "has_form_options": true
   },
   "templates": {},
-  "lang": "en",
-  "langDefault": "en",
+  "lang": "es",
+  "langDefault": "es",
   "uiLang": "es",
   "province": "España (ámbito estatal)",
   "countryCodes": "es",
@@ -289,5 +292,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:6eb3ec0936fa55a42e463cfa8bd9ef089f8b47312d3c286ff6b59bca34e05fac"
+  "contentHash": "sha256:70bd88ec2e39757e7386cff8d40f05df04659dbd2c8e32cd418b3f51304b9678"
 }

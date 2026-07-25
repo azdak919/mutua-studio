@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "5f94be5753a15dd8bcc2b100313d1f6fbd5fc317",
-  "generatedAt": "2026-07-25T05:59:33Z",
+  "sourceCommit": "288bc1f936ae4933193dd48d1497872d6d6fa4ca",
+  "generatedAt": "2026-07-25T10:16:41Z",
   "lastVerified": "2026-07-15",
   "status": "live",
   "path": "CA/ON",
@@ -238,6 +238,9 @@
       "style": "question_choices",
       "document_role": "founding_assembly_dossier",
       "notes": "Types and membership come from cooperative_types; UI is single-choice questions with explanations."
+    },
+    "ui": {
+      "language": "en"
     }
   },
   "types": [
@@ -381,5 +384,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:bc278020d5b47315d5560a7498f30814732457813ccf4293c56de63619044a02"
+  "contentHash": "sha256:ea8db069dc7678183381fc1eac5f73283f118d5f0ce320cb9f08e60c6e6917a7"
 }
