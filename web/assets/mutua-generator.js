@@ -345,11 +345,10 @@
     { code: 'other', labelFr: 'Autre / plusieurs secteurs', labelEn: 'Other / multi-sector' },
   ];
 
-  const NOMINATIM = {
-    search: 'https://nominatim.openstreetmap.org/search',
-    reverse: 'https://nominatim.openstreetmap.org/reverse',
-    headers: { 'Accept': 'application/json', 'User-Agent': 'Mutua-Generator/2.1 (open cooperative handbook; contact: github.com/azdak919/mutua)' },
-  };
+  // Edge-cached proxy: centralizes the Nominatim-compliant User-Agent and
+  // shields Nominatim's ~1 req/sec usage-policy cap from being hit
+  // independently by every visitor's browser. See workers/mutua-geocode-proxy/.
+  const GEOCODE_PROXY_URL = 'https://mutua-geocode-proxy.azdak.workers.dev/v1/search';
 
   function normKey(s) {
     return String(s || '')
@@ -406,16 +405,13 @@
   async function nominatimSearch(query, jurKey) {
     const meta = getJurMeta(jurKey);
     const params = new URLSearchParams({
-      format: 'json',
-      addressdetails: '1',
-      limit: '6',
-      'accept-language': meta.langDefault === 'fr' ? 'fr' : 'en',
+      lang: meta.langDefault === 'fr' ? 'fr' : 'en',
       q: query,
     });
     if (meta.countryCodes) params.set('countrycodes', meta.countryCodes);
-    const url = NOMINATIM.search + '?' + params.toString();
-    const res = await fetch(url, { headers: NOMINATIM.headers });
-    if (!res.ok) throw new Error('Nominatim ' + res.status);
+    const url = GEOCODE_PROXY_URL + '?' + params.toString();
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('geocode-proxy ' + res.status);
     let results = await res.json();
     // Prefer results in the right province/state
     const states = (meta.stateNames || []).map(normKey);
