@@ -13,6 +13,7 @@ Statuts : `open` · `ready` (tech/tests OK pour tenter) · `blocked` · `wontfix
 
 | ID | Dette | Pourquoi c'est volontaire | Signaux « tech assez mûre » | Effort | Statut |
 |----|-------|---------------------------|------------------------------|--------|--------|
+| D1 | Désync fréquente entre les commits bot `peer-adapt` (rebuild packs) et les sessions humaines longues sur `mutua-generator.js` / `generate.html` / `registry.json` | Le bot tourne indépendamment des sessions ; bloquer les sessions humaines tant qu'il n'a pas tourné coûterait plus cher que de resynchroniser ponctuellement (constaté 2026-07-25 : session bloquée, 12 commits bot de retard, mêmes fichiers touchés des deux côtés) | Récurrence confirmée une 2ᵉ fois, ou volume de commits bot qui grossit encore | M | open |
 
 *(Tableau vierge — ajouter une ligne seulement si le même problème revient 2× dans des sessions distinctes, ou si l'humain le demande.)*
 
