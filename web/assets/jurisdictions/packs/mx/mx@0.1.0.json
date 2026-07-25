@@ -45,7 +45,11 @@
     "reserveMinPercent": null,
     "languageCharter": false
   },
-  "formOptions": {},
+  "formOptions": {
+    "ui": {
+      "language": "es"
+    }
+  },
   "types": [
     {
       "id": "trabajo",
@@ -132,8 +136,8 @@
     "has_form_options": false
   },
   "templates": {},
-  "lang": "en",
-  "langDefault": "en",
+  "lang": "es",
+  "langDefault": "es",
   "uiLang": "es",
   "province": "México",
   "countryCodes": "mx",
@@ -168,5 +172,5 @@
     ]
   },
   "usableInStudio": false,
-  "contentHash": "sha256:05cba073662b5494b417275ef0cf148c54e8706c37b97e8491872bf1aea9892a"
+  "contentHash": "sha256:062018be6cc154ec6b24731887adbd267f61aee610788ace2888346620137058"
 }

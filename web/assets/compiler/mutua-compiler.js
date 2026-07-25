@@ -1217,7 +1217,13 @@
   }
 
   async function renderOdt(data, doc) {
-    if (!global.JSZip) throw new Error('JSZip missing');
+    if (!global.JSZip) {
+      throw new Error(
+        (typeof document !== 'undefined' && (document.documentElement.lang || '').indexOf('fr') === 0)
+          ? 'Bibliothèque d’export ODT indisponible. Rechargez la page.'
+          : 'ODT export library unavailable. Reload the page.'
+      );
+    }
     var zip = new global.JSZip();
     zip.file('mimetype', 'application/vnd.oasis.opendocument.text', { compression: 'STORE' });
     zip.file('META-INF/manifest.xml',

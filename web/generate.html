@@ -1,10 +1,23 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cdn.jsdelivr.net https://flagcdn.com https://upload.wikimedia.org; connect-src 'self' https://nominatim.openstreetmap.org https://translate.googleapis.com https://api.mymemory.translated.net; object-src 'none'; base-uri 'self'; form-action 'self'">
-  <title>Construire sa coopérative | Mutua</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Start a co-operative | Mutua</title>
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0f766e" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#070b12" media="(prefers-color-scheme: dark)">
+  <script>
+    /* Apply theme before paint to avoid light flash in dark mode */
+    (function () {
+      try {
+        var k = 'mutua-theme';
+        var t = localStorage.getItem(k) || 'system';
+        var dark = t === 'dark' || (t === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="assets/design-system/mutua.css">
   <link rel="stylesheet" href="assets/mutua-ui.css">
   <script src="assets/mutua-ui.js" defer></script>
@@ -16,28 +29,29 @@
   <script src="assets/governance/mutua-governance-engine.js" defer></script>
   <script src="assets/governance/mutua-governance-ui.js" defer></script>
   <script src="assets/governance/governance-document-assembler.js" defer></script>
-  <script src="vendor/mutua-zip.js" defer></script>
-  <script src="assets/generate-boot.js" defer></script>
+  <!-- Vendored for GitHub Pages (node_modules is not published). CDN fallback in ensureJSZip(). -->
+  <script src="assets/vendor/jszip.min.js"></script>
   <style>
+    /* Token-based only — dark mode inherits from mutua-ui.css */
     .chip-row { display:flex; flex-wrap:wrap; gap:0.4rem; margin:0 0 0.75rem; }
     .chip {
       font-size:0.72rem; font-weight:600; letter-spacing:0.02em;
       padding:0.2rem 0.55rem; border-radius:999px; border:1px solid transparent;
     }
-    .chip--law { background:#fee2e2; color:#7f1d1d; border-color:#fecaca; }
-    .chip--mutua { background:#ccfbf1; color:#115e59; border-color:#99f6e4; }
-    .chip--user { background:#e0e7ff; color:#312e81; border-color:#c7d2fe; }
-    .chip--pro { background:#fef3c7; color:#78350f; border-color:#fde68a; }
-    .journey-intro { font-size:0.95rem; color:var(--muted, #5b6575); margin:0 0 1rem; }
+    .journey-intro { font-size:0.95rem; color:var(--muted); margin:0 0 1rem; }
     .coherence-box {
-      background:#f8fafc; border:1px solid #d8dee6; border-radius:12px;
-      padding:1rem; margin-top:0.75rem; font-size:0.92rem;
+      background:var(--surface-2); border:1px solid var(--border); border-radius:12px;
+      padding:1rem; margin-top:0.75rem; font-size:0.92rem; color:var(--ink);
     }
     .coherence-box ul { margin:0.4rem 0 0; padding-left:1.2rem; }
+    @media (max-width: 719px) {
+      .chip-row { gap:0.3rem; }
+      .q-block__title { font-size:1rem; }
+    }
   </style>
 </head>
 <body class="mutua-app wizard-mode pack-pending">
-<a class="m-skip-link" href="#survey-form">Aller à la question active</a>
+<a class="m-skip-link" href="#survey-form">Skip to the active question</a>
 <div class="app-shell">
   <header class="topnav" role="banner">
     <a class="topnav__brand notranslate" translate="no" href="../index.html">
@@ -48,18 +62,18 @@
       </div>
     </a>
     <div class="topnav__actions">
-      <a class="btn btn--ghost btn--sm" href="../index.html" data-i18n="home">← Accueil</a>
+      <a class="btn btn--ghost btn--sm" href="../index.html" data-i18n="home">← Home</a>
       <div class="translate-control notranslate" id="translate-control" translate="no">
-        <button type="button" id="translate-toggle" class="translate-toggle" aria-haspopup="listbox" aria-expanded="false" aria-controls="translate-menu" data-mode="original" title="Langue d’affichage / Display language">
+        <button type="button" id="translate-toggle" class="translate-toggle" aria-haspopup="listbox" aria-expanded="false" aria-controls="translate-menu" data-mode="territory" title="Display language / Langue d’affichage">
           <span class="translate-toggle__icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7 1.62-4.33L19.12 17h-3.24z"/></svg>
           </span>
-          <span id="translate-label" class="translate-toggle__label">Langue du territoire</span>
+          <span id="translate-label" class="translate-toggle__label">Territory language</span>
           <svg class="translate-toggle__chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
         </button>
-        <div id="translate-menu" class="translate-menu" role="listbox" aria-label="Langue" hidden></div>
+        <div id="translate-menu" class="translate-menu" role="listbox" aria-label="Language" hidden></div>
       </div>
-      <button type="button" class="btn btn--ghost btn--icon" data-theme-toggle aria-label="Thème">
+      <button type="button" class="btn btn--ghost btn--icon" data-theme-toggle aria-label="Theme">
         <span data-theme-icon>☾</span>
       </button>
     </div>
@@ -69,8 +83,8 @@
     <section id="pack-load-state" class="pack-load-state" role="status" aria-live="polite">
       <div class="pack-load-state__spinner" aria-hidden="true"></div>
       <div>
-        <h1>Chargement du module juridique…</h1>
-        <p>Mutua vérifie la couverture locale, sa version et son empreinte avant d’ouvrir le parcours.</p>
+        <h1>Loading the legal module…</h1>
+        <p>Mutua checks local coverage, version and fingerprint before opening the journey.</p>
       </div>
     </section>
     <section
@@ -81,9 +95,9 @@
       aria-live="polite"
     ></section>
 
-    <div class="wizard-toolbar" aria-label="Progression">
+    <div class="wizard-toolbar" aria-label="Progress">
       <div class="progress-meta">
-        <strong id="wizard-step-label">Étape 1 sur 12 — Lieu</strong>
+        <strong id="wizard-step-label">Step 1 of 12 — Place</strong>
         <span id="progress-text">1 / 12</span>
       </div>
       <div class="progress-track" aria-hidden="true">
@@ -94,25 +108,25 @@
     <form id="survey-form">
       <!-- 1. Lieu -->
       <div id="s1" class="section section-card wizard-step is-active-step">
-        <div class="section-head"><h3>Lieu</h3></div>
+        <div class="section-head"><h3>Place</h3></div>
         <div class="chip-row">
-          <span class="chip chip--law">Obligation légale</span>
-          <span class="chip chip--pro">À valider professionnellement</span>
+          <span class="chip chip--law">Legal requirement</span>
+          <span class="chip chip--pro">Have a professional review</span>
         </div>
-        <p class="journey-intro">Où la coopérative sera constituée. La loi de ce lieu prime toujours.</p>
+        <p class="journey-intro">Where the co-operative will be formed. The law of this place always prevails.</p>
         <div class="form-grid form-grid--2">
           <div>
-            <label class="field-label" for="siege-ville">Ville du siège *</label>
+            <label class="field-label" for="siege-ville">Registered office (city) *</label>
             <input type="text" id="siege-ville" required class="form-input input" autocomplete="address-level2">
-            <p class="field-hint">Suggestions de lieux via OpenStreetMap — seul le texte tapé dans ce champ est envoyé, jamais le reste du formulaire.</p>
+            <p class="field-hint">Start typing for place suggestions.</p>
           </div>
           <div>
-            <label class="field-label" for="region-admin">Région *</label>
+            <label class="field-label" for="region-admin">Region *</label>
             <input type="text" id="region-admin" class="form-input input" list="region-hints" required>
             <datalist id="region-hints"></datalist>
           </div>
           <div>
-            <label class="field-label" for="langue">Langue des documents</label>
+            <label class="field-label" for="langue">Document language</label>
             <select id="langue" required class="form-input select"></select>
           </div>
         </div>
@@ -120,34 +134,34 @@
 
       <!-- 2. Description du projet -->
       <div id="s2" class="section section-card wizard-step">
-        <div class="section-head"><h3>Votre projet</h3></div>
+        <div class="section-head"><h3>Your project</h3></div>
         <div class="chip-row">
-          <span class="chip chip--user">Préférence utilisateur</span>
+          <span class="chip chip--user">Your preference</span>
         </div>
-        <p class="journey-intro">Décrivez le projet humain avant le jargon juridique.</p>
+        <p class="journey-intro">Describe the human project before legal jargon.</p>
         <div class="form-grid form-grid--2">
           <div style="grid-column:1/-1">
-            <label class="field-label" for="coop-name">Nom de la coopérative *</label>
+            <label class="field-label" for="coop-name">Co-op name *</label>
             <input type="text" id="coop-name" required class="form-input input" autocomplete="organization">
           </div>
           <div style="grid-column:1/-1">
-            <label class="field-label" for="domaine">En une phrase : que faites-vous ? *</label>
-            <input type="text" id="domaine" required class="form-input input" placeholder="ex. production alimentaire locale entre fermes et magasins">
+            <label class="field-label" for="domaine">In one line: what do you do? *</label>
+            <input type="text" id="domaine" required class="form-input input" placeholder="e.g. local food production between farms and stores">
           </div>
           <div style="grid-column:1/-1">
-            <label class="field-label" for="secteur-scian">Domaine d’activité *</label>
+            <label class="field-label" for="secteur-scian">What kind of work? *</label>
             <select id="secteur-scian" required class="form-input select">
-              <option value="">— Correspondance la plus proche —</option>
+              <option value="">— Closest match —</option>
             </select>
           </div>
           <div>
-            <label class="field-label" for="taille-prevue">Taille prévue</label>
+            <label class="field-label" for="taille-prevue">Expected size</label>
             <select id="taille-prevue" class="form-input select">
-              <option value="startup">Début (1–4 personnes)</option>
-              <option value="micro" selected>Petite équipe (5–19)</option>
-              <option value="petite">En croissance (20–49)</option>
-              <option value="moyenne">Établie (50–99)</option>
-              <option value="grande">100+ personnes</option>
+              <option value="startup">Starting (1–4 people)</option>
+              <option value="micro" selected>Small team (5–19)</option>
+              <option value="petite">Growing (20–49)</option>
+              <option value="moyenne">Established (50–99)</option>
+              <option value="grande">100+ people</option>
             </select>
           </div>
         </div>
@@ -155,35 +169,35 @@
 
       <!-- 3. Type -->
       <div id="s3" class="section section-card wizard-step">
-        <div class="section-head"><h3>Type de coopérative</h3></div>
+        <div class="section-head"><h3>Co-operative type</h3></div>
         <div class="q-block">
-          <p class="q-block__title">Quelle forme légale correspond à votre projet&nbsp;?</p>
-          <p class="q-block__help" id="coop-type-hint">Chaque choix suit la loi du territoire. Lisez l’explication avant de choisir.</p>
+          <p class="q-block__title">Which legal form matches your project?</p>
+          <p class="q-block__help" id="coop-type-hint">Each choice follows the law of this territory. Read the explanation before choosing.</p>
           <select id="coop-type" required class="form-input select" hidden aria-hidden="true" tabindex="-1">
             <option value="">—</option>
           </select>
-          <div class="choice-list" id="coop-type-choices" role="radiogroup" aria-label="Type de coopérative"></div>
+          <div class="choice-list" id="coop-type-choices" role="radiogroup" aria-label="Co-operative type"></div>
         </div>
       </div>
 
       <!-- 4. Mission -->
       <div id="s4" class="section section-card wizard-step">
-        <div class="section-head"><h3>But de la coopérative</h3></div>
+        <div class="section-head"><h3>Purpose of the co-operative</h3></div>
         <div class="q-block">
-          <p class="q-block__title">Voici le but proposé à partir de votre description</p>
-          <p class="q-block__help">Il figurera dans le dossier pour l’assemblée de constitution. Vous pourrez le peaufiner avec un professionnel.</p>
+          <p class="q-block__title">Here is the purpose proposed from your description</p>
+          <p class="q-block__help">It will appear in the founding-assembly dossier. You can refine it with a professional.</p>
           <textarea id="mission-preview" class="form-input input" rows="4" readonly
-            placeholder="Sera généré à partir de votre activité et du type choisi."></textarea>
+            placeholder="Generated from your activity and chosen type."></textarea>
         </div>
       </div>
 
       <!-- 5. Membres -->
       <div id="s5" class="section section-card wizard-step">
-        <div class="section-head"><h3>Qui sont les membres&nbsp;?</h3></div>
+        <div class="section-head"><h3>Who are the members?</h3></div>
         <div class="q-block">
-          <p class="q-block__title">Quelle composition des membres voulez-vous&nbsp;?</p>
-          <p class="q-block__help" id="membres-hint">Le type choisi détermine les options possibles.</p>
-          <div class="choice-list" id="membres-choices" role="radiogroup" aria-label="Composition des membres"></div>
+          <p class="q-block__title">Which member composition do you want?</p>
+          <p class="q-block__help" id="membres-hint">The type you chose determines the possible options.</p>
+          <div class="choice-list" id="membres-choices" role="radiogroup" aria-label="Member composition"></div>
           <!-- Hidden model fields (driven by choices) -->
           <div id="membres-cards" hidden>
             <input type="checkbox" id="membres-utilisateurs">
@@ -195,37 +209,37 @@
 
       <!-- 6. Conseil -->
       <div id="s6" class="section section-card wizard-step">
-        <div class="section-head"><h3>Conseil d’administration</h3></div>
+        <div class="section-head"><h3>Board of directors</h3></div>
         <div class="q-block">
-          <p class="q-block__title">Combien d’administrateurs prévoyez-vous&nbsp;?</p>
-          <p class="q-block__help">L’assemblée des membres garde la mission et la dissolution. Le conseil gère le courant.</p>
-          <div class="choice-list" role="radiogroup" aria-label="Taille du conseil">
+          <p class="q-block__title">How many directors do you expect?</p>
+          <p class="q-block__help">The members’ meeting keeps the mission and dissolution. The board handles day-to-day affairs.</p>
+          <div class="choice-list" role="radiogroup" aria-label="Board size">
             <label class="choice-card" for="nb-admin-3">
               <input type="radio" name="nb-admin-choice" id="nb-admin-3" value="3">
               <div class="choice-card__body">
-                <span class="choice-card__label">3 administrateurs</span>
-                <p class="choice-card__desc">Conseil compact, adapté aux toutes petites équipes. Chaque siège compte beaucoup.</p>
+                <span class="choice-card__label">3 directors</span>
+                <p class="choice-card__desc">A compact board for very small teams. Every seat matters.</p>
               </div>
             </label>
             <label class="choice-card is-selected" for="nb-admin-5">
               <input type="radio" name="nb-admin-choice" id="nb-admin-5" value="5" checked>
               <div class="choice-card__body">
-                <span class="choice-card__label">5 administrateurs</span>
-                <p class="choice-card__desc">Équilibre courant pour une première constitution : diversité de regards sans lourdeur.</p>
+                <span class="choice-card__label">5 directors</span>
+                <p class="choice-card__desc">A common balance for a first constitution: diversity of views without bulk.</p>
               </div>
             </label>
             <label class="choice-card" for="nb-admin-7">
               <input type="radio" name="nb-admin-choice" id="nb-admin-7" value="7">
               <div class="choice-card__body">
-                <span class="choice-card__label">7 administrateurs</span>
-                <p class="choice-card__desc">Plus de représentation (ex. plusieurs catégories de membres). Demande plus de coordination.</p>
+                <span class="choice-card__label">7 directors</span>
+                <p class="choice-card__desc">More representation (e.g. several member classes). Needs more coordination.</p>
               </div>
             </label>
             <label class="choice-card" for="nb-admin-9">
               <input type="radio" name="nb-admin-choice" id="nb-admin-9" value="9">
               <div class="choice-card__body">
-                <span class="choice-card__label">9 administrateurs</span>
-                <p class="choice-card__desc">Conseil large. Utile seulement si la gouvernance multi-parties l’exige vraiment.</p>
+                <span class="choice-card__label">9 directors</span>
+                <p class="choice-card__desc">A large board. Useful only if multi-stakeholder governance truly requires it.</p>
               </div>
             </label>
           </div>
@@ -237,68 +251,68 @@
           </select>
         </div>
         <div class="q-block">
-          <p class="q-block__title">Comment appeler la présidence en interne&nbsp;? <span class="text-muted fw-400">(optionnel)</span></p>
-          <p class="q-block__help">Le terme juridique reste « présidence du conseil ». Le nom interne ne masque pas la responsabilité.</p>
-          <input type="text" id="gov-chair-org-label" class="form-input input" placeholder="ex. Présidence">
+          <p class="q-block__title">What internal name for the chair? <span class="text-muted fw-400">(optional)</span></p>
+          <p class="q-block__help">The legal term remains “chair of the board”. An internal name does not hide responsibility.</p>
+          <input type="text" id="gov-chair-org-label" class="form-input input" placeholder="e.g. Chair">
         </div>
         <div id="gov-role-mapping" class="mt-2"></div>
         <div id="gov-power-preview" class="coherence-box mt-3">
-          <p><strong>Assemblée</strong> : mission, règles fondamentales, dissolution.</p>
-          <p><strong>Conseil</strong> : gestion courante, dans les limites fixées.</p>
+          <p><strong>Members’ meeting</strong>: mission, fundamental rules, dissolution.</p>
+          <p><strong>Board</strong>: day-to-day management within set limits.</p>
         </div>
       </div>
 
-      <!-- 7. Économie -->
+      <!-- 7. Economy -->
       <div id="s7" class="section section-card wizard-step">
-        <div class="section-head"><h3>Parts et exercice</h3></div>
+        <div class="section-head"><h3>Shares and fiscal year</h3></div>
         <div class="q-block">
-          <p class="q-block__title">Quelles règles de parts et de calendrier&nbsp;?</p>
-          <p class="q-block__help">Valeurs indicatives pour le dossier d’assemblée. Un professionnel confirmera les montants et la réserve selon la loi.</p>
+          <p class="q-block__title">Which share rules and calendar?</p>
+          <p class="q-block__help">Indicative values for the assembly dossier. A professional will confirm amounts and reserve under local law.</p>
           <div class="form-grid form-grid--2">
             <div>
-              <label class="field-label" for="exercice-fin">Fin d’exercice</label>
+              <label class="field-label" for="exercice-fin">Fiscal year end</label>
               <select id="exercice-fin" class="form-input select"></select>
             </div>
             <div>
-              <label class="field-label" for="parts-sociales">Parts sociales requises (nombre)</label>
+              <label class="field-label" for="parts-sociales">Required shares (number)</label>
               <input type="number" id="parts-sociales" value="1" min="1" class="form-input input">
             </div>
             <div>
-              <label class="field-label" for="valeur-part">Valeur d’une part ($)</label>
+              <label class="field-label" for="valeur-part">Share value ($)</label>
               <input type="text" id="valeur-part" value="10" class="form-input input">
             </div>
           </div>
-          <p class="field-hint mt-3">Réserve impartageable : prévue par défaut dans le dossier (à confirmer localement).</p>
+          <p class="field-hint mt-3">Indivisible reserve: included by default in the dossier (confirm under local law).</p>
           <input type="checkbox" id="reserve-impartageable" checked hidden aria-hidden="true">
         </div>
       </div>
 
       <!-- 8. Mandats -->
       <div id="s8" class="section section-card wizard-step">
-        <div class="section-head"><h3>Mandats et continuité</h3></div>
+        <div class="section-head"><h3>Terms and continuity</h3></div>
         <div class="q-block">
-          <p class="q-block__title">Quelle durée de mandat pour les administrateurs&nbsp;?</p>
-          <p class="q-block__help">Plus long = plus de stabilité. Plus court = renouvellement plus fréquent.</p>
-          <div class="choice-list" role="radiogroup" aria-label="Durée du mandat">
+          <p class="q-block__title">What term length for directors?</p>
+          <p class="q-block__help">Longer = more stability. Shorter = more frequent renewal.</p>
+          <div class="choice-list" role="radiogroup" aria-label="Term length">
             <label class="choice-card" for="mandat-1">
               <input type="radio" name="mandat-choice" id="mandat-1" value="1">
               <div class="choice-card__body">
-                <span class="choice-card__label">1 an</span>
-                <p class="choice-card__desc">Renouvellement fréquent. Utile en phase de démarrage très expérimentale.</p>
+                <span class="choice-card__label">1 year</span>
+                <p class="choice-card__desc">Frequent renewal. Useful in a highly experimental start-up phase.</p>
               </div>
             </label>
             <label class="choice-card" for="mandat-2">
               <input type="radio" name="mandat-choice" id="mandat-2" value="2">
               <div class="choice-card__body">
-                <span class="choice-card__label">2 ans</span>
-                <p class="choice-card__desc">Compromis entre apprentissage et redevabilité.</p>
+                <span class="choice-card__label">2 years</span>
+                <p class="choice-card__desc">A balance between learning and accountability.</p>
               </div>
             </label>
             <label class="choice-card is-selected" for="mandat-3">
               <input type="radio" name="mandat-choice" id="mandat-3" value="3" checked>
               <div class="choice-card__body">
-                <span class="choice-card__label">3 ans</span>
-                <p class="choice-card__desc">Durée courante pour une première constitution : le conseil a le temps d’agir.</p>
+                <span class="choice-card__label">3 years</span>
+                <p class="choice-card__desc">A common length for a first constitution: the board has time to act.</p>
               </div>
             </label>
           </div>
@@ -309,21 +323,21 @@
           </select>
         </div>
         <div class="q-block">
-          <p class="q-block__title">Voulez-vous des élections alternées&nbsp;?</p>
-          <p class="q-block__help">Une partie du conseil est élue à chaque assemblée, pour éviter un renouvellement total d’un coup.</p>
-          <div class="choice-list" role="radiogroup" aria-label="Élections alternées">
+          <p class="q-block__title">Do you want staggered elections?</p>
+          <p class="q-block__help">Part of the board is elected at each meeting, to avoid full turnover at once.</p>
+          <div class="choice-list" role="radiogroup" aria-label="Staggered elections">
             <label class="choice-card is-selected" for="stagger-yes">
               <input type="radio" name="stagger-choice" id="stagger-yes" value="yes" checked>
               <div class="choice-card__body">
-                <span class="choice-card__label">Oui — élections alternées</span>
-                <p class="choice-card__desc">Recommandé : continuité du savoir-faire et renouvellement démocratique progressif.</p>
+                <span class="choice-card__label">Yes — staggered elections</span>
+                <p class="choice-card__desc">Recommended: continuity of know-how and gradual democratic renewal.</p>
               </div>
             </label>
             <label class="choice-card" for="stagger-no">
               <input type="radio" name="stagger-choice" id="stagger-no" value="no">
               <div class="choice-card__body">
-                <span class="choice-card__label">Non — mandat simultané</span>
-                <p class="choice-card__desc">Tous les sièges peuvent arriver à terme ensemble. Plus simple, mais risque de rupture de continuité.</p>
+                <span class="choice-card__label">No — concurrent terms</span>
+                <p class="choice-card__desc">All seats may end together. Simpler, but risk of continuity break.</p>
               </div>
             </label>
           </div>
@@ -339,23 +353,23 @@
 
       <!-- 9. Politique -->
       <div id="s9" class="section section-card wizard-step">
-        <div class="section-head"><h3>Engagements volontaires</h3></div>
+        <div class="section-head"><h3>Voluntary commitments</h3></div>
         <div class="q-block">
-          <p class="q-block__title">Souhaitez-vous un module environnement dans le dossier&nbsp;?</p>
-          <p class="q-block__help">Ce n’est pas une règle de constitution. C’est une politique révisable par le conseil.</p>
-          <div class="choice-list" role="radiogroup" aria-label="Module environnement">
+          <p class="q-block__title">Do you want an environment module in the dossier?</p>
+          <p class="q-block__help">This is not a constitutional rule. It is a policy the board can revise.</p>
+          <div class="choice-list" role="radiogroup" aria-label="Environment module">
             <label class="choice-card" for="env-yes">
               <input type="radio" name="env-choice" id="env-yes" value="yes">
               <div class="choice-card__body">
-                <span class="choice-card__label">Oui — inclure le module</span>
-                <p class="choice-card__desc">Ajoute une politique de préférences d’achat / environnement, hors Core, non constitutionnelle.</p>
+                <span class="choice-card__label">Yes — include the module</span>
+                <p class="choice-card__desc">Adds a purchasing / environment preference policy, outside Core, non-constitutional.</p>
               </div>
             </label>
             <label class="choice-card is-selected" for="env-no">
               <input type="radio" name="env-choice" id="env-no" value="no" checked>
               <div class="choice-card__body">
-                <span class="choice-card__label">Non — plus tard</span>
-                <p class="choice-card__desc">Le dossier reste centré sur la constitution. Vous pourrez ajouter des politiques après l’assemblée.</p>
+                <span class="choice-card__label">No — later</span>
+                <p class="choice-card__desc">The dossier stays focused on constitution. You can add policies after the assembly.</p>
               </div>
             </label>
           </div>
@@ -367,43 +381,43 @@
 
       <!-- 10. Résilience (auto) -->
       <div id="s10" class="section section-card wizard-step">
-        <div class="section-head"><h3>Contrôle de résilience</h3></div>
+        <div class="section-head"><h3>Resilience check</h3></div>
         <div class="q-block">
-          <p class="q-block__title">Votre dossier résiste-t-il aux situations de crise&nbsp;?</p>
-          <p class="q-block__help">Analyse automatique (démission, quorum, urgence…). Aucune case à cocher — relancez seulement si vous changez des choix plus haut.</p>
-          <button type="button" class="btn btn--secondary" id="gov-run-resilience">Relancer l’analyse</button>
+          <p class="q-block__title">Does your dossier hold up in crisis situations?</p>
+          <p class="q-block__help">Automatic analysis (resignation, quorum, emergency…). No checkboxes — re-run only if you change earlier choices.</p>
+          <button type="button" class="btn btn--secondary" id="gov-run-resilience">Re-run analysis</button>
           <div id="gov-resilience-panel" class="mt-4" aria-live="polite"></div>
         </div>
       </div>
 
       <!-- 11. Synthèse -->
       <div id="s11" class="section section-card wizard-step">
-        <div class="section-head"><h3>Synthèse avant dossier</h3></div>
+        <div class="section-head"><h3>Summary before dossier</h3></div>
         <div class="q-block">
-          <p class="q-block__title">Vérifiez l’alignement de vos réponses</p>
-          <p class="q-block__help">Lieu, type, mission, membres, conseil, économie, continuité.</p>
+          <p class="q-block__title">Check that your answers align</p>
+          <p class="q-block__help">Place, type, mission, members, board, economy, continuity.</p>
           <div class="coherence-box" id="coherence-summary" aria-live="polite">
             <ul id="coherence-list"></ul>
           </div>
         </div>
       </div>
 
-      <!-- 12. Assemblée de constitution -->
+      <!-- 12. Founding assembly -->
       <div id="s12" class="section section-card wizard-step">
-        <div class="section-head"><h3>Dossier d’assemblée</h3></div>
+        <div class="section-head"><h3>Assembly dossier</h3></div>
         <div class="assembly-ready-box">
-          <h4>Prêt pour la première assemblée de constitution</h4>
-          <p>Un document unique, propre et cohérent, à présenter aux membres fondateurs puis à faire relire par un professionnel avant tout dépôt officiel. Ce n’est pas un avis juridique ni un formulaire de registre déjà rempli.</p>
+          <h4>Ready for the first founding assembly</h4>
+          <p>A single, clear and coherent document to present to founding members, then have reviewed by a professional before any official filing. This is not legal advice and not a completed registry form.</p>
         </div>
         <div id="gov-docs-preview" class="coherence-box" style="margin-bottom:1rem"></div>
         <div class="generator-sticky-actions" style="flex-wrap:wrap;gap:0.5rem">
-          <button type="button" id="gov-preview-master" class="btn btn--secondary">Aperçu</button>
-          <button type="button" id="gov-export-master-odt" class="btn btn--primary btn--lg">Télécharger le dossier (ODT)</button>
+          <button type="button" id="gov-preview-master" class="btn btn--secondary">Preview</button>
+          <button type="button" id="gov-export-master-odt" class="btn btn--primary btn--lg">Download the dossier (ODT)</button>
           <details id="gov-advanced-exports" style="width:100%;margin-top:0.5rem">
-            <summary class="text-sm" style="cursor:pointer">Autres formats</summary>
+            <summary class="text-sm" style="cursor:pointer">Other formats</summary>
             <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.5rem">
-              <button type="button" id="gov-export-master-html" class="btn btn--secondary">HTML imprimable</button>
-              <button type="button" id="gov-export-json" class="btn btn--ghost">Données techniques (JSON)</button>
+              <button type="button" id="gov-export-master-html" class="btn btn--secondary">Printable HTML</button>
+              <button type="button" id="gov-export-json" class="btn btn--ghost">Technical data (JSON)</button>
             </div>
           </details>
         </div>
@@ -414,13 +428,13 @@
     <div id="preview-modal" class="modal-backdrop hidden" hidden onclick="if(event.target===this)closePreview()">
       <div class="modal" onclick="event.stopPropagation()">
         <div class="modal__head">
-          <h3 class="h4">Aperçu du dossier</h3>
-          <button type="button" class="btn btn--ghost btn--icon" onclick="closePreview()" aria-label="Fermer">×</button>
+          <h3 class="h4">Dossier preview</h3>
+          <button type="button" class="btn btn--ghost btn--icon" onclick="closePreview()" aria-label="Close">×</button>
         </div>
         <div id="preview-content" class="modal__body doc-preview"></div>
         <div class="modal__foot">
-          <button type="button" class="btn btn--ghost" onclick="closePreview()">Fermer</button>
-          <button type="button" class="btn btn--primary" id="preview-download-btn">Télécharger ODT</button>
+          <button type="button" class="btn btn--ghost" onclick="closePreview()">Close</button>
+          <button type="button" class="btn btn--primary" id="preview-download-btn">Download ODT</button>
         </div>
       </div>
     </div>
@@ -428,9 +442,339 @@
 
   <div class="wizard-nav">
     <p id="wizard-feedback" class="wizard-feedback" role="alert" hidden></p>
-    <button type="button" class="btn btn--ghost" id="wizard-prev">Retour</button>
-    <button type="button" class="btn btn--primary" id="wizard-next">Continuer →</button>
+    <button type="button" class="btn btn--ghost" id="wizard-prev">Back</button>
+    <button type="button" class="btn btn--primary" id="wizard-next">Continue →</button>
   </div>
 </div>
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+  if (window.MutuaGen) {
+    MutuaGen.bootGenerator((new URLSearchParams(location.search)).get('jur') || 'ca-qc');
+  }
+  function refreshMission() {
+    var ta = document.getElementById('mission-preview');
+    if (!ta || !window.MutuaGen || !MutuaGen.collectData) return;
+    try {
+      var jur = (new URLSearchParams(location.search)).get('jur') || 'ca-qc';
+      var data = MutuaGen.collectData(jur);
+      if (data && data.mission) ta.value = data.mission;
+    } catch (e) {}
+  }
+  ['domaine', 'coop-type', 'secteur-scian'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) { el.addEventListener('change', refreshMission); el.addEventListener('input', refreshMission); }
+  });
+
+  // Sync explained radio choices → hidden model fields
+  function wireRadios(name, apply) {
+    document.querySelectorAll('input[name="' + name + '"]').forEach(function (r) {
+      r.addEventListener('change', function () {
+        if (!r.checked) return;
+        apply(r.value);
+        document.querySelectorAll('input[name="' + name + '"]').forEach(function (x) {
+          var card = x.closest('.choice-card');
+          if (card) card.classList.toggle('is-selected', x.checked);
+        });
+      });
+    });
+  }
+  wireRadios('nb-admin-choice', function (v) {
+    var s = document.getElementById('nb-admin');
+    if (s) s.value = v;
+  });
+  wireRadios('mandat-choice', function (v) {
+    var s = document.getElementById('mandat-annees');
+    if (s) s.value = v;
+  });
+  wireRadios('stagger-choice', function (v) {
+    var c = document.getElementById('gov-staggered');
+    if (c) c.checked = v === 'yes';
+  });
+  wireRadios('env-choice', function (v) {
+    var c = document.getElementById('gov-policy-env');
+    if (c) c.checked = v === 'yes';
+  });
+
+  var chair = document.getElementById('gov-chair-org-label');
+  if (chair) {
+    chair.addEventListener('input', function () {
+      if (window.MutuaGovernanceUI) MutuaGovernanceUI.renderRoleMapping(document.getElementById('gov-role-mapping'));
+    });
+    if (window.MutuaGovernanceUI) MutuaGovernanceUI.renderRoleMapping(document.getElementById('gov-role-mapping'));
+  }
+  function runResilienceNow() {
+    if (!window.MutuaGovernanceUI || !window.MutuaGovernance) return;
+    var model = MutuaGovernanceUI.collectGovernanceFromForm();
+    var report = MutuaGovernanceUI.renderResiliencePanel(document.getElementById('gov-resilience-panel'), model);
+    window.__mutuaGovReport = report;
+    window.__mutuaGovModel = model;
+    return report;
+  }
+  var runBtn = document.getElementById('gov-run-resilience');
+  if (runBtn) runBtn.addEventListener('click', runResilienceNow);
+  // Auto-run when the resilience step becomes active (less checkbox / button fatigue)
+  var resStep = document.getElementById('s10');
+  if (resStep && typeof MutationObserver !== 'undefined') {
+    var mo = new MutationObserver(function () {
+      if (!resStep.hidden && resStep.classList.contains('is-active-step')) runResilienceNow();
+    });
+    mo.observe(resStep, { attributes: true, attributeFilter: ['class', 'hidden', 'style'] });
+  }
+  /** Load JSZip for ODT (vendored path, then CDN). node_modules is not on GitHub Pages. */
+  function ensureJSZip() {
+    return new Promise(function (resolve, reject) {
+      if (window.JSZip) return resolve(window.JSZip);
+      var urls = [
+        'assets/vendor/jszip.min.js',
+        'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js',
+        'https://unpkg.com/jszip@3.10.1/dist/jszip.min.js',
+      ];
+      var i = 0;
+      function tryNext() {
+        if (i >= urls.length) {
+          var fr = (document.documentElement.lang || '').indexOf('fr') === 0;
+          reject(new Error(fr
+            ? 'Bibliothèque d’export ODT indisponible. Rechargez la page ou vérifiez votre connexion.'
+            : 'ODT export library unavailable. Reload the page or check your connection.'));
+          return;
+        }
+        var src = urls[i++];
+        var s = document.createElement('script');
+        s.src = src;
+        s.async = true;
+        s.onload = function () {
+          if (window.JSZip) resolve(window.JSZip);
+          else tryNext();
+        };
+        s.onerror = function () { tryNext(); };
+        document.head.appendChild(s);
+      }
+      tryNext();
+    });
+  }
+
+  function uiIsFr() {
+    var lang = (document.documentElement.lang || '').toLowerCase();
+    if (lang.indexOf('fr') === 0) return true;
+    if (window.CoopTranslate && typeof CoopTranslate.resolveDocumentLang === 'function') {
+      return String(CoopTranslate.resolveDocumentLang()).indexOf('fr') === 0;
+    }
+    return false;
+  }
+
+  async function exportMasterOdt(master) {
+    var Assembler = window.GovernanceDocumentAssembler || window.MutuaMasterDocument;
+    if (!master || !Assembler || typeof Assembler.downloadOdt !== 'function') {
+      throw new Error(uiIsFr() ? 'Moteur de document non chargé.' : 'Document engine not loaded.');
+    }
+    var JSZip = await ensureJSZip();
+    await Assembler.downloadOdt(master, JSZip);
+  }
+
+  var pdb = document.getElementById('preview-download-btn');
+  if (pdb) {
+    pdb.addEventListener('click', async function () {
+      var master = window.__mutuaMasterDoc || (typeof buildMasterNow === 'function' ? buildMasterNow() : null);
+      if (!master) return;
+      try {
+        await exportMasterOdt(master);
+        if (window.MutuaUI) MutuaUI.toast(uiIsFr() ? 'Dossier ODT téléchargé.' : 'ODT dossier downloaded.', 'success');
+      } catch (e) {
+        alert(e.message || String(e));
+      }
+      if (typeof closePreview === 'function') closePreview();
+    });
+  }
+  function buildMasterNow() {
+    if (!window.MutuaGovernance || !window.MutuaGovernanceUI || !(window.GovernanceDocumentAssembler || window.MutuaMasterDocument)) {
+      alert(uiIsFr() ? 'Moteur de document non chargé.' : 'Master document engine not loaded.');
+      return null;
+    }
+    var model = window.__mutuaGovModel || MutuaGovernanceUI.collectGovernanceFromForm();
+    var report = window.__mutuaGovReport || MutuaGovernance.runResilience(model);
+    window.__mutuaGovModel = model;
+    window.__mutuaGovReport = report;
+    var packMeta = {};
+    try {
+      var jur = (new URLSearchParams(location.search)).get('jur') || 'ca-qc';
+      var pack = (window.MutuaRuntimePacks && MutuaRuntimePacks[jur]) || {};
+      packMeta = {
+        leafId: pack.leafId || jur,
+        packVersion: pack.packVersion || pack.leafVersion || '',
+        leafVersion: pack.leafVersion || '',
+        contentHash: pack.contentHash || '',
+        grade: pack.grade || '',
+        specVersion: pack.specVersion || '1.0.0',
+        sourceCommit: pack.sourceCommit || '',
+        lastVerified: pack.lastVerified || '',
+        generatedAt: new Date().toISOString(),
+        pageFormat: pack.pageFormat || (pack.document_profile && pack.document_profile.default_page_size) || 'letter',
+        masterDocumentTitleTemplate: pack.masterDocumentTitleTemplate,
+        document_profile: pack.document_profile || pack.documentProfile || null,
+        uiLang: pack.uiLang || pack.lang || pack.langDefault || 'en',
+        lang: pack.lang || pack.uiLang || 'en',
+        langDefault: pack.langDefault || pack.uiLang || pack.lang || 'en',
+        language: pack.uiLang || pack.lang || pack.langDefault || 'en',
+      };
+    } catch (e) {}
+    var modules = MutuaGovernance.buildSeparatedDocuments(model, report, packMeta);
+    var lang = (function () {
+      if (window.CoopTranslate && typeof CoopTranslate.resolveDocumentLang === 'function') {
+        return CoopTranslate.resolveDocumentLang();
+      }
+      var packLang = (packMeta && (packMeta.uiLang || packMeta.lang || packMeta.langDefault)) || '';
+      if (!packLang) {
+        try {
+          var j = (new URLSearchParams(location.search)).get('jur') || '';
+          var p = (window.MutuaRuntimePacks && MutuaRuntimePacks[j]) || {};
+          packLang = p.uiLang || p.lang || p.langDefault || '';
+        } catch (e) {}
+      }
+      var base = String(packLang || document.documentElement.lang || 'en').toLowerCase().split('-')[0];
+      return base || 'en';
+    })();
+    // Assembler templates: fr native, otherwise English structure (territory labels stay from pack)
+    var renderLang = (lang === 'fr') ? 'fr' : 'en';
+    var Assembler = window.GovernanceDocumentAssembler || window.MutuaMasterDocument;
+    var master = Assembler.assemble(modules, {
+      lang: renderLang,
+      documentLanguage: lang,
+      packMeta: packMeta,
+      documentProfile: packMeta.document_profile || null,
+      model: model,
+      documentStatus: 'design_draft',
+      documentVersion: '0.1.0-draft',
+      pageFormat: packMeta.pageFormat || 'letter',
+    });
+    window.__mutuaMasterDoc = master;
+    var prev = document.getElementById('gov-docs-preview');
+    if (prev) {
+      var fr = (renderLang === 'fr' || uiIsFr());
+      var statusLabel = (master.documentStatusLabel
+        || (fr ? 'Brouillon de conception' : 'Design draft'));
+      // Founder-facing only — no leaf id, grade, or technical status codes
+      prev.innerHTML = '<p><strong>' + (master.title || '') + '</strong></p>' +
+        '<p class="text-sm text-muted">' +
+        (fr
+          ? 'Document unique pour l’assemblée · ' + statusLabel
+          : 'Single document for the assembly · ' + statusLabel) +
+        '</p>' +
+        '<p class="text-sm">' +
+        (fr
+          ? 'Prêt à présenter aux membres fondateurs, puis à faire relire par un professionnel avant tout dépôt.'
+          : 'Ready to present to founding members, then have a professional review before any filing.') +
+        '</p>';
+    }
+    return master;
+  }
+  var prevBtn = document.getElementById('gov-preview-master');
+  if (prevBtn) {
+    prevBtn.addEventListener('click', function () {
+      var master = buildMasterNow();
+      if (!master) return;
+      var html = (window.GovernanceDocumentAssembler || MutuaMasterDocument).treeToHtml(master);
+      var w = window.open('', '_blank');
+      if (w) { w.document.write(html); w.document.close(); }
+      else {
+        var modal = document.getElementById('preview-modal');
+        var body = document.getElementById('preview-content');
+        if (modal && body) {
+          body.innerHTML = html;
+          modal.classList.remove('hidden');
+          modal.hidden = false;
+        }
+      }
+    });
+  }
+  var odtBtn = document.getElementById('gov-export-master-odt');
+  if (odtBtn) {
+    odtBtn.addEventListener('click', async function () {
+      var master = buildMasterNow();
+      if (!master) return;
+      odtBtn.disabled = true;
+      try {
+        await exportMasterOdt(master);
+        if (window.MutuaUI) {
+          MutuaUI.toast(uiIsFr() ? 'Dossier ODT téléchargé.' : 'ODT dossier downloaded.', 'success');
+        }
+      } catch (err) {
+        var msg = err && err.message ? err.message : String(err);
+        if (/jszip/i.test(msg)) {
+          msg = uiIsFr()
+            ? 'Export ODT impossible : bibliothèque manquante. Rechargez la page.'
+            : 'ODT export failed: library missing. Reload the page.';
+        } else if (uiIsFr() && /^ODT export/i.test(msg)) {
+          msg = 'Export ODT : ' + msg.replace(/^ODT export:\s*/i, '');
+        }
+        alert(msg);
+      } finally {
+        odtBtn.disabled = false;
+      }
+    });
+  }
+  var htmlBtn = document.getElementById('gov-export-master-html');
+  if (htmlBtn) {
+    htmlBtn.addEventListener('click', function () {
+      var master = buildMasterNow();
+      if (!master) return;
+      (window.GovernanceDocumentAssembler || MutuaMasterDocument).downloadHtml(master);
+      if (window.MutuaUI) {
+        MutuaUI.toast(uiIsFr() ? 'HTML imprimable téléchargé.' : 'Printable HTML downloaded.', 'success');
+      }
+    });
+  }
+  var jsonBtn = document.getElementById('gov-export-json');
+  if (jsonBtn) {
+    jsonBtn.addEventListener('click', function () {
+      var master = buildMasterNow();
+      if (!master) return;
+      var payload = {
+        kind: 'governance-data',
+        note: 'Structured project source — not the entrepreneur dossier. Primary deliverable is the single master ODT/HTML.',
+        master: { title: master.title, meta: master.meta },
+        modules: master.modules,
+      };
+      var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'governance-data.json';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    });
+  }
+
+  var s11 = document.getElementById('s11');
+  if (s11) {
+    var obs = new MutationObserver(function () {
+      if (!s11.classList.contains('is-active-step')) return;
+      var list = document.getElementById('coherence-list');
+      if (!list) return;
+      function v(id) {
+        var e = document.getElementById(id);
+        if (!e) return '—';
+        if (e.type === 'checkbox') return e.checked ? 'yes' : 'no';
+        return (e.value || '—').toString();
+      }
+      var items = [
+        'Place: ' + v('siege-ville') + ', ' + v('region-admin'),
+        'Project: ' + v('coop-name') + ' — ' + v('domaine'),
+        'Type: ' + (document.getElementById('coop-type') && document.getElementById('coop-type').selectedOptions[0] ? document.getElementById('coop-type').selectedOptions[0].text : '—'),
+        'Board: ' + v('nb-admin') + ' · term ' + v('mandat-annees') + ' · staggered ' + v('gov-staggered'),
+        'Emergency + ratification: ' + v('gov-emergency') + ' / ' + v('gov-emergency-ratify'),
+        'Full discipline: ' + v('gov-discipline-full'),
+        'Dissolution (assets): ' + v('gov-dissolution-assets')
+      ];
+      list.innerHTML = items.map(function (x) { return '<li>' + x + '</li>'; }).join('');
+    });
+    obs.observe(s11, { attributes: true, attributeFilter: ['class', 'hidden', 'style'] });
+  }
+  var s12 = document.getElementById('s12');
+  if (s12) {
+    var finalObserver = new MutationObserver(function () {
+      if (s12.classList.contains('is-active-step') && !window.__mutuaMasterDoc) buildMasterNow();
+    });
+    finalObserver.observe(s12, { attributes: true, attributeFilter: ['class', 'hidden', 'style'] });
+  }
+});
+</script>
 </body>
 </html>

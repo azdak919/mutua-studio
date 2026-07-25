@@ -45,7 +45,11 @@
     "reserveMinPercent": null,
     "languageCharter": false
   },
-  "formOptions": {},
+  "formOptions": {
+    "ui": {
+      "language": "de"
+    }
+  },
   "types": [
     {
       "id": "produktiv",
@@ -133,8 +137,8 @@
     "has_form_options": false
   },
   "templates": {},
-  "lang": "en",
-  "langDefault": "en",
+  "lang": "de",
+  "langDefault": "de",
   "uiLang": "de",
   "province": "Deutschland",
   "countryCodes": "de",
@@ -169,5 +173,5 @@
     ]
   },
   "usableInStudio": false,
-  "contentHash": "sha256:6c386cff74c576386bbc58563d6e8bdb00cb9a8944bcea5bd87d0129f289138e"
+  "contentHash": "sha256:1a2deaef3342e38d4ca589ad786df979df2307a22a95d651749e1085428580cc"
 }

@@ -45,7 +45,11 @@
     "reserveMinPercent": null,
     "languageCharter": false
   },
-  "formOptions": {},
+  "formOptions": {
+    "ui": {
+      "language": "id"
+    }
+  },
   "types": [
     {
       "id": "worker",
@@ -132,8 +136,8 @@
     "has_form_options": false
   },
   "templates": {},
-  "lang": "en",
-  "langDefault": "en",
+  "lang": "id",
+  "langDefault": "id",
   "uiLang": "id",
   "province": "Indonesia",
   "countryCodes": "id",
@@ -168,5 +172,5 @@
     ]
   },
   "usableInStudio": false,
-  "contentHash": "sha256:226e84e09462effb2365d4e04f5b07c6e3aa51a9a5d08b0cbbb59ccb8a3c75e8"
+  "contentHash": "sha256:17d5aa09c13c83f66ce271cb1bb323028193fb02c917130fe0d1419fefb067b1"
 }

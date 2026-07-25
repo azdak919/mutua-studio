@@ -45,7 +45,11 @@
     "reserveMinPercent": null,
     "languageCharter": false
   },
-  "formOptions": {},
+  "formOptions": {
+    "ui": {
+      "language": "ja"
+    }
+  },
   "types": [
     {
       "id": "worker",
@@ -132,8 +136,8 @@
     "has_form_options": false
   },
   "templates": {},
-  "lang": "en",
-  "langDefault": "en",
+  "lang": "ja",
+  "langDefault": "ja",
   "uiLang": "ja",
   "province": "日本",
   "countryCodes": "jp",
@@ -168,5 +172,5 @@
     ]
   },
   "usableInStudio": false,
-  "contentHash": "sha256:2faa717f7f326e698ef805adb87735ed87cf506fe29c6e20f8996b494e076e20"
+  "contentHash": "sha256:f3df67565d2a6434b74021950e03257cbec0ec46a5d4ecc89dca92c723128fc1"
 }

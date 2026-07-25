@@ -45,7 +45,11 @@
     "reserveMinPercent": null,
     "languageCharter": false
   },
-  "formOptions": {},
+  "formOptions": {
+    "ui": {
+      "language": "zh"
+    }
+  },
   "types": [
     {
       "id": "worker",
@@ -132,8 +136,8 @@
     "has_form_options": false
   },
   "templates": {},
-  "lang": "en",
-  "langDefault": "en",
+  "lang": "zh",
+  "langDefault": "zh",
   "uiLang": "zh",
   "province": "中国",
   "countryCodes": "cn",
@@ -168,5 +172,5 @@
     ]
   },
   "usableInStudio": false,
-  "contentHash": "sha256:b5fc69f517006223171d624d3a5b678c65a7963c7eeaec41646da69edbaaf10a"
+  "contentHash": "sha256:8355eb7ac7d04ac199d687c2c10f752c801582baaf42eb0762c6c3e7b37ab072"
 }

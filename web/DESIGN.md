@@ -30,9 +30,11 @@ Le shell UI reste `assets/mutua-generator.js` (collecte + géo + wizard).
 3. **Une chose à la fois** — hub → 4 étapes → téléchargement.
 4. **Pas de double page** — jamais de générateur dans un iframe.
 5. **Un accent, papier chaud** — voir `assets/mutua-ui.css`.
-6. **Traduction d’interface** — `assets/translate.js` est **propre à Mutua** (langues mondiales).  
-   Les **langues autochtones** sont un groupe dédié (plusieurs pays : Inuktitut, te reo Māori, quechua, guaraní, etc.).  
-   Qualité MT variable ; jamais un substitut à la langue légale de dépôt.
+6. **Langues (module de traduction, refonte)** — `assets/translate.js` :
+   - **Langue du territoire** (défaut sur un parcours juridictionnel) — UI et document dans la langue officielle du pack (`uiLang`).
+   - **Original (English)** — base plateforme en anglais, sans traduction automatique.
+   - **Langue choisie** — vue de tout l’écosystème via traduction machine (MT).
+   Les **langues autochtones** sont un groupe dédié. Qualité MT variable ; jamais un substitut à la langue légale de dépôt.
 
 ## Fichiers
 

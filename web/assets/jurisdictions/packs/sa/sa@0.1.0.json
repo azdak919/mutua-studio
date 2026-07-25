@@ -45,7 +45,11 @@
     "reserveMinPercent": null,
     "languageCharter": false
   },
-  "formOptions": {},
+  "formOptions": {
+    "ui": {
+      "language": "ar"
+    }
+  },
   "types": [
     {
       "id": "worker",
@@ -132,8 +136,8 @@
     "has_form_options": false
   },
   "templates": {},
-  "lang": "en",
-  "langDefault": "en",
+  "lang": "ar",
+  "langDefault": "ar",
   "uiLang": "ar",
   "province": "السعودية",
   "countryCodes": "sa",
@@ -168,5 +172,5 @@
     ]
   },
   "usableInStudio": false,
-  "contentHash": "sha256:42a59e8c9d31112f441c36e55633d4af4caf578997f4219410604e4c88e45366"
+  "contentHash": "sha256:7bd2e8d494121c57c854647d2c82cf03a086d4b76b5584d09c9eb30a91915e77"
 }

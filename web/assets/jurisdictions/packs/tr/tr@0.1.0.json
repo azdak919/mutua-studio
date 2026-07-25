@@ -45,7 +45,11 @@
     "reserveMinPercent": null,
     "languageCharter": false
   },
-  "formOptions": {},
+  "formOptions": {
+    "ui": {
+      "language": "tr"
+    }
+  },
   "types": [
     {
       "id": "worker",
@@ -132,8 +136,8 @@
     "has_form_options": false
   },
   "templates": {},
-  "lang": "en",
-  "langDefault": "en",
+  "lang": "tr",
+  "langDefault": "tr",
   "uiLang": "tr",
   "province": "Türkiye",
   "countryCodes": "tr",
@@ -168,5 +172,5 @@
     ]
   },
   "usableInStudio": false,
-  "contentHash": "sha256:15bae24cf0d5e142932416774076dac3648590d702cf53cda27d211fac529a83"
+  "contentHash": "sha256:d0befc4ae295367e96462a8ff12f9344da0a52434127feccce52b9f5555f2948"
 }

@@ -1,3435 +1,3056 @@
 {
   "schema_version": "1",
-  "generated_at": "2026-07-25T10:17:31Z",
+  "generated_at": "2026-07-23T11:35:46Z",
   "jurisdictions": [
     {
       "id": "ar",
-      "key": "ar",
-      "name": "Argentina (national)",
-      "name_en": "Argentina (national)",
+      "path": "AR",
+      "name": "Argentina",
+      "names": {
+        "en": "Argentina",
+        "fr": "Argentina"
+      },
       "country": "AR",
-      "law": "Ley de Cooperativas (Ley 20.337 y modificatorias)",
+      "law_name": "Ley de Cooperativas (Ley 20.337 y modificatorias)",
+      "source_url": "https://www.argentina.gob.ar/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-15",
-      "generatorUrl": "web/generate.html?jur=ar",
-      "path": "AR",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/ar/ar@1.0.0.json"
       }
     },
     {
       "id": "au",
-      "key": "au",
+      "path": "AU",
       "name": "Union africaine (coordination)",
-      "name_en": "Union africaine (coordination)",
+      "names": {
+        "en": "Union africaine (coordination)",
+        "fr": "Union africaine (coordination)"
+      },
       "country": "AU",
-      "law": "No single AU co-op statute — member states keep national laws (e.g. ZA already listed)",
+      "law_name": "No single AU co-op statute — member states keep national laws (e.g. ZA already listed)",
+      "source_url": "https://au.int/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-15",
-      "generatorUrl": "web/generate.html?jur=au",
-      "path": "AU",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/au/au@1.0.0.json"
       }
     },
     {
       "id": "au-act",
-      "key": "au-act",
+      "path": "AU/ACT",
       "name": "Australian Capital Territory",
-      "name_en": "Australian Capital Territory",
+      "names": {
+        "en": "Australian Capital Territory",
+        "fr": "Australian Capital Territory"
+      },
       "country": "AU",
-      "law": "Co-operatives National Law (ACT) Act 2017",
+      "law_name": "Co-operatives National Law (ACT) Act 2017",
+      "source_url": "https://www.legislation.act.gov.au/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-15",
-      "generatorUrl": "web/generate.html?jur=au-act",
-      "path": "AU/ACT",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/au-act/au-act@1.0.0.json"
       }
     },
     {
       "id": "au-nsw",
-      "key": "au-nsw",
+      "path": "AU/NSW",
       "name": "New South Wales",
-      "name_en": "New South Wales",
+      "names": {
+        "en": "New South Wales",
+        "fr": "New South Wales"
+      },
       "country": "AU",
-      "law": "Co-operatives National Law (NSW) / Co-operatives Act (as applied)",
+      "law_name": "Co-operatives National Law (NSW) / Co-operatives Act (as applied)",
+      "source_url": "https://legislation.nsw.gov.au/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-13",
-      "generatorUrl": "web/generate.html?jur=au-nsw",
-      "path": "AU/NSW",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/au-nsw/au-nsw@1.0.0.json"
       }
     },
     {
       "id": "au-nt",
-      "key": "au-nt",
+      "path": "AU/NT",
       "name": "Northern Territory",
-      "name_en": "Northern Territory",
+      "names": {
+        "en": "Northern Territory",
+        "fr": "Northern Territory"
+      },
       "country": "AU",
-      "law": "Co-operatives (National Uniform Legislation) Act 2015 (NT)",
+      "law_name": "Co-operatives (National Uniform Legislation) Act 2015 (NT)",
+      "source_url": "https://legislation.nt.gov.au/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-15",
-      "generatorUrl": "web/generate.html?jur=au-nt",
-      "path": "AU/NT",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/au-nt/au-nt@1.0.0.json"
       }
     },
     {
       "id": "au-qld",
-      "key": "au-qld",
+      "path": "AU/QLD",
       "name": "Queensland",
-      "name_en": "Queensland",
+      "names": {
+        "en": "Queensland",
+        "fr": "Queensland"
+      },
       "country": "AU",
-      "law": "Co-operatives National Law Act 2020 (Qld) / CNL application",
+      "law_name": "Co-operatives National Law Act 2020 (Qld) / CNL application",
+      "source_url": "https://www.legislation.qld.gov.au/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-15",
-      "generatorUrl": "web/generate.html?jur=au-qld",
-      "path": "AU/QLD",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/au-qld/au-qld@1.0.0.json"
       }
     },
     {
       "id": "au-sa",
-      "key": "au-sa",
+      "path": "AU/SA",
       "name": "South Australia",
-      "name_en": "South Australia",
+      "names": {
+        "en": "South Australia",
+        "fr": "South Australia"
+      },
       "country": "AU",
-      "law": "Co-operatives National Law (South Australia) Act 2013",
+      "law_name": "Co-operatives National Law (South Australia) Act 2013",
+      "source_url": "https://www.legislation.sa.gov.au/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-15",
-      "generatorUrl": "web/generate.html?jur=au-sa",
-      "path": "AU/SA",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/au-sa/au-sa@1.0.0.json"
       }
     },
     {
       "id": "au-tas",
-      "key": "au-tas",
+      "path": "AU/TAS",
       "name": "Tasmania",
-      "name_en": "Tasmania",
+      "names": {
+        "en": "Tasmania",
+        "fr": "Tasmania"
+      },
       "country": "AU",
-      "law": "Co-operatives National Law (Tasmania) Act 2015",
+      "law_name": "Co-operatives National Law (Tasmania) Act 2015",
+      "source_url": "https://www.legislation.tas.gov.au/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-15",
-      "generatorUrl": "web/generate.html?jur=au-tas",
-      "path": "AU/TAS",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/au-tas/au-tas@1.0.0.json"
       }
     },
     {
       "id": "au-vic",
-      "key": "au-vic",
+      "path": "AU/VIC",
       "name": "Victoria",
-      "name_en": "Victoria",
+      "names": {
+        "en": "Victoria",
+        "fr": "Victoria"
+      },
       "country": "AU",
-      "law": "Co-operatives National Law Application Act 2013 (Vic)",
+      "law_name": "Co-operatives National Law Application Act 2013 (Vic)",
+      "source_url": "https://www.legislation.vic.gov.au/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-15",
-      "generatorUrl": "web/generate.html?jur=au-vic",
-      "path": "AU/VIC",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/au-vic/au-vic@1.0.0.json"
       }
     },
     {
       "id": "au-wa",
-      "key": "au-wa",
+      "path": "AU/WA",
       "name": "Western Australia",
-      "name_en": "Western Australia",
+      "names": {
+        "en": "Western Australia",
+        "fr": "Western Australia"
+      },
       "country": "AU",
-      "law": "Co-operatives Act 2009 (WA) / CNL transition — verify",
+      "law_name": "Co-operatives Act 2009 (WA) / CNL transition — verify",
+      "source_url": "https://www.legislation.wa.gov.au/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-15",
-      "generatorUrl": "web/generate.html?jur=au-wa",
-      "path": "AU/WA",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/au-wa/au-wa@1.0.0.json"
       }
     },
     {
       "id": "br",
-      "key": "br",
-      "name": "Brazil (national)",
-      "name_en": "Brazil (national)",
+      "path": "BR",
+      "name": "Brasil",
+      "names": {
+        "en": "Brasil",
+        "fr": "Brasil"
+      },
       "country": "BR",
-      "law": "Lei nº 5.764/1971 (Política Nacional de Cooperativismo) e alterações",
+      "law_name": "Lei nº 5.764/1971 (Política Nacional de Cooperativismo) e alterações",
+      "source_url": "https://www.planalto.gov.br/ccivil_03/leis/l5764.htm",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-15",
-      "generatorUrl": "web/generate.html?jur=br",
-      "path": "BR",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/br/br@1.0.0.json"
       }
     },
     {
       "id": "ca-ab",
-      "key": "ca-ab",
+      "path": "CA/AB",
       "name": "Alberta",
-      "name_en": "Alberta",
+      "names": {
+        "en": "Alberta",
+        "fr": "Alberta"
+      },
       "country": "CA",
-      "law": "Cooperatives Act (Alberta)",
+      "law_name": "Cooperatives Act (Alberta)",
+      "source_url": "https://www.alberta.ca/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-15",
-      "generatorUrl": "web/generate.html?jur=ca-ab",
-      "path": "CA/AB",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/ca-ab/ca-ab@1.0.0.json"
       }
     },
     {
       "id": "ca-bc",
-      "key": "ca-bc",
+      "path": "CA/BC",
       "name": "British Columbia",
-      "name_en": "British Columbia",
+      "names": {
+        "en": "British Columbia",
+        "fr": "British Columbia"
+      },
       "country": "CA",
-      "law": "Cooperative Association Act",
+      "law_name": "Cooperative Association Act",
+      "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/99028_01",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-15",
-      "generatorUrl": "web/generate.html?jur=ca-bc",
-      "path": "CA/BC",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/ca-bc/ca-bc@1.0.0.json"
       }
     },
     {
       "id": "ca-fed",
-      "key": "ca-fed",
+      "path": "CA/FED",
       "name": "Canada (fédéral)",
-      "name_en": "Canada (fédéral)",
+      "names": {
+        "en": "Canada (fédéral)",
+        "fr": "Canada (fédéral)"
+      },
       "country": "CA",
-      "law": "Canada Cooperatives Act (S.C. 1998, c. 1)",
+      "law_name": "Canada Cooperatives Act (S.C. 1998, c. 1)",
+      "source_url": "https://laws-lois.justice.gc.ca/eng/acts/C-1.7/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-15",
-      "generatorUrl": "web/generate.html?jur=ca-fed",
-      "path": "CA/FED",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/ca-fed/ca-fed@1.0.0.json"
       }
     },
     {
       "id": "ca-mb",
-      "key": "ca-mb",
+      "path": "CA/MB",
       "name": "Manitoba",
-      "name_en": "Manitoba",
+      "names": {
+        "en": "Manitoba",
+        "fr": "Manitoba"
+      },
       "country": "CA",
-      "law": "The Cooperatives Act",
+      "law_name": "The Cooperatives Act",
+      "source_url": "https://web2.gov.mb.ca/laws/statutes/ccsm/c223.php",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-15",
-      "generatorUrl": "web/generate.html?jur=ca-mb",
-      "path": "CA/MB",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/ca-mb/ca-mb@1.0.0.json"
       }
     },
     {
       "id": "ca-on",
-      "key": "ca-on",
+      "path": "CA/ON",
       "name": "Ontario",
-      "name_en": "Ontario",
+      "names": {
+        "en": "Ontario",
+        "fr": "Ontario"
+      },
       "country": "CA",
-      "law": "Co-operative Corporations Act",
+      "law_name": "Co-operative Corporations Act",
+      "source_url": "https://www.ontario.ca/laws/statute/90c35",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-15",
-      "generatorUrl": "web/generate.html?jur=ca-on",
-      "path": "CA/ON",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/ca-on/ca-on@1.0.0.json"
       }
     },
     {
       "id": "ca-qc",
-      "key": "ca-qc",
+      "path": "CA/QC",
       "name": "Québec",
-      "name_en": "Québec",
+      "names": {
+        "en": "Québec",
+        "fr": "Québec"
+      },
       "country": "CA",
-      "law": "Loi sur les coopératives",
+      "law_name": "Loi sur les coopératives",
+      "source_url": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-67.2",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-15",
-      "generatorUrl": "web/generate.html?jur=ca-qc",
-      "path": "CA/QC",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "fr",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/ca-qc/ca-qc@1.0.0.json"
       }
     },
     {
       "id": "ca-sk",
-      "key": "ca-sk",
+      "path": "CA/SK",
       "name": "Saskatchewan",
-      "name_en": "Saskatchewan",
+      "names": {
+        "en": "Saskatchewan",
+        "fr": "Saskatchewan"
+      },
       "country": "CA",
-      "law": "The Co-operatives Act, 1996 (Saskatchewan)",
+      "law_name": "The Co-operatives Act, 1996 (Saskatchewan)",
+      "source_url": "https://www.saskatchewan.ca/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-15",
-      "generatorUrl": "web/generate.html?jur=ca-sk",
-      "path": "CA/SK",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/ca-sk/ca-sk@1.0.0.json"
       }
     },
     {
       "id": "ch",
-      "key": "ch",
+      "path": "CH",
       "name": "Switzerland",
-      "name_en": "Switzerland",
+      "names": {
+        "en": "Switzerland",
+        "fr": "Suisse"
+      },
       "country": "CH",
-      "law": "Code des obligations — société coopérative, art. 828 ss",
+      "law_name": "Code des obligations — société coopérative, art. 828 ss",
+      "source_url": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/fr#art_828",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=ch",
-      "path": "CH",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "fr",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/ch/ch@1.0.0.json"
       }
     },
     {
       "id": "cn",
-      "key": "cn",
-      "name": "China (national)",
-      "name_en": "China (national)",
+      "path": "CN",
+      "name": "中国",
+      "names": {
+        "en": "中国",
+        "fr": "中国"
+      },
       "country": "CN",
-      "law": "Law of the People's Republic of China on Farmers' Professional Cooperatives (and related co-op forms)",
+      "law_name": "Law of the People's Republic of China on Farmers' Professional Cooperatives (and related co-op forms)",
+      "source_url": "https://www.npc.gov.cn/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-13",
-      "generatorUrl": "web/generate.html?jur=cn",
-      "path": "CN",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/cn/cn@1.0.0.json"
       }
     },
     {
       "id": "de",
-      "key": "de",
-      "name": "Germany (national)",
-      "name_en": "Germany (national)",
+      "path": "DE",
+      "name": "Deutschland",
+      "names": {
+        "en": "Deutschland",
+        "fr": "Deutschland"
+      },
       "country": "DE",
-      "law": "Genossenschaftsgesetz (GenG)",
+      "law_name": "Genossenschaftsgesetz (GenG)",
+      "source_url": "https://www.gesetze-im-internet.de/geng/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-15",
-      "generatorUrl": "web/generate.html?jur=de",
-      "path": "DE",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/de/de@1.0.0.json"
       }
     },
     {
       "id": "es",
-      "key": "es",
-      "name": "Spain (national scope)",
-      "name_en": "Spain (national scope)",
+      "path": "ES",
+      "name": "España (ámbito estatal)",
+      "names": {
+        "en": "España (ámbito estatal)",
+        "fr": "España (ámbito estatal)"
+      },
       "country": "ES",
-      "law": "Ley 27/1999, de 16 de julio, de Cooperativas",
+      "law_name": "Ley 27/1999, de 16 de julio, de Cooperativas",
+      "source_url": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-15681",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=es",
-      "path": "ES",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/es/es@1.0.0.json"
       }
     },
     {
       "id": "eu-sce",
-      "key": "eu-sce",
+      "path": "EU/SCE",
       "name": "SCE — Société coopérative européenne",
-      "name_en": "SCE — Société coopérative européenne",
+      "names": {
+        "en": "SCE — Société coopérative européenne",
+        "fr": "SCE — Société coopérative européenne"
+      },
       "country": "EU",
-      "law": "Council Regulation (EC) No 1435/2003 on the Statute for a European Cooperative Society (SCE)",
+      "law_name": "Council Regulation (EC) No 1435/2003 on the Statute for a European Cooperative Society (SCE)",
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003R1435",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-15",
-      "generatorUrl": "web/generate.html?jur=eu-sce",
-      "path": "EU/SCE",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/eu-sce/eu-sce@1.0.0.json"
       }
     },
     {
       "id": "fi",
-      "key": "fi",
-      "name": "Finland",
-      "name_en": "Finland",
+      "path": "FI",
+      "name": "Suomi",
+      "names": {
+        "en": "Suomi",
+        "fr": "Suomi"
+      },
       "country": "FI",
-      "law": "Osuuskuntalaki 421/2013",
+      "law_name": "Osuuskuntalaki 421/2013",
+      "source_url": "https://finlex.fi/fi/lainsaadanto/2013/421",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=fi",
-      "path": "FI",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/fi/fi@1.0.0.json"
       }
     },
     {
       "id": "fr",
-      "key": "fr",
-      "name": "France",
-      "name_en": "France (national)",
+      "path": "FR",
+      "name": "France (national)",
+      "names": {
+        "en": "France (national)",
+        "fr": "France"
+      },
       "country": "FR",
-      "law": "Loi n° 47-1775 du 10 septembre 1947 portant statut de la coopération (et Code de commerce)",
+      "law_name": "Loi n° 47-1775 du 10 septembre 1947 portant statut de la coopération (et Code de commerce)",
+      "source_url": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000684004",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-13",
-      "generatorUrl": "web/generate.html?jur=fr",
-      "path": "FR",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "fr",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/fr/fr@1.0.0.json"
       }
     },
     {
       "id": "gb-ews",
-      "key": "gb-ews",
+      "path": "GB/EWS",
       "name": "England and Wales",
-      "name_en": "England and Wales",
+      "names": {
+        "en": "England and Wales",
+        "fr": "England and Wales"
+      },
       "country": "GB",
-      "law": "Co-operative and Community Benefit Societies Act 2014",
+      "law_name": "Co-operative and Community Benefit Societies Act 2014",
+      "source_url": "https://www.legislation.gov.uk/ukpga/2014/14",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-15",
-      "generatorUrl": "web/generate.html?jur=gb-ews",
-      "path": "GB/EWS",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/gb-ews/gb-ews@1.0.0.json"
       }
     },
     {
       "id": "gb-sct",
-      "key": "gb-sct",
+      "path": "GB/SCT",
       "name": "Alba / Scotland",
-      "name_en": "Alba / Scotland",
+      "names": {
+        "en": "Alba / Scotland",
+        "fr": "Alba / Scotland"
+      },
       "country": "GB",
-      "law": "UK societies framework as applied in Scotland — verify",
+      "law_name": "UK societies framework as applied in Scotland — verify",
+      "source_url": "https://www.legislation.gov.uk/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-15",
-      "generatorUrl": "web/generate.html?jur=gb-sct",
-      "path": "GB/SCT",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/gb-sct/gb-sct@1.0.0.json"
       }
     },
     {
       "id": "id",
-      "key": "id",
-      "name": "Indonesia (national)",
-      "name_en": "Indonesia (national)",
+      "path": "ID",
+      "name": "Indonesia",
+      "names": {
+        "en": "Indonesia",
+        "fr": "Indonesia"
+      },
       "country": "ID",
-      "law": "Undang-Undang Perkoperasian (Cooperative Law — verify current number)",
+      "law_name": "Undang-Undang Perkoperasian (Cooperative Law — verify current number)",
+      "source_url": "https://www.peraturan.go.id/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-13",
-      "generatorUrl": "web/generate.html?jur=id",
-      "path": "ID",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/id/id@1.0.0.json"
       }
     },
     {
       "id": "in-mh",
-      "key": "in-mh",
+      "path": "IN/MH",
       "name": "महाराष्ट्र / Maharashtra",
-      "name_en": "महाराष्ट्र / Maharashtra",
+      "names": {
+        "en": "महाराष्ट्र / Maharashtra",
+        "fr": "महाराष्ट्र / Maharashtra"
+      },
       "country": "IN",
-      "law": "Maharashtra Co-operative Societies Act, 1960",
+      "law_name": "Maharashtra Co-operative Societies Act, 1960",
+      "source_url": "https://www.maharashtra.gov.in/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-23",
-      "generatorUrl": "web/generate.html?jur=in-mh",
-      "path": "IN/MH",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/in-mh/in-mh@1.0.0.json"
       }
     },
     {
       "id": "in-multi",
-      "key": "in-multi",
+      "path": "IN/MULTI",
       "name": "भारत — multi-State",
-      "name_en": "भारत — multi-State",
+      "names": {
+        "en": "भारत — multi-State",
+        "fr": "भारत — multi-State"
+      },
       "country": "IN",
-      "law": "Multi-State Cooperative Societies Act, 2002",
+      "law_name": "Multi-State Cooperative Societies Act, 2002",
+      "source_url": "https://www.india.gov.in/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-13",
-      "generatorUrl": "web/generate.html?jur=in-multi",
-      "path": "IN/MULTI",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/in-multi/in-multi@1.0.0.json"
       }
     },
     {
       "id": "it",
-      "key": "it",
-      "name": "Italy (national)",
-      "name_en": "Italy (national)",
+      "path": "IT",
+      "name": "Italia",
+      "names": {
+        "en": "Italia",
+        "fr": "Italia"
+      },
       "country": "IT",
-      "law": "Codice civile (titolo VI società cooperative) e leggi speciali",
+      "law_name": "Codice civile (titolo VI società cooperative) e leggi speciali",
+      "source_url": "https://www.normattiva.it/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-23",
-      "generatorUrl": "web/generate.html?jur=it",
-      "path": "IT",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/it/it@1.0.0.json"
       }
     },
     {
       "id": "jp",
-      "key": "jp",
-      "name": "Japan (national / multi-act)",
-      "name_en": "Japan (national / multi-act)",
+      "path": "JP",
+      "name": "日本",
+      "names": {
+        "en": "日本",
+        "fr": "日本"
+      },
       "country": "JP",
-      "law": "Sectoral co-op acts (e.g. Agricultural Co-operatives Act, Consumer Co-operative Act) — map by type",
+      "law_name": "Sectoral co-op acts (e.g. Agricultural Co-operatives Act, Consumer Co-operative Act) — map by type",
+      "source_url": "https://www.japaneselawtranslation.go.jp/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-13",
-      "generatorUrl": "web/generate.html?jur=jp",
-      "path": "JP",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/jp/jp@1.0.0.json"
       }
     },
     {
       "id": "ke",
-      "key": "ke",
+      "path": "KE",
       "name": "Kenya",
-      "name_en": "Kenya",
+      "names": {
+        "en": "Kenya",
+        "fr": "Kenya"
+      },
       "country": "KE",
-      "law": "Co-operative Societies Act",
+      "law_name": "Co-operative Societies Act",
+      "source_url": "https://new.kenyalaw.org/akn/ke/act/1997/12/eng@2023-12-11",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=ke",
-      "path": "KE",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/ke/ke@1.0.0.json"
       }
     },
     {
       "id": "kr",
-      "key": "kr",
-      "name": "Korea (national)",
-      "name_en": "Korea (national)",
+      "path": "KR",
+      "name": "대한민국",
+      "names": {
+        "en": "대한민국",
+        "fr": "대한민국"
+      },
       "country": "KR",
-      "law": "Framework Act on Cooperatives / related sectoral acts",
+      "law_name": "Framework Act on Cooperatives / related sectoral acts",
+      "source_url": "https://www.law.go.kr/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-13",
-      "generatorUrl": "web/generate.html?jur=kr",
-      "path": "KR",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/kr/kr@1.0.0.json"
       }
     },
     {
       "id": "mx",
-      "key": "mx",
-      "name": "Mexico (national)",
-      "name_en": "Mexico (national)",
+      "path": "MX",
+      "name": "México",
+      "names": {
+        "en": "México",
+        "fr": "México"
+      },
       "country": "MX",
-      "law": "Ley General de Sociedades Cooperativas",
+      "law_name": "Ley General de Sociedades Cooperativas",
+      "source_url": "https://www.diputados.gob.mx/LeyesBiblio/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-13",
-      "generatorUrl": "web/generate.html?jur=mx",
-      "path": "MX",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/mx/mx@1.0.0.json"
       }
     },
     {
       "id": "nz",
-      "key": "nz",
+      "path": "NZ",
       "name": "New Zealand",
-      "name_en": "New Zealand",
+      "names": {
+        "en": "New Zealand",
+        "fr": "New Zealand"
+      },
       "country": "NZ",
-      "law": "Co-operative Companies Act 1996",
+      "law_name": "Co-operative Companies Act 1996",
+      "source_url": "https://www.legislation.govt.nz/act/public/1996/0024/latest/whole.html",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=nz",
-      "path": "NZ",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/nz/nz@1.0.0.json"
       }
     },
     {
       "id": "ph",
-      "key": "ph",
+      "path": "PH",
       "name": "Philippines",
-      "name_en": "Philippines",
+      "names": {
+        "en": "Philippines",
+        "fr": "Philippines"
+      },
       "country": "PH",
-      "law": "Philippine Cooperative Code of 2008",
+      "law_name": "Philippine Cooperative Code of 2008",
+      "source_url": "https://lawphil.net/statutes/repacts/ra2009/ra_9520_2009.html",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=ph",
-      "path": "PH",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/ph/ph@1.0.0.json"
       }
     },
     {
       "id": "pt",
-      "key": "pt",
+      "path": "PT",
       "name": "Portugal",
-      "name_en": "Portugal",
+      "names": {
+        "en": "Portugal",
+        "fr": "Portugal"
+      },
       "country": "PT",
-      "law": "Código Cooperativo — Lei n.º 119/2015, de 31 de agosto",
+      "law_name": "Código Cooperativo — Lei n.º 119/2015, de 31 de agosto",
+      "source_url": "https://diariodarepublica.pt/dr/detalhe/lei/119-2015-70139955",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=pt",
-      "path": "PT",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/pt/pt@1.0.0.json"
       }
     },
     {
       "id": "ru",
-      "key": "ru",
-      "name": "Russia (national)",
-      "name_en": "Russia (national)",
+      "path": "RU",
+      "name": "Россия",
+      "names": {
+        "en": "Россия",
+        "fr": "Россия"
+      },
       "country": "RU",
-      "law": "Federal laws on production / consumer cooperatives (verify current titles)",
+      "law_name": "Federal laws on production / consumer cooperatives (verify current titles)",
+      "source_url": "http://pravo.gov.ru/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-23",
-      "generatorUrl": "web/generate.html?jur=ru",
-      "path": "RU",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/ru/ru@1.0.0.json"
       }
     },
     {
       "id": "sa",
-      "key": "sa",
-      "name": "Saudi Arabia (national)",
-      "name_en": "Saudi Arabia (national)",
+      "path": "SA",
+      "name": "السعودية",
+      "names": {
+        "en": "السعودية",
+        "fr": "السعودية"
+      },
       "country": "SA",
-      "law": "Cooperative Societies Law / related regulations (verify official title)",
+      "law_name": "Cooperative Societies Law / related regulations (verify official title)",
+      "source_url": "https://www.my.gov.sa/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-13",
-      "generatorUrl": "web/generate.html?jur=sa",
-      "path": "SA",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/sa/sa@1.0.0.json"
       }
     },
     {
       "id": "sg",
-      "key": "sg",
+      "path": "SG",
       "name": "Singapore",
-      "name_en": "Singapore",
+      "names": {
+        "en": "Singapore",
+        "fr": "Singapore"
+      },
       "country": "SG",
-      "law": "Co-operative Societies Act 1979",
+      "law_name": "Co-operative Societies Act 1979",
+      "source_url": "https://sso.agc.gov.sg/Act/CSA1979",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=sg",
-      "path": "SG",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/sg/sg@1.0.0.json"
       }
     },
     {
       "id": "tr",
-      "key": "tr",
-      "name": "Türkiye (national)",
-      "name_en": "Türkiye (national)",
+      "path": "TR",
+      "name": "Türkiye",
+      "names": {
+        "en": "Türkiye",
+        "fr": "Türkiye"
+      },
       "country": "TR",
-      "law": "Kooperatifler Kanunu (Cooperatives Law — verify number)",
+      "law_name": "Kooperatifler Kanunu (Cooperatives Law — verify number)",
+      "source_url": "https://www.mevzuat.gov.tr/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-13",
-      "generatorUrl": "web/generate.html?jur=tr",
-      "path": "TR",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/tr/tr@1.0.0.json"
       }
     },
     {
       "id": "us-ak",
-      "key": "us-ak",
+      "path": "US/AK",
       "name": "Alaska",
-      "name_en": "Alaska",
+      "names": {
+        "en": "Alaska",
+        "fr": "Alaska"
+      },
       "country": "US",
-      "law": "Alaska co-operative / association statute (verify)",
+      "law_name": "Alaska co-operative / association statute (verify)",
+      "source_url": "https://www.akleg.gov/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-ak",
-      "path": "US/AK",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-ak/us-ak@1.0.0.json"
       }
     },
     {
       "id": "us-al",
-      "key": "us-al",
+      "path": "US/AL",
       "name": "Alabama",
-      "name_en": "Alabama",
+      "names": {
+        "en": "Alabama",
+        "fr": "Alabama"
+      },
       "country": "US",
-      "law": "Alabama co-operative / association statute (verify)",
+      "law_name": "Alabama co-operative / association statute (verify)",
+      "source_url": "https://alison.legislature.state.al.us/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-al",
-      "path": "US/AL",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-al/us-al@1.0.0.json"
       }
     },
     {
       "id": "us-ar",
-      "key": "us-ar",
+      "path": "US/AR",
       "name": "Arkansas",
-      "name_en": "Arkansas",
+      "names": {
+        "en": "Arkansas",
+        "fr": "Arkansas"
+      },
       "country": "US",
-      "law": "Arkansas co-operative / association statute (verify)",
+      "law_name": "Arkansas co-operative / association statute (verify)",
+      "source_url": "https://www.arkleg.state.ar.us/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-ar",
-      "path": "US/AR",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-ar/us-ar@1.0.0.json"
       }
     },
     {
       "id": "us-az",
-      "key": "us-az",
+      "path": "US/AZ",
       "name": "Arizona",
-      "name_en": "Arizona",
+      "names": {
+        "en": "Arizona",
+        "fr": "Arizona"
+      },
       "country": "US",
-      "law": "Arizona co-operative / association statute (verify)",
+      "law_name": "Arizona co-operative / association statute (verify)",
+      "source_url": "https://www.azleg.gov/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-az",
-      "path": "US/AZ",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-az/us-az@1.0.0.json"
       }
     },
     {
       "id": "us-ca",
-      "key": "us-ca",
+      "path": "US/CA",
       "name": "California",
-      "name_en": "California",
+      "names": {
+        "en": "California",
+        "fr": "California"
+      },
       "country": "US",
-      "law": "California Corporations Code — Cooperative Corporations",
+      "law_name": "California Corporations Code — Cooperative Corporations",
+      "source_url": "https://leginfo.legislature.ca.gov/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-23",
-      "generatorUrl": "web/generate.html?jur=us-ca",
-      "path": "US/CA",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-ca/us-ca@1.0.0.json"
       }
     },
     {
       "id": "us-co",
-      "key": "us-co",
+      "path": "US/CO",
       "name": "Colorado",
-      "name_en": "Colorado",
+      "names": {
+        "en": "Colorado",
+        "fr": "Colorado"
+      },
       "country": "US",
-      "law": "Colorado Cooperative Corporations Act",
+      "law_name": "Colorado Cooperative Corporations Act",
+      "source_url": "https://leg.colorado.gov/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-co",
-      "path": "US/CO",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-co/us-co@1.0.0.json"
       }
     },
     {
       "id": "us-ct",
-      "key": "us-ct",
+      "path": "US/CT",
       "name": "Connecticut",
-      "name_en": "Connecticut",
+      "names": {
+        "en": "Connecticut",
+        "fr": "Connecticut"
+      },
       "country": "US",
-      "law": "Connecticut co-operative / association statute (verify)",
+      "law_name": "Connecticut co-operative / association statute (verify)",
+      "source_url": "https://www.cga.ct.gov/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-ct",
-      "path": "US/CT",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-ct/us-ct@1.0.0.json"
       }
     },
     {
       "id": "us-dc",
-      "key": "us-dc",
+      "path": "US/DC",
       "name": "District of Columbia",
-      "name_en": "District of Columbia",
+      "names": {
+        "en": "District of Columbia",
+        "fr": "District of Columbia"
+      },
       "country": "US",
-      "law": "District of Columbia Cooperative Association Act",
+      "law_name": "District of Columbia Cooperative Association Act",
+      "source_url": "https://code.dccouncil.gov/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-dc",
-      "path": "US/DC",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-dc/us-dc@1.0.0.json"
       }
     },
     {
       "id": "us-de",
-      "key": "us-de",
+      "path": "US/DE",
       "name": "Delaware",
-      "name_en": "Delaware",
+      "names": {
+        "en": "Delaware",
+        "fr": "Delaware"
+      },
       "country": "US",
-      "law": "Delaware co-operative / association statute (verify)",
+      "law_name": "Delaware co-operative / association statute (verify)",
+      "source_url": "https://legis.delaware.gov/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-de",
-      "path": "US/DE",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-de/us-de@1.0.0.json"
       }
     },
     {
       "id": "us-fed",
-      "key": "us-fed",
+      "path": "US/FED",
       "name": "United States (federal)",
-      "name_en": "United States (federal)",
+      "names": {
+        "en": "United States (federal)",
+        "fr": "United States (federal)"
+      },
       "country": "US",
-      "law": "Sectoral federal (e.g. farm credit, credit unions) — not general business co-ops",
+      "law_name": "Sectoral federal (e.g. farm credit, credit unions) — not general business co-ops",
+      "source_url": "https://www.congress.gov/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-13",
-      "generatorUrl": "web/generate.html?jur=us-fed",
-      "path": "US/FED",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-fed/us-fed@1.0.0.json"
       }
     },
     {
       "id": "us-fl",
-      "key": "us-fl",
+      "path": "US/FL",
       "name": "Florida",
-      "name_en": "Florida",
+      "names": {
+        "en": "Florida",
+        "fr": "Florida"
+      },
       "country": "US",
-      "law": "Florida co-operative / association statute (verify)",
+      "law_name": "Florida co-operative / association statute (verify)",
+      "source_url": "http://www.leg.state.fl.us/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-fl",
-      "path": "US/FL",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-fl/us-fl@1.0.0.json"
       }
     },
     {
       "id": "us-ga",
-      "key": "us-ga",
+      "path": "US/GA",
       "name": "Georgia",
-      "name_en": "Georgia",
+      "names": {
+        "en": "Georgia",
+        "fr": "Georgia"
+      },
       "country": "US",
-      "law": "Georgia co-operative / association statute (verify)",
+      "law_name": "Georgia co-operative / association statute (verify)",
+      "source_url": "https://www.legis.ga.gov/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-ga",
-      "path": "US/GA",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-ga/us-ga@1.0.0.json"
       }
     },
     {
       "id": "us-hi",
-      "key": "us-hi",
+      "path": "US/HI",
       "name": "Hawaii",
-      "name_en": "Hawaii",
+      "names": {
+        "en": "Hawaii",
+        "fr": "Hawaii"
+      },
       "country": "US",
-      "law": "Hawaii co-operative / association statute (verify)",
+      "law_name": "Hawaii co-operative / association statute (verify)",
+      "source_url": "https://www.capitol.hawaii.gov/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-hi",
-      "path": "US/HI",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-hi/us-hi@1.0.0.json"
       }
     },
     {
       "id": "us-ia",
-      "key": "us-ia",
+      "path": "US/IA",
       "name": "Iowa",
-      "name_en": "Iowa",
+      "names": {
+        "en": "Iowa",
+        "fr": "Iowa"
+      },
       "country": "US",
-      "law": "Iowa co-operative / association statute (verify)",
+      "law_name": "Iowa co-operative / association statute (verify)",
+      "source_url": "https://www.legis.iowa.gov/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-ia",
-      "path": "US/IA",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-ia/us-ia@1.0.0.json"
       }
     },
     {
       "id": "us-id",
-      "key": "us-id",
+      "path": "US/ID",
       "name": "Idaho",
-      "name_en": "Idaho",
+      "names": {
+        "en": "Idaho",
+        "fr": "Idaho"
+      },
       "country": "US",
-      "law": "Idaho co-operative / association statute (verify)",
+      "law_name": "Idaho co-operative / association statute (verify)",
+      "source_url": "https://legislature.idaho.gov/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-id",
-      "path": "US/ID",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-id/us-id@1.0.0.json"
       }
     },
     {
       "id": "us-il",
-      "key": "us-il",
+      "path": "US/IL",
       "name": "Illinois",
-      "name_en": "Illinois",
+      "names": {
+        "en": "Illinois",
+        "fr": "Illinois"
+      },
       "country": "US",
-      "law": "Illinois Cooperative Act",
+      "law_name": "Illinois Cooperative Act",
+      "source_url": "https://www.ilga.gov/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-il",
-      "path": "US/IL",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-il/us-il@1.0.0.json"
       }
     },
     {
       "id": "us-in",
-      "key": "us-in",
+      "path": "US/IN",
       "name": "Indiana",
-      "name_en": "Indiana",
+      "names": {
+        "en": "Indiana",
+        "fr": "Indiana"
+      },
       "country": "US",
-      "law": "Indiana co-operative / association statute (verify)",
+      "law_name": "Indiana co-operative / association statute (verify)",
+      "source_url": "https://iga.in.gov/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-in",
-      "path": "US/IN",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-in/us-in@1.0.0.json"
       }
     },
     {
       "id": "us-ks",
-      "key": "us-ks",
+      "path": "US/KS",
       "name": "Kansas",
-      "name_en": "Kansas",
+      "names": {
+        "en": "Kansas",
+        "fr": "Kansas"
+      },
       "country": "US",
-      "law": "Kansas co-operative / association statute (verify)",
+      "law_name": "Kansas co-operative / association statute (verify)",
+      "source_url": "http://www.kslegislature.org/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-ks",
-      "path": "US/KS",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-ks/us-ks@1.0.0.json"
       }
     },
     {
       "id": "us-ky",
-      "key": "us-ky",
+      "path": "US/KY",
       "name": "Kentucky",
-      "name_en": "Kentucky",
+      "names": {
+        "en": "Kentucky",
+        "fr": "Kentucky"
+      },
       "country": "US",
-      "law": "Kentucky co-operative / association statute (verify)",
+      "law_name": "Kentucky co-operative / association statute (verify)",
+      "source_url": "https://legislature.ky.gov/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-ky",
-      "path": "US/KY",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-ky/us-ky@1.0.0.json"
       }
     },
     {
       "id": "us-la",
-      "key": "us-la",
+      "path": "US/LA",
       "name": "Louisiana",
-      "name_en": "Louisiana",
+      "names": {
+        "en": "Louisiana",
+        "fr": "Louisiana"
+      },
       "country": "US",
-      "law": "Louisiana co-operative / association statute (verify)",
+      "law_name": "Louisiana co-operative / association statute (verify)",
+      "source_url": "https://www.legis.la.gov/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-la",
-      "path": "US/LA",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-la/us-la@1.0.0.json"
       }
     },
     {
       "id": "us-ma",
-      "key": "us-ma",
+      "path": "US/MA",
       "name": "Massachusetts",
-      "name_en": "Massachusetts",
+      "names": {
+        "en": "Massachusetts",
+        "fr": "Massachusetts"
+      },
       "country": "US",
-      "law": "Massachusetts General Laws — Cooperative Corporations",
+      "law_name": "Massachusetts General Laws — Cooperative Corporations",
+      "source_url": "https://malegislature.gov/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-ma",
-      "path": "US/MA",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-ma/us-ma@1.0.0.json"
       }
     },
     {
       "id": "us-md",
-      "key": "us-md",
+      "path": "US/MD",
       "name": "Maryland",
-      "name_en": "Maryland",
+      "names": {
+        "en": "Maryland",
+        "fr": "Maryland"
+      },
       "country": "US",
-      "law": "Maryland co-operative / association statute (verify)",
+      "law_name": "Maryland co-operative / association statute (verify)",
+      "source_url": "https://mgaleg.maryland.gov/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-md",
-      "path": "US/MD",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-md/us-md@1.0.0.json"
       }
     },
     {
       "id": "us-me",
-      "key": "us-me",
+      "path": "US/ME",
       "name": "Maine",
-      "name_en": "Maine",
+      "names": {
+        "en": "Maine",
+        "fr": "Maine"
+      },
       "country": "US",
-      "law": "Maine Cooperative Associations",
+      "law_name": "Maine Cooperative Associations",
+      "source_url": "https://legislature.maine.gov/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-me",
-      "path": "US/ME",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-me/us-me@1.0.0.json"
       }
     },
     {
       "id": "us-mi",
-      "key": "us-mi",
+      "path": "US/MI",
       "name": "Michigan",
-      "name_en": "Michigan",
+      "names": {
+        "en": "Michigan",
+        "fr": "Michigan"
+      },
       "country": "US",
-      "law": "Michigan Cooperative Corporation Act",
+      "law_name": "Michigan Cooperative Corporation Act",
+      "source_url": "https://www.legislature.mi.gov/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-mi",
-      "path": "US/MI",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-mi/us-mi@1.0.0.json"
       }
     },
     {
       "id": "us-mn",
-      "key": "us-mn",
+      "path": "US/MN",
       "name": "Minnesota",
-      "name_en": "Minnesota",
+      "names": {
+        "en": "Minnesota",
+        "fr": "Minnesota"
+      },
       "country": "US",
-      "law": "Minnesota Cooperative Associations Act",
+      "law_name": "Minnesota Cooperative Associations Act",
+      "source_url": "https://www.revisor.mn.gov/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-mn",
-      "path": "US/MN",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-mn/us-mn@1.0.0.json"
       }
     },
     {
       "id": "us-mo",
-      "key": "us-mo",
+      "path": "US/MO",
       "name": "Missouri",
-      "name_en": "Missouri",
+      "names": {
+        "en": "Missouri",
+        "fr": "Missouri"
+      },
       "country": "US",
-      "law": "Missouri co-operative / association statute (verify)",
+      "law_name": "Missouri co-operative / association statute (verify)",
+      "source_url": "https://www.mo.gov/government/legislative-branch/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-mo",
-      "path": "US/MO",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-mo/us-mo@1.0.0.json"
       }
     },
     {
       "id": "us-ms",
-      "key": "us-ms",
+      "path": "US/MS",
       "name": "Mississippi",
-      "name_en": "Mississippi",
+      "names": {
+        "en": "Mississippi",
+        "fr": "Mississippi"
+      },
       "country": "US",
-      "law": "Mississippi co-operative / association statute (verify)",
+      "law_name": "Mississippi co-operative / association statute (verify)",
+      "source_url": "https://www.legislature.ms.gov/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-ms",
-      "path": "US/MS",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-ms/us-ms@1.0.0.json"
       }
     },
     {
       "id": "us-mt",
-      "key": "us-mt",
+      "path": "US/MT",
       "name": "Montana",
-      "name_en": "Montana",
+      "names": {
+        "en": "Montana",
+        "fr": "Montana"
+      },
       "country": "US",
-      "law": "Montana co-operative / association statute (verify)",
+      "law_name": "Montana co-operative / association statute (verify)",
+      "source_url": "https://leg.mt.gov/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-mt",
-      "path": "US/MT",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-mt/us-mt@1.0.0.json"
       }
     },
     {
       "id": "us-nc",
-      "key": "us-nc",
+      "path": "US/NC",
       "name": "North Carolina",
-      "name_en": "North Carolina",
+      "names": {
+        "en": "North Carolina",
+        "fr": "North Carolina"
+      },
       "country": "US",
-      "law": "North Carolina co-operative / association statute (verify)",
+      "law_name": "North Carolina co-operative / association statute (verify)",
+      "source_url": "https://www.ncleg.gov/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-nc",
-      "path": "US/NC",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-nc/us-nc@1.0.0.json"
       }
     },
     {
       "id": "us-nd",
-      "key": "us-nd",
+      "path": "US/ND",
       "name": "North Dakota",
-      "name_en": "North Dakota",
+      "names": {
+        "en": "North Dakota",
+        "fr": "North Dakota"
+      },
       "country": "US",
-      "law": "North Dakota co-operative / association statute (verify)",
+      "law_name": "North Dakota co-operative / association statute (verify)",
+      "source_url": "https://www.ndlegis.gov/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-nd",
-      "path": "US/ND",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-nd/us-nd@1.0.0.json"
       }
     },
     {
       "id": "us-ne",
-      "key": "us-ne",
+      "path": "US/NE",
       "name": "Nebraska",
-      "name_en": "Nebraska",
+      "names": {
+        "en": "Nebraska",
+        "fr": "Nebraska"
+      },
       "country": "US",
-      "law": "Nebraska co-operative / association statute (verify)",
+      "law_name": "Nebraska co-operative / association statute (verify)",
+      "source_url": "https://nebraskalegislature.gov/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-ne",
-      "path": "US/NE",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-ne/us-ne@1.0.0.json"
       }
     },
     {
       "id": "us-nh",
-      "key": "us-nh",
+      "path": "US/NH",
       "name": "New Hampshire",
-      "name_en": "New Hampshire",
+      "names": {
+        "en": "New Hampshire",
+        "fr": "New Hampshire"
+      },
       "country": "US",
-      "law": "New Hampshire co-operative / association statute (verify)",
+      "law_name": "New Hampshire co-operative / association statute (verify)",
+      "source_url": "https://www.gencourt.state.nh.us/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-nh",
-      "path": "US/NH",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-nh/us-nh@1.0.0.json"
       }
     },
     {
       "id": "us-nj",
-      "key": "us-nj",
+      "path": "US/NJ",
       "name": "New Jersey",
-      "name_en": "New Jersey",
+      "names": {
+        "en": "New Jersey",
+        "fr": "New Jersey"
+      },
       "country": "US",
-      "law": "New Jersey co-operative / association statute (verify)",
+      "law_name": "New Jersey co-operative / association statute (verify)",
+      "source_url": "https://www.njleg.state.nj.us/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-nj",
-      "path": "US/NJ",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-nj/us-nj@1.0.0.json"
       }
     },
     {
       "id": "us-nm",
-      "key": "us-nm",
+      "path": "US/NM",
       "name": "New Mexico",
-      "name_en": "New Mexico",
+      "names": {
+        "en": "New Mexico",
+        "fr": "New Mexico"
+      },
       "country": "US",
-      "law": "New Mexico co-operative / association statute (verify)",
+      "law_name": "New Mexico co-operative / association statute (verify)",
+      "source_url": "https://www.nmlegis.gov/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-nm",
-      "path": "US/NM",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-nm/us-nm@1.0.0.json"
       }
     },
     {
       "id": "us-nv",
-      "key": "us-nv",
+      "path": "US/NV",
       "name": "Nevada",
-      "name_en": "Nevada",
+      "names": {
+        "en": "Nevada",
+        "fr": "Nevada"
+      },
       "country": "US",
-      "law": "Nevada co-operative / association statute (verify)",
+      "law_name": "Nevada co-operative / association statute (verify)",
+      "source_url": "https://www.leg.state.nv.us/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-nv",
-      "path": "US/NV",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-nv/us-nv@1.0.0.json"
       }
     },
     {
       "id": "us-ny",
-      "key": "us-ny",
+      "path": "US/NY",
       "name": "New York",
-      "name_en": "New York",
+      "names": {
+        "en": "New York",
+        "fr": "New York"
+      },
       "country": "US",
-      "law": "New York Cooperative Corporations Law",
+      "law_name": "New York Cooperative Corporations Law",
+      "source_url": "https://www.nysenate.gov/legislation/laws/CCO",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-13",
-      "generatorUrl": "web/generate.html?jur=us-ny",
-      "path": "US/NY",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-ny/us-ny@1.0.0.json"
       }
     },
     {
       "id": "us-oh",
-      "key": "us-oh",
+      "path": "US/OH",
       "name": "Ohio",
-      "name_en": "Ohio",
+      "names": {
+        "en": "Ohio",
+        "fr": "Ohio"
+      },
       "country": "US",
-      "law": "Ohio Cooperative Law",
+      "law_name": "Ohio Cooperative Law",
+      "source_url": "https://www.legislature.ohio.gov/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-oh",
-      "path": "US/OH",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-oh/us-oh@1.0.0.json"
       }
     },
     {
       "id": "us-ok",
-      "key": "us-ok",
+      "path": "US/OK",
       "name": "Oklahoma",
-      "name_en": "Oklahoma",
+      "names": {
+        "en": "Oklahoma",
+        "fr": "Oklahoma"
+      },
       "country": "US",
-      "law": "Oklahoma co-operative / association statute (verify)",
+      "law_name": "Oklahoma co-operative / association statute (verify)",
+      "source_url": "http://www.oklegislature.gov/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-ok",
-      "path": "US/OK",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-ok/us-ok@1.0.0.json"
       }
     },
     {
       "id": "us-or",
-      "key": "us-or",
+      "path": "US/OR",
       "name": "Oregon",
-      "name_en": "Oregon",
+      "names": {
+        "en": "Oregon",
+        "fr": "Oregon"
+      },
       "country": "US",
-      "law": "Oregon Cooperative Corporation Act",
+      "law_name": "Oregon Cooperative Corporation Act",
+      "source_url": "https://www.oregonlegislature.gov/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-or",
-      "path": "US/OR",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-or/us-or@1.0.0.json"
       }
     },
     {
       "id": "us-pa",
-      "key": "us-pa",
+      "path": "US/PA",
       "name": "Pennsylvania",
-      "name_en": "Pennsylvania",
+      "names": {
+        "en": "Pennsylvania",
+        "fr": "Pennsylvania"
+      },
       "country": "US",
-      "law": "Pennsylvania Cooperative Corporation Law",
+      "law_name": "Pennsylvania Cooperative Corporation Law",
+      "source_url": "https://www.legis.state.pa.us/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-pa",
-      "path": "US/PA",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-pa/us-pa@1.0.0.json"
       }
     },
     {
       "id": "us-ri",
-      "key": "us-ri",
+      "path": "US/RI",
       "name": "Rhode Island",
-      "name_en": "Rhode Island",
+      "names": {
+        "en": "Rhode Island",
+        "fr": "Rhode Island"
+      },
       "country": "US",
-      "law": "Rhode Island co-operative / association statute (verify)",
+      "law_name": "Rhode Island co-operative / association statute (verify)",
+      "source_url": "https://www.rilegislature.gov/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-ri",
-      "path": "US/RI",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-ri/us-ri@1.0.0.json"
       }
     },
     {
       "id": "us-sc",
-      "key": "us-sc",
+      "path": "US/SC",
       "name": "South Carolina",
-      "name_en": "South Carolina",
+      "names": {
+        "en": "South Carolina",
+        "fr": "South Carolina"
+      },
       "country": "US",
-      "law": "South Carolina co-operative / association statute (verify)",
+      "law_name": "South Carolina co-operative / association statute (verify)",
+      "source_url": "https://www.scstatehouse.gov/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-sc",
-      "path": "US/SC",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-sc/us-sc@1.0.0.json"
       }
     },
     {
       "id": "us-sd",
-      "key": "us-sd",
+      "path": "US/SD",
       "name": "South Dakota",
-      "name_en": "South Dakota",
+      "names": {
+        "en": "South Dakota",
+        "fr": "South Dakota"
+      },
       "country": "US",
-      "law": "South Dakota co-operative / association statute (verify)",
+      "law_name": "South Dakota co-operative / association statute (verify)",
+      "source_url": "https://sdlegislature.gov/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-sd",
-      "path": "US/SD",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-sd/us-sd@1.0.0.json"
       }
     },
     {
       "id": "us-tn",
-      "key": "us-tn",
+      "path": "US/TN",
       "name": "Tennessee",
-      "name_en": "Tennessee",
+      "names": {
+        "en": "Tennessee",
+        "fr": "Tennessee"
+      },
       "country": "US",
-      "law": "Tennessee co-operative / association statute (verify)",
+      "law_name": "Tennessee co-operative / association statute (verify)",
+      "source_url": "https://www.capitol.tn.gov/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-tn",
-      "path": "US/TN",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-tn/us-tn@1.0.0.json"
       }
     },
     {
       "id": "us-tx",
-      "key": "us-tx",
+      "path": "US/TX",
       "name": "Texas",
-      "name_en": "Texas",
+      "names": {
+        "en": "Texas",
+        "fr": "Texas"
+      },
       "country": "US",
-      "law": "Texas Business Organizations Code — Cooperative Associations",
+      "law_name": "Texas Business Organizations Code — Cooperative Associations",
+      "source_url": "https://capitol.texas.gov/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-tx",
-      "path": "US/TX",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-tx/us-tx@1.0.0.json"
       }
     },
     {
       "id": "us-ut",
-      "key": "us-ut",
+      "path": "US/UT",
       "name": "Utah",
-      "name_en": "Utah",
+      "names": {
+        "en": "Utah",
+        "fr": "Utah"
+      },
       "country": "US",
-      "law": "Utah co-operative / association statute (verify)",
+      "law_name": "Utah co-operative / association statute (verify)",
+      "source_url": "https://le.utah.gov/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-ut",
-      "path": "US/UT",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-ut/us-ut@1.0.0.json"
       }
     },
     {
       "id": "us-va",
-      "key": "us-va",
+      "path": "US/VA",
       "name": "Virginia",
-      "name_en": "Virginia",
+      "names": {
+        "en": "Virginia",
+        "fr": "Virginia"
+      },
       "country": "US",
-      "law": "Virginia co-operative / association statute (verify)",
+      "law_name": "Virginia co-operative / association statute (verify)",
+      "source_url": "https://lis.virginia.gov/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-va",
-      "path": "US/VA",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-va/us-va@1.0.0.json"
       }
     },
     {
       "id": "us-vt",
-      "key": "us-vt",
+      "path": "US/VT",
       "name": "Vermont",
-      "name_en": "Vermont",
+      "names": {
+        "en": "Vermont",
+        "fr": "Vermont"
+      },
       "country": "US",
-      "law": "Vermont Cooperative Corporations",
+      "law_name": "Vermont Cooperative Corporations",
+      "source_url": "https://legislature.vermont.gov/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-vt",
-      "path": "US/VT",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-vt/us-vt@1.0.0.json"
       }
     },
     {
       "id": "us-wa",
-      "key": "us-wa",
+      "path": "US/WA",
       "name": "Washington",
-      "name_en": "Washington",
+      "names": {
+        "en": "Washington",
+        "fr": "Washington"
+      },
       "country": "US",
-      "law": "Washington Cooperative Associations Act",
+      "law_name": "Washington Cooperative Associations Act",
+      "source_url": "https://leg.wa.gov/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-wa",
-      "path": "US/WA",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-wa/us-wa@1.0.0.json"
       }
     },
     {
       "id": "us-wi",
-      "key": "us-wi",
+      "path": "US/WI",
       "name": "Wisconsin",
-      "name_en": "Wisconsin",
+      "names": {
+        "en": "Wisconsin",
+        "fr": "Wisconsin"
+      },
       "country": "US",
-      "law": "Wisconsin Cooperative Associations Law",
+      "law_name": "Wisconsin Cooperative Associations Law",
+      "source_url": "https://docs.legis.wisconsin.gov/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-wi",
-      "path": "US/WI",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-wi/us-wi@1.0.0.json"
       }
     },
     {
       "id": "us-wv",
-      "key": "us-wv",
+      "path": "US/WV",
       "name": "West Virginia",
-      "name_en": "West Virginia",
+      "names": {
+        "en": "West Virginia",
+        "fr": "West Virginia"
+      },
       "country": "US",
-      "law": "West Virginia co-operative / association statute (verify)",
+      "law_name": "West Virginia co-operative / association statute (verify)",
+      "source_url": "https://www.wvlegislature.gov/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-wv",
-      "path": "US/WV",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-wv/us-wv@1.0.0.json"
       }
     },
     {
       "id": "us-wy",
-      "key": "us-wy",
+      "path": "US/WY",
       "name": "Wyoming",
-      "name_en": "Wyoming",
+      "names": {
+        "en": "Wyoming",
+        "fr": "Wyoming"
+      },
       "country": "US",
-      "law": "Wyoming co-operative / association statute (verify)",
+      "law_name": "Wyoming co-operative / association statute (verify)",
+      "source_url": "https://www.wyoleg.gov/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-wy",
-      "path": "US/WY",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "base",
+          "label_fr": "structure de base",
+          "label_en": "base structure",
+          "signals": {
+            "concordance": false,
+            "statuts": false,
+            "intent_map": false,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/us-wy/us-wy@1.0.0.json"
       }
     },
     {
       "id": "za",
-      "key": "za",
+      "path": "ZA",
       "name": "South Africa",
-      "name_en": "South Africa",
+      "names": {
+        "en": "South Africa",
+        "fr": "South Africa"
+      },
       "country": "ZA",
-      "law": "Co-operatives Act 14 of 2005 (as amended)",
+      "law_name": "Co-operatives Act 14 of 2005 (as amended)",
+      "source_url": "https://www.gov.za/",
       "grade": "peer",
       "status": "active",
-      "last_verified": "2026-07-13",
-      "generatorUrl": "web/generate.html?jur=za",
-      "path": "ZA",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
+      "lang": "en",
+      "uiLang": "en",
+      "pack": {
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        },
+        "available": true,
+        "path": "packs/za/za@1.0.0.json"
       }
     }
   ],
   "live": [
-    {
-      "id": "ar",
-      "key": "ar",
-      "name": "Argentina (national)",
-      "name_en": "Argentina (national)",
-      "country": "AR",
-      "law": "Ley de Cooperativas (Ley 20.337 y modificatorias)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-15",
-      "generatorUrl": "web/generate.html?jur=ar",
-      "path": "AR",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "au",
-      "key": "au",
-      "name": "Union africaine (coordination)",
-      "name_en": "Union africaine (coordination)",
-      "country": "AU",
-      "law": "No single AU co-op statute — member states keep national laws (e.g. ZA already listed)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-15",
-      "generatorUrl": "web/generate.html?jur=au",
-      "path": "AU",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "au-act",
-      "key": "au-act",
-      "name": "Australian Capital Territory",
-      "name_en": "Australian Capital Territory",
-      "country": "AU",
-      "law": "Co-operatives National Law (ACT) Act 2017",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-15",
-      "generatorUrl": "web/generate.html?jur=au-act",
-      "path": "AU/ACT",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "au-nsw",
-      "key": "au-nsw",
-      "name": "New South Wales",
-      "name_en": "New South Wales",
-      "country": "AU",
-      "law": "Co-operatives National Law (NSW) / Co-operatives Act (as applied)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-13",
-      "generatorUrl": "web/generate.html?jur=au-nsw",
-      "path": "AU/NSW",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "au-nt",
-      "key": "au-nt",
-      "name": "Northern Territory",
-      "name_en": "Northern Territory",
-      "country": "AU",
-      "law": "Co-operatives (National Uniform Legislation) Act 2015 (NT)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-15",
-      "generatorUrl": "web/generate.html?jur=au-nt",
-      "path": "AU/NT",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "au-qld",
-      "key": "au-qld",
-      "name": "Queensland",
-      "name_en": "Queensland",
-      "country": "AU",
-      "law": "Co-operatives National Law Act 2020 (Qld) / CNL application",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-15",
-      "generatorUrl": "web/generate.html?jur=au-qld",
-      "path": "AU/QLD",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "au-sa",
-      "key": "au-sa",
-      "name": "South Australia",
-      "name_en": "South Australia",
-      "country": "AU",
-      "law": "Co-operatives National Law (South Australia) Act 2013",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-15",
-      "generatorUrl": "web/generate.html?jur=au-sa",
-      "path": "AU/SA",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "au-tas",
-      "key": "au-tas",
-      "name": "Tasmania",
-      "name_en": "Tasmania",
-      "country": "AU",
-      "law": "Co-operatives National Law (Tasmania) Act 2015",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-15",
-      "generatorUrl": "web/generate.html?jur=au-tas",
-      "path": "AU/TAS",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "au-vic",
-      "key": "au-vic",
-      "name": "Victoria",
-      "name_en": "Victoria",
-      "country": "AU",
-      "law": "Co-operatives National Law Application Act 2013 (Vic)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-15",
-      "generatorUrl": "web/generate.html?jur=au-vic",
-      "path": "AU/VIC",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "au-wa",
-      "key": "au-wa",
-      "name": "Western Australia",
-      "name_en": "Western Australia",
-      "country": "AU",
-      "law": "Co-operatives Act 2009 (WA) / CNL transition — verify",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-15",
-      "generatorUrl": "web/generate.html?jur=au-wa",
-      "path": "AU/WA",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "br",
-      "key": "br",
-      "name": "Brazil (national)",
-      "name_en": "Brazil (national)",
-      "country": "BR",
-      "law": "Lei nº 5.764/1971 (Política Nacional de Cooperativismo) e alterações",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-15",
-      "generatorUrl": "web/generate.html?jur=br",
-      "path": "BR",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "ca-ab",
-      "key": "ca-ab",
-      "name": "Alberta",
-      "name_en": "Alberta",
-      "country": "CA",
-      "law": "Cooperatives Act (Alberta)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-15",
-      "generatorUrl": "web/generate.html?jur=ca-ab",
-      "path": "CA/AB",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "ca-bc",
-      "key": "ca-bc",
-      "name": "British Columbia",
-      "name_en": "British Columbia",
-      "country": "CA",
-      "law": "Cooperative Association Act",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-15",
-      "generatorUrl": "web/generate.html?jur=ca-bc",
-      "path": "CA/BC",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "ca-fed",
-      "key": "ca-fed",
-      "name": "Canada (fédéral)",
-      "name_en": "Canada (fédéral)",
-      "country": "CA",
-      "law": "Canada Cooperatives Act (S.C. 1998, c. 1)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-15",
-      "generatorUrl": "web/generate.html?jur=ca-fed",
-      "path": "CA/FED",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "ca-mb",
-      "key": "ca-mb",
-      "name": "Manitoba",
-      "name_en": "Manitoba",
-      "country": "CA",
-      "law": "The Cooperatives Act",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-15",
-      "generatorUrl": "web/generate.html?jur=ca-mb",
-      "path": "CA/MB",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "ca-on",
-      "key": "ca-on",
-      "name": "Ontario",
-      "name_en": "Ontario",
-      "country": "CA",
-      "law": "Co-operative Corporations Act",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-15",
-      "generatorUrl": "web/generate.html?jur=ca-on",
-      "path": "CA/ON",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "ca-qc",
-      "key": "ca-qc",
-      "name": "Québec",
-      "name_en": "Québec",
-      "country": "CA",
-      "law": "Loi sur les coopératives",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-15",
-      "generatorUrl": "web/generate.html?jur=ca-qc",
-      "path": "CA/QC",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "ca-sk",
-      "key": "ca-sk",
-      "name": "Saskatchewan",
-      "name_en": "Saskatchewan",
-      "country": "CA",
-      "law": "The Co-operatives Act, 1996 (Saskatchewan)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-15",
-      "generatorUrl": "web/generate.html?jur=ca-sk",
-      "path": "CA/SK",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "ch",
-      "key": "ch",
-      "name": "Switzerland",
-      "name_en": "Switzerland",
-      "country": "CH",
-      "law": "Code des obligations — société coopérative, art. 828 ss",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=ch",
-      "path": "CH",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "cn",
-      "key": "cn",
-      "name": "China (national)",
-      "name_en": "China (national)",
-      "country": "CN",
-      "law": "Law of the People's Republic of China on Farmers' Professional Cooperatives (and related co-op forms)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-13",
-      "generatorUrl": "web/generate.html?jur=cn",
-      "path": "CN",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "de",
-      "key": "de",
-      "name": "Germany (national)",
-      "name_en": "Germany (national)",
-      "country": "DE",
-      "law": "Genossenschaftsgesetz (GenG)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-15",
-      "generatorUrl": "web/generate.html?jur=de",
-      "path": "DE",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "es",
-      "key": "es",
-      "name": "Spain (national scope)",
-      "name_en": "Spain (national scope)",
-      "country": "ES",
-      "law": "Ley 27/1999, de 16 de julio, de Cooperativas",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=es",
-      "path": "ES",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "eu-sce",
-      "key": "eu-sce",
-      "name": "SCE — Société coopérative européenne",
-      "name_en": "SCE — Société coopérative européenne",
-      "country": "EU",
-      "law": "Council Regulation (EC) No 1435/2003 on the Statute for a European Cooperative Society (SCE)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-15",
-      "generatorUrl": "web/generate.html?jur=eu-sce",
-      "path": "EU/SCE",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "fi",
-      "key": "fi",
-      "name": "Finland",
-      "name_en": "Finland",
-      "country": "FI",
-      "law": "Osuuskuntalaki 421/2013",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=fi",
-      "path": "FI",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "fr",
-      "key": "fr",
-      "name": "France",
-      "name_en": "France (national)",
-      "country": "FR",
-      "law": "Loi n° 47-1775 du 10 septembre 1947 portant statut de la coopération (et Code de commerce)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-13",
-      "generatorUrl": "web/generate.html?jur=fr",
-      "path": "FR",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "gb-ews",
-      "key": "gb-ews",
-      "name": "England and Wales",
-      "name_en": "England and Wales",
-      "country": "GB",
-      "law": "Co-operative and Community Benefit Societies Act 2014",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-15",
-      "generatorUrl": "web/generate.html?jur=gb-ews",
-      "path": "GB/EWS",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "gb-sct",
-      "key": "gb-sct",
-      "name": "Alba / Scotland",
-      "name_en": "Alba / Scotland",
-      "country": "GB",
-      "law": "UK societies framework as applied in Scotland — verify",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-15",
-      "generatorUrl": "web/generate.html?jur=gb-sct",
-      "path": "GB/SCT",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "id",
-      "key": "id",
-      "name": "Indonesia (national)",
-      "name_en": "Indonesia (national)",
-      "country": "ID",
-      "law": "Undang-Undang Perkoperasian (Cooperative Law — verify current number)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-13",
-      "generatorUrl": "web/generate.html?jur=id",
-      "path": "ID",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "in-mh",
-      "key": "in-mh",
-      "name": "महाराष्ट्र / Maharashtra",
-      "name_en": "महाराष्ट्र / Maharashtra",
-      "country": "IN",
-      "law": "Maharashtra Co-operative Societies Act, 1960",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-23",
-      "generatorUrl": "web/generate.html?jur=in-mh",
-      "path": "IN/MH",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "in-multi",
-      "key": "in-multi",
-      "name": "भारत — multi-State",
-      "name_en": "भारत — multi-State",
-      "country": "IN",
-      "law": "Multi-State Cooperative Societies Act, 2002",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-13",
-      "generatorUrl": "web/generate.html?jur=in-multi",
-      "path": "IN/MULTI",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "it",
-      "key": "it",
-      "name": "Italy (national)",
-      "name_en": "Italy (national)",
-      "country": "IT",
-      "law": "Codice civile (titolo VI società cooperative) e leggi speciali",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-23",
-      "generatorUrl": "web/generate.html?jur=it",
-      "path": "IT",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "jp",
-      "key": "jp",
-      "name": "Japan (national / multi-act)",
-      "name_en": "Japan (national / multi-act)",
-      "country": "JP",
-      "law": "Sectoral co-op acts (e.g. Agricultural Co-operatives Act, Consumer Co-operative Act) — map by type",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-13",
-      "generatorUrl": "web/generate.html?jur=jp",
-      "path": "JP",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "ke",
-      "key": "ke",
-      "name": "Kenya",
-      "name_en": "Kenya",
-      "country": "KE",
-      "law": "Co-operative Societies Act",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=ke",
-      "path": "KE",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "kr",
-      "key": "kr",
-      "name": "Korea (national)",
-      "name_en": "Korea (national)",
-      "country": "KR",
-      "law": "Framework Act on Cooperatives / related sectoral acts",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-13",
-      "generatorUrl": "web/generate.html?jur=kr",
-      "path": "KR",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "mx",
-      "key": "mx",
-      "name": "Mexico (national)",
-      "name_en": "Mexico (national)",
-      "country": "MX",
-      "law": "Ley General de Sociedades Cooperativas",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-13",
-      "generatorUrl": "web/generate.html?jur=mx",
-      "path": "MX",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "nz",
-      "key": "nz",
-      "name": "New Zealand",
-      "name_en": "New Zealand",
-      "country": "NZ",
-      "law": "Co-operative Companies Act 1996",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=nz",
-      "path": "NZ",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "ph",
-      "key": "ph",
-      "name": "Philippines",
-      "name_en": "Philippines",
-      "country": "PH",
-      "law": "Philippine Cooperative Code of 2008",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=ph",
-      "path": "PH",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "pt",
-      "key": "pt",
-      "name": "Portugal",
-      "name_en": "Portugal",
-      "country": "PT",
-      "law": "Código Cooperativo — Lei n.º 119/2015, de 31 de agosto",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=pt",
-      "path": "PT",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "ru",
-      "key": "ru",
-      "name": "Russia (national)",
-      "name_en": "Russia (national)",
-      "country": "RU",
-      "law": "Federal laws on production / consumer cooperatives (verify current titles)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-23",
-      "generatorUrl": "web/generate.html?jur=ru",
-      "path": "RU",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "sa",
-      "key": "sa",
-      "name": "Saudi Arabia (national)",
-      "name_en": "Saudi Arabia (national)",
-      "country": "SA",
-      "law": "Cooperative Societies Law / related regulations (verify official title)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-13",
-      "generatorUrl": "web/generate.html?jur=sa",
-      "path": "SA",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "sg",
-      "key": "sg",
-      "name": "Singapore",
-      "name_en": "Singapore",
-      "country": "SG",
-      "law": "Co-operative Societies Act 1979",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=sg",
-      "path": "SG",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "tr",
-      "key": "tr",
-      "name": "Türkiye (national)",
-      "name_en": "Türkiye (national)",
-      "country": "TR",
-      "law": "Kooperatifler Kanunu (Cooperatives Law — verify number)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-13",
-      "generatorUrl": "web/generate.html?jur=tr",
-      "path": "TR",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-ak",
-      "key": "us-ak",
-      "name": "Alaska",
-      "name_en": "Alaska",
-      "country": "US",
-      "law": "Alaska co-operative / association statute (verify)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-ak",
-      "path": "US/AK",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-al",
-      "key": "us-al",
-      "name": "Alabama",
-      "name_en": "Alabama",
-      "country": "US",
-      "law": "Alabama co-operative / association statute (verify)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-al",
-      "path": "US/AL",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-ar",
-      "key": "us-ar",
-      "name": "Arkansas",
-      "name_en": "Arkansas",
-      "country": "US",
-      "law": "Arkansas co-operative / association statute (verify)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-ar",
-      "path": "US/AR",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-az",
-      "key": "us-az",
-      "name": "Arizona",
-      "name_en": "Arizona",
-      "country": "US",
-      "law": "Arizona co-operative / association statute (verify)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-az",
-      "path": "US/AZ",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-ca",
-      "key": "us-ca",
-      "name": "California",
-      "name_en": "California",
-      "country": "US",
-      "law": "California Corporations Code — Cooperative Corporations",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-23",
-      "generatorUrl": "web/generate.html?jur=us-ca",
-      "path": "US/CA",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-co",
-      "key": "us-co",
-      "name": "Colorado",
-      "name_en": "Colorado",
-      "country": "US",
-      "law": "Colorado Cooperative Corporations Act",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-co",
-      "path": "US/CO",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-ct",
-      "key": "us-ct",
-      "name": "Connecticut",
-      "name_en": "Connecticut",
-      "country": "US",
-      "law": "Connecticut co-operative / association statute (verify)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-ct",
-      "path": "US/CT",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-dc",
-      "key": "us-dc",
-      "name": "District of Columbia",
-      "name_en": "District of Columbia",
-      "country": "US",
-      "law": "District of Columbia Cooperative Association Act",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-dc",
-      "path": "US/DC",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-de",
-      "key": "us-de",
-      "name": "Delaware",
-      "name_en": "Delaware",
-      "country": "US",
-      "law": "Delaware co-operative / association statute (verify)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-de",
-      "path": "US/DE",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-fed",
-      "key": "us-fed",
-      "name": "United States (federal)",
-      "name_en": "United States (federal)",
-      "country": "US",
-      "law": "Sectoral federal (e.g. farm credit, credit unions) — not general business co-ops",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-13",
-      "generatorUrl": "web/generate.html?jur=us-fed",
-      "path": "US/FED",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-fl",
-      "key": "us-fl",
-      "name": "Florida",
-      "name_en": "Florida",
-      "country": "US",
-      "law": "Florida co-operative / association statute (verify)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-fl",
-      "path": "US/FL",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-ga",
-      "key": "us-ga",
-      "name": "Georgia",
-      "name_en": "Georgia",
-      "country": "US",
-      "law": "Georgia co-operative / association statute (verify)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-ga",
-      "path": "US/GA",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-hi",
-      "key": "us-hi",
-      "name": "Hawaii",
-      "name_en": "Hawaii",
-      "country": "US",
-      "law": "Hawaii co-operative / association statute (verify)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-hi",
-      "path": "US/HI",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-ia",
-      "key": "us-ia",
-      "name": "Iowa",
-      "name_en": "Iowa",
-      "country": "US",
-      "law": "Iowa co-operative / association statute (verify)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-ia",
-      "path": "US/IA",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-id",
-      "key": "us-id",
-      "name": "Idaho",
-      "name_en": "Idaho",
-      "country": "US",
-      "law": "Idaho co-operative / association statute (verify)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-id",
-      "path": "US/ID",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-il",
-      "key": "us-il",
-      "name": "Illinois",
-      "name_en": "Illinois",
-      "country": "US",
-      "law": "Illinois Cooperative Act",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-il",
-      "path": "US/IL",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-in",
-      "key": "us-in",
-      "name": "Indiana",
-      "name_en": "Indiana",
-      "country": "US",
-      "law": "Indiana co-operative / association statute (verify)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-in",
-      "path": "US/IN",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-ks",
-      "key": "us-ks",
-      "name": "Kansas",
-      "name_en": "Kansas",
-      "country": "US",
-      "law": "Kansas co-operative / association statute (verify)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-ks",
-      "path": "US/KS",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-ky",
-      "key": "us-ky",
-      "name": "Kentucky",
-      "name_en": "Kentucky",
-      "country": "US",
-      "law": "Kentucky co-operative / association statute (verify)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-ky",
-      "path": "US/KY",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-la",
-      "key": "us-la",
-      "name": "Louisiana",
-      "name_en": "Louisiana",
-      "country": "US",
-      "law": "Louisiana co-operative / association statute (verify)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-la",
-      "path": "US/LA",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-ma",
-      "key": "us-ma",
-      "name": "Massachusetts",
-      "name_en": "Massachusetts",
-      "country": "US",
-      "law": "Massachusetts General Laws — Cooperative Corporations",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-ma",
-      "path": "US/MA",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-md",
-      "key": "us-md",
-      "name": "Maryland",
-      "name_en": "Maryland",
-      "country": "US",
-      "law": "Maryland co-operative / association statute (verify)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-md",
-      "path": "US/MD",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-me",
-      "key": "us-me",
-      "name": "Maine",
-      "name_en": "Maine",
-      "country": "US",
-      "law": "Maine Cooperative Associations",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-me",
-      "path": "US/ME",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-mi",
-      "key": "us-mi",
-      "name": "Michigan",
-      "name_en": "Michigan",
-      "country": "US",
-      "law": "Michigan Cooperative Corporation Act",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-mi",
-      "path": "US/MI",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-mn",
-      "key": "us-mn",
-      "name": "Minnesota",
-      "name_en": "Minnesota",
-      "country": "US",
-      "law": "Minnesota Cooperative Associations Act",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-mn",
-      "path": "US/MN",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-mo",
-      "key": "us-mo",
-      "name": "Missouri",
-      "name_en": "Missouri",
-      "country": "US",
-      "law": "Missouri co-operative / association statute (verify)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-mo",
-      "path": "US/MO",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-ms",
-      "key": "us-ms",
-      "name": "Mississippi",
-      "name_en": "Mississippi",
-      "country": "US",
-      "law": "Mississippi co-operative / association statute (verify)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-ms",
-      "path": "US/MS",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-mt",
-      "key": "us-mt",
-      "name": "Montana",
-      "name_en": "Montana",
-      "country": "US",
-      "law": "Montana co-operative / association statute (verify)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-mt",
-      "path": "US/MT",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-nc",
-      "key": "us-nc",
-      "name": "North Carolina",
-      "name_en": "North Carolina",
-      "country": "US",
-      "law": "North Carolina co-operative / association statute (verify)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-nc",
-      "path": "US/NC",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-nd",
-      "key": "us-nd",
-      "name": "North Dakota",
-      "name_en": "North Dakota",
-      "country": "US",
-      "law": "North Dakota co-operative / association statute (verify)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-nd",
-      "path": "US/ND",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-ne",
-      "key": "us-ne",
-      "name": "Nebraska",
-      "name_en": "Nebraska",
-      "country": "US",
-      "law": "Nebraska co-operative / association statute (verify)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-ne",
-      "path": "US/NE",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-nh",
-      "key": "us-nh",
-      "name": "New Hampshire",
-      "name_en": "New Hampshire",
-      "country": "US",
-      "law": "New Hampshire co-operative / association statute (verify)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-nh",
-      "path": "US/NH",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-nj",
-      "key": "us-nj",
-      "name": "New Jersey",
-      "name_en": "New Jersey",
-      "country": "US",
-      "law": "New Jersey co-operative / association statute (verify)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-nj",
-      "path": "US/NJ",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-nm",
-      "key": "us-nm",
-      "name": "New Mexico",
-      "name_en": "New Mexico",
-      "country": "US",
-      "law": "New Mexico co-operative / association statute (verify)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-nm",
-      "path": "US/NM",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-nv",
-      "key": "us-nv",
-      "name": "Nevada",
-      "name_en": "Nevada",
-      "country": "US",
-      "law": "Nevada co-operative / association statute (verify)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-nv",
-      "path": "US/NV",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-ny",
-      "key": "us-ny",
-      "name": "New York",
-      "name_en": "New York",
-      "country": "US",
-      "law": "New York Cooperative Corporations Law",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-13",
-      "generatorUrl": "web/generate.html?jur=us-ny",
-      "path": "US/NY",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-oh",
-      "key": "us-oh",
-      "name": "Ohio",
-      "name_en": "Ohio",
-      "country": "US",
-      "law": "Ohio Cooperative Law",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-oh",
-      "path": "US/OH",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-ok",
-      "key": "us-ok",
-      "name": "Oklahoma",
-      "name_en": "Oklahoma",
-      "country": "US",
-      "law": "Oklahoma co-operative / association statute (verify)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-ok",
-      "path": "US/OK",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-or",
-      "key": "us-or",
-      "name": "Oregon",
-      "name_en": "Oregon",
-      "country": "US",
-      "law": "Oregon Cooperative Corporation Act",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-or",
-      "path": "US/OR",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-pa",
-      "key": "us-pa",
-      "name": "Pennsylvania",
-      "name_en": "Pennsylvania",
-      "country": "US",
-      "law": "Pennsylvania Cooperative Corporation Law",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-pa",
-      "path": "US/PA",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-ri",
-      "key": "us-ri",
-      "name": "Rhode Island",
-      "name_en": "Rhode Island",
-      "country": "US",
-      "law": "Rhode Island co-operative / association statute (verify)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-ri",
-      "path": "US/RI",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-sc",
-      "key": "us-sc",
-      "name": "South Carolina",
-      "name_en": "South Carolina",
-      "country": "US",
-      "law": "South Carolina co-operative / association statute (verify)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-sc",
-      "path": "US/SC",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-sd",
-      "key": "us-sd",
-      "name": "South Dakota",
-      "name_en": "South Dakota",
-      "country": "US",
-      "law": "South Dakota co-operative / association statute (verify)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-sd",
-      "path": "US/SD",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-tn",
-      "key": "us-tn",
-      "name": "Tennessee",
-      "name_en": "Tennessee",
-      "country": "US",
-      "law": "Tennessee co-operative / association statute (verify)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-tn",
-      "path": "US/TN",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-tx",
-      "key": "us-tx",
-      "name": "Texas",
-      "name_en": "Texas",
-      "country": "US",
-      "law": "Texas Business Organizations Code — Cooperative Associations",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-tx",
-      "path": "US/TX",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-ut",
-      "key": "us-ut",
-      "name": "Utah",
-      "name_en": "Utah",
-      "country": "US",
-      "law": "Utah co-operative / association statute (verify)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-ut",
-      "path": "US/UT",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-va",
-      "key": "us-va",
-      "name": "Virginia",
-      "name_en": "Virginia",
-      "country": "US",
-      "law": "Virginia co-operative / association statute (verify)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-va",
-      "path": "US/VA",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-vt",
-      "key": "us-vt",
-      "name": "Vermont",
-      "name_en": "Vermont",
-      "country": "US",
-      "law": "Vermont Cooperative Corporations",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-vt",
-      "path": "US/VT",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-wa",
-      "key": "us-wa",
-      "name": "Washington",
-      "name_en": "Washington",
-      "country": "US",
-      "law": "Washington Cooperative Associations Act",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-wa",
-      "path": "US/WA",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-wi",
-      "key": "us-wi",
-      "name": "Wisconsin",
-      "name_en": "Wisconsin",
-      "country": "US",
-      "law": "Wisconsin Cooperative Associations Law",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-wi",
-      "path": "US/WI",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-wv",
-      "key": "us-wv",
-      "name": "West Virginia",
-      "name_en": "West Virginia",
-      "country": "US",
-      "law": "West Virginia co-operative / association statute (verify)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-wv",
-      "path": "US/WV",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "us-wy",
-      "key": "us-wy",
-      "name": "Wyoming",
-      "name_en": "Wyoming",
-      "country": "US",
-      "law": "Wyoming co-operative / association statute (verify)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-25",
-      "generatorUrl": "web/generate.html?jur=us-wy",
-      "path": "US/WY",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    },
-    {
-      "id": "za",
-      "key": "za",
-      "name": "South Africa",
-      "name_en": "South Africa",
-      "country": "ZA",
-      "law": "Co-operatives Act 14 of 2005 (as amended)",
-      "grade": "peer",
-      "status": "active",
-      "last_verified": "2026-07-13",
-      "generatorUrl": "web/generate.html?jur=za",
-      "path": "ZA",
-      "usable_in_studio": true,
-      "runtime_readiness": {
-        "status": "ready",
-        "missing": []
-      }
-    }
+    "ar",
+    "au",
+    "au-act",
+    "au-nsw",
+    "au-nt",
+    "au-qld",
+    "au-sa",
+    "au-tas",
+    "au-vic",
+    "au-wa",
+    "br",
+    "ca-ab",
+    "ca-bc",
+    "ca-fed",
+    "ca-mb",
+    "ca-on",
+    "ca-qc",
+    "ca-sk",
+    "ch",
+    "cn",
+    "de",
+    "es",
+    "eu-sce",
+    "fi",
+    "fr",
+    "gb-ews",
+    "gb-sct",
+    "id",
+    "in-mh",
+    "in-multi",
+    "it",
+    "jp",
+    "ke",
+    "kr",
+    "mx",
+    "nz",
+    "ph",
+    "pt",
+    "ru",
+    "sa",
+    "sg",
+    "tr",
+    "us-ak",
+    "us-al",
+    "us-ar",
+    "us-az",
+    "us-ca",
+    "us-co",
+    "us-ct",
+    "us-dc",
+    "us-de",
+    "us-fed",
+    "us-fl",
+    "us-ga",
+    "us-hi",
+    "us-ia",
+    "us-id",
+    "us-il",
+    "us-in",
+    "us-ks",
+    "us-ky",
+    "us-la",
+    "us-ma",
+    "us-md",
+    "us-me",
+    "us-mi",
+    "us-mn",
+    "us-mo",
+    "us-ms",
+    "us-mt",
+    "us-nc",
+    "us-nd",
+    "us-ne",
+    "us-nh",
+    "us-nj",
+    "us-nm",
+    "us-nv",
+    "us-ny",
+    "us-oh",
+    "us-ok",
+    "us-or",
+    "us-pa",
+    "us-ri",
+    "us-sc",
+    "us-sd",
+    "us-tn",
+    "us-tx",
+    "us-ut",
+    "us-va",
+    "us-vt",
+    "us-wa",
+    "us-wi",
+    "us-wv",
+    "us-wy",
+    "za"
   ],
   "draft": [],
   "counts": {
     "total": 95,
     "peer": 95,
     "SX": 0,
-    "ready": 95
+    "ready": 95,
+    "us_states": 52
   }
 }
