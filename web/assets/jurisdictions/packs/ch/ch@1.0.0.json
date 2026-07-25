@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "5f94be5753a15dd8bcc2b100313d1f6fbd5fc317",
-  "generatedAt": "2026-07-25T05:59:33Z",
+  "sourceCommit": "288bc1f936ae4933193dd48d1497872d6d6fa4ca",
+  "generatedAt": "2026-07-25T10:16:41Z",
   "lastVerified": "2026-07-25",
   "status": "scaffold",
   "path": "CH",
@@ -146,6 +146,9 @@
       "style": "question_choices",
       "document_role": "founding_assembly_dossier",
       "notes": "Types and membership come from cooperative_types; UI is single-choice questions with explanations."
+    },
+    "ui": {
+      "language": "de"
     }
   },
   "types": [
@@ -216,13 +219,13 @@
     }
   ],
   "typeLabels": {
-    "worker": "de travailleurs",
-    "consumer": "de consommateurs",
-    "multi_stakeholder": "multi-parties prenantes",
-    "producer": "de producteurs",
-    "housing": "d’habitation",
-    "agricultural": "agricole",
-    "purchasing": "d’achat groupé",
+    "worker": "Produktiv",
+    "consumer": "Konsum",
+    "multi_stakeholder": "Mehrparteien",
+    "producer": "Erzeuger",
+    "housing": "Wohnungs",
+    "agricultural": "landwirtschaftliche",
+    "purchasing": "Einkaufs",
     "general": "",
     "other": "Other co-operative form"
   },
@@ -242,9 +245,9 @@
     "has_form_options": true
   },
   "templates": {},
-  "lang": "fr",
-  "langDefault": "fr",
-  "uiLang": "fr",
+  "lang": "de",
+  "langDefault": "de",
+  "uiLang": "de",
   "province": "Suisse",
   "countryCodes": "ch",
   "stateNames": [
@@ -286,5 +289,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:82a91f7cb9acfbe766be11f08ef9e9365cc58556c25eb992673b1231057afc67"
+  "contentHash": "sha256:292cbe15614fc044f222d58a243fb617aed830b6ac6c5378a785ae7aab86907a"
 }

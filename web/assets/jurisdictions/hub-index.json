@@ -1,12 +1,12 @@
 {
   "schema_version": "1",
-  "generated_at": "2026-07-25T05:59:33Z",
+  "generated_at": "2026-07-25T10:16:41Z",
   "jurisdictions": [
     {
       "id": "ar",
       "key": "ar",
-      "name": "Argentina",
-      "name_en": "Argentina",
+      "name": "Argentina (national)",
+      "name_en": "Argentina (national)",
       "country": "AR",
       "law": "Ley de Cooperativas (Ley 20.337 y modificatorias)",
       "grade": "peer",
@@ -185,8 +185,8 @@
     {
       "id": "br",
       "key": "br",
-      "name": "Brasil",
-      "name_en": "Brasil",
+      "name": "Brazil (national)",
+      "name_en": "Brazil (national)",
       "country": "BR",
       "law": "Lei nº 5.764/1971 (Política Nacional de Cooperativismo) e alterações",
       "grade": "peer",
@@ -329,7 +329,7 @@
     {
       "id": "ch",
       "key": "ch",
-      "name": "Suisse",
+      "name": "Switzerland",
       "name_en": "Switzerland",
       "country": "CH",
       "law": "Code des obligations — société coopérative, art. 828 ss",
@@ -347,8 +347,8 @@
     {
       "id": "cn",
       "key": "cn",
-      "name": "中国",
-      "name_en": "中国",
+      "name": "China (national)",
+      "name_en": "China (national)",
       "country": "CN",
       "law": "Law of the People's Republic of China on Farmers' Professional Cooperatives (and related co-op forms)",
       "grade": "peer",
@@ -365,8 +365,8 @@
     {
       "id": "de",
       "key": "de",
-      "name": "Deutschland",
-      "name_en": "Deutschland",
+      "name": "Germany (national)",
+      "name_en": "Germany (national)",
       "country": "DE",
       "law": "Genossenschaftsgesetz (GenG)",
       "grade": "peer",
@@ -383,8 +383,8 @@
     {
       "id": "es",
       "key": "es",
-      "name": "España (ámbito estatal)",
-      "name_en": "España (ámbito estatal)",
+      "name": "Spain (national scope)",
+      "name_en": "Spain (national scope)",
       "country": "ES",
       "law": "Ley 27/1999, de 16 de julio, de Cooperativas",
       "grade": "peer",
@@ -419,8 +419,8 @@
     {
       "id": "fi",
       "key": "fi",
-      "name": "Suomi",
-      "name_en": "Suomi",
+      "name": "Finland",
+      "name_en": "Finland",
       "country": "FI",
       "law": "Osuuskuntalaki 421/2013",
       "grade": "peer",
@@ -491,8 +491,8 @@
     {
       "id": "id",
       "key": "id",
-      "name": "Indonesia",
-      "name_en": "Indonesia",
+      "name": "Indonesia (national)",
+      "name_en": "Indonesia (national)",
       "country": "ID",
       "law": "Undang-Undang Perkoperasian (Cooperative Law — verify current number)",
       "grade": "peer",
@@ -545,8 +545,8 @@
     {
       "id": "it",
       "key": "it",
-      "name": "Italia",
-      "name_en": "Italia",
+      "name": "Italy (national)",
+      "name_en": "Italy (national)",
       "country": "IT",
       "law": "Codice civile (titolo VI società cooperative) e leggi speciali",
       "grade": "peer",
@@ -563,8 +563,8 @@
     {
       "id": "jp",
       "key": "jp",
-      "name": "日本",
-      "name_en": "日本",
+      "name": "Japan (national / multi-act)",
+      "name_en": "Japan (national / multi-act)",
       "country": "JP",
       "law": "Sectoral co-op acts (e.g. Agricultural Co-operatives Act, Consumer Co-operative Act) — map by type",
       "grade": "peer",
@@ -599,8 +599,8 @@
     {
       "id": "kr",
       "key": "kr",
-      "name": "대한민국",
-      "name_en": "대한민국",
+      "name": "Korea (national)",
+      "name_en": "Korea (national)",
       "country": "KR",
       "law": "Framework Act on Cooperatives / related sectoral acts",
       "grade": "peer",
@@ -617,8 +617,8 @@
     {
       "id": "mx",
       "key": "mx",
-      "name": "México",
-      "name_en": "México",
+      "name": "Mexico (national)",
+      "name_en": "Mexico (national)",
       "country": "MX",
       "law": "Ley General de Sociedades Cooperativas",
       "grade": "peer",
@@ -689,8 +689,8 @@
     {
       "id": "ru",
       "key": "ru",
-      "name": "Россия",
-      "name_en": "Россия",
+      "name": "Russia (national)",
+      "name_en": "Russia (national)",
       "country": "RU",
       "law": "Federal laws on production / consumer cooperatives (verify current titles)",
       "grade": "peer",
@@ -707,8 +707,8 @@
     {
       "id": "sa",
       "key": "sa",
-      "name": "السعودية",
-      "name_en": "السعودية",
+      "name": "Saudi Arabia (national)",
+      "name_en": "Saudi Arabia (national)",
       "country": "SA",
       "law": "Cooperative Societies Law / related regulations (verify official title)",
       "grade": "peer",
@@ -743,8 +743,8 @@
     {
       "id": "tr",
       "key": "tr",
-      "name": "Türkiye",
-      "name_en": "Türkiye",
+      "name": "Türkiye (national)",
+      "name_en": "Türkiye (national)",
       "country": "TR",
       "law": "Kooperatifler Kanunu (Cooperatives Law — verify number)",
       "grade": "peer",
@@ -752,6 +752,78 @@
       "last_verified": "2026-07-13",
       "generatorUrl": "web/generate.html?jur=tr",
       "path": "TR",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-ak",
+      "key": "us-ak",
+      "name": "Alaska",
+      "name_en": "Alaska",
+      "country": "US",
+      "law": "Alaska co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-ak",
+      "path": "US/AK",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-al",
+      "key": "us-al",
+      "name": "Alabama",
+      "name_en": "Alabama",
+      "country": "US",
+      "law": "Alabama co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-al",
+      "path": "US/AL",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-ar",
+      "key": "us-ar",
+      "name": "Arkansas",
+      "name_en": "Arkansas",
+      "country": "US",
+      "law": "Arkansas co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-ar",
+      "path": "US/AR",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-az",
+      "key": "us-az",
+      "name": "Arizona",
+      "name_en": "Arizona",
+      "country": "US",
+      "law": "Arizona co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-az",
+      "path": "US/AZ",
       "usable_in_studio": true,
       "runtime_readiness": {
         "status": "ready",
@@ -777,6 +849,78 @@
       }
     },
     {
+      "id": "us-co",
+      "key": "us-co",
+      "name": "Colorado",
+      "name_en": "Colorado",
+      "country": "US",
+      "law": "Colorado Cooperative Corporations Act",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-co",
+      "path": "US/CO",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-ct",
+      "key": "us-ct",
+      "name": "Connecticut",
+      "name_en": "Connecticut",
+      "country": "US",
+      "law": "Connecticut co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-ct",
+      "path": "US/CT",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-dc",
+      "key": "us-dc",
+      "name": "District of Columbia",
+      "name_en": "District of Columbia",
+      "country": "US",
+      "law": "District of Columbia Cooperative Association Act",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-dc",
+      "path": "US/DC",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-de",
+      "key": "us-de",
+      "name": "Delaware",
+      "name_en": "Delaware",
+      "country": "US",
+      "law": "Delaware co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-de",
+      "path": "US/DE",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
       "id": "us-fed",
       "key": "us-fed",
       "name": "United States (federal)",
@@ -795,6 +939,456 @@
       }
     },
     {
+      "id": "us-fl",
+      "key": "us-fl",
+      "name": "Florida",
+      "name_en": "Florida",
+      "country": "US",
+      "law": "Florida co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-fl",
+      "path": "US/FL",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-ga",
+      "key": "us-ga",
+      "name": "Georgia",
+      "name_en": "Georgia",
+      "country": "US",
+      "law": "Georgia co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-ga",
+      "path": "US/GA",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-hi",
+      "key": "us-hi",
+      "name": "Hawaii",
+      "name_en": "Hawaii",
+      "country": "US",
+      "law": "Hawaii co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-hi",
+      "path": "US/HI",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-ia",
+      "key": "us-ia",
+      "name": "Iowa",
+      "name_en": "Iowa",
+      "country": "US",
+      "law": "Iowa co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-ia",
+      "path": "US/IA",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-id",
+      "key": "us-id",
+      "name": "Idaho",
+      "name_en": "Idaho",
+      "country": "US",
+      "law": "Idaho co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-id",
+      "path": "US/ID",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-il",
+      "key": "us-il",
+      "name": "Illinois",
+      "name_en": "Illinois",
+      "country": "US",
+      "law": "Illinois Cooperative Act",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-il",
+      "path": "US/IL",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-in",
+      "key": "us-in",
+      "name": "Indiana",
+      "name_en": "Indiana",
+      "country": "US",
+      "law": "Indiana co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-in",
+      "path": "US/IN",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-ks",
+      "key": "us-ks",
+      "name": "Kansas",
+      "name_en": "Kansas",
+      "country": "US",
+      "law": "Kansas co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-ks",
+      "path": "US/KS",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-ky",
+      "key": "us-ky",
+      "name": "Kentucky",
+      "name_en": "Kentucky",
+      "country": "US",
+      "law": "Kentucky co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-ky",
+      "path": "US/KY",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-la",
+      "key": "us-la",
+      "name": "Louisiana",
+      "name_en": "Louisiana",
+      "country": "US",
+      "law": "Louisiana co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-la",
+      "path": "US/LA",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-ma",
+      "key": "us-ma",
+      "name": "Massachusetts",
+      "name_en": "Massachusetts",
+      "country": "US",
+      "law": "Massachusetts General Laws — Cooperative Corporations",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-ma",
+      "path": "US/MA",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-md",
+      "key": "us-md",
+      "name": "Maryland",
+      "name_en": "Maryland",
+      "country": "US",
+      "law": "Maryland co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-md",
+      "path": "US/MD",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-me",
+      "key": "us-me",
+      "name": "Maine",
+      "name_en": "Maine",
+      "country": "US",
+      "law": "Maine Cooperative Associations",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-me",
+      "path": "US/ME",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-mi",
+      "key": "us-mi",
+      "name": "Michigan",
+      "name_en": "Michigan",
+      "country": "US",
+      "law": "Michigan Cooperative Corporation Act",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-mi",
+      "path": "US/MI",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-mn",
+      "key": "us-mn",
+      "name": "Minnesota",
+      "name_en": "Minnesota",
+      "country": "US",
+      "law": "Minnesota Cooperative Associations Act",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-mn",
+      "path": "US/MN",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-mo",
+      "key": "us-mo",
+      "name": "Missouri",
+      "name_en": "Missouri",
+      "country": "US",
+      "law": "Missouri co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-mo",
+      "path": "US/MO",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-ms",
+      "key": "us-ms",
+      "name": "Mississippi",
+      "name_en": "Mississippi",
+      "country": "US",
+      "law": "Mississippi co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-ms",
+      "path": "US/MS",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-mt",
+      "key": "us-mt",
+      "name": "Montana",
+      "name_en": "Montana",
+      "country": "US",
+      "law": "Montana co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-mt",
+      "path": "US/MT",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-nc",
+      "key": "us-nc",
+      "name": "North Carolina",
+      "name_en": "North Carolina",
+      "country": "US",
+      "law": "North Carolina co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-nc",
+      "path": "US/NC",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-nd",
+      "key": "us-nd",
+      "name": "North Dakota",
+      "name_en": "North Dakota",
+      "country": "US",
+      "law": "North Dakota co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-nd",
+      "path": "US/ND",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-ne",
+      "key": "us-ne",
+      "name": "Nebraska",
+      "name_en": "Nebraska",
+      "country": "US",
+      "law": "Nebraska co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-ne",
+      "path": "US/NE",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-nh",
+      "key": "us-nh",
+      "name": "New Hampshire",
+      "name_en": "New Hampshire",
+      "country": "US",
+      "law": "New Hampshire co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-nh",
+      "path": "US/NH",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-nj",
+      "key": "us-nj",
+      "name": "New Jersey",
+      "name_en": "New Jersey",
+      "country": "US",
+      "law": "New Jersey co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-nj",
+      "path": "US/NJ",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-nm",
+      "key": "us-nm",
+      "name": "New Mexico",
+      "name_en": "New Mexico",
+      "country": "US",
+      "law": "New Mexico co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-nm",
+      "path": "US/NM",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-nv",
+      "key": "us-nv",
+      "name": "Nevada",
+      "name_en": "Nevada",
+      "country": "US",
+      "law": "Nevada co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-nv",
+      "path": "US/NV",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
       "id": "us-ny",
       "key": "us-ny",
       "name": "New York",
@@ -806,6 +1400,294 @@
       "last_verified": "2026-07-13",
       "generatorUrl": "web/generate.html?jur=us-ny",
       "path": "US/NY",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-oh",
+      "key": "us-oh",
+      "name": "Ohio",
+      "name_en": "Ohio",
+      "country": "US",
+      "law": "Ohio Cooperative Law",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-oh",
+      "path": "US/OH",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-ok",
+      "key": "us-ok",
+      "name": "Oklahoma",
+      "name_en": "Oklahoma",
+      "country": "US",
+      "law": "Oklahoma co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-ok",
+      "path": "US/OK",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-or",
+      "key": "us-or",
+      "name": "Oregon",
+      "name_en": "Oregon",
+      "country": "US",
+      "law": "Oregon Cooperative Corporation Act",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-or",
+      "path": "US/OR",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-pa",
+      "key": "us-pa",
+      "name": "Pennsylvania",
+      "name_en": "Pennsylvania",
+      "country": "US",
+      "law": "Pennsylvania Cooperative Corporation Law",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-pa",
+      "path": "US/PA",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-ri",
+      "key": "us-ri",
+      "name": "Rhode Island",
+      "name_en": "Rhode Island",
+      "country": "US",
+      "law": "Rhode Island co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-ri",
+      "path": "US/RI",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-sc",
+      "key": "us-sc",
+      "name": "South Carolina",
+      "name_en": "South Carolina",
+      "country": "US",
+      "law": "South Carolina co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-sc",
+      "path": "US/SC",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-sd",
+      "key": "us-sd",
+      "name": "South Dakota",
+      "name_en": "South Dakota",
+      "country": "US",
+      "law": "South Dakota co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-sd",
+      "path": "US/SD",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-tn",
+      "key": "us-tn",
+      "name": "Tennessee",
+      "name_en": "Tennessee",
+      "country": "US",
+      "law": "Tennessee co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-tn",
+      "path": "US/TN",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-tx",
+      "key": "us-tx",
+      "name": "Texas",
+      "name_en": "Texas",
+      "country": "US",
+      "law": "Texas Business Organizations Code — Cooperative Associations",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-tx",
+      "path": "US/TX",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-ut",
+      "key": "us-ut",
+      "name": "Utah",
+      "name_en": "Utah",
+      "country": "US",
+      "law": "Utah co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-ut",
+      "path": "US/UT",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-va",
+      "key": "us-va",
+      "name": "Virginia",
+      "name_en": "Virginia",
+      "country": "US",
+      "law": "Virginia co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-va",
+      "path": "US/VA",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-vt",
+      "key": "us-vt",
+      "name": "Vermont",
+      "name_en": "Vermont",
+      "country": "US",
+      "law": "Vermont Cooperative Corporations",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-vt",
+      "path": "US/VT",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-wa",
+      "key": "us-wa",
+      "name": "Washington",
+      "name_en": "Washington",
+      "country": "US",
+      "law": "Washington Cooperative Associations Act",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-wa",
+      "path": "US/WA",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-wi",
+      "key": "us-wi",
+      "name": "Wisconsin",
+      "name_en": "Wisconsin",
+      "country": "US",
+      "law": "Wisconsin Cooperative Associations Law",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-wi",
+      "path": "US/WI",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-wv",
+      "key": "us-wv",
+      "name": "West Virginia",
+      "name_en": "West Virginia",
+      "country": "US",
+      "law": "West Virginia co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-wv",
+      "path": "US/WV",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-wy",
+      "key": "us-wy",
+      "name": "Wyoming",
+      "name_en": "Wyoming",
+      "country": "US",
+      "law": "Wyoming co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-wy",
+      "path": "US/WY",
       "usable_in_studio": true,
       "runtime_readiness": {
         "status": "ready",
@@ -835,8 +1717,8 @@
     {
       "id": "ar",
       "key": "ar",
-      "name": "Argentina",
-      "name_en": "Argentina",
+      "name": "Argentina (national)",
+      "name_en": "Argentina (national)",
       "country": "AR",
       "law": "Ley de Cooperativas (Ley 20.337 y modificatorias)",
       "grade": "peer",
@@ -1015,8 +1897,8 @@
     {
       "id": "br",
       "key": "br",
-      "name": "Brasil",
-      "name_en": "Brasil",
+      "name": "Brazil (national)",
+      "name_en": "Brazil (national)",
       "country": "BR",
       "law": "Lei nº 5.764/1971 (Política Nacional de Cooperativismo) e alterações",
       "grade": "peer",
@@ -1159,7 +2041,7 @@
     {
       "id": "ch",
       "key": "ch",
-      "name": "Suisse",
+      "name": "Switzerland",
       "name_en": "Switzerland",
       "country": "CH",
       "law": "Code des obligations — société coopérative, art. 828 ss",
@@ -1177,8 +2059,8 @@
     {
       "id": "cn",
       "key": "cn",
-      "name": "中国",
-      "name_en": "中国",
+      "name": "China (national)",
+      "name_en": "China (national)",
       "country": "CN",
       "law": "Law of the People's Republic of China on Farmers' Professional Cooperatives (and related co-op forms)",
       "grade": "peer",
@@ -1195,8 +2077,8 @@
     {
       "id": "de",
       "key": "de",
-      "name": "Deutschland",
-      "name_en": "Deutschland",
+      "name": "Germany (national)",
+      "name_en": "Germany (national)",
       "country": "DE",
       "law": "Genossenschaftsgesetz (GenG)",
       "grade": "peer",
@@ -1213,8 +2095,8 @@
     {
       "id": "es",
       "key": "es",
-      "name": "España (ámbito estatal)",
-      "name_en": "España (ámbito estatal)",
+      "name": "Spain (national scope)",
+      "name_en": "Spain (national scope)",
       "country": "ES",
       "law": "Ley 27/1999, de 16 de julio, de Cooperativas",
       "grade": "peer",
@@ -1249,8 +2131,8 @@
     {
       "id": "fi",
       "key": "fi",
-      "name": "Suomi",
-      "name_en": "Suomi",
+      "name": "Finland",
+      "name_en": "Finland",
       "country": "FI",
       "law": "Osuuskuntalaki 421/2013",
       "grade": "peer",
@@ -1321,8 +2203,8 @@
     {
       "id": "id",
       "key": "id",
-      "name": "Indonesia",
-      "name_en": "Indonesia",
+      "name": "Indonesia (national)",
+      "name_en": "Indonesia (national)",
       "country": "ID",
       "law": "Undang-Undang Perkoperasian (Cooperative Law — verify current number)",
       "grade": "peer",
@@ -1375,8 +2257,8 @@
     {
       "id": "it",
       "key": "it",
-      "name": "Italia",
-      "name_en": "Italia",
+      "name": "Italy (national)",
+      "name_en": "Italy (national)",
       "country": "IT",
       "law": "Codice civile (titolo VI società cooperative) e leggi speciali",
       "grade": "peer",
@@ -1393,8 +2275,8 @@
     {
       "id": "jp",
       "key": "jp",
-      "name": "日本",
-      "name_en": "日本",
+      "name": "Japan (national / multi-act)",
+      "name_en": "Japan (national / multi-act)",
       "country": "JP",
       "law": "Sectoral co-op acts (e.g. Agricultural Co-operatives Act, Consumer Co-operative Act) — map by type",
       "grade": "peer",
@@ -1429,8 +2311,8 @@
     {
       "id": "kr",
       "key": "kr",
-      "name": "대한민국",
-      "name_en": "대한민국",
+      "name": "Korea (national)",
+      "name_en": "Korea (national)",
       "country": "KR",
       "law": "Framework Act on Cooperatives / related sectoral acts",
       "grade": "peer",
@@ -1447,8 +2329,8 @@
     {
       "id": "mx",
       "key": "mx",
-      "name": "México",
-      "name_en": "México",
+      "name": "Mexico (national)",
+      "name_en": "Mexico (national)",
       "country": "MX",
       "law": "Ley General de Sociedades Cooperativas",
       "grade": "peer",
@@ -1519,8 +2401,8 @@
     {
       "id": "ru",
       "key": "ru",
-      "name": "Россия",
-      "name_en": "Россия",
+      "name": "Russia (national)",
+      "name_en": "Russia (national)",
       "country": "RU",
       "law": "Federal laws on production / consumer cooperatives (verify current titles)",
       "grade": "peer",
@@ -1537,8 +2419,8 @@
     {
       "id": "sa",
       "key": "sa",
-      "name": "السعودية",
-      "name_en": "السعودية",
+      "name": "Saudi Arabia (national)",
+      "name_en": "Saudi Arabia (national)",
       "country": "SA",
       "law": "Cooperative Societies Law / related regulations (verify official title)",
       "grade": "peer",
@@ -1573,8 +2455,8 @@
     {
       "id": "tr",
       "key": "tr",
-      "name": "Türkiye",
-      "name_en": "Türkiye",
+      "name": "Türkiye (national)",
+      "name_en": "Türkiye (national)",
       "country": "TR",
       "law": "Kooperatifler Kanunu (Cooperatives Law — verify number)",
       "grade": "peer",
@@ -1582,6 +2464,78 @@
       "last_verified": "2026-07-13",
       "generatorUrl": "web/generate.html?jur=tr",
       "path": "TR",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-ak",
+      "key": "us-ak",
+      "name": "Alaska",
+      "name_en": "Alaska",
+      "country": "US",
+      "law": "Alaska co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-ak",
+      "path": "US/AK",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-al",
+      "key": "us-al",
+      "name": "Alabama",
+      "name_en": "Alabama",
+      "country": "US",
+      "law": "Alabama co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-al",
+      "path": "US/AL",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-ar",
+      "key": "us-ar",
+      "name": "Arkansas",
+      "name_en": "Arkansas",
+      "country": "US",
+      "law": "Arkansas co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-ar",
+      "path": "US/AR",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-az",
+      "key": "us-az",
+      "name": "Arizona",
+      "name_en": "Arizona",
+      "country": "US",
+      "law": "Arizona co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-az",
+      "path": "US/AZ",
       "usable_in_studio": true,
       "runtime_readiness": {
         "status": "ready",
@@ -1607,6 +2561,78 @@
       }
     },
     {
+      "id": "us-co",
+      "key": "us-co",
+      "name": "Colorado",
+      "name_en": "Colorado",
+      "country": "US",
+      "law": "Colorado Cooperative Corporations Act",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-co",
+      "path": "US/CO",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-ct",
+      "key": "us-ct",
+      "name": "Connecticut",
+      "name_en": "Connecticut",
+      "country": "US",
+      "law": "Connecticut co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-ct",
+      "path": "US/CT",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-dc",
+      "key": "us-dc",
+      "name": "District of Columbia",
+      "name_en": "District of Columbia",
+      "country": "US",
+      "law": "District of Columbia Cooperative Association Act",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-dc",
+      "path": "US/DC",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-de",
+      "key": "us-de",
+      "name": "Delaware",
+      "name_en": "Delaware",
+      "country": "US",
+      "law": "Delaware co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-de",
+      "path": "US/DE",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
       "id": "us-fed",
       "key": "us-fed",
       "name": "United States (federal)",
@@ -1625,6 +2651,456 @@
       }
     },
     {
+      "id": "us-fl",
+      "key": "us-fl",
+      "name": "Florida",
+      "name_en": "Florida",
+      "country": "US",
+      "law": "Florida co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-fl",
+      "path": "US/FL",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-ga",
+      "key": "us-ga",
+      "name": "Georgia",
+      "name_en": "Georgia",
+      "country": "US",
+      "law": "Georgia co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-ga",
+      "path": "US/GA",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-hi",
+      "key": "us-hi",
+      "name": "Hawaii",
+      "name_en": "Hawaii",
+      "country": "US",
+      "law": "Hawaii co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-hi",
+      "path": "US/HI",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-ia",
+      "key": "us-ia",
+      "name": "Iowa",
+      "name_en": "Iowa",
+      "country": "US",
+      "law": "Iowa co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-ia",
+      "path": "US/IA",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-id",
+      "key": "us-id",
+      "name": "Idaho",
+      "name_en": "Idaho",
+      "country": "US",
+      "law": "Idaho co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-id",
+      "path": "US/ID",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-il",
+      "key": "us-il",
+      "name": "Illinois",
+      "name_en": "Illinois",
+      "country": "US",
+      "law": "Illinois Cooperative Act",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-il",
+      "path": "US/IL",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-in",
+      "key": "us-in",
+      "name": "Indiana",
+      "name_en": "Indiana",
+      "country": "US",
+      "law": "Indiana co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-in",
+      "path": "US/IN",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-ks",
+      "key": "us-ks",
+      "name": "Kansas",
+      "name_en": "Kansas",
+      "country": "US",
+      "law": "Kansas co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-ks",
+      "path": "US/KS",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-ky",
+      "key": "us-ky",
+      "name": "Kentucky",
+      "name_en": "Kentucky",
+      "country": "US",
+      "law": "Kentucky co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-ky",
+      "path": "US/KY",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-la",
+      "key": "us-la",
+      "name": "Louisiana",
+      "name_en": "Louisiana",
+      "country": "US",
+      "law": "Louisiana co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-la",
+      "path": "US/LA",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-ma",
+      "key": "us-ma",
+      "name": "Massachusetts",
+      "name_en": "Massachusetts",
+      "country": "US",
+      "law": "Massachusetts General Laws — Cooperative Corporations",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-ma",
+      "path": "US/MA",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-md",
+      "key": "us-md",
+      "name": "Maryland",
+      "name_en": "Maryland",
+      "country": "US",
+      "law": "Maryland co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-md",
+      "path": "US/MD",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-me",
+      "key": "us-me",
+      "name": "Maine",
+      "name_en": "Maine",
+      "country": "US",
+      "law": "Maine Cooperative Associations",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-me",
+      "path": "US/ME",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-mi",
+      "key": "us-mi",
+      "name": "Michigan",
+      "name_en": "Michigan",
+      "country": "US",
+      "law": "Michigan Cooperative Corporation Act",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-mi",
+      "path": "US/MI",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-mn",
+      "key": "us-mn",
+      "name": "Minnesota",
+      "name_en": "Minnesota",
+      "country": "US",
+      "law": "Minnesota Cooperative Associations Act",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-mn",
+      "path": "US/MN",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-mo",
+      "key": "us-mo",
+      "name": "Missouri",
+      "name_en": "Missouri",
+      "country": "US",
+      "law": "Missouri co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-mo",
+      "path": "US/MO",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-ms",
+      "key": "us-ms",
+      "name": "Mississippi",
+      "name_en": "Mississippi",
+      "country": "US",
+      "law": "Mississippi co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-ms",
+      "path": "US/MS",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-mt",
+      "key": "us-mt",
+      "name": "Montana",
+      "name_en": "Montana",
+      "country": "US",
+      "law": "Montana co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-mt",
+      "path": "US/MT",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-nc",
+      "key": "us-nc",
+      "name": "North Carolina",
+      "name_en": "North Carolina",
+      "country": "US",
+      "law": "North Carolina co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-nc",
+      "path": "US/NC",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-nd",
+      "key": "us-nd",
+      "name": "North Dakota",
+      "name_en": "North Dakota",
+      "country": "US",
+      "law": "North Dakota co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-nd",
+      "path": "US/ND",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-ne",
+      "key": "us-ne",
+      "name": "Nebraska",
+      "name_en": "Nebraska",
+      "country": "US",
+      "law": "Nebraska co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-ne",
+      "path": "US/NE",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-nh",
+      "key": "us-nh",
+      "name": "New Hampshire",
+      "name_en": "New Hampshire",
+      "country": "US",
+      "law": "New Hampshire co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-nh",
+      "path": "US/NH",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-nj",
+      "key": "us-nj",
+      "name": "New Jersey",
+      "name_en": "New Jersey",
+      "country": "US",
+      "law": "New Jersey co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-nj",
+      "path": "US/NJ",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-nm",
+      "key": "us-nm",
+      "name": "New Mexico",
+      "name_en": "New Mexico",
+      "country": "US",
+      "law": "New Mexico co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-nm",
+      "path": "US/NM",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-nv",
+      "key": "us-nv",
+      "name": "Nevada",
+      "name_en": "Nevada",
+      "country": "US",
+      "law": "Nevada co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-nv",
+      "path": "US/NV",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
       "id": "us-ny",
       "key": "us-ny",
       "name": "New York",
@@ -1636,6 +3112,294 @@
       "last_verified": "2026-07-13",
       "generatorUrl": "web/generate.html?jur=us-ny",
       "path": "US/NY",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-oh",
+      "key": "us-oh",
+      "name": "Ohio",
+      "name_en": "Ohio",
+      "country": "US",
+      "law": "Ohio Cooperative Law",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-oh",
+      "path": "US/OH",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-ok",
+      "key": "us-ok",
+      "name": "Oklahoma",
+      "name_en": "Oklahoma",
+      "country": "US",
+      "law": "Oklahoma co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-ok",
+      "path": "US/OK",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-or",
+      "key": "us-or",
+      "name": "Oregon",
+      "name_en": "Oregon",
+      "country": "US",
+      "law": "Oregon Cooperative Corporation Act",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-or",
+      "path": "US/OR",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-pa",
+      "key": "us-pa",
+      "name": "Pennsylvania",
+      "name_en": "Pennsylvania",
+      "country": "US",
+      "law": "Pennsylvania Cooperative Corporation Law",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-pa",
+      "path": "US/PA",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-ri",
+      "key": "us-ri",
+      "name": "Rhode Island",
+      "name_en": "Rhode Island",
+      "country": "US",
+      "law": "Rhode Island co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-ri",
+      "path": "US/RI",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-sc",
+      "key": "us-sc",
+      "name": "South Carolina",
+      "name_en": "South Carolina",
+      "country": "US",
+      "law": "South Carolina co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-sc",
+      "path": "US/SC",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-sd",
+      "key": "us-sd",
+      "name": "South Dakota",
+      "name_en": "South Dakota",
+      "country": "US",
+      "law": "South Dakota co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-sd",
+      "path": "US/SD",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-tn",
+      "key": "us-tn",
+      "name": "Tennessee",
+      "name_en": "Tennessee",
+      "country": "US",
+      "law": "Tennessee co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-tn",
+      "path": "US/TN",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-tx",
+      "key": "us-tx",
+      "name": "Texas",
+      "name_en": "Texas",
+      "country": "US",
+      "law": "Texas Business Organizations Code — Cooperative Associations",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-tx",
+      "path": "US/TX",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-ut",
+      "key": "us-ut",
+      "name": "Utah",
+      "name_en": "Utah",
+      "country": "US",
+      "law": "Utah co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-ut",
+      "path": "US/UT",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-va",
+      "key": "us-va",
+      "name": "Virginia",
+      "name_en": "Virginia",
+      "country": "US",
+      "law": "Virginia co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-va",
+      "path": "US/VA",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-vt",
+      "key": "us-vt",
+      "name": "Vermont",
+      "name_en": "Vermont",
+      "country": "US",
+      "law": "Vermont Cooperative Corporations",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-vt",
+      "path": "US/VT",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-wa",
+      "key": "us-wa",
+      "name": "Washington",
+      "name_en": "Washington",
+      "country": "US",
+      "law": "Washington Cooperative Associations Act",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-wa",
+      "path": "US/WA",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-wi",
+      "key": "us-wi",
+      "name": "Wisconsin",
+      "name_en": "Wisconsin",
+      "country": "US",
+      "law": "Wisconsin Cooperative Associations Law",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-wi",
+      "path": "US/WI",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-wv",
+      "key": "us-wv",
+      "name": "West Virginia",
+      "name_en": "West Virginia",
+      "country": "US",
+      "law": "West Virginia co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-wv",
+      "path": "US/WV",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "us-wy",
+      "key": "us-wy",
+      "name": "Wyoming",
+      "name_en": "Wyoming",
+      "country": "US",
+      "law": "Wyoming co-operative / association statute (verify)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": "2026-07-25",
+      "generatorUrl": "web/generate.html?jur=us-wy",
+      "path": "US/WY",
       "usable_in_studio": true,
       "runtime_readiness": {
         "status": "ready",
@@ -1663,9 +3427,9 @@
   ],
   "draft": [],
   "counts": {
-    "total": 46,
-    "peer": 46,
+    "total": 95,
+    "peer": 95,
     "SX": 0,
-    "ready": 46
+    "ready": 95
   }
 }
