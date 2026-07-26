@@ -1,0 +1,577 @@
+{
+  "schema_version": "1",
+  "generated_at": "2026-07-26T04:53:31Z",
+  "source_commit": "5e2d46626135f48d83a7e0cc1f85a7296eb9829a",
+  "packs": {
+    "ar": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/ar/ar@1.0.0.json",
+      "content_hash": "sha256:d2b2cb3a9b63489f11553af4617bfe17221753b7c2995b29f39c6e0acbe29a20"
+    },
+    "au": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/au/au@1.0.0.json",
+      "content_hash": "sha256:6931e52700d297febae1e5c81a106eeb225ec33e83f1d97ce657726d235af087"
+    },
+    "au-act": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/au-act/au-act@1.0.0.json",
+      "content_hash": "sha256:72852205cb4710f6db12f06fc6e71740765bea19419a733acc05b7020fe92e2d"
+    },
+    "au-nsw": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/au-nsw/au-nsw@1.0.0.json",
+      "content_hash": "sha256:5948f2cd23969244b42adf0a42934aa2ef19516c60eefd7e0ac1da6c6dc62618"
+    },
+    "au-nt": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/au-nt/au-nt@1.0.0.json",
+      "content_hash": "sha256:bfb3a8bfb537983a1d38e0c568210f8dd2e7f8764c03c778b58153b567a7c082"
+    },
+    "au-qld": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/au-qld/au-qld@1.0.0.json",
+      "content_hash": "sha256:39be958776dc29db35915de26bb14d90e3f59b15b91cc2095ae9c98a609b2eb7"
+    },
+    "au-sa": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/au-sa/au-sa@1.0.0.json",
+      "content_hash": "sha256:731d2e877836432d29217743ce6166fba9c9ae2f1da015c2dbe236db552c574e"
+    },
+    "au-tas": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/au-tas/au-tas@1.0.0.json",
+      "content_hash": "sha256:787e48101824fe810485711ef70e9d6780f3cb52065810e97c6b5d17c0d49fe5"
+    },
+    "au-vic": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/au-vic/au-vic@1.0.0.json",
+      "content_hash": "sha256:d52d2ffc9cc57948f795701354cbe8fd8f90c34dec6b54b02fa12f1d96dbc192"
+    },
+    "au-wa": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/au-wa/au-wa@1.0.0.json",
+      "content_hash": "sha256:216f0dcb09511f7c71f5573c1d66ba895fea00d4486e76955c08c40ee91551fb"
+    },
+    "br": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/br/br@1.0.0.json",
+      "content_hash": "sha256:2b9789980c8045abe1181efb5a53280df8b3e0204c35a4878fd14e33576aedcc"
+    },
+    "ca-ab": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/ca-ab/ca-ab@1.0.0.json",
+      "content_hash": "sha256:40fb2e799617f737a7a0be46e54504f12b8797c0aacf7f5dca42b839be0fccf8"
+    },
+    "ca-bc": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/ca-bc/ca-bc@1.0.0.json",
+      "content_hash": "sha256:f6354b187418990d76e9680168ff9c9d2bdeabded01149f2a457344831fc11e8"
+    },
+    "ca-fed": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/ca-fed/ca-fed@1.0.0.json",
+      "content_hash": "sha256:f1167a0894fb8555f39aa8c1b298c9c4bb91484291559ea3bd13262f09a8bcb1"
+    },
+    "ca-mb": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/ca-mb/ca-mb@1.0.0.json",
+      "content_hash": "sha256:dc00ad33ed98eb27033b0a85f8d79b1418cae1a4d80c190cd6691bf328851268"
+    },
+    "ca-on": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/ca-on/ca-on@1.0.0.json",
+      "content_hash": "sha256:35a53c04f1348f6764fe64e4f91262f0123ab4a19982452a2c67ee99b24f744c"
+    },
+    "ca-qc": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/ca-qc/ca-qc@1.0.0.json",
+      "content_hash": "sha256:37ca64978c8015acda59bc0ec510fed1e49bc4af0f3bf66c8de57ddc22aa635b"
+    },
+    "ca-sk": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/ca-sk/ca-sk@1.0.0.json",
+      "content_hash": "sha256:07d56edb8df778843679cc60c1c7a31a747734427a65bc0bafe1a21cf9576633"
+    },
+    "ch": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/ch/ch@1.0.0.json",
+      "content_hash": "sha256:202251587eaad9a9ace6e7e8916f3b79a082b1cd122d8384581beb0342a1c262"
+    },
+    "cn": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/cn/cn@1.0.0.json",
+      "content_hash": "sha256:4b53a1e8aa9fb8092d6727062cc42b152d59d1d417edff05a2db07d80abd2412"
+    },
+    "de": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/de/de@1.0.0.json",
+      "content_hash": "sha256:c559870ca18abb3de78033a280d6bbae6ae59ee4711ac11573077b73ba59f474"
+    },
+    "es": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/es/es@1.0.0.json",
+      "content_hash": "sha256:260806a3fe816477e47dba3c4d4103f1d9307c5cc649ee62d4cfa6520a442d86"
+    },
+    "eu-sce": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/eu-sce/eu-sce@1.0.0.json",
+      "content_hash": "sha256:8b2a1b7cccf95a2ad7676249f5b4a5d19d425e715df8e42259e2286bda0850da"
+    },
+    "fi": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/fi/fi@1.0.0.json",
+      "content_hash": "sha256:5d7f755e0717e1fc5ac0657962158cc8c1c2c7b95bdd90876b4b065765ff2e39"
+    },
+    "fr": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/fr/fr@1.0.0.json",
+      "content_hash": "sha256:d3ff135c73c3ee1f0df56cf817cedb6760c8860f0b80027d2d02ff971f90fe58"
+    },
+    "gb-ews": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/gb-ews/gb-ews@1.0.0.json",
+      "content_hash": "sha256:9f7a01490cd1c29a1a2366a90c4b44a63942511f15b8d6692b11e70351761da0"
+    },
+    "gb-sct": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/gb-sct/gb-sct@1.0.0.json",
+      "content_hash": "sha256:3851d922c0b7edaa64fccf87288b89c3c5da097b0ea4cce664b81c3f803e301b"
+    },
+    "id": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/id/id@1.0.0.json",
+      "content_hash": "sha256:20e275741774e28015f6d152b4f5f1a24680ead451e4d4376f7da95ec49411f2"
+    },
+    "in-mh": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/in-mh/in-mh@1.0.0.json",
+      "content_hash": "sha256:82061d24e940178aeb0dcd8a3fac87c81d10658ede32e3e2499de1b12141152e"
+    },
+    "in-multi": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/in-multi/in-multi@1.0.0.json",
+      "content_hash": "sha256:2245de964eeb95d9c3af7c96dd23bef935f02b05612b8fbb4ac44e3ecf551bad"
+    },
+    "it": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/it/it@1.0.0.json",
+      "content_hash": "sha256:1032adb6aa30805ff9bd7d0128c7d01bed7e465b4bef606665dfe421c0c652e6"
+    },
+    "jp": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/jp/jp@1.0.0.json",
+      "content_hash": "sha256:262c67a097e9434f6cf214f73a5a3dae47ff8cbd34cb8718ebca6b95c38578ca"
+    },
+    "ke": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/ke/ke@1.0.0.json",
+      "content_hash": "sha256:4cb9875271a2a11e51233acbaa4a193502c13dbc583faadc36a471cc77ed9945"
+    },
+    "kr": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/kr/kr@1.0.0.json",
+      "content_hash": "sha256:ca1ce8041c2f406601b7244a36ef7b0572294144cf133546ff618196e13c8186"
+    },
+    "mx": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/mx/mx@1.0.0.json",
+      "content_hash": "sha256:a2292db25f4751e5bbe429394664f1d819ceba1f3c6acba23e871b195f83b6bc"
+    },
+    "nz": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/nz/nz@1.0.0.json",
+      "content_hash": "sha256:6c5fc559ff64f4ae5c951ef60ec548de3497a4609d0b5c4e138da1d8e06e9968"
+    },
+    "ph": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/ph/ph@1.0.0.json",
+      "content_hash": "sha256:ef51e66043245bbf683b5c4edb6afbd098fb7a313eb711649a2612bf176dcbbf"
+    },
+    "pt": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/pt/pt@1.0.0.json",
+      "content_hash": "sha256:6e00586a4013e1f8cf7a2b6e599134ba68bc70710ad25abb2e8529b397d8cf0c"
+    },
+    "ru": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/ru/ru@1.0.0.json",
+      "content_hash": "sha256:0570f08aad307c2393afe0c6596b65cfda1ec62f68bd9446e633a44a77fc4975"
+    },
+    "sa": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/sa/sa@1.0.0.json",
+      "content_hash": "sha256:74db575fa5d6e5351f044dbd2a154770153544204002586d96b8043b6cfb122b"
+    },
+    "sg": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/sg/sg@1.0.0.json",
+      "content_hash": "sha256:4dfc5038230365cc8f3658af67c8668048745cd78eaa02ad457a3ef6733fba73"
+    },
+    "tr": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/tr/tr@1.0.0.json",
+      "content_hash": "sha256:a5d570a3a4fcc3bdec7386a235fcf121f510d5fd541f5eaf14c8f80387cc2c84"
+    },
+    "us-ak": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-ak/us-ak@1.0.0.json",
+      "content_hash": "sha256:a92beb790f59a64650a71683cdbee8a56eb144d178acfce1ad2a034eb72b4ba4"
+    },
+    "us-al": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-al/us-al@1.0.0.json",
+      "content_hash": "sha256:18763b57affbcd1b9b081cca0507f5982c895d25898f74d64cd53528d5992b9c"
+    },
+    "us-ar": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-ar/us-ar@1.0.0.json",
+      "content_hash": "sha256:27cb33f2d7ab7b685857e55276a057e75bd3493461988e11b7e937971a7f5682"
+    },
+    "us-az": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-az/us-az@1.0.0.json",
+      "content_hash": "sha256:d4a9265b070e11e0b4dff226f356a81a8da8aa67cc310459ebe538f321d9723c"
+    },
+    "us-ca": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-ca/us-ca@1.0.0.json",
+      "content_hash": "sha256:05813db96911e93e5789e97d97182d228d9476f2d2885ba0d28fc0ffe17584b2"
+    },
+    "us-co": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-co/us-co@1.0.0.json",
+      "content_hash": "sha256:a2aee1f41327e8e0faa30c7eef2a5d715443636891df12453a3c1d7b7a5c43fd"
+    },
+    "us-ct": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-ct/us-ct@1.0.0.json",
+      "content_hash": "sha256:1fd4ef45cb42784c35dcaba681bec2d2cf1df1f79ca21e76a4d4ecb116e690e5"
+    },
+    "us-dc": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-dc/us-dc@1.0.0.json",
+      "content_hash": "sha256:f23a06e2091631c95fbdf20361a4d1fc335efd2e0c6d31cd30428018610f30f0"
+    },
+    "us-de": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-de/us-de@1.0.0.json",
+      "content_hash": "sha256:afc3453ff50f67d23f28bad043839687620845bb31af81261205d448e3423e9e"
+    },
+    "us-fed": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-fed/us-fed@1.0.0.json",
+      "content_hash": "sha256:22f342eefa588ee86a0d6624d5d12a26248a2c995c234294a44a1cbab247e437"
+    },
+    "us-fl": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-fl/us-fl@1.0.0.json",
+      "content_hash": "sha256:ccc55e39cdd9a493d4d507d43512779e88ff7f18b6c9b96180be65ad426c34bd"
+    },
+    "us-ga": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-ga/us-ga@1.0.0.json",
+      "content_hash": "sha256:93caeaff8f989131de070753655b38468b5ec0bc9b8036588047460b825d643a"
+    },
+    "us-hi": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-hi/us-hi@1.0.0.json",
+      "content_hash": "sha256:75ac2ea1eebe1fa956520936d05f2afaf45b8a8019e08bac3b802b089ff42875"
+    },
+    "us-ia": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-ia/us-ia@1.0.0.json",
+      "content_hash": "sha256:bac2bdfab156692947aa82a2a49b45c2896aad8c2b422dd15041fe409c1546fc"
+    },
+    "us-id": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-id/us-id@1.0.0.json",
+      "content_hash": "sha256:46ff181dfd2914d8fbaffb693ac729918f2c3e9f68f72aae64b6a2b7b5bbd31a"
+    },
+    "us-il": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-il/us-il@1.0.0.json",
+      "content_hash": "sha256:6a8b4dee1feaf13a824ee6642827ea08df75164298e2ce4a752f5f8d48cf8d94"
+    },
+    "us-in": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-in/us-in@1.0.0.json",
+      "content_hash": "sha256:c8311685be78afedc41c3c5e6e2369fdde8c89a11c7203b48135793b1b412df3"
+    },
+    "us-ks": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-ks/us-ks@1.0.0.json",
+      "content_hash": "sha256:5f65799cf30c25e17e2e9e7e24c69a4852c6f935feb728a53aa8442a71ab2ee2"
+    },
+    "us-ky": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-ky/us-ky@1.0.0.json",
+      "content_hash": "sha256:a3c7ead8155895b8de2ad3617b77bab5eeebbdbafc0f144bcdce409379dcb098"
+    },
+    "us-la": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-la/us-la@1.0.0.json",
+      "content_hash": "sha256:97c3bb1692777d23131baf2cdd133f13f49571477036ccf77a3e7edcb17898e4"
+    },
+    "us-ma": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-ma/us-ma@1.0.0.json",
+      "content_hash": "sha256:065a4207b3362b445baf1c8d13fc60c5e79035f525dd5566ced55a81898feb8e"
+    },
+    "us-md": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-md/us-md@1.0.0.json",
+      "content_hash": "sha256:788bea2879fc0b5fb59ffe409140a08b78c2432afd81b23e08c474ddfdbfcd01"
+    },
+    "us-me": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-me/us-me@1.0.0.json",
+      "content_hash": "sha256:090cb078c4ad6704caf363ad5026ecb4a3d56eead177f1b6b5ee7dbd0720589f"
+    },
+    "us-mi": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-mi/us-mi@1.0.0.json",
+      "content_hash": "sha256:882601ada29a6c427d12d8e6ce147b60c2fc563aed854c28b983471d5df8d859"
+    },
+    "us-mn": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-mn/us-mn@1.0.0.json",
+      "content_hash": "sha256:1e2a7e9481d1110e9642960eb6ce54100efb23383342d20312dfd349295a8eaa"
+    },
+    "us-mo": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-mo/us-mo@1.0.0.json",
+      "content_hash": "sha256:93972d89900472b45f10a12c87a4f0f890a1be738d0798f90d13729d50eaffc3"
+    },
+    "us-ms": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-ms/us-ms@1.0.0.json",
+      "content_hash": "sha256:3b61eb35ac896688a2a334518e82a9cc9c9ef0f0d61c80aaa94468a98036dd1a"
+    },
+    "us-mt": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-mt/us-mt@1.0.0.json",
+      "content_hash": "sha256:834cd7bc58e09516c857231fbb767f6276c6c653990108ba09905f898ffdb0e6"
+    },
+    "us-nc": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-nc/us-nc@1.0.0.json",
+      "content_hash": "sha256:fad8c1b6d6ea9c174301b818489d62d2f6ee57013da259afc45b2d30199e2274"
+    },
+    "us-nd": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-nd/us-nd@1.0.0.json",
+      "content_hash": "sha256:4242f5d7d34318a9ba93673dcf0889a806a8c09521bf4fdc3487b8d52bc0bfca"
+    },
+    "us-ne": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-ne/us-ne@1.0.0.json",
+      "content_hash": "sha256:fc598369582400ac591ea26d58dc8605dd56dae6f392ad6a553157bfba8505a1"
+    },
+    "us-nh": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-nh/us-nh@1.0.0.json",
+      "content_hash": "sha256:ca4a836564e5f67770932dab7e12e55772470d0abb899728ef7a913b6cf6fce7"
+    },
+    "us-nj": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-nj/us-nj@1.0.0.json",
+      "content_hash": "sha256:c7979a7861fa23ae46e9b77348d33c530d96f2af307d4008bab9b084107f1482"
+    },
+    "us-nm": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-nm/us-nm@1.0.0.json",
+      "content_hash": "sha256:b38a6cb8801014518a5ebf10033b41953ef80cc0db37c942a5494355d064c5c1"
+    },
+    "us-nv": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-nv/us-nv@1.0.0.json",
+      "content_hash": "sha256:1e808fbfa8e0a68041bd1b1f1c65a48f552895583a2b51409385579ca8eb0360"
+    },
+    "us-ny": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-ny/us-ny@1.0.0.json",
+      "content_hash": "sha256:eb14fb1b6487a4c5467a6a27720df0c791e3e84d0efd0dff07d98d8d91252226"
+    },
+    "us-oh": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-oh/us-oh@1.0.0.json",
+      "content_hash": "sha256:a5d0379934409beb9f9383a63e99f0d9caeb37a7bd55be7885d99dfb8cb24f8f"
+    },
+    "us-ok": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-ok/us-ok@1.0.0.json",
+      "content_hash": "sha256:543eacf7a0f93398753fdca6af0a039499b0562155c9d4f957a20b51ef1beac1"
+    },
+    "us-or": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-or/us-or@1.0.0.json",
+      "content_hash": "sha256:ad350a592c659a5776163187a3a2920bbf0a41a50ef1acddf191f45f983fd044"
+    },
+    "us-pa": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-pa/us-pa@1.0.0.json",
+      "content_hash": "sha256:d66894a907697afdb75fee4dc4c969514588d84c80df2fe415a3d14ecf36e371"
+    },
+    "us-ri": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-ri/us-ri@1.0.0.json",
+      "content_hash": "sha256:2155681496606442d52f0e5682c34c4f09e7ee7e216f29a304b34cbb0c768e6b"
+    },
+    "us-sc": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-sc/us-sc@1.0.0.json",
+      "content_hash": "sha256:1478faf7798b5155a39121099b2ccab366069e2374553e99d63e60f177d84c89"
+    },
+    "us-sd": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-sd/us-sd@1.0.0.json",
+      "content_hash": "sha256:bf6861734a229fd7e0ce243cfed8f8cd494d8b2374a6e9d6737cc1f8f1f8f5f9"
+    },
+    "us-tn": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-tn/us-tn@1.0.0.json",
+      "content_hash": "sha256:c3dd4caa39fa49d774580867937fa970f4c966ddb7e59fa2b27219d78a7b0d92"
+    },
+    "us-tx": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-tx/us-tx@1.0.0.json",
+      "content_hash": "sha256:4f129641ba9ae5e6800fda1319e007beb54b60b658fc0737a16788adabb06bdb"
+    },
+    "us-ut": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-ut/us-ut@1.0.0.json",
+      "content_hash": "sha256:08ac9c05839d48f70c03d6666a165d082db141baec19a0af96dfa4c7bcfc5f1a"
+    },
+    "us-va": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-va/us-va@1.0.0.json",
+      "content_hash": "sha256:247a5aff7da8433bbc0f42b7c5e05205734f05a8001ff57fc6f15ab8ee675f40"
+    },
+    "us-vt": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-vt/us-vt@1.0.0.json",
+      "content_hash": "sha256:9a64d7a847f0137c030bd498cc4cda9adabeea42d9ead2b51e6aa44ecd3c7627"
+    },
+    "us-wa": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-wa/us-wa@1.0.0.json",
+      "content_hash": "sha256:64875fd1c18b0eb73788867f4e668699233b3a515c2e19edb3986dea49bd8c29"
+    },
+    "us-wi": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-wi/us-wi@1.0.0.json",
+      "content_hash": "sha256:12319574cac7a85c9e35c55282e8f86f5d02b7d621e4785cadc920ac7ae58f35"
+    },
+    "us-wv": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-wv/us-wv@1.0.0.json",
+      "content_hash": "sha256:1094083bafab61bfd83bf66d96763ed58e3b77630db52365c2802e65a70e538c"
+    },
+    "us-wy": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-wy/us-wy@1.0.0.json",
+      "content_hash": "sha256:ac7c5d5a01bf3082c32f7251a3ae15d809cf63d5724e5889dfada8d92032616a"
+    },
+    "za": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/za/za@1.0.0.json",
+      "content_hash": "sha256:1d81e62a9e64751f029b77841e463b68e4563f2dab0111ed5f84584f9d6e933b"
+    }
+  }
+}
