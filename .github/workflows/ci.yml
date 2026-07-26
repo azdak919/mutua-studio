@@ -21,7 +21,9 @@ jobs:
         run: node --test tests/*.test.js
       - name: No node_modules references in deployed pages
         run: |
-          if grep -rn "node_modules" index.html web/*.html; then
+          # Match real paths ("node_modules/…"), not the prose explaining why
+          # JSZip is vendored — that comment names node_modules without a slash.
+          if grep -rn "node_modules/" index.html web/*.html; then
             echo "Deployed pages must not reference node_modules (not present on Pages)."
             exit 1
           fi
