@@ -6,7 +6,7 @@
   "specVersion": "1.0.0",
   "grade": "peer",
   "sourceCommit": "7c69e6133e55398f776dd8f8bdb8363479cf7615",
-  "generatedAt": "2026-07-26T05:03:50Z",
+  "generatedAt": "2026-07-26T05:05:26Z",
   "lastVerified": "2026-07-26",
   "status": "scaffold",
   "path": "SG",
@@ -241,7 +241,7 @@
   "coverage": {
     "has_concordance": false,
     "has_statuts": false,
-    "has_intent_map": false,
+    "has_intent_map": true,
     "has_form_options": true
   },
   "templates": {},
@@ -279,15 +279,15 @@
     "missing": []
   },
   "depthSignal": {
-    "label": "base",
-    "label_fr": "structure de base",
-    "label_en": "base structure",
+    "label": "enriched",
+    "label_fr": "données locales enrichies",
+    "label_en": "locally enriched data",
     "signals": {
       "concordance": false,
       "statuts": false,
-      "intent_map": false,
+      "intent_map": true,
       "form_options": true
     }
   },
-  "contentHash": "sha256:e6e4a4faa76514939a3dabd49a8d10f46a807b1ea839f2c3819a9a1a43ce50f3"
+  "contentHash": "sha256:0371060d83ae10648ab118af9e9816f4fb5fc99ab49657c28817359cbbb31ef3"
 }
