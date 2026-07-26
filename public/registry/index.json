@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
   "github_owner": "azdak919",
-  "generated_at": "2026-07-26T04:57:01Z",
+  "generated_at": "2026-07-26T05:12:53Z",
   "notes": [
     "Registry is a catalogue only — legal expression lives in jurisdiction leaves.",
     "Packs are derived projections built by mutua-ops bots.",
@@ -40,7 +40,7 @@
       "leaf_path": "AR",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-23",
+      "last_verified": "2026-07-26",
       "maintainer_status": "maintained",
       "law_name": "Ley de Cooperativas (Ley 20.337 y modificatorias)",
       "source_url": "https://www.argentina.gob.ar/",
@@ -51,8 +51,8 @@
       },
       "pack": {
         "path": "packs/ar/ar@1.0.0.json",
-        "content_hash": "sha256:594377b22229ec743abd6125699008fe5e43f206ed20c12455a6bb484182b490",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:c88877ef49330379e9f27e3e44187de951b04e12947fb9ce35167aabcf02333a",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -64,7 +64,7 @@
           "signals": {
             "concordance": true,
             "statuts": true,
-            "intent_map": true,
+            "intent_map": false,
             "form_options": true
           }
         }
@@ -91,7 +91,7 @@
       "leaf_path": "AU",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-23",
+      "last_verified": "2026-07-26",
       "maintainer_status": "maintained",
       "law_name": "No single AU co-op statute — member states keep national laws (e.g. ZA already listed)",
       "source_url": "https://au.int/",
@@ -102,8 +102,8 @@
       },
       "pack": {
         "path": "packs/au/au@1.0.0.json",
-        "content_hash": "sha256:c9492b175c1f3006857d2d7ed81cfae0e38523de5ed29aead97f68bfd86a8f64",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:a5a07e7583cef91e011815fd300f48ec39188622cfe62969b744be68dfff99aa",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -115,7 +115,7 @@
           "signals": {
             "concordance": true,
             "statuts": true,
-            "intent_map": true,
+            "intent_map": false,
             "form_options": true
           }
         }
@@ -142,7 +142,7 @@
       "leaf_path": "AU/ACT",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-23",
+      "last_verified": "2026-07-26",
       "maintainer_status": "maintained",
       "law_name": "Co-operatives National Law (ACT) Act 2017",
       "source_url": "https://www.legislation.act.gov.au/",
@@ -153,8 +153,8 @@
       },
       "pack": {
         "path": "packs/au-act/au-act@1.0.0.json",
-        "content_hash": "sha256:0e181e1140659d49a703bcce54fe043a278a46398d8821c249ce13a03873f491",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:163cfb5269c6264774f9ba013ccccea7290e0159856ba2dbc5c16546cf47988c",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -166,7 +166,7 @@
           "signals": {
             "concordance": true,
             "statuts": true,
-            "intent_map": true,
+            "intent_map": false,
             "form_options": true
           }
         }
@@ -193,7 +193,7 @@
       "leaf_path": "AU/NSW",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-23",
+      "last_verified": "2026-07-26",
       "maintainer_status": "maintained",
       "law_name": "Co-operatives National Law (NSW) / Co-operatives Act (as applied)",
       "source_url": "https://legislation.nsw.gov.au/",
@@ -204,8 +204,8 @@
       },
       "pack": {
         "path": "packs/au-nsw/au-nsw@1.0.0.json",
-        "content_hash": "sha256:61936db87b990b95ec0f9658fb9e3014e333970833fc8a6edc18235e66882965",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:5a6295d88b182f621e1b8e6e0f54e178567f074f2f709439e7a4e563e95226ef",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -217,7 +217,7 @@
           "signals": {
             "concordance": true,
             "statuts": true,
-            "intent_map": true,
+            "intent_map": false,
             "form_options": true
           }
         }
@@ -244,7 +244,7 @@
       "leaf_path": "AU/NT",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-23",
+      "last_verified": "2026-07-26",
       "maintainer_status": "maintained",
       "law_name": "Co-operatives (National Uniform Legislation) Act 2015 (NT)",
       "source_url": "https://legislation.nt.gov.au/",
@@ -255,8 +255,8 @@
       },
       "pack": {
         "path": "packs/au-nt/au-nt@1.0.0.json",
-        "content_hash": "sha256:4876ba7f76d9e31740546051f59dde871e0604010dc2b4be68cd890b244c4eea",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:1af80d13a41ed442b9e98babf8191a8be964345e972ff3d2a69139f5bbe9e661",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -268,7 +268,7 @@
           "signals": {
             "concordance": true,
             "statuts": true,
-            "intent_map": true,
+            "intent_map": false,
             "form_options": true
           }
         }
@@ -295,7 +295,7 @@
       "leaf_path": "AU/QLD",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-23",
+      "last_verified": "2026-07-26",
       "maintainer_status": "maintained",
       "law_name": "Co-operatives National Law Act 2020 (Qld) / CNL application",
       "source_url": "https://www.legislation.qld.gov.au/",
@@ -306,8 +306,8 @@
       },
       "pack": {
         "path": "packs/au-qld/au-qld@1.0.0.json",
-        "content_hash": "sha256:0705e5ae6c689b36cbb56011630e03eca335d96c30fbf7bf68aad2bbadc73922",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:85340f80ebfb0313f9a68176562c5f0336e3f347484e2a5b200e4e72a206b304",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -319,7 +319,7 @@
           "signals": {
             "concordance": true,
             "statuts": true,
-            "intent_map": true,
+            "intent_map": false,
             "form_options": true
           }
         }
@@ -346,7 +346,7 @@
       "leaf_path": "AU/SA",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-23",
+      "last_verified": "2026-07-26",
       "maintainer_status": "maintained",
       "law_name": "Co-operatives National Law (South Australia) Act 2013",
       "source_url": "https://www.legislation.sa.gov.au/",
@@ -357,8 +357,8 @@
       },
       "pack": {
         "path": "packs/au-sa/au-sa@1.0.0.json",
-        "content_hash": "sha256:a8733410e1c6866f97b518c25933504311999b3c84705347389e826856fb2d46",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:5b33995184f5ee4867c9960557edf90ce033cc75dcb7e696e23bd357de20752b",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -370,7 +370,7 @@
           "signals": {
             "concordance": true,
             "statuts": true,
-            "intent_map": true,
+            "intent_map": false,
             "form_options": true
           }
         }
@@ -397,7 +397,7 @@
       "leaf_path": "AU/TAS",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-23",
+      "last_verified": "2026-07-26",
       "maintainer_status": "maintained",
       "law_name": "Co-operatives National Law (Tasmania) Act 2015",
       "source_url": "https://www.legislation.tas.gov.au/",
@@ -408,8 +408,8 @@
       },
       "pack": {
         "path": "packs/au-tas/au-tas@1.0.0.json",
-        "content_hash": "sha256:1dbdd06d76805964de225a9f982d8c26a80fe55a496627cecc64913c2add7a3c",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:f0f114b1213b22346804dff3cc3511a4670e24421ada08690dde8135f548f9e5",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -421,7 +421,7 @@
           "signals": {
             "concordance": true,
             "statuts": true,
-            "intent_map": true,
+            "intent_map": false,
             "form_options": true
           }
         }
@@ -448,7 +448,7 @@
       "leaf_path": "AU/VIC",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-23",
+      "last_verified": "2026-07-26",
       "maintainer_status": "maintained",
       "law_name": "Co-operatives National Law Application Act 2013 (Vic)",
       "source_url": "https://www.legislation.vic.gov.au/",
@@ -459,8 +459,8 @@
       },
       "pack": {
         "path": "packs/au-vic/au-vic@1.0.0.json",
-        "content_hash": "sha256:d4ad171315d9980ea9acadcb25cb36e61e8adf3a9a6496ea804d998d1004de1a",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:b3228f9cad2596349f2b2f007fdcf2697a9793580b7a7ef488039128ad5aa1ae",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -472,7 +472,7 @@
           "signals": {
             "concordance": true,
             "statuts": true,
-            "intent_map": true,
+            "intent_map": false,
             "form_options": true
           }
         }
@@ -499,7 +499,7 @@
       "leaf_path": "AU/WA",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-23",
+      "last_verified": "2026-07-26",
       "maintainer_status": "maintained",
       "law_name": "Co-operatives Act 2009 (WA) / CNL transition — verify",
       "source_url": "https://www.legislation.wa.gov.au/",
@@ -510,8 +510,8 @@
       },
       "pack": {
         "path": "packs/au-wa/au-wa@1.0.0.json",
-        "content_hash": "sha256:5a07094f7c9fe7193eb7221ccee60b275f4ce98785f2f1dd7bdd585c19446c54",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:f4b019845d76bded95d7bc949b939a6b0634a587b7dc03ede7bcd257efd72c64",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -523,7 +523,7 @@
           "signals": {
             "concordance": true,
             "statuts": true,
-            "intent_map": true,
+            "intent_map": false,
             "form_options": true
           }
         }
@@ -542,9 +542,9 @@
         "pt"
       ],
       "ui_languages": [
-        "fr",
+        "pt",
         "en",
-        "pt"
+        "fr"
       ],
       "status": "active",
       "grade": "peer",
@@ -552,7 +552,7 @@
       "leaf_path": "BR",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-23",
+      "last_verified": "2026-07-26",
       "maintainer_status": "maintained",
       "law_name": "Lei nº 5.764/1971 (Política Nacional de Cooperativismo) e alterações",
       "source_url": "https://www.planalto.gov.br/ccivil_03/leis/l5764.htm",
@@ -563,8 +563,8 @@
       },
       "pack": {
         "path": "packs/br/br@1.0.0.json",
-        "content_hash": "sha256:77f324d816a4a032e7031f1d54cba5c47671f077d40c7e2081159d4483fe5d9e",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:d2dce549cd8f12b695355650bd66d4cf0dc44209479116e185f9c5c5a84c2b63",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -576,7 +576,7 @@
           "signals": {
             "concordance": true,
             "statuts": true,
-            "intent_map": true,
+            "intent_map": false,
             "form_options": true
           }
         }
@@ -603,7 +603,7 @@
       "leaf_path": "CA/AB",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-23",
+      "last_verified": "2026-07-26",
       "maintainer_status": "maintained",
       "law_name": "Cooperatives Act (Alberta)",
       "source_url": "https://www.alberta.ca/",
@@ -614,8 +614,8 @@
       },
       "pack": {
         "path": "packs/ca-ab/ca-ab@1.0.0.json",
-        "content_hash": "sha256:58053b8590ab8c4937898c5475dd302e2664d96bf5e45c5e6a2244df3daef806",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:ae99c271df944b0122abfcc0382fecf71e8dd1eb7850796571fd6450d3c54a8c",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -627,7 +627,7 @@
           "signals": {
             "concordance": true,
             "statuts": true,
-            "intent_map": true,
+            "intent_map": false,
             "form_options": true
           }
         }
@@ -654,7 +654,7 @@
       "leaf_path": "CA/BC",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-23",
+      "last_verified": "2026-07-26",
       "maintainer_status": "maintained",
       "law_name": "Cooperative Association Act",
       "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/99028_01",
@@ -665,8 +665,8 @@
       },
       "pack": {
         "path": "packs/ca-bc/ca-bc@1.0.0.json",
-        "content_hash": "sha256:1c6d7787d309cef85e9c139c1e13b90516c6422b89fb1c5fd65508ec8cae02cc",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:b438ef79c89ebc02cdd5574fa3d6261633c54f99cbf7b0cd2602751d9a284694",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -705,7 +705,7 @@
       "leaf_path": "CA/FED",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-23",
+      "last_verified": "2026-07-26",
       "maintainer_status": "maintained",
       "law_name": "Canada Cooperatives Act (S.C. 1998, c. 1)",
       "source_url": "https://laws-lois.justice.gc.ca/eng/acts/C-1.7/",
@@ -716,8 +716,8 @@
       },
       "pack": {
         "path": "packs/ca-fed/ca-fed@1.0.0.json",
-        "content_hash": "sha256:73cbddde28a4bd91109e8ce2219b9543f3b5ed97b49bf4b3a17ea6c0139c48a6",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:d74873e5cb0b3bb19035fb195ae906c9d0a90771675b1564a8f1ca40cbbc0180",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -729,7 +729,7 @@
           "signals": {
             "concordance": true,
             "statuts": true,
-            "intent_map": true,
+            "intent_map": false,
             "form_options": true
           }
         }
@@ -756,7 +756,7 @@
       "leaf_path": "CA/MB",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-23",
+      "last_verified": "2026-07-26",
       "maintainer_status": "maintained",
       "law_name": "The Cooperatives Act",
       "source_url": "https://web2.gov.mb.ca/laws/statutes/ccsm/c223.php",
@@ -767,8 +767,8 @@
       },
       "pack": {
         "path": "packs/ca-mb/ca-mb@1.0.0.json",
-        "content_hash": "sha256:4bfc1329cd176c482295d132ca58dda028a9f09a7f81942a750c7e89e826f14b",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:8c7b9d7f8869006bf1d0574d0b2e4963ad698c7d0d083e234f90cfbb62acb418",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -807,7 +807,7 @@
       "leaf_path": "CA/ON",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-23",
+      "last_verified": "2026-07-26",
       "maintainer_status": "maintained",
       "law_name": "Co-operative Corporations Act",
       "source_url": "https://www.ontario.ca/laws/statute/90c35",
@@ -818,8 +818,8 @@
       },
       "pack": {
         "path": "packs/ca-on/ca-on@1.0.0.json",
-        "content_hash": "sha256:c85a34fb1903ed2a0922829fef2b7ec677ad155abb5bf728ff562736f142c0aa",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:f5356912cc6abb0ef3bef1465d004aaafff6ba9e490cc002c628182bc11fef10",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -849,8 +849,8 @@
         "fr"
       ],
       "ui_languages": [
-        "en",
-        "fr"
+        "fr",
+        "en"
       ],
       "status": "active",
       "grade": "peer",
@@ -858,7 +858,7 @@
       "leaf_path": "CA/QC",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-23",
+      "last_verified": "2026-07-26",
       "maintainer_status": "maintained",
       "law_name": "Loi sur les coopératives",
       "source_url": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-67.2",
@@ -869,8 +869,8 @@
       },
       "pack": {
         "path": "packs/ca-qc/ca-qc@1.0.0.json",
-        "content_hash": "sha256:0c9e079c313e459ee1d86baa2d71ba706eb10477b5fd26eeec8d930be0fdc458",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:b437391ba94cd32651e9526014d7c21f8d7d61cdf48cb78ebfd6041775f8b21b",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -909,7 +909,7 @@
       "leaf_path": "CA/SK",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-23",
+      "last_verified": "2026-07-26",
       "maintainer_status": "maintained",
       "law_name": "The Co-operatives Act, 1996 (Saskatchewan)",
       "source_url": "https://www.saskatchewan.ca/",
@@ -920,8 +920,8 @@
       },
       "pack": {
         "path": "packs/ca-sk/ca-sk@1.0.0.json",
-        "content_hash": "sha256:42fddace5afb9a0163d44bfa63912c467f665cff84610cd0b297b1a785411920",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:c4d3b0a045ef8ee5dc12ebd22171266a013d2e5607f12a91dd83917e8aab3a93",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -933,7 +933,7 @@
           "signals": {
             "concordance": true,
             "statuts": true,
-            "intent_map": true,
+            "intent_map": false,
             "form_options": true
           }
         }
@@ -973,8 +973,8 @@
       },
       "pack": {
         "path": "packs/ch/ch@1.0.0.json",
-        "content_hash": "sha256:0c23e46da44f6da9ecb79a4909baf62639abf38e750676e54151da6bb286b329",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:4b50f8cb41beba3c276c1cc20ce8473cb3f5186abc0585678d730f3fed6b4f5d",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1015,7 +1015,7 @@
       "leaf_path": "CN",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-23",
+      "last_verified": "2026-07-26",
       "maintainer_status": "maintained",
       "law_name": "Law of the People's Republic of China on Farmers' Professional Cooperatives (and related co-op forms)",
       "source_url": "https://www.npc.gov.cn/",
@@ -1026,8 +1026,8 @@
       },
       "pack": {
         "path": "packs/cn/cn@1.0.0.json",
-        "content_hash": "sha256:a80378ca4e602c24920a6fb5cb967ce1bb8d3c03e6cf01c210ab180b588e16af",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:93142ae304480d1c97e1b22422da3b0555039fc9d4bed6918e8fe1a2b108b908",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1039,7 +1039,7 @@
           "signals": {
             "concordance": true,
             "statuts": true,
-            "intent_map": true,
+            "intent_map": false,
             "form_options": true
           }
         }
@@ -1068,7 +1068,7 @@
       "leaf_path": "DE",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-23",
+      "last_verified": "2026-07-26",
       "maintainer_status": "maintained",
       "law_name": "Genossenschaftsgesetz (GenG)",
       "source_url": "https://www.gesetze-im-internet.de/geng/",
@@ -1079,8 +1079,8 @@
       },
       "pack": {
         "path": "packs/de/de@1.0.0.json",
-        "content_hash": "sha256:6fa90e2aaaa0fab9ca33be698c801dea1e320ae85916d20272515940f4cf51b8",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:c9ca3733927e0ec3de93205dfa0e4d9153e12d445281f3c5a6338e3b4f5a6c58",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1092,7 +1092,7 @@
           "signals": {
             "concordance": true,
             "statuts": true,
-            "intent_map": true,
+            "intent_map": false,
             "form_options": true
           }
         }
@@ -1132,8 +1132,8 @@
       },
       "pack": {
         "path": "packs/es/es@1.0.0.json",
-        "content_hash": "sha256:d6d7b0678a3d19e5c9a2a844e77d56c74771cf9251d795a371bbecc41b4540a6",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:5cc44b4e346122e99c77512543214e0554fa85494e19102bb6825e14050b9622",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1172,7 +1172,7 @@
       "leaf_path": "EU/SCE",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-23",
+      "last_verified": "2026-07-26",
       "maintainer_status": "maintained",
       "law_name": "Council Regulation (EC) No 1435/2003 on the Statute for a European Cooperative Society (SCE)",
       "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003R1435",
@@ -1183,8 +1183,8 @@
       },
       "pack": {
         "path": "packs/eu-sce/eu-sce@1.0.0.json",
-        "content_hash": "sha256:09a946c4397de29cf286325de2f7d1ae29012d6bd428f777d1b0cdcb58c817f5",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:053b63514d19dbacfaf673bc47b8522bf5dbcfb6493fe721566723240dc79bac",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1196,7 +1196,7 @@
           "signals": {
             "concordance": true,
             "statuts": true,
-            "intent_map": true,
+            "intent_map": false,
             "form_options": true
           }
         }
@@ -1236,8 +1236,8 @@
       },
       "pack": {
         "path": "packs/fi/fi@1.0.0.json",
-        "content_hash": "sha256:ebaccc6820035ca9e0e4df7bee1e5afe9cd729531f0bd13da70e55987b9c30d9",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:dc4ee958d2b3ece40a546cce020202c6ff7908dbd6aa7954cbe3bf9826d7681c",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1267,8 +1267,8 @@
         "fr"
       ],
       "ui_languages": [
-        "en",
-        "fr"
+        "fr",
+        "en"
       ],
       "status": "active",
       "grade": "peer",
@@ -1276,7 +1276,7 @@
       "leaf_path": "FR",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-23",
+      "last_verified": "2026-07-26",
       "maintainer_status": "maintained",
       "law_name": "Loi n° 47-1775 du 10 septembre 1947 portant statut de la coopération (et Code de commerce)",
       "source_url": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000684004",
@@ -1287,8 +1287,8 @@
       },
       "pack": {
         "path": "packs/fr/fr@1.0.0.json",
-        "content_hash": "sha256:92b6556fa2101ed23ccd73563f97f66389bd3018e6dcf95d71b643b89ebe88ad",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:f37245a04a623d9c3e8838a8850e1d90309d9f2ba19739af9838d7340482f1c2",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1300,7 +1300,7 @@
           "signals": {
             "concordance": true,
             "statuts": true,
-            "intent_map": true,
+            "intent_map": false,
             "form_options": true
           }
         }
@@ -1327,7 +1327,7 @@
       "leaf_path": "GB/EWS",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-23",
+      "last_verified": "2026-07-26",
       "maintainer_status": "maintained",
       "law_name": "Co-operative and Community Benefit Societies Act 2014",
       "source_url": "https://www.legislation.gov.uk/ukpga/2014/14",
@@ -1338,8 +1338,8 @@
       },
       "pack": {
         "path": "packs/gb-ews/gb-ews@1.0.0.json",
-        "content_hash": "sha256:7e65e475f1ff6447d6b753c287acec1613dbbec8be4ec703f8eee2972a3526f2",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:45b0f1e4c4f08c6b955f142c570181f5a679feaab9c47a6beeb44e1210b53909",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1351,7 +1351,7 @@
           "signals": {
             "concordance": true,
             "statuts": true,
-            "intent_map": true,
+            "intent_map": false,
             "form_options": true
           }
         }
@@ -1378,7 +1378,7 @@
       "leaf_path": "GB/SCT",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-23",
+      "last_verified": "2026-07-26",
       "maintainer_status": "maintained",
       "law_name": "UK societies framework as applied in Scotland — verify",
       "source_url": "https://www.legislation.gov.uk/",
@@ -1389,8 +1389,8 @@
       },
       "pack": {
         "path": "packs/gb-sct/gb-sct@1.0.0.json",
-        "content_hash": "sha256:f63228b87e77fe5a9c1a303213d657e80e38bcd3557178d41f9056405983394a",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:f51e3134ceae439cc90973833ffadfca39f84539a52804ace2dd9575c88d3375",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1402,7 +1402,7 @@
           "signals": {
             "concordance": true,
             "statuts": true,
-            "intent_map": true,
+            "intent_map": false,
             "form_options": true
           }
         }
@@ -1431,7 +1431,7 @@
       "leaf_path": "ID",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-23",
+      "last_verified": "2026-07-26",
       "maintainer_status": "maintained",
       "law_name": "Undang-Undang Perkoperasian (Cooperative Law — verify current number)",
       "source_url": "https://www.peraturan.go.id/",
@@ -1442,8 +1442,8 @@
       },
       "pack": {
         "path": "packs/id/id@1.0.0.json",
-        "content_hash": "sha256:4eb11bbfc915a2b8d61e1e212751e7af1b4d323b4a822706d0a727936e81225e",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:1c81a8f3b6c65cd8a5de217738f0ec4c1ba961f038e7c3671ae98f3c996b765b",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1455,7 +1455,7 @@
           "signals": {
             "concordance": true,
             "statuts": true,
-            "intent_map": true,
+            "intent_map": false,
             "form_options": true
           }
         }
@@ -1482,7 +1482,7 @@
       "leaf_path": "IN/MH",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-23",
+      "last_verified": "2026-07-26",
       "maintainer_status": "maintained",
       "law_name": "Maharashtra Co-operative Societies Act, 1960",
       "source_url": "https://www.maharashtra.gov.in/",
@@ -1493,8 +1493,8 @@
       },
       "pack": {
         "path": "packs/in-mh/in-mh@1.0.0.json",
-        "content_hash": "sha256:125265bedc1544df411c19efbe31670997d872bf67b67b184de88b545522cc87",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:5cf138d9185c795fc9acf2a6e39945a90d7768d815017234589c96c2757edacb",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1506,7 +1506,7 @@
           "signals": {
             "concordance": true,
             "statuts": true,
-            "intent_map": true,
+            "intent_map": false,
             "form_options": true
           }
         }
@@ -1533,7 +1533,7 @@
       "leaf_path": "IN/MULTI",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-23",
+      "last_verified": "2026-07-26",
       "maintainer_status": "maintained",
       "law_name": "Multi-State Cooperative Societies Act, 2002",
       "source_url": "https://www.india.gov.in/",
@@ -1544,8 +1544,8 @@
       },
       "pack": {
         "path": "packs/in-multi/in-multi@1.0.0.json",
-        "content_hash": "sha256:643bb1bb00770e0d080785e33dd39ce64883c69f1567a9a15a107f74acdcb242",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:3bf625a3b600678cabd2b37425c2536f319ef92d6220dc2c74143a93661bf0d4",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1557,7 +1557,7 @@
           "signals": {
             "concordance": true,
             "statuts": true,
-            "intent_map": true,
+            "intent_map": false,
             "form_options": true
           }
         }
@@ -1576,9 +1576,9 @@
         "it"
       ],
       "ui_languages": [
+        "it",
         "en",
-        "fr",
-        "it"
+        "fr"
       ],
       "status": "active",
       "grade": "peer",
@@ -1586,7 +1586,7 @@
       "leaf_path": "IT",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-23",
+      "last_verified": "2026-07-26",
       "maintainer_status": "maintained",
       "law_name": "Codice civile (titolo VI società cooperative) e leggi speciali",
       "source_url": "https://www.normattiva.it/",
@@ -1597,8 +1597,8 @@
       },
       "pack": {
         "path": "packs/it/it@1.0.0.json",
-        "content_hash": "sha256:b7c207208e6dc0e9b2c642478e201eefa88177e0f3f4444aa8806289ca3cdff9",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:2a1c0cd23bb6e6f0b47351363351965dd59adef253d6c409227af18a76fe52ec",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1610,7 +1610,7 @@
           "signals": {
             "concordance": true,
             "statuts": true,
-            "intent_map": true,
+            "intent_map": false,
             "form_options": true
           }
         }
@@ -1629,9 +1629,9 @@
         "ja"
       ],
       "ui_languages": [
-        "fr",
+        "ja",
         "en",
-        "ja"
+        "fr"
       ],
       "status": "active",
       "grade": "peer",
@@ -1639,7 +1639,7 @@
       "leaf_path": "JP",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-23",
+      "last_verified": "2026-07-26",
       "maintainer_status": "maintained",
       "law_name": "Sectoral co-op acts (e.g. Agricultural Co-operatives Act, Consumer Co-operative Act) — map by type",
       "source_url": "https://www.japaneselawtranslation.go.jp/",
@@ -1650,8 +1650,8 @@
       },
       "pack": {
         "path": "packs/jp/jp@1.0.0.json",
-        "content_hash": "sha256:51441b201b7490b6cb454d9cd4d73880a25978fa88aa1dfa04a3ae4d456e9568",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:e109cea9ba1355aecc6ea391deab7209ad0f5d8d3c67220d6aedaee353e648f5",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1663,7 +1663,7 @@
           "signals": {
             "concordance": true,
             "statuts": true,
-            "intent_map": true,
+            "intent_map": false,
             "form_options": true
           }
         }
@@ -1701,8 +1701,8 @@
       },
       "pack": {
         "path": "packs/ke/ke@1.0.0.json",
-        "content_hash": "sha256:59be34a86a1db24ddfe0f7bcd4d86cb2121b8b0b790bbbaacc63612ba0368590",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:ead43087c9e01b0faf705a716302afa7ab21a07a70002af9c64f384a0de926db",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1743,7 +1743,7 @@
       "leaf_path": "KR",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-23",
+      "last_verified": "2026-07-26",
       "maintainer_status": "maintained",
       "law_name": "Framework Act on Cooperatives / related sectoral acts",
       "source_url": "https://www.law.go.kr/",
@@ -1754,8 +1754,8 @@
       },
       "pack": {
         "path": "packs/kr/kr@1.0.0.json",
-        "content_hash": "sha256:3ecc713849d90c207a17a3cd3d801cd5914d7a2ced1c5effc9ee12d7099bcc94",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:a51c0efa202a0f8414cc89b78b47c69c466f31f5ff3a6f018376e32c63b22b7c",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1767,7 +1767,7 @@
           "signals": {
             "concordance": true,
             "statuts": true,
-            "intent_map": true,
+            "intent_map": false,
             "form_options": true
           }
         }
@@ -1796,7 +1796,7 @@
       "leaf_path": "MX",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-23",
+      "last_verified": "2026-07-26",
       "maintainer_status": "maintained",
       "law_name": "Ley General de Sociedades Cooperativas",
       "source_url": "https://www.diputados.gob.mx/LeyesBiblio/",
@@ -1807,8 +1807,8 @@
       },
       "pack": {
         "path": "packs/mx/mx@1.0.0.json",
-        "content_hash": "sha256:39ebdaab626fb4290c95a8035c7494591ab180f2e6c8922444c12556e62e0ff2",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:965db8f60a11516b40636641fd9558683d24c94c4ee83693dfa98d5c45b22d82",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1820,7 +1820,7 @@
           "signals": {
             "concordance": true,
             "statuts": true,
-            "intent_map": true,
+            "intent_map": false,
             "form_options": true
           }
         }
@@ -1858,8 +1858,8 @@
       },
       "pack": {
         "path": "packs/nz/nz@1.0.0.json",
-        "content_hash": "sha256:722047e2ac33e6c38e06ed7077619631de1d3e1b097996c7637fcb3fc2841ac3",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:1140628561db45f620a2e863fbcebeffd3929603243270ef43b1a04f06c2d0f1",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1911,8 +1911,8 @@
       },
       "pack": {
         "path": "packs/ph/ph@1.0.0.json",
-        "content_hash": "sha256:8aae2ca5870cfbfec02f5f80cb66cde16be9b2894dd8d199a19ec9656eca8eac",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:c92aa2eb35ef4ca5de86956fc26fce9bffc3a52199bc4d48c03d7152db1ae63a",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1943,9 +1943,9 @@
         "pt"
       ],
       "ui_languages": [
-        "fr",
+        "pt",
         "en",
-        "pt"
+        "fr"
       ],
       "status": "active",
       "grade": "peer",
@@ -1964,8 +1964,8 @@
       },
       "pack": {
         "path": "packs/pt/pt@1.0.0.json",
-        "content_hash": "sha256:a2a1246ebb8196ac888b0c80ff0b36ebc3e23a72d7405b84d322a6c7c83cb3d1",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:4dc8c12d98c7abec8507029761ee448a70739ea8693e0e378ab48e8d36a659c2",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1996,8 +1996,8 @@
         "ru"
       ],
       "ui_languages": [
-        "en",
         "ru",
+        "en",
         "fr"
       ],
       "status": "active",
@@ -2006,7 +2006,7 @@
       "leaf_path": "RU",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-23",
+      "last_verified": "2026-07-26",
       "maintainer_status": "maintained",
       "law_name": "Federal laws on production / consumer cooperatives (verify current titles)",
       "source_url": "http://pravo.gov.ru/",
@@ -2017,8 +2017,8 @@
       },
       "pack": {
         "path": "packs/ru/ru@1.0.0.json",
-        "content_hash": "sha256:459243ca4b636277e9b71f14c3b2f3fa76f79dbe50dcafae18db8d33235b2f13",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:aa8f3c5d9ca3fa150f3476780f96cc59606b375ecf297fdf09c8068a1d655963",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2030,7 +2030,7 @@
           "signals": {
             "concordance": true,
             "statuts": true,
-            "intent_map": true,
+            "intent_map": false,
             "form_options": true
           }
         }
@@ -2059,7 +2059,7 @@
       "leaf_path": "SA",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-23",
+      "last_verified": "2026-07-26",
       "maintainer_status": "maintained",
       "law_name": "Cooperative Societies Law / related regulations (verify official title)",
       "source_url": "https://www.my.gov.sa/",
@@ -2070,8 +2070,8 @@
       },
       "pack": {
         "path": "packs/sa/sa@1.0.0.json",
-        "content_hash": "sha256:25550bc5701b203f490c057a14a2afd4e056e7cbc56f2a10c0350590e8b81d1c",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:3b3562983ed8c40297d28bd6c299535cc017214d799b7c3109cf8e4d45a0189c",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2083,7 +2083,7 @@
           "signals": {
             "concordance": true,
             "statuts": true,
-            "intent_map": true,
+            "intent_map": false,
             "form_options": true
           }
         }
@@ -2121,8 +2121,8 @@
       },
       "pack": {
         "path": "packs/sg/sg@1.0.0.json",
-        "content_hash": "sha256:609c2a9efdf5291e044b8cb68fe2b1d838fb43e2ede5fe1f37eda0535fa0c6b9",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:be9aee78b0df9b0e6e728d93b974606b769864bf0fccc2d99e5d32f099a97f58",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2163,7 +2163,7 @@
       "leaf_path": "TR",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-23",
+      "last_verified": "2026-07-26",
       "maintainer_status": "maintained",
       "law_name": "Kooperatifler Kanunu (Cooperatives Law — verify number)",
       "source_url": "https://www.mevzuat.gov.tr/",
@@ -2174,8 +2174,8 @@
       },
       "pack": {
         "path": "packs/tr/tr@1.0.0.json",
-        "content_hash": "sha256:5a4939b306de4217be93c54937711aae296e1468efbf4200f63997943c393e74",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:4d643c70ff0c3c85c4384315ed8517310f3ebea5493ca60b16709cc20f9e0d1d",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2187,7 +2187,7 @@
           "signals": {
             "concordance": true,
             "statuts": true,
-            "intent_map": true,
+            "intent_map": false,
             "form_options": true
           }
         }
@@ -2225,8 +2225,8 @@
       },
       "pack": {
         "path": "packs/us-ak/us-ak@1.0.0.json",
-        "content_hash": "sha256:289662910ecfec72480b072d3e37b8a370e088a391a78f92f826a5c228fb32e9",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:57d03ce680dde0c98be116623681b0777a9e0f86b9fc1037a2235ad0dcf85e08",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2276,8 +2276,8 @@
       },
       "pack": {
         "path": "packs/us-al/us-al@1.0.0.json",
-        "content_hash": "sha256:e10233cae6f8479e677a3511b7298c5747598659bc745f4ec739d468b167c059",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:da046534fa80595f4f46af2660c97bb9da71d8066f495bca9dda26179fd5e26a",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2327,8 +2327,8 @@
       },
       "pack": {
         "path": "packs/us-ar/us-ar@1.0.0.json",
-        "content_hash": "sha256:80bdcc34c31108a67a747c08b366eda36880815435171df157e0d60cea1493ad",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:3e0fa59e02e942c90da23997626614fe7a981980f53da6b44e87b67c0f8a393d",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2378,8 +2378,8 @@
       },
       "pack": {
         "path": "packs/us-az/us-az@1.0.0.json",
-        "content_hash": "sha256:cc918f16618781eb5faf372a564b67161866896762801b75d86ac4021f3f7f1b",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:e2df659588cf667f12cb4927205029e1bb3e3db21a9980998f7eeb2e46366736",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2418,7 +2418,7 @@
       "leaf_path": "US/CA",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-23",
+      "last_verified": "2026-07-26",
       "maintainer_status": "maintained",
       "law_name": "California Corporations Code — Cooperative Corporations",
       "source_url": "https://leginfo.legislature.ca.gov/",
@@ -2429,8 +2429,8 @@
       },
       "pack": {
         "path": "packs/us-ca/us-ca@1.0.0.json",
-        "content_hash": "sha256:a1b72ed5c198bcff0c382d4aeaa97434f1eaf210b50d8586f2247bc60b7ddc38",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:3243c13ca95b7ac012faa9877e6dc8f0e712cdb6efa18e86b4b82b60828ba101",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2442,7 +2442,7 @@
           "signals": {
             "concordance": true,
             "statuts": true,
-            "intent_map": true,
+            "intent_map": false,
             "form_options": true
           }
         }
@@ -2480,8 +2480,8 @@
       },
       "pack": {
         "path": "packs/us-co/us-co@1.0.0.json",
-        "content_hash": "sha256:c2a740276ce75b0b2791091580afefbbd95e31ee0ea6fdb1ddf2bf3a416c5891",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:ccb816fd8d50fc59976fa78b0b04cdab2ea62f33fe74e46a17876eeca3701415",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2531,8 +2531,8 @@
       },
       "pack": {
         "path": "packs/us-ct/us-ct@1.0.0.json",
-        "content_hash": "sha256:14a0f5f9b183e62f5b512b5367fb887ddd1ffd1d51b35ac6cbfb998d932df521",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:2bce2a3b01549b611747f2498e7d278e0bfa285b9b0ae7c2f060b5c1edfda53e",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2582,8 +2582,8 @@
       },
       "pack": {
         "path": "packs/us-dc/us-dc@1.0.0.json",
-        "content_hash": "sha256:0a54fed078038a5626d54e08647815e86d09dbf0876caa1d202c28da65ed00a1",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:a80afe03e0fd8a4ac636c1be76c55558c88c794d467742af4c8f79864d0c356f",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2633,8 +2633,8 @@
       },
       "pack": {
         "path": "packs/us-de/us-de@1.0.0.json",
-        "content_hash": "sha256:5d09a8ef2ec1b6ccbc033669e78c11e365c123b657cd0ce56534055f032e54d2",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:635c7e0be6d465dcf7b8a76428a0a01a82dc9bef7db2761105fe749d69903b6d",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2673,7 +2673,7 @@
       "leaf_path": "US/FED",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-23",
+      "last_verified": "2026-07-26",
       "maintainer_status": "maintained",
       "law_name": "Sectoral federal (e.g. farm credit, credit unions) — not general business co-ops",
       "source_url": "https://www.congress.gov/",
@@ -2684,8 +2684,8 @@
       },
       "pack": {
         "path": "packs/us-fed/us-fed@1.0.0.json",
-        "content_hash": "sha256:0fa24248e9042ce7cbf357002539de6bfadc9d9af599e666059b2c1c88509ffc",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:7980424c5e62f53ee1b02e74b017f9ae812e18676e1802bc7b1297ed9e42ff25",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2697,7 +2697,7 @@
           "signals": {
             "concordance": true,
             "statuts": true,
-            "intent_map": true,
+            "intent_map": false,
             "form_options": true
           }
         }
@@ -2735,8 +2735,8 @@
       },
       "pack": {
         "path": "packs/us-fl/us-fl@1.0.0.json",
-        "content_hash": "sha256:536b3a6503d6c1255843a4e81c7a1e321c6ba38ab038647559425143f0f3e449",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:35574bc6549f463840d41e1745f5529291aa95d1133d1e09f83d22e92e390c31",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2786,8 +2786,8 @@
       },
       "pack": {
         "path": "packs/us-ga/us-ga@1.0.0.json",
-        "content_hash": "sha256:b706ab958400ce19626e43fd16da1f7b953bc68a453dbc93c0905811301c9cd8",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:f88e2a16e40bb170a0751caf88f3b36b930427519d3a21b46f0aad23ca8799ae",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2837,8 +2837,8 @@
       },
       "pack": {
         "path": "packs/us-hi/us-hi@1.0.0.json",
-        "content_hash": "sha256:86a2facc7d47365257653c9077f3ad0298d616ce251b2e6e4b6fa73548723e1e",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:dd763a399a7eb29c82341c58fd291503a7ca206f57f2d10c91bd31d1a9a7156b",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2888,8 +2888,8 @@
       },
       "pack": {
         "path": "packs/us-ia/us-ia@1.0.0.json",
-        "content_hash": "sha256:aca593836c3473019511a1d90874e172e387c7a8fed886a9094f1f4252c1a18a",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:4ff3d92b39558ea0688125c020cb4d5229c130f27c6ca54f7d6021a18ce691a5",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2939,8 +2939,8 @@
       },
       "pack": {
         "path": "packs/us-id/us-id@1.0.0.json",
-        "content_hash": "sha256:fb2e1df6a21bfca0b7ddcbeba408d78a98b639ed6bb91d111a0e464e68c9ffa0",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:6ce04c6be35db795387be979cba5e64fea250517bfe9d101a57d843b461bdc3b",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2990,8 +2990,8 @@
       },
       "pack": {
         "path": "packs/us-il/us-il@1.0.0.json",
-        "content_hash": "sha256:5fcc94e6772bdbfe61f6624941cec6b45e34c934e56a0648476600d5e93b5dc2",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:42f1ceabd79ee8a83c0bd151513cb1d3f01e28d84d7f924f92ca2910f9167602",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3041,8 +3041,8 @@
       },
       "pack": {
         "path": "packs/us-in/us-in@1.0.0.json",
-        "content_hash": "sha256:6e0172604f3779163846a2e7cce0f487b056df7fcc1f84c6541cd568397f13d6",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:00802dc094d4228f1211b77985f118a8b03b1293352f37f84427201a0c9876ea",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3092,8 +3092,8 @@
       },
       "pack": {
         "path": "packs/us-ks/us-ks@1.0.0.json",
-        "content_hash": "sha256:ca95c848b3ed09bf2b40966217890fcc6b9ddc0d854ccd174397cd5a9d528ee7",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:8f19915314fad767903831504fc7f7fe5bd3f30bf657cdc7a9be9534fb7a5089",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3143,8 +3143,8 @@
       },
       "pack": {
         "path": "packs/us-ky/us-ky@1.0.0.json",
-        "content_hash": "sha256:ed12302f8c69d3480ae115a28f65213fcace6e4659b4f3f726b4860b12114c24",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:394a4502a7fca5e795a7b8a96ff1e3ddfd7dc4eeb93100d235fd0f047a8c4eaf",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3194,8 +3194,8 @@
       },
       "pack": {
         "path": "packs/us-la/us-la@1.0.0.json",
-        "content_hash": "sha256:30f7574a698c23b6d36f54c9969eb34f79cfd91a7e0220162d7213e9a2dc16d8",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:bec76773b141c2a35f7166d4a104cd367b44d65d8cd90246d73adcf1c90e49f4",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3245,8 +3245,8 @@
       },
       "pack": {
         "path": "packs/us-ma/us-ma@1.0.0.json",
-        "content_hash": "sha256:d33e9a047223dffad63606c34f9ca8066fa283cef484429f2a2784bc356cfa17",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:2ea1165ae90907f175f3a358a6c8d9a38006c7c40c65ad82e7f96812c5d356d5",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3296,8 +3296,8 @@
       },
       "pack": {
         "path": "packs/us-md/us-md@1.0.0.json",
-        "content_hash": "sha256:a803c5cada4ee50de4c3736c53cacf92d414331ed167017d40acd22dcb60a6ab",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:a59b7baba72b4cb292265f30494357cb1addb44455987f6df19ca9d26d29be93",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3347,8 +3347,8 @@
       },
       "pack": {
         "path": "packs/us-me/us-me@1.0.0.json",
-        "content_hash": "sha256:62246eb226ecca67bd133d9a68ae5374e2c6fe807a6d0286596aa5bce589bc46",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:d84b009b145af8a1a585fcd7aaa215c620cb9d6f549bcc0469a1145a4c27238b",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3398,8 +3398,8 @@
       },
       "pack": {
         "path": "packs/us-mi/us-mi@1.0.0.json",
-        "content_hash": "sha256:9d706297be8faf859e714fb270fd28c3852fe5e8795fc1bf2e2ee8c70272e79e",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:94428cff276b3982f22ec4f0c7dc3b0e6cef9d059d2a9955ca531c7b2af29b21",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3449,8 +3449,8 @@
       },
       "pack": {
         "path": "packs/us-mn/us-mn@1.0.0.json",
-        "content_hash": "sha256:2f8ec3ac28c4d670306392580cfd7ccac37baea7895f377583a69f8c8f2e9851",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:dcbfe71dd34c92a89897c6d7822a446012249cfb4450a5393e150ceb3a19dd5b",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3500,8 +3500,8 @@
       },
       "pack": {
         "path": "packs/us-mo/us-mo@1.0.0.json",
-        "content_hash": "sha256:ed9c041f407324389dc9787d895d0460aee8c06581b6bc2afca83d9f5beb5e39",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:cadc0b02ff4d9aca2b7b4aa258c049b5a269b84a78b0a14247a8a11e49270ac7",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3551,8 +3551,8 @@
       },
       "pack": {
         "path": "packs/us-ms/us-ms@1.0.0.json",
-        "content_hash": "sha256:2d8aca73595961442b2c9b3744ebe1b3718e20c0e3fb275040ee17682584acac",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:7f894cf3f47f32e4b3b274521d36bf36921c25bebee59011f493cd25da7d2f23",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3602,8 +3602,8 @@
       },
       "pack": {
         "path": "packs/us-mt/us-mt@1.0.0.json",
-        "content_hash": "sha256:81aa17fdc2e026a1e2fdd5855b478e3c64bd217e96a6e232119c913cceb20805",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:2beb0b0eeb29361232fb7f69cb365a94b2ac2781f295f7c91c84c3a08f6b5a41",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3653,8 +3653,8 @@
       },
       "pack": {
         "path": "packs/us-nc/us-nc@1.0.0.json",
-        "content_hash": "sha256:bfa5b311cf50917c50939095708e1203eaa13aef430a8dc8194fb05532b4e6b6",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:11eb4488eee6f9bd1767f86542cc0fd07a7fafb2acb1fd365e5d00360fb74a4d",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3704,8 +3704,8 @@
       },
       "pack": {
         "path": "packs/us-nd/us-nd@1.0.0.json",
-        "content_hash": "sha256:78952a353c93df559c6130d44d52cc1f171804ee92d77c63effeeca4e4386177",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:280c0a02c6a6a8033886e2cb904ccc1f9499a52696642fbc90810aceb0f34257",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3755,8 +3755,8 @@
       },
       "pack": {
         "path": "packs/us-ne/us-ne@1.0.0.json",
-        "content_hash": "sha256:c55f837e7df9ef4147f5be6f3bac0c9e9041430fc67add2a2d6b41aeb8bbd506",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:a357bc25754cbc1f7ef22911b4d6dadf5b428a3825034198e69548017b84d8cd",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3806,8 +3806,8 @@
       },
       "pack": {
         "path": "packs/us-nh/us-nh@1.0.0.json",
-        "content_hash": "sha256:3ad070bfbc22e5afb1d05208b36cb31c74669bc8b44bc2968af3bd92ec017224",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:44f1b8208e5fc4541d235753adcecaa5fe9b9ff08e2f2f1d9574f9e09f2bb4a8",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3857,8 +3857,8 @@
       },
       "pack": {
         "path": "packs/us-nj/us-nj@1.0.0.json",
-        "content_hash": "sha256:f08dbab0184205be71b6822b667c14c74a1af15e7ecfc13fab893b3ee27bf289",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:2372044c37715b0eda79b85631d7c1dad86b1f36739c358bd91ca0d4c9e7244e",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3908,8 +3908,8 @@
       },
       "pack": {
         "path": "packs/us-nm/us-nm@1.0.0.json",
-        "content_hash": "sha256:6a299d3904bed0594d8ad5dec33aed9190ec5b25eb631a154f7d73bc5ef04844",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:ea5d8192dc198ee914d130414215188881c956db50d8b8866e5cf66815e13092",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3959,8 +3959,8 @@
       },
       "pack": {
         "path": "packs/us-nv/us-nv@1.0.0.json",
-        "content_hash": "sha256:22477430ec878f6d32606aefc742d7a71d9cfb379cb388658fe8114746129644",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:afa3b7c416cc86fe8b55a5ff196e004e46a8936344c24f57e2f7668c389e8597",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3999,7 +3999,7 @@
       "leaf_path": "US/NY",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-23",
+      "last_verified": "2026-07-26",
       "maintainer_status": "maintained",
       "law_name": "New York Cooperative Corporations Law",
       "source_url": "https://www.nysenate.gov/legislation/laws/CCO",
@@ -4010,8 +4010,8 @@
       },
       "pack": {
         "path": "packs/us-ny/us-ny@1.0.0.json",
-        "content_hash": "sha256:3dc7f23c3e9fc5cbddce7ae3b24dc043ad29bd59d7d73a9a552a4c1fdd3d4fc3",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:75b53edf5586bcd31f8839577cf5e495448f3ce80d50b1a8f7e725f73261dffe",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4023,7 +4023,7 @@
           "signals": {
             "concordance": true,
             "statuts": true,
-            "intent_map": true,
+            "intent_map": false,
             "form_options": true
           }
         }
@@ -4061,8 +4061,8 @@
       },
       "pack": {
         "path": "packs/us-oh/us-oh@1.0.0.json",
-        "content_hash": "sha256:8d9b0e54a4a98a4c33904fc8bcabfcc41d518b7c843dabed190fd1e934677854",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:32abe42a75229996d1e59776c2e9a676e5e96e361e031bddb3dd758c54beba9b",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4112,8 +4112,8 @@
       },
       "pack": {
         "path": "packs/us-ok/us-ok@1.0.0.json",
-        "content_hash": "sha256:e953ecd0245dc719cd9b2f02dda344ec60ec172c20f88044277db63207a11264",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:3fae9fcc98d9bf9483d5da25e0b24422abc86d4c6cea8b11bd0b84df019b7e7e",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4163,8 +4163,8 @@
       },
       "pack": {
         "path": "packs/us-or/us-or@1.0.0.json",
-        "content_hash": "sha256:8e3488933e1a6702711925a8e711994b685a0ffdcd33a55812f821f51b658119",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:d3b50d8c36ffa701b87482b8ae68d95d9ad7e8b9459da5ff1c2b37268ad0259a",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4214,8 +4214,8 @@
       },
       "pack": {
         "path": "packs/us-pa/us-pa@1.0.0.json",
-        "content_hash": "sha256:3d4a148255919024ffe7cd04ef3c1395b9069b44a828f21b0a868cc1bd6cf2f8",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:509864c31de878682eb3fa532be02470f044686e6982df02fe0843778ee101a1",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4265,8 +4265,8 @@
       },
       "pack": {
         "path": "packs/us-ri/us-ri@1.0.0.json",
-        "content_hash": "sha256:ea28a720cfc8f4e0280cdb8b3a8adeac1a8bf1c3caf59430888aaa750c09c8a4",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:fc2891fffadc42ca8fc35ffbe568b9f013ed5a35cb2915f1d3a3a84e18666c1d",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4316,8 +4316,8 @@
       },
       "pack": {
         "path": "packs/us-sc/us-sc@1.0.0.json",
-        "content_hash": "sha256:ec2061d8849b19d358c3b059067291325bd29db72d24f005b4c8dba9a7dbb5b4",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:4e2949ad56f6e6cf54c0e77275ef3f8a8e2f942ee0ac674a008b00333b503e1c",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4367,8 +4367,8 @@
       },
       "pack": {
         "path": "packs/us-sd/us-sd@1.0.0.json",
-        "content_hash": "sha256:a28875dbcf819645555f648c4ebffc2bb77d1d2000b8fdeef233850eb5f3d106",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:7ba8fbb2bedaa8adb651d3642bb4813d0ee3fe51066736a3589ecacff4b7608f",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4418,8 +4418,8 @@
       },
       "pack": {
         "path": "packs/us-tn/us-tn@1.0.0.json",
-        "content_hash": "sha256:dde3cc677a4eb5253804cc4a1dc82611119c407834be038ae864198709bb70c5",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:101bb622495945fb4ba9df398028eeaa8b0d0936f8b681b6122b2b3ac115d45e",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4469,8 +4469,8 @@
       },
       "pack": {
         "path": "packs/us-tx/us-tx@1.0.0.json",
-        "content_hash": "sha256:5f442b68e4124995f9ee2a98bc54567cbad3259a547f1cea2a1f754a1516035a",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:ad00e9e90fc4eca82977cfa1eb6f696e12a790b3f3b94340608f8862a36403ad",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4520,8 +4520,8 @@
       },
       "pack": {
         "path": "packs/us-ut/us-ut@1.0.0.json",
-        "content_hash": "sha256:de9d7aacfc2eddf58009853cba3560618091dd0fb7f3e2d2f0d3826e3815ad3b",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:ee7e00db2c0ce290e56a5624c1cb7f8a9434d6a816d3650bf9523604a6fad5a2",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4571,8 +4571,8 @@
       },
       "pack": {
         "path": "packs/us-va/us-va@1.0.0.json",
-        "content_hash": "sha256:40f702a830d1088ae0f6857e26b37cfde778432a8d532af7a2e264f055c89453",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:d88c33803cbec7b3d6ef9e4a6c07197aabdd9f128f972988d6a8030ffc04e94f",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4622,8 +4622,8 @@
       },
       "pack": {
         "path": "packs/us-vt/us-vt@1.0.0.json",
-        "content_hash": "sha256:99a5d88f80aa872a380efbebea495278a0103dd5db182e4ac393a8888f8b0809",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:8e926ad253a536ceae1610539060e1113a3701221a963d4b83280b2360b866c8",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4673,8 +4673,8 @@
       },
       "pack": {
         "path": "packs/us-wa/us-wa@1.0.0.json",
-        "content_hash": "sha256:74feea8824ae414a4886b7fba28ee7c94bda54d1babe60d65a08f62b37fe0799",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:57fef2fa41fd72c9ef816dd08da8037033257411bed37ec07ca07cd731e45983",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4724,8 +4724,8 @@
       },
       "pack": {
         "path": "packs/us-wi/us-wi@1.0.0.json",
-        "content_hash": "sha256:2cf9c14273e8e7a530912a4d4bddbef2089ba6049e2b430c993191e33498f880",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:215670f29b842d7538d6e004a8a505762dadb5e9006c993813e5e7dd33549dc9",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4775,8 +4775,8 @@
       },
       "pack": {
         "path": "packs/us-wv/us-wv@1.0.0.json",
-        "content_hash": "sha256:40895481218cffddabe4aea918fe1fa0497a7da3dbcc029c561d6302a358c89e",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:594bb63d3862c77495a3fa248f6fa23e55ea6860bf68ee0703eeb101958d0b89",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4826,8 +4826,8 @@
       },
       "pack": {
         "path": "packs/us-wy/us-wy@1.0.0.json",
-        "content_hash": "sha256:ea6196dbd2b6565b21aaad7b3ac043afec3d7c686aa4b2dd7198708b1ab0f85b",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:e798966a652365e3ffcc77a05b353c8652e057efa9595192c154af69221e97b6",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4866,7 +4866,7 @@
       "leaf_path": "ZA",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-23",
+      "last_verified": "2026-07-26",
       "maintainer_status": "maintained",
       "law_name": "Co-operatives Act 14 of 2005 (as amended)",
       "source_url": "https://www.gov.za/",
@@ -4877,8 +4877,8 @@
       },
       "pack": {
         "path": "packs/za/za@1.0.0.json",
-        "content_hash": "sha256:536fc0e4acb7856fe3ec4c2b9328b56f8ad6c61c8ebbe9ff8cda00c4e078101c",
-        "source_commit": "5450c7c076f96ff50eb44bd283649f070e5c8d96",
+        "content_hash": "sha256:553ab5e8dca13b9f23db7233fed955187af296952d8c2821c11cfe3b1d1dc9be",
+        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4890,7 +4890,7 @@
           "signals": {
             "concordance": true,
             "statuts": true,
-            "intent_map": true,
+            "intent_map": false,
             "form_options": true
           }
         }
