@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
   "github_owner": "azdak919",
-  "generated_at": "2026-07-30T05:52:11Z",
+  "generated_at": "2026-08-07T05:01:39Z",
   "notes": [
     "Registry is a catalogue only — legal expression lives in jurisdiction leaves.",
     "Packs are derived projections built by mutua-ops bots.",
@@ -40,7 +40,7 @@
       "leaf_path": "AR",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Ley de Cooperativas (Ley 20.337 y modificatorias)",
       "source_url": "https://www.argentina.gob.ar/",
@@ -51,8 +51,8 @@
       },
       "pack": {
         "path": "packs/ar/ar@1.0.0.json",
-        "content_hash": "sha256:6f0494455cd2ab5bfa32a5cc948f5f5f20df34bd4f03ca7c2c05129b5994fbb8",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:c37d2cd5ce8be4dc475ede541a5ecaacf51c1c08ec7a853dcacb9091c1cd4bd2",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -91,7 +91,7 @@
       "leaf_path": "AU",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "No single AU co-op statute — member states keep national laws (e.g. ZA already listed)",
       "source_url": "https://au.int/",
@@ -102,8 +102,8 @@
       },
       "pack": {
         "path": "packs/au/au@1.0.0.json",
-        "content_hash": "sha256:57a99f740351f526891e8ab5e245f576571d8f656b5c073a1762ce69effadfdb",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:df24bf8e5428bf9be64dbda82b7844fde165e3216fb6078d848a3d31dd9152dd",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -142,7 +142,7 @@
       "leaf_path": "AU/ACT",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Co-operatives National Law (ACT) Act 2017",
       "source_url": "https://www.legislation.act.gov.au/",
@@ -153,8 +153,8 @@
       },
       "pack": {
         "path": "packs/au-act/au-act@1.0.0.json",
-        "content_hash": "sha256:0797fb7be9645dc34483395a15875cb79fc65aa96fb1cb6b07fbbb93c0db67b8",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:93147c20eb0b98aebe7da386d85dbe73904eb78302cbef90eceae01729e15dcc",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -193,7 +193,7 @@
       "leaf_path": "AU/NSW",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Co-operatives National Law (NSW) / Co-operatives Act (as applied)",
       "source_url": "https://legislation.nsw.gov.au/",
@@ -204,8 +204,8 @@
       },
       "pack": {
         "path": "packs/au-nsw/au-nsw@1.0.0.json",
-        "content_hash": "sha256:89c73b25fc7ac894015f9713fb1d3927c77f67138259e527e0ecd50f156323db",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:d874ab5c37d847ab4def998e5c6fc76a90a106b40aee04201b831bbc64658428",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -244,7 +244,7 @@
       "leaf_path": "AU/NT",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Co-operatives (National Uniform Legislation) Act 2015 (NT)",
       "source_url": "https://legislation.nt.gov.au/",
@@ -255,8 +255,8 @@
       },
       "pack": {
         "path": "packs/au-nt/au-nt@1.0.0.json",
-        "content_hash": "sha256:04e17b38379ba10c266177e435d493952e03630a136791e467e9873d01588ec6",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:3952131a70a9a7c9c098e4031a7c33b128b6b0a9135a0f4ecc4cf643ba0a4c70",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -295,7 +295,7 @@
       "leaf_path": "AU/QLD",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Co-operatives National Law Act 2020 (Qld) / CNL application",
       "source_url": "https://www.legislation.qld.gov.au/",
@@ -306,8 +306,8 @@
       },
       "pack": {
         "path": "packs/au-qld/au-qld@1.0.0.json",
-        "content_hash": "sha256:2e42f6afbed81c6bd36c5cfb24c94cb6780c5821496431d2fe51299fcbbff8ac",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:b07835dfce85604f41231eb1e6a9a59ca6c51e5ec6d82fccd78206f21a1f8e3c",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -346,7 +346,7 @@
       "leaf_path": "AU/SA",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Co-operatives National Law (South Australia) Act 2013",
       "source_url": "https://www.legislation.sa.gov.au/",
@@ -357,8 +357,8 @@
       },
       "pack": {
         "path": "packs/au-sa/au-sa@1.0.0.json",
-        "content_hash": "sha256:dd2869722452408a5378758ebf140ebfeff4339c3cc18e67a7638b2831820db9",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:b2ac6d35deda169ce4e54cb0c758461e73bd63763bc518df2b16501df003a48e",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -397,7 +397,7 @@
       "leaf_path": "AU/TAS",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Co-operatives National Law (Tasmania) Act 2015",
       "source_url": "https://www.legislation.tas.gov.au/",
@@ -408,8 +408,8 @@
       },
       "pack": {
         "path": "packs/au-tas/au-tas@1.0.0.json",
-        "content_hash": "sha256:102c7edb016d17418938f6997bcec733c173478006d4743fec02968d31df13cf",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:fb23a5ba2431e0dc8d4685684ccfeb4e456e399ef27908b920e821f46d8361a8",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -448,7 +448,7 @@
       "leaf_path": "AU/VIC",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Co-operatives National Law Application Act 2013 (Vic)",
       "source_url": "https://www.legislation.vic.gov.au/",
@@ -459,8 +459,8 @@
       },
       "pack": {
         "path": "packs/au-vic/au-vic@1.0.0.json",
-        "content_hash": "sha256:7cee45265cd65eb65e85e1353754f33cb253fe190613bda1e31f054a4a2bdb09",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:952efefc0534249363707c25ecf3fc681a13f1577386af020b2a36a8ccfd47b4",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -499,7 +499,7 @@
       "leaf_path": "AU/WA",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Co-operatives Act 2009 (WA) / CNL transition — verify",
       "source_url": "https://www.legislation.wa.gov.au/",
@@ -510,8 +510,8 @@
       },
       "pack": {
         "path": "packs/au-wa/au-wa@1.0.0.json",
-        "content_hash": "sha256:84545486c7e1e861c7574b7dc27ead3e9890ff8312702291234944497a44f998",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:86ab8b90944a86fb9c06aa73a7eb95a07fce6b5652b510614f6f654ab3457c19",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -552,7 +552,7 @@
       "leaf_path": "BR",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Lei nº 5.764/1971 (Política Nacional de Cooperativismo) e alterações",
       "source_url": "https://www.planalto.gov.br/ccivil_03/leis/l5764.htm",
@@ -563,8 +563,8 @@
       },
       "pack": {
         "path": "packs/br/br@1.0.0.json",
-        "content_hash": "sha256:d1b84ef7aeaaade9e560acbcc7204e1fc8c997b97c16dcb3752450052ace0e21",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:b1a0ecefaca4fee8f177ff157b7751271f3210e60a94c36bda2a3e59d3068b58",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -603,7 +603,7 @@
       "leaf_path": "CA/AB",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Cooperatives Act (Alberta)",
       "source_url": "https://www.alberta.ca/",
@@ -614,8 +614,8 @@
       },
       "pack": {
         "path": "packs/ca-ab/ca-ab@1.0.0.json",
-        "content_hash": "sha256:a1df07333f5d62828342729cee89761494611ea7fe45ff7e7b7f49abbdc5a543",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:551e7aba773fe23a466696ab1bbb6c178b484d2b081f0fe9923ece362d7e8fd4",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -654,7 +654,7 @@
       "leaf_path": "CA/BC",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Cooperative Association Act",
       "source_url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/99028_01",
@@ -665,8 +665,8 @@
       },
       "pack": {
         "path": "packs/ca-bc/ca-bc@1.0.0.json",
-        "content_hash": "sha256:9111abde2cb086f14348365baf1435dc550545f59503bbed97db37f8f68d734e",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:88cacf1ec5303c109ab1716c417338ef031d2c09b8e624e674722b694e1b05e0",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -705,7 +705,7 @@
       "leaf_path": "CA/FED",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Canada Cooperatives Act (S.C. 1998, c. 1)",
       "source_url": "https://laws-lois.justice.gc.ca/eng/acts/C-1.7/",
@@ -716,8 +716,8 @@
       },
       "pack": {
         "path": "packs/ca-fed/ca-fed@1.0.0.json",
-        "content_hash": "sha256:be13ca27aab15a5080658ed40d54e98a4e5b811be91a33eceabd21e800a36db7",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:c6f91bf0ea3154a359dac6bf5c0d26cfc16841200c2cebd0a1dab7b342b0e20b",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -756,7 +756,7 @@
       "leaf_path": "CA/MB",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "The Cooperatives Act",
       "source_url": "https://web2.gov.mb.ca/laws/statutes/ccsm/c223.php",
@@ -767,8 +767,8 @@
       },
       "pack": {
         "path": "packs/ca-mb/ca-mb@1.0.0.json",
-        "content_hash": "sha256:dd030a64570f3dda4bd206b3b57153cc2d9331c79b007c8ef07fd1935445bebf",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:372a439eb73ca87d1ccc035fcc5ee96a0e8d03c3e6feaf48c3678551c5b6526b",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -807,7 +807,7 @@
       "leaf_path": "CA/ON",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Co-operative Corporations Act",
       "source_url": "https://www.ontario.ca/laws/statute/90c35",
@@ -818,8 +818,8 @@
       },
       "pack": {
         "path": "packs/ca-on/ca-on@1.0.0.json",
-        "content_hash": "sha256:9f505385b55d996b197da4a599d168395053367f33432d678132c547a0579e9a",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:3055af3d9dba4b7dc42f9ef2888255980d4a049a762a077790b023a1255a11e4",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -858,7 +858,7 @@
       "leaf_path": "CA/QC",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Loi sur les coopératives",
       "source_url": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-67.2",
@@ -869,8 +869,8 @@
       },
       "pack": {
         "path": "packs/ca-qc/ca-qc@1.0.0.json",
-        "content_hash": "sha256:ca5ff761a90bbc60972750f0cf1f54c9a7898e8a7ad11809b0a4c12c6ed1dd8e",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:937a8a90ad30868bc73e56453ec60b26ded291bd090740acd4279fe9a15b012b",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -909,7 +909,7 @@
       "leaf_path": "CA/SK",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "The Co-operatives Act, 1996 (Saskatchewan)",
       "source_url": "https://www.saskatchewan.ca/",
@@ -920,8 +920,8 @@
       },
       "pack": {
         "path": "packs/ca-sk/ca-sk@1.0.0.json",
-        "content_hash": "sha256:3c7edb7541d48b0d86aa0e15dea6ea90ce719f7bd7759c30076e739d74693309",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:e9b95c326e2ec4076da9e89b75b7cffc8d4a166e326719ebe419d7cba30035f1",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -962,7 +962,7 @@
       "leaf_path": "CH",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Code des obligations — société coopérative, art. 828 ss",
       "source_url": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/fr#art_828",
@@ -973,8 +973,8 @@
       },
       "pack": {
         "path": "packs/ch/ch@1.0.0.json",
-        "content_hash": "sha256:bf89593142fa266485cd19d57c15e8ce0432a4b72371025cfdf664ae5c117ac8",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:ca14c9405e8e6bfcb710b508d36d73149e639a55b3284ee33d065562672e31cf",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1015,7 +1015,7 @@
       "leaf_path": "CN",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Law of the People's Republic of China on Farmers' Professional Cooperatives (and related co-op forms)",
       "source_url": "https://www.npc.gov.cn/",
@@ -1026,8 +1026,8 @@
       },
       "pack": {
         "path": "packs/cn/cn@1.0.0.json",
-        "content_hash": "sha256:fe847cb72dd0267853e570f6bdbde304060c7d9a4ad55f2e9e0a66350d85d17d",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:acb59a8f272db82c3e2304b4b49ebdb11a29ba9a2fbabfb9a60fbca595129082",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1068,7 +1068,7 @@
       "leaf_path": "DE",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Genossenschaftsgesetz (GenG)",
       "source_url": "https://www.gesetze-im-internet.de/geng/",
@@ -1079,8 +1079,8 @@
       },
       "pack": {
         "path": "packs/de/de@1.0.0.json",
-        "content_hash": "sha256:16439fc8a9deb920e8cad4f7c35325608905bfe154661abc330e1e36cdff25df",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:5fc3bc51b5acc7ba5c7705bf2b7034d20ad03074de1b4c3f98a80a3c0c5da0b0",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1121,7 +1121,7 @@
       "leaf_path": "ES",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Ley 27/1999, de 16 de julio, de Cooperativas",
       "source_url": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-15681",
@@ -1132,8 +1132,8 @@
       },
       "pack": {
         "path": "packs/es/es@1.0.0.json",
-        "content_hash": "sha256:d8c36373ced817128132e82bce28c49642c74699b9233983691e78201c6d6286",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:6d88bf1514febdf4a9c44bb8efd74a2e467ac30d28def44c253bf680996304b5",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1172,7 +1172,7 @@
       "leaf_path": "EU/SCE",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Council Regulation (EC) No 1435/2003 on the Statute for a European Cooperative Society (SCE)",
       "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003R1435",
@@ -1183,8 +1183,8 @@
       },
       "pack": {
         "path": "packs/eu-sce/eu-sce@1.0.0.json",
-        "content_hash": "sha256:908a1fb723552b9a247d397ace27bb4bbe684c5d6db1c2981d8d5260f4e308a3",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:d3ea5919bf3b4ec8573aa928c73c8f78c03d075adf020cd807ce836479c02bee",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1225,7 +1225,7 @@
       "leaf_path": "FI",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Osuuskuntalaki 421/2013",
       "source_url": "https://finlex.fi/fi/lainsaadanto/2013/421",
@@ -1236,8 +1236,8 @@
       },
       "pack": {
         "path": "packs/fi/fi@1.0.0.json",
-        "content_hash": "sha256:abd563f830382ddfeda786ecdfe1afb88c0cd1fb46eb83a1e12db5eb7d9df4eb",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:d95127108f54fbbad96f991c078d16b512d7d3d67a319e11ee49e5b3c5c4d639",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1276,7 +1276,7 @@
       "leaf_path": "FR",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Loi n° 47-1775 du 10 septembre 1947 portant statut de la coopération (et Code de commerce)",
       "source_url": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000684004",
@@ -1287,8 +1287,8 @@
       },
       "pack": {
         "path": "packs/fr/fr@1.0.0.json",
-        "content_hash": "sha256:aaaea23d398bdf474859c65bd3f046c7b615b4e6540b9153c6efa50859275fa1",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:63ac86e7c3209d2f4f26e563d63d121dcabb3e9fc3aa97f487084a5791699cf7",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1327,7 +1327,7 @@
       "leaf_path": "GB/EWS",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Co-operative and Community Benefit Societies Act 2014",
       "source_url": "https://www.legislation.gov.uk/ukpga/2014/14",
@@ -1338,8 +1338,8 @@
       },
       "pack": {
         "path": "packs/gb-ews/gb-ews@1.0.0.json",
-        "content_hash": "sha256:0709e93fddac6c4413fc204f26d11d6b67625638a21916f66093dd4b89b032fb",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:5cba5960ace3bcf3bda7c167c9924557ff920f76bc5fd8b4698ebbc304684625",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1378,7 +1378,7 @@
       "leaf_path": "GB/SCT",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "UK societies framework as applied in Scotland — verify",
       "source_url": "https://www.legislation.gov.uk/",
@@ -1389,8 +1389,8 @@
       },
       "pack": {
         "path": "packs/gb-sct/gb-sct@1.0.0.json",
-        "content_hash": "sha256:757199a94befd306f8cea3d9937a7eb0c3b9c76ca49981c5c265bf3ea85d44a8",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:499e03f75033e37a37e31caefa59089354ecf9b32a11aa7d75b9193be6984ad4",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1431,7 +1431,7 @@
       "leaf_path": "ID",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Undang-Undang Perkoperasian (Cooperative Law — verify current number)",
       "source_url": "https://www.peraturan.go.id/",
@@ -1442,8 +1442,8 @@
       },
       "pack": {
         "path": "packs/id/id@1.0.0.json",
-        "content_hash": "sha256:de566fd0b0173efe1504644282c23d1e06627b6f5ce34c5f470cb7aca43e575a",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:1e86ce229fa2d39cc9ad81ba1653f0e8a62a35a8d8c1f475aead3922f3a1a9ef",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1482,7 +1482,7 @@
       "leaf_path": "IN/MH",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Maharashtra Co-operative Societies Act, 1960",
       "source_url": "https://www.maharashtra.gov.in/",
@@ -1493,8 +1493,8 @@
       },
       "pack": {
         "path": "packs/in-mh/in-mh@1.0.0.json",
-        "content_hash": "sha256:826cded42a4634bf2d691ecaf6468e37a612645d674c941f775747f71e9c2361",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:9bde9ba60e646b601e08aa068d49dba66fe347d3193e62e0f0272cf7244e95be",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1533,7 +1533,7 @@
       "leaf_path": "IN/MULTI",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Multi-State Cooperative Societies Act, 2002",
       "source_url": "https://www.india.gov.in/",
@@ -1544,8 +1544,8 @@
       },
       "pack": {
         "path": "packs/in-multi/in-multi@1.0.0.json",
-        "content_hash": "sha256:37cead43eaff28d702fb8b5b00a147d32baecf777c74eeb73dca761b81d993a7",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:a4c547250339bf4abac8e3a948d9b10678d967c829c97de552b1225609f3e31b",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1586,7 +1586,7 @@
       "leaf_path": "IT",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Codice civile (titolo VI società cooperative) e leggi speciali",
       "source_url": "https://www.normattiva.it/",
@@ -1597,8 +1597,8 @@
       },
       "pack": {
         "path": "packs/it/it@1.0.0.json",
-        "content_hash": "sha256:e9036e6eead77e4728b1c4285bd1abd00726189523edec922ea24c7fc36d01be",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:85672b0a186d4f695e348264b4c13a03ca76a345a6d939f32297e6d38ab23920",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1639,7 +1639,7 @@
       "leaf_path": "JP",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Sectoral co-op acts (e.g. Agricultural Co-operatives Act, Consumer Co-operative Act) — map by type",
       "source_url": "https://www.japaneselawtranslation.go.jp/",
@@ -1650,8 +1650,8 @@
       },
       "pack": {
         "path": "packs/jp/jp@1.0.0.json",
-        "content_hash": "sha256:4d63ed52334b683018fc9f91cff3235c1ef4536cf68cab2b1693dde1b81d862b",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:98b3d213c33af1f0fa8fdc130df89700011613b979df3ccfa1c070325d0f8f55",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1690,7 +1690,7 @@
       "leaf_path": "KE",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Co-operative Societies Act",
       "source_url": "https://new.kenyalaw.org/akn/ke/act/1997/12/eng@2023-12-11",
@@ -1701,8 +1701,8 @@
       },
       "pack": {
         "path": "packs/ke/ke@1.0.0.json",
-        "content_hash": "sha256:721fab63a79e17e7494ea602cb030473a1401126b7f6e495bcfa99b14098372b",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:1903b7a1f6440f39a28fb9042036f18601e57932ea30c7aed44bffb8f9e59422",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1743,7 +1743,7 @@
       "leaf_path": "KR",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Framework Act on Cooperatives / related sectoral acts",
       "source_url": "https://www.law.go.kr/",
@@ -1754,8 +1754,8 @@
       },
       "pack": {
         "path": "packs/kr/kr@1.0.0.json",
-        "content_hash": "sha256:7fd9aac7368f424d0360d96b6b46b000ceb52cec412bf77e2ba7b0761aed4185",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:d7b3e6a769a16a33a0d790704bf24fe2c9c550cecac15d66c08fc3e34ecb5434",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1796,7 +1796,7 @@
       "leaf_path": "MX",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Ley General de Sociedades Cooperativas",
       "source_url": "https://www.diputados.gob.mx/LeyesBiblio/",
@@ -1807,8 +1807,8 @@
       },
       "pack": {
         "path": "packs/mx/mx@1.0.0.json",
-        "content_hash": "sha256:f7fdaf6e2ba1730f38aa964b327e86cd632f12e6bf772c86e2df1367a28217ee",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:7cc5f3f7aa3df320a33ab581e9e31104a53c61f7256dad1eff77fc54e6dc030c",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1847,7 +1847,7 @@
       "leaf_path": "NZ",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Co-operative Companies Act 1996",
       "source_url": "https://www.legislation.govt.nz/act/public/1996/0024/latest/whole.html",
@@ -1858,8 +1858,8 @@
       },
       "pack": {
         "path": "packs/nz/nz@1.0.0.json",
-        "content_hash": "sha256:1b19e28d40fcbbc0e10ee84140c6d9c767997af566a9acbaa909a0c94bd48623",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:e1a7402e5f5aaa24afcbd53f7d5138d038dfd37b0b08542c91fcba7da7a7ec61",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1900,7 +1900,7 @@
       "leaf_path": "PH",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Philippine Cooperative Code of 2008",
       "source_url": "https://lawphil.net/statutes/repacts/ra2009/ra_9520_2009.html",
@@ -1911,8 +1911,8 @@
       },
       "pack": {
         "path": "packs/ph/ph@1.0.0.json",
-        "content_hash": "sha256:6ea0a4ab82cd1e07ef87a391769064e2a7efc8faf987525d990ea5197c5218ec",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:d7566bdf6198b5aa0baedc9e05dadba8719eb3dbb5228bdba96daae811317bdb",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1953,7 +1953,7 @@
       "leaf_path": "PT",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Código Cooperativo — Lei n.º 119/2015, de 31 de agosto",
       "source_url": "https://diariodarepublica.pt/dr/detalhe/lei/119-2015-70139955",
@@ -1964,8 +1964,8 @@
       },
       "pack": {
         "path": "packs/pt/pt@1.0.0.json",
-        "content_hash": "sha256:29314c9aa98d000a8995a36bb18a9c650c70978f4e80a917b75d8566513db2f9",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:faa352023644bdbba2d95e0c13bf6c5daf825e0266b33237940689bada1e9a06",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2006,7 +2006,7 @@
       "leaf_path": "RU",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Federal laws on production / consumer cooperatives (verify current titles)",
       "source_url": "http://pravo.gov.ru/",
@@ -2017,8 +2017,8 @@
       },
       "pack": {
         "path": "packs/ru/ru@1.0.0.json",
-        "content_hash": "sha256:370603a075bf4ecde090f77526f94c168d71be50ce47f1c62affa69c66b229b6",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:70006f474c0bb5cca8bbc8603ae1c66d169586892927519aae60c38199ae976f",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2059,7 +2059,7 @@
       "leaf_path": "SA",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Cooperative Societies Law / related regulations (verify official title)",
       "source_url": "https://www.my.gov.sa/",
@@ -2070,8 +2070,8 @@
       },
       "pack": {
         "path": "packs/sa/sa@1.0.0.json",
-        "content_hash": "sha256:c589e72024de2ba3f85c99dd68e377f5ce538774ef13e85cc4ec2225eed182cc",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:892afff772e21ac5de2625489718f99e2860e8ec97f23b3786fae3a5eee21f3a",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2110,7 +2110,7 @@
       "leaf_path": "SG",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Co-operative Societies Act 1979",
       "source_url": "https://sso.agc.gov.sg/Act/CSA1979",
@@ -2121,8 +2121,8 @@
       },
       "pack": {
         "path": "packs/sg/sg@1.0.0.json",
-        "content_hash": "sha256:e08818c4e06b5113b466ad87e58acaada3b86bc14f47fa2f48eb70910a7b15fd",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:e6d746aee010a2e0d3ef27fbd90b7615cf1d66cadbe6c876d071d9b7397152dc",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2163,7 +2163,7 @@
       "leaf_path": "TR",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Kooperatifler Kanunu (Cooperatives Law — verify number)",
       "source_url": "https://www.mevzuat.gov.tr/",
@@ -2174,8 +2174,8 @@
       },
       "pack": {
         "path": "packs/tr/tr@1.0.0.json",
-        "content_hash": "sha256:307b4fb0115e64c0f364df3ec4e0d25e0db136be15f5c5804cc1e024380dd98d",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:13edf36430d3d51ed45cc08955f68441909f511424e9b637e176fc6a77bf7abf",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2214,7 +2214,7 @@
       "leaf_path": "US/AK",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Alaska co-operative / association statute (verify)",
       "source_url": "https://www.akleg.gov/",
@@ -2225,8 +2225,8 @@
       },
       "pack": {
         "path": "packs/us-ak/us-ak@1.0.0.json",
-        "content_hash": "sha256:2cb87ceab1e18590df9974e84ee1b79b20c77667fb953cc02b98d67811562ba1",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:e4249ea387833727ab172c844334f3bbbf6d53645d1c035b63ff6f48c47e8bb7",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2265,7 +2265,7 @@
       "leaf_path": "US/AL",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Alabama co-operative / association statute (verify)",
       "source_url": "https://alison.legislature.state.al.us/",
@@ -2276,8 +2276,8 @@
       },
       "pack": {
         "path": "packs/us-al/us-al@1.0.0.json",
-        "content_hash": "sha256:07fa85d7b0d67f43e7deb7722a1468905124d841f93cfe02119b26e4e3a2c16e",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:8162a14ab418fe7065101c276d2a31462bd3a5885bd7f2d579ffc264aebc5ea8",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2316,7 +2316,7 @@
       "leaf_path": "US/AR",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Arkansas co-operative / association statute (verify)",
       "source_url": "https://www.arkleg.state.ar.us/",
@@ -2327,8 +2327,8 @@
       },
       "pack": {
         "path": "packs/us-ar/us-ar@1.0.0.json",
-        "content_hash": "sha256:96daa0cd3ec0c69da1d23d981cb59cfc0f7d137ba3ea345c76e3f59cf64307fa",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:cb313f791e8ce4f8899328726b82c9b8a3c4b341741494844ad11d3b2428dbdf",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2367,7 +2367,7 @@
       "leaf_path": "US/AZ",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Arizona co-operative / association statute (verify)",
       "source_url": "https://www.azleg.gov/",
@@ -2378,8 +2378,8 @@
       },
       "pack": {
         "path": "packs/us-az/us-az@1.0.0.json",
-        "content_hash": "sha256:0fac84af11fc70bc174375efe0ff8941f90f0f4f876a3e0455e5b4c469304daa",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:fd2ff1d493cc4b3384152ee88d32b4d69d287e222b91cf98f838286a9881c975",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2418,7 +2418,7 @@
       "leaf_path": "US/CA",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "California Corporations Code — Cooperative Corporations",
       "source_url": "https://leginfo.legislature.ca.gov/",
@@ -2429,8 +2429,8 @@
       },
       "pack": {
         "path": "packs/us-ca/us-ca@1.0.0.json",
-        "content_hash": "sha256:be9b3add98f7467b4c8fa6c04716f00496689ffc604d20bbb71fbfa1c07dc848",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:8acd9d38be69fbf1003127900ee9be52c4eda72da6b0872c0e4b9808fea092dc",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2469,7 +2469,7 @@
       "leaf_path": "US/CO",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Colorado Cooperative Corporations Act",
       "source_url": "https://leg.colorado.gov/",
@@ -2480,8 +2480,8 @@
       },
       "pack": {
         "path": "packs/us-co/us-co@1.0.0.json",
-        "content_hash": "sha256:ca5166c785d855a7c6c55af7bc6bcee349ca0039f077d9b1135e892964e8b8b7",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:5c6d586aff5564f95b5a5d747487c842a01740740eed6d74399a3c0f75fff9b7",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2520,7 +2520,7 @@
       "leaf_path": "US/CT",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Connecticut co-operative / association statute (verify)",
       "source_url": "https://www.cga.ct.gov/",
@@ -2531,8 +2531,8 @@
       },
       "pack": {
         "path": "packs/us-ct/us-ct@1.0.0.json",
-        "content_hash": "sha256:6a050c4ed8c5782efaf9743e40eafd7c965327af6bef1ee34746a2e7b88b87de",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:37bac952e777ffd77d1b46479fa79b42f19b862b92ccc0c331dc8b53765e45aa",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2571,7 +2571,7 @@
       "leaf_path": "US/DC",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "District of Columbia Cooperative Association Act",
       "source_url": "https://code.dccouncil.gov/",
@@ -2582,8 +2582,8 @@
       },
       "pack": {
         "path": "packs/us-dc/us-dc@1.0.0.json",
-        "content_hash": "sha256:9188da7ddd38ef0f0e57a840b391e1cbc88962f3625d7d9c73c570386e6d5029",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:964b5563838184ba8682a5fd358ca53d24e2c13a50b95950b69f96744b78396f",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2622,7 +2622,7 @@
       "leaf_path": "US/DE",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Delaware co-operative / association statute (verify)",
       "source_url": "https://legis.delaware.gov/",
@@ -2633,8 +2633,8 @@
       },
       "pack": {
         "path": "packs/us-de/us-de@1.0.0.json",
-        "content_hash": "sha256:93b1c64c1d34c6f413176d5fe0427169cf5bf8e59c6b3f1b14ff26d635ef802a",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:b966dbdeed0cd29bf730890567ff1c57d99999136c25d009c2aec76705394201",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2673,7 +2673,7 @@
       "leaf_path": "US/FED",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Sectoral federal (e.g. farm credit, credit unions) — not general business co-ops",
       "source_url": "https://www.congress.gov/",
@@ -2684,8 +2684,8 @@
       },
       "pack": {
         "path": "packs/us-fed/us-fed@1.0.0.json",
-        "content_hash": "sha256:230c0e2ec082459d56d980f1338161024ff5f6c25e2cf7da3d45a462b865e455",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:028e06881786ee22d9989045c979dd5c2d3cedc64b106f337a946f5b8d9c849a",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2724,7 +2724,7 @@
       "leaf_path": "US/FL",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Florida co-operative / association statute (verify)",
       "source_url": "http://www.leg.state.fl.us/",
@@ -2735,8 +2735,8 @@
       },
       "pack": {
         "path": "packs/us-fl/us-fl@1.0.0.json",
-        "content_hash": "sha256:f00c6e227154fd45a79bfb0d0261cca0c2dd21e090ecceaf1d2f83b71e9eea39",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:6bed0eddc59bc12fb44ffa7399727579b461d9658c56d3cb8c04b799eaf0e190",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2775,7 +2775,7 @@
       "leaf_path": "US/GA",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Georgia co-operative / association statute (verify)",
       "source_url": "https://www.legis.ga.gov/",
@@ -2786,8 +2786,8 @@
       },
       "pack": {
         "path": "packs/us-ga/us-ga@1.0.0.json",
-        "content_hash": "sha256:95e74c6afb18458091ec8d1991fdd56428f3a1bfc8bcdb516b648fb3b0828571",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:954d77019bac530967cbd9892a8fa0aa11eb1891005c81aa759ff502cad5315e",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2826,7 +2826,7 @@
       "leaf_path": "US/HI",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Hawaii co-operative / association statute (verify)",
       "source_url": "https://www.capitol.hawaii.gov/",
@@ -2837,8 +2837,8 @@
       },
       "pack": {
         "path": "packs/us-hi/us-hi@1.0.0.json",
-        "content_hash": "sha256:dbd927a6d92db2b5e3ce638a03eb5ac6458f0f6b95927af5245f171e3cf8a6ad",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:58e34716fd914430064670f226a29b199bf0b39ea07cb364e6b172f1a9c287ea",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2877,7 +2877,7 @@
       "leaf_path": "US/IA",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Iowa co-operative / association statute (verify)",
       "source_url": "https://www.legis.iowa.gov/",
@@ -2888,8 +2888,8 @@
       },
       "pack": {
         "path": "packs/us-ia/us-ia@1.0.0.json",
-        "content_hash": "sha256:96c2fa661892dae81744996c42544efe1f3697909e81471b152184c40819bf57",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:bc413432a4286acc1eb0a98af0852b32f3789b1a7a4767553a5461fb719edf55",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2928,7 +2928,7 @@
       "leaf_path": "US/ID",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Idaho co-operative / association statute (verify)",
       "source_url": "https://legislature.idaho.gov/",
@@ -2939,8 +2939,8 @@
       },
       "pack": {
         "path": "packs/us-id/us-id@1.0.0.json",
-        "content_hash": "sha256:977b209cb6edbc41f263f1b89e1535eea3efbf5f6acd1f1e50d7f8ade96f5f1c",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:0dc6938fe3545225b0c085a5204e498c6e7f173ba5e11c1746827ae203b6e90b",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2979,7 +2979,7 @@
       "leaf_path": "US/IL",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Illinois Cooperative Act",
       "source_url": "https://www.ilga.gov/",
@@ -2990,8 +2990,8 @@
       },
       "pack": {
         "path": "packs/us-il/us-il@1.0.0.json",
-        "content_hash": "sha256:09fd589640b956021edf8a858cdc072b5dd7787aaa5d334be34f633f464035a0",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:95332bc5fba26a569b5b6fbe4669b04b91d6e862d7ea2ccf9110404313ca1f4c",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3030,7 +3030,7 @@
       "leaf_path": "US/IN",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Indiana co-operative / association statute (verify)",
       "source_url": "https://iga.in.gov/",
@@ -3041,8 +3041,8 @@
       },
       "pack": {
         "path": "packs/us-in/us-in@1.0.0.json",
-        "content_hash": "sha256:ae46badd9d80a000cbf6ecc98509aabf6ad42bc9c7e9a3791b3bf1bfb5994a02",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:67a85b26e7f44a3cf2b718940e23ace9786f5d67600bf233beefdacfdea6af77",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3081,7 +3081,7 @@
       "leaf_path": "US/KS",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Kansas co-operative / association statute (verify)",
       "source_url": "http://www.kslegislature.org/",
@@ -3092,8 +3092,8 @@
       },
       "pack": {
         "path": "packs/us-ks/us-ks@1.0.0.json",
-        "content_hash": "sha256:b6128448e583f177e695fc3f87a1b55f1ab3c37e0d80183ccec1d6a5e7762559",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:d7f0246eb4f731a4e43ccdcc08f8c3e9b3c74e2119e3aa5a8814ffd6a022b637",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3132,7 +3132,7 @@
       "leaf_path": "US/KY",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Kentucky co-operative / association statute (verify)",
       "source_url": "https://legislature.ky.gov/",
@@ -3143,8 +3143,8 @@
       },
       "pack": {
         "path": "packs/us-ky/us-ky@1.0.0.json",
-        "content_hash": "sha256:7fcd83ccc83dfebdba36d5008f8662ec5f44fac11b35f7cf573238f4aa72c33b",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:928084bb69db3e3a630cf02ddf55988678391aaf8b750f9115d7d6a2995033f2",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3183,7 +3183,7 @@
       "leaf_path": "US/LA",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Louisiana co-operative / association statute (verify)",
       "source_url": "https://www.legis.la.gov/",
@@ -3194,8 +3194,8 @@
       },
       "pack": {
         "path": "packs/us-la/us-la@1.0.0.json",
-        "content_hash": "sha256:7e375fae7b645a12d46174c0a77a4946ef83ae7a1b91e88ab670eece37766b60",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:784f6607f6db563c294f5b52868327d22730ee19db34c137b71baea6af970e2d",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3234,7 +3234,7 @@
       "leaf_path": "US/MA",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Massachusetts General Laws — Cooperative Corporations",
       "source_url": "https://malegislature.gov/",
@@ -3245,8 +3245,8 @@
       },
       "pack": {
         "path": "packs/us-ma/us-ma@1.0.0.json",
-        "content_hash": "sha256:1bb25b78ff985e776aa7b30f2c1b6fddf348b33db082722664175c4a056802f7",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:eefa1a666f6e979c5806079331ce3c7a3b7aaa0404bc6eba6266b2878559b6b8",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3285,7 +3285,7 @@
       "leaf_path": "US/MD",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Maryland co-operative / association statute (verify)",
       "source_url": "https://mgaleg.maryland.gov/",
@@ -3296,8 +3296,8 @@
       },
       "pack": {
         "path": "packs/us-md/us-md@1.0.0.json",
-        "content_hash": "sha256:477da1e187fcdc541a1931d73bd58aca4b12c596877596cdd38135d9d9965c7b",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:ff78d02dfbfbd32710f4ce74b3889046eb2e9e52add3def33cf8d4e8dce50b39",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3336,7 +3336,7 @@
       "leaf_path": "US/ME",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Maine Cooperative Associations",
       "source_url": "https://legislature.maine.gov/",
@@ -3347,8 +3347,8 @@
       },
       "pack": {
         "path": "packs/us-me/us-me@1.0.0.json",
-        "content_hash": "sha256:cb5c04ba12f379644d7cf107deb833060fb5a9891122467475fe8a1639f558f8",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:476d37a43920465d2650e089b2e0960c0caf68b5bd98065b1d2e6adb6a1bb30d",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3387,7 +3387,7 @@
       "leaf_path": "US/MI",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Michigan Cooperative Corporation Act",
       "source_url": "https://www.legislature.mi.gov/",
@@ -3398,8 +3398,8 @@
       },
       "pack": {
         "path": "packs/us-mi/us-mi@1.0.0.json",
-        "content_hash": "sha256:06a7fa963e4588b21a6f6cc14e1dad44b3d17e53fdabacff00da616743fff3da",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:cca93c2b866ffbd0eac76cae079c361cf2be46336df67e9337e52cd79192fc14",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3438,7 +3438,7 @@
       "leaf_path": "US/MN",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Minnesota Cooperative Associations Act",
       "source_url": "https://www.revisor.mn.gov/",
@@ -3449,8 +3449,8 @@
       },
       "pack": {
         "path": "packs/us-mn/us-mn@1.0.0.json",
-        "content_hash": "sha256:3209e84396f631e4d3e6633b0e8104676f15165b065c1717a74b14a16c0371fe",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:a3cab8ab94bc8a6f56a6b91f1d622171e335803f2bb71a8318b2e5d2d343371a",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3489,7 +3489,7 @@
       "leaf_path": "US/MO",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Missouri co-operative / association statute (verify)",
       "source_url": "https://www.mo.gov/government/legislative-branch/",
@@ -3500,8 +3500,8 @@
       },
       "pack": {
         "path": "packs/us-mo/us-mo@1.0.0.json",
-        "content_hash": "sha256:95177fb96726ddee1538334806abae91cc21deeddd097e69dce8311a68f5adc9",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:446b7cae8447de447eb0f62d4c5cbf9076cb0e5157fa53f5ae01228f696d6f1f",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3540,7 +3540,7 @@
       "leaf_path": "US/MS",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Mississippi co-operative / association statute (verify)",
       "source_url": "https://www.legislature.ms.gov/",
@@ -3551,8 +3551,8 @@
       },
       "pack": {
         "path": "packs/us-ms/us-ms@1.0.0.json",
-        "content_hash": "sha256:1eb859a2e085ea272d9093dece5da447094a8f805537359d5d938ee989cc3139",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:442ae36293d4ce2dfb2c44d1374f26eac5a6d34c173d9e583e55220f90b796c8",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3591,7 +3591,7 @@
       "leaf_path": "US/MT",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Montana co-operative / association statute (verify)",
       "source_url": "https://leg.mt.gov/",
@@ -3602,8 +3602,8 @@
       },
       "pack": {
         "path": "packs/us-mt/us-mt@1.0.0.json",
-        "content_hash": "sha256:9491ce615d5a43e254e3156932518bc805780682fac922e11f859f5adc982878",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:181c30eef53f02b29e729da69a42b046be4ba566dcc18631915456bdb2b11df9",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3642,7 +3642,7 @@
       "leaf_path": "US/NC",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "North Carolina co-operative / association statute (verify)",
       "source_url": "https://www.ncleg.gov/",
@@ -3653,8 +3653,8 @@
       },
       "pack": {
         "path": "packs/us-nc/us-nc@1.0.0.json",
-        "content_hash": "sha256:d74fd2cef4fa8e872861a57014ffd80e771f5b4260301ef68a8a64e537e24bed",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:89d90050035e4fefc06070e9f1c3d5b67067da9b125fee038de37ce54ab671e1",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3693,7 +3693,7 @@
       "leaf_path": "US/ND",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "North Dakota co-operative / association statute (verify)",
       "source_url": "https://www.ndlegis.gov/",
@@ -3704,8 +3704,8 @@
       },
       "pack": {
         "path": "packs/us-nd/us-nd@1.0.0.json",
-        "content_hash": "sha256:23537b2d94b4cb5641f11ba4716f237c38c3ce85e18d8c3b3f49c224982ae09a",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:ed2ac62e3e688069660ca5776f006f24e532b26c93bae6148abb0bd343a5163a",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3744,7 +3744,7 @@
       "leaf_path": "US/NE",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Nebraska co-operative / association statute (verify)",
       "source_url": "https://nebraskalegislature.gov/",
@@ -3755,8 +3755,8 @@
       },
       "pack": {
         "path": "packs/us-ne/us-ne@1.0.0.json",
-        "content_hash": "sha256:525c79c6d219f9947554597d0db58b6cbe7eaa75b764b1c4de7009b11a942b90",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:bb689e85b1bb5fba5362b0459bf9afabc57113e940703592dcb3863089c2fa7a",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3795,7 +3795,7 @@
       "leaf_path": "US/NH",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "New Hampshire co-operative / association statute (verify)",
       "source_url": "https://www.gencourt.state.nh.us/",
@@ -3806,8 +3806,8 @@
       },
       "pack": {
         "path": "packs/us-nh/us-nh@1.0.0.json",
-        "content_hash": "sha256:2b0ee31ce03fbd5f77161f1035386abf4bf773d48fe0f8176d3f7dcc19c727c1",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:6463dd89c1b86a08d5d95fd86dc4775a95236c81b0bf42a992d5c475e9f1f516",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3846,7 +3846,7 @@
       "leaf_path": "US/NJ",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "New Jersey co-operative / association statute (verify)",
       "source_url": "https://www.njleg.state.nj.us/",
@@ -3857,8 +3857,8 @@
       },
       "pack": {
         "path": "packs/us-nj/us-nj@1.0.0.json",
-        "content_hash": "sha256:ed26289a8e39237783230cba627fcc0fed64d036067345bf3d77ee661c551d8c",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:7dfb28de3604ba783e6539558527085fb87df2f3e1eb8cd14e0ae6fcac780061",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3897,7 +3897,7 @@
       "leaf_path": "US/NM",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "New Mexico co-operative / association statute (verify)",
       "source_url": "https://www.nmlegis.gov/",
@@ -3908,8 +3908,8 @@
       },
       "pack": {
         "path": "packs/us-nm/us-nm@1.0.0.json",
-        "content_hash": "sha256:a4385aec68f52b5771f440b8178985008ffda8568bbe30948ba54757a0215bbb",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:8a5fd86de309fb5db6f20ba2aefd86dd731fd7b2762b8a15b5c44406410ba356",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3948,7 +3948,7 @@
       "leaf_path": "US/NV",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Nevada co-operative / association statute (verify)",
       "source_url": "https://www.leg.state.nv.us/",
@@ -3959,8 +3959,8 @@
       },
       "pack": {
         "path": "packs/us-nv/us-nv@1.0.0.json",
-        "content_hash": "sha256:9c26b586ba8cab2de28fa1b3de18bbb40ba1c28ec7c7eaaaaf812ccb684ddd76",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:4a409cd3b85a2cf225eb8b27a79e5668ec9a1d76174228657e05b6cf75591578",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3999,7 +3999,7 @@
       "leaf_path": "US/NY",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "New York Cooperative Corporations Law",
       "source_url": "https://www.nysenate.gov/legislation/laws/CCO",
@@ -4010,8 +4010,8 @@
       },
       "pack": {
         "path": "packs/us-ny/us-ny@1.0.0.json",
-        "content_hash": "sha256:dffde6f9de99a4166db9f1b3896ba35ee7576b5271a2e3c4d5418f6c7d004701",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:debec022a9bd363e75ecf18639638bc9abd70abfecb5b50b93405c834ecaa57e",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4050,7 +4050,7 @@
       "leaf_path": "US/OH",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Ohio Cooperative Law",
       "source_url": "https://www.legislature.ohio.gov/",
@@ -4061,8 +4061,8 @@
       },
       "pack": {
         "path": "packs/us-oh/us-oh@1.0.0.json",
-        "content_hash": "sha256:799ae83b8b74da286c34d13121243d4c0d721b753a30740577b66409c69b1a0f",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:f0b62251e13642b48058be6cff05eea18fb057c7886ed8f7668f1622368aa537",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4101,7 +4101,7 @@
       "leaf_path": "US/OK",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Oklahoma co-operative / association statute (verify)",
       "source_url": "http://www.oklegislature.gov/",
@@ -4112,8 +4112,8 @@
       },
       "pack": {
         "path": "packs/us-ok/us-ok@1.0.0.json",
-        "content_hash": "sha256:f53c4f46a04a5872d3a195dbbb3638d593c5f1cfa6140de27b614ead801c5e02",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:8c61ef7d57e84a83c5cb171b8eee58b69e2bcf80b9ccff00a6c06009e81a9c1b",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4152,7 +4152,7 @@
       "leaf_path": "US/OR",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Oregon Cooperative Corporation Act",
       "source_url": "https://www.oregonlegislature.gov/",
@@ -4163,8 +4163,8 @@
       },
       "pack": {
         "path": "packs/us-or/us-or@1.0.0.json",
-        "content_hash": "sha256:968d34749cd63fb93aa96ffd4ed0235fbe10875c776439569b18cb1576311d9e",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:4c261f412877f49e67e94ab875376f415cf8e5594aba4ecf51f0db99b7f1029f",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4203,7 +4203,7 @@
       "leaf_path": "US/PA",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Pennsylvania Cooperative Corporation Law",
       "source_url": "https://www.legis.state.pa.us/",
@@ -4214,8 +4214,8 @@
       },
       "pack": {
         "path": "packs/us-pa/us-pa@1.0.0.json",
-        "content_hash": "sha256:f5eeeb6cc52f2893114aeb78b3a034cfc51a81d8d26d715a07432f2a4eb4362a",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:81e4e4c85aec8ea13463ba940ed74030e810d2a0cb1f9d78fa746a0e1a8e83b9",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4254,7 +4254,7 @@
       "leaf_path": "US/RI",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Rhode Island co-operative / association statute (verify)",
       "source_url": "https://www.rilegislature.gov/",
@@ -4265,8 +4265,8 @@
       },
       "pack": {
         "path": "packs/us-ri/us-ri@1.0.0.json",
-        "content_hash": "sha256:75de636daa3aa3ef61fa335b45da1e8a98063fa0c842ad50b95d1408595f4163",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:2856e63a306385872ac7c386c731e1266764336e9eda74a99936a8008b458967",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4305,7 +4305,7 @@
       "leaf_path": "US/SC",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "South Carolina co-operative / association statute (verify)",
       "source_url": "https://www.scstatehouse.gov/",
@@ -4316,8 +4316,8 @@
       },
       "pack": {
         "path": "packs/us-sc/us-sc@1.0.0.json",
-        "content_hash": "sha256:b1e4dfe79fff19d39705590c33ab1ae589eb8d50bc5b1eb13f6ab0dfb0972d99",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:025b2447ae57d9ecc499cd8ffdf57d0375d4ad7874abcd5c3edb328ea81843fd",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4356,7 +4356,7 @@
       "leaf_path": "US/SD",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "South Dakota co-operative / association statute (verify)",
       "source_url": "https://sdlegislature.gov/",
@@ -4367,8 +4367,8 @@
       },
       "pack": {
         "path": "packs/us-sd/us-sd@1.0.0.json",
-        "content_hash": "sha256:f2165f1719cbda90b619a094ce65d9ceb2252b135369dcd42f1693f8871c22d7",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:eac0984842cd3272cfa00321a7a550fbe27499048d77c54547094c171fc52921",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4407,7 +4407,7 @@
       "leaf_path": "US/TN",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Tennessee co-operative / association statute (verify)",
       "source_url": "https://www.capitol.tn.gov/",
@@ -4418,8 +4418,8 @@
       },
       "pack": {
         "path": "packs/us-tn/us-tn@1.0.0.json",
-        "content_hash": "sha256:69e361eee76699549839d2c488f17e01d2f69527bad7ea7f8d5557f5a34376b3",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:dff56086d1c4d41c90bfb094da17181ab749b90577fdf5b6c29aa2999ae6d060",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4458,7 +4458,7 @@
       "leaf_path": "US/TX",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Texas Business Organizations Code — Cooperative Associations",
       "source_url": "https://capitol.texas.gov/",
@@ -4469,8 +4469,8 @@
       },
       "pack": {
         "path": "packs/us-tx/us-tx@1.0.0.json",
-        "content_hash": "sha256:703fc6e285e095d01c168b077261ae0c42b0541cadd6fc2e19e27088d7e4022c",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:9a5ebb9bacf22b6556f36e1609189ebf10d20dc0728bbc974bf7d85d1b3c60f6",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4509,7 +4509,7 @@
       "leaf_path": "US/UT",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Utah co-operative / association statute (verify)",
       "source_url": "https://le.utah.gov/",
@@ -4520,8 +4520,8 @@
       },
       "pack": {
         "path": "packs/us-ut/us-ut@1.0.0.json",
-        "content_hash": "sha256:b12248c2f130a4ef9c78bb6f2aeab332fe189f8b15e9cd0ce9357a12f152949a",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:25e959cf4c4d19c4c4a40d3fe1e5233d8e4ccb8bf65ca0c7060d59b74578f1f8",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4560,7 +4560,7 @@
       "leaf_path": "US/VA",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Virginia co-operative / association statute (verify)",
       "source_url": "https://lis.virginia.gov/",
@@ -4571,8 +4571,8 @@
       },
       "pack": {
         "path": "packs/us-va/us-va@1.0.0.json",
-        "content_hash": "sha256:45f51e263063e60206db7a7820cca20d73353966c50e308094e2ae586fe425e5",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:41b453ef35dffbcfdd95544621cc05d8345bf8a4d3293a4db77447bdbf6f072c",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4611,7 +4611,7 @@
       "leaf_path": "US/VT",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Vermont Cooperative Corporations",
       "source_url": "https://legislature.vermont.gov/",
@@ -4622,8 +4622,8 @@
       },
       "pack": {
         "path": "packs/us-vt/us-vt@1.0.0.json",
-        "content_hash": "sha256:3ca67dbdeec86cf53758a69401380be9e753bffba0e683be45c5b7d33465fa00",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:76ed9b8010899875928ae251bd6d82ef61dba66e02e26f3fa15585c39cbf0e2b",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4662,7 +4662,7 @@
       "leaf_path": "US/WA",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Washington Cooperative Associations Act",
       "source_url": "https://leg.wa.gov/",
@@ -4673,8 +4673,8 @@
       },
       "pack": {
         "path": "packs/us-wa/us-wa@1.0.0.json",
-        "content_hash": "sha256:e86f67184b8f3fb82470632ae8a5e32e60de264b3a272939ffa54ed6a14bbbaf",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:94c530cd6fe29d7f3145421d17f9c3825edbc58c5a80d59aeb0c6cd9c5c446db",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4713,7 +4713,7 @@
       "leaf_path": "US/WI",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Wisconsin Cooperative Associations Law",
       "source_url": "https://docs.legis.wisconsin.gov/",
@@ -4724,8 +4724,8 @@
       },
       "pack": {
         "path": "packs/us-wi/us-wi@1.0.0.json",
-        "content_hash": "sha256:da5be231e17fd24ff0350cb41069247861a67ba95e53fe6caf4a72b1934c7079",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:04f9d46988f025ddb8ab2da84b914a0d1b73dd732ff77fe11f5977786c4decc3",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4764,7 +4764,7 @@
       "leaf_path": "US/WV",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "West Virginia co-operative / association statute (verify)",
       "source_url": "https://www.wvlegislature.gov/",
@@ -4775,8 +4775,8 @@
       },
       "pack": {
         "path": "packs/us-wv/us-wv@1.0.0.json",
-        "content_hash": "sha256:cbc396ce8ffdcf75ec24dfd96b1166f60eb197597827f49c83b1cc1d59cf28e4",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:61f25e4c8815b59a8ff2291de40e40a4add49130512fb6e468e4af1182ce9e8d",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4815,7 +4815,7 @@
       "leaf_path": "US/WY",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Wyoming co-operative / association statute (verify)",
       "source_url": "https://www.wyoleg.gov/",
@@ -4826,8 +4826,8 @@
       },
       "pack": {
         "path": "packs/us-wy/us-wy@1.0.0.json",
-        "content_hash": "sha256:125ec8a5a7af11d24ae7f9e22438d898ea287fb426d5305f20a47a531f5abec9",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:746435213293978012b3ac756c1d42ceb8436b9e6e9e635ea1f142edc80fcb0d",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4866,7 +4866,7 @@
       "leaf_path": "ZA",
       "current_leaf_version": "1.0.0",
       "current_pack_version": "1.0.0",
-      "last_verified": "2026-07-30",
+      "last_verified": "2026-08-07",
       "maintainer_status": "maintained",
       "law_name": "Co-operatives Act 14 of 2005 (as amended)",
       "source_url": "https://www.gov.za/",
@@ -4877,8 +4877,8 @@
       },
       "pack": {
         "path": "packs/za/za@1.0.0.json",
-        "content_hash": "sha256:2edbd7bd942a811bb790d91416c205677b158b10c2caaeb77ac3399ec04101af",
-        "source_commit": "cca00f36e181b250b25924c61961fdb1fd010f14",
+        "content_hash": "sha256:97aee1c5e62e44b6d2180ec421f21d5fdf075513cb32296ee1b459ffdbb55128",
+        "source_commit": "9589b28ffa2af6bcf6bf9fb7e17dec9bbe328d79",
         "readiness": {
           "status": "ready",
           "missing": []
