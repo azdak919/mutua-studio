@@ -1020,7 +1020,8 @@
             (enriched && status !== 'scaffold' ? 'local' : 'base') +
             '">' +
             esc(softLine);
-          if (sourceUrl && /^https:\/\//.test(sourceUrl)) {
+          // Allow https and http (some national portals still use http, e.g. pravo.gov.ru)
+          if (sourceUrl && /^https?:\/\//i.test(sourceUrl)) {
             noteHtml +=
               ' <a href="' +
               esc(sourceUrl) +
