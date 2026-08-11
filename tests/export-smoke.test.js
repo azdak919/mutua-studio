@@ -54,3 +54,35 @@ test('sector auto-map beer keywords present in generator', () => {
   assert.ok(/beer|brew|cervec/.test(gen), 'beer/brew keywords');
   assert.ok(/suggestSectorFromDomaine/.test(gen), 'suggestSectorFromDomaine');
 });
+
+test('topgun printCss: brand hierarchy + EN table headers', () => {
+  const Assembler = require(ASSEMBLER);
+  const css = Assembler.printCss('letter', false);
+  assert.ok(css.includes('--brand'), 'CSS custom properties for brand');
+  assert.ok(css.includes('#0f766e') || css.includes('var(--brand)'), 'teal brand present');
+  assert.ok(css.includes('.master-cover'), 'cover styles');
+  assert.ok(css.includes('linear-gradient'), 'cover gradient');
+
+  const enDoc = {
+    lang: 'en',
+    title: 'Test',
+    documentStatusLabel: 'Design draft',
+    pageFormat: 'letter',
+    meta: { adopted: false },
+    blocks: [
+      {
+        type: 'kv',
+        rows: [['Territory', 'Wyoming'], ["Assemblée des membres", 'voting']],
+      },
+      { type: 'p', text: 'mesures conservatoires and Conseil d’administration' },
+    ],
+  };
+  const html = Assembler.treeToHtml(enDoc);
+  assert.ok(html.includes('>Field<'), 'EN kv header Field');
+  assert.ok(html.includes('>Value<'), 'EN kv header Value');
+  assert.ok(!html.includes('>Champ<'), 'no French Champ in EN doc');
+  assert.ok(html.includes("Members' assembly") || html.includes('Members’ assembly'), 'FR body polished');
+  assert.ok(html.includes('protective interim measures'), 'mesures conservatoires polished');
+  assert.ok(html.includes('Board of directors'), 'Conseil polished');
+  assert.strictEqual(Assembler.territoryLabel('us-wy', 'en'), 'Wyoming (United States)');
+});
