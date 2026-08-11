@@ -55,6 +55,46 @@ test('sector auto-map beer keywords present in generator', () => {
   assert.ok(/suggestSectorFromDomaine/.test(gen), 'suggestSectorFromDomaine');
 });
 
+test('governance engine emits EN resilience titles when model.lang=en', () => {
+  const Engine = require(path.join(ROOT, 'web/assets/governance/mutua-governance-engine.js'));
+  const model = {
+    lang: 'en',
+    identity: { legalName: 'High Plains Hop Cooperative' },
+    powers: [
+      { id: 'amend.mission', reserved: true, ownerBodyCanonical: 'general_assembly', threshold: { type: 'supermajority' } },
+    ],
+    bodies: [{ id: 'ga', canonical_id: 'general_assembly' }, { id: 'board', canonical_id: 'board' }],
+    meetingRules: [{ id: 'm-ga', bodyId: 'ga', quorumFraction: 0.5, alternateConvocationRole: 'board.secretary' }],
+    continuity: {
+      staggeredElections: true,
+      termYears: 3,
+      vacancyRules: [{ id: 'vac-chair', trigger: 'chair', appointmentAuthority: 'board', successionOrder: ['board.secretary'] }],
+      archiveCustodyRole: 'board.secretary',
+      digitalAccessTransfer: true,
+    },
+    dueProcess: {
+      conflictOfInterest: { disclosureRequired: true, recusalRequired: true },
+      disciplinary: { writtenNotice: true, factsDescribed: true, rightToRespond: true, impartialDecider: true, reasonedDecision: true, proportionalSanction: true, appealDefined: true, appealIndependent: true },
+      removal: { ownerBody: 'general_assembly', noticeRequired: true, rightToBeHeard: true },
+    },
+    emergency: { enabled: true, holderRoleOrBody: 'board.chair', requiresRatification: true, ratificationBody: 'board', ratificationDays: 14, lapseIfNotRatified: true },
+    inactivityRule: { defined: true, revivalProcedure: true },
+    dissolutionRule: { defined: true, assetDestinationDefined: true, ownerBody: 'general_assembly' },
+    documentHierarchy: Engine.defaultDocumentHierarchy('en'),
+    amendmentRules: [{ id: 'am', boardMaySelfLimit: false }],
+    delegationRules: [],
+    memberClasses: [],
+    roles: [],
+    policyModules: [],
+  };
+  const report = Engine.runResilience(model);
+  assert.equal(report.lang, 'en');
+  const titles = (report.scenarios || []).map((s) => s.title).join('\n');
+  assert.ok(titles.includes('The chair resigns suddenly.'), 'EN chair scenario');
+  assert.ok(!titles.includes('La présidence démissionne'), 'no FR chair title');
+  assert.ok(titles.includes('No one stands for a position.'), 'EN no-candidates');
+});
+
 test('topgun printCss: brand hierarchy + EN table headers', () => {
   const Assembler = require(ASSEMBLER);
   const css = Assembler.printCss('letter', false);

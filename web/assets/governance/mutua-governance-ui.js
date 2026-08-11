@@ -20,6 +20,38 @@
     return n;
   }
 
+
+  function resolveFormLang() {
+    var e = document.getElementById('langue');
+    if (e && e.value) {
+      var v = String(e.value).toLowerCase();
+      if (v.indexOf('fr') === 0) return 'fr';
+      if (v.indexOf('es') === 0) return 'es';
+      return 'en';
+    }
+    if (global.__mutuaPack && (global.__mutuaPack.langDefault || global.__mutuaPack.uiLang || global.__mutuaPack.lang)) {
+      var p = String(global.__mutuaPack.langDefault || global.__mutuaPack.uiLang || global.__mutuaPack.lang).toLowerCase();
+      if (p.indexOf('fr') === 0) return 'fr';
+      if (p.indexOf('es') === 0) return 'es';
+      return 'en';
+    }
+    var jur = '';
+    try { jur = (new URLSearchParams(location.search)).get('jur') || ''; } catch (err) { jur = ''; }
+    jur = String(jur).toLowerCase();
+    if (jur === 'ca-qc' || jur === 'fr' || jur.indexOf('ca-') === 0 && jur !== 'ca-on' && jur !== 'ca-bc' && jur !== 'ca-ab' && jur !== 'ca-mb' && jur !== 'ca-sk' && jur !== 'ca-fed') {
+      // QC French default; other CA still often bilingual — prefer pack; if no pack, EN for non-QC
+    }
+    if (jur === 'ca-qc' || jur === 'fr') return 'fr';
+    if (jur === 'ar') return 'es';
+    if (jur.indexOf('us-') === 0 || jur.indexOf('gb') === 0 || jur === 'au' || jur.indexOf('au-') === 0) return 'en';
+    return 'en';
+  }
+
+  function L(lang, fr, en) {
+    // es → en structural labels (Spanish copy can be added later)
+    return (lang === 'fr') ? fr : en;
+  }
+
   function statusClass(st) {
     return ({
       COVERED: 'gov-st gov-st--ok',
@@ -37,6 +69,7 @@
       if (e.type === 'checkbox') return e.checked;
       return e.value || d;
     }
+    var lang = resolveFormLang();
     var chairOrg = val('gov-chair-org-label', '');
     var boardSize = parseInt(val('nb-admin', '5'), 10) || 5;
     var term = parseInt(val('mandat-annees', '3'), 10) || 3;
@@ -46,19 +79,24 @@
     var discFull = !!document.getElementById('gov-discipline-full')?.checked;
     var policyEnv = !!document.getElementById('gov-policy-env')?.checked;
     var dissolutionAssets = !!document.getElementById('gov-dissolution-assets')?.checked;
+    var defaultName = L(lang, 'Coopérative', 'Co-operative');
+    var chairLabel = L(lang, 'Présidence du conseil', 'Board chair');
+    var secLabel = L(lang, 'Secrétariat', 'Secretary');
 
     var model = {
       schemaVersion: '1.0.0',
+      lang: lang === 'es' ? 'en' : lang,
+      documentLanguage: lang,
       jurisdictionLeafId: (new URLSearchParams(location.search)).get('jur') || 'ca-qc',
       identity: {
-        legalName: val('coop-name', 'Coopérative'),
-        displayName: val('coop-name', 'Coopérative'),
+        legalName: val('coop-name', defaultName),
+        displayName: val('coop-name', defaultName),
         sector: val('domaine', ''),
         registeredOfficeCity: val('siege-ville', ''),
         coopTypeLocalId: val('coop-type', ''),
       },
       mission: {
-        statement: val('mission-preview', '') || ('Mission liée à ' + val('domaine', 'l’activité')),
+        statement: val('mission-preview', '') || (L(lang, 'Mission liée à ', 'Mission related to ') + val('domaine', L(lang, 'l’activité', 'the activity'))),
         protected: true,
         source: 'organization_choice',
         normative_level: 'articles',
@@ -66,24 +104,24 @@
       },
       memberClasses: [],
       bodies: [
-        { id: 'ga', canonical_id: 'general_assembly', legal_label: 'Assemblée des membres' },
-        { id: 'board', canonical_id: 'board', legal_label: 'Conseil d’administration', sizeTarget: boardSize, sizeMin: 3, sizeMax: Math.max(boardSize, 9) },
+        { id: 'ga', canonical_id: 'general_assembly', legal_label: L(lang, 'Assemblée des membres', "Members' assembly") },
+        { id: 'board', canonical_id: 'board', legal_label: L(lang, 'Conseil d’administration', 'Board of directors'), sizeTarget: boardSize, sizeMin: 3, sizeMax: Math.max(boardSize, 9) },
       ],
       roles: [
         {
           id: 'chair',
           canonical_id: 'board.chair',
-          legal_label: 'Présidence du conseil',
-          organization_label: chairOrg || 'Présidence du conseil',
+          legal_label: chairLabel,
+          organization_label: chairOrg || chairLabel,
           bodyId: 'board',
         },
-        { id: 'sec', canonical_id: 'board.secretary', legal_label: 'Secrétariat', bodyId: 'board' },
+        { id: 'sec', canonical_id: 'board.secretary', legal_label: secLabel, bodyId: 'board' },
       ],
       powers: [
-        { id: 'amend.mission', label: 'Modifier la mission', ownerBodyCanonical: 'general_assembly', reserved: true, delegable: false, threshold: { type: 'supermajority', value: 0.6667 }, normative_level: 'articles', source: 'mutua_safeguard' },
-        { id: 'amend.constitution', label: 'Modifier la charte', ownerBodyCanonical: 'general_assembly', reserved: true, delegable: false, threshold: { type: 'supermajority', value: 0.6667 }, normative_level: 'charter', source: 'mutua_safeguard' },
-        { id: 'day_to_day', label: 'Gestion courante', ownerBodyCanonical: 'board', reserved: false, delegable: true, normative_level: 'charter', source: 'organization_choice' },
-        { id: 'dissolve', label: 'Dissoudre', ownerBodyCanonical: 'general_assembly', reserved: true, delegable: false, threshold: { type: 'supermajority', value: 0.75 }, normative_level: 'articles', source: 'local_law' },
+        { id: 'amend.mission', label: L(lang, 'Modifier la mission', 'Amend the mission'), ownerBodyCanonical: 'general_assembly', reserved: true, delegable: false, threshold: { type: 'supermajority', value: 0.6667 }, normative_level: 'articles', source: 'mutua_safeguard' },
+        { id: 'amend.constitution', label: L(lang, 'Modifier la charte', 'Amend the charter'), ownerBodyCanonical: 'general_assembly', reserved: true, delegable: false, threshold: { type: 'supermajority', value: 0.6667 }, normative_level: 'charter', source: 'mutua_safeguard' },
+        { id: 'day_to_day', label: L(lang, 'Gestion courante', 'Day-to-day management'), ownerBodyCanonical: 'board', reserved: false, delegable: true, normative_level: 'charter', source: 'organization_choice' },
+        { id: 'dissolve', label: L(lang, 'Dissoudre', 'Dissolve'), ownerBodyCanonical: 'general_assembly', reserved: true, delegable: false, threshold: { type: 'supermajority', value: 0.75 }, normative_level: 'articles', source: 'local_law' },
       ],
       delegationRules: [
         { id: 'del-limited', fromBody: 'ga', toBody: 'board', scope: 'limited', excludedPowerIds: ['amend.mission', 'amend.constitution', 'dissolve'], normative_level: 'charter', source: 'organization_choice' },
@@ -120,7 +158,7 @@
       emergency: {
         enabled: emergency,
         holderRoleOrBody: 'board.chair',
-        scope: 'mesures conservatoires',
+        scope: L(lang, 'mesures conservatoires', 'protective interim measures'),
         requiresRatification: emergencyRatify,
         ratificationBody: 'board',
         ratificationDays: 14,
@@ -129,10 +167,10 @@
         source: 'mutua_safeguard',
       },
       financialControls: [
-        { id: 'fin-dual', label: 'Double signature', dualSignature: true, budgetApprovalBody: 'board', normative_level: 'policy', source: 'recommendation' },
+        { id: 'fin-dual', label: L(lang, 'Double signature', 'Dual signature'), dualSignature: true, budgetApprovalBody: 'board', normative_level: 'policy', source: 'recommendation' },
       ],
       policyModules: [],
-      documentHierarchy: (global.MutuaGovernance && MutuaGovernance.defaultDocumentHierarchy()) || [],
+      documentHierarchy: (global.MutuaGovernance && MutuaGovernance.defaultDocumentHierarchy(lang)) || [],
       amendmentRules: [
         { id: 'am-charter', targetLevel: 'charter', ownerBody: 'general_assembly', boardMaySelfLimit: false, threshold: { type: 'supermajority', value: 0.6667 }, source: 'mutua_safeguard', normative_level: 'charter' },
       ],
@@ -141,13 +179,15 @@
         defined: true,
         ownerBody: 'general_assembly',
         assetDestinationDefined: dissolutionAssets,
-        assetDestination: dissolutionAssets ? 'autre coopérative ou organisme à finalité comparable' : '',
+        assetDestination: dissolutionAssets
+          ? L(lang, 'autre coopérative ou organisme à finalité comparable', 'another co-operative or comparable-purpose body')
+          : '',
         threshold: { type: 'supermajority', value: 0.75 },
         normative_level: 'articles',
         source: 'local_law',
       },
       vocabulary: [
-        { canonical_id: 'board.chair', legal_label: 'Présidence du conseil', organization_label: chairOrg || 'Présidence du conseil', usedInOfficialFilings: false },
+        { canonical_id: 'board.chair', legal_label: chairLabel, organization_label: chairOrg || chairLabel, usedInOfficialFilings: false },
       ],
       openQuestions: [],
     };
@@ -165,36 +205,42 @@
       typeId === 'consommateurs' || typeId === 'producteurs';
 
     if (workerOnly) {
-      model.memberClasses.push({ id: 'workers', canonical_id: 'worker', legal_label: 'Membres travailleurs', voting: true, countsInQuorum: true, normative_level: 'articles', source: 'local_law' });
+      model.memberClasses.push({ id: 'workers', canonical_id: 'worker', legal_label: L(lang, 'Membres travailleurs', 'Worker members'), voting: true, countsInQuorum: true, normative_level: 'articles', source: 'local_law' });
     } else if (userOnly) {
-      model.memberClasses.push({ id: 'users', canonical_id: 'user', legal_label: 'Membres utilisateurs', voting: true, countsInQuorum: true, normative_level: 'articles', source: 'local_law' });
+      model.memberClasses.push({ id: 'users', canonical_id: 'user', legal_label: L(lang, 'Membres utilisateurs', 'User members'), voting: true, countsInQuorum: true, normative_level: 'articles', source: 'local_law' });
       if (document.getElementById('membres-soutien')?.checked) {
-        model.memberClasses.push({ id: 'support', canonical_id: 'support', legal_label: 'Membres de soutien', voting: false, countsInQuorum: false, normative_level: 'articles', source: 'organization_choice' });
+        model.memberClasses.push({ id: 'support', canonical_id: 'support', legal_label: L(lang, 'Membres de soutien', 'Supporting members'), voting: false, countsInQuorum: false, normative_level: 'articles', source: 'organization_choice' });
       }
     } else {
       if (document.getElementById('membres-travailleurs')?.checked) {
-        model.memberClasses.push({ id: 'workers', canonical_id: 'worker', legal_label: 'Membres travailleurs', voting: true, countsInQuorum: true, normative_level: 'articles', source: 'local_law' });
+        model.memberClasses.push({ id: 'workers', canonical_id: 'worker', legal_label: L(lang, 'Membres travailleurs', 'Worker members'), voting: true, countsInQuorum: true, normative_level: 'articles', source: 'local_law' });
       }
       if (document.getElementById('membres-utilisateurs')?.checked) {
-        model.memberClasses.push({ id: 'users', canonical_id: 'user', legal_label: 'Membres utilisateurs', voting: true, countsInQuorum: true, normative_level: 'articles', source: 'local_law' });
+        model.memberClasses.push({ id: 'users', canonical_id: 'user', legal_label: L(lang, 'Membres utilisateurs', 'User members'), voting: true, countsInQuorum: true, normative_level: 'articles', source: 'local_law' });
       }
       if (document.getElementById('membres-soutien')?.checked) {
-        model.memberClasses.push({ id: 'support', canonical_id: 'support', legal_label: 'Membres de soutien', voting: false, countsInQuorum: false, normative_level: 'articles', source: 'organization_choice' });
+        model.memberClasses.push({ id: 'support', canonical_id: 'support', legal_label: L(lang, 'Membres de soutien', 'Supporting members'), voting: false, countsInQuorum: false, normative_level: 'articles', source: 'organization_choice' });
       }
     }
     if (!model.memberClasses.length) {
-      model.memberClasses.push({ id: 'workers', canonical_id: 'worker', legal_label: 'Membres travailleurs', voting: true, countsInQuorum: true, normative_level: 'articles', source: 'local_law' });
+      model.memberClasses.push({ id: 'workers', canonical_id: 'worker', legal_label: L(lang, 'Membres travailleurs', 'Worker members'), voting: true, countsInQuorum: true, normative_level: 'articles', source: 'local_law' });
     }
     if (policyEnv) {
       model.policyModules.push({
-        id: 'pol-env', category: 'environment', title: 'Préférences environnementales',
+        id: 'pol-env', category: 'environment',
+        title: L(lang, 'Préférences environnementales', 'Environmental preferences'),
         requiredByLaw: false, recommendedByMutua: false, voluntary: true,
         adoptionBody: 'board', amendmentBody: 'board', normative_level: 'policy',
-        cannotCaptureMission: true, contentSummary: 'Préférences d’achat — non constitutionnelles',
+        cannotCaptureMission: true,
+        contentSummary: L(lang, 'Préférences d’achat — non constitutionnelles', 'Purchasing preferences — non-constitutional'),
       });
     }
-    if (!discFull) model.openQuestions.push('Procédure disciplinaire complète à définir avec un professionnel.');
-    if (!dissolutionAssets) model.openQuestions.push('Destination des actifs à la dissolution à définir.');
+    if (!discFull) model.openQuestions.push(L(lang,
+      'Procédure disciplinaire complète à définir avec un professionnel.',
+      'Complete disciplinary procedure to define with a professional.'));
+    if (!dissolutionAssets) model.openQuestions.push(L(lang,
+      'Destination des actifs à la dissolution à définir.',
+      'Asset destination on dissolution to define.'));
     return model;
   }
 
@@ -203,10 +249,16 @@
     var report = MutuaGovernance.runResilience(model);
     host.innerHTML = '';
     var sum = report.summary || {};
+    var lang = resolveFormLang();
     host.appendChild(el('div', { className: 'coherence-box' }, [
-      el('p', { text: 'Contrôle de résilience — signaux de conception (pas un avis juridique).' }),
-      el('p', { text: 'Couverts : ' + (sum.covered || 0) + ' · Partiels : ' + (sum.partial || 0) +
-        ' · Non couverts : ' + (sum.notCovered || 0) + ' · Contradictions : ' + (sum.contradictory || 0) }),
+      el('p', { text: L(lang,
+        'Contrôle de résilience — signaux de conception (pas un avis juridique).',
+        'Resilience check — design signals (not legal advice).') }),
+      el('p', { text: L(lang,
+        'Couverts : ' + (sum.covered || 0) + ' · Partiels : ' + (sum.partial || 0) +
+        ' · Non couverts : ' + (sum.notCovered || 0) + ' · Contradictions : ' + (sum.contradictory || 0),
+        'Covered: ' + (sum.covered || 0) + ' · Partial: ' + (sum.partial || 0) +
+        ' · Not covered: ' + (sum.notCovered || 0) + ' · Contradictions: ' + (sum.contradictory || 0)) }),
     ]));
 
     var ul = el('ul', { className: 'gov-scenario-list' });
@@ -256,6 +308,7 @@
 
   global.MutuaGovernanceUI = {
     collectGovernanceFromForm: collectGovernanceFromForm,
+    resolveFormLang: resolveFormLang,
     renderResiliencePanel: renderResiliencePanel,
     renderRoleMapping: renderRoleMapping,
   };
