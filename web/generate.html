@@ -410,9 +410,11 @@
           <p>A single, clear and coherent document to present to founding members, then have reviewed by a professional before any official filing. This is not legal advice and not a completed registry form.</p>
         </div>
         <div id="gov-docs-preview" class="coherence-box" style="margin-bottom:1rem"></div>
-        <div class="generator-sticky-actions" style="flex-wrap:wrap;gap:0.5rem">
+        <div class="generator-sticky-actions" style="flex-wrap:wrap;gap:0.5rem;align-items:center">
           <button type="button" id="gov-preview-master" class="btn btn--secondary">Preview</button>
-          <button type="button" id="gov-export-master-odt" class="btn btn--primary btn--lg">Download the dossier (ODT)</button>
+          <!-- Mom / marketing: PDF is the primary expectation; honest path = browser print → Save as PDF -->
+          <button type="button" id="gov-export-master-pdf" class="btn btn--primary btn--lg" title="Opens print → Save as PDF">Download PDF</button>
+          <button type="button" id="gov-export-master-odt" class="btn btn--secondary">Download ODT (editable)</button>
           <details id="gov-advanced-exports" style="width:100%;margin-top:0.5rem">
             <summary class="text-sm" style="cursor:pointer">Other formats</summary>
             <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.5rem">
@@ -420,6 +422,7 @@
               <button type="button" id="gov-export-json" class="btn btn--ghost">Technical data (JSON)</button>
             </div>
           </details>
+          <p class="field-hint" id="gov-export-pdf-hint" style="width:100%;margin:0.25rem 0 0">PDF opens your browser print dialog — choose « Save as PDF ».</p>
         </div>
       </div>
 
@@ -683,6 +686,32 @@ window.addEventListener('DOMContentLoaded', function () {
           modal.classList.remove('hidden');
           modal.hidden = false;
         }
+      }
+    });
+  }
+  var pdfBtn = document.getElementById('gov-export-master-pdf');
+  if (pdfBtn) {
+    pdfBtn.addEventListener('click', function () {
+      var master = buildMasterNow();
+      if (!master) return;
+      var Assembler = window.GovernanceDocumentAssembler || window.MutuaMasterDocument;
+      if (Assembler && typeof Assembler.downloadPdf === 'function') {
+        Assembler.downloadPdf(master);
+      } else if (Assembler && typeof Assembler.treeToHtml === 'function') {
+        var w = window.open('', '_blank');
+        if (w) {
+          w.document.write(Assembler.treeToHtml(master));
+          w.document.close();
+          setTimeout(function () { try { w.focus(); w.print(); } catch (e) {} }, 250);
+        }
+      }
+      if (window.MutuaUI) {
+        MutuaUI.toast(
+          uiIsFr()
+            ? 'Impression ouverte — choisissez « Enregistrer en PDF ».'
+            : 'Print dialog opened — choose « Save as PDF ».',
+          'success'
+        );
       }
     });
   }
