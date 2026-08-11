@@ -101,13 +101,11 @@ window.addEventListener('DOMContentLoaded', function () {
       return null;
     }
     var model = window.__mutuaGovModel || MutuaGovernanceUI.collectGovernanceFromForm();
-    var report = window.__mutuaGovReport || MutuaGovernance.runResilience(model);
-    window.__mutuaGovModel = model;
-    window.__mutuaGovReport = report;
     var packMeta = {};
     try {
       var jur = (new URLSearchParams(location.search)).get('jur') || 'ca-qc';
       var pack = (window.MutuaRuntimePacks && MutuaRuntimePacks[jur]) || {};
+      window.__mutuaPack = pack;
       packMeta = {
         leafId: pack.leafId || jur,
         packVersion: pack.packVersion || pack.leafVersion || '',
@@ -121,13 +119,26 @@ window.addEventListener('DOMContentLoaded', function () {
         pageFormat: pack.pageFormat || (pack.document_profile && pack.document_profile.default_page_size) || 'letter',
         masterDocumentTitleTemplate: pack.masterDocumentTitleTemplate,
         document_profile: pack.document_profile || pack.documentProfile || null,
+        uiLang: pack.uiLang || pack.lang || pack.langDefault || 'en',
+        lang: pack.lang || pack.uiLang || 'en',
+        langDefault: pack.langDefault || pack.uiLang || pack.lang || 'en',
+        language: pack.uiLang || pack.lang || pack.langDefault || 'en',
       };
     } catch (e) {}
+    if (model && !model.lang) {
+      var pl = String((packMeta && (packMeta.langDefault || packMeta.uiLang || packMeta.lang)) || 'en').toLowerCase();
+      model.lang = (pl.indexOf('fr') === 0) ? 'fr' : 'en';
+    }
+    var report = window.__mutuaGovReport || MutuaGovernance.runResilience(model, { lang: model && model.lang });
+    window.__mutuaGovModel = model;
+    window.__mutuaGovReport = report;
     var modules = MutuaGovernance.buildSeparatedDocuments(model, report, packMeta);
-    var lang = (document.documentElement.lang || 'fr').indexOf('fr') === 0 ? 'fr' : 'en';
+    var packLang = String((packMeta && (packMeta.uiLang || packMeta.lang || packMeta.langDefault)) || document.documentElement.lang || 'en').toLowerCase();
+    var lang = packLang.indexOf('fr') === 0 ? 'fr' : 'en';
     var Assembler = window.GovernanceDocumentAssembler || window.MutuaMasterDocument;
     var master = Assembler.assemble(modules, {
       lang: lang,
+      documentLanguage: packLang,
       packMeta: packMeta,
       documentProfile: packMeta.document_profile || null,
       model: model,

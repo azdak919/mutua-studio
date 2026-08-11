@@ -594,13 +594,11 @@ window.addEventListener('DOMContentLoaded', function () {
       return null;
     }
     var model = window.__mutuaGovModel || MutuaGovernanceUI.collectGovernanceFromForm();
-    var report = window.__mutuaGovReport || MutuaGovernance.runResilience(model);
-    window.__mutuaGovModel = model;
-    window.__mutuaGovReport = report;
     var packMeta = {};
     try {
       var jur = (new URLSearchParams(location.search)).get('jur') || 'ca-qc';
       var pack = (window.MutuaRuntimePacks && MutuaRuntimePacks[jur]) || {};
+      window.__mutuaPack = pack;
       packMeta = {
         leafId: pack.leafId || jur,
         packVersion: pack.packVersion || pack.leafVersion || '',
@@ -620,6 +618,14 @@ window.addEventListener('DOMContentLoaded', function () {
         language: pack.uiLang || pack.lang || pack.langDefault || 'en',
       };
     } catch (e) {}
+    // Align model language with pack / UI so resilience + labels match the dossier
+    if (model && !model.lang) {
+      var pl = String((packMeta && (packMeta.langDefault || packMeta.uiLang || packMeta.lang)) || 'en').toLowerCase();
+      model.lang = (pl.indexOf('fr') === 0) ? 'fr' : 'en';
+    }
+    var report = window.__mutuaGovReport || MutuaGovernance.runResilience(model, { lang: model.lang });
+    window.__mutuaGovModel = model;
+    window.__mutuaGovReport = report;
     var modules = MutuaGovernance.buildSeparatedDocuments(model, report, packMeta);
     var lang = (function () {
       if (window.CoopTranslate && typeof CoopTranslate.resolveDocumentLang === 'function') {
