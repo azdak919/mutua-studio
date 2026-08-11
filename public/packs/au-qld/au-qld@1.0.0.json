@@ -17,14 +17,16 @@
   "countryName": "Australia",
   "countryName_en": "Australia",
   "law": {
-    "name": "Co-operatives National Law Act 2020 (Qld) / CNL application",
+    "name": "Co-operatives National Law as applied in Queensland (CNL) — verify current Qld application Acts on legislation.qld.gov.au",
     "source_url": "https://www.legislation.qld.gov.au/",
-    "registry": "Local co-operative registry (verify)"
+    "registry": "Local co-operative registry (verify)",
+    "verify_required": true
   },
   "legalSources": [
     {
-      "name": "Co-operatives National Law Act 2020 (Qld) / CNL application",
-      "url": "https://www.legislation.qld.gov.au/"
+      "name": "Co-operatives National Law as applied in Queensland (CNL) — verify current Qld application Acts on legislation.qld.gov.au",
+      "url": "https://www.legislation.qld.gov.au/",
+      "note": "Indicative portal only — counsel must confirm in-force text."
     }
   ],
   "lexicon": {
@@ -259,7 +261,7 @@
   "regionLabelFr": "Région",
   "regionLabelEn": "Region",
   "fieldReady": true,
-  "disclaimerLevel": "standard",
+  "disclaimerLevel": "elevated",
   "hierarchy": "local_law_first_then_core",
   "licenses": {
     "jurisdictionKnowledge": "CC-BY-SA-4.0",
@@ -291,5 +293,11 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:8c0c4e390bd493bf477facd92621325f438c4b8442e28039e4396c272e3002a0"
+  "founderHonesty": {
+    "en": "Queensland pack is a peer-equity base structure pointing at the CNL / Qld legislation portal. Not an Australian legal opinion. Counsel must confirm which CNL instruments apply and registry process before filing.",
+    "filingReady": false,
+    "legalOpinion": false,
+    "packRole": "scaffold base structure for peer journey"
+  },
+  "contentHash": "sha256:6bd9837df71d4fae999d219904e7fba76e074bf187bfd7f1f9a849ae70a2e541"
 }

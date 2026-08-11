@@ -17,14 +17,16 @@
   "countryName": "Россия",
   "countryName_en": "Russia",
   "law": {
-    "name": "Federal laws on production / consumer cooperatives (verify current titles)",
+    "name": "Federal laws on production / consumer cooperatives (verify current titles on pravo.gov.ru)",
     "source_url": "http://pravo.gov.ru/",
-    "registry": "Local co-operative registry (verify)"
+    "registry": "Local co-operative registry (verify)",
+    "verify_required": true
   },
   "legalSources": [
     {
-      "name": "Federal laws on production / consumer cooperatives (verify current titles)",
-      "url": "http://pravo.gov.ru/"
+      "name": "Federal laws on production / consumer cooperatives (verify current titles on pravo.gov.ru)",
+      "url": "http://pravo.gov.ru/",
+      "note": "Indicative portal only — counsel must confirm in-force text."
     }
   ],
   "lexicon": {
@@ -260,7 +262,7 @@
   "regionLabelFr": "Région",
   "regionLabelEn": "Region",
   "fieldReady": true,
-  "disclaimerLevel": "standard",
+  "disclaimerLevel": "elevated",
   "hierarchy": "local_law_first_then_core",
   "licenses": {
     "jurisdictionKnowledge": "CC-BY-SA-4.0",
@@ -292,5 +294,11 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:fdf482a88d243710dd72377f1d95e0ebc112a41ee4ae3893bd98a3dc2b10d458"
+  "founderHonesty": {
+    "en": "Russia pack is a peer-equity base structure. Not a Russian legal opinion. Registry, form of entity, and in-force statutes must be confirmed by local counsel before filing.",
+    "filingReady": false,
+    "legalOpinion": false,
+    "packRole": "scaffold base structure for peer journey"
+  },
+  "contentHash": "sha256:e1a627b1c0c2ea739412b398fd4dc5fdabd86f08dd8c89192239c4f71475a8a1"
 }

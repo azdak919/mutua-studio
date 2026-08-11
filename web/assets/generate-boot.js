@@ -123,6 +123,13 @@ window.addEventListener('DOMContentLoaded', function () {
         lang: pack.lang || pack.uiLang || 'en',
         langDefault: pack.langDefault || pack.uiLang || pack.lang || 'en',
         language: pack.uiLang || pack.lang || pack.langDefault || 'en',
+        packStatus: pack.status || 'scaffold',
+        status: pack.status || 'scaffold',
+        officialSource: (pack.law && pack.law.source_url) ||
+          (pack.legalSources && pack.legalSources[0] && pack.legalSources[0].url) || '',
+        sourceUrl: (pack.law && pack.law.source_url) || '',
+        lawName: (pack.law && pack.law.name) ||
+          (pack.legalSources && pack.legalSources[0] && pack.legalSources[0].name) || '',
       };
     } catch (e) {}
     if (model && !model.lang) {
