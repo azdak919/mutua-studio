@@ -19,6 +19,8 @@ jobs:
           node-version: "22"
       - name: Unit and document-generation tests
         run: node --test tests/*.test.js
+      - name: Mom-test export smoke (jszip + PDF API + AR pack)
+        run: node --test tests/export-smoke.test.js
       - name: No node_modules references in deployed pages
         run: |
           # Match real paths ("node_modules/…"), not the prose explaining why
@@ -27,3 +29,7 @@ jobs:
             echo "Deployed pages must not reference node_modules (not present on Pages)."
             exit 1
           fi
+          test -f web/assets/vendor/jszip.min.js || {
+            echo "Missing vendored jszip for ODT export"
+            exit 1
+          }

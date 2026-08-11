@@ -1700,6 +1700,50 @@
     });
   }
 
+  /** Mom-test: map beer/brew keywords → Food & beverage (311). */
+  const SECTOR_HINTS = [
+    { re: /\b(beer|brew|microbrew|craft\s*beer|cervec|cerveza|brasserie|brasseur|cervecer)/i, code: '311' },
+    { re: /\b(wine|winery|cidre|cider|distill)/i, code: '311' },
+    { re: /\b(farm|agricultur|élevage|ganader)/i, code: '11' },
+    { re: /\b(retail|magasin|tienda|commerce)/i, code: '44' },
+    { re: /\b(hotel|restaurant|café|resto)/i, code: '72' },
+  ];
+
+  function suggestSectorFromDomaine() {
+    const domaineEl = document.getElementById('domaine');
+    const sel = document.getElementById('secteur-scian');
+    if (!domaineEl || !sel || !sel.options.length) return;
+    const text = String(domaineEl.value || '');
+    if (!text.trim()) return;
+    // Don't override a deliberate user choice
+    if (sel.dataset.userSet === '1') return;
+    const hit = SECTOR_HINTS.find(function (h) { return h.re.test(text); });
+    if (!hit) return;
+    const opt = Array.from(sel.options).find(function (o) {
+      return o.value === hit.code || String(o.value).indexOf(hit.code + '|') === 0;
+    });
+    if (opt) {
+      sel.value = opt.value;
+      sel.dataset.autoSuggested = '1';
+    }
+  }
+
+  function bindSectorAutoMap() {
+    const domaineEl = document.getElementById('domaine');
+    const sel = document.getElementById('secteur-scian');
+    if (!domaineEl || domaineEl.dataset.sectorMapBound) return;
+    domaineEl.dataset.sectorMapBound = '1';
+    domaineEl.addEventListener('change', suggestSectorFromDomaine);
+    domaineEl.addEventListener('blur', suggestSectorFromDomaine);
+    if (sel) {
+      sel.addEventListener('change', function () {
+        // User picked explicitly — stop auto-overwrite
+        delete sel.dataset.autoSuggested;
+        sel.dataset.userSet = '1';
+      });
+    }
+  }
+
   function ensureSelect(id) {
     const current = document.getElementById(id);
     if (!current || current.tagName === 'SELECT') return current;
@@ -1959,6 +2003,7 @@
     // Source-owned form options win over shared presentation defaults.
     fillScianSelect('secteur-scian', uiLang === 'fr' ? 'fr' : 'en');
     applyPackFormOptions(jurKey, pack);
+    bindSectorAutoMap();
     enhanceCityField(jurKey);
 
     // Types from THIS pack only (3, 5, or more — local law first)
