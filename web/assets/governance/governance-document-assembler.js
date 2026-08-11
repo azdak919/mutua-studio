@@ -68,6 +68,8 @@
   var DEFAULT_SECTION_ORDER = [
     'cover',
     'notice',
+    'executive_summary',
+    'epistemic_claims',
     'toc',
     'project',
     'identity_mission',
@@ -478,8 +480,8 @@
     var order = profile.section_order && profile.section_order.length
       ? profile.section_order.slice()
       : DEFAULT_SECTION_ORDER.slice();
-    // Always include cover/notice/toc early if missing
-    ['cover', 'notice', 'toc'].forEach(function (must, i) {
+    // Always include cover/notice/exec/toc early if missing
+    ['cover', 'notice', 'executive_summary', 'epistemic_claims', 'toc'].forEach(function (must, i) {
       if (order.indexOf(must) < 0) order.splice(i, 0, must);
     });
 
@@ -659,6 +661,10 @@
           [fr ? 'Territoire' : 'Territory', territoryLabel(packMeta.leafId || model.jurisdictionLeafId, lang)],
           [fr ? 'Siège' : 'Registered office', identity.registeredOfficeCity || '—'],
           [fr ? 'Statut' : 'Status', ctx.statusText],
+          [fr ? 'Dépôt / filing' : 'Filing readiness', fr
+            ? 'NON PRÊT — brouillon de conception uniquement'
+            : 'NOT READY — design draft only'],
+          [fr ? 'Profondeur pack' : 'Pack depth', packMeta.packStatus || packMeta.status || 'scaffold'],
           [fr ? 'Version' : 'Version', ctx.docVersion],
           [fr ? 'Date' : 'Date', localizedDate(ctx.generatedAt, lang)],
         ],
@@ -670,17 +676,94 @@
       title: fr ? 'Avis important et limites' : 'Important notice and limits',
       blocks: [
         CO('professional', fr
-          ? 'Ce dossier n’est pas un avis juridique. Il ne remplace ni la loi applicable ni l’accompagnement d’un professionnel compétent.'
-          : 'This dossier is not legal advice. It does not replace applicable law or professional advice.'),
+          ? 'Ce dossier n’est pas un avis juridique. Il ne remplace ni la loi applicable ni l’accompagnement d’un professionnel compétent. Il n’est PAS un document de dépôt.'
+          : 'This dossier is not legal advice. It does not replace applicable law or professional advice. It is NOT a filing instrument.'),
         P(fr
           ? 'La loi locale prime toujours. Mutua assemble une conception cohérente à partir de vos choix et du cadre du territoire. Remettez ce dossier à un professionnel avant tout dépôt ou signature engageante.'
           : 'Local law always prevails. Mutua assembles a coherent design from your choices and the territorial framework. Have a professional review this before any filing or binding signature.'),
+        CO('local_law', fr
+          ? 'Ne pas présenter ce PDF comme « conforme », « certifié » ou « prêt greffe ». Toute conformité relève de l’opérateur de l’instance et d’un professionnel local.'
+          : 'Do not present this PDF as “compliant”, “certified”, or “registry-ready”. Legal fitness belongs to the instance operator and a local professional.'),
         !ctx.isAdopted
           ? CO('open_question', fr
             ? 'Statut actuel : ' + ctx.statusText + '. Ne pas présenter ce document comme une version adoptée.'
             : 'Current status: ' + ctx.statusText + '. Do not present this as an adopted version.')
           : null,
       ].filter(Boolean),
+    };
+
+    // Dragon-panel: scannable one-pager (ops + Mondragón-style principles)
+    var reserved = ((model.powers) || []).filter(function (p) { return p.reserved; });
+    var powerLines = reserved.slice(0, 6).map(function (p) {
+      return humanId(p.id, lang) + ' → ' + humanId(p.ownerBodyCanonical || p.ownerBody || 'general_assembly', lang);
+    });
+    out.executive_summary = {
+      title: fr ? 'Synthèse fondateurs (une page)' : 'Founders’ one-page summary',
+      blocks: [
+        CO('mutua_safeguard', fr
+          ? 'Cinq principes de conception (sous réserve de la loi locale).'
+          : 'Five design principles (subject to local law).'),
+        OL(fr
+          ? [
+            'Mission protégée — modification réservée à l’assemblée.',
+            'Un membre, une voix (sous réserve des classes légales locales).',
+            'Le conseil gère le quotidien ; l’assemblée garde le cap.',
+            'Urgences limitées dans le temps et ratifiées.',
+            'Conflits d’intérêts : divulgation + récusation.',
+          ]
+          : [
+            'Mission protected — amendment reserved to the members’ assembly.',
+            'One member, one vote (subject to local legal classes).',
+            'Board runs day-to-day; the assembly keeps the mission.',
+            'Emergencies are time-bound and must be ratified.',
+            'Conflicts of interest: disclosure + recusal.',
+          ]),
+        H2('', fr ? 'Compétences réservées (extrait)' : 'Reserved powers (excerpt)'),
+        powerLines.length
+          ? UL(powerLines)
+          : P(fr ? 'Matrice des pouvoirs en annexe.' : 'See power matrix annex.'),
+        CO('professional', fr
+          ? 'Cette page est un résumé de conception. Les sections numérotées et la loi locale priment.'
+          : 'This page is a design summary. Numbered sections and local law prevail.'),
+      ],
+    };
+
+    // Karp-grade: what we claim vs do not claim
+    out.epistemic_claims = {
+      title: fr ? 'Ce que Mutua affirme — et n’affirme pas' : 'What Mutua claims — and does not claim',
+      blocks: [
+        H2('', fr ? 'Affirmations (produit)' : 'Claims (product)'),
+        UL(fr
+          ? [
+            'Même parcours fondateur pour chaque territoire du catalogue (équité territoriale).',
+            'Document maître cohérent exportable (PDF / ODT / HTML) avec statut de brouillon visible.',
+            'Garde-fous de conception (mission, réserves, urgence, résilience) signalés comme tels.',
+            'Sources et empreinte pack exposées pour traçabilité.',
+          ]
+          : [
+            'Same founder journey for every territory in the catalogue (territorial equity).',
+            'One coherent master document exportable (PDF / ODT / HTML) with visible draft status.',
+            'Design safeguards (mission, reserved powers, emergency, resilience) labelled as such.',
+            'Sources and pack fingerprint exposed for provenance.',
+          ]),
+        H2('', fr ? 'Non-affirmations (droit / conformité)' : 'Non-claims (law / compliance)'),
+        UL(fr
+          ? [
+            'Pas d’avis juridique ni d’opinion letter.',
+            'Pas de certification de conformité au droit local.',
+            'Pas de statut « prêt au dépôt » tant qu’un professionnel n’a pas validé et qu’une assemblée n’a pas adopté.',
+            'Les packs scaffold fournissent une structure de base, pas un code local exhaustif.',
+          ]
+          : [
+            'Not legal advice and not an opinion letter.',
+            'Not a certification of compliance with local law.',
+            'Not “filing-ready” until a professional validates and an assembly adopts.',
+            'Scaffold packs provide a base structure, not exhaustive local code.',
+          ]),
+        CO('local_law', fr
+          ? 'Toute présentation marketing qui contredit cette page est incorrecte.'
+          : 'Any marketing claim that contradicts this page is incorrect.'),
+      ],
     };
 
     // Slim identity card (optional if profile still lists metadata)
@@ -751,6 +834,10 @@
         KV([
           [fr ? 'Territoire' : 'Territory', territoryLabel(packMeta.leafId || model.jurisdictionLeafId, lang)],
           [fr ? 'Référence pack' : 'Pack reference', (packMeta.leafId || '—') + ' · v' + (packMeta.packVersion || packMeta.leafVersion || '—')],
+          [fr ? 'Statut pack' : 'Pack status', packMeta.packStatus || packMeta.status || 'scaffold'],
+          packMeta.lawName
+            ? [fr ? 'Loi / cadre (indicatif)' : 'Law / framework (indicative)', packMeta.lawName]
+            : null,
           packMeta.officialSource || packMeta.sourceUrl
             ? [fr ? 'Source officielle' : 'Official source', packMeta.officialSource || packMeta.sourceUrl]
             : null,
@@ -1055,15 +1142,53 @@
     };
 
     var prof = modules.professionalValidationDossier || {};
+    var counselChecklist = fr
+      ? [
+        '[ ] Identifier la forme juridique exacte et le registre compétent pour ce territoire.',
+        '[ ] Vérifier l’intitulé et la version en vigueur de la loi / du règlement applicable.',
+        '[ ] Contrôler l’objet / mission au regard des exigences locales d’enregistrement.',
+        '[ ] Valider classes de membres, droits de vote et quorum avec le droit local.',
+        '[ ] Valider composition, élection et responsabilité des administrateurs.',
+        '[ ] Valider règles d’urgence, dissolution et destination des actifs.',
+        '[ ] Confirmer qu’aucune clause Mutua ne contredit une règle impérative locale.',
+        '[ ] Préparer les formulaires de dépôt / statuts dans le format exigé par le greffe.',
+        '[ ] Faire signer uniquement après revue et résolution d’assemblée (si requise).',
+        '[ ] Conserver preuves d’adoption, versions et empreinte pack.',
+      ]
+      : [
+        '[ ] Identify the exact legal form and competent registry for this territory.',
+        '[ ] Verify the current title and in-force version of the applicable statute / regulation.',
+        '[ ] Check objects / mission against local registration requirements.',
+        '[ ] Validate member classes, voting rights and quorum under local law.',
+        '[ ] Validate board composition, election and director duties.',
+        '[ ] Validate emergency, dissolution and asset-destination rules.',
+        '[ ] Confirm no Mutua clause contradicts mandatory local rules.',
+        '[ ] Prepare filing forms / articles in the registry’s required format.',
+        '[ ] Sign only after professional review and assembly resolution (if required).',
+        '[ ] Retain adoption evidence, versions and pack fingerprint.',
+      ];
     out.professional_validation = {
       title: fr ? 'Éléments à valider avec un professionnel' : 'Items for professional validation',
       blocks: [
+        CO('professional', fr
+          ? 'Checklist destinée à un avocat / conseil local. Mutua ne coche aucune case.'
+          : 'Checklist for a local counsel. Mutua ticks none of these boxes.'),
+        H2('', fr ? 'Contrôles obligatoires avant dépôt' : 'Mandatory checks before filing'),
+        OL(counselChecklist),
+        H2('', fr ? 'Points issus de ce dossier' : 'Items from this dossier'),
         OL(prof.items || (fr
           ? ['Conformité au droit local du pack', 'Seuils et quorums', 'Destination des actifs', 'Compétences réservées avant dépôt']
           : ['Pack local-law compliance', 'Thresholds and quorums', 'Asset destination', 'Reserved powers before filing'])),
-        CO('professional', fr
-          ? 'Faire réviser ce dossier avant dépôt ou signature engageante.'
-          : 'Have this dossier reviewed before filing or binding signature.'),
+        KV([
+          [fr ? 'Professionnel / cabinet' : 'Counsel / firm', '______________________________'],
+          [fr ? 'Juridiction d’exercice' : 'Counsel jurisdiction', '______________________________'],
+          [fr ? 'Date de revue' : 'Review date', '______________________________'],
+          [fr ? 'Avis (résumé)' : 'Opinion (summary)', fr ? '☐ Non prêt  ☐ Prêt sous conditions  ☐ Prêt' : '☐ Not ready  ☐ Ready with conditions  ☐ Ready'],
+          [fr ? 'Signature' : 'Signature', '______________________________'],
+        ]),
+        CO('open_question', fr
+          ? 'Champs vides intentionnels. Mutua ne génère pas d’avis ni de signature.'
+          : 'Blank fields are intentional. Mutua does not generate opinions or signatures.'),
       ],
     };
 
@@ -1293,9 +1418,11 @@
       'html,body{margin:0;padding:0;background:var(--wash);color:var(--ink);',
       'font-family:"Source Sans 3","IBM Plex Sans","Segoe UI",system-ui,-apple-system,sans-serif;',
       'font-size:10.5pt;line-height:1.55;-webkit-font-smoothing:antialiased;}',
-      '.draft-banner{position:sticky;top:0;z-index:5;background:linear-gradient(90deg,#0f766e,#0d9488);',
-      'color:#fff;text-align:center;font-size:0.68rem;font-weight:700;letter-spacing:0.14em;',
-      'text-transform:uppercase;padding:0.45rem 0.75rem;}',
+      '.draft-banner{position:sticky;top:0;z-index:5;background:linear-gradient(90deg,#b45309,#d97706);',
+      'color:#fff;text-align:center;font-size:0.68rem;font-weight:700;letter-spacing:0.12em;',
+      'text-transform:uppercase;padding:0.5rem 0.75rem;}',
+      '.draft-banner::after{content:" · NOT FOR FILING · NOT LEGAL ADVICE";font-weight:700;}',
+      'html[lang="fr"] .draft-banner::after{content:" · PAS UN DÉPÔT · PAS UN AVIS JURIDIQUE";}',
       '.mutua-master{max-width:42rem;margin:0 auto;padding:0 0 3rem;overflow:visible;',
       'word-wrap:break-word;overflow-wrap:anywhere;background:var(--paper);}',
       /* Cover */
@@ -1304,7 +1431,8 @@
       '.master-cover::after{content:"";display:block;position:absolute;left:0;right:0;bottom:0;height:4px;',
       'background:linear-gradient(90deg,#5eead4,#fbbf24,#5eead4);}',
       '.cover-status{display:inline-block;font-size:0.68rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;',
-      'color:#134e4a;background:#ecfdf5;border:1px solid #5eead4;border-radius:999px;padding:0.28rem 0.7rem;margin:0 0 1.1rem;}',
+      'color:#92400e;background:#fffbeb;border:1px solid #f59e0b;border-radius:999px;padding:0.28rem 0.7rem;margin:0 0 0.55rem;}',
+      '.master-cover .master-meta tr:nth-child(5) th,.master-cover .master-meta tr:nth-child(5) td{color:#fde68a;}',
       '.master-series{font-size:0.72rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;',
       'color:#99f6e4;margin:0 0 0.85rem;}',
       '.master-title{font-family:"IBM Plex Serif","Source Serif 4","Georgia","Times New Roman",serif;',

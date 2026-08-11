@@ -55,6 +55,63 @@ test('sector auto-map beer keywords present in generator', () => {
   assert.ok(/suggestSectorFromDomaine/.test(gen), 'suggestSectorFromDomaine');
 });
 
+test('dragon-panel dossier includes exec summary, epistemic non-claims, counsel checklist', () => {
+  const Engine = require(path.join(ROOT, 'web/assets/governance/mutua-governance-engine.js'));
+  const Assembler = require(ASSEMBLER);
+  const model = {
+    lang: 'en',
+    identity: { legalName: 'Test Co-op', registeredOfficeCity: 'Testville', sector: 'agriculture' },
+    mission: { statement: 'Serve producer-members fairly.', protected: true, source: 'organization_choice' },
+    powers: [
+      { id: 'amend.mission', reserved: true, ownerBodyCanonical: 'general_assembly', label: 'Amend mission' },
+      { id: 'day_to_day', reserved: false, ownerBodyCanonical: 'board' },
+    ],
+    bodies: [],
+    memberClasses: [],
+    meetingRules: [],
+    continuity: {},
+    dueProcess: { conflictOfInterest: {}, disciplinary: {}, removal: {} },
+    emergency: {},
+    dissolutionRule: {},
+    inactivityRule: {},
+    documentHierarchy: Engine.defaultDocumentHierarchy('en'),
+    amendmentRules: [],
+    delegationRules: [],
+    roles: [],
+    policyModules: [],
+    openQuestions: [],
+  };
+  const modules = Engine.buildSeparatedDocuments(model, Engine.runResilience(model), {
+    leafId: 'au-qld',
+    packVersion: '1.0.0',
+    packStatus: 'scaffold',
+    lawName: 'CNL (indicative)',
+    officialSource: 'https://www.legislation.qld.gov.au/',
+  });
+  const doc = Assembler.assemble(modules, {
+    lang: 'en',
+    model,
+    packMeta: {
+      leafId: 'au-qld',
+      packVersion: '1.0.0',
+      packStatus: 'scaffold',
+      lawName: 'CNL (indicative)',
+      officialSource: 'https://www.legislation.qld.gov.au/',
+    },
+    documentStatus: 'design_draft',
+    documentVersion: '0.1.0-draft',
+    pageFormat: 'letter',
+  });
+  const html = Assembler.treeToHtml(doc);
+  assert.ok(/Founders. one-page summary|Founders’ one-page summary/i.test(html), 'executive summary');
+  assert.ok(/What Mutua claims/i.test(html), 'epistemic claims section');
+  assert.ok(/Not legal advice and not an opinion letter/i.test(html), 'non-claims');
+  assert.ok(/NOT READY|NOT FOR FILING|not a filing/i.test(html), 'filing readiness framing');
+  assert.ok(/Mandatory checks before filing/i.test(html), 'counsel checklist');
+  assert.ok(/Mutua ticks none of these boxes/i.test(html), 'counsel humility');
+  assert.ok(html.includes('legislation.qld.gov.au'), 'official source in HTML');
+});
+
 test('governance engine emits EN resilience titles when model.lang=en', () => {
   const Engine = require(path.join(ROOT, 'web/assets/governance/mutua-governance-engine.js'));
   const model = {
