@@ -147,11 +147,19 @@
       'amend.mission': 'Amend the mission',
       'amend.constitution': 'Amend the constitution / charter',
       dissolve: 'Dissolve the co-operative',
-      measures_conservatoires: 'Conservatory measures',
+      measures_conservatoires: 'Protective interim measures',
+      'mesures conservatoires': 'Protective interim measures',
       environment: 'Environment',
       worker: 'Worker members',
       user: 'User members',
       support: 'Supporting members',
+      'Membres travailleurs': 'Worker members',
+      'Membres utilisateurs': 'User members',
+      'Membres de soutien': 'Supporting members',
+      'Assemblée des membres': "Members' assembly",
+      "Assemblée des membres": "Members' assembly",
+      'Conseil d’administration': 'Board of directors',
+      "Conseil d'administration": 'Board of directors',
       COVERED: 'Covered',
       PARTIALLY_COVERED: 'Partially covered',
       CONTRADICTORY: 'Contradictory',
@@ -159,6 +167,79 @@
       UNKNOWN: 'Unknown',
     },
   };
+
+  // Display phrases that still leak French into EN dossiers (engine/pack leftovers).
+  // Longest-first replacement; only applied when document language is English.
+  var FR_EN_DISPLAY = [
+    ['autre coopérative ou organisme à finalité comparable', 'another co-operative or comparable-purpose body'],
+    ['Élections alternées réduisent le risque de renouvellement total; procédure d’absence de candidatures non garantie.',
+      'Staggered elections reduce full-board refresh risk; a no-candidate procedure is not guaranteed.'],
+    ['Élections alternées réduisent le risque de renouvellement total; procédure d\'absence de candidatures non garantie.',
+      'Staggered elections reduce full-board refresh risk; a no-candidate procedure is not guaranteed.'],
+    ['Quorum défini; procédure de reconvocation / échec répété non toujours modélisée.',
+      'Quorum defined; reconvening / repeated-failure procedure is not always modelled.'],
+    ['Hiérarchie documentaire définie; résolution de conflit dépend du rang.',
+      'Document hierarchy defined; conflict resolution depends on rank.'],
+    ['Personne ne se présente à un poste.', 'No one stands for a position.'],
+    ['Le quorum n’est pas atteint à plusieurs reprises.', 'Quorum is not reached on repeated occasions.'],
+    ['Le quorum n\'est pas atteint à plusieurs reprises.', 'Quorum is not reached on repeated occasions.'],
+    ['Deux documents internes se contredisent.', 'Two internal documents contradict each other.'],
+    ['La présidence démissionne subitement.', 'The chair resigns suddenly.'],
+    ['Plus de la moitié du conseil devient vacante.', 'More than half the board seats become vacant.'],
+    ['La présidence refuse de convoquer une assemblée.', 'The chair refuses to call a members’ meeting.'],
+    ['Un administrateur possède un conflit d’intérêts.', 'A director has a conflict of interest.'],
+    ['Un administrateur possède un conflit d\'intérêts.', 'A director has a conflict of interest.'],
+    ['Le conseil veut modifier une règle fondamentale sans consulter les membres.',
+      'The board wants to change a fundamental rule without consulting members.'],
+    ['Une décision urgente doit être prise.', 'An urgent decision must be taken.'],
+    ['Une mesure urgente n’est pas ratifiée.', 'An emergency measure is not ratified.'],
+    ['Une mesure urgente n\'est pas ratifiée.', 'An emergency measure is not ratified.'],
+    ['Un membre du conseil perd la confiance des membres.', 'A board member loses the confidence of the members.'],
+    ['Un membre fait l’objet d’une sanction.', 'A member is subject to a sanction.'],
+    ['Un membre fait l\'objet d’une sanction.', 'A member is subject to a sanction.'],
+    ['La personne sanctionnée conteste la décision.', 'The sanctioned person contests the decision.'],
+    ['Un financeur exige une modification de mission.', 'A funder requires a mission change.'],
+    ['Une majorité temporaire veut modifier les objectifs fondamentaux.',
+      'A temporary majority wants to change fundamental objectives.'],
+    ['L’organisation devient inactive.', 'The organization becomes inactive.'],
+    ['L\'organisation devient inactive.', 'The organization becomes inactive.'],
+    ['L’organisation doit être dissoute.', 'The organization must be dissolved.'],
+    ['L\'organisation doit être dissoute.', 'The organization must be dissolved.'],
+    ['Une politique contredit la charte.', 'A policy contradicts the charter.'],
+    ['Une délégation générale empiète sur une compétence réservée.',
+      'A general delegation encroaches on a reserved power.'],
+    ['Les archives ou comptes ne sont plus accessibles.', 'Archives or accounts are no longer accessible.'],
+    ['Vérifier la conformité au droit local du pack.', 'Verify conformity with the pack’s local law.'],
+    ['Valider les seuils et quorums avec un professionnel.', 'Validate thresholds and quorums with a professional.'],
+    ['Confirmer la destination des actifs en dissolution.', 'Confirm asset destination on dissolution.'],
+    ['Relire les compétences réservées avant dépôt.', 'Re-read reserved powers before filing.'],
+    ['Acte constitutif / statuts', 'Articles of incorporation / bylaws'],
+    ['Charte / règlement général', 'Charter / general bylaws'],
+    ['Règlements internes', 'Internal regulations'],
+    ['Procédures opérationnelles', 'Operational procedures'],
+    ['Manuel explicatif', 'Explanatory handbook'],
+    ['Conseil d’administration', 'Board of directors'],
+    ["Conseil d'administration", 'Board of directors'],
+    ['Assemblée des membres', "Members' assembly"],
+    ['Membres travailleurs', 'Worker members'],
+    ['Membres utilisateurs', 'User members'],
+    ['Membres de soutien', 'Supporting members'],
+    ['mesures conservatoires', 'protective interim measures'],
+    ['Loi applicable', 'Applicable law'],
+    ['Résolutions', 'Resolutions'],
+    ['Politiques', 'Policies'],
+  ];
+
+  function polishDisplay(text, lang) {
+    if (lang === 'fr' || text == null || text === '') return text;
+    var out = String(text);
+    for (var i = 0; i < FR_EN_DISPLAY.length; i++) {
+      if (out.indexOf(FR_EN_DISPLAY[i][0]) !== -1) {
+        out = out.split(FR_EN_DISPLAY[i][0]).join(FR_EN_DISPLAY[i][1]);
+      }
+    }
+    return out;
+  }
 
   var LEAF_LABELS = {
     fr: {
@@ -168,6 +249,7 @@
       qc: 'Québec (Canada)', on: 'Ontario (Canada)', bc: 'Colombie-Britannique',
       ab: 'Alberta', mb: 'Manitoba', sk: 'Saskatchewan', fed: 'Fédéral (Canada)',
       fr: 'France', de: 'Allemagne', es: 'Espagne',
+      'us-wy': 'Wyoming (États-Unis)', ar: 'Argentine',
     },
     en: {
       'ca-qc': 'Quebec (Canada)', 'ca-on': 'Ontario (Canada)', 'ca-bc': 'British Columbia',
@@ -175,6 +257,8 @@
       qc: 'Quebec (Canada)', on: 'Ontario (Canada)', bc: 'British Columbia',
       ab: 'Alberta', mb: 'Manitoba', sk: 'Saskatchewan', fed: 'Federal (Canada)',
       fr: 'France', de: 'Germany', es: 'Spain',
+      'us-wy': 'Wyoming (United States)', wy: 'Wyoming (United States)',
+      ar: 'Argentina', 'us-ca': 'California (United States)',
     },
   };
 
@@ -239,10 +323,16 @@
   }
 
   function humanId(id, lang) {
-    if (id == null || id === '') return lang === 'fr' ? '—' : '—';
+    if (id == null || id === '') return '—';
     var s = String(id).trim();
     var pack = ID_LABELS[lang] || ID_LABELS.en;
     if (pack[s]) return pack[s];
+    // Cross-lang cleanup: FR labels sometimes leak from engine when doc is EN
+    if (lang !== 'fr' && ID_LABELS.en[s]) return ID_LABELS.en[s];
+    if (lang !== 'fr' && ID_LABELS.fr[s] && ID_LABELS.en) {
+      // reverse-ish: if string is already a French display label mapped in en pack
+      if (ID_LABELS.en[s]) return ID_LABELS.en[s];
+    }
     // dotted or underscored leftovers → spaced words (last resort)
     if (/^[a-z0-9_.-]+$/i.test(s) && /[._]/.test(s)) {
       return s.replace(/[._]+/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); });
@@ -255,6 +345,11 @@
     var pack = LEAF_LABELS[lang] || LEAF_LABELS.en;
     if (pack[id]) return pack[id];
     if (!id) return lang === 'fr' ? 'Territoire non précisé' : 'Territory not set';
+    // us-wy → Wyoming-style when unknown: expand common patterns
+    if (/^us-[a-z]{2}$/.test(id)) {
+      var st = id.slice(3).toUpperCase();
+      return lang === 'fr' ? (st + ' (États-Unis)') : (st + ' (United States)');
+    }
     return id.toUpperCase();
   }
 
@@ -1101,79 +1196,85 @@
   // ── Renderers consume the same tree ─────────────────────────────────
 
   function treeToHtml(doc) {
+    var lang = langBase(doc.lang || 'fr');
     function esc(s) {
       return String(s == null ? '' : s)
         .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function tx(s) {
+      return esc(polishDisplay(s, lang));
     }
     var page = (doc.pageFormat === 'a4') ? 'A4' : 'letter';
     var parts = [];
     parts.push('<!DOCTYPE html><html lang="' + esc(doc.lang || 'fr') + '"><head><meta charset="utf-8"/>');
     parts.push('<meta name="viewport" content="width=device-width,initial-scale=1"/>');
-    parts.push('<title>' + esc(doc.title) + '</title><style>');
+    parts.push('<title>' + tx(doc.title) + '</title><style>');
     parts.push(printCss(page, doc.meta && doc.meta.adopted));
     parts.push('</style></head><body>');
     if (!(doc.meta && doc.meta.adopted)) {
-      parts.push('<div class="draft-banner" role="status">' + esc(doc.documentStatusLabel || 'DRAFT') + '</div>');
+      parts.push('<div class="draft-banner" role="status">' + tx(doc.documentStatusLabel || 'DRAFT') + '</div>');
     }
     parts.push('<article class="mutua-master" data-page="' + esc(page) + '">');
     (doc.blocks || []).forEach(function (b) {
       if (b.type === 'docHeader') {
         parts.push('<header class="master-cover">');
         if (b.draftBanner || !(doc.meta && doc.meta.adopted)) {
-          parts.push('<p class="cover-status">' + esc(doc.documentStatusLabel || '') + '</p>');
+          parts.push('<p class="cover-status">' + tx(doc.documentStatusLabel || '') + '</p>');
         }
-        parts.push('<p class="master-series">' + esc(b.series) + '</p>');
-        parts.push('<h1 class="master-title">' + esc(b.title) + '</h1>');
-        parts.push('<p class="master-subtitle">' + esc(b.subtitle) + '</p>');
+        parts.push('<p class="master-series">' + tx(b.series) + '</p>');
+        parts.push('<h1 class="master-title">' + tx(b.title) + '</h1>');
+        parts.push('<p class="master-subtitle">' + tx(b.subtitle) + '</p>');
         parts.push('<table class="master-meta"><tbody>');
         (b.meta || []).forEach(function (row) {
-          parts.push('<tr><th scope="row">' + esc(row[0]) + '</th><td>' + esc(row[1]) + '</td></tr>');
+          parts.push('<tr><th scope="row">' + tx(row[0]) + '</th><td>' + tx(row[1]) + '</td></tr>');
         });
         parts.push('</tbody></table></header>');
       } else if (b.type === 'toc') {
         // Plain list — items already carry their section numbers (avoid double numbering)
-        parts.push('<nav class="master-toc" aria-label="' + esc(b.title) + '"><h2>' + esc(b.title) + '</h2><ul class="master-toc-list">');
+        parts.push('<nav class="master-toc" aria-label="' + tx(b.title) + '"><h2>' + tx(b.title) + '</h2><ul class="master-toc-list">');
         (b.items || []).forEach(function (it) {
           if (it && typeof it === 'object') {
-            parts.push('<li><span class="master-toc-n">' + esc(it.n) + '</span> ' + esc(it.title) + '</li>');
+            parts.push('<li><span class="master-toc-n">' + esc(it.n) + '</span> ' + tx(it.title) + '</li>');
           } else {
-            parts.push('<li>' + esc(it) + '</li>');
+            parts.push('<li>' + tx(it) + '</li>');
           }
         });
         parts.push('</ul></nav>');
       } else if (b.type === 'h1') {
         parts.push('<h2 class="master-h1" id="sec-' + esc(b.sectionId || b.n || '') + '">');
         if (b.n) parts.push('<span class="master-num">' + esc(b.n) + '</span> ');
-        parts.push(esc(b.title) + '</h2>');
+        parts.push(tx(b.title) + '</h2>');
       } else if (b.type === 'h2') {
         parts.push('<h3 class="master-h2">');
         if (b.n) parts.push('<span class="master-num">' + esc(b.n) + '</span> ');
-        parts.push(esc(b.title) + '</h3>');
-      } else if (b.type === 'p') parts.push('<p class="master-p">' + esc(b.text) + '</p>');
-      else if (b.type === 'note') parts.push('<p class="master-note">' + esc(b.text) + '</p>');
+        parts.push(tx(b.title) + '</h3>');
+      } else if (b.type === 'p') parts.push('<p class="master-p">' + tx(b.text) + '</p>');
+      else if (b.type === 'note') parts.push('<p class="master-note">' + tx(b.text) + '</p>');
       else if (b.type === 'mission') {
-        parts.push('<div class="master-mission" role="note"><p class="master-mission-label">Mission</p><p>' + esc(b.text) + '</p></div>');
+        parts.push('<div class="master-mission" role="note"><p class="master-mission-label">Mission</p><p>' + tx(b.text) + '</p></div>');
       } else if (b.type === 'ul') {
         parts.push('<ul class="master-list">');
-        (b.items || []).forEach(function (it) { parts.push('<li>' + esc(it) + '</li>'); });
+        (b.items || []).forEach(function (it) { parts.push('<li>' + tx(it) + '</li>'); });
         parts.push('</ul>');
       } else if (b.type === 'ol') {
         parts.push('<ol class="master-list">');
-        (b.items || []).forEach(function (it) { parts.push('<li>' + esc(it) + '</li>'); });
+        (b.items || []).forEach(function (it) { parts.push('<li>' + tx(it) + '</li>'); });
         parts.push('</ol>');
       } else if (b.type === 'kv') {
-        parts.push('<div class="table-wrap"><table class="master-kv"><thead><tr><th scope="col">Champ</th><th scope="col">Valeur</th></tr></thead><tbody>');
+        var kvField = (lang === 'fr') ? 'Champ' : 'Field';
+        var kvValue = (lang === 'fr') ? 'Valeur' : 'Value';
+        parts.push('<div class="table-wrap"><table class="master-kv"><thead><tr><th scope="col">' + esc(kvField) + '</th><th scope="col">' + esc(kvValue) + '</th></tr></thead><tbody>');
         (b.rows || []).forEach(function (row) {
-          parts.push('<tr><th scope="row">' + esc(row[0]) + '</th><td>' + esc(row[1]) + '</td></tr>');
+          parts.push('<tr><th scope="row">' + tx(row[0]) + '</th><td>' + tx(row[1]) + '</td></tr>');
         });
         parts.push('</tbody></table></div>');
       } else if (b.type === 'callout') {
         parts.push('<aside class="master-callout master-callout--' + esc(b.source || 'recommendation') + '" role="note">');
-        parts.push('<p class="master-callout-label">' + esc(b.label || b.source) + '</p>');
-        parts.push('<p class="master-callout-text">' + esc(b.text) + '</p></aside>');
+        parts.push('<p class="master-callout-label">' + tx(b.label || b.source) + '</p>');
+        parts.push('<p class="master-callout-text">' + tx(b.text) + '</p></aside>');
       } else if (b.type === 'docFooter') {
         parts.push('<footer class="master-footer">');
-        (b.lines || []).forEach(function (ln) { parts.push('<div>' + esc(ln) + '</div>'); });
+        (b.lines || []).forEach(function (ln) { parts.push('<div>' + tx(ln) + '</div>'); });
         parts.push('</footer>');
       }
     });
@@ -1183,48 +1284,108 @@
 
   function printCss(page, adopted) {
     var size = page === 'A4' || page === 'a4' ? 'A4' : 'letter';
+    // Top-gun editorial: institutional teal, clear hierarchy, readable measure
     return [
-      '@page{size:' + size + ';margin:2.2cm 2cm 2.5cm 2cm;}',
-      'html,body{margin:0;padding:0;background:#fff;color:#1a1814;',
-      'font-family:"Liberation Sans","Noto Sans","DejaVu Sans","Segoe UI",system-ui,sans-serif;',
-      'font-size:11pt;line-height:1.45;}',
-      '.draft-banner{position:sticky;top:0;z-index:5;background:#edf2f7;color:#1a202c;text-align:center;',
-      'font-size:0.75rem;font-weight:700;letter-spacing:0.06em;padding:0.35rem;border-bottom:1px solid #a0aec0;}',
-      '.mutua-master{max-width:40rem;margin:0 auto;padding:1.25rem 1rem 3rem;overflow:visible;',
-      'word-wrap:break-word;overflow-wrap:anywhere;hyphens:auto;}',
-      '.master-cover{margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1.2pt solid #4a5568;page-break-after:always;break-after:page;}',
-      '.cover-status{font-size:0.85rem;font-weight:700;color:#2d3748;margin:0 0 0.5rem;}',
-      '.master-series{font-size:0.8rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#4a5568;margin:0 0 0.6rem;}',
-      '.master-title{font-size:1.5rem;font-weight:700;line-height:1.25;margin:0 0 0.45rem;page-break-after:avoid;}',
-      '.master-subtitle{font-size:1rem;font-style:italic;color:#3d3832;margin:0 0 0.9rem;}',
-      '.master-meta,.master-kv{width:100%;border-collapse:collapse;table-layout:fixed;margin:0.6rem 0 1rem;}',
-      '.master-meta th,.master-meta td,.master-kv th,.master-kv td{text-align:left;vertical-align:top;padding:0.3rem 0.45rem;',
-      'border-bottom:0.5pt solid #cbd5e0;word-wrap:break-word;overflow-wrap:anywhere;}',
-      '.master-meta th,.master-kv th{width:34%;font-size:0.85rem;font-weight:700;color:#4a5568;}',
-      '.table-wrap{width:100%;overflow-x:auto;max-width:100%;}',
-      '.master-h1{font-size:1.12rem;margin:1.3rem 0 0.5rem;padding-bottom:0.15rem;border-bottom:0.8pt solid #718096;page-break-after:avoid;}',
-      '.master-h2{font-size:1rem;margin:0.85rem 0 0.3rem;page-break-after:avoid;}',
-      '.master-num{color:#4a5568;font-weight:700;}',
-      '.master-p,.master-list,.master-note{margin:0 0 0.5rem;orphans:2;widows:2;}',
-      '.master-note{font-size:0.92rem;color:#3d3832;font-style:italic;}',
-      '.master-list{padding-left:1.2rem;}',
-      '.master-list li{margin-bottom:0.22rem;}',
-      '.master-mission{border:0.8pt solid #4a5568;padding:0.6rem 0.75rem;margin:0.55rem 0 0.8rem;background:#f7fafc;page-break-inside:avoid;}',
-      '.master-mission-label{font-size:0.72rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;margin:0 0 0.3rem;color:#4a5568;}',
-      '.master-callout{border-left:3pt solid #718096;padding:0.4rem 0.65rem;margin:0.5rem 0 0.7rem;background:#f7fafc;}',
-      '.master-callout-label{font-size:0.7rem;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;margin:0 0 0.2rem;color:#2d3748;}',
-      '.master-callout-text{margin:0;}',
-      '.master-callout--local_law{border-left-color:#2d3748;}',
-      '.master-callout--mutua_safeguard{border-left-color:#4a5568;}',
-      '.master-callout--open_question,.master-callout--professional{border-left-color:#4a5568;background:#edf2f7;}',
-      '.master-toc{margin:1rem 0 1.4rem;page-break-after:always;break-after:page;}',
-      '.master-toc-list{list-style:none;padding-left:0;margin:0.4rem 0 0;}',
-      '.master-toc-list li{margin:0.2rem 0;padding-left:0;}',
-      '.master-toc-n{display:inline-block;min-width:1.6rem;font-weight:700;color:#4a5568;}',
-      '.master-footer{margin-top:1.8rem;padding-top:0.7rem;border-top:0.6pt solid #a0aec0;font-size:0.78rem;color:#4a5568;}',
-      '@media print{body{background:#fff;}.draft-banner{position:static;}.mutua-master{max-width:none;padding:0;}.master-h1,.master-h2{page-break-after:avoid;}}',
-      '@media screen{body{background:#edf2f7;}.mutua-master{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.08);margin:1rem auto;}}',
-      '@media (max-width:640px){.mutua-master{padding:1rem 0.75rem;}.master-title{font-size:1.25rem;}}',
+      '@page{size:' + size + ';margin:1.8cm 1.7cm 2cm 1.7cm;}',
+      ':root{--ink:#0f172a;--ink-soft:#334155;--muted:#64748b;--line:#e2e8f0;--line-strong:#94a3b8;',
+      '--brand:#0f766e;--brand-deep:#115e59;--brand-soft:#ecfdf5;--paper:#ffffff;--wash:#f8fafc;',
+      '--warn-bg:#fffbeb;--warn-ink:#92400e;--warn-line:#f59e0b;}',
+      'html,body{margin:0;padding:0;background:var(--wash);color:var(--ink);',
+      'font-family:"Source Sans 3","IBM Plex Sans","Segoe UI",system-ui,-apple-system,sans-serif;',
+      'font-size:10.5pt;line-height:1.55;-webkit-font-smoothing:antialiased;}',
+      '.draft-banner{position:sticky;top:0;z-index:5;background:linear-gradient(90deg,#0f766e,#0d9488);',
+      'color:#fff;text-align:center;font-size:0.68rem;font-weight:700;letter-spacing:0.14em;',
+      'text-transform:uppercase;padding:0.45rem 0.75rem;}',
+      '.mutua-master{max-width:42rem;margin:0 auto;padding:0 0 3rem;overflow:visible;',
+      'word-wrap:break-word;overflow-wrap:anywhere;background:var(--paper);}',
+      /* Cover */
+      '.master-cover{margin:0 0 0;padding:2.2rem 1.75rem 1.75rem;page-break-after:always;break-after:page;',
+      'background:linear-gradient(165deg,#0f172a 0%,#134e4a 55%,#0f766e 100%);color:#f8fafc;position:relative;}',
+      '.master-cover::after{content:"";display:block;position:absolute;left:0;right:0;bottom:0;height:4px;',
+      'background:linear-gradient(90deg,#5eead4,#fbbf24,#5eead4);}',
+      '.cover-status{display:inline-block;font-size:0.68rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;',
+      'color:#134e4a;background:#ecfdf5;border:1px solid #5eead4;border-radius:999px;padding:0.28rem 0.7rem;margin:0 0 1.1rem;}',
+      '.master-series{font-size:0.72rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;',
+      'color:#99f6e4;margin:0 0 0.85rem;}',
+      '.master-title{font-family:"IBM Plex Serif","Source Serif 4","Georgia","Times New Roman",serif;',
+      'font-size:1.85rem;font-weight:600;line-height:1.2;margin:0 0 0.65rem;color:#fff;letter-spacing:-0.01em;}',
+      '.master-subtitle{font-size:1.02rem;font-weight:400;color:#ccfbf1;margin:0 0 1.4rem;line-height:1.4;}',
+      '.master-meta{width:100%;border-collapse:separate;border-spacing:0;margin:1.1rem 0 0;',
+      'background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:10px;overflow:hidden;}',
+      '.master-meta th,.master-meta td{text-align:left;vertical-align:top;padding:0.55rem 0.75rem;',
+      'border-bottom:1px solid rgba(255,255,255,0.1);word-wrap:break-word;}',
+      '.master-meta tr:last-child th,.master-meta tr:last-child td{border-bottom:0;}',
+      '.master-meta th{width:32%;font-size:0.72rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#99f6e4;}',
+      '.master-meta td{font-size:0.95rem;color:#f8fafc;font-weight:500;}',
+      /* Body shell */
+      '.mutua-master > :not(.master-cover){padding-left:1.75rem;padding-right:1.75rem;}',
+      '.mutua-master > .master-toc{padding-top:0.25rem;}',
+      /* TOC */
+      '.master-toc{margin:1.5rem 0 1.75rem;page-break-after:always;break-after:page;}',
+      '.master-toc h2{font-family:"IBM Plex Serif","Georgia",serif;font-size:1.15rem;margin:0 0 0.75rem;color:var(--brand-deep);',
+      'border-bottom:2px solid var(--brand);padding-bottom:0.35rem;display:inline-block;}',
+      '.master-toc-list{list-style:none;padding:0;margin:0.5rem 0 0;columns:1;}',
+      '.master-toc-list li{margin:0;padding:0.38rem 0;border-bottom:1px dotted var(--line);',
+      'display:flex;gap:0.55rem;align-items:baseline;font-size:0.92rem;color:var(--ink-soft);}',
+      '.master-toc-list li:last-child{border-bottom:0;}',
+      '.master-toc-n{flex:0 0 auto;min-width:1.75rem;font-weight:700;color:var(--brand);font-variant-numeric:tabular-nums;}',
+      /* Sections */
+      '.master-h1{font-family:"IBM Plex Serif","Georgia",serif;font-size:1.2rem;font-weight:600;margin:1.75rem 0 0.65rem;',
+      'padding:0.35rem 0 0.4rem 0.75rem;border-left:3.5px solid var(--brand);border-bottom:1px solid var(--line);',
+      'color:var(--ink);page-break-after:avoid;line-height:1.3;}',
+      '.master-h2{font-size:0.98rem;font-weight:700;margin:1.1rem 0 0.35rem;color:var(--brand-deep);page-break-after:avoid;}',
+      '.master-num{color:var(--brand);font-weight:700;font-variant-numeric:tabular-nums;margin-right:0.15rem;}',
+      '.master-p,.master-list,.master-note{margin:0 0 0.55rem;orphans:3;widows:3;color:var(--ink-soft);}',
+      '.master-p{max-width:38rem;}',
+      '.master-note{font-size:0.9rem;color:var(--muted);font-style:italic;}',
+      '.master-list{padding-left:1.15rem;}',
+      '.master-list li{margin-bottom:0.28rem;padding-left:0.15rem;}',
+      /* Mission + callouts */
+      '.master-mission{border:1px solid #99f6e4;border-radius:10px;padding:0.85rem 1rem;margin:0.7rem 0 1rem;',
+      'background:linear-gradient(135deg,#f0fdfa,#ecfdf5);page-break-inside:avoid;}',
+      '.master-mission-label{font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;',
+      'margin:0 0 0.35rem;color:var(--brand-deep);}',
+      '.master-mission p{margin:0;color:var(--ink);font-size:1.02rem;line-height:1.5;}',
+      '.master-callout{border-radius:8px;padding:0.65rem 0.85rem;margin:0.55rem 0 0.75rem;',
+      'background:var(--wash);border:1px solid var(--line);border-left:3.5px solid var(--line-strong);page-break-inside:avoid;}',
+      '.master-callout-label{font-size:0.66rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;',
+      'margin:0 0 0.25rem;color:var(--muted);}',
+      '.master-callout-text{margin:0;color:var(--ink-soft);font-size:0.95rem;}',
+      '.master-callout--local_law{border-left-color:var(--brand);background:var(--brand-soft);border-color:#99f6e4;}',
+      '.master-callout--mutua_safeguard{border-left-color:#0ea5e9;background:#f0f9ff;border-color:#bae6fd;}',
+      '.master-callout--professional{border-left-color:var(--warn-line);background:var(--warn-bg);border-color:#fcd34d;}',
+      '.master-callout--professional .master-callout-label{color:var(--warn-ink);}',
+      '.master-callout--open_question{border-left-color:#a855f7;background:#faf5ff;border-color:#e9d5ff;}',
+      '.master-callout--organization_choice{border-left-color:#64748b;}',
+      '.master-callout--recommendation{border-left-color:var(--brand);}',
+      /* Tables */
+      '.table-wrap{width:100%;overflow-x:auto;max-width:100%;margin:0.5rem 0 1rem;}',
+      '.master-kv{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;',
+      'border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;}',
+      '.master-kv thead th{background:var(--brand-deep);color:#ecfdf5;font-size:0.68rem;font-weight:700;',
+      'letter-spacing:0.08em;text-transform:uppercase;padding:0.5rem 0.75rem;text-align:left;border:0;}',
+      '.master-kv tbody th,.master-kv tbody td{text-align:left;vertical-align:top;padding:0.5rem 0.75rem;',
+      'border-bottom:1px solid var(--line);word-wrap:break-word;overflow-wrap:anywhere;}',
+      '.master-kv tbody tr:last-child th,.master-kv tbody tr:last-child td{border-bottom:0;}',
+      '.master-kv tbody tr:nth-child(even){background:#f8fafc;}',
+      '.master-kv tbody th{width:34%;font-size:0.82rem;font-weight:700;color:var(--ink-soft);background:#f1f5f9;}',
+      '.master-kv tbody td{font-size:0.92rem;color:var(--ink);}',
+      /* Footer */
+      '.master-footer{margin-top:2.2rem;padding:1rem 1.75rem 1.5rem;border-top:2px solid var(--brand);',
+      'font-size:0.75rem;color:var(--muted);line-height:1.45;background:linear-gradient(180deg,#f8fafc,#fff);}',
+      '.master-footer div{margin:0.15rem 0;}',
+      /* Print / screen */
+      '@media print{body{background:#fff;}.draft-banner{position:static;}',
+      '.mutua-master{max-width:none;box-shadow:none;}',
+      '.mutua-master > :not(.master-cover){padding-left:0;padding-right:0;}',
+      '.master-cover{padding:1.5rem 0 1.25rem;border-radius:0;}',
+      '.master-h1,.master-h2,.master-mission,.master-callout{page-break-after:avoid;break-inside:avoid;}',
+      '.master-toc-list li{break-inside:avoid;}}',
+      '@media screen{body{background:#e2e8f0;padding:1.25rem 0.75rem 2.5rem;}',
+      '.mutua-master{border-radius:14px;box-shadow:0 12px 40px rgba(15,23,42,.12),0 2px 8px rgba(15,23,42,.06);overflow:hidden;}',
+      '.master-cover{border-radius:14px 14px 0 0;}}',
+      '@media (max-width:640px){.mutua-master > :not(.master-cover){padding-left:1rem;padding-right:1rem;}',
+      '.master-cover{padding:1.4rem 1rem 1.2rem;}.master-title{font-size:1.4rem;}}',
     ].join('');
   }
 
@@ -1443,6 +1604,10 @@
     assembleMasterDocument: function (modules, opts) { return assemble(modules, opts); },
     treeToHtml: treeToHtml,
     masterDocumentToHtml: treeToHtml,
+    printCss: printCss,
+    polishDisplay: polishDisplay,
+    territoryLabel: territoryLabel,
+    humanId: humanId,
     renderOdt: renderOdt,
     downloadOdt: downloadOdt,
     downloadMasterOdt: function (doc, JSZip) { return downloadOdt(doc, JSZip); },
