@@ -61,7 +61,9 @@
       law: 'Governing statute',
       change: 'Change territory',
       titleCreate: 'Start a co-operative',
-      draftNote: 'The local legal templates for this place are still being built. You can complete the whole journey; the exported dossier is a structured working draft to review with a local professional before filing.',
+      draftNote: 'Base structure for this place · same journey as every territory · review with a local professional before filing.',
+      softBase: 'Base structure for this place · same journey as every territory · review with a local professional before filing.',
+      softEnriched: 'Local data available · still a design draft for your assembly · not legal advice.',
       officialSource: 'Official source',
     },
     fr: {
@@ -112,7 +114,9 @@
       law: 'Loi applicable',
       change: 'Changer de territoire',
       titleCreate: 'Créer une coopérative',
-      draftNote: 'Les modèles juridiques locaux de ce territoire sont encore en construction. Vous pouvez compléter tout le parcours ; le dossier exporté est un brouillon de travail structuré, à faire réviser par un professionnel local avant dépôt.',
+      draftNote: 'Structure de base pour ce territoire · même parcours partout · à faire relire par un professionnel local avant dépôt.',
+      softBase: 'Structure de base pour ce territoire · même parcours partout · à faire relire par un professionnel local avant dépôt.',
+      softEnriched: 'Données locales disponibles · toujours un brouillon d’assemblée · pas un avis juridique.',
       officialSource: 'Source officielle',
     },
     es: {
@@ -163,7 +167,9 @@
       law: 'Norma aplicable',
       change: 'Cambiar territorio',
       titleCreate: 'Crear una cooperativa',
-      draftNote: 'Las plantillas legales locales de este territorio aún están en construcción. Puede completar todo el recorrido; el expediente exportado es un borrador de trabajo estructurado, a revisar con un profesional local antes de presentarlo.',
+      draftNote: 'Estructura base para este territorio · el mismo recorrido en todos lados · revísela con un profesional local antes de presentarla.',
+      softBase: 'Estructura base para este territorio · el mismo recorrido en todos lados · revísela con un profesional local antes de presentarla.',
+      softEnriched: 'Datos locales disponibles · sigue siendo un borrador de asamblea · no es asesoramiento legal.',
       officialSource: 'Fuente oficial',
     },
     de: {
@@ -992,15 +998,35 @@
           '<a class="jur-identity__change" href="../index.html">' + esc(t(lang, 'change')) + '</a>' +
         '</p>' +
         (function () {
-          // Honest coverage: a scaffold territory opens the same journey,
-          // but the founder must know the local templates are unfinished.
-          if (status !== 'scaffold') return '';
+          // Soft transparency (mom test + marketing panel mutua-mom-marketing-export):
+          // always one calm line — base structure vs local data — never grades.
           const runtimePack = (global.MutuaRuntimePacks && global.MutuaRuntimePacks[jurKey]) || {};
-          const sourceUrl = (runtimePack.law && runtimePack.law.source_url) || '';
-          let noteHtml = '<p class="jur-identity__draft-note">' + esc(t(lang, 'draftNote'));
+          const ds = runtimePack.depth_signal || (meta && meta.depth_signal) || {};
+          const coverage = runtimePack.coverage || (meta && meta.coverage) || {};
+          const enriched =
+            ds.label === 'enriched' ||
+            coverage.depth === 'enriched' ||
+            status === 'live';
+          // scaffold / peer base → base structure line
+          const softKey = enriched && status !== 'scaffold' ? 'softEnriched' : 'softBase';
+          const softLine = t(lang, softKey) || t(lang, 'draftNote');
+          const sourceUrl =
+            (runtimePack.law && runtimePack.law.source_url) ||
+            (meta && meta.law && meta.law.source_url) ||
+            (meta && meta.source_url) ||
+            '';
+          let noteHtml =
+            '<p class="jur-identity__draft-note" data-soft-transparency="' +
+            (enriched && status !== 'scaffold' ? 'local' : 'base') +
+            '">' +
+            esc(softLine);
           if (sourceUrl && /^https:\/\//.test(sourceUrl)) {
-            noteHtml += ' <a href="' + esc(sourceUrl) + '" target="_blank" rel="noopener noreferrer">' +
-              esc(t(lang, 'officialSource')) + '</a>.';
+            noteHtml +=
+              ' <a href="' +
+              esc(sourceUrl) +
+              '" target="_blank" rel="noopener noreferrer">' +
+              esc(t(lang, 'officialSource')) +
+              '</a>.';
           }
           return noteHtml + '</p>';
         })() +

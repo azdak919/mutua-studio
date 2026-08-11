@@ -1394,22 +1394,47 @@
   }
 
   /**
-   * PDF: honest path — when print API available, open print dialog on same tree.
-   * No fake multi-page PDF binary without a real engine.
+   * PDF: honest path — open the same master tree in a print window.
+   * User chooses « Save as PDF » in the browser dialog (no fake binary engine).
+   * Focus-group mutua-mom-marketing-export: primary founder CTA.
    */
   function renderPdfHint(doc) {
     return {
-      supported: false,
+      supported: true,
       method: 'print-html',
-      message: 'PDF via HTML print of the same document tree (browser). No separate multi-file export.',
+      message: 'PDF via browser print of the same document tree. Choose Save as PDF.',
       html: treeToHtml(doc),
     };
+  }
+
+  function downloadPdf(doc) {
+    var html = treeToHtml(doc);
+    if (typeof document === 'undefined' || typeof window === 'undefined') {
+      return renderPdfHint(doc);
+    }
+    var w = window.open('', '_blank');
+    if (!w) {
+      // Popup blocked: fall back to HTML download (user can open + print)
+      downloadHtml(doc);
+      return { supported: true, method: 'html-fallback', message: 'Popup blocked; HTML downloaded for print-to-PDF.' };
+    }
+    w.document.open();
+    w.document.write(html);
+    w.document.close();
+    // Defer print so styles paint
+    setTimeout(function () {
+      try {
+        w.focus();
+        w.print();
+      } catch (e) { /* user can print manually */ }
+    }, 300);
+    return { supported: true, method: 'print-html' };
   }
 
   // Public API
   var Assembler = {
     name: 'GovernanceDocumentAssembler',
-    version: '1.1.0',
+    version: '1.2.0',
     DOCUMENT_STATUSES: DOCUMENT_STATUSES,
     defaultProfile: defaultProfile,
     mergeProfile: mergeProfile,
@@ -1423,6 +1448,8 @@
     downloadMasterOdt: function (doc, JSZip) { return downloadOdt(doc, JSZip); },
     downloadHtml: downloadHtml,
     downloadMasterHtml: downloadHtml,
+    downloadPdf: downloadPdf,
+    downloadMasterPdf: downloadPdf,
     renderPdfHint: renderPdfHint,
     blocksToOdtBody: blocksToOdtBody,
   };
