@@ -5,9 +5,9 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "640e90a4fa0ba0b5fb1ac16313eacdace746aef4",
-  "generatedAt": "2026-08-11T04:38:45Z",
-  "lastVerified": "2026-08-11",
+  "sourceCommit": "80011823d7020a6c5dea54d7af1790f09da8d480",
+  "generatedAt": "2026-08-12T05:00:49Z",
+  "lastVerified": "2026-08-12",
   "status": "scaffold",
   "path": "AU/QLD",
   "id": "AU-QLD",
@@ -17,16 +17,14 @@
   "countryName": "Australia",
   "countryName_en": "Australia",
   "law": {
-    "name": "Co-operatives National Law as applied in Queensland (CNL) — verify current Qld application Acts on legislation.qld.gov.au",
+    "name": "Co-operatives National Law Act 2020 (Qld) / CNL application",
     "source_url": "https://www.legislation.qld.gov.au/",
-    "registry": "Local co-operative registry (verify)",
-    "verify_required": true
+    "registry": "Local co-operative registry (verify)"
   },
   "legalSources": [
     {
-      "name": "Co-operatives National Law as applied in Queensland (CNL) — verify current Qld application Acts on legislation.qld.gov.au",
-      "url": "https://www.legislation.qld.gov.au/",
-      "note": "Indicative portal only — counsel must confirm in-force text."
+      "name": "Co-operatives National Law Act 2020 (Qld) / CNL application",
+      "url": "https://www.legislation.qld.gov.au/"
     }
   ],
   "lexicon": {
@@ -261,7 +259,7 @@
   "regionLabelFr": "Région",
   "regionLabelEn": "Region",
   "fieldReady": true,
-  "disclaimerLevel": "elevated",
+  "disclaimerLevel": "standard",
   "hierarchy": "local_law_first_then_core",
   "licenses": {
     "jurisdictionKnowledge": "CC-BY-SA-4.0",
@@ -293,11 +291,5 @@
       "form_options": true
     }
   },
-  "founderHonesty": {
-    "en": "Queensland pack is a peer-equity base structure pointing at the CNL / Qld legislation portal. Not an Australian legal opinion. Counsel must confirm which CNL instruments apply and registry process before filing.",
-    "filingReady": false,
-    "legalOpinion": false,
-    "packRole": "scaffold base structure for peer journey"
-  },
-  "contentHash": "sha256:6bd9837df71d4fae999d219904e7fba76e074bf187bfd7f1f9a849ae70a2e541"
+  "contentHash": "sha256:d2203f1670de3a65b3f0a06de7b82a9def5211c823c4d6713fe86c98002a10b2"
 }
