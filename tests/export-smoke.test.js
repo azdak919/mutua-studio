@@ -55,7 +55,7 @@ test('sector auto-map beer keywords present in generator', () => {
   assert.ok(/suggestSectorFromDomaine/.test(gen), 'suggestSectorFromDomaine');
 });
 
-test('dragon-panel dossier includes exec summary, epistemic non-claims, counsel checklist', () => {
+test('dragon-panel dossier includes exec summary, epistemic non-claims, user verification checklist', () => {
   const Engine = require(path.join(ROOT, 'web/assets/governance/mutua-governance-engine.js'));
   const Assembler = require(ASSEMBLER);
   const model = {
@@ -105,9 +105,9 @@ test('dragon-panel dossier includes exec summary, epistemic non-claims, counsel 
   const html = Assembler.treeToHtml(doc);
   assert.ok(/Founders. one-page summary|Founders’ one-page summary/i.test(html), 'executive summary');
   assert.ok(/What Mutua claims/i.test(html), 'epistemic claims section');
-  assert.ok(/Not legal advice and not an opinion letter/i.test(html), 'non-claims');
-  assert.ok(/NOT READY|NOT FOR FILING|not a filing/i.test(html), 'filing readiness framing');
-  assert.ok(/Mandatory checks before filing/i.test(html), 'counsel checklist');
+  assert.ok(/Non-claims \(law \/ compliance\)|Mutua-generated document; verification is the user/i.test(html), 'non-claims');
+  assert.ok(/DRAFT|USER VERIFIES|Draft until the founding assembly/i.test(html), 'filing readiness framing');
+  assert.ok(/Checks before official use/i.test(html), 'counsel checklist');
   assert.ok(/Mutua ticks none of these boxes/i.test(html), 'counsel humility');
   assert.ok(html.includes('legislation.qld.gov.au'), 'official source in HTML');
 });
