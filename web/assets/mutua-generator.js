@@ -849,7 +849,7 @@
         '6.0  Hiérarchie des règles (top-down)',
       ],
     });
-    B('note', { text: 'Document de travail Mutua — même structure partout; le droit local guide l’expression. À faire valider avant dépôt officiel.' });
+    B('note', { text: 'Document de travail Mutua — même structure partout; le droit local guide l’expression. Vérification à la charge de l’utilisateur.' });
 
     B('h1', { n: '1.0', title: 'Fiche d’identité' });
     B('kv', { rows: [
@@ -1623,8 +1623,8 @@
           'users_support',
           fr ? 'Utilisateurs + membres de soutien' : 'Users + supporting members',
           fr
-            ? 'Les membres de soutien appuient le projet, souvent sans ristourne. À confirmer avec un professionnel.'
-            : 'Supporting members back the project, often without patronage returns. Confirm with a professional.',
+            ? 'Les membres de soutien appuient le projet, souvent sans ristourne. À confirmer selon le droit local.'
+            : 'Supporting members back the project, often without patronage returns. Confirm under local law.',
           false
         );
         applyMemberChoice('users');

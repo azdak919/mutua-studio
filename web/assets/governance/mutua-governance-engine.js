@@ -611,8 +611,8 @@
       articlesDraft: {
         title: T(lang, 'Projet de statuts (si le pack le permet)', 'Draft articles (if the pack allows)'),
         note: T(lang,
-          'Contenu sous réserve du pack local et de validation professionnelle.',
-          'Subject to the local pack and professional validation.'),
+          'Contenu sous réserve du pack local; vérification à la charge de l’utilisateur.',
+          'Subject to the local pack; verification is the user’s responsibility.'),
         mission: model.mission,
         memberClasses: model.memberClasses,
         registeredOffice: model.identity && model.identity.registeredOfficeCity,
@@ -654,12 +654,12 @@
       contradictions: report.contradictions,
       openQuestions: model.openQuestions || [],
       professionalValidationDossier: {
-        title: T(lang, 'Dossier de validation professionnelle', 'Professional validation dossier'),
+        title: T(lang, 'Dossier de vérification utilisateur', 'User verification dossier'),
         items: [
           T(lang, 'Vérifier la conformité au droit local du pack.', 'Verify conformity with the pack’s local law.'),
-          T(lang, 'Valider les seuils et quorums avec un professionnel.', 'Validate thresholds and quorums with a professional.'),
+          T(lang, 'Vérifier les seuils et quorums avant usage officiel.', 'Verify thresholds and quorums before official use.'),
           T(lang, 'Confirmer la destination des actifs en dissolution.', 'Confirm asset destination on dissolution.'),
-          T(lang, 'Relire les compétences réservées avant dépôt.', 'Re-read reserved powers before filing.'),
+          T(lang, 'Relire les compétences réservées avant usage officiel.', 'Re-read reserved powers before official use.'),
         ],
         openQuestions: model.openQuestions || [],
       },

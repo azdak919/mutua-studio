@@ -48,7 +48,7 @@
       recommendation: 'Recommandation',
       open_question: 'Question ouverte',
       optional_content: 'Contenu optionnel',
-      professional: 'À valider avec un professionnel',
+      professional: 'À vérifier par l’utilisateur',
     },
     en: {
       local_law: 'Local legal requirement',
@@ -212,9 +212,9 @@
       'A general delegation encroaches on a reserved power.'],
     ['Les archives ou comptes ne sont plus accessibles.', 'Archives or accounts are no longer accessible.'],
     ['Vérifier la conformité au droit local du pack.', 'Verify conformity with the pack’s local law.'],
-    ['Valider les seuils et quorums avec un professionnel.', 'Validate thresholds and quorums with a professional.'],
+    ['Vérifier les seuils et quorums avant usage officiel.', 'Verify thresholds and quorums before official use.'],
     ['Confirmer la destination des actifs en dissolution.', 'Confirm asset destination on dissolution.'],
-    ['Relire les compétences réservées avant dépôt.', 'Re-read reserved powers before filing.'],
+    ['Relire les compétences réservées avant usage officiel.', 'Re-read reserved powers before official use.'],
     ['Acte constitutif / statuts', 'Articles of incorporation / bylaws'],
     ['Charte / règlement général', 'Charter / general bylaws'],
     ['Règlements internes', 'Internal regulations'],
@@ -743,15 +743,15 @@
         H2('', fr ? 'Non-affirmations (droit / conformité)' : 'Non-claims (law / compliance)'),
         UL(fr
           ? [
-            'Pas d’avis juridique ni d’opinion letter.',
-            'Pas de certification de conformité au droit local.',
-            'Pas de statut « prêt au dépôt » tant qu’un professionnel n’a pas validé et qu’une assemblée n’a pas adopté.',
+            'Document généré par Mutua; la vérification incombe à l’utilisateur.',
+            'Pas de certification automatique de conformité.',
+            'Statut de brouillon jusqu’à adoption par l’assemblée fondatrice.',
             'Les packs scaffold fournissent une structure de base, pas un code local exhaustif.',
           ]
           : [
-            'Not legal advice and not an opinion letter.',
-            'Not a certification of compliance with local law.',
-            'Not “filing-ready” until a professional validates and an assembly adopts.',
+            'Mutua-generated document; verification is the user’s responsibility.',
+            'Not an automatic compliance certification.',
+            'Draft until the founding assembly adopts it.',
             'Scaffold packs provide a base structure, not exhaustive local code.',
           ]),
         CO('local_law', fr
@@ -1074,7 +1074,7 @@
     var resilienceBlocks = [
       CO('recommendation', fr
         ? 'Contrôle de conception — signaux seulement.'
-        : 'Design check — not certification or legal advice. No single misleading score.'),
+        : 'Design check — not certification. No single misleading score.'),
       P(fr
         ? ('Sur ' + scenarios.length + ' situations types : '
           + nCovered + ' couvertes, '
@@ -1116,12 +1116,12 @@
       ? [
         'Régler toute contradiction signalée.',
         'Compléter les situations non couvertes critiques (dissolution, succession, urgence).',
-        'Faire valider les points partiels avec un professionnel.',
+        'Vérifier les points partiels avant usage officiel.',
       ]
       : [
         'Resolve any contradictory items.',
         'Complete critical gaps (dissolution, succession, emergency).',
-        'Review partial items with a professional.',
+        'Review partial items before official use.',
       ]));
     out.resilience = {
       title: fr ? 'Contrôle de résilience' : 'Resilience check',
@@ -1162,17 +1162,17 @@
         '[ ] Retain adoption evidence, versions and pack fingerprint.',
       ];
     out.professional_validation = {
-      title: fr ? 'Éléments à valider avec un professionnel' : 'Items for professional validation',
+      title: fr ? 'Points à vérifier (utilisateur)' : 'Items for user verification',
       blocks: [
         CO('professional', fr
           ? 'Checklist destinée à un avocat / conseil local. Mutua ne coche aucune case.'
           : 'Checklist for a local counsel. Mutua ticks none of these boxes.'),
-        H2('', fr ? 'Contrôles obligatoires avant dépôt' : 'Mandatory checks before filing'),
+        H2('', fr ? 'Points à vérifier avant usage officiel' : 'Checks before official use'),
         OL(counselChecklist),
         H2('', fr ? 'Points issus de ce dossier' : 'Items from this dossier'),
         OL(prof.items || (fr
-          ? ['Conformité au droit local du pack', 'Seuils et quorums', 'Destination des actifs', 'Compétences réservées avant dépôt']
-          : ['Pack local-law compliance', 'Thresholds and quorums', 'Asset destination', 'Reserved powers before filing'])),
+          ? ['Conformité au droit local du pack', 'Seuils et quorums', 'Destination des actifs', 'Compétences réservées avant usage officiel']
+          : ['Pack local-law compliance', 'Thresholds and quorums', 'Asset destination', 'Reserved powers before official use'])),
         KV([
           [fr ? 'Professionnel / cabinet' : 'Counsel / firm', '______________________________'],
           [fr ? 'Juridiction d’exercice' : 'Counsel jurisdiction', '______________________________'],
@@ -1196,8 +1196,8 @@
         ]),
         // Technical provenance for professionals / maintainers (end of doc only)
         N(fr
-          ? 'Traçabilité technique (pour le professionnel ou le dépositaire) :'
-          : 'Technical provenance (for professionals / custodians):'),
+          ? 'Traçabilité technique (pour l’utilisateur ou le dépositaire) :'
+          : 'Technical provenance (for users / custodians):'),
         KV([
           [fr ? 'Empreinte pack' : 'Pack fingerprint', packMeta.contentHash || packMeta.packHash || '—'],
           packMeta.sourceCommit
@@ -1415,8 +1415,8 @@
       '.draft-banner{position:sticky;top:0;z-index:5;background:linear-gradient(90deg,#b45309,#d97706);',
       'color:#fff;text-align:center;font-size:0.68rem;font-weight:700;letter-spacing:0.12em;',
       'text-transform:uppercase;padding:0.5rem 0.75rem;}',
-      '.draft-banner::after{content:" · NOT FOR FILING · NOT LEGAL ADVICE";font-weight:700;}',
-      'html[lang="fr"] .draft-banner::after{content:" · PAS UN DÉPÔT · PAS UN AVIS JURIDIQUE";}',
+      '.draft-banner::after{content:" · DRAFT · USER VERIFIES";font-weight:700;}',
+      'html[lang="fr"] .draft-banner::after{content:" · BROUILLON · VÉRIFICATION UTILISATEUR";}',
       '.mutua-master{max-width:42rem;margin:0 auto;padding:0 0 3rem;overflow:visible;',
       'word-wrap:break-word;overflow-wrap:anywhere;background:var(--paper);}',
       /* Cover */

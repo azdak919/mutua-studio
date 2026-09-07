@@ -236,8 +236,8 @@
       });
     }
     if (!discFull) model.openQuestions.push(L(lang,
-      'Procédure disciplinaire complète à définir avec un professionnel.',
-      'Complete disciplinary procedure to define with a professional.'));
+      'Procédure disciplinaire complète à définir selon le droit local.',
+      'Complete disciplinary procedure to define under local law.'));
     if (!dissolutionAssets) model.openQuestions.push(L(lang,
       'Destination des actifs à la dissolution à définir.',
       'Asset destination on dissolution to define.'));
