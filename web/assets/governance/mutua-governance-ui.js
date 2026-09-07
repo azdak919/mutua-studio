@@ -252,8 +252,8 @@
     var lang = resolveFormLang();
     host.appendChild(el('div', { className: 'coherence-box' }, [
       el('p', { text: L(lang,
-        'Contrôle de résilience — signaux de conception (pas un avis juridique).',
-        'Resilience check — design signals (not legal advice).') }),
+        'Contrôle de résilience — signaux de conception.',
+        'Resilience check — design signals.') }),
       el('p', { text: L(lang,
         'Couverts : ' + (sum.covered || 0) + ' · Partiels : ' + (sum.partial || 0) +
         ' · Non couverts : ' + (sum.notCovered || 0) + ' · Contradictions : ' + (sum.contradictory || 0),

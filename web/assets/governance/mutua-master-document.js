@@ -25,7 +25,7 @@
       recommendation: 'Recommendation',
       open_question: 'Open question',
       optional_content: 'Optional content',
-      professional: 'Requires professional review',
+      professional: 'User verification',
     },
   };
 
@@ -100,8 +100,8 @@
       series: fr ? 'MUTUA · DOSSIER MAÎTRE' : 'MUTUA · MASTER DOSSIER',
       title: title,
       subtitle: fr
-        ? 'Document unique de conception coopérative — à faire valider professionnellement'
-        : 'Single co-operative design document — professional review required',
+        ? 'Document unique de gouvernance / constitution'
+        : 'Single governance / constitution document',
       meta: [
         [fr ? 'Organisation' : 'Organization', identity.legalName || identity.displayName || '—'],
         [fr ? 'Juridiction' : 'Jurisdiction', packMeta.leafId || model.jurisdictionLeafId || '—'],
@@ -113,13 +113,10 @@
     });
 
     // ── 2 Important notice ──
-    H1('1', fr ? 'Avis important et limites' : 'Important notice and limits');
-    CO('professional', fr
-      ? 'Dossier de travail Mutua — à faire valider avant dépôt officiel, selon la loi du lieu.'
-      : 'Mutua working dossier — have it validated before filing, under the law of the place.');
+    H1('1', fr ? 'Responsabilité' : 'Responsibility');
     P(fr
-      ? 'La loi locale prime toujours. Mutua assemble une conception cohérente à partir de vos choix, du pack juridictionnel et des garde-fous Mutua Standard.'
-      : 'Local law always prevails. Mutua assembles a coherent design from your choices, the jurisdiction pack, and Mutua Standard safeguards.');
+      ? 'Mutua produit un document unique de gouvernance ou de constitution à partir de vos choix. La vérification incombe à l’utilisateur. La loi locale prime.'
+      : 'Mutua produces a single governance or constitution document from your choices. Verification is the user’s responsibility. Local law prevails.');
 
     // ── 3 Metadata ──
     H1('2', fr ? 'Métadonnées du document' : 'Document metadata');
@@ -142,7 +139,7 @@
 
     // ── 4 TOC ──
     var tocItems = fr ? [
-      '1  Avis important et limites',
+      '1  Responsabilité',
       '2  Métadonnées',
       '3  Présentation du projet',
       '4  Identité, mission et objet',
@@ -161,13 +158,13 @@
       '17 Revue de cohérence',
       '18 Rapport de résilience',
       '19 Questions ouvertes',
-      '20 Validation professionnelle',
+      '20 Vérification utilisateur',
       '21 Sources et références',
       '22 Historique des versions',
       '23 Adoption / signature',
       'A  Annexes techniques',
     ] : [
-      '1  Important notice',
+      '1  Responsibility',
       '2  Metadata',
       '3  Project overview',
       '4  Identity and mission',
@@ -186,7 +183,7 @@
       '17 Coherence review',
       '18 Resilience report',
       '19 Open questions',
-      '20 Professional validation',
+      '20 User verification',
       '21 Sources',
       '22 Version history',
       '23 Adoption / signature',
@@ -549,8 +546,8 @@
     // ── 25 Adoption ──
     H1('23', fr ? 'Bloc d’adoption ou de signature' : 'Adoption / signature block');
     P(fr
-      ? 'Réservé à l’organe compétent après validation professionnelle. Ne pas signer un brouillon non revu.'
-      : 'Reserved for the competent body after professional review. Do not sign an unreviewed draft.');
+      ? 'Réservé à l’organe compétent sous la responsabilité de l’utilisateur. Ne pas signer un brouillon non revu.'
+      : 'Reserved for the competent body. Signing is the user’s responsibility.');
     P(fr
       ? 'Date d’adoption : ____________    Organe : ____________    Signature : ____________'
       : 'Adoption date: ____________    Body: ____________    Signature: ____________');

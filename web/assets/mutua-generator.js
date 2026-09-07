@@ -239,8 +239,8 @@
     }
     // peer / ready / anything else: equal journey
     return fr
-      ? 'Parcours égal pour ce territoire. Validation professionnelle recommandée avant dépôt — Mutua n’est pas un avis juridique.'
-      : 'Equal journey for this place. Professional validation recommended before filing — Mutua is not legal advice.';
+      ? 'Parcours égal pour ce territoire. La vérification du document incombe à l’utilisateur.'
+      : 'Equal journey for this place. Document verification is the user’s responsibility.';
   }
 
   async function loadJurisdictionPack(leafId) {
@@ -986,7 +986,7 @@
       ['5 — Pratique', 'Mode d’emploi et usages quotidiens'],
     ]});
     B('p', { text: 'Le travail fait dans une juridiction (ex. Québec) se reproduit ailleurs en adaptant l’expression locale, jamais en contredisant la loi du lieu ni l’intention du noyau. Les bots Mutua surveillent cette cohérence et proposent des améliorations locales sans réécrire silencieusement le Core.' });
-    B('docFooter', { lines: ['FIN DU MANUEL', 'Mutua — aide au démarrage · structure top-down', 'Validation recommandée avant dépôt'] });
+    B('docFooter', { lines: ['FIN DU MANUEL', 'Mutua — aide au démarrage · structure top-down', 'Vérification à la charge de l’utilisateur'] });
 
     return { lang: 'fr', title: nom, blocks: blocks };
   }
@@ -1022,7 +1022,7 @@
       ],
     });
     B('toc', { title: 'Contents', items: ['1.0  Snapshot', '2.0  Purpose (mission)', '3.0  Articles', '4.0  Field manual', '5.0  In short', '6.0  Rule hierarchy (top-down)'] });
-    B('note', { text: 'Mutua working document — same structure everywhere; local law guides expression. Have it reviewed before official filing.' });
+    B('note', { text: 'Mutua working document — same structure everywhere; local law guides expression. Verification is the user’s responsibility.' });
     B('h1', { n: '1.0', title: 'Snapshot' });
     B('kv', { rows: [
       ['Name', nom], ['Type', tLab + ' co-operative'],
@@ -1091,7 +1091,7 @@
       B('h2', { n: '4.7', title: 'Against capture' }); B('p', { text: 'Freeloaders and moral capture both break the loop. These safeguards make capture expensive.' });
       B('h2', { n: '4.8', title: 'Changing the mission' }); B('p', { text: 'Serious. Recommended deliberation: 30 days.' });
     } else {
-      B('h1', { n: '4.0', title: 'Next step' }); B('p', { text: 'Adopt bylaws. Review before filing.' });
+      B('h1', { n: '4.0', title: 'Next step' }); B('p', { text: 'Adopt bylaws. Verification is the user’s responsibility.' });
     }
     B('h1', { n: '5.0', title: 'In short' });
     B('ol', { items: [
@@ -1101,7 +1101,7 @@
       'Part of surplus stays in reserve.',
       'Big decisions take time (72 hours).',
       'Outside mission = outside mandate.',
-      'Have this reviewed before filing.',
+      'Verification is the user’s responsibility.',
     ]});
     B('h1', { n: '6.0', title: 'Rule hierarchy (Mutua top-down)' });
     B('p', { text: 'Priority order — strongest first. Nothing below may contradict what is above.' });
@@ -1113,7 +1113,7 @@
       ['5 — Practice', 'Field manual and day-to-day use'],
     ]});
     B('p', { text: 'Work done in one jurisdiction (e.g. Québec) reproduces elsewhere by adapting local expression — never by contradicting local law or Core intent. Mutua bots watch this coherence and propose local improvements without silently rewriting Core.' });
-    B('docFooter', { lines: ['END OF HANDBOOK', 'Mutua — start-up aid · top-down structure', 'Review recommended before filing'] });
+    B('docFooter', { lines: ['END OF HANDBOOK', 'Mutua — start-up aid · top-down structure', 'Verification is the user’s responsibility'] });
     return { lang: 'en', title: nom, blocks: blocks };
   }
 

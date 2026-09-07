@@ -57,7 +57,7 @@
       recommendation: 'Recommendation',
       open_question: 'Open question',
       optional_content: 'Optional content',
-      professional: 'Requires professional review',
+      professional: 'User verification',
     },
   };
 
@@ -673,21 +673,15 @@
     };
 
     out.notice = {
-      title: fr ? 'Avis important et limites' : 'Important notice and limits',
+      title: fr ? 'Responsabilité' : 'Responsibility',
       blocks: [
-        CO('professional', fr
-          ? 'Ce dossier n’est pas un avis juridique. Il ne remplace ni la loi applicable ni l’accompagnement d’un professionnel compétent. Il n’est PAS un document de dépôt.'
-          : 'This dossier is not legal advice. It does not replace applicable law or professional advice. It is NOT a filing instrument.'),
         P(fr
-          ? 'La loi locale prime toujours. Mutua assemble une conception cohérente à partir de vos choix et du cadre du territoire. Remettez ce dossier à un professionnel avant tout dépôt ou signature engageante.'
-          : 'Local law always prevails. Mutua assembles a coherent design from your choices and the territorial framework. Have a professional review this before any filing or binding signature.'),
-        CO('local_law', fr
-          ? 'Ne pas présenter ce PDF comme « conforme », « certifié » ou « prêt greffe ». Toute conformité relève de l’opérateur de l’instance et d’un professionnel local.'
-          : 'Do not present this PDF as “compliant”, “certified”, or “registry-ready”. Legal fitness belongs to the instance operator and a local professional.'),
+          ? 'Mutua assemble un document unique de gouvernance ou de constitution. La vérification et tout usage officiel incombent à l’utilisateur. La loi locale prime.'
+          : 'Mutua assembles a single governance or constitution document. Verification and any official use are the user’s responsibility. Local law prevails.'),
         !ctx.isAdopted
-          ? CO('open_question', fr
-            ? 'Statut actuel : ' + ctx.statusText + '. Ne pas présenter ce document comme une version adoptée.'
-            : 'Current status: ' + ctx.statusText + '. Do not present this as an adopted version.')
+          ? P(fr
+            ? 'Statut actuel : ' + ctx.statusText + '.'
+            : 'Current status: ' + ctx.statusText + '.')
           : null,
       ].filter(Boolean),
     };
@@ -1079,7 +1073,7 @@
     var nMiss = sum.notCovered || byStatus.NOT_COVERED.length || 0;
     var resilienceBlocks = [
       CO('recommendation', fr
-        ? 'Contrôle de conception — ce n’est ni une certification ni un avis juridique. Aucun score unique trompeur.'
+        ? 'Contrôle de conception — signaux seulement.'
         : 'Design check — not certification or legal advice. No single misleading score.'),
       P(fr
         ? ('Sur ' + scenarios.length + ' situations types : '
@@ -1164,7 +1158,7 @@
         '[ ] Validate emergency, dissolution and asset-destination rules.',
         '[ ] Confirm no Mutua clause contradicts mandatory local rules.',
         '[ ] Prepare filing forms / articles in the registry’s required format.',
-        '[ ] Sign only after professional review and assembly resolution (if required).',
+        '[ ] Sign only under the user’s responsibility (and assembly resolution if required).',
         '[ ] Retain adoption evidence, versions and pack fingerprint.',
       ];
     out.professional_validation = {
