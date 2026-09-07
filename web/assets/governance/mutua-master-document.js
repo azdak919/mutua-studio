@@ -16,7 +16,7 @@
       recommendation: 'Recommandation',
       open_question: 'Question ouverte',
       optional_content: 'Contenu optionnel',
-      professional: 'À valider avec un professionnel',
+      professional: 'À vérifier par l’utilisateur',
     },
     en: {
       local_law: 'Local legal requirement',
@@ -511,23 +511,23 @@
     else P(fr ? 'Aucune question ouverte enregistrée.' : 'No open questions recorded.');
 
     // ── 22 Professional validation ──
-    H1('20', fr ? 'Éléments à valider avec un professionnel' : 'Items for professional validation');
+    H1('20', fr ? 'Points à vérifier (utilisateur)' : 'Items for user verification');
     var prof = modules.professionalValidationDossier || {};
     var items = prof.items || (fr ? [
       'Conformité au droit local du pack',
       'Seuils, quorums et majorités',
       'Destination des actifs en dissolution',
-      'Compétences réservées avant dépôt',
+      'Compétences réservées avant usage officiel',
     ] : [
       'Compliance with pack local law',
       'Thresholds, quorums and majorities',
       'Asset destination on dissolution',
-      'Reserved powers before filing',
+      'Reserved powers before official use',
     ]);
     OL(items);
     CO('professional', fr
-      ? 'Faites réviser ce dossier avant tout dépôt ou signature engageante.'
-      : 'Have this dossier reviewed before any filing or binding signature.');
+      ? 'La vérification de ce document incombe à l’utilisateur avant tout usage officiel.'
+      : 'Verification of this document is the user’s responsibility before any official use.');
 
     // ── 23 Sources ──
     H1('21', fr ? 'Sources et références' : 'Sources and references');
