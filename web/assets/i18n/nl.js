@@ -221,4 +221,24 @@
     R.nl.push([re, function (full) { return full.replace(re, x[1]); }]);
   });
   R.nl.push([/^Change: (.+)$/, function (_, x) { return 'Wijzigen: ' + (D[x] || x); }]);
+  /* étapes 2 à 5 (début) */
+  (function (D, R) {
+    Object.assign(D, {
+        "Founding members (one per line: name; shares)": "Oprichtende leden (één per regel: naam; aandelen)",
+        "They sign the founding documents. The board keeps at least two members outside it, or a single administrator where the law allows it.": "Zij ondertekenen de oprichtingsstukken. Minstens twee leden blijven buiten het bestuur, of er is één enkele bestuurder waar de wet dat toestaat.",
+        "Official filings use the legal term. An internal title does not hide responsibility.": "Officiële inschrijvingen gebruiken de wettelijke term. Een interne titel verbergt geen verantwoordelijkheid.",
+        "Name; 1": "Naam; 1",
+        "Legal role": "Wettelijke functie",
+        "Name used in your organisation": "Naam binnen uw organisatie",
+        "e.g.": "Bijv.",
+        "Chair of the board": "Voorzitter van het bestuur"
+    });
+    var EG = D['e.g.'];
+    R.push([/^e\.g\. (.+)$/, function (_, x) { return EG + ' ' + (D[x] || x); }]);
+    R.push([/^Legal role: (.+)$/, function (_, x) { return D['Legal role'] + ': ' + (D[x] || x); }]);
+    R.push([/^Name used in your organisation: (.+)$/, function (_, x) { return D['Name used in your organisation'] + ': ' + (D[x] || x); }]);
+    [].forEach(function (x) { var re = new RegExp(x[0]); R.push([re, function (full) { return full.replace(re, x[1]); }]); });
+    if (!R.some(function (r) { return String(r[0]).indexOf('Board') >= 0; })) R.push([/^(Members’ meeting|Board): (.+)$/, function (_, h, l) { return (D[h] || h) + ': ' + l.split(', ').map(function (x) { return D[x] || x; }).join(', '); }]);
+  })(window.MutuaI18n.nl, window.MutuaI18nRules.nl);
+  /* étapes 2 à 5 (fin) */
 })();
