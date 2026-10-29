@@ -63,7 +63,6 @@
       titleCreate: 'Start a co-operative',
       draftNote: '',
       softBase: '',
-      softEnriched: 'Local data available · design draft for your assembly.',
       officialSource: 'Official source',
     },
     fr: {
@@ -116,7 +115,6 @@
       titleCreate: 'Créer une coopérative',
       draftNote: '',
       softBase: '',
-      softEnriched: 'Données locales disponibles · brouillon d’assemblée.',
       officialSource: 'Source officielle',
     },
     es: {
@@ -169,8 +167,59 @@
       titleCreate: 'Crear una cooperativa',
       draftNote: '',
       softBase: '',
-      softEnriched: 'Datos locales disponibles · borrador de asamblea.',
       officialSource: 'Fuente oficial',
+    },
+    ca: {
+      home: '← Inici',
+      step: 'Pas {n} de {total}',
+      continue: 'Continuar →',
+      back: 'Enrere',
+      project: 'El vostre projecte',
+      projectHint: 'Ompliu el que sapigueu. A baix a la dreta: <strong>Continuar</strong>.',
+      coopType: 'Tipus de cooperativa *',
+      typeHint: 'Els tipus segueixen la llei de cooperatives d\'aquest territori.',
+      typeChoose: '— Trieu un tipus —',
+      coopName: 'Nom de la cooperativa *',
+      city: 'Municipi del domicili *',
+      cityHint: 'Escriviu un municipi: suggeriments d\'OpenStreetMap. La regió s\'omple sovint sola.',
+      region: 'Comarca / regió *',
+      sector: 'A què us dediqueu? *',
+      sectorChoose: '— L\'opció més propera —',
+      activity: 'En una frase: què feu? *',
+      size: 'Mida prevista',
+      members: 'Socis',
+      membersHint: 'Qui en forma part. Les caselles segueixen el tipus triat.',
+      userMembers: 'Socis usuaris',
+      userMembersHint: 'Fan servir els béns o serveis.',
+      workerMembers: 'Socis treballadors',
+      workerMembersHint: 'Treballen a la cooperativa.',
+      supportMembers: 'Socis col·laboradors',
+      supportMembersHint: 'Donen suport al projecte (sovint sense retorn).',
+      shares: 'Nombre d\'aportacions',
+      shareValue: 'Valor de l\'aportació',
+      trial: 'Període de prova (mesos, treballadors)',
+      org: 'Organització',
+      directors: 'Consell rector',
+      term: 'Durada del mandat',
+      fiscal: 'Tancament de l\'exercici',
+      docLang: 'Llengua dels documents',
+      includeGuide: 'Incloure la guia de funcionament (recomanat)',
+      includeGuideHint: 'Regles del dia a dia, sense argot.',
+      analytics: 'Recordar el tipus de projecte de manera anònima en aquest dispositiu',
+      analyticsHint: 'Sense nom de cooperativa. No s\'envia res.',
+      almost: 'Gairebé a punt',
+      almostHint: 'Podeu <strong>previsualitzar</strong> i després <strong>descarregar el manual</strong> (carpeta Baixades).',
+      preview: 'Previsualització',
+      download: 'Descarregar el manual',
+      previewTitle: 'Previsualització del manual',
+      close: 'Tancar',
+      under: 'D\'acord amb la llei local',
+      law: 'Norma aplicable',
+      change: 'Canviar',
+      titleCreate: 'Crear una cooperativa',
+      draftNote: '',
+      softBase: '',
+      officialSource: 'Font oficial',
     },
     de: {
       home: '← Start',
@@ -390,6 +439,15 @@
     ab: 'ca-ab',
     // « sk » = Slovaquie (ISO 3166) ; Saskatchewan reste ca-sk.
     fed: 'ca-fed',
+    // Australie : au-<état> → aus-<état> (« au » seul = Union africaine).
+    'au-act': 'aus-act',
+    'au-nsw': 'aus-nsw',
+    'au-nt': 'aus-nt',
+    'au-qld': 'aus-qld',
+    'au-sa': 'aus-sa',
+    'au-tas': 'aus-tas',
+    'au-vic': 'aus-vic',
+    'au-wa': 'aus-wa',
   };
 
   function canonicalLeafKey(jurKey) {
@@ -460,42 +518,42 @@
       title: 'Canada (fédéral)',
     },
     // Australia
-    'au-nsw': {
+    'aus-nsw': {
       kind: 'image',
       src: 'https://upload.wikimedia.org/wikipedia/commons/0/00/Flag_of_New_South_Wales.svg',
       title: 'New South Wales',
     },
-    'au-vic': {
+    'aus-vic': {
       kind: 'image',
       src: 'https://upload.wikimedia.org/wikipedia/commons/0/08/Flag_of_Victoria_%28Australia%29.svg',
       title: 'Victoria',
     },
-    'au-qld': {
+    'aus-qld': {
       kind: 'image',
       src: 'https://upload.wikimedia.org/wikipedia/commons/0/04/Flag_of_Queensland.svg',
       title: 'Queensland',
     },
-    'au-wa': {
+    'aus-wa': {
       kind: 'image',
       src: 'https://upload.wikimedia.org/wikipedia/commons/a/a5/Flag_of_Western_Australia.svg',
       title: 'Western Australia',
     },
-    'au-sa': {
+    'aus-sa': {
       kind: 'image',
       src: 'https://upload.wikimedia.org/wikipedia/commons/f/fd/Flag_of_South_Australia.svg',
       title: 'South Australia',
     },
-    'au-tas': {
+    'aus-tas': {
       kind: 'image',
       src: 'https://upload.wikimedia.org/wikipedia/commons/4/46/Flag_of_Tasmania.svg',
       title: 'Tasmania',
     },
-    'au-act': {
+    'aus-act': {
       kind: 'image',
       src: 'https://upload.wikimedia.org/wikipedia/commons/8/8c/Flag_of_the_Australian_Capital_Territory.svg',
       title: 'Australian Capital Territory',
     },
-    'au-nt': {
+    'aus-nt': {
       kind: 'image',
       src: 'https://upload.wikimedia.org/wikipedia/commons/b/b7/Flag_of_the_Northern_Territory.svg',
       title: 'Northern Territory',
@@ -707,8 +765,6 @@
     const raw = String((meta && (meta.uiLang || meta.lang || meta.langDefault)) || 'en').toLowerCase();
     const base = raw.split('-')[0];
     if (UI[base]) return base;
-    // Fallbacks when we have no full UI pack yet
-    if (base === 'ca') return 'en';
     return 'en';
   }
 
@@ -736,6 +792,8 @@
     const path = String((meta && meta.path) || '');
     const head = path.split('/')[0].toLowerCase();
     if (head === 'uk') return 'gb';
+    // Australie : AUS/… (ISO alpha-3) → au
+    if (head === 'aus') return 'au';
     // Path “AU” alone is African Union in the Registry / leaf blueprints; “AU/NT” is Australia.
     if (head === 'au' && path.indexOf('/') < 0) return '';
     if (head === 'au' && /african|union/i.test(nameBlob)) return '';
@@ -989,7 +1047,7 @@
     if (share) {
       const cc = iso2(meta);
       const cur = currencyOf(cc);
-      const big = { JPY: '1000', KRW: '10000', IDR: '100000', INR: '500', PHP: '500', RUB: '1000', ARS: '1000', KES: '1000', TRY: '100', ZAR: '100', CNY: '100' };
+      const big = { JPY: '1000', KRW: '10000', IDR: '100000', INR: '500', PHP: '500', RUB: '1000', ARS: '1000', KES: '1000', PKR: '1000', TRY: '100', ZAR: '100', CNY: '100' };
       share.value = big[cur] || '10';
       share.dataset.currency = cur;
       const lbl = document.querySelector('label[for="valeur-part"]');
@@ -1006,7 +1064,7 @@
       at: 'EUR', be: 'EUR', bg: 'EUR', hr: 'EUR', cy: 'EUR', ee: 'EUR', gr: 'EUR', ie: 'EUR', lv: 'EUR', lt: 'EUR',
       lu: 'EUR', mt: 'EUR', nl: 'EUR', sk: 'EUR', si: 'EUR', cz: 'CZK', dk: 'DKK', hu: 'HUF', pl: 'PLN', ro: 'RON',
       se: 'SEK', no: 'NOK', is: 'ISK', cl: 'CLP', co: 'COP', pe: 'PEN', uy: 'UYU', ng: 'NGN', gh: 'GHS', ma: 'MAD',
-      eg: 'EGP', tn: 'TND', sn: 'XOF', il: 'ILS', vn: 'VND', th: 'THB',
+      eg: 'EGP', tn: 'TND', sn: 'XOF', il: 'ILS', vn: 'VND', th: 'THB', pk: 'PKR',
     })[cc] || '';
   }
 
