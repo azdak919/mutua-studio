@@ -122,6 +122,11 @@
     var go = el('button', 'btn btn-primary orientation__submit', t.ui.submit);
     go.type = 'submit';
     form.appendChild(go);
+    // Aiguillage pur (ex. Australie : aucune option « rester ») : les questions n'apparaissent pas,
+    // seule la question de portée mène vers la fiche de l'État ou du territoire.
+    if (scope && scope.t && !scope.def.stay.length) {
+      Array.prototype.forEach.call(form.querySelectorAll('fieldset.orientation__q, .orientation__submit'), function (n) { n.hidden = true; });
+    }
     var out = el('div', 'orientation__result');
     out.setAttribute('aria-live', 'polite');
     out.hidden = true;
@@ -158,6 +163,11 @@
       err.hidden = !missing;
       if (missing) return;
       var ranked = score(opts.jur, answers);
+      // Profil travail : une coop de producteurs n'est pas une alternative pertinente.
+      var WORK = { worker: 1, worker_shareholder: 1 };
+      if (ranked[0] && WORK[ranked[0].ir]) {
+        ranked = [ranked[0]].concat(ranked.slice(1).filter(function (r) { return r.ir !== 'producer'; }));
+      }
       out.innerHTML = '';
       out.appendChild(card('main', ranked[0], true));
       if (ranked[1]) out.appendChild(card('alt', ranked[1], false));
