@@ -80,3 +80,7 @@ jobs:
           MUTUA_E2E_CONCURRENCY: '4'
           MUTUA_E2E_REPORT: ${{ runner.temp }}/e2e-report.json
         run: npm run test:e2e
+      - name: E2E suggestions de ville (réponse tardive du géocodeur)
+        env:
+          MUTUA_TEST_BASE: http://127.0.0.1:${{ env.CI_PORT }}
+        run: node tests/e2e/city-suggestions.mjs
