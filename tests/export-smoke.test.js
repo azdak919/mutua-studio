@@ -216,4 +216,16 @@ test('survival defaults: asset lock cites the local law where it sets the rule',
   assert.match(SV.assetLockSentence(SV.resolve('ca-nl'), true), /115\(5\)/);
   assert.match(SV.assetLockSentence(SV.resolve('ca-ns'), false), /61G/);
   assert.doesNotMatch(SV.assetLockSentence(SV.resolve('ca-qc'), true), /art\./);
+  assert.match(SV.assetLockSentence(SV.resolve('cy'), true), /49\(3\)/);
+  assert.match(SV.assetLockSentence(SV.resolve('hr'), false), /art\. 47/i);
+  assert.match(SV.assetLockSentence(SV.resolve('at'), false), /§ 48/);
+});
+
+test('survival defaults: reserve minimums for HR and CY', () => {
+  const SV = require(path.join(ROOT, 'web/assets/governance/mutua-survival-defaults.js'));
+  assert.strictEqual(SV.LAW.hr.pct, 5);
+  assert.ok(SV.LAW.hr.capToCapital);
+  assert.strictEqual(SV.LAW.cy.pct, 50);
+  assert.ok(SV.LAW.cy.noCap);
+  assert.strictEqual(SV.SUPPORT.be.url, 'https://febecoop.be/');
 });
