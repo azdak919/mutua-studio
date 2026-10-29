@@ -272,6 +272,12 @@
     "Discipline with appeal to a panel": "可向委员会申诉的纪律程序",
     "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "成员可向3名非理事会成员申诉处分。否则由大会处理申诉。",
     "Dormancy plan": "休眠计划",
-    "After 24 months without activity, the remaining assets go to a sister co-operative.": "连续24个月无活动后，剩余资产转给兄弟合作社。"
+    "After 24 months without activity, the remaining assets go to a sister co-operative.": "连续24个月无活动后，剩余资产转给兄弟合作社。",
+    "Combine Secretary and Treasurer (Secretary-treasurer)": "秘书与财务合并（秘书兼财务）",
+    "Suggested for co-ops of 3 to 5 members.": "建议用于3至5名成员的合作社。",
+    "Title of the other board seats": "理事会其他席位的名称",
+    "Director": "理事",
+    "General manager (outside the board)": "总经理（理事会外）",
+    "Appointed by the board, with no vote on it.": "由理事会任命，在理事会无表决权。"
   });
 })();

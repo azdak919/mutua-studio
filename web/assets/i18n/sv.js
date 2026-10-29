@@ -272,6 +272,12 @@
     "Discipline with appeal to a panel": "Disciplin med överklagande till en nämnd",
     "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "En medlem kan överklaga en sanktion till 3 medlemmar som inte sitter i styrelsen. Annars går överklagandet till stämman.",
     "Dormancy plan": "Vilande plan",
-    "After 24 months without activity, the remaining assets go to a sister co-operative.": "Efter 24 månader utan verksamhet går de återstående tillgångarna till ett systerkooperativ."
+    "After 24 months without activity, the remaining assets go to a sister co-operative.": "Efter 24 månader utan verksamhet går de återstående tillgångarna till ett systerkooperativ.",
+    "Combine Secretary and Treasurer (Secretary-treasurer)": "Slå ihop sekreterare och kassör (sekreterare-kassör)",
+    "Suggested for co-ops of 3 to 5 members.": "Föreslås för kooperativ med 3 till 5 medlemmar.",
+    "Title of the other board seats": "Titel för övriga styrelseplatser",
+    "Director": "Styrelseledamot",
+    "General manager (outside the board)": "Verkställande direktör (utanför styrelsen)",
+    "Appointed by the board, with no vote on it.": "Utses av styrelsen, utan rösträtt i den."
   });
 })();

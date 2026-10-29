@@ -198,6 +198,12 @@
     "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "सदस्य किसी दंड के विरुद्ध बोर्ड से बाहर के 3 सदस्यों के पास अपील कर सकता है। अन्यथा अपील सभा में जाती है।",
     "Dormancy plan": "निष्क्रियता योजना",
     "After 24 months without activity, the remaining assets go to a sister co-operative.": "24 महीने बिना गतिविधि के बाद शेष संपत्ति किसी सहयोगी सहकारी संस्था को जाती है।",
-    "Who decides what": "कौन क्या तय करता है"
+    "Who decides what": "कौन क्या तय करता है",
+    "Combine Secretary and Treasurer (Secretary-treasurer)": "सचिव और कोषाध्यक्ष को मिलाएँ (सचिव-कोषाध्यक्ष)",
+    "Suggested for co-ops of 3 to 5 members.": "3 से 5 सदस्यों वाली सहकारी समितियों के लिए सुझाया गया।",
+    "Title of the other board seats": "बोर्ड की अन्य सीटों का नाम",
+    "Director": "निदेशक",
+    "General manager (outside the board)": "महाप्रबंधक (बोर्ड से बाहर)",
+    "Appointed by the board, with no vote on it.": "बोर्ड द्वारा नियुक्त, बोर्ड में मत का अधिकार नहीं।"
   });
 })();

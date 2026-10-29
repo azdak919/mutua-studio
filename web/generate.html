@@ -365,6 +365,13 @@
             </div>
             <p class="role-row__law text-sm text-muted-foreground" id="role-law-treasurer" hidden></p>
           </div>
+          <div class="role-row" id="role-combine-row" hidden>
+            <label class="check-row"><input type="checkbox" id="role-combine-st"> <span><strong>Combine Secretary and Treasurer (Secretary-treasurer)</strong><br><span class="text-sm text-muted-foreground" id="role-combine-hint" hidden>Suggested for co-ops of 3 to 5 members.</span></span></label>
+          </div>
+          <div class="role-row" id="role-other-row">
+            <label for="role-other-title" class="role-row__fn">Title of the other board seats</label>
+            <div class="role-row__fields"><input type="text" id="role-other-title" class="form-input input" placeholder="Director" aria-label="Title of the other board seats"></div>
+          </div>
           <p class="role-rules text-sm" id="gov-roles-rules" hidden></p>
         </div>
         <div id="gov-power-preview" class="coherence-box mt-3">
@@ -434,6 +441,7 @@
           <label class="check-row"><input type="checkbox" id="gov-proxy"> <span><strong>Proxy voting</strong><br><span class="text-sm text-muted-foreground">A member who cannot attend may give a written proxy to another member. Each person holds at most one proxy.</span><br><span class="text-sm text-muted-foreground" id="gov-proxy-law" hidden></span></span></label>
           <label class="check-row"><input type="checkbox" id="gov-discipline-full" checked> <span><strong>Discipline with appeal to a panel</strong><br><span class="text-sm text-muted-foreground">A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.</span></span></label>
           <label class="check-row"><input type="checkbox" id="gov-dormancy" checked> <span><strong>Dormancy plan</strong><br><span class="text-sm text-muted-foreground">After 24 months without activity, the remaining assets go to a sister co-operative.</span></span></label>
+          <label class="check-row"><input type="checkbox" id="gov-general-manager"> <span><strong>General manager (outside the board)</strong><br><span class="text-sm text-muted-foreground">Appointed by the board, with no vote on it.</span></span></label>
         </div>
         <input type="checkbox" id="gov-dissolution-assets" checked hidden>
         <input type="checkbox" id="gov-founder-plan" hidden>

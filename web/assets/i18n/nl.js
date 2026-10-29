@@ -275,6 +275,12 @@
     "Discipline with appeal to a panel": "Tucht met beroep bij een commissie",
     "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "Een lid kan tegen een sanctie in beroep gaan bij 3 leden die niet in het bestuur zitten. Anders gaat het beroep naar de vergadering.",
     "Dormancy plan": "Slaapplan",
-    "After 24 months without activity, the remaining assets go to a sister co-operative.": "Na 24 maanden zonder activiteit gaan de resterende bezittingen naar een zustercoöperatie."
+    "After 24 months without activity, the remaining assets go to a sister co-operative.": "Na 24 maanden zonder activiteit gaan de resterende bezittingen naar een zustercoöperatie.",
+    "Combine Secretary and Treasurer (Secretary-treasurer)": "Secretaris en penningmeester samenvoegen (secretaris-penningmeester)",
+    "Suggested for co-ops of 3 to 5 members.": "Aanbevolen voor coöperaties met 3 tot 5 leden.",
+    "Title of the other board seats": "Titel van de overige bestuurszetels",
+    "Director": "Bestuurslid",
+    "General manager (outside the board)": "Algemeen directeur (buiten het bestuur)",
+    "Appointed by the board, with no vote on it.": "Benoemd door het bestuur, zonder stem in het bestuur."
   });
 })();

@@ -143,6 +143,10 @@
       ],
       roles: roleSel.list,
       roleTitles: roleSel.titles,
+      roleTitleSrc: roleSel.src,
+      incompatibleRoleIds: roleSel.incompatibleIds,
+      otherSeatsTitle: ((document.getElementById('role-other-title') || {}).value || '').trim(),
+      generalManager: (document.getElementById('gov-general-manager') || {}).checked ? { appointedBy: 'board', boardMember: false, votesOnBoard: false } : null,
       incompatibleRoles: roleSel.incompatible,
       boardRolesLaw: { confirmed: rolesLaw.confirmed, source: rolesLaw.source || null },
       powers: [
@@ -316,8 +320,8 @@
 
   var ROLE_IDS = ['chair', 'vice_chair', 'secretary', 'treasurer'];
   // Titres proposés : formes épicènes en français, termes usuels ailleurs (traduits par le dictionnaire des documents).
-  var TITLE_FR = { chair: 'Présidence', vice_chair: 'Vice-présidence', secretary: 'Secrétariat', treasurer: 'Trésorerie', coordination: 'Coordination', spokesperson: 'Porte-parole' };
-  var TITLE_EN = { chair: 'Chair', vice_chair: 'Vice-chair', secretary: 'Secretary', treasurer: 'Treasurer', coordination: 'Coordinator', spokesperson: 'Spokesperson' };
+  var TITLE_FR = { chair: 'Présidence', vice_chair: 'Vice-présidence', secretary: 'Secrétariat', treasurer: 'Trésorerie', coordination: 'Coordination', spokesperson: 'Porte-parole', secretary_treasurer: 'Secrétariat-trésorerie' };
+  var TITLE_EN = { chair: 'Chair', vice_chair: 'Vice-chair', secretary: 'Secretary', treasurer: 'Treasurer', coordination: 'Coordinator', spokesperson: 'Spokesperson', secretary_treasurer: 'Secretary-treasurer' };
   function roleTitle(lang, key) {
     return L(lang, TITLE_FR[key] || key, TITLE_EN[key] || key);
   }
@@ -351,6 +355,21 @@
         }
       }
     });
+    var comb = document.getElementById('role-combine-st');
+    var combRow = document.getElementById('role-combine-row');
+    if (comb && combRow) {
+      var allowed = combineAllowed(law);
+      combRow.hidden = !allowed;
+      if (!allowed) comb.checked = false;
+      var LG2 = global.MutuaLegal;
+      var nf = LG2 && LG2.parseFounders ? LG2.parseFounders((document.getElementById('fondateurs') || {}).value || '').length : 0;
+      var hint = document.getElementById('role-combine-hint');
+      if (hint) hint.hidden = !(nf >= 3 && nf <= 5);
+      ['secretary', 'treasurer'].forEach(function (r) {
+        var row = document.querySelector('.role-row[data-role="' + r + '"]');
+        if (row) row.classList.toggle('is-combined', allowed && comb.checked);
+      });
+    }
     var rules = document.getElementById('gov-roles-rules');
     if (rules) {
       var pairs = (law.incompatible || []);
@@ -378,6 +397,10 @@
     }
     return law;
   }
+  /** Le cumul Secrétariat-trésorerie n'est proposé que si la loi (ou le défaut prudent) ne l'interdit pas. */
+  function combineAllowed(law) {
+    return !(law.incompatible || []).some(function (p) { return p.indexOf('secretary') >= 0 && p.indexOf('treasurer') >= 0; });
+  }
   function currentTitle(r) {
     var sel = document.getElementById('role-title-' + r);
     if (!sel) return TITLE_EN[r] || r;
@@ -392,7 +415,7 @@
   function collectRoles(lang, law) {
     var req = {};
     (law.required || []).forEach(function (r) { req[r.role] = r.ref || ''; });
-    var out = { list: [], titles: {}, byRole: {}, vocabulary: [], incompatible: [] };
+    var out = { list: [], titles: {}, src: {}, byRole: {}, vocabulary: [], incompatible: [], incompatibleIds: [] };
     ROLE_IDS.forEach(function (r) {
       var on = document.getElementById('role-on-' + r);
       var required = Object.prototype.hasOwnProperty.call(req, r);
@@ -410,12 +433,29 @@
       var legal = roleTitle(lang, r);
       var cid = 'board.' + r;
       out.titles[cid] = title;
+      out.src[cid] = key === 'custom' && title !== roleTitle(lang, r) ? { key: r, custom: title } : { key: key === 'custom' ? r : key };
       out.byRole[r] = { title: title, required: required };
       out.list.push({ id: r, canonical_id: cid, legal_label: legal, organization_label: title, bodyId: 'board', requiredByLaw: required, lawRef: required ? (req[r] || null) : null });
       if (title !== legal) out.vocabulary.push({ canonical_id: cid, legal_label: legal, organization_label: title, usedInOfficialFilings: false });
     });
+    var comb = document.getElementById('role-combine-st');
+    if (comb && comb.checked && combineAllowed(law)) {
+      var parts = out.list.filter(function (x) { return x.id === 'secretary' || x.id === 'treasurer'; });
+      if (parts.length) {
+        var at = out.list.indexOf(parts[0]);
+        out.list = out.list.filter(function (x) { return parts.indexOf(x) < 0; });
+        var refs = parts.map(function (x) { return x.lawRef; }).filter(Boolean);
+        var st = roleTitle(lang, 'secretary_treasurer');
+        var req2 = parts.some(function (x) { return x.requiredByLaw; });
+        out.list.splice(at, 0, { id: 'secretary_treasurer', canonical_id: 'board.secretary_treasurer', legal_label: st, organization_label: st, bodyId: 'board', requiredByLaw: req2, lawRef: refs.length ? refs.join(', ') : null });
+        out.titles['board.secretary_treasurer'] = out.titles['board.secretary'] = out.titles['board.treasurer'] = st;
+        out.src['board.secretary_treasurer'] = out.src['board.secretary'] = out.src['board.treasurer'] = { key: 'secretary_treasurer' };
+        out.byRole.secretary = out.byRole.treasurer = { title: st, required: req2 };
+        out.vocabulary = out.vocabulary.filter(function (v) { return v.canonical_id !== 'board.secretary' && v.canonical_id !== 'board.treasurer'; });
+      }
+    }
     (law.incompatible || []).forEach(function (p) {
-      if (out.byRole[p[0]] && out.byRole[p[1]]) out.incompatible.push([out.titles['board.' + p[0]], out.titles['board.' + p[1]]]);
+      if (out.byRole[p[0]] && out.byRole[p[1]]) { out.incompatible.push([out.titles['board.' + p[0]], out.titles['board.' + p[1]]]); out.incompatibleIds.push(['board.' + p[0], 'board.' + p[1]]); }
     });
     return out;
   }
@@ -432,6 +472,8 @@
         sync();
       }
     });
+    var combBox = document.getElementById('role-combine-st');
+    if (combBox) combBox.addEventListener('change', function () { applyRoleLaw(); });
     var disc = document.getElementById('gov-discipline-full');
     if (disc) disc.addEventListener('change', function () { disc.dataset.touched = '1'; });
     function sizeDefault() {
@@ -444,7 +486,7 @@
     }
     ['fondateurs', 'taille-prevue'].forEach(function (id) {
       var e = document.getElementById(id);
-      if (e) { e.addEventListener('input', sizeDefault); e.addEventListener('change', sizeDefault); }
+      if (e) { e.addEventListener('input', sizeDefault); e.addEventListener('change', sizeDefault); e.addEventListener('input', function () { applyRoleLaw(); }); }
     });
     sizeDefault();
     applyRoleLaw();

@@ -198,6 +198,12 @@
     "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "Un membru poate contesta o sancțiune în fața a 3 membri care nu fac parte din consiliu. Altfel, apelul merge la adunare.",
     "Dormancy plan": "Plan de inactivitate",
     "After 24 months without activity, the remaining assets go to a sister co-operative.": "După 24 de luni fără activitate, bunurile rămase trec la o cooperativă soră.",
-    "Who decides what": "Cine ce decide"
+    "Who decides what": "Cine ce decide",
+    "Combine Secretary and Treasurer (Secretary-treasurer)": "Unește secretariatul și trezoreria (secretariat-trezorerie)",
+    "Suggested for co-ops of 3 to 5 members.": "Sugerat pentru cooperative cu 3–5 membri.",
+    "Title of the other board seats": "Denumirea celorlalte locuri din consiliu",
+    "Director": "Membru al consiliului",
+    "General manager (outside the board)": "Director general (din afara consiliului)",
+    "Appointed by the board, with no vote on it.": "Numit de consiliu, fără drept de vot în acesta."
   });
 })();

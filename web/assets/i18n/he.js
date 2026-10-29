@@ -272,6 +272,12 @@
     "Discipline with appeal to a panel": "משמעת עם ערעור לוועדה",
     "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "חבר יכול לערער על סנקציה בפני 3 חברים שאינם בהנהלה. אחרת, הערעור עובר לאסיפה.",
     "Dormancy plan": "תוכנית רדומה",
-    "After 24 months without activity, the remaining assets go to a sister co-operative.": "אחרי 24 חודשים ללא פעילות, הנכסים הנותרים עוברים לקואופרטיב אחות."
+    "After 24 months without activity, the remaining assets go to a sister co-operative.": "אחרי 24 חודשים ללא פעילות, הנכסים הנותרים עוברים לקואופרטיב אחות.",
+    "Combine Secretary and Treasurer (Secretary-treasurer)": "איחוד מזכירות וגזברות",
+    "Suggested for co-ops of 3 to 5 members.": "מומלץ לקואופרטיבים של 3 עד 5 חברים.",
+    "Title of the other board seats": "שם המושבים האחרים בהנהלה",
+    "Director": "חבר/ת הנהלה",
+    "General manager (outside the board)": "מנהל/ת כללי/ת (מחוץ להנהלה)",
+    "Appointed by the board, with no vote on it.": "ממונה על ידי ההנהלה, ללא זכות הצבעה בה."
   });
 })();

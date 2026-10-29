@@ -198,6 +198,12 @@
     "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "Ένα μέλος μπορεί να προσφύγει κατά κύρωσης σε 3 μέλη εκτός συμβουλίου. Διαφορετικά, η προσφυγή πηγαίνει στη συνέλευση.",
     "Dormancy plan": "Σχέδιο αδράνειας",
     "After 24 months without activity, the remaining assets go to a sister co-operative.": "Μετά από 24 μήνες χωρίς δραστηριότητα, η υπόλοιπη περιουσία περνά σε αδελφό συνεταιρισμό.",
-    "Who decides what": "Ποιος αποφασίζει τι"
+    "Who decides what": "Ποιος αποφασίζει τι",
+    "Combine Secretary and Treasurer (Secretary-treasurer)": "Ένωση Γραμματείας και Ταμείου (Γραμματεία-ταμείο)",
+    "Suggested for co-ops of 3 to 5 members.": "Προτείνεται για συνεταιρισμούς 3 έως 5 μελών.",
+    "Title of the other board seats": "Τίτλος των υπόλοιπων θέσεων του συμβουλίου",
+    "Director": "Μέλος του συμβουλίου",
+    "General manager (outside the board)": "Γενική διεύθυνση (εκτός συμβουλίου)",
+    "Appointed by the board, with no vote on it.": "Διορίζεται από το συμβούλιο, χωρίς ψήφο σε αυτό."
   });
 })();

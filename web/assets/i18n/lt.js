@@ -198,6 +198,12 @@
     "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "Narys gali apskųsti nuobaudą 3 nariams, kurie nėra valdyboje. Kitu atveju skundas teikiamas susirinkimui.",
     "Dormancy plan": "Neveiklumo planas",
     "After 24 months without activity, the remaining assets go to a sister co-operative.": "Po 24 mėnesių be veiklos likęs turtas atitenka giminingam kooperatyvui.",
-    "Who decides what": "Kas ką sprendžia"
+    "Who decides what": "Kas ką sprendžia",
+    "Combine Secretary and Treasurer (Secretary-treasurer)": "Sujungti sekretorių ir iždininką (sekretorius-iždininkas)",
+    "Suggested for co-ops of 3 to 5 members.": "Siūloma 3–5 narių kooperatyvams.",
+    "Title of the other board seats": "Kitų valdybos vietų pavadinimas",
+    "Director": "Valdybos narys",
+    "General manager (outside the board)": "Generalinis direktorius (ne valdybos narys)",
+    "Appointed by the board, with no vote on it.": "Skiria valdyba, be balso teisės joje."
   });
 })();
