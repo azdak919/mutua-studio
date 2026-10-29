@@ -1819,6 +1819,26 @@
     });
   }
 
+  /**
+   * Cartes radio ↔ liste cachée de la fiche : seules les valeurs permises par la fiche restent
+   * proposées, et la carte cochée suit la valeur retenue (sinon le document prendrait une autre
+   * valeur que celle affichée, ex. 5 sièges cochés mais 3 dans les statuts, ou 9 hors liste).
+   */
+  function syncChoiceCards(selectId, radioName) {
+    const sel = document.getElementById(selectId);
+    if (!sel) return;
+    const allowed = Array.from(sel.options).map(function (o) { return o.value; });
+    const radios = Array.from(document.querySelectorAll('input[name="' + radioName + '"]'));
+    radios.forEach(function (r) {
+      const card = r.closest('.choice-card') || r.closest('label');
+      const ok = allowed.indexOf(r.value) >= 0;
+      if (card) card.hidden = !ok;
+      r.disabled = !ok;
+    });
+    const cur = radios.find(function (r) { return r.value === sel.value; });
+    if (cur && !cur.checked) cur.click();
+  }
+
   function fillSelectFromValues(id, values, selected, keepPlaceholder) {
     const sel = document.getElementById(id);
     if (!sel || !Array.isArray(values) || !values.length) return;
@@ -1873,6 +1893,8 @@
     fillSelectFromValues('mandat-annees', options.term_length_suggestions, term);
     const termRadio = document.getElementById('mandat-' + term);
     if (termRadio) termRadio.click();
+    syncChoiceCards('nb-admin', 'nb-admin-choice');
+    syncChoiceCards('mandat-annees', 'mandat-choice');
     fillSelectFromValues('exercice-fin', options.fiscal_year_end_suggestions, defaults.fiscal_year_end);
     const share = document.getElementById('valeur-part');
     if (share && defaults.share_value != null) share.value = String(defaults.share_value);

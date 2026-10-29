@@ -100,8 +100,7 @@ async function checkOne(browser, j) {
           const o = orient;
           if (o.questions < 6 || o.questions > 10) fail('orientation', `${o.questions} questions`);
           if (!o.allowed.includes(o.recommended)) fail('orientation', `type recommandé non permis : ${o.recommended}`);
-          // Profil travail (première option partout, dont « entreprise existante : oui ») : coopérative de travail,
-          // ou de travailleurs actionnaire là où la loi la prévoit (CA/QC).
+          // Profil travail : coop de travail, ou de travailleurs actionnaire quand la feuille le prévoit (QC, entreprise existante).
           if (!['worker', 'worker_shareholder'].includes(o.irOf[o.recommended]) && o.allowed.some(t => o.irOf[t] === 'worker')) fail('orientation', `profil travail → ${o.recommended}`);
           if (!o.alternative || o.alternative === o.recommended) fail('orientation', 'pas d’autre possibilité');
           if (o.value !== o.recommended) fail('orientation', `coop-type non pré-rempli (${o.value})`);
