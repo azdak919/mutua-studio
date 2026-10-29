@@ -159,6 +159,8 @@ async function checkOne(browser, j) {
     if (!res) { fail('export', 'document non généré'); return { id: j.id, fails, errors }; }
     const text = textOf(res.html);
     const fr = res.lang === 'fr';
+    for (const name of ['Anna Puig', 'Jordi Vila', 'Marta Soler']) if (!text.includes(name)) fail('fondateurs', `signature absente : ${name}`);
+    if (/Design draft|Brouillon de conception|0\.1\.0-draft|subject to legal classes| → /.test(text)) fail('jargon', `jargon : ${(text.match(/.{0,40}(Design draft|Brouillon de conception|0\.1\.0-draft|subject to legal classes| → ).{0,40}/) || [''])[0]}`);
 
     // 1. Bonne loi
     if (!text.includes(j.law_name)) fail('loi', `nom de la loi absent (${j.law_name})`);
