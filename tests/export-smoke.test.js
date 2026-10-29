@@ -112,7 +112,8 @@ test('dossier: summary, single legal notice on page 2, anti-capture, no in-body 
   }
   const foot = doc.blocks[doc.blocks.length - 1];
   assert.strictEqual(foot.type, 'docFooter', 'footer last');
-  assert.deepStrictEqual(foot.lines, ['© 2026 Charles Tison · charles@tison.pro'], 'footer is the credit line only');
+  assert.deepStrictEqual(foot.lines, ['Mutua'], 'footer is « Mutua » only');
+  assert.ok(!/Charles Tison|tison\.pro/.test(html), 'no personal name or email in the document');
   for (const jargon of [/Mutua safeguard/i, /Local law prevails/i, /Data fingerprint/i, /Open questions/i, /Coherence review/i, /Annex — Document hierarchy/i]) {
     assert.ok(!jargon.test(html), 'no internal wording: ' + jargon);
   }
