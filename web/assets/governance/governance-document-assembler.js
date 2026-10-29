@@ -964,7 +964,7 @@
       if (!(val > 0)) return null;
       var cnt = Math.max(1, Math.floor(Number(sh.count) || 1));
       function money(x, cur) {
-        try { return cur ? new Intl.NumberFormat(lang, { style: 'currency', currency: cur, maximumFractionDigits: x % 1 ? 2 : 0 }).format(x) : String(x); }
+        try { return cur ? new Intl.NumberFormat(lang, { style: 'currency', currency: cur, currencyDisplay: 'narrowSymbol', maximumFractionDigits: x % 1 ? 2 : 0 }).format(x) : String(x); }
         catch (e) { return String(x) + (cur ? ' ' + cur : ''); }
       }
       var cur = sh.currency || '';
