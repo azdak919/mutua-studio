@@ -240,6 +240,10 @@ test('survival defaults: asset lock cites the local law where it sets the rule',
   assert.strictEqual(SV.LAW.pl.pct, 5);
   assert.strictEqual(SV.LAW.sk.pct, 10);
   assert.strictEqual(SV.LAW.si.pct, 5);
+  assert.match(SV.assetLockSentence(SV.resolve('no'), false), /135\(4\)/);
+  assert.match(SV.assetLockSentence(SV.resolve('is'), false), /5, point 12/);
+  assert.strictEqual(SV.LAW.is.pct, 10);
+  assert.ok(SV.LAW.is.capByLaw);
 });
 
 test('survival defaults: reserve minimums for HR and CY', () => {
