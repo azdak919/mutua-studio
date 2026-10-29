@@ -163,6 +163,11 @@
       err.hidden = !missing;
       if (missing) return;
       var ranked = score(opts.jur, answers);
+      // Profil travail : une coop de producteurs n'est pas une alternative pertinente.
+      var WORK = { worker: 1, worker_shareholder: 1 };
+      if (ranked[0] && WORK[ranked[0].ir]) {
+        ranked = [ranked[0]].concat(ranked.slice(1).filter(function (r) { return r.ir !== 'producer'; }));
+      }
       out.innerHTML = '';
       out.appendChild(card('main', ranked[0], true));
       if (ranked[1]) out.appendChild(card('alt', ranked[1], false));
