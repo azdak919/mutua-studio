@@ -1,0 +1,367 @@
+{
+  "schemaVersion": 1,
+  "leafId": "ca-ns",
+  "leafVersion": "1.0.0",
+  "packVersion": "1.0.0",
+  "specVersion": "1.0.0",
+  "grade": "peer",
+  "sourceCommit": "3804bcb6b7ddd3e8f9e6b63353573c6b3fafcf7d",
+  "generatedAt": "2026-10-29T05:34:54Z",
+  "lastVerified": null,
+  "status": "scaffold",
+  "path": "CA/NS",
+  "id": "CA-NS",
+  "key": "ca-ns",
+  "name": "Nova Scotia",
+  "name_en": "Nova Scotia",
+  "countryName": "Canada",
+  "countryName_en": "Canada",
+  "law": {
+    "name": "Co-operative Associations Act",
+    "source_url": "https://nslegislature.ca/sites/default/files/legc/statutes/co-operative%20associations.pdf",
+    "registry": "Registry of Joint Stock Companies; Inspector of Co-operatives"
+  },
+  "legalSources": [
+    {
+      "name": "Co-operative Associations Act",
+      "url": "https://nslegislature.ca/sites/default/files/legc/statutes/co-operative%20associations.pdf"
+    }
+  ],
+  "lexicon": {
+    "mission": "mission",
+    "missionLegal": "objects",
+    "articles": "articles / constitution",
+    "bylaws": "bylaws / internal rules",
+    "board": "board / directors",
+    "shares": "shares / capital",
+    "patronage": "patronage / surplus allocation",
+    "reserve": "reserve",
+    "office": "registered office",
+    "meeting": "general meeting"
+  },
+  "constraints": {
+    "solidarityMinClasses": 0,
+    "supportBoardMaxThird": false,
+    "reserveMinPercent": null,
+    "languageCharter": false
+  },
+  "formOptions": {
+    "_comment": "Generator options: plain language, SCIAN-aligned sectors for StatCan-comparable insight. Local analytics only (no PII).",
+    "jurisdiction": "CA/NS",
+    "inherits": "../TEMPLATE/form_options.json",
+    "member_categories": {
+      "options": [
+        {
+          "id": "user",
+          "label": "User members (persons or corporations that use the services)",
+          "description": "Primary beneficiaries."
+        },
+        {
+          "id": "worker",
+          "label": "Worker members (natural persons working in the co-operative)",
+          "description": "People who work in the co-op."
+        },
+        {
+          "id": "supporting",
+          "label": "Supporting members (persons or corporations with an interest in the object)",
+          "description": "Supporters or investors."
+        }
+      ],
+      "minimum_required": 0,
+      "note": "Categories according to the type of co-operative."
+    },
+    "object_templates": [
+      {
+        "id": "standard_coop_ns",
+        "label": "Carry on a co-operative enterprise",
+        "text": "To carry on a co-operative enterprise for the purpose of providing [SERVICES] to its members in the field of [ACTIVITY], in accordance with co-operative principles and the Mutua framework."
+      }
+    ],
+    "common_activities": [
+      "Agriculture and food",
+      "Housing",
+      "Childcare and education",
+      "Renewable energy",
+      "Social services"
+    ],
+    "board_size_suggestions": [
+      3,
+      5,
+      7
+    ],
+    "term_length_suggestions": [
+      1,
+      2,
+      3
+    ],
+    "territory_suggestions": [
+      "Nova Scotia",
+      "Halifax Regional Municipality",
+      "Cape Breton"
+    ],
+    "commitment_suggestions": [
+      "Improve access to services",
+      "Create jobs",
+      "Support local communities"
+    ],
+    "fiscal_year_end_suggestions": [
+      "31 December",
+      "31 March"
+    ],
+    "share_value_suggestions": [
+      10,
+      25,
+      50
+    ],
+    "language_options": [
+      {
+        "value": "english",
+        "label": "English (primary)"
+      },
+      {
+        "value": "bilingual",
+        "label": "Bilingual where required"
+      }
+    ],
+    "analytics": {
+      "storage_key": "mutua-insights-v1",
+      "fields": [
+        "type",
+        "scian",
+        "region",
+        "taille"
+      ]
+    },
+    "schema_version": "1.0",
+    "lexicon": {
+      "mission": "mission",
+      "missionLegal": "objects",
+      "articles": "articles / constitution",
+      "bylaws": "bylaws / internal rules",
+      "board": "board / directors",
+      "shares": "shares / capital",
+      "patronage": "patronage / surplus allocation",
+      "reserve": "reserve",
+      "office": "registered office",
+      "meeting": "general meeting"
+    },
+    "cooperative_types": [
+      {
+        "id": "worker",
+        "label": "Worker co-operative",
+        "label_fr": "Coopérative de travailleurs",
+        "ir": "worker",
+        "hint": "Members work in the co-operative.",
+        "defaultMembers": {
+          "user": false,
+          "worker": true,
+          "support": false
+        },
+        "memberMode": "worker_only"
+      },
+      {
+        "id": "consumer",
+        "label": "Consumer / user co-operative",
+        "label_fr": "Coopérative de consommateurs",
+        "ir": "consumer",
+        "hint": "Members use the co-operative's goods or services.",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "user_only"
+      },
+      {
+        "id": "multi",
+        "label": "Multi-stakeholder co-operative",
+        "label_fr": "Coopérative multi-parties",
+        "ir": "multi_stakeholder",
+        "hint": "Several member classes share governance.",
+        "defaultMembers": {
+          "user": true,
+          "worker": true,
+          "support": true
+        },
+        "memberMode": "multi"
+      },
+      {
+        "id": "producer",
+        "label": "Producer co-operative",
+        "label_fr": "Coopérative de producteurs",
+        "ir": "producer",
+        "hint": "Members are independent producers using shared services.",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "user_only"
+      },
+      {
+        "id": "other",
+        "label": "Other co-operative form",
+        "label_fr": "Autre forme coopérative",
+        "ir": "other",
+        "hint": "Local statute may define additional forms.",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      }
+    ],
+    "mission_legal_note": "",
+    "journey": {
+      "style": "question_choices",
+      "document_role": "founding_assembly_dossier",
+      "notes": "Types and membership come from cooperative_types; UI is single-choice questions with explanations."
+    },
+    "ui": {
+      "language": "en"
+    },
+    "registry_label": "Registry of Joint Stock Companies; Inspector of Co-operatives"
+  },
+  "types": [
+    {
+      "id": "worker",
+      "label": "Worker co-operative",
+      "label_fr": "Coopérative de travailleurs",
+      "ir": "worker",
+      "hint": "Members work in the co-operative.",
+      "defaultMembers": {
+        "user": false,
+        "worker": true,
+        "support": false
+      },
+      "memberMode": "worker_only"
+    },
+    {
+      "id": "consumer",
+      "label": "Consumer / user co-operative",
+      "label_fr": "Coopérative de consommateurs",
+      "ir": "consumer",
+      "hint": "Members use the co-operative's goods or services.",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "user_only"
+    },
+    {
+      "id": "multi",
+      "label": "Multi-stakeholder co-operative",
+      "label_fr": "Coopérative multi-parties",
+      "ir": "multi_stakeholder",
+      "hint": "Several member classes share governance.",
+      "defaultMembers": {
+        "user": true,
+        "worker": true,
+        "support": true
+      },
+      "memberMode": "multi"
+    },
+    {
+      "id": "producer",
+      "label": "Producer co-operative",
+      "label_fr": "Coopérative de producteurs",
+      "ir": "producer",
+      "hint": "Members are independent producers using shared services.",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "user_only"
+    },
+    {
+      "id": "other",
+      "label": "Other co-operative form",
+      "label_fr": "Autre forme coopérative",
+      "ir": "other",
+      "hint": "Local statute may define additional forms.",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    }
+  ],
+  "typeLabels": {
+    "worker": "Worker",
+    "consumer": "Consumer",
+    "multi_stakeholder": "Multi-stakeholder",
+    "producer": "Producer",
+    "housing": "Housing",
+    "agricultural": "Agricultural",
+    "purchasing": "Purchasing",
+    "general": "Co-operative",
+    "other": "Other co-operative form"
+  },
+  "missionLegalNote": "",
+  "examples": {
+    "cities": "Halifax, Sydney, Truro…",
+    "regions": [
+      "Halifax Regional Municipality",
+      "Cape Breton",
+      "Annapolis Valley"
+    ],
+    "name": "Halifax Workers Co-op",
+    "activity": "local services"
+  },
+  "coverage": {
+    "has_concordance": true,
+    "has_statuts": true,
+    "has_intent_map": true,
+    "has_form_options": true
+  },
+  "templates": {},
+  "lang": "en",
+  "langDefault": "en",
+  "uiLang": "en",
+  "province": "Nova Scotia",
+  "countryCodes": "ca",
+  "stateNames": [
+    "nova scotia"
+  ],
+  "regionMode": "text",
+  "regionLabelFr": "Région",
+  "regionLabelEn": "Region",
+  "fieldReady": true,
+  "disclaimerLevel": "standard",
+  "hierarchy": "local_law_first_then_core",
+  "licenses": {
+    "jurisdictionKnowledge": "CC-BY-SA-4.0",
+    "templates": "CC-BY-4.0",
+    "schemas": "Apache-2.0",
+    "software": "MPL-2.0",
+    "thirdPartyMaterials": "SEE-THIRD-PARTY-NOTICES"
+  },
+  "attribution": "Based on Mutua — see https://github.com/azdak919/mutua/blob/main/LICENSING.md",
+  "matrix_url": "https://github.com/azdak919/mutua/blob/main/LICENSING.md",
+  "publication": {
+    "visible_in_atlas": true,
+    "visible_in_studio": true
+  },
+  "generatorUrl": "web/generate.html?jur=ca-ns",
+  "usableInStudio": true,
+  "runtimeReadiness": {
+    "status": "ready",
+    "missing": []
+  },
+  "depthSignal": {
+    "label": "enriched",
+    "label_fr": "données locales enrichies",
+    "label_en": "locally enriched data",
+    "signals": {
+      "concordance": true,
+      "statuts": true,
+      "intent_map": true,
+      "form_options": true
+    }
+  },
+  "contentHash": "sha256:7d62022d070ba7190ad1bb661bf73ef3f150739de3482cd09e1cd56db75d48eb"
+}
