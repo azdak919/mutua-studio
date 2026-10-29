@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
-  "generated_at": "2026-10-29T16:17:52Z",
-  "source_commit": "b8e4c8134ea04eb3dfac8acf629d105e42fde3ad",
+  "generated_at": "2026-10-29T16:32:36Z",
+  "source_commit": "884d9d9d82a81d3a9291d2bf1026bb3a1cdb6491",
   "packs": {
     "ar": {
       "grade": "peer",
@@ -189,6 +189,12 @@
       "path": "packs/cn/cn@1.0.0.json",
       "content_hash": "sha256:90d71589091d9df00844722dc3119e5fbcfee388c742ee8eb14c40f6d143b6dc"
     },
+    "cn-hk": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/cn-hk/cn-hk@1.0.0.json",
+      "content_hash": "sha256:3a6924ad0ee048bfad45ae3a7e26124077a4f3194f7ef30b7960a91160f4cf2b"
+    },
     "co": {
       "grade": "peer",
       "version": "1.0.0",
@@ -362,6 +368,12 @@
       "version": "1.0.0",
       "path": "packs/gb-ews/gb-ews@1.0.0.json",
       "content_hash": "sha256:5ecef6fbe17b4f787231422ebbdbd1094692c6870a8c51df6babd7b48e0de48e"
+    },
+    "gb-nir": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/gb-nir/gb-nir@1.0.0.json",
+      "content_hash": "sha256:79b41d4d40c8562ba4c5d46944872673968912ee6a11c02d17a55992b539a3e3"
     },
     "gb-sct": {
       "grade": "peer",
@@ -842,6 +854,12 @@
       "version": "1.0.0",
       "path": "packs/us-pa/us-pa@1.0.0.json",
       "content_hash": "sha256:ad817b3c83a0ba4382af15c30ae7d2e46659e715b9de145c015a0aecb77e4876"
+    },
+    "us-pr": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/us-pr/us-pr@1.0.0.json",
+      "content_hash": "sha256:501286e291ab451832b43e21550ccc0de6ec9405693d26e5debca21f2cc06f34"
     },
     "us-ri": {
       "grade": "peer",
