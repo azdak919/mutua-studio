@@ -1920,7 +1920,8 @@
     }
     function split(t, maxW) {
       var lines = [];
-      var TOK = new RegExp('\\s+|' + CJK_RE.source + '|[^\\s\\u2E80-\\u2FDF\\u3000-\\u30FF\\u3100-\\u31FF\\u3400-\\u4DBF\\u4E00-\\u9FFF\\uAC00-\\uD7AF\\uF900-\\uFAFF\\uFF00-\\uFFEF]+', 'g');
+      // Chinois et japonais : coupure possible entre chaque caractère ; coréen : coupure aux espaces (mots).
+      var TOK = new RegExp('\\s+|[\\u2E80-\\u2FDF\\u3000-\\u30FF\\u3100-\\u31FF\\u3400-\\u4DBF\\u4E00-\\u9FFF\\uF900-\\uFAFF\\uFF00-\\uFFEF]|[^\\s\\u2E80-\\u2FDF\\u3000-\\u30FF\\u3100-\\u31FF\\u3400-\\u4DBF\\u4E00-\\u9FFF\\uF900-\\uFAFF\\uFF00-\\uFFEF]+', 'g');
       String(t).split('\n').forEach(function (para) {
         var toks = para.match(TOK) || [];
         var line = '';
