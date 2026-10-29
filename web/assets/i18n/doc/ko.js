@@ -409,7 +409,7 @@
     "Archived version": "보관된 버전",
     "Revised version": "수정된 버전",
     "Superseded version": "대체된 버전",
-    "Validation draft": "확인용 초안",
+    "To be validated": "확인 대기",
     "Proposed to the assembly": "총회에 제안됨",
     "Amend the charter": "정관 개정",
     "Amend the constitution / charter": "정관/규약 개정",

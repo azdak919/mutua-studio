@@ -1138,7 +1138,7 @@
       status === 'live'
         ? (lang === 'fr' ? 'Prêt' : lang === 'es' ? 'Listo' : 'Live')
         : status === 'scaffold'
-          ? (lang === 'fr' ? 'Brouillon' : lang === 'es' ? 'Borrador' : 'Draft')
+          ? (lang === 'fr' ? 'En préparation' : lang === 'es' ? 'En preparación' : lang === 'ca' ? 'En preparació' : 'In preparation')
           : '';
 
     const host = ensureJurIdentityHost();

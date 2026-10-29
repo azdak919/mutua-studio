@@ -32,7 +32,7 @@
   var READY_UI = ['fr', 'en', 'es', 'ca', 'de', 'it', 'nl', 'pt'].concat(['ar',  'bg',  'cs',  'da',  'el',  'et',  'fi',  'ga',  'he',  'hi',  'hr',  'hu',  'id',  'is',  'ja',  'ko',  'lt',  'lv',  'mt',  'nb',  'nn',  'pl',  'ro',  'ru',  'sk',  'sl',  'sv',  'th',  'tr',  'vi',  'zh']);
   var RTL = ['ar', 'he', 'fa', 'ur'];
   /** Langues des documents : gabarits natifs fr/en, tables assets/i18n/doc/<l>.js pour les autres. */
-  var READY_DOC = ['fr', 'en', 'es', 'de', 'it', 'nl', 'pt', 'ca', 'ar', 'ja', 'zh', 'ko', 'ru', 'he'];
+  var READY_DOC = ['fr', 'en', 'es', 'de', 'it', 'nl', 'pt', 'ca', 'ar', 'ja', 'zh', 'ko', 'ru', 'pl', 'he'];
   var NAMES = { fr: 'Français', en: 'English', es: 'Español', de: 'Deutsch', it: 'Italiano', nl: 'Nederlands', pt: 'Português', ca: 'Català',
     ga: 'Gaeilge', mt: 'Malti', lb: 'Lëtzebuergesch', sv: 'Svenska', fi: 'Suomi', nb: 'Norsk bokmål', nn: 'Norsk nynorsk',
     el: 'Ελληνικά', tr: 'Türkçe', ar: 'العربية', zgh: 'ⵜⴰⵎⴰⵣⵉⵖⵜ', hi: 'हिन्दी', mr: 'मराठी', fil: 'Filipino', tl: 'Filipino',
@@ -182,19 +182,7 @@
     if (!host) return;
     host.innerHTML = '';
     var opts = options();
-    if (opts.length === 2) {
-      var other = opts[0] === wanted ? opts[1] : opts[0];
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'translate-toggle';
-      b.id = 'translate-toggle';
-      b.setAttribute('lang', other);
-      b.setAttribute('data-no-i18n', '');
-      b.textContent = NAMES[other] || other;
-      b.addEventListener('click', function () { setLang(other); });
-      host.appendChild(b);
-      return;
-    }
+    // Toujours un sélecteur : il affiche la langue active (pas la langue « d'en face »).
     var sel = document.createElement('select');
     sel.id = 'translate-select';
     sel.className = 'translate-select';
@@ -203,7 +191,7 @@
     opts.forEach(function (l) {
       var o = document.createElement('option');
       o.value = l; o.textContent = NAMES[l] || l; o.setAttribute('lang', l);
-      if (l === wanted) o.selected = true;
+      if (l === lang) o.selected = true;
       sel.appendChild(o);
     });
     sel.addEventListener('change', function () { setLang(sel.value); });
