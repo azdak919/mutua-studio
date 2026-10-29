@@ -45,7 +45,6 @@ Le shell UI reste `assets/mutua-generator.js` (collecte + géo + wizard).
 | `assets/styles/*.css` → `assets/studio.css` | Interface (Basecoat + Tailwind, compilé) |
 | `assets/mutua-ui.js` | Thème + assistant d’étapes |
 | `assets/i18n-fr.js`, `assets/translate.js` | Langue d’interface intégrée (français par défaut) |
-| `mutua-viewer.html` | Lecture des textes du cadre |
 
 ## Document produit
 
