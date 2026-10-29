@@ -162,7 +162,7 @@
           '<span class="choice-card__label"></span><p class="choice-card__desc"></p>';
         body.querySelector('.choice-card__label').textContent = t.label;
         body.querySelector('.choice-card__desc').textContent =
-          t.hint || (fr ? 'Forme prévue par la loi locale.' : 'Form under local law.');
+          t.hint || '';
         lab.appendChild(radio);
         lab.appendChild(body);
         host.appendChild(lab);
@@ -180,9 +180,9 @@
     if (hintEl) {
       const lawBit = meta.law ? String(meta.law).split('(')[0].trim() : '';
       const place = meta.name || jurKey;
-      hintEl.textContent = fr
-        ? ('Formes prévues pour ' + place + (lawBit ? ' — ' + lawBit : '') + '.')
-        : ('Forms for ' + place + (lawBit ? ' — ' + lawBit : '') + '.');
+      void lawBit; void place;
+      hintEl.textContent = '';
+      hintEl.hidden = true;
     }
   }
 
@@ -397,8 +397,8 @@
     }
     const hint = document.getElementById('region-auto-hint');
     if (hint) {
-      hint.hidden = false;
-      hint.textContent = 'Région détectée automatiquement (OpenStreetMap)';
+      hint.hidden = true;
+      hint.textContent = '';
     }
     return true;
   }
@@ -850,7 +850,6 @@
         '6.0  Hiérarchie des règles (top-down)',
       ],
     });
-    B('note', { text: 'Document de travail Mutua — même structure partout; le droit local guide l’expression. Vérification à la charge de l’utilisateur.' });
 
     B('h1', { n: '1.0', title: 'Fiche d’identité' });
     B('kv', { rows: [
@@ -1023,7 +1022,6 @@
       ],
     });
     B('toc', { title: 'Contents', items: ['1.0  Snapshot', '2.0  Purpose (mission)', '3.0  Articles', '4.0  Field manual', '5.0  In short', '6.0  Rule hierarchy (top-down)'] });
-    B('note', { text: 'Mutua working document — same structure everywhere; local law guides expression. Verification is the user’s responsibility.' });
     B('h1', { n: '1.0', title: 'Snapshot' });
     B('kv', { rows: [
       ['Name', nom], ['Type', tLab + ' co-operative'],
@@ -1113,7 +1111,6 @@
       ['4 — Bylaws', 'Operational detail'],
       ['5 — Practice', 'Field manual and day-to-day use'],
     ]});
-    B('p', { text: 'Work done in one jurisdiction (e.g. Québec) reproduces elsewhere by adapting local expression — never by contradicting local law or the shared principles.' });
     B('docFooter', { lines: ['END OF HANDBOOK', 'Mutua — start-up aid'] });
     return { lang: 'en', title: nom, blocks: blocks };
   }
@@ -1624,8 +1621,8 @@
           'users_support',
           fr ? 'Utilisateurs + membres de soutien' : 'Users + supporting members',
           fr
-            ? 'Les membres de soutien appuient le projet, souvent sans ristourne. À confirmer selon le droit local.'
-            : 'Supporting members back the project, often without patronage returns. Confirm under local law.',
+            ? 'Les membres de soutien appuient le projet, souvent sans ristourne.'
+            : 'Supporting members back the project, often without patronage returns.',
           false
         );
         applyMemberChoice('users');
@@ -1677,13 +1674,10 @@
         hint.textContent = fr
           ? 'Ce type de coopérative fixe les membres : travailleurs seulement.'
           : 'This co-op type fixes membership: workers only.';
-      } else if (typeDef && typeDef.hint) {
-        hint.textContent = typeDef.hint;
       } else {
-        hint.textContent = fr
-          ? 'Choisissez la composition des membres adaptée à votre projet et à la loi locale.'
-          : 'Choose the membership composition that fits your project and local law.';
+        hint.textContent = '';
       }
+      hint.hidden = !hint.textContent;
     }
   }
 
@@ -1858,7 +1852,7 @@
     }
 
     // Field hint under city
-    if (!wrap.querySelector('.field-hint')) {
+    if (false) {
       const fh = document.createElement('div');
       fh.className = 'field-hint';
       fh.textContent = getJurMeta(jurKey).langDefault === 'fr'
@@ -1904,8 +1898,8 @@
           if (window.MutuaUI && region) {
             MutuaUI.toast(
               getJurMeta(jurKey).langDefault === 'fr'
-                ? 'Ville et région mises à jour (OpenStreetMap).'
-                : 'City and region updated (OpenStreetMap).',
+                ? 'Ville et région mises à jour.'
+                : 'City and region updated.',
               'success',
               3200
             );
@@ -2112,7 +2106,7 @@
         if (global.MutuaUI) {
           MutuaUI.toast(
             placed.region
-              ? (uiLang === 'fr' ? 'Ville et région mises à jour (OpenStreetMap).' : uiLang === 'es' ? 'Ciudad y región actualizadas.' : 'City and region updated (OpenStreetMap).')
+              ? (uiLang === 'fr' ? 'Ville et région mises à jour.' : uiLang === 'es' ? 'Ciudad y región actualizadas.' : 'City and region updated.')
               : (uiLang === 'fr' ? 'Ville mise à jour.' : 'City updated.'),
             'success',
             3500
