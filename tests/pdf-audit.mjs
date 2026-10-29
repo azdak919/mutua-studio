@@ -300,8 +300,9 @@ async function auditOne(browser, j, typeId = null, answers = null, v = null) {
     if (info.ratification && !/^(ga|general_assembly)$/.test(info.ratification)) W('urgence', `ratification par ${info.ratification}`);
     // 3. Avis juridique : page 2 seulement, et trilingue (locale → fr → en)
     const p2 = pages[1] || '';
-    // Repère : la phrase d'avis anglaise, toujours présente dans l'avis de la page 2.
-    const COPY = /Mutua prepared this document/;
+    // Repère indépendant de la langue : le titre « Legal notice », toujours présent (l'avis finit par l'anglais).
+    // L'ancienne ligne « Charles Tison — Mutua » a été retirée de la page 2 (#162) ; le pied de page reste seul.
+    const COPY = /^\s*Legal notice\s*$/m;
     if (!COPY.test(p2)) E('avis', 'avis absent de la page 2');
     const pAvis = pages.map((p, i) => COPY.test(p) ? i + 1 : 0).filter(Boolean);
     if (pAvis.some(n => n !== 2)) E('avis', `avis aussi en page ${pAvis.filter(n => n !== 2).join(', ')}`);
@@ -310,8 +311,8 @@ async function auditOne(browser, j, typeId = null, answers = null, v = null) {
     const tri = iFr >= 0 && iEn >= 0 && iFr < iEn && (['fr', 'en'].includes(loc) || p2.slice(0, Math.min(iFr, iEn)).replace(/\s+/g, ' ').length > 120);
     if (!tri) W('avis-trilingue', `page 2 sans l’avis ${loc === 'fr' || loc === 'en' ? 'fr + en' : loc + ' → fr → en'} (attendu après le travail i18n)`);
     // 3b. Avis sans doublon : chaque langue une seule fois en page 2
-    const cnt = (re) => (p2.match(new RegExp(re.source, 'gi')) || []).length;
-    if (cnt(COPY) > 1) E('avis', `ligne de droits répétée ${cnt(COPY)} fois en page 2`);
+    const cnt = (re) => (p2.match(new RegExp(re.source, 'gim')) || []).length;
+    if (cnt(COPY) > 1) E('avis', `avis anglais répété ${cnt(COPY)} fois en page 2`);
     const HEAD = { fr: /^\s*Avis juridique\s*$/gim, en: /^\s*Legal notice\s*$/gim };
     for (const l of ['fr', 'en']) if ((p2.match(HEAD[l]) || []).length > 1) E('avis', `avis ${l} en double en page 2`);
     // 3c. Restes : TODO, undefined, gabarits non remplis
