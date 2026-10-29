@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "generated_at": "2026-10-29T07:29:29Z",
+  "generated_at": "2026-10-29T08:01:03Z",
   "jurisdictions": [
     {
       "id": "ar",
@@ -554,6 +554,24 @@
       "last_verified": null,
       "generatorUrl": "web/generate.html?jur=cy",
       "path": "CY",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "cz",
+      "key": "cz",
+      "name": "Czechia",
+      "name_en": "Czechia",
+      "country": "CZ",
+      "law": "Zákon o obchodních korporacích (Business Corporations Act)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=cz",
+      "path": "CZ",
       "usable_in_studio": true,
       "runtime_readiness": {
         "status": "ready",
@@ -2489,6 +2507,24 @@
       }
     },
     {
+      "id": "cz",
+      "key": "cz",
+      "name": "Czechia",
+      "name_en": "Czechia",
+      "country": "CZ",
+      "law": "Zákon o obchodních korporacích (Business Corporations Act)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=cz",
+      "path": "CZ",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
       "id": "de",
       "key": "de",
       "name": "Germany (national)",
@@ -3859,9 +3895,9 @@
   ],
   "draft": [],
   "counts": {
-    "total": 107,
-    "peer": 107,
+    "total": 108,
+    "peer": 108,
     "SX": 0,
-    "ready": 107
+    "ready": 108
   }
 }

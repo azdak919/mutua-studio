@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "191ac972a0daeeb8ee916517d9a0b927acfe0dd0",
-  "generatedAt": "2026-10-29T04:06:53Z",
+  "sourceCommit": "95dd7110f7285d2b39d61c87b63269d0b232e87f",
+  "generatedAt": "2026-10-29T08:01:03Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "ES",
@@ -242,9 +242,9 @@
     "activity": "servicios locales y comercio justo"
   },
   "coverage": {
-    "has_concordance": false,
-    "has_statuts": false,
-    "has_intent_map": false,
+    "has_concordance": true,
+    "has_statuts": true,
+    "has_intent_map": true,
     "has_form_options": true
   },
   "templates": {},
@@ -282,15 +282,15 @@
     "missing": []
   },
   "depthSignal": {
-    "label": "base",
-    "label_fr": "structure de base",
-    "label_en": "base structure",
+    "label": "enriched",
+    "label_fr": "données locales enrichies",
+    "label_en": "locally enriched data",
     "signals": {
-      "concordance": false,
-      "statuts": false,
-      "intent_map": false,
+      "concordance": true,
+      "statuts": true,
+      "intent_map": true,
       "form_options": true
     }
   },
-  "contentHash": "sha256:c186cb0415723f1ce1207c778ebfe9bc9068448a22102f76ac63f4196b2b6cd0"
+  "contentHash": "sha256:1aafcf6a02886f15522633ef1240bed7b3126d428a098fefc23a1784046300d1"
 }
