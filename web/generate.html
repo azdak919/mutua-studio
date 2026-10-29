@@ -641,7 +641,8 @@ window.addEventListener('DOMContentLoaded', function () {
       wrap.hidden = false;
     }
     function sync() {
-      var rl = docPrimaryLang() === 'fr' ? 'fr' : 'en';
+      var R = (window.CoopTranslate && CoopTranslate.READY_DOC) || ['fr', 'en'];
+      var rl = R.indexOf(docPrimaryLang()) >= 0 ? docPrimaryLang() : 'en';
       ['en', 'fr'].forEach(function (al) {
         var w = document.getElementById('doc-annex-' + al + '-wrap');
         var cb = document.getElementById('doc-annex-' + al);
@@ -704,11 +705,17 @@ window.addEventListener('DOMContentLoaded', function () {
       model.lang = (pl.indexOf('fr') === 0) ? 'fr' : 'en';
     }
     var lang = docPrimaryLang(packMeta);
-    // Gabarits disponibles : fr et en ; autre langue → anglais, signalé (master.docFallback).
-    function renderOf(l) { return l === 'fr' ? 'fr' : 'en'; }
+    // Gabarits : langues de READY_DOC (tables assets/i18n/doc/) ; autre langue → anglais, signalé (master.docFallback).
+    function renderOf(l) {
+      var R = (window.CoopTranslate && CoopTranslate.READY_DOC) || ['fr', 'en'];
+      return R.indexOf(l) >= 0 ? l : 'en';
+    }
     var renderLang = renderOf(lang);
     var Assembler = window.GovernanceDocumentAssembler || window.MutuaMasterDocument;
     function assembleIn(rl, docLangLabel) {
+      return window.MutuaDocI18n ? MutuaDocI18n.withLang(rl, function () { return assembleRaw(rl, docLangLabel); }) : assembleRaw(rl, docLangLabel);
+    }
+    function assembleRaw(rl, docLangLabel) {
       var m2 = Object.assign({}, model, { lang: rl });
       var rep = MutuaGovernance.runResilience(m2, { lang: rl });
       var mods = MutuaGovernance.buildSeparatedDocuments(m2, rep, packMeta);
