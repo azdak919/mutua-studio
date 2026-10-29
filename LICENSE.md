@@ -9,7 +9,7 @@
 
 Titulaire : azdak919. Textes complets : [`LICENSE`](./LICENSE) (AGPL-3.0) et [`LICENSES/`](./LICENSES/). Description REUSE : [`REUSE.toml`](./REUSE.toml).
 
-**Documents générés :** la charte, les statuts et le manuel produits par Studio appartiennent à la coopérative. L'AGPL couvre le logiciel, pas ces documents ; les modèles de charte et de statuts sont en CC0, donc aucune mention de Mutua n'est requise.
+**Documents générés :** la charte, les statuts et le manuel produits par Studio appartiennent à la coopérative. L'AGPL couvre le logiciel, pas ces documents ; les modèles de charte et de statuts, et les documents produits à partir d'eux, sont sous licence CC BY-SA 4.0 (copyleft, https://creativecommons.org/licenses/by-sa/4.0/deed.fr) : on garde la mention « 🄯 Mutua · CC BY-SA 4.0 » du pied de page, et une version modifiée du modèle qu'on publie reste sous la même licence. Les choix et les données de la coopérative restent à elle.
 
 **Textes de loi :** ils ne sont pas sous licence Mutua et restent sous les droits de leur éditeur officiel.
 
