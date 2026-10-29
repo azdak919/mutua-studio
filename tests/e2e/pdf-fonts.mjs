@@ -22,7 +22,9 @@ const langs = process.argv.slice(2).length ? process.argv.slice(2) : ['hi', 'he'
 // Police Noto attendue et un mot de la table du document (preuve que le texte est dans la langue).
 const EXPECT = { hi: ['Devanagari', 'सदस्य'], he: ['Hebrew', 'חבר'], ar: ['Arabic', 'الأعضاء'], th: ['Thai', 'สมาชิก'], ja: ['JP', '組合員'], ko: ['KR', '조합원'], zh: ['SC', '成员'] };
 const FOUNDERS = 'Anna Puig; 2\nJordi Vila; 1\nMarta Soler; 1';
-const run = (cmd, args) => execFileSync(cmd, args, { encoding: 'utf8' });
+// Comparaison tolérante : formes de présentation arabes (NFKC), espaces et marques bidi ajoutés à l’extraction.
+const norm = t => t.normalize('NFKC').replace(/[\s\u200e\u200f\u202a-\u202e]/g, '');
+const run = (cmd, args) => execFileSync(cmd, args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
 
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
@@ -38,7 +40,8 @@ for (let i = 0; i < n - 1; i += 1) {
 }
 let bad = 0;
 for (const l of langs) {
-  const fail = m => { bad++; console.log(`✗ ${l} : ${m}`); };
+  let here = 0;
+  const fail = m => { bad++; here++; console.log(`✗ ${l} : ${m}`); };
   const res = await page.evaluate(async (l) => {
     const sel = document.getElementById('doc-primary-lang');
     if (![...sel.options].some(o => o.value === l)) sel.add(new Option(l, l));
@@ -59,7 +62,7 @@ for (const l of langs) {
   const pf = run('pdffonts', [direct]);
   if (!new RegExp('Noto' + '\\S*' + fam, 'i').test(pf) && !/devanagari|thai/i.test(fam)) fail(`PDF direct : police Noto ${fam} non incorporée`);
   const txt = run('pdftotext', ['-enc', 'UTF-8', direct, '-']);
-  if (word && !txt.includes(word)) fail(`PDF direct : « ${word} » non extractible`);
+  if (word && !norm(txt).includes(norm(word))) fail(`PDF direct : « ${word} » non extractible`);
   run('pdftoppm', ['-png', '-r', '80', '-f', String(PAGE), '-l', String(PAGE), '-singlefile', direct, path.join(out, `${l}-direct-p${PAGE}`)]);
   // 2. Impression HTML (même arbre) → PDF Chromium
   const pp = await ctx.newPage();
@@ -71,9 +74,9 @@ for (const l of langs) {
   await pp.close();
   const pf2 = run('pdffonts', [printed]);
   if (!new RegExp('Noto' + '\\S*' + (fam === 'JP' || fam === 'KR' || fam === 'SC' ? '(JP|KR|SC|CJK)' : fam), 'i').test(pf2)) fail(`impression : police Noto ${fam} non incorporée\n${pf2}`);
-  if (word && !run('pdftotext', ['-enc', 'UTF-8', printed, '-']).includes(word)) fail(`impression : « ${word} » non extractible`);
+  if (word && !norm(run('pdftotext', ['-enc', 'UTF-8', printed, '-'])).includes(norm(word))) fail(`impression : « ${word} » non extractible`);
   run('pdftoppm', ['-png', '-r', '80', '-f', String(PAGE), '-l', String(PAGE), '-singlefile', printed, path.join(out, `${l}-print-p${PAGE}`)]);
-  if (!bad) console.log(`✓ ${l} (polices : ${res.need.join(', ')})`);
+  if (!here) console.log(`✓ ${l} (polices : ${res.need.join(', ')})`);
 }
 errors.forEach(e => { bad++; console.log('✗ erreur JS', e); });
 await browser.close();
