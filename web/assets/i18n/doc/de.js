@@ -292,7 +292,9 @@
     "Articles of incorporation": "Satzung",
     "Member handbook#2": "Mitgliederhandbuch",
     "Section required by the jurisdiction profile — content to complete.": "Vom Profil der Rechtsordnung verlangter Abschnitt — Inhalt zu ergänzen.",
-    "This document is a draft produced automatically by Mutua from your answers and the public laws of the chosen territory.": "Dieses Dokument ist ein Entwurf, den Mutua automatisch aus Ihren Antworten und den öffentlichen Gesetzen des gewählten Gebiets erstellt hat.",
+    "Made with ❤ in Québec": "Mit ❤ in Québec gemacht",
+    "Mutua — designed by {name} · {email}": "Mutua — entwickelt von {name} · {email}",
+    "Mutua prepared this document automatically from your answers and the public laws of the chosen territory.": "Mutua hat dieses Dokument automatisch aus Ihren Antworten und den öffentlichen Gesetzen des gewählten Gebiets erstellt.",
     "It is not legal advice and does not replace advice from a professional. Have it reviewed before any official filing.": "Es ist keine Rechtsberatung und ersetzt nicht den Rat einer Fachperson. Lassen Sie es vor jeder amtlichen Einreichung prüfen.",
     "Applicable law always prevails over this document. No compliance is certified automatically.": "Das anwendbare Recht geht diesem Dokument stets vor. Es wird keine Konformität automatisch bescheinigt.",
     "Official filings use the legal term. Internal labels do not hide responsibility.": "Amtliche Einreichungen verwenden den gesetzlichen Begriff. Interne Bezeichnungen verdecken keine Verantwortung.",
@@ -456,7 +458,7 @@
     "Founding members": "Gründungsmitglieder",
     "Shares subscribed: {n}": "Gezeichnete Anteile: {n}",
     "Signature: ____________": "Unterschrift: ____________",
-    "Statutes and bylaws — draft for the founding assembly": "Satzung und Geschäftsordnung — Entwurf für die Gründungsversammlung",
+    "Statutes and bylaws — to adopt at the founding assembly": "Satzung und Geschäftsordnung — zur Annahme in der Gründungsversammlung",
     "Your co-op at a glance": "Ihre Genossenschaft auf einen Blick",
     "Name": "Name",
     "Place": "Ort",
@@ -547,6 +549,13 @@
     "Part 1 — Statutes and bylaws": "Teil 1 — Satzung und Geschäftsordnung",
     "Part 2 — Founders’ guide": "Teil 2 — Leitfaden für die Gründer",
     "article {n}, “{t}”": "Artikel {n}, „{t}“",
-    "Generated version": "Generierte Fassung"
+    "Generated version": "Generierte Fassung",
+    "Provide fair work to worker-members by running an enterprise whose purpose is {act} (sector: {s}).": "Den arbeitenden Mitgliedern faire Arbeit bieten, indem ein Unternehmen mit dem Gegenstand {act} betrieben wird (Branche: {s}).",
+    "Provide fair work to worker-members. Co-operative purpose: {act} (sector: {s}).": "Den arbeitenden Mitgliedern faire Arbeit bieten. Gegenstand der Genossenschaft: {act} (Branche: {s}).",
+    "Provide fair work to worker-members by producing and selling {act} (sector: {s}).": "Den arbeitenden Mitgliedern faire Arbeit bieten durch Herstellung und Verkauf von {act} (Branche: {s}).",
+    "Provide members with quality goods or services. Co-operative purpose: {act} (sector: {s}).": "Den Mitgliedern hochwertige Waren oder Dienstleistungen bereitstellen. Gegenstand der Genossenschaft: {act} (Branche: {s}).",
+    "Provide members with quality goods or services related to {act} (sector: {s}).": "Den Mitgliedern hochwertige Waren oder Dienstleistungen im Bereich {act} bereitstellen (Branche: {s}).",
+    "Advance the co-operative mission: {act} (sector: {s}).": "Den genossenschaftlichen Auftrag verfolgen: {act} (Branche: {s}).",
+    "Advance a co-operative mission focused on {act} (sector: {s}).": "Einen genossenschaftlichen Auftrag mit Schwerpunkt {act} verfolgen (Branche: {s})."
   });
 })(typeof window !== 'undefined' ? window : globalThis);

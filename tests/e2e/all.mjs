@@ -17,6 +17,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
+import { createRequire } from 'node:module';
+const LAW_NAMES = createRequire(import.meta.url)('../../web/assets/i18n/law-names.js');
 import { openStudio, nextStep, stepCount, stepIndex, runOrientation } from './flow.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -85,6 +87,17 @@ async function checkOne(browser, j) {
     for (let i = 0; i < n - 1; i += 1) {
       if (!orient) {
         orient = await runOrientation(page);
+        if (orient && orient.router) {
+          // Fiche d'aiguillage : pas de document propre ; on vérifie chaque redirection.
+          const o = orient;
+          if (!o.hiddenQs || !o.submitHidden) fail('orientation', 'questions visibles sur une fiche d’aiguillage');
+          if (!o.links.length || o.links.length !== Object.keys(o.expected).length) fail('orientation', `${o.links.length} redirections`);
+          for (const l of o.links) {
+            if (!l.visible || l.jur !== o.expected[l.option] || !l.href.includes(`jur=${encodeURIComponent(l.jur)}`)) fail('orientation', `redirection ${l.option} → ${l.jur}`);
+            if (!all.some(x => x.id === l.jur)) fail('orientation', `fiche cible absente : ${l.jur}`);
+          }
+          return { id: j.id, fails, errors };
+        }
         if (orient) {
           const o = orient;
           if (o.questions < 6 || o.questions > 10) fail('orientation', `${o.questions} questions`);
@@ -143,7 +156,7 @@ async function checkOne(browser, j) {
           t('The assembly elects every director. No seat is reserved, founders included.'), t('A tied vote means the motion is rejected. The chair has no casting vote.'),
           t('The chair cannot force a vote. An item requested by the board or by 10% of members goes on the agenda.')],
       };
-      for (const nl of out.exp.noticeLangs) out.exp.noticeFirst[nl] = DI.t(nl, 'This document is a draft produced automatically by Mutua from your answers and the public laws of the chosen territory.');
+      for (const nl of out.exp.noticeLangs) out.exp.noticeFirst[nl] = DI.t(nl, 'Mutua prepared this document automatically from your answers and the public laws of the chosen territory.');
       out.preview = !!document.getElementById('doc-preview-frame')?.srcdoc;
       out.currency = document.getElementById('valeur-part')?.dataset.currency || '';
       out.shareLabel = document.querySelector('label[for="valeur-part"]')?.textContent || '';
@@ -184,11 +197,14 @@ async function checkOne(browser, j) {
     if (/Design draft|Brouillon de conception|0\.1\.0-draft|subject to legal classes| → /.test(text)) fail('jargon', `jargon : ${(text.match(/.{0,40}(Design draft|Brouillon de conception|0\.1\.0-draft|subject to legal classes| → ).{0,40}/) || [''])[0]}`);
 
     // 1. Bonne loi
-    if (!text.includes(j.law_name)) fail('loi', `nom de la loi absent (${j.law_name})`);
+    // Nom officiel dans la langue du document (assets/i18n/law-names.js), sinon celui du pack.
+    const lawName = LAW_NAMES.lawName(j.id, (j.ui_languages || j.languages || [])[0] || '', j.law_name);
+    if (!text.includes(lawName)) fail('loi', `nom de la loi absent (${lawName})`);
     if (!text.includes(j.source_url)) fail('loi', `source officielle absente (${j.source_url})`);
     // 2. Aucune autre juridiction
     for (const mk of foreignMarkers(j)) if (text.includes(mk)) fail('juridiction', `référence étrangère : ${mk}`);
-    if (j.id !== 'ca-qc' && /Québec|Quebec|Montréal|Rimouski/.test(text)) fail('juridiction', 'mention du Québec');
+    // Le pied « Conçu avec ❤ au Québec » (origine de Mutua) est exclu de ce contrôle.
+    if (j.id !== 'ca-qc' && /Québec|Quebec|Montréal|Rimouski/.test(textOf(res.html.replace(/<footer class="master-footer">[\s\S]*?<\/footer>/g, '')))) fail('juridiction', 'mention du Québec');
     // 3. Trous de modèle
     const hole = text.match(HOLE_RE);
     if (hole) fail('trou', `« ${hole[0]} » — ${text.slice(Math.max(0, hole.index - 60), hole.index + 40).replace(/\n/g, ' ')}`);
@@ -206,11 +222,18 @@ async function checkOne(browser, j) {
     const brd = new RegExp(sp(X.board).replace(sp('{n}'), '(\\d+)'));
     const seats = text.match(brd) || (text.includes(X.single) ? [null, '1'] : null);
     if (!text.includes(X.glance)) fail('structure', `page « ${X.glance} » absente`);
-    if (!text.includes('© 2026 Charles Tison · charles@tison.pro')) fail('structure', 'mention de droit d’auteur absente du pied');
+    {
+      const foot = (res.html.match(/<footer class="master-footer">[\s\S]*?<\/footer>/) || [''])[0];
+      if (!/\d{4}(–\d{4})? Mutua · [\s\S]*rel="license">CC BY-SA 4\.0<\/a>/.test(foot)) fail('structure', 'pied « 🄯 année Mutua · … · CC BY-SA 4.0 » absent');
+      if (/Charles Tison|tison\.pro/.test(foot)) fail('structure', 'nom personnel dans le pied');
+      const notice = (res.html.match(/<section class="master-legal-notice"[\s\S]*?<\/section>/) || [''])[0];
+      const n = (text.match(/Charles Tison/g) || []).length;
+      if (n !== 1 || !/Charles Tison · <a href="mailto:charles@tison\.pro">/.test(notice)) fail('structure', `crédit attendu une fois, dans l'avis de la page 2 (trouvé ${n} fois)`);
+    }
     if (!seats || +seats[1] < (legal.min.single_administrator_max_members ? 1 : Math.min(3, legal.founders)) || +seats[1] > 15) fail('chiffres', `taille du conseil invalide (${seats && seats[1]})`);
     if (!res.currency) fail('chiffres', `devise inconnue pour la part sociale (${res.shareLabel})`);
     // 5. Jargon
-    const body = text.replace(/https?:\/\/\S+/g, '').replace(/sha256:[0-9a-f]+/g, '').replace(j.law_name, '');
+    const body = text.replace(/https?:\/\/\S+/g, '').replace(/sha256:[0-9a-f]+/g, '').replace(j.law_name, '').replace(LAW_NAMES.lawName(j.id, (j.ui_languages || j.languages || [])[0] || '', ''), '');
     const jar = body.match(JARGON_RE);
     if (jar) fail('jargon', `« ${jar[0]} » — ${body.slice(Math.max(0, jar.index - 50), jar.index + 30).replace(/\n/g, ' ')}`);
     // 6. Anti-capture et anti-fondateur

@@ -292,7 +292,9 @@
     "Articles of incorporation": "Ato constitutivo",
     "Member handbook#2": "Guia para os cooperadores",
     "Section required by the jurisdiction profile — content to complete.": "Secção exigida pelo perfil da jurisdição — conteúdo a completar.",
-    "This document is a draft produced automatically by Mutua from your answers and the public laws of the chosen territory.": "Este documento é um rascunho produzido automaticamente pela Mutua a partir das suas respostas e das leis públicas do território escolhido.",
+    "Made with ❤ in Québec": "Feito com ❤ no Quebec",
+    "Mutua — designed by {name} · {email}": "Mutua — concebido por {name} · {email}",
+    "Mutua prepared this document automatically from your answers and the public laws of the chosen territory.": "A Mutua preparou este documento automaticamente a partir das suas respostas e das leis públicas do território escolhido.",
     "It is not legal advice and does not replace advice from a professional. Have it reviewed before any official filing.": "Não constitui aconselhamento jurídico nem substitui o parecer de um profissional. Mande-o rever antes de qualquer entrega oficial.",
     "Applicable law always prevails over this document. No compliance is certified automatically.": "O direito aplicável prevalece sempre sobre este documento. Nenhuma conformidade é certificada automaticamente.",
     "Official filings use the legal term. Internal labels do not hide responsibility.": "As entregas oficiais usam o termo legal. As designações internas não ocultam responsabilidades.",
@@ -456,7 +458,7 @@
     "Founding members": "Cooperadores fundadores",
     "Shares subscribed: {n}": "Títulos subscritos: {n}",
     "Signature: ____________": "Assinatura: ____________",
-    "Statutes and bylaws — draft for the founding assembly": "Estatutos e regulamento — projeto para a assembleia de constituição",
+    "Statutes and bylaws — to adopt at the founding assembly": "Estatutos e regulamento — para aprovar na assembleia de constituição",
     "Your co-op at a glance": "A sua cooperativa em resumo",
     "Name": "Nome",
     "Place": "Local",
@@ -547,6 +549,13 @@
     "Part 1 — Statutes and bylaws": "Parte 1 — Estatutos e regulamento",
     "Part 2 — Founders’ guide": "Parte 2 — Guia para os fundadores",
     "article {n}, “{t}”": "o artigo {n}, «{t}»",
-    "Generated version": "Versão gerada"
+    "Generated version": "Versão gerada",
+    "Provide fair work to worker-members by running an enterprise whose purpose is {act} (sector: {s}).": "Proporcionar trabalho digno aos membros trabalhadores, explorando uma empresa que tem por objeto {act} (setor: {s}).",
+    "Provide fair work to worker-members. Co-operative purpose: {act} (sector: {s}).": "Proporcionar trabalho digno aos membros trabalhadores. Objeto da cooperativa: {act} (setor: {s}).",
+    "Provide fair work to worker-members by producing and selling {act} (sector: {s}).": "Proporcionar trabalho digno aos membros trabalhadores, produzindo e vendendo {act} (setor: {s}).",
+    "Provide members with quality goods or services. Co-operative purpose: {act} (sector: {s}).": "Fornecer aos membros bens ou serviços de qualidade. Objeto da cooperativa: {act} (setor: {s}).",
+    "Provide members with quality goods or services related to {act} (sector: {s}).": "Fornecer aos membros bens ou serviços de qualidade relacionados com {act} (setor: {s}).",
+    "Advance the co-operative mission: {act} (sector: {s}).": "Prosseguir a missão cooperativa: {act} (setor: {s}).",
+    "Advance a co-operative mission focused on {act} (sector: {s}).": "Prosseguir uma missão cooperativa centrada em {act} (setor: {s})."
   });
 })(typeof window !== 'undefined' ? window : globalThis);

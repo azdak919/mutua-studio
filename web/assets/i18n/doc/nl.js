@@ -292,7 +292,9 @@
     "Articles of incorporation": "Oprichtingsakte",
     "Member handbook#2": "Ledengids",
     "Section required by the jurisdiction profile — content to complete.": "Door het profiel van het rechtsgebied vereiste afdeling — inhoud aan te vullen.",
-    "This document is a draft produced automatically by Mutua from your answers and the public laws of the chosen territory.": "Dit document is een ontwerp dat Mutua automatisch heeft opgesteld op basis van uw antwoorden en de openbare wetten van het gekozen gebied.",
+    "Made with ❤ in Québec": "Gemaakt met ❤ in Quebec",
+    "Mutua — designed by {name} · {email}": "Mutua — ontworpen door {name} · {email}",
+    "Mutua prepared this document automatically from your answers and the public laws of the chosen territory.": "Mutua heeft dit document automatisch opgesteld op basis van uw antwoorden en de openbare wetten van het gekozen gebied.",
     "It is not legal advice and does not replace advice from a professional. Have it reviewed before any official filing.": "Het is geen juridisch advies en vervangt niet het advies van een professional. Laat het nakijken vóór elke officiële neerlegging.",
     "Applicable law always prevails over this document. No compliance is certified automatically.": "Het toepasselijk recht gaat altijd boven dit document. Er wordt geen enkele conformiteit automatisch gecertificeerd.",
     "Official filings use the legal term. Internal labels do not hide responsibility.": "Officiële neerleggingen gebruiken de wettelijke term. Interne benamingen verhullen geen verantwoordelijkheid.",
@@ -457,7 +459,7 @@
     "Founding members": "Oprichtende leden",
     "Shares subscribed: {n}": "Ingeschreven aandelen: {n}",
     "Signature: ____________": "Handtekening: ____________",
-    "Statutes and bylaws — draft for the founding assembly": "Statuten en huishoudelijk reglement — ontwerp voor de oprichtingsvergadering",
+    "Statutes and bylaws — to adopt at the founding assembly": "Statuten en huishoudelijk reglement — vast te stellen op de oprichtingsvergadering",
     "Your co-op at a glance": "Uw coöperatie in het kort",
     "Name": "Naam",
     "Place": "Plaats",
@@ -548,6 +550,13 @@
     "Part 1 — Statutes and bylaws": "Deel 1 — Statuten en huishoudelijk reglement",
     "Part 2 — Founders’ guide": "Deel 2 — Gids voor de oprichters",
     "article {n}, “{t}”": "artikel {n}, ‘{t}’",
-    "Generated version": "Gegenereerde versie"
+    "Generated version": "Gegenereerde versie",
+    "Provide fair work to worker-members by running an enterprise whose purpose is {act} (sector: {s}).": "Werkende leden eerlijk werk bieden door een onderneming te drijven die {act} tot doel heeft (sector: {s}).",
+    "Provide fair work to worker-members. Co-operative purpose: {act} (sector: {s}).": "Werkende leden eerlijk werk bieden. Doel van de coöperatie: {act} (sector: {s}).",
+    "Provide fair work to worker-members by producing and selling {act} (sector: {s}).": "Werkende leden eerlijk werk bieden door {act} te produceren en te verkopen (sector: {s}).",
+    "Provide members with quality goods or services. Co-operative purpose: {act} (sector: {s}).": "Leden goederen of diensten van goede kwaliteit leveren. Doel van de coöperatie: {act} (sector: {s}).",
+    "Provide members with quality goods or services related to {act} (sector: {s}).": "Leden goederen of diensten van goede kwaliteit leveren op het gebied van {act} (sector: {s}).",
+    "Advance the co-operative mission: {act} (sector: {s}).": "De coöperatieve missie uitvoeren: {act} (sector: {s}).",
+    "Advance a co-operative mission focused on {act} (sector: {s}).": "Een coöperatieve missie uitvoeren gericht op {act} (sector: {s})."
   });
 })(typeof window !== 'undefined' ? window : globalThis);

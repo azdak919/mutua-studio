@@ -5,7 +5,9 @@ F={'latin':('NotoSans',['normal','bold','italic','bolditalic'],False),
    'arabic':('NotoSansArabic',['normal','bold'],True),
    'hebrew':('NotoSansHebrew',['normal','bold'],True),
    'devanagari':('NotoSansDevanagari',['normal','bold'],False),
-   'sc':('NotoSansSC',['normal'],False),'jp':('NotoSansJP',['normal'],False),'kr':('NotoSansKR',['normal'],False)}
+   'sc':('NotoSansSC',['normal'],False),
+   # Sous-ensemble de Noto Sans Symbols 2 : ❤ (U+2764) du pied de page.
+   'symbols':('NotoSansSymbols2',['normal'],False),'jp':('NotoSansJP',['normal'],False),'kr':('NotoSansKR',['normal'],False)}
 SUF={'normal':'Regular','bold':'Bold','italic':'Italic','bolditalic':'BoldItalic'}
 out={'license':'OFL-1.1 (OFL.txt)','fonts':{}}
 for k,(base,styles,rtl) in F.items():
