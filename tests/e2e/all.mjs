@@ -188,7 +188,8 @@ async function checkOne(browser, j) {
     if (!text.includes(j.source_url)) fail('loi', `source officielle absente (${j.source_url})`);
     // 2. Aucune autre juridiction
     for (const mk of foreignMarkers(j)) if (text.includes(mk)) fail('juridiction', `référence étrangère : ${mk}`);
-    if (j.id !== 'ca-qc' && /Québec|Quebec|Montréal|Rimouski/.test(text)) fail('juridiction', 'mention du Québec');
+    // Le pied « Conçu avec ❤ au Québec » (origine de Mutua) est exclu de ce contrôle.
+    if (j.id !== 'ca-qc' && /Québec|Quebec|Montréal|Rimouski/.test(textOf(res.html.replace(/<footer class="master-footer">[\s\S]*?<\/footer>/g, '')))) fail('juridiction', 'mention du Québec');
     // 3. Trous de modèle
     const hole = text.match(HOLE_RE);
     if (hole) fail('trou', `« ${hole[0]} » — ${text.slice(Math.max(0, hole.index - 60), hole.index + 40).replace(/\n/g, ' ')}`);
@@ -206,12 +207,13 @@ async function checkOne(browser, j) {
     const brd = new RegExp(sp(X.board).replace(sp('{n}'), '(\\d+)'));
     const seats = text.match(brd) || (text.includes(X.single) ? [null, '1'] : null);
     if (!text.includes(X.glance)) fail('structure', `page « ${X.glance} » absente`);
-    if (!/(^|\n)\s*\d{4}(–\d{4})? Mutua · [^\n]+ · CC0 1\.0\s+\d+ \/ \d+/m.test(text)) fail('structure', 'pied « © année Mutua » absent');
     {
-      const pagesT = text.split('\f');
-      const hits = pagesT.map((pg, i) => (pg.match(/Charles Tison · charles@tison\.pro/g) || []).length ? i + 1 : 0).filter(Boolean);
+      const foot = (res.html.match(/<footer class="master-footer">[\s\S]*?<\/footer>/) || [''])[0];
+      if (!/\d{4}(–\d{4})? Mutua · [\s\S]*rel="license">CC0 1\.0<\/a>/.test(foot)) fail('structure', 'pied « 🄯 année Mutua · … · CC0 1.0 » absent');
+      if (/Charles Tison|tison\.pro/.test(foot)) fail('structure', 'nom personnel dans le pied');
+      const notice = (res.html.match(/<section class="master-legal-notice"[\s\S]*?<\/section>/) || [''])[0];
       const n = (text.match(/Charles Tison/g) || []).length;
-      if (n !== 1 || hits.join() !== '2') fail('structure', `crédit attendu une fois en page 2 (trouvé ${n} fois, pages ${hits.join(',') || 'aucune'})`);
+      if (n !== 1 || !/Charles Tison · <a href="mailto:charles@tison\.pro">/.test(notice)) fail('structure', `crédit attendu une fois, dans l'avis de la page 2 (trouvé ${n} fois)`);
     }
     if (!seats || +seats[1] < (legal.min.single_administrator_max_members ? 1 : Math.min(3, legal.founders)) || +seats[1] > 15) fail('chiffres', `taille du conseil invalide (${seats && seats[1]})`);
     if (!res.currency) fail('chiffres', `devise inconnue pour la part sociale (${res.shareLabel})`);
