@@ -140,6 +140,7 @@ test('survival defaults: local law wins when stricter', () => {
   assert.strictEqual(SV.resolve('ma').reservePct, 10);
   assert.strictEqual(SV.resolve('ma').reserveCap, 'capital');
   assert.strictEqual(SV.resolve('sn').reservePct, 20);
+  assert.strictEqual(SV.resolve('vn').reservePct, 10);
   assert.notStrictEqual(SV.resolve('us-ma').support.url, 'https://www.odco.gov.ma/', 'ma vs us-ma');
   assert.strictEqual(SV.resolve('pe').support.url, 'https://confenacoope.com/');
   assert.strictEqual(SV.resolve('ca-pe').support.url === 'https://confenacoope.com/', false, 'pe vs ca-pe');
@@ -234,6 +235,7 @@ test('survival defaults: asset lock cites the local law where it sets the rule',
   assert.match(SV.assetLockSentence(SV.resolve('gh'), false), /58\(l\)/);
   assert.match(SV.assetLockSentence(SV.resolve('ma'), false), /84/);
   assert.match(SV.assetLockSentence(SV.resolve('sn'), false), /196/);
+  assert.match(SV.assetLockSentence(SV.resolve('vn'), false), /101/);
   assert.match(SV.assetLockSentence(SV.resolve('fr'), true), /art\. 19/);
   assert.match(SV.assetLockSentence(SV.resolve('es'), false), /75\.2/);
   assert.match(SV.assetLockSentence(SV.resolve('cz'), false), /§ 38\(3\)/);
