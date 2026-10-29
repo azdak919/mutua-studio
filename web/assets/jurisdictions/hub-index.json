@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "generated_at": "2026-10-28T09:36:22Z",
+  "generated_at": "2026-10-29T05:33:16Z",
   "jurisdictions": [
     {
       "id": "ar",
@@ -273,6 +273,96 @@
       }
     },
     {
+      "id": "ca-nb",
+      "key": "ca-nb",
+      "name": "New Brunswick",
+      "name_en": "New Brunswick",
+      "country": "CA",
+      "law": "Cooperatives Act",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=ca-nb",
+      "path": "CA/NB",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "ca-nl",
+      "key": "ca-nl",
+      "name": "Newfoundland and Labrador",
+      "name_en": "Newfoundland and Labrador",
+      "country": "CA",
+      "law": "Co-operatives Act",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=ca-nl",
+      "path": "CA/NL",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "ca-ns",
+      "key": "ca-ns",
+      "name": "Nova Scotia",
+      "name_en": "Nova Scotia",
+      "country": "CA",
+      "law": "Co-operative Associations Act",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=ca-ns",
+      "path": "CA/NS",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "ca-nt",
+      "key": "ca-nt",
+      "name": "Northwest Territories",
+      "name_en": "Northwest Territories",
+      "country": "CA",
+      "law": "Co-operative Associations Act",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=ca-nt",
+      "path": "CA/NT",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "ca-nu",
+      "key": "ca-nu",
+      "name": "Nunavut",
+      "name_en": "Nunavut",
+      "country": "CA",
+      "law": "Co-operative Associations Act",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=ca-nu",
+      "path": "CA/NU",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
       "id": "ca-on",
       "key": "ca-on",
       "name": "Ontario",
@@ -284,6 +374,24 @@
       "last_verified": null,
       "generatorUrl": "web/generate.html?jur=ca-on",
       "path": "CA/ON",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "ca-pe",
+      "key": "ca-pe",
+      "name": "Prince Edward Island",
+      "name_en": "Prince Edward Island",
+      "country": "CA",
+      "law": "Co-operative Associations Act",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=ca-pe",
+      "path": "CA/PE",
       "usable_in_studio": true,
       "runtime_readiness": {
         "status": "ready",
@@ -320,6 +428,24 @@
       "last_verified": null,
       "generatorUrl": "web/generate.html?jur=ca-sk",
       "path": "CA/SK",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "ca-yt",
+      "key": "ca-yt",
+      "name": "Yukon",
+      "name_en": "Yukon",
+      "country": "CA",
+      "law": "Cooperative Associations Act",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=ca-yt",
+      "path": "CA/YT",
       "usable_in_studio": true,
       "runtime_readiness": {
         "status": "ready",
@@ -1985,6 +2111,96 @@
       }
     },
     {
+      "id": "ca-nb",
+      "key": "ca-nb",
+      "name": "New Brunswick",
+      "name_en": "New Brunswick",
+      "country": "CA",
+      "law": "Cooperatives Act",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=ca-nb",
+      "path": "CA/NB",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "ca-nl",
+      "key": "ca-nl",
+      "name": "Newfoundland and Labrador",
+      "name_en": "Newfoundland and Labrador",
+      "country": "CA",
+      "law": "Co-operatives Act",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=ca-nl",
+      "path": "CA/NL",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "ca-ns",
+      "key": "ca-ns",
+      "name": "Nova Scotia",
+      "name_en": "Nova Scotia",
+      "country": "CA",
+      "law": "Co-operative Associations Act",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=ca-ns",
+      "path": "CA/NS",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "ca-nt",
+      "key": "ca-nt",
+      "name": "Northwest Territories",
+      "name_en": "Northwest Territories",
+      "country": "CA",
+      "law": "Co-operative Associations Act",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=ca-nt",
+      "path": "CA/NT",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "ca-nu",
+      "key": "ca-nu",
+      "name": "Nunavut",
+      "name_en": "Nunavut",
+      "country": "CA",
+      "law": "Co-operative Associations Act",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=ca-nu",
+      "path": "CA/NU",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
       "id": "ca-on",
       "key": "ca-on",
       "name": "Ontario",
@@ -1996,6 +2212,24 @@
       "last_verified": null,
       "generatorUrl": "web/generate.html?jur=ca-on",
       "path": "CA/ON",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "ca-pe",
+      "key": "ca-pe",
+      "name": "Prince Edward Island",
+      "name_en": "Prince Edward Island",
+      "country": "CA",
+      "law": "Co-operative Associations Act",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=ca-pe",
+      "path": "CA/PE",
       "usable_in_studio": true,
       "runtime_readiness": {
         "status": "ready",
@@ -2032,6 +2266,24 @@
       "last_verified": null,
       "generatorUrl": "web/generate.html?jur=ca-sk",
       "path": "CA/SK",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "ca-yt",
+      "key": "ca-yt",
+      "name": "Yukon",
+      "name_en": "Yukon",
+      "country": "CA",
+      "law": "Cooperative Associations Act",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=ca-yt",
+      "path": "CA/YT",
       "usable_in_studio": true,
       "runtime_readiness": {
         "status": "ready",
@@ -3427,9 +3679,9 @@
   ],
   "draft": [],
   "counts": {
-    "total": 95,
-    "peer": 95,
+    "total": 102,
+    "peer": 102,
     "SX": 0,
-    "ready": 95
+    "ready": 102
   }
 }
