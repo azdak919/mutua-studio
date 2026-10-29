@@ -1,0 +1,313 @@
+{
+  "schemaVersion": 1,
+  "leafId": "aus-vic",
+  "leafVersion": "1.0.0",
+  "packVersion": "1.0.0",
+  "specVersion": "1.0.0",
+  "grade": "peer",
+  "sourceCommit": "2025701f74078356319cfcf1b1a85c3d8ca918e1",
+  "generatedAt": "2026-10-29T17:28:16Z",
+  "lastVerified": null,
+  "status": "scaffold",
+  "path": "AUS/VIC",
+  "id": "AUS-VIC",
+  "key": "aus-vic",
+  "name": "Victoria",
+  "name_en": "Victoria",
+  "countryName": "Australia",
+  "countryName_en": "Australia",
+  "law": {
+    "name": "Co-operatives National Law (Victoria)",
+    "source_url": "https://www.legislation.vic.gov.au/in-force/acts/co-operatives-national-law-application-act-2013",
+    "registry": "Local co-operative registry (verify)"
+  },
+  "legalSources": [
+    {
+      "name": "Co-operatives National Law (Victoria)",
+      "url": "https://www.legislation.vic.gov.au/in-force/acts/co-operatives-national-law-application-act-2013"
+    }
+  ],
+  "lexicon": {
+    "mission": "mission",
+    "missionLegal": "objects",
+    "articles": "articles / constitution",
+    "bylaws": "bylaws / internal rules",
+    "board": "board / directors",
+    "shares": "shares / capital",
+    "patronage": "patronage / surplus allocation",
+    "reserve": "reserve",
+    "office": "registered office",
+    "meeting": "general meeting"
+  },
+  "constraints": {
+    "solidarityMinClasses": 0,
+    "supportBoardMaxThird": false,
+    "reserveMinPercent": null,
+    "languageCharter": false
+  },
+  "formOptions": {
+    "schema_version": "1.0",
+    "lexicon": {
+      "mission": "mission",
+      "missionLegal": "objects",
+      "articles": "articles / constitution",
+      "bylaws": "bylaws / internal rules",
+      "board": "board / directors",
+      "shares": "shares / capital",
+      "patronage": "patronage / surplus allocation",
+      "reserve": "reserve",
+      "office": "registered office",
+      "meeting": "general meeting"
+    },
+    "language_options": [
+      {
+        "value": "en",
+        "label": "English"
+      },
+      {
+        "value": "fr",
+        "label": "Français"
+      }
+    ],
+    "cooperative_types": [
+      {
+        "id": "worker",
+        "label": "Worker co-operative",
+        "label_fr": "Coopérative de travailleurs",
+        "ir": "worker",
+        "hint": "Members work in the co-operative.",
+        "defaultMembers": {
+          "user": false,
+          "worker": true,
+          "support": false
+        },
+        "memberMode": "worker_only"
+      },
+      {
+        "id": "consumer",
+        "label": "Consumer / user co-operative",
+        "label_fr": "Coopérative de consommateurs",
+        "ir": "consumer",
+        "hint": "Members use the co-operative's goods or services.",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "user_only"
+      },
+      {
+        "id": "multi",
+        "label": "Multi-stakeholder co-operative",
+        "label_fr": "Coopérative multi-parties",
+        "ir": "multi_stakeholder",
+        "hint": "Several member classes share governance.",
+        "defaultMembers": {
+          "user": true,
+          "worker": true,
+          "support": true
+        },
+        "memberMode": "multi"
+      },
+      {
+        "id": "producer",
+        "label": "Producer co-operative",
+        "label_fr": "Coopérative de producteurs",
+        "ir": "producer",
+        "hint": "Members are independent producers using shared services.",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "user_only"
+      },
+      {
+        "id": "other",
+        "label": "Other co-operative form",
+        "label_fr": "Autre forme coopérative",
+        "ir": "other",
+        "hint": "Local statute may define additional forms.",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      }
+    ],
+    "mission_legal_note": "",
+    "jurisdiction": "AUS/VIC",
+    "journey": {
+      "style": "question_choices",
+      "document_role": "founding_assembly_dossier",
+      "notes": "Types and membership come from cooperative_types; UI is single-choice questions with explanations."
+    },
+    "ui": {
+      "language": "en"
+    },
+    "defaults": {
+      "document_language": "en"
+    },
+    "legal_minimums": {
+      "_source": {
+        "title": "Co-operatives National Law (Victoria)",
+        "url": "https://www.legislation.vic.gov.au/in-force/acts/co-operatives-national-law-application-act-2013"
+      },
+      "founding_members_min": {
+        "value": 5,
+        "article": "s. 22(2)(b)"
+      },
+      "board_min_seats": {
+        "value": 3,
+        "article": "s. 172(2)"
+      },
+      "general_meeting_notice_days": {
+        "value": 14,
+        "article": "s. 254"
+      }
+    }
+  },
+  "types": [
+    {
+      "id": "worker",
+      "label": "Worker co-operative",
+      "label_fr": "Coopérative de travailleurs",
+      "ir": "worker",
+      "hint": "Members work in the co-operative.",
+      "defaultMembers": {
+        "user": false,
+        "worker": true,
+        "support": false
+      },
+      "memberMode": "worker_only"
+    },
+    {
+      "id": "consumer",
+      "label": "Consumer / user co-operative",
+      "label_fr": "Coopérative de consommateurs",
+      "ir": "consumer",
+      "hint": "Members use the co-operative's goods or services.",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "user_only"
+    },
+    {
+      "id": "multi",
+      "label": "Multi-stakeholder co-operative",
+      "label_fr": "Coopérative multi-parties",
+      "ir": "multi_stakeholder",
+      "hint": "Several member classes share governance.",
+      "defaultMembers": {
+        "user": true,
+        "worker": true,
+        "support": true
+      },
+      "memberMode": "multi"
+    },
+    {
+      "id": "producer",
+      "label": "Producer co-operative",
+      "label_fr": "Coopérative de producteurs",
+      "ir": "producer",
+      "hint": "Members are independent producers using shared services.",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "user_only"
+    },
+    {
+      "id": "other",
+      "label": "Other co-operative form",
+      "label_fr": "Autre forme coopérative",
+      "ir": "other",
+      "hint": "Local statute may define additional forms.",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    }
+  ],
+  "typeLabels": {
+    "worker": "Worker",
+    "consumer": "Consumer",
+    "multi_stakeholder": "Multi-stakeholder",
+    "producer": "Producer",
+    "housing": "Housing",
+    "agricultural": "Agricultural",
+    "purchasing": "Purchasing",
+    "general": "Co-operative",
+    "other": "Other co-operative form"
+  },
+  "missionLegalNote": "",
+  "examples": {
+    "cities": "Melbourne, Geelong, Ballarat…",
+    "regions": [
+      "Greater Melbourne",
+      "Barwon",
+      "Gippsland",
+      "Hume"
+    ],
+    "name": "Melbourne Worker Co-op",
+    "activity": "local food and community services"
+  },
+  "coverage": {
+    "has_concordance": true,
+    "has_statuts": true,
+    "has_intent_map": true,
+    "has_form_options": true
+  },
+  "templates": {},
+  "lang": "en",
+  "langDefault": "en",
+  "uiLang": "en",
+  "province": "Victoria",
+  "countryCodes": "au",
+  "stateNames": [
+    "victoria"
+  ],
+  "regionMode": "text",
+  "regionLabelFr": "Région",
+  "regionLabelEn": "Region",
+  "fieldReady": true,
+  "disclaimerLevel": "standard",
+  "hierarchy": "local_law_first_then_core",
+  "licenses": {
+    "jurisdictionKnowledge": "CC-BY-SA-4.0",
+    "templates": "CC-BY-4.0",
+    "schemas": "Apache-2.0",
+    "software": "MPL-2.0",
+    "thirdPartyMaterials": "SEE-THIRD-PARTY-NOTICES"
+  },
+  "attribution": "Based on Mutua — see https://github.com/azdak919/mutua/blob/main/LICENSING.md",
+  "matrix_url": "https://github.com/azdak919/mutua/blob/main/LICENSING.md",
+  "publication": {
+    "visible_in_atlas": true,
+    "visible_in_studio": true
+  },
+  "generatorUrl": "web/generate.html?jur=aus-vic",
+  "usableInStudio": true,
+  "runtimeReadiness": {
+    "status": "ready",
+    "missing": []
+  },
+  "depthSignal": {
+    "label": "enriched",
+    "label_fr": "données locales enrichies",
+    "label_en": "locally enriched data",
+    "signals": {
+      "concordance": true,
+      "statuts": true,
+      "intent_map": true,
+      "form_options": true
+    }
+  },
+  "contentHash": "sha256:69a404f338232e2213bb6dbf281817b4d5d5e23da657cd4f333b617833e759de"
+}
