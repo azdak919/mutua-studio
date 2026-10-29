@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "13cbbd3fb549b0bddc27db0d3d387543aa2587a6",
-  "generatedAt": "2026-10-29T17:47:49Z",
+  "sourceCommit": "986df7d7d22efb6fcfc7ad4fb614aa3dd8f0c028",
+  "generatedAt": "2026-10-29T18:13:40Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "ES/CT",
@@ -175,100 +175,106 @@
         "members_max": 2,
         "seats": 2,
         "article": "Art. 55.2.b"
+      },
+      "share_capital_min": {
+        "value": 3000,
+        "currency": "EUR",
+        "article": "Art. 70.1"
       }
     },
     "sector_classification": {
-      "name": "CNAE-2025",
-      "title": "Real Decreto 10/2025, de 14 de enero, por el que se aprueba la Clasificación Nacional de Actividades Económicas 2025 (CNAE-2025)",
-      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2025-587",
+      "name": "CCAE-2025",
+      "title": "Decret 99/2025, de 13 de maig, pel qual s'aprova la Classificació catalana d'activitats econòmiques 2025 (CCAE-2025)",
+      "url": "https://www.idescat.cat/classificacions/?id=ccae-2025-ca&tc=5&v0=1&v2=1",
+      "note": "Equivalent català de la CNAE-2025 (mateixos codis de secció).",
       "sections": [
         {
           "code": "A",
-          "label": "Agricultura, ganadería, silvicultura y pesca"
+          "label": "Agricultura, ramaderia, silvicultura i pesca"
         },
         {
           "code": "B",
-          "label": "Industrias extractivas"
+          "label": "Indústries extractives"
         },
         {
           "code": "C",
-          "label": "Industria manufacturera"
+          "label": "Indústries manufactureres"
         },
         {
           "code": "D",
-          "label": "Suministro de energía eléctrica, gas, vapor y aire acondicionado"
+          "label": "Subministrament d'energia elèctrica, gas, vapor i aire condicionat"
         },
         {
           "code": "E",
-          "label": "Suministro de agua, actividades de saneamiento, gestión de residuos y descontaminación"
+          "label": "Subministrament d'aigua; activitats de sanejament, gestió de residus i descontaminació"
         },
         {
           "code": "F",
-          "label": "Construcción"
+          "label": "Construcció"
         },
         {
           "code": "G",
-          "label": "Comercio al por mayor y al por menor"
+          "label": "Comerç a l'engròs i al detall"
         },
         {
           "code": "H",
-          "label": "Transporte y almacenamiento"
+          "label": "Transport i emmagatzematge"
         },
         {
           "code": "I",
-          "label": "Hostelería"
+          "label": "Hostaleria"
         },
         {
           "code": "J",
-          "label": "Actividades de edición, radiodifusión y producción y distribución de contenidos"
+          "label": "Activitats d'edició, radiodifusió i producció i distribució de continguts"
         },
         {
           "code": "K",
-          "label": "Telecomunicaciones, programación informática, consultoría, infraestructura informática y otros servicios de información"
+          "label": "Telecomunicacions, programació informàtica, consultoria, infraestructura informàtica i altres serveis d'informació"
         },
         {
           "code": "L",
-          "label": "Actividades financieras y de seguros"
+          "label": "Activitats financeres i d'assegurances"
         },
         {
           "code": "M",
-          "label": "Actividades inmobiliarias"
+          "label": "Activitats immobiliàries"
         },
         {
           "code": "N",
-          "label": "Actividades profesionales, científicas y técnicas"
+          "label": "Activitats professionals, científiques i tècniques"
         },
         {
           "code": "O",
-          "label": "Actividades administrativas y servicios auxiliares"
+          "label": "Activitats administratives i serveis auxiliars"
         },
         {
           "code": "P",
-          "label": "Administración pública y defensa; Seguridad Social obligatoria"
+          "label": "Administració pública, defensa i seguretat social obligatòria"
         },
         {
           "code": "Q",
-          "label": "Educación"
+          "label": "Educació"
         },
         {
           "code": "R",
-          "label": "Actividades sanitarias y de servicios sociales"
+          "label": "Activitats sanitàries i de serveis socials"
         },
         {
           "code": "S",
-          "label": "Actividades artísticas, deportivas y de entretenimiento"
+          "label": "Activitats artístiques, recreatives i d'entreteniment"
         },
         {
           "code": "T",
-          "label": "Otros servicios"
+          "label": "Altres serveis"
         },
         {
           "code": "U",
-          "label": "Actividades de los hogares como empleadores de personal doméstico y como productores de bienes y servicios para uso propio"
+          "label": "Activitats de les llars que donen ocupació a personal domèstic; activitats de les llars que produeixen béns i serveis per a ús propi"
         },
         {
           "code": "V",
-          "label": "Organismos extraterritoriales"
+          "label": "Organismes extraterritorials"
         }
       ]
     }
@@ -414,5 +420,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:7c238d84ca9e940ec5288c599a54b3c3134f231f2dc5d15885bf4d67f6fac281"
+  "contentHash": "sha256:802677a13dd3c1f6104b7bb36c46b19c0c99e5c77e74f7884c58bc37d0a9c92a"
 }
