@@ -8,6 +8,11 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  # Lecture seule : l'audit d'un main plus récent remplace l'ancien.
+  group: pdf-audit-studio
+  cancel-in-progress: true
+
 jobs:
   pdf-audit:
     name: audit PDF (annexes fr + en)
