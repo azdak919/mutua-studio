@@ -1917,32 +1917,203 @@
     return true;
   }
 
-  function renderPdf(doc, jspdfNs) {
+  // ---- Polices Noto (OFL) embarquées pour les écritures hors WinAnsi ----
+  // Latin étendu, grec, cyrillique, vietnamien : Noto Sans ; arabe, hébreu : RTL
+  // (mise en forme arabe + bidi par jsPDF, ordre des segments géré ici) ;
+  // chinois, japonais, coréen : Noto Sans SC/JP/KR. Écritures à mise en forme
+  // complexe (devanagari, thaï…) : pas de police ici → impression navigateur.
+  var PDF_FONT_BASE = (function () {
+    try {
+      var s = typeof document !== 'undefined' && document.currentScript;
+      if (s && s.src) return new URL('../fonts/noto/', s.src).href;
+    } catch (e) { /* ignore */ }
+    return 'assets/fonts/noto/';
+  })();
+  var CJK_RE = /[\u2E80-\u2FDF\u3000-\u30FF\u3100-\u31FF\u3400-\u4DBF\u4E00-\u9FFF\uAC00-\uD7AF\uF900-\uFAFF\uFF00-\uFFEF]/;
+
+  function inRanges(r, c) {
+    var lo = 0; var hi = r.length - 1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (c < r[mid][0]) hi = mid - 1; else if (c > r[mid][1]) lo = mid + 1; else return true;
+    }
+    return false;
+  }
+  function pdfDocTexts(doc) {
+    return flattenBlocks(doc).map(function (x) { return pdfText(x.text || ''); }).concat([pdfText(doc.title || '')]);
+  }
+  /** Choisit les polices nécessaires ; null si un caractère n'est couvert par aucune. */
+  function pdfFontPlan(texts, manifest, lang) {
+    var all = texts.join('\n');
+    var l = langBase(lang || '');
+    var cjk = l === 'ja' ? 'jp' : l === 'ko' ? 'kr' : l === 'zh' ? 'sc'
+      : /[\uAC00-\uD7AF\u1100-\u11FF]/.test(all) ? 'kr' : /[\u3040-\u30FF]/.test(all) ? 'jp' : 'sc';
+    var order = ['latin', 'arabic', 'hebrew', cjk].filter(function (k) { return manifest.fonts[k]; });
+    var need = {}; var cache = {};
+    for (var i = 0; i < all.length; i += 1) {
+      var c = all.codePointAt(i); if (c > 0xffff) i += 1;
+      if (c === 10 || c === 13 || c === 9) continue;
+      if (cache[c]) { need[cache[c]] = true; continue; }
+      var k = null;
+      for (var j = 0; j < order.length; j += 1) { if (inRanges(manifest.fonts[order[j]].ranges, c)) { k = order[j]; break; } }
+      if (!k) return null;
+      cache[c] = k; need[k] = true;
+    }
+    return { order: order, need: need, manifest: manifest };
+  }
+  function b64OfBytes(u8) {
+    if (typeof Buffer !== 'undefined' && typeof window === 'undefined') return Buffer.from(u8).toString('base64');
+    var s = ''; for (var i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
+    return btoa(s);
+  }
+  /**
+   * Charge les polices Noto utiles au document. opts.read(nom) → ArrayBuffer|Uint8Array
+   * (par défaut fetch sur assets/fonts/noto/). Retourne null si inutile ou impossible.
+   */
+  async function loadPdfFonts(doc, opts) {
+    opts = opts || {};
+    var read = opts.read || function (name) {
+      return fetch((opts.base || PDF_FONT_BASE) + name).then(function (r) { if (!r.ok) throw new Error(name); return r.arrayBuffer(); });
+    };
+    var mbuf = await read('manifest.json');
+    var manifest = JSON.parse(typeof mbuf === 'string' ? mbuf : new TextDecoder().decode(mbuf));
+    var plan = pdfFontPlan(pdfDocTexts(doc), manifest, doc.lang);
+    if (!plan) return null;
+    plan.need.latin = true;
+    plan.data = {};
+    var keys = Object.keys(plan.need);
+    for (var i = 0; i < keys.length; i += 1) {
+      var files = manifest.fonts[keys[i]].files; plan.data[keys[i]] = {};
+      var styles = Object.keys(files);
+      for (var j = 0; j < styles.length; j += 1) {
+        var buf = await read(files[styles[j]]);
+        plan.data[keys[i]][styles[j]] = b64OfBytes(buf instanceof Uint8Array ? buf : new Uint8Array(buf));
+      }
+    }
+    return plan;
+  }
+
+  /** Moteur texte multi-polices : segmentation par police, coupe des lignes, RTL. */
+  function unicodeWriter(pdf, plan) {
+    var M = plan.manifest.fonts; var cache = {};
+    Object.keys(plan.data).forEach(function (k) {
+      Object.keys(plan.data[k]).forEach(function (st) {
+        var f = 'noto-' + k + '-' + st + '.ttf';
+        pdf.addFileToVFS(f, plan.data[k][st]);
+        pdf.addFont(f, 'noto-' + k, st);
+      });
+    });
+    function fontOf(c) {
+      if (cache[c] !== undefined) return cache[c];
+      var k = null;
+      for (var j = 0; j < plan.order.length; j += 1) {
+        var key = plan.order[j];
+        if (plan.data[key] && inRanges(M[key].ranges, c)) { k = key; break; }
+      }
+      cache[c] = k; return k;
+    }
+    var cur = { style: 'normal', size: 10 };
+    function styleFor(k) { return plan.data[k][cur.style] ? cur.style : (plan.data[k][cur.style.replace('italic', '')] ? cur.style.replace('italic', '') || 'normal' : 'normal'); }
+    function runs(t) {
+      var out = []; var pend = '';
+      for (var i = 0; i < t.length; i += 1) {
+        var c = t.codePointAt(i); var ch = String.fromCodePoint(c); if (c > 0xffff) i += 1;
+        var k = /\s/.test(ch) ? null : (fontOf(c) || 'latin');
+        if (k === null) { if (out.length) out[out.length - 1].t += ch; else pend += ch; continue; }
+        if (out.length && out[out.length - 1].k === k) out[out.length - 1].t += ch;
+        else out.push({ k: k, t: (out.length ? '' : pend) + ch });
+      }
+      if (!out.length && pend) out.push({ k: 'latin', t: pend });
+      return out;
+    }
+    function setRun(k) { pdf.setFont('noto-' + k, styleFor(k)); pdf.setFontSize(cur.size); }
+    function width(t) {
+      return runs(t).reduce(function (w, r) { setRun(r.k); return w + pdf.getTextWidth(r.t); }, 0);
+    }
+    function isRtl(t) {
+      var rs = runs(t);
+      for (var i = 0; i < rs.length; i += 1) { if (/\S/.test(rs[i].t) && !/^[\s\d\p{P}\p{S}]+$/u.test(rs[i].t)) return !!M[rs[i].k].rtl; }
+      return false;
+    }
+    function split(t, maxW) {
+      var lines = [];
+      String(t).split('\n').forEach(function (para) {
+        var toks = para.match(/\s+|[^\s]/gu) ? para.match(new RegExp('\\s+|' + CJK_RE.source + '|[^\\s\\u2E80-\\u2FDF\\u3000-\\u30FF\\u3100-\\u31FF\\u3400-\\u4DBF\\u4E00-\\u9FFF\\uAC00-\\uD7AF\\uF900-\\uFAFF\\uFF00-\\uFFEF]+', 'g')) : [];
+        var line = '';
+        toks.forEach(function (tok) {
+          var cand = line + tok;
+          if (!line || width(cand) <= maxW) { line = cand; }
+          else { lines.push(line.replace(/\s+$/, '')); line = /^\s+$/.test(tok) ? '' : tok; }
+          while (width(line) > maxW && line.length > 1) {
+            var n = line.length - 1; while (n > 1 && width(line.slice(0, n)) > maxW) n -= 1;
+            lines.push(line.slice(0, n)); line = line.slice(n);
+          }
+        });
+        lines.push(line.replace(/\s+$/, '') || ' ');
+      });
+      return lines;
+    }
+    /** Écrit une ligne ; align 'left' (ou 'right'). Une ligne à base RTL est alignée à droite. */
+    function draw(t, xL, xR, y, align) {
+      var rs = runs(t);
+      var rtl = isRtl(t);
+      var ws = rs.map(function (r) { setRun(r.k); return pdf.getTextWidth(r.t); });
+      var total = ws.reduce(function (a, b) { return a + b; }, 0);
+      if (rtl) {
+        var x = (align === 'left' && !rtl) ? xL + total : xR;
+        rs.forEach(function (r, i) { x -= ws[i]; setRun(r.k); pdf.text(r.t, x, y); });
+      } else {
+        var x2 = align === 'right' ? xR - total : xL;
+        rs.forEach(function (r, i) { setRun(r.k); pdf.text(r.t, x2, y); x2 += ws[i]; });
+      }
+    }
+    return {
+      font: function (st) {
+        cur = { style: st.bold && st.italic ? 'bolditalic' : st.bold ? 'bold' : st.italic ? 'italic' : 'normal', size: st.size };
+        pdf.setFontSize(st.size);
+        var c = st.color || [26, 24, 20];
+        pdf.setTextColor(c[0], c[1], c[2]);
+      },
+      split: split,
+      draw: draw,
+    };
+  }
+
+  /**
+   * PDF direct. Sans `fonts` : Helvetica (WinAnsi) ou null si le texte en sort.
+   * Avec `fonts` (loadPdfFonts) : polices Noto embarquées ; null si un caractère n'est pas couvert.
+   */
+  function renderPdf(doc, jspdfNs, fonts) {
     var ns = jspdfNs || (typeof globalThis !== 'undefined' && globalThis.jspdf);
     if (!ns || !ns.jsPDF) throw new Error('jsPDF missing');
     var paras = flattenBlocks(doc).map(function (x) { return Object.assign({}, x, { text: pdfText(x.text) }); });
-    if (!paras.every(function (x) { return pdfSafe(x.text); })) return null;
+    var safe = paras.every(function (x) { return pdfSafe(x.text); }) && pdfSafe(pdfText(doc.title || ''));
+    if (!safe && !fonts) return null;
+    if (!safe && !pdfFontPlan(paras.map(function (x) { return x.text || ''; }).concat([pdfText(doc.title || '')]), fonts.manifest, doc.lang)) return null;
     var a4 = (doc.pageFormat || (doc.meta && doc.meta.pageFormat)) === 'a4';
     var pdf = new ns.jsPDF({ unit: 'pt', format: a4 ? 'a4' : 'letter', compress: true });
     pdf.setProperties({ title: pdfText(doc.title || ''), creator: 'Mutua' });
+    if (doc.lang && pdf.setLanguage) { try { pdf.setLanguage(doc.lang); } catch (e) { /* ignore */ } }
     var W = pdf.internal.pageSize.getWidth();
     var H = pdf.internal.pageSize.getHeight();
     var M = 60; var BOTTOM = H - 64;
     var y = M; var first = true;
+    var uw = safe ? null : unicodeWriter(pdf, fonts);
     function font(st) {
+      if (uw) return uw.font(st);
       pdf.setFont('helvetica', st.bold && st.italic ? 'bolditalic' : st.bold ? 'bold' : st.italic ? 'italic' : 'normal');
       pdf.setFontSize(st.size);
       var c = st.color || [26, 24, 20];
       pdf.setTextColor(c[0], c[1], c[2]);
     }
-    function lineH(st) { return st.size * 1.35; }
+    function lineH(st) { return st.size * (uw ? 1.45 : 1.35); }
     paras.forEach(function (x, i) {
       var st = PDF_STYLES[x.style] || PDF_STYLES.Body;
       if (x.breakBefore && !first) { pdf.addPage(); y = M; }
       else if (y > M) y += (st.before || 0);
       font(st);
       var indent = st.indent || 0;
-      var lines = pdf.splitTextToSize(x.text || ' ', W - 2 * M - indent);
+      var lines = uw ? uw.split(x.text || ' ', W - 2 * M - indent) : pdf.splitTextToSize(x.text || ' ', W - 2 * M - indent);
       var need = lines.length * lineH(st);
       if (st.keepNext && paras[i + 1]) {
         var ns2 = PDF_STYLES[paras[i + 1].style] || PDF_STYLES.Body;
@@ -1951,7 +2122,8 @@
       if (y + Math.min(need, lineH(st) * 3) > BOTTOM) { pdf.addPage(); y = M; }
       lines.forEach(function (ln) {
         if (y + lineH(st) > BOTTOM) { pdf.addPage(); y = M; font(st); }
-        pdf.text(ln, M + indent, y + st.size);
+        if (uw) uw.draw(ln, M + indent, W - M - indent, y + st.size, 'left');
+        else pdf.text(ln, M + indent, y + st.size);
         y += lineH(st);
       });
       y += st.after || 0;
@@ -1963,14 +2135,21 @@
       pdf.setPage(pg);
       font(PDF_STYLES.Footer);
       var label = footTitle.length > 90 ? footTitle.slice(0, 87) + '...' : footTitle;
-      pdf.text(label + ' · ' + pg + ' / ' + n, W - M, H - 32, { align: 'right' });
+      if (uw) uw.draw(label + ' · ' + pg + ' / ' + n, M, W - M, H - 32, 'right');
+      else pdf.text(label + ' · ' + pg + ' / ' + n, W - M, H - 32, { align: 'right' });
     }
     return pdf;
   }
 
-  async function downloadPdf(doc, jspdfNs) {
+  async function downloadPdf(doc, jspdfNs, opts) {
     var pdf = null;
-    try { pdf = renderPdf(doc, jspdfNs); } catch (e) { pdf = null; }
+    try {
+      pdf = renderPdf(doc, jspdfNs);
+      if (!pdf) {
+        var fonts = await loadPdfFonts(doc, opts && opts.fonts);
+        if (fonts) pdf = renderPdf(doc, jspdfNs, fonts);
+      }
+    } catch (e) { pdf = null; }
     if (!pdf) return printPdf(doc);
     var name = 'dossier-complet-' + slugOf(doc) + '.pdf';
     if (typeof document === 'undefined') return { supported: true, method: 'pdf', data: pdf.output('arraybuffer') };
@@ -2002,6 +2181,8 @@
     downloadMasterHtml: downloadHtml,
     downloadPdf: downloadPdf,
     renderPdf: renderPdf,
+    loadPdfFonts: loadPdfFonts,
+    pdfFontPlan: pdfFontPlan,
     printPdf: printPdf,
     renderDocx: renderDocx,
     downloadDocx: downloadDocx,
