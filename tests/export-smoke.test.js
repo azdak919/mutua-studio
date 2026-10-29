@@ -115,6 +115,27 @@ test('dossier: summary, single legal notice on page 2, anti-capture, no in-body 
   assert.ok(html.indexOf('<section class="master-legal-notice"') < html.indexOf('<nav class="master-toc"'), 'notice before TOC');
   assert.strictEqual((html.match(/not legal advice/gi) || []).length, 1, 'legal-advice wording only once');
   assert.ok(html.includes('legislation.qld.gov.au'), 'official source in HTML');
+  // Clauses de survie par défaut (réserve, rachat, blocage des actifs, manuel).
+  assert.ok(/at least 10% of the surplus goes to an indivisible reserve, until it reaches 50% of the share capital/.test(html), 'reserve clause');
+  assert.ok(/repaid at par value within at most 3 years/.test(html), 'redemption clause');
+  assert.ok(/At most 10% of the share capital is redeemed per financial year/.test(html), 'redemption cap');
+  assert.ok(/never to members/.test(html) && /conversion into another type of company requires three quarters/i.test(html), 'asset lock');
+  assert.ok(/Before you incorporate/.test(html) && /The first 3 years/.test(html), 'handbook checklist');
+  assert.ok(/Get support: Business Council of Co-operatives and Mutuals — https:\/\/bccm.coop\//.test(html), 'support line');
+  assert.ok(/within 6 months of election/.test(html), 'board training');
+  assert.ok(/presents the financial statements/.test(html), 'annual meeting');
+  assert.ok(/Graduated sanctions/.test(html) && /Conflict of interest policy/.test(html), 'disputes and COI');
+});
+
+test('survival defaults: local law wins when stricter', () => {
+  const SV = require(path.join(ROOT, 'web/assets/governance/mutua-survival-defaults.js'));
+  assert.strictEqual(SV.resolve('it').reservePct, 30);
+  assert.strictEqual(SV.resolve('es').reservePct, 20);
+  assert.strictEqual(SV.resolve('fr').reserveCap, 'capital');
+  assert.strictEqual(SV.resolve('us-ny').reservePct, 10);
+  assert.strictEqual(SV.resolve('it', { reservePct: 5 }).reservePct, 30, 'cannot go below law');
+  assert.strictEqual(SV.resolve('us-ny', { redemptionYears: 9 }).redemptionYears, 3, 'max 3 years');
+  assert.strictEqual(SV.resolve('xx').support.url, 'https://ica.coop/');
 });
 
 test('governance engine emits EN resilience titles when model.lang=en', () => {

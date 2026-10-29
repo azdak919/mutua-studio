@@ -28,6 +28,7 @@
   <script src="assets/mutua-generator.js" defer></script>
   <script src="assets/governance/mutua-governance-engine.js" defer></script>
   <script src="assets/governance/mutua-governance-ui.js" defer></script>
+  <script src="assets/governance/mutua-survival-defaults.js" defer></script>
   <script src="assets/governance/governance-document-assembler.js" defer></script>
   <!-- Vendored for GitHub Pages (node_modules is not published). CDN fallback in ensureJSZip(). -->
   <script src="assets/vendor/jszip.min.js"></script>
@@ -202,6 +203,17 @@
             </div>
           </div>
           <input type="checkbox" id="reserve-impartageable" checked hidden aria-hidden="true">
+          <p class="mt-4 text-sm text-muted" id="survie-resume"><span id="survie-resume-text"></span> · <button type="button" class="jur-identity__change" id="survie-modifier">Edit</button></p>
+          <div class="form-grid form-grid--2 mt-3" id="survie-edit" hidden>
+            <div>
+              <label class="field-label" for="reserve-pct">Reserve (% of surplus)</label>
+              <input type="number" id="reserve-pct" value="10" min="10" max="100" class="form-input input">
+            </div>
+            <div>
+              <label class="field-label" for="rachat-annees">Share redemption (years, max. 3)</label>
+              <input type="number" id="rachat-annees" value="3" min="1" max="3" class="form-input input">
+            </div>
+          </div>
         </div>
       </div>
       </section>
@@ -581,6 +593,10 @@ window.addEventListener('DOMContentLoaded', function () {
         officialSource: (pack.law && pack.law.source_url) ||
           (pack.legalSources && pack.legalSources[0] && pack.legalSources[0].url) || '',
         sourceUrl: (pack.law && pack.law.source_url) || '',
+        survival: window.MutuaSurvival ? MutuaSurvival.resolve(jur, {
+          reservePct: Number((document.getElementById('reserve-pct') || {}).value),
+          redemptionYears: Number((document.getElementById('rachat-annees') || {}).value),
+        }) : null,
         lawName: (pack.law && pack.law.name) ||
           (pack.legalSources && pack.legalSources[0] && pack.legalSources[0].name) || '',
       };
@@ -802,6 +818,35 @@ window.addEventListener('DOMContentLoaded', function () {
     }).observe(finalStep, { attributes: true, attributeFilter: ['class', 'hidden', 'style'] });
   }
 });
+</script>
+<script>
+(function () {
+  function init() {
+    if (!window.MutuaSurvival) return;
+    var jur = ''; try { jur = (new URLSearchParams(location.search)).get('jur') || 'ca-qc'; } catch (e) {}
+    var pct = document.getElementById('reserve-pct');
+    var yrs = document.getElementById('rachat-annees');
+    var out = document.getElementById('survie-resume-text');
+    var btn = document.getElementById('survie-modifier');
+    var box = document.getElementById('survie-edit');
+    if (!pct || !yrs || !out) return;
+    var base = MutuaSurvival.resolve(jur);
+    pct.min = String(base.reserveMinPct);
+    if (Number(pct.value) < base.reserveMinPct) pct.value = String(base.reserveMinPct);
+    function fr() { return String(document.documentElement.lang || '').toLowerCase().indexOf('fr') === 0; }
+    function render() {
+      var s = MutuaSurvival.resolve(jur, { reservePct: Number(pct.value), redemptionYears: Number(yrs.value) });
+      out.textContent = MutuaSurvival.summaryLine(s, fr());
+      if (btn) btn.textContent = fr() ? 'Modifier' : 'Edit';
+    }
+    pct.addEventListener('change', function () { if (Number(pct.value) < base.reserveMinPct) pct.value = String(base.reserveMinPct); render(); });
+    yrs.addEventListener('change', function () { var v = Math.max(1, Math.min(3, Math.round(Number(yrs.value) || 3))); yrs.value = String(v); render(); });
+    if (btn && box) btn.addEventListener('click', function () { box.hidden = !box.hidden; });
+    render();
+    new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
 </script>
 </body>
 </html>

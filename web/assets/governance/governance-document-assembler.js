@@ -675,6 +675,9 @@
     var identity = ctx.identity;
     var mission = ctx.mission;
     var out = {};
+    var SV = (typeof window !== 'undefined' && window.MutuaSurvival) ||
+      (typeof require === 'function' ? (function () { try { return require('./mutua-survival-defaults.js'); } catch (e) { return null; } })() : null);
+    var S = (packMeta && packMeta.survival) || (SV ? SV.resolve(packMeta && (packMeta.leafId || packMeta.jurisdiction)) : null);
 
     function CO(source, text) {
       void sourceLabel; return { type: 'callout', source: source, label: '', text: text };
@@ -900,6 +903,12 @@
         }).reduce(function (a, b) { return a.concat(b); }, [])
         : [CO('open_question', fr ? 'Règles de réunion à définir.' : 'Meeting rules to define.')],
     };
+    out.meetings.blocks = out.meetings.blocks.concat([
+      H2('', fr ? 'Assemblée annuelle' : 'Annual meeting'),
+      P(fr
+        ? 'L’assemblée annuelle se tient dans les ' + ((S && S.agmMonths) || 4) + ' mois suivant la fin de l’exercice, ou dans le délai légal s’il est plus court. Le conseil y présente les états financiers. Les membres reçoivent aussi un rapport financier simple au moins deux fois par an.'
+        : 'The annual meeting is held within ' + ((S && S.agmMonths) || 4) + ' months after the financial year ends, or within the legal deadline if shorter. The board presents the financial statements there. Members also receive a simple financial report at least twice a year.'),
+    ]);
 
     var cont0 = (modules.continuityPlan && modules.continuityPlan.continuity) || model.continuity || {};
     var ac = model.antiCapture || {};
@@ -919,7 +928,7 @@
             'Mandat de ' + plural(term0, 'an', 'ans') + ' ; au plus ' + maxCons + ' mandats consécutifs, puis une pause d’au moins un an.',
             'En cas d’égalité des voix, la proposition est rejetée. La présidence n’a pas de voix prépondérante.',
             'La présidence ne peut pas imposer un vote. Une question demandée par le conseil ou par 10 % des membres est inscrite à l’ordre du jour.',
-            'Modifier la mission ou les statuts exige les deux tiers des voix exprimées en assemblée ; dissoudre en exige les trois quarts.',
+            'Modifier la mission ou les statuts exige les deux tiers des voix exprimées en assemblée ; dissoudre ou convertir la coopérative en une autre forme de société en exige les trois quarts.',
           ]
           : [
             'One member, one vote, regardless of the number of shares held.',
@@ -928,7 +937,7 @@
             plural(term0, 'year', 'years', true) + ' terms; at most ' + maxCons + ' consecutive terms, then a break of at least one year.',
             'A tied vote means the motion is rejected. The chair has no casting vote.',
             'The chair cannot force a vote. An item requested by the board or by 10% of members goes on the agenda.',
-            'Amending the mission or the bylaws requires two thirds of votes cast at the assembly; dissolution requires three quarters.',
+            'Amending the mission or the bylaws requires two thirds of votes cast at the assembly; dissolution or conversion into another type of company requires three quarters.',
           ]),
       ],
     };
@@ -945,10 +954,11 @@
           : CO('recommendation', fr
             ? 'Prévoir des contrôles financiers (budget, signatures) dans une politique.'
             : 'Provide financial controls (budget, signatures) in a policy.'),
-        CO('mutua_safeguard', fr
-          ? 'Les réserves impartageables, le cas échéant, protègent la mission.'
-          : 'Indivisible reserves, where applicable, protect the mission.'),
-      ],
+        S && SV ? H2('1', fr ? 'Réserve impartageable' : 'Indivisible reserve') : null,
+        S && SV ? P(SV.reserveSentence(S, fr)) : null,
+        S && SV ? H2('2', fr ? 'Remboursement des parts' : 'Share redemption') : null,
+        S && SV ? P(SV.redemptionSentence(S, fr)) : null,
+      ].filter(Boolean),
     };
 
     var cont = (modules.continuityPlan && modules.continuityPlan.continuity) || model.continuity || {};
@@ -967,6 +977,9 @@
             return humanId(v.trigger, lang) + ' → ' + humanId(v.appointmentAuthority, lang);
           }))
           : null,
+        P(fr
+          ? 'Chaque nouvel administrateur suit une courte formation dans les ' + ((S && S.boardTrainingMonths) || 6) + ' mois suivant son élection (rôles, finances, conflits d’intérêts, principes coopératifs) et reçoit les statuts, le règlement et les derniers états financiers.'
+          : 'Each new director completes a short training within ' + ((S && S.boardTrainingMonths) || 6) + ' months of election (roles, finances, conflicts of interest, co-operative principles) and receives the articles, the by-laws and the latest financial statements.'),
         cont.staggeredElections
           ? CO('recommendation', fr
             ? 'L’alternance des mandats favorise la continuité tout en limitant la concentration du pouvoir.'
@@ -989,6 +1002,17 @@
         OL(fr
           ? ['Avis écrit', 'Faits', 'Délai de réponse', 'Droit de répondre', 'Décideur impartial', 'Décision motivée', 'Sanction proportionnelle', 'Appel', 'Confidentialité', 'Dossier']
           : ['Written notice', 'Facts', 'Response time', 'Right to respond', 'Impartial decision-maker', 'Reasoned decision', 'Proportional sanction', 'Appeal', 'Confidentiality', 'Record']),
+        H2('2', fr ? 'Règlement des conflits par étapes' : 'Step-by-step dispute resolution'),
+        OL(fr
+          ? ['Discussion directe entre les personnes concernées.', 'Médiation par une personne neutre ou par la fédération.', 'Décision de l’assemblée ou arbitrage.']
+          : ['Direct discussion between the people involved.', 'Mediation by a neutral person or by the federation.', 'Decision by the assembly or arbitration.']),
+        P(fr
+          ? 'Sanctions graduées : avertissement, puis suspension, puis exclusion par l’assemblée. Le membre a toujours le droit d’être entendu.'
+          : 'Graduated sanctions: warning, then suspension, then expulsion by the assembly. The member always has the right to be heard.'),
+        H2('3', fr ? 'Politique sur les conflits d’intérêts' : 'Conflict of interest policy'),
+        UL(fr
+          ? ['Chaque administrateur déclare par écrit, chaque année, ses intérêts pouvant entrer en conflit avec ceux de la coopérative.', 'La personne en conflit le déclare, quitte la discussion et ne vote pas.', 'Le procès-verbal note la déclaration et le retrait.', 'Un contrat avec un administrateur ou un proche est approuvé par le conseil sans cette personne, aux conditions du marché.']
+          : ['Each director declares in writing, every year, interests that could conflict with the co-operative’s.', 'A person with a conflict declares it, leaves the discussion and does not vote.', 'The minutes record the declaration and the withdrawal.', 'A contract with a director or a relative is approved by the board without that person, at market terms.']),
       ],
     };
 
@@ -1046,7 +1070,8 @@
               : (fr ? 'non définie' : 'not defined')),
           ])
           : CO('open_question', fr ? 'Dissolution non modélisée.' : 'Dissolution not modelled.'),
-        dis.defined && !dis.assetDestinationDefined
+        S && SV ? P(SV.assetLockSentence(S, fr)) : null,
+        dis.defined && !dis.assetDestinationDefined && !(S && SV)
           ? CO('professional', fr ? 'Destination des actifs à compléter avant adoption.' : 'Asset destination required before adoption.')
           : null,
       ].filter(Boolean),
@@ -1078,7 +1103,18 @@
         UL(fr
           ? ['Un membre, une voix.', 'Le conseil gère le courant ; l’assemblée garde la mission.', 'Conflits d’intérêts déclarés et récusation.', 'Urgences ratifiées dans les délais.']
           : ['One member, one vote (subject to legal classes).', 'Board runs day-to-day; assembly keeps the mission.', 'Conflicts disclosed with recusal.', 'Emergencies ratified on time.']),
-      ],
+        H2('1', fr ? 'Avant de vous constituer' : 'Before you incorporate'),
+        UL(fr
+          ? ['Un plan d’affaires d’une page : besoin servi, clients ou usagers, revenus, coûts, seuil de rentabilité.', 'Un budget de la première année.', 'L’engagement financier écrit de chaque fondateur : parts souscrites et date de paiement.']
+          : ['A one-page business plan: need served, customers or users, revenue, costs, break-even point.', 'A first-year budget.', 'A written financial commitment from each founder: shares subscribed and payment date.']),
+        H2('2', fr ? 'Les 3 premières années' : 'The first 3 years'),
+        OL(fr
+          ? ['Trimestre 1 : ouvrir le compte bancaire, mettre en place la tenue de livres, adopter le budget.', 'Trimestre 2 : former les administrateurs (dans les 6 mois) ; adopter la politique sur les conflits d’intérêts.', 'Trimestre 3 : premier rapport financier simple aux membres.', 'Trimestre 4 : clore l’exercice ; préparer les états financiers.', 'Année 2, début : première assemblée annuelle avec les états financiers ; affecter la réserve.', 'Année 2 : comparer le réel au plan d’affaires et l’ajuster ; adhérer à une fédération ou à un réseau.', 'Année 3 : renouveler une partie du conseil ; former les nouveaux administrateurs ; revoir le plan pour les années 4 et 5, période où beaucoup de coopératives ferment.']
+          : ['Quarter 1: open the bank account, set up bookkeeping, adopt the budget.', 'Quarter 2: train the directors (within 6 months); adopt the conflict of interest policy.', 'Quarter 3: first simple financial report to members.', 'Quarter 4: close the financial year; prepare the financial statements.', 'Early year 2: first annual meeting with the financial statements; allocate the reserve.', 'Year 2: compare actuals with the business plan and adjust; join a federation or network.', 'Year 3: renew part of the board; train new directors; review the plan for years 4 and 5, when many co-operatives close.']),
+        S && S.support
+          ? P((fr ? 'Se faire accompagner : ' : 'Get support: ') + ((!fr && S.support.nameEn) || S.support.name) + ' — ' + S.support.url)
+          : null,
+      ].filter(Boolean),
     };
 
     var openQ = modules.openQuestions || model.openQuestions || [];
