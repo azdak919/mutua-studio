@@ -18,7 +18,7 @@ concurrency:
 jobs:
   test:
     name: test
-    runs-on: ubuntu-24.04
+    runs-on: ${{ vars.RUNNER_MODE == 'self' && fromJSON('["self-hosted","mutua"]') || 'ubuntu-24.04' }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -44,7 +44,7 @@ jobs:
 
   e2e:
     name: e2e toutes juridictions
-    runs-on: ubuntu-24.04
+    runs-on: ${{ vars.RUNNER_MODE == 'self' && fromJSON('["self-hosted","mutua"]') || 'ubuntu-24.04' }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
