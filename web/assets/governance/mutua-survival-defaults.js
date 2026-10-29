@@ -195,9 +195,7 @@
   }
 
   function reserveSentence(s, fr) {
-    var base = fr
-      ? 'Chaque année, au moins ' + s.reservePct + ' % de l’excédent est versé à une réserve impartageable'
-      : 'Each year, at least ' + s.reservePct + '% of the surplus goes to an indivisible reserve';
+    var base = DI.pickF(fr, 'Each year, at least {pct}% of the surplus goes to an indivisible reserve', { pct: s.reservePct });
     var cap = s.reserveCap === 'none'
       ? (DI.pick(fr, ', whatever its amount'))
       : s.reserveCap === 'law'
@@ -206,26 +204,23 @@
         ? (DI.pick(fr, ', until it equals the share capital'))
         : (DI.pick(fr, ', until it reaches 50% of the share capital'));
     var tail = DI.pick(fr, '. It is never shared among members.');
-    var law = s.lawRef ? (fr ? ' (minimum légal : ' + s.lawRef.fr + ')' : ' (legal minimum: ' + s.lawRef.en + ')') : '';
+    var law = s.lawRef ? DI.pickF(fr, ' (legal minimum: {ref})', { ref: fr ? s.lawRef.fr : DI.pick(fr, s.lawRef.en) }) : '';
     return base + cap + law + tail;
   }
 
   function redemptionSentence(s, fr) {
-    return fr
-      ? 'Les parts sont remboursées à leur valeur nominale, dans un délai d’au plus ' + s.redemptionYears + ' an' + (s.redemptionYears > 1 ? 's' : '') + '. Au plus ' + s.redemptionCapPct + ' % du capital social est racheté par exercice. Le conseil suspend les rachats si la solvabilité de la coopérative est menacée.'
-      : 'Shares are repaid at par value within at most ' + s.redemptionYears + ' year' + (s.redemptionYears > 1 ? 's' : '') + '. At most ' + s.redemptionCapPct + '% of the share capital is redeemed per financial year. The board suspends redemptions if the co-operative’s solvency is at risk.';
+    return DI.pickF(fr, s.redemptionYears > 1
+      ? 'Shares are repaid at par value within at most {y} years. At most {pct}% of the share capital is redeemed per financial year. The board suspends redemptions if the co-operative’s solvency is at risk.'
+      : 'Shares are repaid at par value within at most {y} year. At most {pct}% of the share capital is redeemed per financial year. The board suspends redemptions if the co-operative’s solvency is at risk.', { y: s.redemptionYears, pct: s.redemptionCapPct });
   }
 
   function assetLockSentence(s, fr) {
-    return fr
-      ? 'À la dissolution ou à la conversion, l’actif net restant après le paiement des dettes et le remboursement des parts va à une autre coopérative, à une fédération ou à un organisme sans but lucratif de même mission, jamais aux membres. La conversion en une autre forme de société exige les ' + s.conversionMajority + ' des voix exprimées, comme la dissolution.' + (s.assetLockLaw ? ' ' + s.assetLockLaw.fr : '')
-      : 'On dissolution or conversion, the net assets left after paying debts and repaying shares go to another co-operative, a federation or a non-profit with the same mission, never to members. Conversion into another type of company requires ' + (s.conversionMajority === '3/4' ? 'three quarters' : s.conversionMajority) + ' of votes cast, like dissolution.' + (s.assetLockLaw ? ' ' + s.assetLockLaw.en : '');
+    var maj = fr ? s.conversionMajority : (s.conversionMajority === '3/4' ? DI.pick(fr, 'three quarters') : s.conversionMajority);
+    return DI.pickF(fr, 'On dissolution or conversion, the net assets left after paying debts and repaying shares go to another co-operative, a federation or a non-profit with the same mission, never to members. Conversion into another type of company requires {maj} of votes cast, like dissolution.', { maj: maj }) + (s.assetLockLaw ? ' ' + (fr ? s.assetLockLaw.fr : DI.pick(fr, s.assetLockLaw.en)) : '');
   }
 
   function summaryLine(s, fr) {
-    return fr
-      ? 'Réserve : ' + s.reservePct + ' % · Rachat des parts étalé sur ' + s.redemptionYears + ' an' + (s.redemptionYears > 1 ? 's' : '')
-      : 'Reserve: ' + s.reservePct + '% · Share redemption over ' + s.redemptionYears + ' year' + (s.redemptionYears > 1 ? 's' : '');
+    return DI.pickF(fr, s.redemptionYears > 1 ? 'Reserve: {pct}% · Share redemption over {y} years' : 'Reserve: {pct}% · Share redemption over {y} year', { pct: s.reservePct, y: s.redemptionYears });
   }
 
   return {
