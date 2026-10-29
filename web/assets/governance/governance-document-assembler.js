@@ -1721,8 +1721,10 @@
   // ---- Polices Noto (OFL) embarquées pour les écritures hors WinAnsi ----
   // Latin étendu, grec, cyrillique, vietnamien : Noto Sans ; arabe, hébreu : RTL
   // (mise en forme arabe + bidi par jsPDF, ordre des segments géré ici) ;
-  // chinois, japonais, coréen : Noto Sans SC/JP/KR. Écritures à mise en forme
-  // complexe (devanagari, thaï…) : pas de police ici → impression navigateur.
+  // chinois, japonais, coréen : Noto Sans SC/JP/KR. Devanagari (hindi, marathi) :
+  // glyphes mis en forme par HarfBuzz (WASM, chargé à la demande) et dessinés en
+  // contours, avec le texte Unicode invisible par-dessus (recherche, copie, lecteurs
+  // d'écran). Autres écritures complexes (thaï…) : impression navigateur.
   var PDF_FONT_BASE = (function () {
     try {
       var s = typeof document !== 'undefined' && document.currentScript;
@@ -1730,6 +1732,7 @@
     } catch (e) { /* ignore */ }
     return 'assets/fonts/noto/';
   })();
+  var HB_URL = PDF_FONT_BASE.replace(/fonts\/noto\/$/, 'vendor/harfbuzzjs/index.mjs');
   var CJK_RE = /[\u2E80-\u2FDF\u3000-\u30FF\u3100-\u31FF\u3400-\u4DBF\u4E00-\u9FFF\uAC00-\uD7AF\uF900-\uFAFF\uFF00-\uFFEF]/;
 
   function inRanges(r, c) {
@@ -1749,7 +1752,7 @@
     var l = langBase(lang || '');
     var cjk = l === 'ja' ? 'jp' : l === 'ko' ? 'kr' : l === 'zh' ? 'sc'
       : /[\uAC00-\uD7AF\u1100-\u11FF]/.test(all) ? 'kr' : /[\u3040-\u30FF]/.test(all) ? 'jp' : 'sc';
-    var order = ['latin', 'arabic', 'hebrew', cjk].filter(function (k) { return manifest.fonts[k]; });
+    var order = ['latin', 'arabic', 'hebrew', 'devanagari', cjk].filter(function (k) { return manifest.fonts[k]; });
     var need = {}; var cache = {};
     for (var i = 0; i < all.length; i += 1) {
       var c = all.codePointAt(i); if (c > 0xffff) i += 1;
@@ -1788,7 +1791,15 @@
       var styles = Object.keys(files);
       for (var j = 0; j < styles.length; j += 1) {
         var buf = await read(files[styles[j]]);
-        plan.data[keys[i]][styles[j]] = b64OfBytes(buf instanceof Uint8Array ? buf : new Uint8Array(buf));
+        var u8 = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
+        plan.data[keys[i]][styles[j]] = b64OfBytes(u8);
+        if (manifest.fonts[keys[i]].shaper === 'harfbuzz') {
+          var hb = opts.harfbuzz || await import(opts.harfbuzzUrl || HB_URL);
+          var face = new hb.Face(new hb.Blob(u8));
+          plan.shapers = plan.shapers || {};
+          plan.shapers[keys[i]] = plan.shapers[keys[i]] || { hb: hb, upem: face.upem, fonts: {} };
+          plan.shapers[keys[i]].fonts[styles[j]] = new hb.Font(face);
+        }
       }
     }
     return plan;
@@ -1834,7 +1845,56 @@
       return out;
     }
     function setRun(k) { pdf.setFont('noto-' + k, styleFor(k)); pdf.setFontSize(cur.size); }
-    function runW(r) { setRun(r.k); return pdf.getTextWidth(r.t); }
+    var SH = plan.shapers || {}; var shapeCache = {};
+    /** Mise en forme HarfBuzz d'un segment : glyphes, avances et décalages (unités de la police). */
+    function shaped(r) {
+      var st = styleFor(r.k); var key = r.k + '|' + st + '|' + r.t;
+      if (shapeCache[key]) return shapeCache[key];
+      var S = SH[r.k]; var font = S.fonts[st] || S.fonts.normal;
+      var buf = new S.hb.Buffer(); buf.addText(r.t); buf.guessSegmentProperties(); S.hb.shape(font, buf);
+      var pos = buf.getGlyphPositions();
+      var out = { font: font, upem: S.upem, glyphs: buf.getGlyphInfos().map(function (g, i) { return { id: g.codepoint, p: pos[i] }; }) };
+      out.adv = out.glyphs.reduce(function (w, g) { return w + g.p.xAdvance; }, 0);
+      if (buf.destroy) buf.destroy();
+      shapeCache[key] = out; return out;
+    }
+    /** Contour SVG d'un glyphe (y vers le haut) → chemin jsPDF absolu (y vers le bas). */
+    function glyphPath(svg, ox, oy, k) {
+      var ops = []; var cx = 0; var cy = 0;
+      var re = /([MLQCZ])([^MLQCZ]*)/g; var m;
+      while ((m = re.exec(svg))) {
+        var n = (m[2].match(/-?[\d.]+(?:e-?\d+)?/g) || []).map(Number);
+        var X = function (v) { return ox + v * k; }; var Y = function (v) { return oy - v * k; };
+        if (m[1] === 'M') { ops.push({ op: 'm', c: [X(n[0]), Y(n[1])] }); cx = n[0]; cy = n[1]; }
+        else if (m[1] === 'L') { ops.push({ op: 'l', c: [X(n[0]), Y(n[1])] }); cx = n[0]; cy = n[1]; }
+        else if (m[1] === 'Q') {
+          var c1x = cx + 2 / 3 * (n[0] - cx); var c1y = cy + 2 / 3 * (n[1] - cy);
+          var c2x = n[2] + 2 / 3 * (n[0] - n[2]); var c2y = n[3] + 2 / 3 * (n[1] - n[3]);
+          ops.push({ op: 'c', c: [X(c1x), Y(c1y), X(c2x), Y(c2y), X(n[2]), Y(n[3])] }); cx = n[2]; cy = n[3];
+        } else if (m[1] === 'C') { ops.push({ op: 'c', c: [X(n[0]), Y(n[1]), X(n[2]), Y(n[3]), X(n[4]), Y(n[5])] }); cx = n[4]; cy = n[5]; }
+        else ops.push({ op: 'h', c: [] });
+      }
+      return ops;
+    }
+    /** Segment mis en forme : contours remplis à la couleur du texte, puis texte Unicode invisible. */
+    function drawShaped(r, x, y, w) {
+      var sh = shaped(r); var k = cur.size / sh.upem; var gx = 0;
+      var c = cur.color || [26, 24, 20];
+      pdf.setFillColor(c[0], c[1], c[2]);
+      sh.glyphs.forEach(function (g) {
+        var ops = glyphPath(sh.font.glyphToPath(g.id), x + (gx + g.p.xOffset) * k, y - g.p.yOffset * k, k);
+        if (ops.length) { pdf.path(ops); pdf.fill(); }
+        gx += g.p.xAdvance;
+      });
+      setRun(r.k);
+      // Texte invisible à la largeur mise en forme : sélection et extraction en Unicode logique.
+      var nat = pdf.getTextWidth(r.t);
+      pdf.text(r.t, x, y, { renderingMode: 'invisible', charSpace: nat && r.t.length > 1 ? (w - nat) / (r.t.length - 1) : 0 });
+    }
+    function runW(r) {
+      if (SH[r.k]) return shaped(r).adv * cur.size / shaped(r).upem;
+      setRun(r.k); return pdf.getTextWidth(r.t);
+    }
     function width(t) { return runs(t).reduce(function (w, r) { return w + runW(r); }, 0); }
     function baseRtl(rs) {
       for (var i = 0; i < rs.length; i += 1) { if (rs[i].dir !== 'n') return rs[i].dir === 'r'; }
@@ -1894,13 +1954,17 @@
       var ws = flat.map(runW);
       var total = ws.reduce(function (s, w) { return s + w; }, 0);
       var x = (rtl || align === 'right') ? xR - total : xL;
-      flat.forEach(function (r, i) { setRun(r.k); pdf.text(r.dir === 'r' ? rtlText(r) : r.t, x, y); x += ws[i]; });
+      flat.forEach(function (r, i) {
+        if (SH[r.k]) drawShaped(r, x, y, ws[i]);
+        else { setRun(r.k); pdf.text(r.dir === 'r' ? rtlText(r) : r.t, x, y); }
+        x += ws[i];
+      });
     }
     return {
       font: function (st) {
-        cur = { style: st.bold && st.italic ? 'bolditalic' : st.bold ? 'bold' : st.italic ? 'italic' : 'normal', size: st.size };
-        pdf.setFontSize(st.size);
         var c = st.color || [26, 24, 20];
+        cur = { style: st.bold && st.italic ? 'bolditalic' : st.bold ? 'bold' : st.italic ? 'italic' : 'normal', size: st.size, color: c };
+        pdf.setFontSize(st.size);
         pdf.setTextColor(c[0], c[1], c[2]);
       },
       split: split,

@@ -4,6 +4,7 @@ D='web/assets/fonts/noto'
 F={'latin':('NotoSans',['normal','bold','italic','bolditalic'],False),
    'arabic':('NotoSansArabic',['normal','bold'],True),
    'hebrew':('NotoSansHebrew',['normal','bold'],True),
+   'devanagari':('NotoSansDevanagari',['normal','bold'],False),
    'sc':('NotoSansSC',['normal'],False),'jp':('NotoSansJP',['normal'],False),'kr':('NotoSansKR',['normal'],False)}
 SUF={'normal':'Regular','bold':'Bold','italic':'Italic','bolditalic':'BoldItalic'}
 out={'license':'OFL-1.1 (OFL.txt)','fonts':{}}
@@ -16,5 +17,7 @@ for k,(base,styles,rtl) in F.items():
         else: r.append([s,p]); s=p=c
     r.append([s,p])
     out['fonts'][k]={'files':{st:f'{base}-{SUF[st]}.ttf' for st in styles},'rtl':rtl,'ranges':r}
+    # Écriture à mise en forme complexe : glyphes calculés par HarfBuzz (assets/vendor/harfbuzzjs).
+    if k=='devanagari': out['fonts'][k]['shaper']='harfbuzz'
 json.dump(out,open(f'{D}/manifest.json','w'),separators=(',',':'))
 print({k:len(v['ranges']) for k,v in out['fonts'].items()}, os.path.getsize(f'{D}/manifest.json'))
