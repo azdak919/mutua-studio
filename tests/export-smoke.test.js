@@ -99,7 +99,7 @@ test('dossier: summary, single legal notice on page 2, anti-capture, no in-body 
       officialSource: 'https://www.legislation.qld.gov.au/',
     },
     documentStatus: 'design_draft',
-    documentVersion: '0.1.0-draft',
+    documentVersion: '1.0.0',
     pageFormat: 'letter',
   });
   const html = Assembler.treeToHtml(doc);
