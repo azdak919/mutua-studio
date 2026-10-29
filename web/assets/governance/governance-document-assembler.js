@@ -491,7 +491,7 @@
       var def = sectionDefs[sid];
       if (!def) return;
       var isAnnex = sid.indexOf('annex_') === 0;
-      var isFront = sid === 'cover' || sid === 'toc';
+      var isFront = sid === 'cover' || sid === 'toc' || sid === 'notice';
       var number;
       if (isFront) {
         number = '';
@@ -565,6 +565,14 @@
       }
       if (s.id === 'toc') {
         (s.blocks || []).forEach(function (b) { blocks.push(b); });
+        return;
+      }
+      if (s.id === 'notice') {
+        blocks.push({
+          type: 'legalNotice',
+          title: s.title,
+          paragraphs: (s.blocks || []).map(function (b) { return b && b.text; }).filter(Boolean),
+        });
         return;
       }
       blocks.push({ type: 'h1', n: s.number, title: s.title, sectionId: s.id });
@@ -672,12 +680,19 @@
       }],
     };
 
+    // Seule page d'avis juridique du document : page 2, juste après la couverture.
     out.notice = {
-      title: fr ? 'Responsabilité' : 'Responsibility',
+      title: fr ? 'Avis juridique' : 'Legal notice',
       blocks: [
         P(fr
-          ? 'Mutua assemble un document unique de gouvernance ou de constitution. La vérification et tout usage officiel incombent à l’utilisateur. La loi locale prime.'
-          : 'Mutua assembles a single governance or constitution document. Verification and any official use are the user’s responsibility. Local law prevails.'),
+          ? 'Ce document est un brouillon produit automatiquement par Mutua à partir de vos réponses et des lois publiques du territoire choisi.'
+          : 'This document is a draft produced automatically by Mutua from your answers and the public laws of the chosen territory.'),
+        P(fr
+          ? 'Il ne constitue pas un avis juridique et ne remplace pas les conseils d’un professionnel. Faites-le relire avant tout dépôt officiel.'
+          : 'It is not legal advice and does not replace advice from a professional. Have it reviewed before any official filing.'),
+        P(fr
+          ? 'La loi applicable prime toujours sur le présent document. Aucune conformité n’est certifiée automatiquement.'
+          : 'Applicable law always prevails over this document. No compliance is certified automatically.'),
         !ctx.isAdopted
           ? P(fr
             ? 'Statut actuel : ' + ctx.statusText + '.'
@@ -716,9 +731,6 @@
         powerLines.length
           ? UL(powerLines)
           : P(fr ? 'Matrice des pouvoirs en annexe.' : 'See power matrix annex.'),
-        CO('professional', fr
-          ? 'Cette page est un résumé de conception. Les sections numérotées et la loi locale priment.'
-          : 'This page is a design summary. Numbered sections and local law prevail.'),
       ],
     };
 
@@ -740,23 +752,6 @@
             'Design safeguards (mission, reserved powers, emergency, resilience) labelled as such.',
             'Sources and pack fingerprint exposed for provenance.',
           ]),
-        H2('', fr ? 'Non-affirmations (droit / conformité)' : 'Non-claims (law / compliance)'),
-        UL(fr
-          ? [
-            'Document généré par Mutua; la vérification incombe à l’utilisateur.',
-            'Pas de certification automatique de conformité.',
-            'Statut de brouillon jusqu’à adoption par l’assemblée fondatrice.',
-            'Les packs scaffold fournissent une structure de base, pas un code local exhaustif.',
-          ]
-          : [
-            'Mutua-generated document; verification is the user’s responsibility.',
-            'Not an automatic compliance certification.',
-            'Draft until the founding assembly adopts it.',
-            'Scaffold packs provide a base structure, not exhaustive local code.',
-          ]),
-        CO('local_law', fr
-          ? 'Toute présentation marketing qui contredit cette page est incorrecte.'
-          : 'Any marketing claim that contradicts this page is incorrect.'),
       ],
     };
 
@@ -1348,6 +1343,10 @@
           parts.push('<tr><th scope="row">' + tx(row[0]) + '</th><td>' + tx(row[1]) + '</td></tr>');
         });
         parts.push('</tbody></table></header>');
+      } else if (b.type === 'legalNotice') {
+        parts.push('<section class="master-legal-notice" aria-label="' + tx(b.title) + '"><h2>' + tx(b.title) + '</h2>');
+        (b.paragraphs || []).forEach(function (pt) { parts.push('<p>' + tx(pt) + '</p>'); });
+        parts.push('</section>');
       } else if (b.type === 'toc') {
         // Plain list — items already carry their section numbers (avoid double numbering)
         parts.push('<nav class="master-toc" aria-label="' + tx(b.title) + '"><h2>' + tx(b.title) + '</h2><ul class="master-toc-list">');
@@ -1444,6 +1443,8 @@
       '.mutua-master > .master-toc{padding-top:0.25rem;}',
       /* TOC */
       '.master-toc{margin:1.5rem 0 1.75rem;page-break-after:always;break-after:page;}',
+      '.master-legal-notice{margin:2rem 0;page-break-after:always;break-after:page;}',
+      '.master-legal-notice h2{font-size:1.15rem;margin:0 0 1rem;}',
       '.master-toc h2{font-family:"IBM Plex Serif","Georgia",serif;font-size:1.15rem;margin:0 0 0.75rem;color:var(--brand-deep);',
       'border-bottom:2px solid var(--brand);padding-bottom:0.35rem;display:inline-block;}',
       '.master-toc-list{list-style:none;padding:0;margin:0.5rem 0 0;columns:1;}',
@@ -1528,6 +1529,10 @@
         p('Title', b.title || '');
         p('Subtitle', b.subtitle || '');
         (b.meta || []).forEach(function (row) { p('MetaLine', (row[0] || '') + ' : ' + (row[1] || '')); });
+      } else if (b.type === 'legalNotice') {
+        p('LegalNoticeTitle', b.title || '');
+        var lp = b.paragraphs || [];
+        lp.forEach(function (pt, k) { p(k === lp.length - 1 ? 'LegalNoticeEnd' : 'Body', pt); });
       } else if (b.type === 'toc') {
         p('Heading_20_1', b.title || 'TOC');
         (b.items || []).forEach(function (it) {
@@ -1570,6 +1575,11 @@
       + '<style:style style:name="DraftBanner" style:family="paragraph" style:parent-style-name="Standard">'
       + '<style:paragraph-properties fo:margin-bottom="0.3cm"/>'
       + '<style:text-properties fo:font-size="10pt" fo:font-weight="bold" fo:color="#2d3748"/></style:style>\n'
+      + '<style:style style:name="LegalNoticeTitle" style:family="paragraph" style:parent-style-name="Standard">'
+      + '<style:paragraph-properties fo:break-before="page" fo:margin-bottom="0.3cm" fo:keep-with-next="always"/>'
+      + '<style:text-properties fo:font-size="13pt" fo:font-weight="bold"/></style:style>\n'
+      + '<style:style style:name="LegalNoticeEnd" style:family="paragraph" style:parent-style-name="Standard">'
+      + '<style:paragraph-properties fo:break-after="page" fo:margin-bottom="0.2cm"/></style:style>\n'
       + '<style:style style:name="Heading_20_1" style:family="paragraph" style:parent-style-name="Standard">'
       + '<style:paragraph-properties fo:margin-top="0.5cm" fo:margin-bottom="0.22cm" fo:keep-with-next="always"/>'
       + '<style:text-properties fo:font-size="13pt" fo:font-weight="bold"/></style:style>\n'

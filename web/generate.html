@@ -361,7 +361,7 @@
               <input type="radio" name="env-choice" id="env-yes" value="yes">
               <div class="choice-card__body">
                 <span class="choice-card__label">Yes — include the module</span>
-                <p class="choice-card__desc">Adds a purchasing / environment preference policy, outside Core, non-constitutional.</p>
+                <p class="choice-card__desc">Adds a purchasing / environment preference policy, separate from the founding rules.</p>
               </div>
             </label>
             <label class="choice-card is-selected" for="env-no">
@@ -676,8 +676,8 @@ window.addEventListener('DOMContentLoaded', function () {
         '</p>' +
         '<p class="text-sm">' +
         (fr
-          ? 'Prêt à présenter aux membres fondateurs. La vérification incombe à l’utilisateur.'
-          : 'Ready to present to founding members. Verification is the user’s responsibility.') +
+          ? 'Prêt à présenter aux membres fondateurs.'
+          : 'Ready to present to founding members.') +
         '</p>';
     }
     return master;
