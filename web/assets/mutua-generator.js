@@ -718,6 +718,12 @@
     return String(docLang || 'en').indexOf('fr') === 0 ? 'fr' : 'en';
   }
 
+  /** Mission générée dans une autre langue (annexes fr / en) à partir des mêmes réponses. */
+  function missionIn(jurKey, l) {
+    const data = collectData(jurKey);
+    return buildMission(Object.assign({}, data, { docLang: l }), l);
+  }
+
   function collectData(jurKey) {
     const meta = getJurMeta(jurKey);
     const docLang = resolveDocLang(meta);
@@ -2228,6 +2234,7 @@
     buildMission,
     normalizeActivityPhrase,
     collectData,
+    missionIn,
     buildBible,
     generateOdt,
     downloadHandbook,
