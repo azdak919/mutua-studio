@@ -17,7 +17,7 @@
     license: { short: 'CC0 1.0', spdx: 'CC0-1.0', url: 'https://creativecommons.org/publicdomain/zero/1.0/' },
     // Année de création : premier commit des dépôts Mutua (mutua-studio, 14 juin 2026).
     createdYear: 2026,
-    // Origine : projet lancé au Québec (premier territoire, ca-qc). ❤ dessiné en vecteur dans le PDF.
+    // Origine : projet lancé au Québec (premier territoire, ca-qc). ❤ = caractère U+2764 (police Symbols 2 dans le PDF).
     origin: 'Made with ❤ in Québec',
     heart: '❤',
     // Crédit : page 2 seulement, une seule fois, dans la langue du document.
@@ -1789,7 +1789,7 @@
     var l = langBase(lang || '');
     var cjk = l === 'ja' ? 'jp' : l === 'ko' ? 'kr' : l === 'zh' ? 'sc'
       : /[\uAC00-\uD7AF\u1100-\u11FF]/.test(all) ? 'kr' : /[\u3040-\u30FF]/.test(all) ? 'jp' : 'sc';
-    var order = ['latin', 'arabic', 'hebrew', 'devanagari', cjk].filter(function (k) { return manifest.fonts[k]; });
+    var order = ['latin', 'arabic', 'hebrew', 'devanagari', cjk, 'symbols'].filter(function (k) { return manifest.fonts[k]; });
     var need = {}; var cache = {};
     for (var i = 0; i < all.length; i += 1) {
       var c = all.codePointAt(i); if (c > 0xffff) i += 1;
@@ -2023,8 +2023,7 @@
       return o;
     });
     var allText = [];
-    // ❤ du pied : dessiné en vecteur, hors police.
-    paras.forEach(function (x) { allText.push(x.style === 'Footer' ? String(x.text || '').split(DOC_BRAND.heart).join('') : (x.text || '')); if (x.cells) allText = allText.concat(x.cells); });
+    paras.forEach(function (x) { allText.push(x.text || ''); if (x.cells) allText = allText.concat(x.cells); });
     allText.push(pdfText(doc.title || ''));
     var safe = allText.every(pdfSafe);
     if (!safe && !fonts) return null;
@@ -2157,23 +2156,11 @@
         }
         var tx0 = M + 2 * r + fs * 0.3;
         var wOf = function (t) { return uw && uw.width ? uw.width(t) : pdf.getTextWidth(t); };
-        var hp = footLine.indexOf(DOC_BRAND.heart);
-        if (hp < 0) textAt(footLine, tx0, W - M - 60, H - 34);
-        else {
-          // Texte avant, cœur vectoriel rouge, texte après (aucune police embarquée n'a ❤).
-          var pre = footLine.slice(0, hp), post = footLine.slice(hp + 1);
-          textAt(pre, tx0, W - M - 60, H - 34);
-          var hx = tx0 + wOf(pre), hs = fs * 0.72, hy = H - 34 - fs * 0.62;
-          pdf.setFillColor(220, 38, 38);
-          pdf.circle(hx + hs * 0.27, hy + hs * 0.27, hs * 0.26, 'F');
-          pdf.circle(hx + hs * 0.73, hy + hs * 0.27, hs * 0.26, 'F');
-          pdf.triangle(hx + hs * 0.02, hy + hs * 0.36, hx + hs * 0.98, hy + hs * 0.36, hx + hs * 0.5, hy + hs * 0.95, 'F');
-          font(PDF_STYLES.Footer);
-          textAt(post, hx + hs, W - M - 60, H - 34);
-        }
+        // ❤ en texte (U+2764, police Noto Sans Symbols 2 embarquée).
+        textAt(footLine, tx0, W - M - 60, H - 34);
         var lic = DOC_BRAND.license, at = footLine.indexOf(lic.short);
         if (at >= 0 && typeof pdf.link === 'function') {
-          var wPre = wOf(footLine.slice(0, at).replace(DOC_BRAND.heart, '')) + (hp >= 0 ? fs * 0.72 : 0);
+          var wPre = wOf(footLine.slice(0, at));
           var wLic = uw && uw.width ? uw.width(lic.short) : pdf.getTextWidth(lic.short);
           pdf.link(tx0 + wPre, H - 34 - fs, wLic, fs * 1.2, { url: lic.url });
         }
