@@ -292,6 +292,8 @@
     "Articles of incorporation": "Oprichtingsakte",
     "Member handbook#2": "Ledengids",
     "Section required by the jurisdiction profile — content to complete.": "Door het profiel van het rechtsgebied vereiste afdeling — inhoud aan te vullen.",
+    "Made with ❤ in Québec": "Gemaakt met ❤ in Quebec",
+    "Mutua — designed by {name} · {email}": "Mutua — ontworpen door {name} · {email}",
     "Mutua prepared this document automatically from your answers and the public laws of the chosen territory.": "Mutua heeft dit document automatisch opgesteld op basis van uw antwoorden en de openbare wetten van het gekozen gebied.",
     "It is not legal advice and does not replace advice from a professional. Have it reviewed before any official filing.": "Het is geen juridisch advies en vervangt niet het advies van een professional. Laat het nakijken vóór elke officiële neerlegging.",
     "Applicable law always prevails over this document. No compliance is certified automatically.": "Het toepasselijk recht gaat altijd boven dit document. Er wordt geen enkele conformiteit automatisch gecertificeerd.",
