@@ -34,6 +34,13 @@
         : (fr ? 'Structure de base' : 'Base structure');
       var src = entry.source_url || '';
       var start = 'web/generate.html?jur=' + encodeURIComponent(entry.id);
+      if (entry.publication && entry.publication.visible_in_studio === false) {
+        var why = entry.soon_reason ? (fr ? entry.soon_reason.fr : entry.soon_reason.en) : '';
+        return '<article class="m-card m-card--soon">' +
+          '<h3 style="margin:0">' + MutuaDesign.escapeHtml(placeLine) + '</h3>' +
+          '<p class="m-hint"><strong>' + (fr ? 'Bientôt' : 'Coming soon') + '</strong>' +
+          (why ? ' — ' + MutuaDesign.escapeHtml(why) : '') + '</p></article>';
+      }
       return '<article class="m-card">' +
         '<h3 style="margin:0">' + MutuaDesign.escapeHtml(placeLine) + '</h3>' +
         (law ? '<p class="m-card__meta">' + MutuaDesign.escapeHtml(law) + '</p>' : '') +
