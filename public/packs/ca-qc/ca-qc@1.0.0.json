@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "191ac972a0daeeb8ee916517d9a0b927acfe0dd0",
-  "generatedAt": "2026-10-29T04:06:53Z",
+  "sourceCommit": "0bea58fe0e2aceb8e01273c7c1860447f2b43c5e",
+  "generatedAt": "2026-10-29T17:32:37Z",
   "lastVerified": null,
   "status": "live",
   "path": "CA/QC",
@@ -395,6 +395,20 @@
       "style": "question_choices",
       "document_role": "founding_assembly_dossier",
       "notes": "Types and membership come from cooperative_types; UI is single-choice questions with explanations."
+    },
+    "legal_minimums": {
+      "_source": {
+        "title": "Loi sur les coopératives (RLRQ, c. C-67.2)",
+        "url": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-67.2"
+      },
+      "founding_members_min": {
+        "value": 5,
+        "article": "Art. 6"
+      },
+      "board_min_seats": {
+        "value": 3,
+        "article": "Art. 80"
+      }
     }
   },
   "types": [
@@ -530,5 +544,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:5427e520596bd4f5a8a41d5deba37f2285b1484037a411601465850f859d5b9a"
+  "contentHash": "sha256:4f4aa3c9a5e44e8dfc7a0c7aa4f8799437aa6dd66fa88a58ce8e1f5542568a9e"
 }
