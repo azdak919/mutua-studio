@@ -14,7 +14,8 @@
   /** Legacy short Canadian ids → hierarchical (ca-qc like au-nsw). */
   const LEGACY_LEAF_ALIASES = {
     qc: 'ca-qc', on: 'ca-on', mb: 'ca-mb', bc: 'ca-bc',
-    ab: 'ca-ab', sk: 'ca-sk', fed: 'ca-fed',
+    ab: 'ca-ab', fed: 'ca-fed',
+    // « sk » n'est plus un alias : c'est la Slovaquie (ISO 3166). Saskatchewan = ca-sk.
   };
   function resolveLeafId(leafId) {
     const id = String(leafId || '').toLowerCase();

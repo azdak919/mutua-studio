@@ -286,7 +286,7 @@
     mb: 'ca-mb',
     bc: 'ca-bc',
     ab: 'ca-ab',
-    sk: 'ca-sk',
+    // « sk » = Slovaquie (ISO 3166) ; Saskatchewan reste ca-sk.
     fed: 'ca-fed',
   };
 
