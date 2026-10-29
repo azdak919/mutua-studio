@@ -57,6 +57,49 @@
     var form = el('form', 'orientation__form');
     form.noValidate = true;
     form.appendChild(el('p', 'orientation__intro', t.ui.intro));
+    // Question de portée (ex. Espagne : une seule communauté autonome → sa propre loi et sa fiche).
+    var scope = leaf.scope && leaf.scope.text
+      ? { def: leaf.scope, t: leaf.scope.text[opts.lang] || leaf.scope.text[String(opts.lang || '').split('-')[0]] || leaf.scope.text.en }
+      : null;
+    var scopeNote = null;
+    if (scope && scope.t) {
+      var sfs = el('fieldset', 'orientation__scope');
+      sfs.dataset.q = 'scope';
+      sfs.appendChild(el('legend', 'orientation__label', scope.t.label));
+      var targets = {};
+      scope.def.redirects.forEach(function (r) { targets[r.option] = r.jur; });
+      var sOrder = scope.def.stay.concat(scope.def.redirects.map(function (r) { return r.option; })
+        .sort(function (x, y) { return String(scope.t.options[x]).localeCompare(String(scope.t.options[y])); }));
+      sOrder.forEach(function (o) {
+        var lab = el('label', 'orientation__opt');
+        var r = document.createElement('input');
+        r.type = 'radio'; r.name = 'orient-scope'; r.value = o;
+        lab.appendChild(r);
+        lab.appendChild(el('span', '', scope.t.options[o] || o));
+        sfs.appendChild(lab);
+      });
+      scopeNote = el('div', 'orientation__redirect');
+      scopeNote.hidden = true;
+      scopeNote.setAttribute('aria-live', 'polite');
+      sfs.appendChild(scopeNote);
+      sfs.addEventListener('change', function (ev) {
+        var o = ev.target && ev.target.value;
+        var jur = targets[o];
+        scopeNote.innerHTML = '';
+        scopeNote.hidden = !jur;
+        Array.prototype.forEach.call(form.querySelectorAll('fieldset.orientation__q, .orientation__submit'), function (n) { n.hidden = !!jur; });
+        if (!jur) return;
+        var name = (scope.t.names && scope.t.names[o]) || o;
+        scopeNote.appendChild(el('p', 'orientation__why', String(scope.t.redirect || '').replace('{name}', name)));
+        var link = el('a', 'btn btn-primary orientation__redirect-go', String(scope.t.go || '').replace('{name}', name));
+        var q = new URLSearchParams(location.search);
+        q.set('jur', jur);
+        link.href = location.pathname + '?' + q.toString();
+        link.dataset.jur = jur;
+        scopeNote.appendChild(link);
+      });
+      form.appendChild(sfs);
+    }
     leaf.questions.forEach(function (q) {
       var qt = t.questions[q];
       var fs = el('fieldset', 'orientation__q');
