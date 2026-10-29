@@ -61,6 +61,29 @@ export async function runOrientation(page) {
   const qs = box.locator('fieldset.orientation__q');
   // Portée : la première option reste sur la fiche courante (ex. « plusieurs communautés »).
   const scope = box.locator('fieldset.orientation__scope');
+  // Aiguillage pur (aucune option « rester », ex. Australie) : questions et bouton cachés,
+  // chaque choix de portée doit mener à la fiche d'un État ou territoire.
+  const pureRouter = await page.evaluate(() => {
+    const l = window.MutuaOrient.leafOf(new URLSearchParams(location.search).get('jur'));
+    return !!(l && l.scope && Array.isArray(l.scope.stay) && !l.scope.stay.length);
+  });
+  if (await scope.count() && pureRouter) {
+    const radios = scope.locator('input[type=radio]');
+    const hiddenQs = await qs.evaluateAll(ns => ns.every(n => n.hidden));
+    const links = [];
+    for (let i = 0; i < await radios.count(); i += 1) {
+      await radios.nth(i).check();
+      const go = box.locator('.orientation__redirect-go');
+      links.push({ option: await radios.nth(i).getAttribute('value'), jur: await go.getAttribute('data-jur'),
+        href: await go.getAttribute('href'), visible: await go.isVisible() });
+    }
+    return page.evaluate(({ hiddenQs, links }) => {
+      const leaf = window.MutuaOrient.leafOf(new URLSearchParams(location.search).get('jur'));
+      return { router: true, scope: true, hiddenQs, links,
+        expected: Object.fromEntries((leaf.scope.redirects || []).map(r => [r.option, r.jur])),
+        submitHidden: document.querySelector('#orientation .orientation__submit').hidden };
+    }, { hiddenQs, links });
+  }
   if (await scope.count()) await scope.locator('input[type=radio]').first().check();
   for (let i = 0; i < await qs.count(); i += 1) await qs.nth(i).locator('input[type=radio]').first().check();
   await box.locator('.orientation__submit').click();
