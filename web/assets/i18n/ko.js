@@ -117,6 +117,7 @@
         "Members": "조합원",
         "Member share": "출자금",
         "For your assembly to settle:": "총회에서 정할 사항:",
+        "Who decides what": "누가 무엇을 결정하나",
         "The chair resigns suddenly.": "이사장이 갑자기 사임한다.",
         "More than half the board seats become vacant.": "이사회 자리의 절반 이상이 공석이 된다.",
         "No one stands for a position.": "직책에 출마하는 사람이 없다.",

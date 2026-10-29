@@ -121,6 +121,7 @@
         "Members": "الأعضاء",
         "Member share": "حصة العضوية",
         "For your assembly to settle:": "على جمعيتكم أن تحسم:",
+        "Who decides what": "من يقرر ماذا",
         "The chair resigns suddenly.": "يستقيل الرئيس فجأة.",
         "More than half the board seats become vacant.": "يشغر أكثر من نصف مقاعد المجلس.",
         "No one stands for a position.": "لا يترشح أحد لمنصب.",

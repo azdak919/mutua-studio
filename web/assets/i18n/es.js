@@ -49,6 +49,7 @@
     "Member share": "Aportación",
     "Place": "Lugar",
     "For your assembly to settle:": "Para decidir en su asamblea:",
+    "Who decides what": "Quién decide qué",
     "The chair resigns suddenly.": "La presidencia dimite de repente.",
     "More than half the board seats become vacant.": "Más de la mitad de los puestos del consejo quedan vacantes.",
     "No one stands for a position.": "Nadie se presenta a un puesto.",

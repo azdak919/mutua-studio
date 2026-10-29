@@ -117,6 +117,7 @@
         "Members": "組合員",
         "Member share": "出資金",
         "For your assembly to settle:": "総会で決めること：",
+        "Who decides what": "誰が何を決めるか",
         "The chair resigns suddenly.": "理事長が突然辞任する。",
         "More than half the board seats become vacant.": "理事の過半数が欠員になる。",
         "No one stands for a position.": "役職に立候補する人がいない。",

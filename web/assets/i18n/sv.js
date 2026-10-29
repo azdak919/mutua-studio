@@ -117,6 +117,7 @@
         "Members": "Medlemmar",
         "Member share": "Medlemsinsats",
         "For your assembly to settle:": "Er stämma behöver avgöra:",
+        "Who decides what": "Vem beslutar vad",
         "The chair resigns suddenly.": "Ordföranden avgår plötsligt.",
         "More than half the board seats become vacant.": "Mer än hälften av styrelseplatserna blir vakanta.",
         "No one stands for a position.": "Ingen ställer upp till ett uppdrag.",

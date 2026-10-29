@@ -117,6 +117,7 @@
         "Members": "Členovia",
         "Member share": "Členský vklad",
         "For your assembly to settle:": "Vaša schôdza musí rozhodnúť:",
+        "Who decides what": "Kto o čom rozhoduje",
         "The chair resigns suddenly.": "Predseda náhle odstúpi.",
         "More than half the board seats become vacant.": "Uvoľní sa viac ako polovica miest v predstavenstve.",
         "No one stands for a position.": "Nikto nekandiduje na funkciu.",

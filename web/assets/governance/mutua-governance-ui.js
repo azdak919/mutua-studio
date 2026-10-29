@@ -158,7 +158,7 @@
         { id: 'del-limited', fromBody: 'ga', toBody: 'board', scope: 'limited', excludedPowerIds: ['amend.mission', 'amend.constitution', 'dissolve'], normative_level: 'charter', source: 'organization_choice' },
       ],
       meetingRules: [
-        { id: 'm-ga', bodyId: 'ga', noticeDays: notice.days, legalNoticeArticle: notice.article, quorumFraction: 0.1, quorumMinMembers: 10, quorumFloorMembers: quorumFloor, quorumProtectedFraction: 0.25, tieMeansRejection: true, chairCastingVote: false, convocationAuthorityRole: 'board.chair', alternateConvocationRole: 'board.secretary', normative_level: 'charter', source: 'organization_choice' },
+        { id: 'm-ga', bodyId: 'ga', noticeDays: notice.days, legalNoticeArticle: notice.article, quorumFraction: 0.1, quorumMinMembers: 10, quorumFloorMembers: quorumFloor, quorumProtectedFraction: 0.2, reconveneDays: 7, presentDecideAtMeeting: 3, tieMeansRejection: true, chairCastingVote: false, convocationAuthorityRole: 'board.chair', alternateConvocationRole: 'board.secretary', normative_level: 'charter', source: 'organization_choice' },
       ].concat(single ? [] : [
         { id: 'm-board', bodyId: 'board', noticeDays: 3, quorumFraction: 0.5, quorumOfSeats: true, tieMeansRejection: true, chairCastingVote: false, normative_level: 'bylaw', source: 'organization_choice' },
       ]),
@@ -172,6 +172,7 @@
           { id: 'vac-single', trigger: 'single', temporaryReplacement: true, cooptationRequiresRatification: true, appointmentAuthority: 'board', normative_level: 'charter', source: 'organization_choice' },
           { id: 'vac-maj', trigger: 'majority_board', temporaryReplacement: true, appointmentAuthority: 'general_assembly', cooptationRequiresRatification: true, normative_level: 'charter', source: 'organization_choice' },
         ],
+        noCandidateRule: { cooptationDays: 15, ratifiedByAssembly: true, interimCumulAllowed: true, normative_level: 'charter', source: 'mutua_safeguard' },
         archiveCustodyRole: 'board.secretary',
         digitalAccessTransfer: true,
         bankingAuthorityTransfer: true,
@@ -206,6 +207,8 @@
       ],
       policyModules: [],
       documentHierarchy: (global.MutuaGovernance && MutuaGovernance.defaultDocumentHierarchy(lang)) || [],
+      conflictRule: { charterPrevails: true, interpretByMission: true, boardDecides: true, assemblyMayOverturn: true, normative_level: 'charter', source: 'mutua_safeguard' },
+      amendmentNoticeDays: 15,
       amendmentRules: [
         { id: 'am-charter', targetLevel: 'charter', ownerBody: 'general_assembly', boardMaySelfLimit: false, threshold: { type: 'supermajority', value: 0.6667 }, source: 'mutua_safeguard', normative_level: 'charter' },
       ],
@@ -305,6 +308,7 @@
     var dist = MutuaGovernance.powerDistributionView(model);
     var lab = function (p) { return p.label || ''; };
     host.appendChild(el('div', { className: 'coherence-box' }, [
+      el('strong', { text: L(lang, 'Qui décide quoi', 'Who decides what') }),
       el('p', { text: L(lang, 'Assemblée des membres : ', 'Members’ meeting: ') + dist.assembly.map(lab).filter(Boolean).join(', ') }),
       el('p', { text: L(lang, 'Conseil : ', 'Board: ') + dist.board.map(lab).filter(Boolean).join(', ') }),
     ]));

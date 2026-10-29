@@ -778,6 +778,10 @@
       void sourceLabel; return { type: 'callout', source: source, label: '', text: text };
     }
     function P(text) { return { type: 'p', text: text }; }
+    function sameText(hay, needle) {
+      var n = function (t) { return String(t || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim(); };
+      return !!n(needle) && n(hay).indexOf(n(needle)) >= 0;
+    }
     function UL(items) { return { type: 'ul', items: dedupeStrings(items) }; }
     function OL(items) { return { type: 'ol', items: items }; }
     function H2(n, title) { return { type: 'h2', n: n, title: title }; }
@@ -883,7 +887,9 @@
       blocks: [
         P(DI.pickF(fr, 'The co-operative is called {name}. Its registered office is in {city}, {territory}.', {
           name: String(orgName).replace(/\.$/, ''), city: identity.registeredOfficeCity || '—', territory: territory })),
-        identity.sector ? P(DI.pickF(fr, 'Its activity: {a}.', { a: identity.sector })) : null,
+        // L'activité saisie n'est pas répétée si la mission la cite déjà.
+        identity.sector && !sameText((mission && mission.statement) || '', identity.sector)
+          ? P(DI.pickF(fr, 'Its activity: {a}.', { a: String(identity.sector).trim().replace(/[.!]+$/, '') })) : null,
         { type: 'mission', text: (mission && mission.statement) || DI.pick(fr, 'The founding assembly writes the mission.') },
         P(DI.pick(fr, 'Only the members’ assembly can change the mission (see {{ref:amendments}}).')),
       ].filter(Boolean).concat(vocabRows.length
@@ -923,6 +929,9 @@
         gaRule.alternateConvocationRole
           ? DI.pickF(fr, 'If the chair does not call the meeting, it is called by: {r}.', { r: humanId(gaRule.alternateConvocationRole, lang) })
           : null,
+        gaRule.reconveneDays
+          ? DI.pickF(fr, 'If quorum is not reached, the assembly is called again within {n} days. At the third meeting called for the same agenda, the members present may decide. Amending the charter or removing a director still requires at least {p}% of members present.', { n: gaRule.reconveneDays, p: Math.round((gaRule.quorumProtectedFraction || 0.2) * 100) })
+          : null,
       ].filter(Boolean)));
     }
     gaBlocks.push(P(DI.pickF(fr, 'The annual meeting is held within {n} months after the financial year ends, or within the legal deadline if shorter. The board presents the financial statements there. Members also receive a simple financial report at least twice a year.', { n: agmMonths })));
@@ -933,6 +942,9 @@
       boardRule ? quorumLine(boardRule, fr) : null,
       DI.pick(fr, 'Director term: ') + plural(term0, DI.pick(fr, 'year'), DI.pick(fr, 'years')) + '.',
       cont.staggeredElections ? DI.pick(fr, 'Elections are staggered: part of the board is renewed each year.') : null,
+      cont.noCandidateRule && cont.noCandidateRule.cooptationDays
+        ? DI.pickF(fr, 'If no one runs for a board seat, the board appoints a member within {n} days. The next assembly confirms this choice or holds an election. Until then, a director may temporarily hold two roles.', { n: cont.noCandidateRule.cooptationDays })
+        : null,
     ].filter(Boolean);
     var vacancy = (cont.vacancyRules || []).map(function (v) {
       var VS = {
@@ -1058,6 +1070,13 @@
           ? { type: 'table', head: [DI.pick(fr, 'Decision'), DI.pick(fr, 'Who decides'), DI.pick(fr, 'Majority needed')], rows: rows }
           : null,
         P(DI.pick(fr, 'The board cannot change, on its own, a rule that limits its power.')),
+        P(DI.pick(fr, 'Only the members’ assembly may amend the charter, approve the financial statements or remove a director. These powers cannot be delegated. Any decision to the contrary is void.')),
+        model.amendmentNoticeDays
+          ? P(DI.pickF(fr, 'The text of any proposed charter amendment is sent to members at least {n} days before the assembly.', { n: model.amendmentNoticeDays }))
+          : null,
+        model.conflictRule && model.conflictRule.charterPrevails
+          ? P(DI.pick(fr, 'If two documents of the co-operative contradict each other, the charter prevails. In case of doubt, rules are read in the light of the mission. The board decides how to apply them; the assembly may overturn that decision.'))
+          : null,
       ].filter(Boolean),
     };
 
@@ -1593,6 +1612,16 @@
    * Flux commun pour DOCX et PDF : une liste de paragraphes stylés,
    * avec les sauts de page du document (couverture, avis en page 2, table).
    */
+  /** « https://laws.yukon.ca/a/b/2002-0043_1.pdf » → « laws.yukon.ca/…/2002-0043_1.pdf ». */
+  function shortUrl(u) {
+    var m = String(u).match(/^https?:\/\/([^/]+)(\/.*)?$/);
+    if (!m) return u;
+    var segs = (m[2] || '').split('/').filter(Boolean);
+    var last = segs.length ? segs[segs.length - 1] : '';
+    if (last.length > 32) last = last.slice(0, 30) + '…';
+    return m[1].replace(/^www\./, '') + (segs.length > 1 ? '/…/' : '/') + last;
+  }
+
   function flattenBlocks(doc) {
     var out = [];
     var breakNext = false;
@@ -2244,7 +2273,12 @@
       else if (y > TOP) y += (st.before || 0);
       font(st);
       var indent = st.indent || 0;
-      var lines = splitT(x.text || ' ', TW - indent);
+      // Une URL longue n'est jamais coupée au milieu : lien court cliquable vers l'adresse complète.
+      var txt = x.text || ' ';
+      var href = x.link;
+      var mU = !href && txt.match(/https?:\/\/[^\s)»”]+/);
+      if (mU) { href = mU[0].replace(/[.,;]$/, ''); if (href.length > 48) txt = txt.replace(href, shortUrl(href)); }
+      var lines = splitT(txt, TW - indent);
       var need = lines.length * lineH(st);
       if (st.keepNext && paras[i + 1]) need += lineH(PDF_STYLES[paras[i + 1].style] || PDF_STYLES.Body) * 3;
       if (y + Math.min(need, lineH(st) * 4) > BOTTOM) newPage();
@@ -2253,7 +2287,7 @@
         if (y + lineH(st) > BOTTOM) { newPage(); font(st); y0 = y; }
         if (RTL) textAt(ln, M, W - M - indent, y + st.size);
         else textAt(ln, M + indent, W - M, y + st.size);
-        if (x.link && typeof pdf.link === 'function') pdf.link(RTL ? M : M + indent, y, TW - indent, lineH(st), { url: x.link });
+        if (href && typeof pdf.link === 'function') pdf.link(RTL ? M : M + indent, y, TW - indent, lineH(st), { url: href });
         y += lineH(st);
       });
       if (st.bar) { pdf.setDrawColor(INK[0], INK[1], INK[2]); pdf.setLineWidth(2.5); var bx = RTL ? W - M - 1 : M + 1; pdf.line(bx, Math.max(TOP, y0 - 14), bx, y); }

@@ -117,6 +117,7 @@
         "Members": "Члены",
         "Member share": "Паевой взнос",
         "For your assembly to settle:": "Вашему собранию нужно решить:",
+        "Who decides what": "Кто что решает",
         "The chair resigns suddenly.": "Председатель внезапно уходит в отставку.",
         "More than half the board seats become vacant.": "Освобождается более половины мест в правлении.",
         "No one stands for a position.": "Никто не выдвигается на должность.",

@@ -117,6 +117,7 @@
         "Members": "Medlemmer",
         "Member share": "Medlemsinnskot",
         "For your assembly to settle:": "Årsmøtet dykkar må avgjere:",
+        "Who decides what": "Kven bestemmer kva",
         "The chair resigns suddenly.": "Leiaren går brått av.",
         "More than half the board seats become vacant.": "Over halvparten av styreplassane vert ledige.",
         "No one stands for a position.": "Ingen stiller til eit verv.",

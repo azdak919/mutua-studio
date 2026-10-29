@@ -117,6 +117,7 @@
         "Members": "חברים",
         "Member share": "מניית חבר",
         "For your assembly to settle:": "האסיפה שלכם צריכה להכריע:",
+        "Who decides what": "מי מחליט על מה",
         "The chair resigns suddenly.": "היו״ר מתפטר בפתאומיות.",
         "More than half the board seats become vacant.": "יותר ממחצית המושבים בוועד מתפנים.",
         "No one stands for a position.": "אף אחד אינו מתמודד על תפקיד.",

@@ -49,6 +49,7 @@
     "Member share": "Aandeel",
     "Place": "Plaats",
     "For your assembly to settle:": "Door uw vergadering te regelen:",
+    "Who decides what": "Wie beslist wat",
     "The chair resigns suddenly.": "De voorzitter neemt plots ontslag.",
     "More than half the board seats become vacant.": "Meer dan de helft van de bestuurszetels komt vrij.",
     "No one stands for a position.": "Niemand stelt zich kandidaat.",

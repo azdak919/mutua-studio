@@ -49,6 +49,7 @@
     "Member share": "Aportació",
     "Place": "Lloc",
     "For your assembly to settle:": "Per decidir a la vostra assemblea:",
+    "Who decides what": "Qui decideix què",
     "The chair resigns suddenly.": "La presidència dimiteix de cop.",
     "More than half the board seats become vacant.": "Més de la meitat dels llocs del consell queden vacants.",
     "No one stands for a position.": "Ningú no es presenta a un càrrec.",

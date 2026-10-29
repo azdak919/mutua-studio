@@ -49,6 +49,7 @@
     "Member share": "Geschäftsanteil",
     "Place": "Ort",
     "For your assembly to settle:": "Von Ihrer Versammlung zu klären:",
+    "Who decides what": "Wer entscheidet was",
     "The chair resigns suddenly.": "Der Vorsitz tritt plötzlich zurück.",
     "More than half the board seats become vacant.": "Mehr als die Hälfte der Vorstandssitze wird frei.",
     "No one stands for a position.": "Niemand kandidiert für ein Amt.",

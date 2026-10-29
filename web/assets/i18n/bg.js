@@ -117,6 +117,7 @@
         "Members": "Членове",
         "Member share": "Членски дял",
         "For your assembly to settle:": "Вашето събрание трябва да реши:",
+        "Who decides what": "Кой какво решава",
         "The chair resigns suddenly.": "Председателят внезапно подава оставка.",
         "More than half the board seats become vacant.": "Овакантяват се повече от половината места в съвета.",
         "No one stands for a position.": "Никой не се кандидатира за длъжност.",

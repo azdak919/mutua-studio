@@ -117,6 +117,7 @@
         "Members": "Członkowie",
         "Member share": "Udział członkowski",
         "For your assembly to settle:": "Zgromadzenie musi rozstrzygnąć:",
+        "Who decides what": "Kto o czym decyduje",
         "The chair resigns suddenly.": "Przewodniczący nagle rezygnuje.",
         "More than half the board seats become vacant.": "Ponad połowa miejsc w zarządzie zostaje nieobsadzona.",
         "No one stands for a position.": "Nikt nie kandyduje na stanowisko.",
