@@ -996,7 +996,7 @@
       var cm = identity.capitalMin;
       if (cm && Number(cm.value) > 0) {
         txt += ' ' + DI.pickF(fr, 'The share capital is at least {m}, fully subscribed and paid up ({law}, {art}).', {
-          m: money(Number(cm.value), cm.currency || cur), law: packMeta.lawName || '', art: cm.article || '' }).replace(' (, )', '').replace('(, ', '(').replace(', )', ')');
+          m: money(Number(cm.value), cm.currency || cur), law: packMeta.lawName || '', art: String(cm.article || '').replace(/^Art\./, 'art.') }).replace(' (, )', '').replace('(, ', '(').replace(', )', ')');
       }
       return txt;
     })();
