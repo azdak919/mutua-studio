@@ -416,7 +416,7 @@
     "Archived version": "保管された版",
     "Revised version": "改訂された版",
     "Superseded version": "差し替えられた版",
-    "Validation draft": "確認用の草案",
+    "To be validated": "確認待ち",
     "Proposed to the assembly": "総会に提案済み",
     "Amend the charter": "定款を変更する",
     "Amend the constitution / charter": "定款を変更する",
