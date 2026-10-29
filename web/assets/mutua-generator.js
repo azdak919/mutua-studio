@@ -36,7 +36,10 @@
   /** Merge one runtime pack into JUR + MutuaCompiler runtime map */
   function mergeRuntimePack(key, pack) {
     if (!key || !pack) return;
-    const lawName = (pack.law && pack.law.name) || pack.law || '';
+    const packLaw = (pack.law && pack.law.name) || pack.law || '';
+    // Nom officiel de la loi dans la langue du document (assets/i18n/law-names.js), sinon le pack.
+    const LN = global.MutuaLawNames;
+    const lawName = LN ? LN.lawName(key, pack.uiLang || pack.lang || '', packLaw) : packLaw;
     const registry = (pack.law && pack.law.registry) || pack.registry || '';
     // Pack types win; never fall back to QC triad for other keys
     const types = Array.isArray(pack.types) ? pack.types : [];
