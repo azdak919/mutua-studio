@@ -409,7 +409,7 @@
     "Archived version": "Архивная версия",
     "Revised version": "Пересмотренная версия",
     "Superseded version": "Заменённая версия",
-    "Validation draft": "Проект для утверждения",
+    "To be validated": "На утверждение",
     "Proposed to the assembly": "Предложено собранию",
     "Amend the charter": "Изменить устав",
     "Amend the constitution / charter": "Изменить учредительный документ / устав",
