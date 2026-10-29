@@ -169,3 +169,35 @@
     "Day-to-day management": "Bainistíocht laethúil"
   });
 })();
+/* Postes du conseil et règles optionnelles */
+(function () {
+  var D = (window.MutuaI18n || {}).ga;
+  if (!D) return;
+  Object.assign(D, {
+    "Board role titles": "Teidil róil an bhoird",
+    "Choose the title used for each role. Roles required by law cannot be removed.": "Roghnaigh an teideal do gach ról. Ní féidir róil a éilíonn an dlí a bhaint.",
+    "Chairs the board and the assembly": "Bíonn i gceannas ar an mbord agus ar an tionól",
+    "Replaces the chair when absent": "Seasann isteach don chathaoirleach nuair a bhíonn sé as láthair",
+    "Keeps the minutes and the records": "Coinníonn na miontuairiscí agus na taifid",
+    "Keeps the accounts": "Coinníonn na cuntais",
+    "Chair": "Cathaoirleach",
+    "Vice-chair": "Leas-chathaoirleach",
+    "Secretary": "Rúnaí",
+    "Treasurer": "Cisteoir",
+    "Coordinator": "Comhordaitheoir",
+    "Spokesperson": "Urlabhraí",
+    "Custom title": "Teideal saincheaptha",
+    "Required by law": "De réir dlí",
+    "Prudent default": "Réamhshocrú stuama",
+    "These roles cannot be held by the same person:": "Ní féidir leis an duine céanna na róil seo a bheith aige:",
+    "Not allowed by the applicable law.": "Ní cheadaítear faoin dlí is infheidhme.",
+    "Optional rules": "Rialacha roghnacha",
+    "Proxy voting": "Vótáil le seachvótálaí",
+    "A member who cannot attend may give a written proxy to another member. Each person holds at most one proxy.": "Féadfaidh ball nach féidir leis freastal seachvóta scríofa a thabhairt do bhall eile. Seachvóta amháin ar a mhéad atá ag gach duine.",
+    "Discipline with appeal to a panel": "Smacht le hachomharc chuig painéal",
+    "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "Féadfaidh ball achomharc a dhéanamh i gcoinne smachtbhanna chuig 3 bhall nach bhfuil ar an mbord. Seachas sin, téann an t-achomharc chuig an tionól.",
+    "Dormancy plan": "Plean díomhaoinis",
+    "After 24 months without activity, the remaining assets go to a sister co-operative.": "Tar éis 24 mhí gan ghníomhaíocht, téann na sócmhainní atá fágtha chuig comharchumann deirfiúrach.",
+    "Who decides what": "Cé a chinneann cad"
+  });
+})();

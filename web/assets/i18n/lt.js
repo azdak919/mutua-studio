@@ -169,3 +169,35 @@
     "Day-to-day management": "Kasdienis valdymas"
   });
 })();
+/* Postes du conseil et règles optionnelles */
+(function () {
+  var D = (window.MutuaI18n || {}).lt;
+  if (!D) return;
+  Object.assign(D, {
+    "Board role titles": "Valdybos pareigų pavadinimai",
+    "Choose the title used for each role. Roles required by law cannot be removed.": "Pasirinkite kiekvienų pareigų pavadinimą. Įstatymo reikalaujamų pareigų pašalinti negalima.",
+    "Chairs the board and the assembly": "Pirmininkauja valdybai ir susirinkimui",
+    "Replaces the chair when absent": "Pavaduoja pirmininką jam nesant",
+    "Keeps the minutes and the records": "Tvarko protokolus ir registrus",
+    "Keeps the accounts": "Tvarko apskaitą",
+    "Chair": "Pirmininkas",
+    "Vice-chair": "Pirmininko pavaduotojas",
+    "Secretary": "Sekretorius",
+    "Treasurer": "Iždininkas",
+    "Coordinator": "Koordinatorius",
+    "Spokesperson": "Atstovas spaudai",
+    "Custom title": "Laisvas pavadinimas",
+    "Required by law": "Reikalauja įstatymas",
+    "Prudent default": "Atsargi numatytoji reikšmė",
+    "These roles cannot be held by the same person:": "Šių pareigų negali eiti tas pats asmuo:",
+    "Not allowed by the applicable law.": "Taikoma teisė neleidžia.",
+    "Optional rules": "Pasirenkamos taisyklės",
+    "Proxy voting": "Balsavimas pagal įgaliojimą",
+    "A member who cannot attend may give a written proxy to another member. Each person holds at most one proxy.": "Narys, negalintis dalyvauti, gali duoti rašytinį įgaliojimą kitam nariui. Kiekvienas asmuo turi ne daugiau kaip vieną įgaliojimą.",
+    "Discipline with appeal to a panel": "Drausmė su apeliacija komisijai",
+    "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "Narys gali apskųsti nuobaudą 3 nariams, kurie nėra valdyboje. Kitu atveju skundas teikiamas susirinkimui.",
+    "Dormancy plan": "Neveiklumo planas",
+    "After 24 months without activity, the remaining assets go to a sister co-operative.": "Po 24 mėnesių be veiklos likęs turtas atitenka giminingam kooperatyvui.",
+    "Who decides what": "Kas ką sprendžia"
+  });
+})();

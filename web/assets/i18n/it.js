@@ -49,6 +49,7 @@
     "Member share": "Quota sociale",
     "Place": "Luogo",
     "For your assembly to settle:": "Da decidere in assemblea:",
+    "Who decides what": "Chi decide cosa",
     "The chair resigns suddenly.": "La presidenza si dimette all’improvviso.",
     "More than half the board seats become vacant.": "Più della metà dei seggi del consiglio resta vacante.",
     "No one stands for a position.": "Nessuno si candida a un incarico.",
@@ -245,4 +246,35 @@
     if (!R.some(function (r) { return String(r[0]).indexOf('Board') >= 0; })) R.push([/^(Members’ meeting|Board): (.+)$/, function (_, h, l) { return (D[h] || h) + ': ' + l.split(', ').map(function (x) { return D[x] || x; }).join(', '); }]);
   })(window.MutuaI18n.it, window.MutuaI18nRules.it);
   /* étapes 2 à 5 (fin) */
+})();
+/* Postes du conseil et règles optionnelles */
+(function () {
+  var D = (window.MutuaI18n || {}).it;
+  if (!D) return;
+  Object.assign(D, {
+    "Board role titles": "Titoli dei ruoli nel consiglio",
+    "Choose the title used for each role. Roles required by law cannot be removed.": "Scegliete il titolo di ogni ruolo. I ruoli richiesti dalla legge non si possono togliere.",
+    "Chairs the board and the assembly": "Presiede il consiglio e l’assemblea",
+    "Replaces the chair when absent": "Sostituisce la presidenza se assente",
+    "Keeps the minutes and the records": "Tiene i verbali e i registri",
+    "Keeps the accounts": "Tiene i conti",
+    "Chair": "Presidenza",
+    "Vice-chair": "Vicepresidenza",
+    "Secretary": "Segreteria",
+    "Treasurer": "Tesoreria",
+    "Coordinator": "Coordinamento",
+    "Spokesperson": "Portavoce",
+    "Custom title": "Titolo libero",
+    "Required by law": "Richiesto dalla legge",
+    "Prudent default": "Impostazione prudente",
+    "These roles cannot be held by the same person:": "Questi ruoli non possono essere ricoperti dalla stessa persona:",
+    "Not allowed by the applicable law.": "Non consentito dalla legge applicabile.",
+    "Optional rules": "Regole facoltative",
+    "Proxy voting": "Voto per delega",
+    "A member who cannot attend may give a written proxy to another member. Each person holds at most one proxy.": "Un socio che non può partecipare può dare una delega scritta a un altro socio. Ogni persona ha al massimo una delega.",
+    "Discipline with appeal to a panel": "Disciplina con ricorso a un comitato",
+    "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "Un socio può ricorrere contro una sanzione davanti a 3 soci che non siedono nel consiglio. Altrimenti il ricorso va all’assemblea.",
+    "Dormancy plan": "Piano di inattività",
+    "After 24 months without activity, the remaining assets go to a sister co-operative.": "Dopo 24 mesi senza attività, i beni residui vanno a una cooperativa sorella."
+  });
 })();

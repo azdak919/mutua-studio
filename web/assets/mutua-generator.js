@@ -691,13 +691,23 @@
     });
   }
 
+  // Phrase saisie telle quelle (« We are lumberjack. ») : citée entre guillemets, sans point final.
+  function quoteActivity(text, l) {
+    const x = String(text || '').trim().replace(/[.!;:]+$/, '');
+    const b = String(l || 'en').split('-')[0];
+    if (b === 'fr' || b === 'ca' || b === 'ru' || b === 'el') return '« ' + x + ' »';
+    if (b === 'de' || b === 'pl' || b === 'cs' || b === 'sk') return '„' + x + '“';
+    if (b === 'ja' || b === 'zh') return '「' + x + '」';
+    return '“' + x + '”';
+  }
+
   function buildMission(data, lang) {
     const raw = normalizeActivityPhrase(data.domaine);
     let s = data.scianLabel;
     const sentence = looksLikeSentence(raw);
     const ir = coopTypeIr(data);
     if (lang === 'fr') {
-      const act = sentence ? raw.charAt(0).toLowerCase() + raw.slice(1) : raw;
+      const act = sentence ? quoteActivity(raw, 'fr') : raw;
       const purpose = frPurposeClause(act);
       const sectorNote = s ? ' (secteur : ' + s + ')' : '';
       if (ir === 'worker' || ir === 'worker_shareholder') {
@@ -716,7 +726,7 @@
         + purpose + sectorNote + ', au service des membres.';
     }
     let act = raw.replace(/^(de la |de l'|du |des |de |d')/i, '').trim();
-    if (sentence) act = act.charAt(0).toLowerCase() + act.slice(1);
+    if (sentence) act = quoteActivity(raw, data.docLang);
     // Langue du document avec table (assets/i18n/doc/<l>.js) : mission rédigée dans cette langue.
     const DI = global.MutuaDocI18n;
     const dl = String(data.docLang || 'en');

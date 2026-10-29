@@ -117,6 +117,7 @@
         "Members": "Členovia",
         "Member share": "Členský vklad",
         "For your assembly to settle:": "Vaša schôdza musí rozhodnúť:",
+        "Who decides what": "Kto o čom rozhoduje",
         "The chair resigns suddenly.": "Predseda náhle odstúpi.",
         "More than half the board seats become vacant.": "Uvoľní sa viac ako polovica miest v predstavenstve.",
         "No one stands for a position.": "Nikto nekandiduje na funkciu.",
@@ -242,4 +243,35 @@
     if (!R.some(function (r) { return String(r[0]).indexOf('Board') >= 0; })) R.push([/^(Members’ meeting|Board): (.+)$/, function (_, h, l) { return (D[h] || h) + ': ' + l.split(', ').map(function (x) { return D[x] || x; }).join(', '); }]);
   })(window.MutuaI18n.sk, window.MutuaI18nRules.sk);
   /* étapes 2 à 5 (fin) */
+})();
+/* Postes du conseil et règles optionnelles */
+(function () {
+  var D = (window.MutuaI18n || {}).sk;
+  if (!D) return;
+  Object.assign(D, {
+    "Board role titles": "Názvy funkcií v predstavenstve",
+    "Choose the title used for each role. Roles required by law cannot be removed.": "Zvoľte názov každej funkcie. Funkcie vyžadované zákonom nemožno odstrániť.",
+    "Chairs the board and the assembly": "Predsedá predstavenstvu a schôdzi",
+    "Replaces the chair when absent": "Zastupuje predsedníctvo v neprítomnosti",
+    "Keeps the minutes and the records": "Vedie zápisnice a evidenciu",
+    "Keeps the accounts": "Vedie účty",
+    "Chair": "Predsedníctvo",
+    "Vice-chair": "Podpredsedníctvo",
+    "Secretary": "Tajomník",
+    "Treasurer": "Pokladník",
+    "Coordinator": "Koordinácia",
+    "Spokesperson": "Hovorca",
+    "Custom title": "Vlastný názov",
+    "Required by law": "Vyžaduje zákon",
+    "Prudent default": "Opatrné predvolené nastavenie",
+    "These roles cannot be held by the same person:": "Tieto funkcie nesmie vykonávať tá istá osoba:",
+    "Not allowed by the applicable law.": "Podľa platného práva nie je povolené.",
+    "Optional rules": "Voliteľné pravidlá",
+    "Proxy voting": "Hlasovanie v zastúpení",
+    "A member who cannot attend may give a written proxy to another member. Each person holds at most one proxy.": "Člen, ktorý sa nemôže zúčastniť, môže dať písomné splnomocnenie inému členovi. Každá osoba má najviac jedno splnomocnenie.",
+    "Discipline with appeal to a panel": "Disciplína s odvolaním na komisiu",
+    "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "Člen sa môže proti sankcii odvolať k 3 členom, ktorí nie sú v predstavenstve. Inak ide odvolanie na schôdzu.",
+    "Dormancy plan": "Plán nečinnosti",
+    "After 24 months without activity, the remaining assets go to a sister co-operative.": "Po 24 mesiacoch bez činnosti prejde zostávajúci majetok na sesterské družstvo."
+  });
 })();

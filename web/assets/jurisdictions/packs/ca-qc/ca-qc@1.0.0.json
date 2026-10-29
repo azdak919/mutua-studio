@@ -410,6 +410,29 @@
         "value": 3,
         "article": "Art. 80"
       }
+    },
+    "board_roles": {
+      "confirmed": true,
+      "source": "Loi sur les coopératives (RLRQ, c. C-67.2)",
+      "required": [
+        {
+          "role": "chair",
+          "ref": "Art. 113"
+        },
+        {
+          "role": "vice_chair",
+          "ref": "Art. 113"
+        },
+        {
+          "role": "secretary",
+          "ref": "Art. 116"
+        }
+      ],
+      "incompatible": [],
+      "proxy": {
+        "allowed": false,
+        "ref": "Art. 4 (2°)"
+      }
     }
   },
   "types": [
@@ -545,5 +568,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:99281b5c1e8daa535f016ded1f533351c6fedf888187d5ba9ecd6c21ac571352"
+  "contentHash": "sha256:30a0a95850a4dcb64873a4626a2109493b0f4d78e40b3bd0166dbceb4dcd112b"
 }

@@ -117,6 +117,7 @@
         "Members": "Членове",
         "Member share": "Членски дял",
         "For your assembly to settle:": "Вашето събрание трябва да реши:",
+        "Who decides what": "Кой какво решава",
         "The chair resigns suddenly.": "Председателят внезапно подава оставка.",
         "More than half the board seats become vacant.": "Овакантяват се повече от половината места в съвета.",
         "No one stands for a position.": "Никой не се кандидатира за длъжност.",
@@ -242,4 +243,35 @@
     if (!R.some(function (r) { return String(r[0]).indexOf('Board') >= 0; })) R.push([/^(Members’ meeting|Board): (.+)$/, function (_, h, l) { return (D[h] || h) + ': ' + l.split(', ').map(function (x) { return D[x] || x; }).join(', '); }]);
   })(window.MutuaI18n.bg, window.MutuaI18nRules.bg);
   /* étapes 2 à 5 (fin) */
+})();
+/* Postes du conseil et règles optionnelles */
+(function () {
+  var D = (window.MutuaI18n || {}).bg;
+  if (!D) return;
+  Object.assign(D, {
+    "Board role titles": "Наименования на длъжностите в съвета",
+    "Choose the title used for each role. Roles required by law cannot be removed.": "Изберете наименованието на всяка длъжност. Длъжностите, изисквани от закона, не могат да се премахнат.",
+    "Chairs the board and the assembly": "Председателства съвета и събранието",
+    "Replaces the chair when absent": "Замества председателя при отсъствие",
+    "Keeps the minutes and the records": "Води протоколите и регистрите",
+    "Keeps the accounts": "Води сметките",
+    "Chair": "Председател",
+    "Vice-chair": "Заместник-председател",
+    "Secretary": "Секретар",
+    "Treasurer": "Касиер",
+    "Coordinator": "Координатор",
+    "Spokesperson": "Говорител",
+    "Custom title": "Свободно наименование",
+    "Required by law": "Изисква се от закона",
+    "Prudent default": "Предпазлива настройка",
+    "These roles cannot be held by the same person:": "Тези длъжности не може да се заемат от едно и също лице:",
+    "Not allowed by the applicable law.": "Не е разрешено от приложимия закон.",
+    "Optional rules": "Допълнителни правила",
+    "Proxy voting": "Гласуване чрез пълномощник",
+    "A member who cannot attend may give a written proxy to another member. Each person holds at most one proxy.": "Член, който не може да присъства, може да даде писмено пълномощно на друг член. Всяко лице има най-много едно пълномощно.",
+    "Discipline with appeal to a panel": "Дисциплина с обжалване пред комисия",
+    "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "Член може да обжалва наказание пред 3 членове, които не са в съвета. Иначе жалбата отива при събранието.",
+    "Dormancy plan": "План при бездействие",
+    "After 24 months without activity, the remaining assets go to a sister co-operative.": "След 24 месеца без дейност останалото имущество преминава към сестринска кооперация."
+  });
 })();

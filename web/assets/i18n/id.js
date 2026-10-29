@@ -169,3 +169,35 @@
     "Day-to-day management": "Pengelolaan sehari-hari"
   });
 })();
+/* Postes du conseil et règles optionnelles */
+(function () {
+  var D = (window.MutuaI18n || {}).id;
+  if (!D) return;
+  Object.assign(D, {
+    "Board role titles": "Sebutan jabatan pengurus",
+    "Choose the title used for each role. Roles required by law cannot be removed.": "Pilih sebutan untuk setiap jabatan. Jabatan yang diwajibkan undang-undang tidak dapat dihapus.",
+    "Chairs the board and the assembly": "Memimpin pengurus dan rapat anggota",
+    "Replaces the chair when absent": "Menggantikan ketua saat berhalangan",
+    "Keeps the minutes and the records": "Menyimpan notulen dan catatan",
+    "Keeps the accounts": "Mengelola keuangan",
+    "Chair": "Ketua",
+    "Vice-chair": "Wakil ketua",
+    "Secretary": "Sekretaris",
+    "Treasurer": "Bendahara",
+    "Coordinator": "Koordinator",
+    "Spokesperson": "Juru bicara",
+    "Custom title": "Sebutan bebas",
+    "Required by law": "Diwajibkan undang-undang",
+    "Prudent default": "Bawaan yang hati-hati",
+    "These roles cannot be held by the same person:": "Jabatan ini tidak boleh dipegang orang yang sama:",
+    "Not allowed by the applicable law.": "Tidak diizinkan oleh hukum yang berlaku.",
+    "Optional rules": "Aturan opsional",
+    "Proxy voting": "Pemungutan suara dengan kuasa",
+    "A member who cannot attend may give a written proxy to another member. Each person holds at most one proxy.": "Anggota yang tidak dapat hadir boleh memberi kuasa tertulis kepada anggota lain. Setiap orang memegang paling banyak satu kuasa.",
+    "Discipline with appeal to a panel": "Disiplin dengan banding ke panel",
+    "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "Anggota dapat mengajukan banding atas sanksi kepada 3 anggota yang bukan pengurus. Jika tidak, banding diajukan ke rapat anggota.",
+    "Dormancy plan": "Rencana dorman",
+    "After 24 months without activity, the remaining assets go to a sister co-operative.": "Setelah 24 bulan tanpa kegiatan, aset yang tersisa diserahkan kepada koperasi saudara.",
+    "Who decides what": "Siapa memutuskan apa"
+  });
+})();

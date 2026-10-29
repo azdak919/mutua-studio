@@ -117,6 +117,7 @@
         "Members": "Členové",
         "Member share": "Členský vklad",
         "For your assembly to settle:": "Vaše schůze musí rozhodnout:",
+        "Who decides what": "Kdo o čem rozhoduje",
         "The chair resigns suddenly.": "Předseda náhle odstoupí.",
         "More than half the board seats become vacant.": "Uvolní se více než polovina míst v představenstvu.",
         "No one stands for a position.": "Nikdo nekandiduje na funkci.",
@@ -242,4 +243,35 @@
     if (!R.some(function (r) { return String(r[0]).indexOf('Board') >= 0; })) R.push([/^(Members’ meeting|Board): (.+)$/, function (_, h, l) { return (D[h] || h) + ': ' + l.split(', ').map(function (x) { return D[x] || x; }).join(', '); }]);
   })(window.MutuaI18n.cs, window.MutuaI18nRules.cs);
   /* étapes 2 à 5 (fin) */
+})();
+/* Postes du conseil et règles optionnelles */
+(function () {
+  var D = (window.MutuaI18n || {}).cs;
+  if (!D) return;
+  Object.assign(D, {
+    "Board role titles": "Názvy funkcí v představenstvu",
+    "Choose the title used for each role. Roles required by law cannot be removed.": "Zvolte název každé funkce. Funkce vyžadované zákonem nelze odebrat.",
+    "Chairs the board and the assembly": "Předsedá představenstvu a shromáždění",
+    "Replaces the chair when absent": "Zastupuje předsednictví v nepřítomnosti",
+    "Keeps the minutes and the records": "Vede zápisy a evidenci",
+    "Keeps the accounts": "Vede účetnictví",
+    "Chair": "Předsednictví",
+    "Vice-chair": "Místopředsednictví",
+    "Secretary": "Tajemník",
+    "Treasurer": "Pokladník",
+    "Coordinator": "Koordinace",
+    "Spokesperson": "Mluvčí",
+    "Custom title": "Vlastní název",
+    "Required by law": "Vyžadováno zákonem",
+    "Prudent default": "Opatrné výchozí nastavení",
+    "These roles cannot be held by the same person:": "Tyto funkce nesmí zastávat tatáž osoba:",
+    "Not allowed by the applicable law.": "Podle platného práva není povoleno.",
+    "Optional rules": "Volitelná pravidla",
+    "Proxy voting": "Hlasování v zastoupení",
+    "A member who cannot attend may give a written proxy to another member. Each person holds at most one proxy.": "Člen, který se nemůže zúčastnit, může dát písemnou plnou moc jinému členovi. Každá osoba má nejvýše jednu plnou moc.",
+    "Discipline with appeal to a panel": "Kázeň s odvoláním ke komisi",
+    "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "Člen se může proti sankci odvolat ke 3 členům, kteří nejsou v představenstvu. Jinak jde odvolání ke shromáždění.",
+    "Dormancy plan": "Plán nečinnosti",
+    "After 24 months without activity, the remaining assets go to a sister co-operative.": "Po 24 měsících bez činnosti přejde zbývající majetek na sesterské družstvo."
+  });
 })();

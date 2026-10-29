@@ -169,3 +169,35 @@
     "Day-to-day management": "Vsakodnevno vodenje"
   });
 })();
+/* Postes du conseil et règles optionnelles */
+(function () {
+  var D = (window.MutuaI18n || {}).sl;
+  if (!D) return;
+  Object.assign(D, {
+    "Board role titles": "Nazivi funkcij v upravi",
+    "Choose the title used for each role. Roles required by law cannot be removed.": "Izberite naziv vsake funkcije. Funkcij, ki jih zahteva zakon, ni mogoče odstraniti.",
+    "Chairs the board and the assembly": "Predseduje upravi in skupščini",
+    "Replaces the chair when absent": "Nadomešča predsednika v odsotnosti",
+    "Keeps the minutes and the records": "Vodi zapisnike in evidence",
+    "Keeps the accounts": "Vodi račune",
+    "Chair": "Predsedstvo",
+    "Vice-chair": "Podpredsedstvo",
+    "Secretary": "Tajnik",
+    "Treasurer": "Blagajnik",
+    "Coordinator": "Koordinator",
+    "Spokesperson": "Tiskovni predstavnik",
+    "Custom title": "Poljuben naziv",
+    "Required by law": "Zahteva zakon",
+    "Prudent default": "Previdna privzeta nastavitev",
+    "These roles cannot be held by the same person:": "Teh funkcij ne sme opravljati ista oseba:",
+    "Not allowed by the applicable law.": "Veljavni zakon ne dovoljuje.",
+    "Optional rules": "Neobvezna pravila",
+    "Proxy voting": "Glasovanje s pooblastilom",
+    "A member who cannot attend may give a written proxy to another member. Each person holds at most one proxy.": "Član, ki se ne more udeležiti, lahko da pisno pooblastilo drugemu članu. Vsaka oseba ima največ eno pooblastilo.",
+    "Discipline with appeal to a panel": "Disciplina s pritožbo na odbor",
+    "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "Član se lahko pritoži zoper sankcijo pri 3 članih, ki niso v upravi. Sicer gre pritožba na skupščino.",
+    "Dormancy plan": "Načrt mirovanja",
+    "After 24 months without activity, the remaining assets go to a sister co-operative.": "Po 24 mesecih brez dejavnosti preostalo premoženje preide na sestrsko zadrugo.",
+    "Who decides what": "Kdo o čem odloča"
+  });
+})();

@@ -117,6 +117,7 @@
         "Members": "Ortaklar",
         "Member share": "Ortaklık payı",
         "For your assembly to settle:": "Genel kurulunuzun karara bağlaması gerekenler:",
+        "Who decides what": "Kim neye karar verir",
         "The chair resigns suddenly.": "Başkan aniden istifa eder.",
         "More than half the board seats become vacant.": "Yönetim kurulu üyeliklerinin yarısından fazlası boşalır.",
         "No one stands for a position.": "Hiç kimse bir göreve aday olmaz.",
@@ -242,4 +243,35 @@
     if (!R.some(function (r) { return String(r[0]).indexOf('Board') >= 0; })) R.push([/^(Members’ meeting|Board): (.+)$/, function (_, h, l) { return (D[h] || h) + ': ' + l.split(', ').map(function (x) { return D[x] || x; }).join(', '); }]);
   })(window.MutuaI18n.tr, window.MutuaI18nRules.tr);
   /* étapes 2 à 5 (fin) */
+})();
+/* Postes du conseil et règles optionnelles */
+(function () {
+  var D = (window.MutuaI18n || {}).tr;
+  if (!D) return;
+  Object.assign(D, {
+    "Board role titles": "Yönetim kurulu görev unvanları",
+    "Choose the title used for each role. Roles required by law cannot be removed.": "Her görev için unvanı seçin. Yasanın zorunlu kıldığı görevler kaldırılamaz.",
+    "Chairs the board and the assembly": "Yönetim kuruluna ve genel kurula başkanlık eder",
+    "Replaces the chair when absent": "Yokluğunda başkana vekâlet eder",
+    "Keeps the minutes and the records": "Tutanakları ve kayıtları tutar",
+    "Keeps the accounts": "Hesapları tutar",
+    "Chair": "Başkan",
+    "Vice-chair": "Başkan yardımcısı",
+    "Secretary": "Sekreter",
+    "Treasurer": "Sayman",
+    "Coordinator": "Koordinatör",
+    "Spokesperson": "Sözcü",
+    "Custom title": "Serbest unvan",
+    "Required by law": "Yasa gereği zorunlu",
+    "Prudent default": "İhtiyatlı varsayılan",
+    "These roles cannot be held by the same person:": "Bu görevler aynı kişide birleşemez:",
+    "Not allowed by the applicable law.": "Uygulanan yasa izin vermiyor.",
+    "Optional rules": "İsteğe bağlı kurallar",
+    "Proxy voting": "Vekâletle oy",
+    "A member who cannot attend may give a written proxy to another member. Each person holds at most one proxy.": "Katılamayan bir üye başka bir üyeye yazılı vekâlet verebilir. Her kişi en fazla bir vekâlet taşır.",
+    "Discipline with appeal to a panel": "Kurula itiraz hakkıyla disiplin",
+    "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "Bir üye yaptırıma, yönetim kurulunda olmayan 3 üyeye itiraz edebilir. Aksi halde itiraz genel kurula gider.",
+    "Dormancy plan": "Uyku planı",
+    "After 24 months without activity, the remaining assets go to a sister co-operative.": "24 ay faaliyetsizlikten sonra kalan varlıklar bir kardeş kooperatife geçer."
+  });
 })();

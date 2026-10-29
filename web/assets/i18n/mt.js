@@ -169,3 +169,35 @@
     "Day-to-day management": "Tmexxija ta’ kuljum"
   });
 })();
+/* Postes du conseil et règles optionnelles */
+(function () {
+  var D = (window.MutuaI18n || {}).mt;
+  if (!D) return;
+  Object.assign(D, {
+    "Board role titles": "Titli tar-rwoli fil-bord",
+    "Choose the title used for each role. Roles required by law cannot be removed.": "Agħżel it-titlu għal kull rwol. Ir-rwoli meħtieġa mil-liġi ma jistgħux jitneħħew.",
+    "Chairs the board and the assembly": "Jippresiedi l-bord u l-assemblea",
+    "Replaces the chair when absent": "Jieħu post il-president meta jkun nieqes",
+    "Keeps the minutes and the records": "Iżomm il-minuti u r-reġistri",
+    "Keeps the accounts": "Iżomm il-kontijiet",
+    "Chair": "President",
+    "Vice-chair": "Viċi president",
+    "Secretary": "Segretarju",
+    "Treasurer": "Teżorier",
+    "Coordinator": "Koordinatur",
+    "Spokesperson": "Kelliem",
+    "Custom title": "Titlu personalizzat",
+    "Required by law": "Meħtieġ mil-liġi",
+    "Prudent default": "Default prudenti",
+    "These roles cannot be held by the same person:": "Dawn ir-rwoli ma jistgħux ikunu f’idejn l-istess persuna:",
+    "Not allowed by the applicable law.": "Mhux permess mil-liġi applikabbli.",
+    "Optional rules": "Regoli fakultattivi",
+    "Proxy voting": "Votazzjoni bi prokura",
+    "A member who cannot attend may give a written proxy to another member. Each person holds at most one proxy.": "Membru li ma jistax jattendi jista’ jagħti prokura bil-miktub lil membru ieħor. Kull persuna jkollha l-aktar prokura waħda.",
+    "Discipline with appeal to a panel": "Dixxiplina b’appell lil kumitat",
+    "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "Membru jista’ jappella minn sanzjoni quddiem 3 membri li mhumiex fil-bord. Inkella, l-appell imur għand l-assemblea.",
+    "Dormancy plan": "Pjan ta’ inattività",
+    "After 24 months without activity, the remaining assets go to a sister co-operative.": "Wara 24 xahar mingħajr attività, l-assi li jifdal imorru għand kooperattiva oħt.",
+    "Who decides what": "Min jiddeċiedi xiex"
+  });
+})();

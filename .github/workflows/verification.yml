@@ -96,3 +96,7 @@ jobs:
         env:
           MUTUA_TEST_BASE: http://127.0.0.1:${{ env.CI_PORT }}
         run: node tests/e2e/progress-bar.mjs
+      - name: E2E postes du conseil et options (clauses présentes/absentes, postes exigés par la loi)
+        env:
+          MUTUA_TEST_BASE: http://127.0.0.1:${{ env.CI_PORT }}
+        run: node tests/e2e/board-options.mjs
