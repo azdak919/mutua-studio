@@ -37,3 +37,7 @@ https://github.com/azdak919/mutua · https://azdak919.github.io/mutua/
 Matrix: [LICENSING.md](https://github.com/azdak919/mutua/blob/main/LICENSING.md) · local [`LICENSE.md`](./LICENSE.md)
 
 Studio possède le parcours fondateur, le chargeur strict, le compilateur et les exports. Il ne modifie pas les règles locales. Responsabilité et contact : owner `azdak919`, revue dans [CONTRIBUTING.md](./CONTRIBUTING.md).
+
+## Auteur
+
+Mutua est une œuvre de **Charles Tison** (© 2026). Le dépôt est hébergé par le compte GitHub `azdak919`. Coordonnées : voir `AUTHORS`.
