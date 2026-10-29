@@ -72,28 +72,29 @@
     'notice',
     'executive_summary',
     'toc',
-    'project',
     'identity_mission',
     'legal_framework',
     'membership',
-    'governance',
     'meetings',
+    'governance',
     'anti_capture',
     'economic_rules',
-    'continuity',
     'due_process',
     'emergency',
     'amendments',
     'dissolution',
-    'optional_policies',
-    'member_handbook',
-    'sources',
-    'version_history',
     'adoption',
-    'annex_power_matrix',
+    'member_handbook',
+    'optional_policies',
   ];
 
-  var REMOVED_SECTIONS = ['epistemic_claims', 'professional_validation', 'resilience'];
+  /** Parties du document : statuts et règlement, puis guide des fondateurs. */
+  var PART_BEFORE = {
+    identity_mission: 'Part 1 — Statutes and bylaws',
+    member_handbook: 'Part 2 — Founders’ guide',
+  };
+
+  var REMOVED_SECTIONS = ['epistemic_claims', 'professional_validation', 'resilience', 'project', 'continuity', 'sources', 'version_history', 'annex_power_matrix', 'metadata', 'coherence', 'open_questions', 'annex_internal_modules'];
 
   /** Internal ids → plain language (never show raw ids to founders). */
   var ID_LABELS = {
@@ -435,9 +436,7 @@
       (lang === 'fr' ? 'la coopérative' : DI.t(lang, 'the co-operative'));
     var tpl = (packMeta && packMeta.masterDocumentTitleTemplate) ||
       profile.title_template ||
-      (lang === 'fr'
-        ? 'Dossier pour l’assemblée de constitution — {name}'
-        : DI.t(lang, 'Founding assembly dossier — {name}', null));
+      '{name}';
     return String(tpl).replace(/\{name\}/g, name);
   }
 
@@ -567,7 +566,7 @@
       var def = sectionDefs[sid];
       if (!def) return;
       var isAnnex = sid.indexOf('annex_') === 0;
-      var isFront = sid === 'cover' || sid === 'toc' || sid === 'notice';
+      var isFront = sid === 'cover' || sid === 'toc' || sid === 'notice' || sid === 'executive_summary';
       var number;
       if (isFront) {
         number = '';
@@ -582,16 +581,19 @@
         title: def.title,
         isAnnex: isAnnex,
         isFront: isFront,
-        blocks: def.blocks || [],
+        blocks: (def.blocks || []).map(function (b) {
+          return b && b.type === 'h2' && b.n && number ? Object.assign({}, b, { n: number + '.' + b.n }) : b;
+        }),
         crossRef: def.crossRef || null,
+        part: PART_BEFORE[sid] ? DI.pick(fr, PART_BEFORE[sid]) : '',
       });
     });
 
     // TOC: number + title only (render as plain list — not <ol> + number again)
-    var tocItems = sections.filter(function (s) {
-      return !s.isFront;
-    }).map(function (s) {
-      return { n: s.number, title: s.title };
+    var tocItems = [];
+    sections.forEach(function (s) {
+      if (s.part) tocItems.push({ n: '', title: s.part, part: true });
+      if (!s.isFront) tocItems.push({ n: s.number, title: s.title });
     });
     var crossRefs = {};
     sections.forEach(function (s) {
@@ -602,7 +604,7 @@
     sections.forEach(function (s) {
       if (s.id === 'toc') {
         s.blocks = [
-          { type: 'toc', title: DI.pick(fr, 'Table of contents'), items: tocItems },
+          { type: 'toc', title: DI.pick(fr, 'Contents'), items: tocItems },
         ];
       }
       // Resolve cross-ref placeholders in text (including power matrix cells)
@@ -611,7 +613,7 @@
           if (!text || text.indexOf('{{ref:') < 0) return text;
           return text.replace(/\{\{ref:([a-z0-9_]+)\}\}/g, function (_, id) {
             var r = crossRefs[id];
-            return r ? (r.number + ' « ' + r.title + ' »') : id;
+            return r ? DI.pickF(fr, 'article {n}, “{t}”', { n: r.number, t: r.title }) : id;
           });
         }
         if (b.type === 'p' || b.type === 'note' || b.type === 'callout') {
@@ -626,6 +628,10 @@
         } else if (b.type === 'ul' && b.items) {
           b = Object.assign({}, b, {
             items: b.items.map(function (it) { return resolve(it); }),
+          });
+        } else if ((b.type === 'table' || b.type === 'facts') && b.rows) {
+          b = Object.assign({}, b, {
+            rows: b.rows.map(function (row) { return row.map(resolve); }),
           });
         }
         return b;
@@ -654,18 +660,14 @@
         });
         return;
       }
-      blocks.push({ type: 'h1', n: s.number, title: s.title, sectionId: s.id });
+      if (s.part) blocks.push({ type: 'part', title: s.part });
+      blocks.push({ type: 'h1', n: s.number, title: s.title, sectionId: s.id, front: s.isFront });
       (s.blocks || []).forEach(function (b) { blocks.push(b); });
     });
 
-    // Footer — plain language (no leaf/grade/hash dump)
-    var footerLines = [
-      title,
-      (DI.pick(fr, 'Territory: ')) + territoryLabel(packMeta.leafId || model.jurisdictionLeafId, lang),
-    ];
-    if (!isAdopted) {
-      footerLines.push(DI.pick(fr, 'NOT ADOPTED — DRAFT'));
-    }
+    // Pied : le droit d'auteur seulement (repris en bas de chaque page du PDF).
+    var au = (typeof window !== 'undefined' && window.MutuaAuthor) || { name: 'Charles Tison', year: 2026, email: 'charles@tison.pro' };
+    var footerLines = ['© ' + au.year + ' ' + au.name + (au.email ? ' · ' + au.email : '')];
     blocks.push({ type: 'docFooter', lines: footerLines });
 
     return {
@@ -728,25 +730,47 @@
       void sourceLabel; return { type: 'callout', source: source, label: '', text: text };
     }
     function P(text) { return { type: 'p', text: text }; }
-    function N(text) { return { type: 'note', text: text }; }
     function UL(items) { return { type: 'ul', items: dedupeStrings(items) }; }
     function OL(items) { return { type: 'ol', items: items }; }
-    function KV(rows) { return { type: 'kv', rows: rows }; }
     function H2(n, title) { return { type: 'h2', n: n, title: title }; }
+
+    var territory = territoryLabel(packMeta.leafId || model.jurisdictionLeafId, lang);
+    var orgName = identity.legalName || identity.displayName || DI.pick(fr, 'the co-operative');
+    var bodies = (modules.designSummary && modules.designSummary.bodies) || model.bodies || [];
+    var powers = (modules.powerMatrix && modules.powerMatrix.powers) || [];
+    var members = (modules.designSummary && modules.designSummary.memberClasses) || model.memberClasses || [];
+    var meetings = (modules.charter && modules.charter.meetingRules) || model.meetingRules || [];
+    var gaRule = meetings.filter(function (m) { return /^(ga|general_assembly)$/.test(m.bodyId || m.id || ''); })[0];
+    var boardRule = meetings.filter(function (m) { return /^board$/.test(m.bodyId || m.id || ''); })[0];
+    var board = bodies.filter(function (b) { return /board/.test(b.canonical_id || b.id || ''); })[0] || {};
+    var cont = (modules.continuityPlan && modules.continuityPlan.continuity) || model.continuity || {};
+    var ac = model.antiCapture || {};
+    var term0 = cont.termYears || 2;
+    var maxCons = ac.maxConsecutiveTerms || cont.maxConsecutiveTerms || 2;
+    var agmMonths = (S && S.agmMonths) || 4;
+
+    function boardSizeLine(n) {
+      if (!n) return DI.pick(fr, 'The members’ assembly elects the board and sets its size.');
+      if (Number(n) === 1) return DI.pick(fr, 'The co-operative has a single director, elected by the members’ assembly.');
+      return DI.pickF(fr, 'The board has {n} members, elected by the members’ assembly.', { n: n });
+    }
+    function classLine(m) {
+      return (m.legal_label || m.organization_label || humanId(m.canonical_id || m.id, lang)) + ' — ' +
+        (m.voting === false ? DI.pick(fr, 'without a vote') : DI.pick(fr, 'with a vote'));
+    }
 
     out.cover = {
       title: 'cover',
       blocks: [{
         type: 'docHeader',
-        series: DI.pick(fr, 'MUTUA · INCORPORATION AND GOVERNANCE DOSSIER'),
+        series: ctx.isAdopted
+          ? DI.pick(fr, 'Statutes and bylaws')
+          : DI.pick(fr, 'Statutes and bylaws — draft for the founding assembly'),
         title: ctx.title,
-        subtitle: ctx.isAdopted
-          ? (DI.pick(fr, 'Adopted version — retain adoption records'))
-          : (DI.pick(fr, 'Draft for the first founding assembly — not adopted')),
+        subtitle: territory,
         meta: [
-          [DI.pick(fr, 'Organization'), identity.legalName || identity.displayName || '—'],
-          [DI.pick(fr, 'Territory'), territoryLabel(packMeta.leafId || model.jurisdictionLeafId, lang)],
           [DI.pick(fr, 'Registered office'), identity.registeredOfficeCity || '—'],
+          [DI.pick(fr, 'Applicable law'), packMeta.lawName || '—'],
           [DI.pick(fr, 'Date'), localizedDate(ctx.generatedAt, lang)],
         ],
         draftBanner: !ctx.isAdopted,
@@ -768,73 +792,42 @@
       ]).filter(Boolean),
     };
 
-    // Dragon-panel: scannable one-pager (ops + Mondragón-style principles)
-    var reserved = ((model.powers) || []).filter(function (p) { return p.reserved; });
-    var powerLines = reserved.slice(0, 6).map(function (p) {
-      return humanId(p.id, lang) + ' — ' + humanId(p.ownerBodyCanonical || p.ownerBody || 'general_assembly', lang);
-    });
+    // Votre coop en bref : une page, sans jargon.
     out.executive_summary = {
-      title: DI.pick(fr, 'Summary'),
+      title: DI.pick(fr, 'Your co-op at a glance'),
       blocks: [
-        OL(DI.pickAll(fr, [
-            'Mission protected — amendment reserved to the members’ assembly.',
-            'One member, one vote, regardless of shares held.',
-            'Board runs day-to-day; the assembly keeps the mission.',
-            'Emergencies are time-bound and must be ratified.',
-            'Conflicts of interest: disclosure + recusal.',
-          ])),
-        H2('', DI.pick(fr, 'Reserved powers (excerpt)')),
-        powerLines.length
-          ? UL(powerLines)
-          : P(DI.pick(fr, 'See power matrix annex.')),
-      ],
-    };
-
-    // Karp-grade: what we claim vs do not claim
-    out.epistemic_claims = {
-      title: DI.pick(fr, 'What Mutua claims — and does not claim'),
-      blocks: [
-        H2('', DI.pick(fr, 'Claims (product)')),
-        UL(DI.pickAll(fr, [
-            'Same founder journey for every territory in the catalogue (territorial equity).',
-            'One coherent master document exportable (PDF / ODT / HTML) with visible draft status.',
-            'Design safeguards (mission, reserved powers, emergency, resilience) labelled as such.',
-            'Sources and pack fingerprint exposed for provenance.',
-          ])),
-      ],
-    };
-
-    // Slim identity card (optional if profile still lists metadata)
-    out.metadata = {
-      title: DI.pick(fr, 'Identity card'),
-      blocks: [
-        KV([
-          [DI.pick(fr, 'Legal name'), identity.legalName || '—'],
-          [DI.pick(fr, 'Display name'), identity.displayName || '—'],
-          [DI.pick(fr, 'Registered office'), identity.registeredOfficeCity || '—'],
-          [DI.pick(fr, 'Type'), humanId(identity.coopTypeLocalId, lang)],
-          [DI.pick(fr, 'Territory'), territoryLabel(packMeta.leafId || model.jurisdictionLeafId, lang)],
-          [DI.pick(fr, 'Document status'), ctx.statusText],
-          [DI.pick(fr, 'Version'), ctx.docVersion],
+        { type: 'facts', rows: [
+          [DI.pick(fr, 'Name'), orgName],
+          [DI.pick(fr, 'Place'), [identity.registeredOfficeCity, territory].filter(Boolean).join(', ')],
+          packMeta.lawName ? [DI.pick(fr, 'Law'), packMeta.lawName] : null,
+          [DI.pick(fr, 'Mission'), (mission && mission.statement) || DI.pick(fr, 'Set by the founding assembly.')],
+          members.length ? [DI.pick(fr, 'Members'), members.map(classLine).join(' · ')] : null,
+          [DI.pick(fr, 'Board'), boardSizeLine(board.sizeTarget)],
+          gaRule && gaRule.noticeDays != null
+            ? [DI.pick(fr, 'Assembly'), DI.pickF(fr, 'Called at least {n} days ahead; annual meeting within {m} months of year end.', { n: gaRule.noticeDays, m: agmMonths })]
+            : null,
+        ].filter(Boolean) },
+        H2('', DI.pick(fr, 'What protects your co-op')),
+        UL([
+          DI.pick(fr, 'Each member has one vote, whatever the money invested.'),
+          DI.pick(fr, 'No one keeps power because they founded the co-op: every seat is elected.'),
+          DI.pickF(fr, 'Directors serve at most {max} terms in a row.', { max: maxCons }),
+          DI.pick(fr, 'Big changes need a large majority: two thirds for the mission or the bylaws, three quarters to dissolve.'),
+          DI.pick(fr, 'The reserve and the remaining assets are never shared among members.'),
         ]),
+        H2('', DI.pick(fr, 'Next steps')),
+        OL(DI.pickAll(fr, [
+          'Read this document together and adjust it if needed.',
+          'Hold the founding assembly: adopt the statutes, elect the board, sign (article on adoption).',
+          'File the statutes with the co-operative registry and open the bank account.',
+        ])),
       ],
     };
 
-    out.toc = { title: DI.pick(fr, 'Table of contents'), blocks: [] };
-
-    out.project = {
-      title: DI.pick(fr, 'Co-operative project overview'),
-      blocks: [
-        P(identity.sector
-          ? ((DI.pick(fr, 'Activity: ')) + identity.sector)
-          : (DI.pick(fr, 'Activity to be specified.'))),
-        identity.theme ? P((DI.pick(fr, 'Identity theme: ')) + identity.theme) : null,
-      ].filter(Boolean),
-    };
+    out.toc = { title: DI.pick(fr, 'Contents'), blocks: [] };
 
     var vocab = (modules.memberHandbook && modules.memberHandbook.vocabulary) ||
       (modules.designSummary && modules.designSummary.roles) || [];
-    // Only show vocabulary when internal label differs from legal term
     var vocabRows = (vocab || []).map(function (v) {
       var legal = v.legal || v.legal_label || humanId(v.canonical || v.canonical_id, lang);
       var org = v.organization || v.organization_label || '';
@@ -842,90 +835,80 @@
       return [legal, org];
     }).filter(Boolean);
     out.identity_mission = {
-      title: DI.pick(fr, 'Identity, mission and purpose'),
+      title: DI.pick(fr, 'Name, office and mission'),
       blocks: [
-        H2('1', DI.pick(fr, 'Mission')),
-        { type: 'mission', text: (mission && mission.statement) || (DI.pick(fr, '[Mission to draft]')) },
-        CO(mission.source || 'organization_choice', DI.pick(fr, 'The mission is protected; amendment is a reserved power (see {{ref:governance}} and {{ref:annex_power_matrix}}).')),
-      ].concat(vocabRows.length
+        P(DI.pickF(fr, 'The co-operative is called {name}. Its registered office is in {city}, {territory}.', {
+          name: String(orgName).replace(/\.$/, ''), city: identity.registeredOfficeCity || '—', territory: territory })),
+        identity.sector ? P(DI.pickF(fr, 'Its activity: {a}.', { a: identity.sector })) : null,
+        { type: 'mission', text: (mission && mission.statement) || DI.pick(fr, 'The founding assembly writes the mission.') },
+        P(DI.pick(fr, 'Only the members’ assembly can change the mission (see {{ref:amendments}}).')),
+      ].filter(Boolean).concat(vocabRows.length
         ? [
-          H2('2', DI.pick(fr, 'Internal labels')),
-          KV(vocabRows),
-          N(DI.pick(fr, 'Official filings use the legal term. Internal labels do not hide responsibility.')),
+          H2('1', DI.pick(fr, 'Names used inside the co-op')),
+          { type: 'table', head: [DI.pick(fr, 'Legal term'), DI.pick(fr, 'Name used inside')], rows: vocabRows },
+          P(DI.pick(fr, 'Official filings use the legal term.')),
         ]
         : []),
     };
 
     out.legal_framework = {
-      title: DI.pick(fr, 'Legal framework and territory'),
+      title: DI.pick(fr, 'Applicable law'),
       blocks: [
-        KV([
-          [DI.pick(fr, 'Territory'), territoryLabel(packMeta.leafId || model.jurisdictionLeafId, lang)],
-          packMeta.lawName
-            ? [DI.pick(fr, 'Applicable law'), packMeta.lawName]
-            : null,
-          [DI.pick(fr, 'Current as of'), localizedDate(ctx.generatedAt, lang)],
-          packMeta.officialSource || packMeta.sourceUrl
-            ? [DI.pick(fr, 'Official source'), packMeta.officialSource || packMeta.sourceUrl]
-            : null,
-        ].filter(Boolean)),
-      ].concat((ctx.profile.mandatory_notices || []).map(function (n) {
+        packMeta.lawName ? P(DI.pickF(fr, 'Applicable law: {law}.', { law: packMeta.lawName })) : null,
+        packMeta.officialSource || packMeta.sourceUrl
+          ? P(DI.pick(fr, 'Official text: ') + (packMeta.officialSource || packMeta.sourceUrl))
+          : null,
+        P(DI.pickF(fr, 'Text consulted on {d}.', { d: localizedDate(ctx.generatedAt, lang) })),
+      ].filter(Boolean).concat((ctx.profile.mandatory_notices || []).map(function (n) {
         return CO('local_law', n);
       })),
     };
 
-    var members = (modules.designSummary && modules.designSummary.memberClasses) || model.memberClasses || [];
     out.membership = {
-      title: DI.pick(fr, 'Members and member classes'),
+      title: DI.pick(fr, 'Members'),
       blocks: members.length
-        ? [UL(members.map(function (m) {
-          var vote = m.voting === false ? (DI.pick(fr, 'non-voting')) : (DI.pick(fr, 'voting'));
-          return (m.legal_label || m.organization_label || m.canonical_id || m.id) + ' — ' + vote;
-        }))]
-        : [CO('open_question', DI.pick(fr, 'Member classes to specify.'))],
+        ? [P(DI.pick(fr, 'The co-operative has these member categories:')), UL(members.map(classLine))]
+        : [P(DI.pick(fr, 'The founding assembly sets the member categories.'))],
     };
 
-    var bodies = (modules.designSummary && modules.designSummary.bodies) || model.bodies || [];
-    var powers = (modules.powerMatrix && modules.powerMatrix.powers) || [];
+    var gaBlocks = [];
+    if (gaRule) {
+      gaBlocks.push(UL([
+        gaRule.noticeDays != null ? DI.pickF(fr, 'Notice of meeting: at least {n} days.', { n: gaRule.noticeDays }) : null,
+        quorumLine(gaRule, fr),
+        gaRule.alternateConvocationRole
+          ? DI.pickF(fr, 'If the chair does not call the meeting, it is called by: {r}.', { r: humanId(gaRule.alternateConvocationRole, lang) })
+          : null,
+      ].filter(Boolean)));
+    }
+    gaBlocks.push(P(DI.pickF(fr, 'The annual meeting is held within {n} months after the financial year ends, or within the legal deadline if shorter. The board presents the financial statements there. Members also receive a simple financial report at least twice a year.', { n: agmMonths })));
+    out.meetings = { title: DI.pick(fr, 'Members’ assembly'), blocks: gaBlocks };
+
+    var boardItems = [
+      boardRule && boardRule.noticeDays != null ? DI.pickF(fr, 'Board meetings: notice of at least {n} days.', { n: boardRule.noticeDays }) : null,
+      boardRule ? quorumLine(boardRule, fr) : null,
+      DI.pick(fr, 'Director term: ') + plural(term0, DI.pick(fr, 'year'), DI.pick(fr, 'years')) + '.',
+      cont.staggeredElections ? DI.pick(fr, 'Elections are staggered: part of the board is renewed each year.') : null,
+    ].filter(Boolean);
+    var vacancy = (cont.vacancyRules || []).map(function (v) {
+      return DI.pickF(fr, '{t} vacant: filled by {a} until the next assembly.', { t: humanId(v.trigger, lang), a: humanId(v.appointmentAuthority, lang) });
+    });
     out.governance = {
-      title: DI.pick(fr, 'Bodies, roles and power'),
+      title: DI.pick(fr, 'Board of directors'),
       blocks: [
-        UL(bodies.map(function (b) {
-          return (b.legal_label || b.organization_label || b.canonical_id) +
-            (b.sizeTarget ? ' (' + (DI.pick(fr, 'target ')) + b.sizeTarget + ')' : '');
-        })),
-        CO('mutua_safeguard', DI.pick(fr, 'Assembly reserved powers are not delegated. Detail: {{ref:annex_power_matrix}}.')),
-      ],
+        P(boardSizeLine(board.sizeTarget)),
+        P(DI.pick(fr, 'The board runs day-to-day affairs. It cannot use the powers reserved to the assembly.')),
+        UL(boardItems),
+        vacancy.length ? H2('1', DI.pick(fr, 'Vacant seats')) : null,
+        vacancy.length ? UL(vacancy) : null,
+        H2(vacancy.length ? '2' : '1', DI.pick(fr, 'Training and handover')),
+        P(DI.pickF(fr, 'Each new director completes a short training within {n} months of election (roles, finances, conflicts of interest, co-operative principles) and receives the articles, the by-laws and the latest financial statements.', { n: (S && S.boardTrainingMonths) || 6 })),
+        cont.archiveCustodyRole || cont.digitalAccessTransfer || cont.bankingAuthorityTransfer
+          ? P(DI.pickF(fr, 'Archives are kept by: {r}. When a director leaves, bank and online access are handed over to the board.', { r: humanId(cont.archiveCustodyRole || 'board.secretary', lang) }))
+          : null,
+      ].filter(Boolean),
     };
 
-    var meetings = (modules.charter && modules.charter.meetingRules) || model.meetingRules || [];
-    out.meetings = {
-      title: DI.pick(fr, 'Decision-making and meeting rules'),
-      blocks: meetings.length
-        ? meetings.map(function (m, i) {
-          var bodyName = humanId(m.bodyId || m.id, lang);
-          return [
-            H2(String(i + 1), bodyName),
-            UL([
-              (DI.pick(fr, 'Notice: ')) + (m.noticeDays != null ? m.noticeDays + (DI.pick(fr, ' days')) : '—'),
-              quorumLine(m, fr),
-              m.alternateConvocationRole
-                ? ((DI.pick(fr, 'Alternate convening: ')) + humanId(m.alternateConvocationRole, lang))
-                : (DI.pick(fr, 'Alternate convening: not defined')),
-            ]),
-          ];
-        }).reduce(function (a, b) { return a.concat(b); }, [])
-        : [CO('open_question', DI.pick(fr, 'Meeting rules to define.'))],
-    };
-    out.meetings.blocks = out.meetings.blocks.concat([
-      H2('', DI.pick(fr, 'Annual meeting')),
-      P(DI.pickF(fr, 'The annual meeting is held within {n} months after the financial year ends, or within the legal deadline if shorter. The board presents the financial statements there. Members also receive a simple financial report at least twice a year.', { n: (S && S.agmMonths) || 4 })),
-    ]);
-
-    var cont0 = (modules.continuityPlan && modules.continuityPlan.continuity) || model.continuity || {};
-    var ac = model.antiCapture || {};
-    var term0 = cont0.termYears || 2;
-    var maxCons = ac.maxConsecutiveTerms || cont0.maxConsecutiveTerms || 2;
     out.anti_capture = {
       title: DI.pick(fr, 'Protections against capture'),
       blocks: [
@@ -945,96 +928,64 @@
     };
 
     var fins = model.financialControls || [];
+    var dual = fins.some(function (f) { return f.dualSignature; });
     out.economic_rules = {
-      title: DI.pick(fr, 'Economic organization'),
+      title: DI.pick(fr, 'Money and reserves'),
       blocks: [
-        fins.length
-          ? UL(fins.map(function (f) {
-            var name = f.label || humanId(f.id, lang);
-            return name + (f.dualSignature ? (DI.pick(fr, ' — dual signature required')) : '');
-          }))
-          : CO('recommendation', DI.pick(fr, 'Provide financial controls (budget, signatures) in a policy.')),
         S && SV ? H2('1', DI.pick(fr, 'Indivisible reserve')) : null,
         S && SV ? P(SV.reserveSentence(S, fr)) : null,
         S && SV ? H2('2', DI.pick(fr, 'Share redemption')) : null,
         S && SV ? P(SV.redemptionSentence(S, fr)) : null,
+        H2(S && SV ? '3' : '1', DI.pick(fr, 'Budget and signatures')),
+        P(dual
+          ? DI.pick(fr, 'The board adopts a budget each year. Every payment needs two signatures.')
+          : DI.pick(fr, 'The board adopts a budget each year and decides who may sign payments.')),
       ].filter(Boolean),
     };
 
-    var cont = (modules.continuityPlan && modules.continuityPlan.continuity) || model.continuity || {};
-    out.continuity = {
-      title: DI.pick(fr, 'Continuity, succession and crises'),
-      blocks: [
-        UL([
-          (DI.pick(fr, 'Director term: ')) + (cont.termYears ? plural(cont.termYears, DI.pick(fr, 'year'), DI.pick(fr, 'years')) : '—'),
-          (DI.pick(fr, 'Staggered elections: ')) + yesNo(!!cont.staggeredElections, fr),
-          (DI.pick(fr, 'Archive custody: ')) + humanId(cont.archiveCustodyRole, lang),
-          (DI.pick(fr, 'Digital access transfer: ')) + (cont.digitalAccessTransfer ? (DI.pick(fr, 'planned')) : (DI.pick(fr, 'no'))),
-          (DI.pick(fr, 'Banking authority transfer: ')) + (cont.bankingAuthorityTransfer ? (DI.pick(fr, 'planned')) : (DI.pick(fr, 'no'))),
-        ]),
-        (cont.vacancyRules && cont.vacancyRules.length)
-          ? UL(cont.vacancyRules.map(function (v) {
-            return humanId(v.trigger, lang) + ' — ' + humanId(v.appointmentAuthority, lang);
-          }))
-          : null,
-        P(DI.pickF(fr, 'Each new director completes a short training within {n} months of election (roles, finances, conflicts of interest, co-operative principles) and receives the articles, the by-laws and the latest financial statements.', { n: (S && S.boardTrainingMonths) || 6 })),
-        cont.staggeredElections
-          ? CO('recommendation', DI.pick(fr, 'Staggered terms support continuity while limiting power concentration.'))
-          : null,
-      ].filter(Boolean),
-    };
-
-    var dp = (modules.internalBylaws && modules.internalBylaws.dueProcess) || model.dueProcess || {};
-    var coi = dp.conflictOfInterest || {};
-    var disc = dp.disciplinary || {};
     out.due_process = {
-      title: DI.pick(fr, 'Conflicts of interest and due process'),
+      title: DI.pick(fr, 'Conflicts of interest and discipline'),
       blocks: [
-        UL([
-          (DI.pick(fr, 'Disclosure: ')) + (coi.disclosureRequired ? (DI.pick(fr, 'yes')) : (DI.pick(fr, 'TBD'))),
-          (DI.pick(fr, 'Recusal: ')) + (coi.recusalRequired ? (DI.pick(fr, 'yes')) : (DI.pick(fr, 'TBD'))),
-        ]),
-        H2('1', DI.pick(fr, 'Disciplinary procedure (model)')),
-        OL(DI.pickAll(fr, ['Written notice', 'Facts', 'Response time', 'Right to respond', 'Impartial decision-maker', 'Reasoned decision', 'Proportional sanction', 'Appeal', 'Confidentiality', 'Record'])),
-        H2('2', DI.pick(fr, 'Step-by-step dispute resolution')),
+        H2('1', DI.pick(fr, 'Conflict of interest policy')),
+        UL(DI.pickAll(fr, ['Each director declares in writing, every year, interests that could conflict with the co-operative’s.', 'A person with a conflict declares it, leaves the discussion and does not vote.', 'The minutes record the declaration and the withdrawal.', 'A contract with a director or a relative is approved by the board without that person, at market terms.'])),
+        H2('2', DI.pick(fr, 'Settling disputes')),
         OL(DI.pickAll(fr, ['Direct discussion between the people involved.', 'Mediation by a neutral person or by the federation.', 'Decision by the assembly or arbitration.'])),
         P(DI.pick(fr, 'Graduated sanctions: warning, then suspension, then expulsion by the assembly. The member always has the right to be heard.')),
-        H2('3', DI.pick(fr, 'Conflict of interest policy')),
-        UL(DI.pickAll(fr, ['Each director declares in writing, every year, interests that could conflict with the co-operative’s.', 'A person with a conflict declares it, leaves the discussion and does not vote.', 'The minutes record the declaration and the withdrawal.', 'A contract with a director or a relative is approved by the board without that person, at market terms.'])),
+        H2('3', DI.pick(fr, 'A fair procedure')),
+        P(DI.pick(fr, 'Before any sanction, the member receives the facts in writing, has time to answer and is heard by a neutral decision-maker. The decision is written, gives its reasons and fits the fault. The member can appeal it to the assembly. The file stays confidential and is kept.')),
       ],
     };
 
     var em = (modules.internalBylaws && modules.internalBylaws.emergency) || model.emergency || {};
     out.emergency = {
-      title: DI.pick(fr, 'Emergency powers and ratification'),
+      title: DI.pick(fr, 'Emergencies'),
       blocks: em.enabled
         ? [
+          P(DI.pick(fr, 'In an emergency, a quick decision may be needed before the board or the assembly can meet.')),
           UL([
-            (DI.pick(fr, 'Holder: ')) + humanId(em.holderRoleOrBody, lang),
-            (DI.pick(fr, 'Scope: ')) + humanId(em.scope, lang),
-            (DI.pick(fr, 'Ratification: ')) + (em.requiresRatification ? (DI.pick(fr, 'required')) : (DI.pick(fr, 'no'))),
-            em.ratificationBody ? ((DI.pick(fr, 'Ratifying body: ')) + humanId(em.ratificationBody, lang)) : '',
-            em.ratificationDays != null ? ((DI.pick(fr, 'Deadline: ')) + em.ratificationDays + (DI.pick(fr, ' days'))) : '',
-          ].filter(Boolean)),
-          !em.requiresRatification
-            ? CO('open_question', DI.pick(fr, 'Emergency without ratification: provide ratification by the assembly.'))
-            : null,
-        ].filter(Boolean)
-        : [CO('open_question', DI.pick(fr, 'No emergency power modelled.'))],
+            DI.pick(fr, 'Who may act: ') + humanId(em.holderRoleOrBody, lang),
+            DI.pick(fr, 'What they may do: temporary measures to protect the co-operative, nothing more.'),
+            em.requiresRatification && em.ratificationBody
+              ? DI.pickF(fr, 'Approval within {n} days by: {b}. Otherwise, the measures end.', { b: humanId(em.ratificationBody, lang), n: em.ratificationDays != null ? em.ratificationDays : 14 })
+              : DI.pick(fr, 'Approval: by the members’ assembly at its next meeting. Otherwise, the measures end.'),
+          ]),
+        ]
+        : [P(DI.pick(fr, 'No one has special emergency powers. Urgent decisions follow the usual rules.'))],
     };
 
-    var ams = model.amendmentRules || [];
+    var rows = powers.map(function (p) {
+      var maj = p.threshold && p.threshold.type ? thresholdLabel(p.threshold, lang) : DI.pick(fr, 'simple majority');
+      var who = humanId(p.owner || p.ownerBodyCanonical, lang);
+      return [powerLabel(p, lang), who + (p.reserved && !p.delegable ? DI.pick(fr, ' (cannot be delegated)') : ''), maj];
+    });
     out.amendments = {
-      title: DI.pick(fr, 'Amending the rules'),
+      title: DI.pick(fr, 'Who decides what'),
       blocks: [
-        ams.length
-          ? UL(ams.map(function (a) {
-            return humanId(a.targetLevel || a.id, lang) + ' — ' + humanId(a.ownerBody, lang) +
-              (a.boardMaySelfLimit ? (DI.pick(fr, ' (board may self-limit)')) : '');
-          }))
-          : N(DI.pick(fr, 'Amendment rules per territorial framework and charter.')),
-        CO('mutua_safeguard', DI.pick(fr, 'The board must not unilaterally amend rules that limit its power.')),
-      ],
+        rows.length
+          ? { type: 'table', head: [DI.pick(fr, 'Decision'), DI.pick(fr, 'Who decides'), DI.pick(fr, 'Majority needed')], rows: rows }
+          : null,
+        P(DI.pick(fr, 'The board cannot change, on its own, a rule that limits its power.')),
+      ].filter(Boolean),
     };
 
     var ina = (modules.continuityPlan && modules.continuityPlan.inactivity) || model.inactivityRule || {};
@@ -1042,49 +993,42 @@
     out.dissolution = {
       title: DI.pick(fr, 'Inactivity and dissolution'),
       blocks: [
-        H2('1', DI.pick(fr, 'Inactivity')),
-        ina.defined
-          ? P((DI.pick(fr, 'Trigger: ')) + (ina.triggerMonths || '—') + (DI.pick(fr, ' months.')) +
-            (ina.revivalProcedure ? (DI.pick(fr, ' Revival planned.')) : ''))
-          : CO('open_question', DI.pick(fr, 'Inactivity not defined.')),
-        H2('2', DI.pick(fr, 'Dissolution')),
-        dis.defined
-          ? UL([
-            (DI.pick(fr, 'Body: ')) + humanId(dis.ownerBody, lang),
-            (DI.pick(fr, 'Asset destination: ')) + (dis.assetDestinationDefined
-              ? (dis.assetDestination || (DI.pick(fr, 'defined')))
-              : (DI.pick(fr, 'not defined'))),
-          ])
-          : CO('open_question', DI.pick(fr, 'Dissolution not modelled.')),
+        ina.defined && ina.triggerMonths
+          ? P(DI.pickF(fr, 'After {n} months without activity, the board calls the assembly to decide whether to restart or dissolve the co-operative.', { n: ina.triggerMonths }))
+          : null,
+        P(DI.pickF(fr, 'Only this body can dissolve the co-operative: {b}.', { b: humanId(dis.ownerBody || 'general_assembly', lang) })),
         S && SV ? P(SV.assetLockSentence(S, fr)) : null,
-        dis.defined && !dis.assetDestinationDefined && !(S && SV)
-          ? CO('professional', DI.pick(fr, 'Asset destination required before adoption.'))
+        !(S && SV) && dis.assetDestinationDefined && dis.assetDestination
+          ? P(DI.pick(fr, 'Remaining assets go to: ') + dis.assetDestination + '.')
           : null,
       ].filter(Boolean),
     };
 
-    var policies = (modules.optionalPolicies && modules.optionalPolicies.modules) || model.policyModules || [];
-    out.optional_policies = {
-      title: DI.pick(fr, 'Selected optional policies'),
-      blocks: policies.length
-        ? policies.reduce(function (acc, pm) {
-          acc.push(H2('', pm.title || humanId(pm.id, lang)));
-          acc.push(UL([
-            (DI.pick(fr, 'Category: ')) + humanId(pm.category, lang),
-            (DI.pick(fr, 'Normative level: ')) + humanId(pm.normative_level || 'policy', lang),
-            (DI.pick(fr, 'Adoption: ')) + humanId(pm.adoptionBody, lang),
-          ]));
-          if (pm.contentSummary) acc.push(P(pm.contentSummary));
-          acc.push(CO('optional_content', DI.pick(fr, 'Voluntary policy — it does not replace the mission or articles.')));
-          return acc;
-        }, [])
-        : [P(DI.pick(fr, 'No optional policy selected.'))],
+    var founders = Array.isArray(identity.founders) ? identity.founders : [];
+    out.adoption = {
+      title: DI.pick(fr, 'Adoption and signatures'),
+      blocks: [
+        ctx.isAdopted ? P(DI.pick(fr, 'Adopted version. Keep the minutes of the adoption.')) : null,
+        P(DI.pick(fr, 'Adopted by the founding assembly held on ____________ in ____________.')),
+        P(DI.pick(fr, 'Vote: ______ for, ______ against, ______ abstentions.')),
+        founders.length ? H2('', DI.pick(fr, 'Founding members')) : null,
+        founders.length
+          ? { type: 'table', head: [DI.pick(fr, 'Name'), DI.pick(fr, 'Shares subscribed'), DI.pick(fr, 'Signature')],
+            rows: founders.map(function (f) { return [f.name, f.shares != null ? String(f.shares) : '', '']; }), signatures: true }
+          : null,
+        P(DI.pick(fr, 'Chair of the assembly: ____________    Secretary: ____________')),
+      ].filter(Boolean),
     };
 
     out.member_handbook = {
-      title: DI.pick(fr, 'Explanatory member handbook'),
+      title: DI.pick(fr, 'How your co-op works'),
       blocks: [
-        UL(DI.pickAll(fr, ['One member, one vote.', 'Board runs day-to-day; assembly keeps the mission.', 'Conflicts disclosed with recusal.', 'Emergencies ratified on time.'])),
+        UL(DI.pickAll(fr, [
+          'Every member has the same voice: one vote each.',
+          'The board runs daily affairs; the assembly decides the big questions.',
+          'Anyone with a personal interest in a decision says so and steps out.',
+          'Urgent decisions are temporary and must be approved quickly.',
+        ])),
         H2('1', DI.pick(fr, 'Before you incorporate')),
         UL(DI.pickAll(fr, ['A one-page business plan: need served, customers or users, revenue, costs, break-even point.', 'A first-year budget.', 'A written financial commitment from each founder: shares subscribed and payment date.'])),
         H2('2', DI.pick(fr, 'The first 3 years')),
@@ -1095,191 +1039,18 @@
       ].filter(Boolean),
     };
 
-    var openQ = modules.openQuestions || model.openQuestions || [];
-    out.coherence = {
-      title: DI.pick(fr, 'Coherence review'),
-      blocks: [
-        P(DI.pick(fr, 'Alignment checked automatically: place, type, mission, members, power, economy and continuity.')),
-        openQ.length
-          ? CO('open_question', DI.pick(fr, 'Open questions remain — see {{ref:open_questions}}.'))
-          : N(DI.pick(fr, 'No open questions recorded at this stage.')),
-      ],
-    };
-
-    // Resilience — plain-language design check (not engineer dump)
-    var report = modules.resilienceReport || {};
-    var sum = report.summary || {};
-    var scenarios = report.scenarios || [];
-    var byStatus = { COVERED: [], PARTIALLY_COVERED: [], CONTRADICTORY: [], NOT_COVERED: [], UNKNOWN: [] };
-    scenarios.forEach(function (s) {
-      var st = s.status || 'UNKNOWN';
-      if (!byStatus[st]) byStatus[st] = [];
-      byStatus[st].push(s);
-    });
-    var nCovered = sum.covered || byStatus.COVERED.length || 0;
-    var nPartial = sum.partial || byStatus.PARTIALLY_COVERED.length || 0;
-    var nContra = sum.contradictory || byStatus.CONTRADICTORY.length || 0;
-    var nMiss = sum.notCovered || byStatus.NOT_COVERED.length || 0;
-    var resilienceBlocks = [
-      P(DI.pickF(fr, 'Of {n} typical situations: {c} covered, {p} partial, {x} contradictory, {m} not covered.', { n: scenarios.length, c: nCovered, p: nPartial, x: nContra, m: nMiss })),
-    ];
-    // Surface gaps first (client + legal care); list covered only as short titles
-    ['CONTRADICTORY', 'NOT_COVERED', 'PARTIALLY_COVERED'].forEach(function (st) {
-      var list = byStatus[st] || [];
-      if (!list.length) return;
-      resilienceBlocks.push(H2('', humanId(st, lang)));
-      list.forEach(function (s) {
-        resilienceBlocks.push(P(s.title || humanId(s.id, lang)));
-        if (s.explanation) resilienceBlocks.push(N(s.explanation));
-        if (s.remainingWeakness) resilienceBlocks.push(CO('open_question', s.remainingWeakness));
-      });
-    });
-    if (byStatus.COVERED.length) {
-      resilienceBlocks.push(H2('', DI.pick(fr, 'Situations already addressed')));
-      resilienceBlocks.push(UL(byStatus.COVERED.map(function (s) {
-        return s.title || humanId(s.id, lang);
-      })));
+    var policies = (modules.optionalPolicies && modules.optionalPolicies.modules) || model.policyModules || [];
+    if (policies.length) {
+      out.optional_policies = {
+        title: DI.pick(fr, 'Optional policies'),
+        blocks: policies.reduce(function (acc, pm) {
+          acc.push(H2('', pm.title || humanId(pm.id, lang)));
+          if (pm.contentSummary) acc.push(P(pm.contentSummary));
+          acc.push(P(DI.pickF(fr, 'Adopted by: {b}. It never replaces the mission or the statutes.', { b: humanId(pm.adoptionBody, lang) })));
+          return acc;
+        }, []),
+      };
     }
-    var contras = modules.contradictions || report.contradictions || [];
-    if (contras.length) {
-      resilienceBlocks.push(H2('', DI.pick(fr, 'Structural contradictions')));
-      resilienceBlocks.push(UL(contras.map(function (c) {
-        return (c.message || c.code || '').trim();
-      }).filter(Boolean)));
-    }
-    resilienceBlocks.push(H2('', DI.pick(fr, 'Before adopting')));
-    resilienceBlocks.push(UL(DI.pickAll(fr, [
-        'Resolve any contradictory items.',
-        'Complete critical gaps (dissolution, succession, emergency).',
-        'Complete partially covered items.',
-      ])));
-    out.resilience = {
-      title: DI.pick(fr, 'Resilience check'),
-      blocks: resilienceBlocks,
-    };
-
-    out.open_questions = {
-      title: DI.pick(fr, 'Open questions'),
-      blocks: openQ.length
-        ? [OL(openQ)]
-        : [P(DI.pick(fr, 'No open questions.'))],
-    };
-
-    var prof = modules.professionalValidationDossier || {};
-    var counselChecklist = DI.pickAll(fr, [
-        '[ ] Identify the exact legal form and competent registry for this territory.',
-        '[ ] Verify the current title and in-force version of the applicable statute / regulation.',
-        '[ ] Check objects / mission against local registration requirements.',
-        '[ ] Validate member classes, voting rights and quorum under local law.',
-        '[ ] Validate board composition, election and director duties.',
-        '[ ] Validate emergency, dissolution and asset-destination rules.',
-        '[ ] Confirm no Mutua clause contradicts mandatory local rules.',
-        '[ ] Prepare filing forms / articles in the registry’s required format.',
-        '[ ] Sign only under the user’s responsibility (and assembly resolution if required).',
-        '[ ] Retain adoption evidence, versions and pack fingerprint.',
-      ]);
-    out.professional_validation = {
-      title: DI.pick(fr, 'Items for user verification'),
-      blocks: [
-        CO('professional', DI.pick(fr, 'Checklist for a local counsel. Mutua ticks none of these boxes.')),
-        H2('', DI.pick(fr, 'Checks before official use')),
-        OL(counselChecklist),
-        H2('', DI.pick(fr, 'Items from this dossier')),
-        OL(prof.items || (DI.pickAll(fr, ['Pack local-law compliance', 'Thresholds and quorums', 'Asset destination', 'Reserved powers before official use']))),
-        KV([
-          [DI.pick(fr, 'Counsel / firm'), '______________________________'],
-          [DI.pick(fr, 'Counsel jurisdiction'), '______________________________'],
-          [DI.pick(fr, 'Review date'), '______________________________'],
-          [DI.pick(fr, 'Opinion (summary)'), DI.pick(fr, '☐ Not ready  ☐ Ready with conditions  ☐ Ready')],
-          [DI.pick(fr, 'Signature'), '______________________________'],
-        ]),
-        CO('open_question', DI.pick(fr, 'Blank fields are intentional. Mutua does not generate opinions or signatures.')),
-      ],
-    };
-
-    out.sources = {
-      title: DI.pick(fr, 'Sources and references'),
-      blocks: [
-        UL([
-          (DI.pick(fr, 'Territory: ')) + territoryLabel(packMeta.leafId || model.jurisdictionLeafId, lang),
-          packMeta.lawName ? ((DI.pick(fr, 'Law: ')) + packMeta.lawName) : null,
-          packMeta.officialSource || packMeta.sourceUrl || null,
-        ]),
-        P((DI.pick(fr, 'Generated ')) + localizedDate(ctx.generatedAt, lang)),
-      ],
-    };
-
-    out.version_history = {
-      title: DI.pick(fr, 'Version history'),
-      blocks: [
-      ].concat((ctx.versionHistory || []).map(function (h) {
-        return KV([
-          [DI.pick(fr, 'Version'), h.version || '—'],
-          [DI.pick(fr, 'Date'), localizedDate(h.date, lang)],
-          [DI.pick(fr, 'Change'), h.change || '—'],
-          [DI.pick(fr, 'Body'), h.body || '—'],
-          [DI.pick(fr, 'Vote / threshold'), h.vote || '—'],
-          [DI.pick(fr, 'Effective date'), h.effectiveDate || '—'],
-          [DI.pick(fr, 'Replaces'), h.replaces || '—'],
-          [DI.pick(fr, 'Attestation'), h.attestation || '—'],
-        ]);
-      })),
-    };
-
-    out.adoption = {
-      title: DI.pick(fr, 'Adoption and signatures'),
-      blocks: [
-        !ctx.isAdopted
-          ? null
-          : N(DI.pick(fr, 'Adopted version — retain evidence outside Mutua if required.')),
-        P(DI.pick(fr, 'Competent body: ____________    Adoption date: ____________    Effective date: ____________')),
-        P(DI.pick(fr, 'Vote result (if any): ____________    Attestation: ____________')),
-      ].concat(foundersSignatures(identity.founders, fr)).filter(Boolean),
-    };
-
-    // Power matrix annex — human labels only
-    var powerBlocks = [
-    ];
-    if (powers.length) {
-      powerBlocks.push(UL(powers.map(function (p) {
-        var bits = [
-          powerLabel(p, lang),
-          (DI.pick(fr, 'body: ')) + humanId(p.owner || p.ownerBodyCanonical, lang),
-        ];
-        if (p.reserved) bits.push(DI.pick(fr, 'reserved'));
-        bits.push(p.delegable ? (DI.pick(fr, 'delegable')) : (DI.pick(fr, 'not delegable')));
-        if (p.threshold && p.threshold.type) bits.push(thresholdLabel(p.threshold, lang));
-        return bits.join(' · ');
-      })));
-    } else {
-      powerBlocks.push(CO('open_question', DI.pick(fr, 'No powers modelled.')));
-    }
-    out.annex_power_matrix = {
-      title: DI.pick(fr, 'Annex — Power matrix'),
-      blocks: powerBlocks,
-    };
-
-    var hierarchyItems = ((modules.charter && modules.charter.hierarchy) || model.documentHierarchy || []).slice()
-      .sort(function (a, b) { return (a.rank || 0) - (b.rank || 0); })
-      .map(function (h) {
-        return h.label || humanId(h.level, lang);
-      });
-    out.annex_internal_modules = {
-      title: DI.pick(fr, 'Annex — Document hierarchy'),
-      blocks: [
-        P(DI.pick(fr, 'If internal texts conflict, the higher rank prevails.')),
-        hierarchyItems.length
-          ? OL(hierarchyItems)
-          : OL(DI.pickAll(fr, [
-              'Applicable law',
-              'Articles of incorporation',
-              'Charter / general bylaws',
-              'Internal rules',
-              'Policies',
-              'Member handbook#2',
-            ])),
-      ],
-    };
 
     return out;
   }
@@ -1363,15 +1134,29 @@
         // Plain list — items already carry their section numbers (avoid double numbering)
         parts.push('<nav class="master-toc" aria-label="' + tx(b.title) + '"><h2>' + tx(b.title) + '</h2><ul class="master-toc-list">');
         (b.items || []).forEach(function (it) {
-          if (it && typeof it === 'object') {
+          if (it && it.part) {
+            parts.push('<li class="master-toc-part">' + tx(it.title) + '</li>');
+          } else if (it && typeof it === 'object') {
             parts.push('<li><span class="master-toc-n">' + esc(it.n) + '</span> ' + tx(it.title) + '</li>');
           } else {
             parts.push('<li>' + tx(it) + '</li>');
           }
         });
         parts.push('</ul></nav>');
+      } else if (b.type === 'part') {
+        parts.push('<h2 class="master-part">' + tx(b.title) + '</h2>');
+      } else if (b.type === 'table' || b.type === 'facts') {
+        parts.push('<div class="table-wrap"><table class="master-table' + (b.type === 'facts' ? ' master-facts' : '') + (b.signatures ? ' master-sign' : '') + '">');
+        if (b.head) parts.push('<thead><tr>' + b.head.map(function (h) { return '<th scope="col">' + tx(h) + '</th>'; }).join('') + '</tr></thead>');
+        parts.push('<tbody>');
+        (b.rows || []).forEach(function (row) {
+          parts.push('<tr>' + row.map(function (c, k) {
+            return (b.type === 'facts' && k === 0) ? '<th scope="row">' + tx(c) + '</th>' : '<td>' + tx(c) + '</td>';
+          }).join('') + '</tr>');
+        });
+        parts.push('</tbody></table></div>');
       } else if (b.type === 'h1') {
-        parts.push('<h2 class="master-h1" id="sec-' + esc(b.sectionId || b.n || '') + '">');
+        parts.push('<h2 class="master-h1' + (b.front ? ' master-h1--front' : '') + '" id="sec-' + esc(b.sectionId || b.n || '') + '">');
         if (b.n) parts.push('<span class="master-num">' + esc(b.n) + '</span> ');
         parts.push(tx(b.title) + '</h2>');
       } else if (b.type === 'h2') {
@@ -1381,7 +1166,7 @@
       } else if (b.type === 'p') parts.push('<p class="master-p">' + tx(b.text) + '</p>');
       else if (b.type === 'note') parts.push('<p class="master-note">' + tx(b.text) + '</p>');
       else if (b.type === 'mission') {
-        parts.push('<div class="master-mission" role="note"><p class="master-mission-label">Mission</p><p>' + tx(b.text) + '</p></div>');
+        parts.push('<div class="master-mission" role="note"><p class="master-mission-label">' + tx(DI.pick(lang === 'fr', 'Mission')) + '</p><p>' + tx(b.text) + '</p></div>');
       } else if (b.type === 'ul') {
         parts.push('<ul class="master-list">');
         (b.items || []).forEach(function (it) { parts.push('<li>' + tx(it) + '</li>'); });
@@ -1414,111 +1199,63 @@
 
   function printCss(page, adopted) {
     var size = page === 'A4' || page === 'a4' ? 'A4' : 'letter';
-    // Top-gun editorial: institutional teal, clear hierarchy, readable measure
+    // Sobre, lisible, imprimable en noir et blanc (palette zinc de Basecoat / Tailwind v4).
     return [
-      '@page{size:' + size + ';margin:1.8cm 1.7cm 2cm 1.7cm;}',
-      ':root{--ink:#0f172a;--ink-soft:#334155;--muted:#64748b;--line:#e2e8f0;--line-strong:#94a3b8;',
-      '--brand:#0f766e;--brand-deep:#115e59;--brand-soft:#ecfdf5;--paper:#ffffff;--wash:#f8fafc;',
-      '--warn-bg:#fffbeb;--warn-ink:#92400e;--warn-line:#f59e0b;}',
-      'html,body{margin:0;padding:0;background:var(--wash);color:var(--ink);',
-      'font-family:"Source Sans 3","IBM Plex Sans","Segoe UI",system-ui,-apple-system,sans-serif;',
-      'font-size:10.5pt;line-height:1.55;-webkit-font-smoothing:antialiased;}',
-      '.draft-banner{position:sticky;top:0;z-index:5;background:linear-gradient(90deg,#b45309,#d97706);',
-      'color:#fff;text-align:center;font-size:0.68rem;font-weight:700;letter-spacing:0.12em;',
-      'text-transform:uppercase;padding:0.5rem 0.75rem;}',
-      '.mutua-master{max-width:42rem;margin:0 auto;padding:0 0 3rem;overflow:visible;',
-      'word-wrap:break-word;overflow-wrap:anywhere;background:var(--paper);}',
-      /* Cover */
-      '.master-cover{margin:0 0 0;padding:2.2rem 1.75rem 1.75rem;page-break-after:always;break-after:page;',
-      'background:linear-gradient(165deg,#0f172a 0%,#134e4a 55%,#0f766e 100%);color:#f8fafc;position:relative;}',
-      '.master-cover::after{content:"";display:block;position:absolute;left:0;right:0;bottom:0;height:4px;',
-      'background:linear-gradient(90deg,#5eead4,#fbbf24,#5eead4);}',
-      '.cover-status{display:inline-block;font-size:0.68rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;',
-      'color:#92400e;background:#fffbeb;border:1px solid #f59e0b;border-radius:999px;padding:0.28rem 0.7rem;margin:0 0 0.55rem;}',
-      '.master-cover .master-meta tr:nth-child(5) th,.master-cover .master-meta tr:nth-child(5) td{color:#fde68a;}',
-      '.master-series{font-size:0.72rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;',
-      'color:#99f6e4;margin:0 0 0.85rem;}',
-      '.master-title{font-family:"IBM Plex Serif","Source Serif 4","Georgia","Times New Roman",serif;',
-      'font-size:1.85rem;font-weight:600;line-height:1.2;margin:0 0 0.65rem;color:#fff;letter-spacing:-0.01em;}',
-      '.master-subtitle{font-size:1.02rem;font-weight:400;color:#ccfbf1;margin:0 0 1.4rem;line-height:1.4;}',
-      '.master-meta{width:100%;border-collapse:separate;border-spacing:0;margin:1.1rem 0 0;',
-      'background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:10px;overflow:hidden;}',
-      '.master-meta th,.master-meta td{text-align:left;vertical-align:top;padding:0.55rem 0.75rem;',
-      'border-bottom:1px solid rgba(255,255,255,0.1);word-wrap:break-word;}',
-      '.master-meta tr:last-child th,.master-meta tr:last-child td{border-bottom:0;}',
-      '.master-meta th{width:32%;font-size:0.72rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#99f6e4;}',
-      '.master-meta td{font-size:0.95rem;color:#f8fafc;font-weight:500;}',
-      /* Body shell */
-      '.mutua-master > :not(.master-cover){padding-left:1.75rem;padding-right:1.75rem;}',
-      '.mutua-master > .master-toc{padding-top:0.25rem;}',
-      /* TOC */
-      '.master-toc{margin:1.5rem 0 1.75rem;page-break-after:always;break-after:page;}',
-      '.master-legal-notice{margin:2rem 0;page-break-after:always;break-after:page;}',
-      '.master-legal-notice h2{font-size:1.15rem;margin:0 0 1rem;}',
-      '.master-toc h2{font-family:"IBM Plex Serif","Georgia",serif;font-size:1.15rem;margin:0 0 0.75rem;color:var(--brand-deep);',
-      'border-bottom:2px solid var(--brand);padding-bottom:0.35rem;display:inline-block;}',
-      '.master-toc-list{list-style:none;padding:0;margin:0.5rem 0 0;columns:1;}',
-      '.master-toc-list li{margin:0;padding:0.38rem 0;border-bottom:1px dotted var(--line);',
-      'display:flex;gap:0.55rem;align-items:baseline;font-size:0.92rem;color:var(--ink-soft);}',
-      '.master-toc-list li:last-child{border-bottom:0;}',
-      '.master-toc-n{flex:0 0 auto;min-width:1.75rem;font-weight:700;color:var(--brand);font-variant-numeric:tabular-nums;}',
-      /* Sections */
-      '.master-h1{font-family:"IBM Plex Serif","Georgia",serif;font-size:1.2rem;font-weight:600;margin:1.75rem 0 0.65rem;',
-      'padding:0.35rem 0 0.4rem 0.75rem;border-left:3.5px solid var(--brand);border-bottom:1px solid var(--line);',
-      'color:var(--ink);page-break-after:avoid;line-height:1.3;}',
-      '.master-h2{font-size:0.98rem;font-weight:700;margin:1.1rem 0 0.35rem;color:var(--brand-deep);page-break-after:avoid;}',
-      '.master-num{color:var(--brand);font-weight:700;font-variant-numeric:tabular-nums;margin-right:0.15rem;}',
-      '.master-p,.master-list,.master-note{margin:0 0 0.55rem;orphans:3;widows:3;color:var(--ink-soft);}',
-      '.master-p{max-width:38rem;}',
-      '.master-note{font-size:0.9rem;color:var(--muted);font-style:italic;}',
-      '.master-list{padding-left:1.15rem;}',
-      '.master-list li{margin-bottom:0.28rem;padding-left:0.15rem;}',
-      /* Mission + callouts */
-      '.master-mission{border:1px solid #99f6e4;border-radius:10px;padding:0.85rem 1rem;margin:0.7rem 0 1rem;',
-      'background:linear-gradient(135deg,#f0fdfa,#ecfdf5);page-break-inside:avoid;}',
-      '.master-mission-label{font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;',
-      'margin:0 0 0.35rem;color:var(--brand-deep);}',
-      '.master-mission p{margin:0;color:var(--ink);font-size:1.02rem;line-height:1.5;}',
-      '.master-callout{border-radius:8px;padding:0.65rem 0.85rem;margin:0.55rem 0 0.75rem;',
-      'background:var(--wash);border:1px solid var(--line);border-left:3.5px solid var(--line-strong);page-break-inside:avoid;}',
-      '.master-callout-label{font-size:0.66rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;',
-      'margin:0 0 0.25rem;color:var(--muted);}',
-      '.master-callout-text{margin:0;color:var(--ink-soft);font-size:0.95rem;}',
-      '.master-callout--local_law{border-left-color:var(--brand);background:var(--brand-soft);border-color:#99f6e4;}',
-      '.master-callout--mutua_safeguard{border-left-color:#0ea5e9;background:#f0f9ff;border-color:#bae6fd;}',
-      '.master-callout--professional{border-left-color:var(--warn-line);background:var(--warn-bg);border-color:#fcd34d;}',
-      '.master-callout--professional .master-callout-label{color:var(--warn-ink);}',
-      '.master-callout--open_question{border-left-color:#a855f7;background:#faf5ff;border-color:#e9d5ff;}',
-      '.master-callout--organization_choice{border-left-color:#64748b;}',
-      '.master-callout--recommendation{border-left-color:var(--brand);}',
-      /* Tables */
-      '.table-wrap{width:100%;overflow-x:auto;max-width:100%;margin:0.5rem 0 1rem;}',
-      '.master-kv{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;',
-      'border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;}',
-      '.master-kv thead th{background:var(--brand-deep);color:#ecfdf5;font-size:0.68rem;font-weight:700;',
-      'letter-spacing:0.08em;text-transform:uppercase;padding:0.5rem 0.75rem;text-align:left;border:0;}',
-      '.master-kv tbody th,.master-kv tbody td{text-align:left;vertical-align:top;padding:0.5rem 0.75rem;',
-      'border-bottom:1px solid var(--line);word-wrap:break-word;overflow-wrap:anywhere;}',
-      '.master-kv tbody tr:last-child th,.master-kv tbody tr:last-child td{border-bottom:0;}',
-      '.master-kv tbody tr:nth-child(even){background:#f8fafc;}',
-      '.master-kv tbody th{width:34%;font-size:0.82rem;font-weight:700;color:var(--ink-soft);background:#f1f5f9;}',
-      '.master-kv tbody td{font-size:0.92rem;color:var(--ink);}',
-      /* Footer */
-      '.master-footer{margin-top:2.2rem;padding:1rem 1.75rem 1.5rem;border-top:2px solid var(--brand);',
-      'font-size:0.75rem;color:var(--muted);line-height:1.45;background:linear-gradient(180deg,#f8fafc,#fff);}',
-      '.master-footer div{margin:0.15rem 0;}',
-      /* Print / screen */
-      '@media print{body{background:#fff;}.draft-banner{position:static;}',
-      '.mutua-master{max-width:none;box-shadow:none;}',
-      '.mutua-master > :not(.master-cover){padding-left:0;padding-right:0;}',
-      '.master-cover{padding:1.5rem 0 1.25rem;border-radius:0;}',
-      '.master-h1,.master-h2,.master-mission,.master-callout{page-break-after:avoid;break-inside:avoid;}',
-      '.master-toc-list li{break-inside:avoid;}}',
-      '@media screen{body{background:#e2e8f0;padding:1.25rem 0.75rem 2.5rem;}',
-      '.mutua-master{border-radius:14px;box-shadow:0 12px 40px rgba(15,23,42,.12),0 2px 8px rgba(15,23,42,.06);overflow:hidden;}',
-      '.master-cover{border-radius:14px 14px 0 0;}}',
-      '@media (max-width:640px){.mutua-master > :not(.master-cover){padding-left:1rem;padding-right:1rem;}',
-      '.master-cover{padding:1.4rem 1rem 1.2rem;}.master-title{font-size:1.4rem;}}',
+      '@page{size:' + size + ';margin:2cm 2cm 2.2cm 2cm;}',
+      ':root{--ink:#18181b;--ink-soft:#3f3f46;--muted:#71717a;--line:#e4e4e7;--line-strong:#a1a1aa;',
+      '--brand:#18181b;--wash:#fafafa;--paper:#fff;}',
+      'html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);',
+      'font-family:"Inter","Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif;',
+      'font-size:11pt;line-height:1.6;-webkit-font-smoothing:antialiased;}',
+      '.draft-banner{display:none;}',
+      '.mutua-master{max-width:44rem;margin:0 auto;padding:0 2rem 3rem;background:var(--paper);overflow-wrap:anywhere;}',
+      /* Couverture */
+      '.master-cover{min-height:85vh;display:flex;flex-direction:column;justify-content:center;',
+      'padding:3rem 0;border-bottom:1px solid var(--line);page-break-after:always;break-after:page;}',
+      '.cover-status{align-self:flex-start;font-size:0.72rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;',
+      'color:var(--ink-soft);border:1px solid var(--line-strong);border-radius:999px;padding:0.2rem 0.7rem;margin:0 0 1.5rem;}',
+      '.master-series{font-size:0.85rem;font-weight:600;color:var(--muted);margin:0 0 0.6rem;}',
+      '.master-title{font-size:2.2rem;font-weight:700;line-height:1.15;margin:0 0 0.5rem;letter-spacing:-0.02em;}',
+      '.master-subtitle{font-size:1.15rem;color:var(--ink-soft);margin:0 0 2.5rem;}',
+      '.master-meta{border-collapse:collapse;border-top:2px solid var(--brand);width:100%;}',
+      '.master-meta th,.master-meta td{text-align:left;vertical-align:top;padding:0.55rem 0;border-bottom:1px solid var(--line);}',
+      '.master-meta th{width:35%;font-weight:600;color:var(--muted);font-size:0.9rem;}',
+      /* Avis, sommaire */
+      '.master-legal-notice{padding-top:2rem;page-break-after:always;break-after:page;font-size:0.95rem;color:var(--ink-soft);}',
+      '.master-legal-notice h2{font-size:1.2rem;color:var(--ink);margin:0 0 1rem;}',
+      '.master-toc{margin:2rem 0 0;page-break-before:always;break-before:page;}',
+      '.master-toc h2{font-size:1.05rem;margin:0 0 0.5rem;}',
+      '.master-toc-list{list-style:none;padding:0;margin:0;}',
+      '.master-toc-list li{display:flex;gap:0.6rem;padding:0.2rem 0;font-size:0.95rem;color:var(--ink-soft);}',
+      '.master-toc-list li.master-toc-part{font-weight:700;color:var(--ink);margin-top:0.6rem;}',
+      '.master-toc-n{min-width:1.6rem;font-weight:600;font-variant-numeric:tabular-nums;}',
+      /* Titres */
+      '.master-part{font-size:1.6rem;font-weight:700;margin:0 0 1.5rem;padding:2rem 0 0.6rem;border-bottom:2px solid var(--brand);',
+      'page-break-before:always;break-before:page;}',
+      '.master-h1{font-size:1.3rem;font-weight:700;margin:2.2rem 0 0.7rem;line-height:1.3;page-break-after:avoid;break-after:avoid;}',
+      '.master-h1--front{font-size:1.6rem;margin-top:2rem;}',
+      '.master-h2{font-size:1.05rem;font-weight:600;margin:1.3rem 0 0.4rem;page-break-after:avoid;break-after:avoid;}',
+      '.master-num{font-variant-numeric:tabular-nums;margin-right:0.35rem;}',
+      '.master-p,.master-list,.master-note{margin:0 0 0.7rem;orphans:3;widows:3;}',
+      '.master-note{color:var(--muted);font-size:0.95rem;}',
+      '.master-list{padding-left:1.3rem;}.master-list li{margin-bottom:0.35rem;}',
+      '.master-mission{border-left:3px solid var(--brand);padding:0.4rem 0 0.4rem 1rem;margin:1rem 0;break-inside:avoid;}',
+      '.master-mission-label{font-size:0.75rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);margin:0 0 0.2rem;}',
+      '.master-mission p{margin:0;font-size:1.1rem;}',
+      '.master-callout{border:1px solid var(--line);border-radius:8px;padding:0.7rem 0.9rem;margin:0.7rem 0;break-inside:avoid;}',
+      '.master-callout-label{font-size:0.75rem;font-weight:600;color:var(--muted);margin:0 0 0.2rem;}.master-callout-text{margin:0;}',
+      /* Tableaux */
+      '.table-wrap{margin:0.6rem 0 1.1rem;overflow-x:auto;}',
+      '.master-table,.master-kv{width:100%;border-collapse:collapse;font-size:0.95rem;break-inside:avoid;}',
+      '.master-table th,.master-table td,.master-kv th,.master-kv td{text-align:left;vertical-align:top;padding:0.5rem 0.6rem;border-bottom:1px solid var(--line);}',
+      '.master-table thead th,.master-kv thead th{border-bottom:2px solid var(--brand);font-weight:600;font-size:0.85rem;}',
+      '.master-facts th{width:28%;font-weight:600;color:var(--ink-soft);}',
+      '.master-sign td{height:2.2rem;}.master-sign td:last-child{width:40%;}',
+      /* Pied */
+      '.master-footer{margin-top:3rem;padding-top:0.8rem;border-top:1px solid var(--line);font-size:0.8rem;color:var(--muted);}',
+      '@media screen{body{background:#f4f4f5;padding:1.5rem 0.75rem;}.mutua-master{border:1px solid var(--line);border-radius:12px;padding-top:1rem;}}',
+      '@media print{.mutua-master{max-width:none;padding:0;}.master-cover{min-height:auto;padding-top:30vh;border:0;}}',
+      '@media (max-width:640px){.mutua-master{padding:0 1rem 2rem;}.master-title{font-size:1.6rem;}}',
     ].join('');
   }
 
@@ -1549,6 +1286,10 @@
           if (it && typeof it === 'object') p('Bullet', (it.n || '') + '  ' + (it.title || ''));
           else p('Bullet', '• ' + it);
         });
+      } else if (b.type === 'part') p('Title', b.title || '');
+      else if (b.type === 'table' || b.type === 'facts') {
+        if (b.head) p('KVLabel', b.head.join('  ·  '));
+        (b.rows || []).forEach(function (row) { p('Bullet', row.filter(Boolean).join('  ·  ')); });
       } else if (b.type === 'h1') p('Heading_20_1', (b.n ? b.n + '  ' : '') + (b.title || ''));
       else if (b.type === 'h2') p('Heading_20_2', (b.n ? b.n + '  ' : '') + (b.title || ''));
       else if (b.type === 'p') p('Body', b.text || '');
@@ -1745,7 +1486,9 @@
     var baseL = langBase(doc.lang || 'fr');
     var curL = baseL;
     function p(style, text, opts) {
-      out.push({ style: style, text: String(text == null ? '' : text), lang: curL, breakBefore: breakNext || !!(opts && opts.breakBefore) });
+      var x = { style: style, text: String(text == null ? '' : text), lang: curL, breakBefore: breakNext || !!(opts && opts.breakBefore) };
+      if (opts && opts.cells) { x.cells = opts.cells.map(function (c) { return String(c == null ? '' : c); }); x.head = !!opts.head; x.facts = !!opts.facts; x.signatures = !!opts.signatures; }
+      out.push(x);
       breakNext = false;
     }
     (doc.blocks || []).forEach(function (b) {
@@ -1762,12 +1505,19 @@
         (b.paragraphs || []).forEach(function (pt) { p('Body', pt); });
         breakNext = true;
       } else if (b.type === 'toc') {
-        p('Heading1', b.title || '');
+        p('FrontTitle', b.title || '', { breakBefore: true });
         (b.items || []).forEach(function (it) {
-          p('Toc', (it && typeof it === 'object') ? ((it.n || '') + '   ' + (it.title || '')) : it);
+          if (it && it.part) p('TocPart', it.title || '');
+          else p('Toc', (it && typeof it === 'object') ? ((it.n || '') + '   ' + (it.title || '')) : it);
         });
         breakNext = true;
-      } else if (b.type === 'h1') p('Heading1', (b.n ? b.n + '   ' : '') + (b.title || ''));
+      } else if (b.type === 'part') {
+        p('Part', b.title || '', { breakBefore: true });
+      } else if (b.type === 'table' || b.type === 'facts') {
+        var o = { facts: b.type === 'facts', signatures: !!b.signatures };
+        if (b.head) p('TableRow', b.head.join(' | '), Object.assign({ cells: b.head, head: true }, o));
+        (b.rows || []).forEach(function (row) { p('TableRow', row.join(' | '), Object.assign({ cells: row }, o)); });
+      } else if (b.type === 'h1') p(b.front ? 'FrontTitle' : 'Heading1', (b.n ? b.n + '   ' : '') + (b.title || ''));
       else if (b.type === 'h2') p('Heading2', (b.n ? b.n + '  ' : '') + (b.title || ''));
       else if (b.type === 'p') p('Body', b.text || '');
       else if (b.type === 'note') p('Note', b.text || '');
@@ -1778,7 +1528,10 @@
       else if (b.type === 'callout') { if (b.label) p('CalloutLabel', b.label); p('CalloutBody', b.text || ''); }
       else if (b.type === 'docFooter') (b.lines || []).forEach(function (ln) { p('Footer', ln); });
     });
-    out.forEach(function (x) { x.text = polishDisplay(x.text, x.lang); });
+    out.forEach(function (x) {
+      x.text = polishDisplay(x.text, x.lang);
+      if (x.cells) x.cells = x.cells.map(function (c) { return polishDisplay(c, x.lang); });
+    });
     return out;
   }
 
@@ -1800,22 +1553,26 @@
 
   // ---- DOCX (Word) -------------------------------------------------------
   var DOCX_STYLES = {
-    Series: { size: 16, bold: true, color: '4A5568' },
-    Title: { size: 36, bold: true, color: '0F172A', after: 160 },
-    Subtitle: { size: 24, italic: true, color: '3D3832', after: 320 },
-    MetaLine: { size: 20, after: 60 },
+    Series: { size: 20, bold: true, color: '52525B', before: 2400, after: 120 },
+    Title: { size: 48, bold: true, color: '18181B', after: 160 },
+    Subtitle: { size: 26, color: '3F3F46', after: 480 },
+    MetaLine: { size: 22, after: 80 },
     NoticeTitle: { size: 28, bold: true, after: 200 },
-    Heading1: { size: 28, bold: true, color: '115E59', before: 360, after: 120, keepNext: true },
-    Heading2: { size: 23, bold: true, color: '115E59', before: 200, after: 80, keepNext: true },
-    Body: { size: 21, after: 120 },
-    Toc: { size: 21, after: 60 },
-    Note: { size: 19, italic: true, color: '64748B', after: 100 },
-    Bullet: { size: 21, after: 60, indent: 360 },
-    CalloutLabel: { size: 16, bold: true, color: '4A5568', keepNext: true },
-    CalloutBody: { size: 21, after: 140, indent: 120 },
-    KVLabel: { size: 18, bold: true, color: '4A5568', keepNext: true },
-    KVValue: { size: 21, after: 80 },
-    Footer: { size: 16, color: '4A5568' },
+    FrontTitle: { size: 32, bold: true, color: '18181B', after: 200, keepNext: true },
+    Part: { size: 36, bold: true, color: '18181B', before: 1200, after: 360, keepNext: true },
+    Heading1: { size: 28, bold: true, color: '18181B', before: 400, after: 140, keepNext: true },
+    Heading2: { size: 24, bold: true, color: '18181B', before: 220, after: 80, keepNext: true },
+    Body: { size: 22, after: 140 },
+    Toc: { size: 22, after: 60, indent: 240 },
+    TocPart: { size: 22, bold: true, before: 160, after: 60 },
+    Note: { size: 20, color: '52525B', after: 120 },
+    Bullet: { size: 22, after: 80, indent: 360 },
+    CalloutLabel: { size: 18, bold: true, color: '52525B', keepNext: true },
+    CalloutBody: { size: 22, after: 160, indent: 240 },
+    KVLabel: { size: 20, bold: true, color: '52525B', keepNext: true },
+    KVValue: { size: 22, after: 100 },
+    TableRow: { size: 21 },
+    Footer: { size: 16, color: '52525B' },
   };
 
   function docxStylesXml() {
@@ -1848,10 +1605,40 @@
         .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
     }
     var a4 = (doc.pageFormat || (doc.meta && doc.meta.pageFormat)) === 'a4';
-    var body = flattenBlocks(doc).map(function (x) {
-      return '<w:p><w:pPr><w:pStyle w:val="' + x.style + '"/>' + (x.breakBefore ? '<w:pageBreakBefore/>' : '') + '</w:pPr>'
-        + '<w:r><w:t xml:space="preserve">' + esc(x.text) + '</w:t></w:r></w:p>';
-    }).join('');
+    var flat = flattenBlocks(doc);
+    var footLine = '';
+    var bodyParts = [];
+    var tbl = null;
+    function cellXml(t, bold, w) {
+      return '<w:tc><w:tcPr><w:tcW w:w="' + w + '" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:pStyle w:val="TableRow"/></w:pPr><w:r>'
+        + (bold ? '<w:rPr><w:b/></w:rPr>' : '') + '<w:t xml:space="preserve">' + esc(t) + '</w:t></w:r></w:p></w:tc>';
+    }
+    function closeTbl() {
+      if (!tbl) return;
+      bodyParts.push('<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:tblBorders>'
+        + '<w:top w:val="single" w:sz="8" w:color="18181B"/><w:bottom w:val="single" w:sz="4" w:color="A1A1AA"/>'
+        + '<w:insideH w:val="single" w:sz="4" w:color="E4E4E7"/></w:tblBorders>'
+        + '<w:tblCellMar><w:top w:w="60" w:type="dxa"/><w:left w:w="100" w:type="dxa"/><w:bottom w:w="60" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tblCellMar></w:tblPr>'
+        + tbl.join('') + '</w:tbl><w:p/>');
+      tbl = null;
+    }
+    flat.forEach(function (x) {
+      if (x.style === 'Footer') { footLine = footLine || x.text; return; }
+      if (x.cells) {
+        if (!tbl) tbl = [];
+        var w = Math.floor(9600 / Math.max(1, x.cells.length));
+        tbl.push('<w:tr>' + (x.head ? '<w:trPr><w:tblHeader/></w:trPr>' : '') + x.cells.map(function (c, k) {
+          return cellXml(c, x.head || (x.facts && k === 0), w);
+        }).join('') + '</w:tr>');
+        return;
+      }
+      closeTbl();
+      bodyParts.push('<w:p><w:pPr><w:pStyle w:val="' + x.style + '"/>' + (x.breakBefore ? '<w:pageBreakBefore/>' : '') + '</w:pPr>'
+        + '<w:r><w:t xml:space="preserve">' + esc(x.text) + '</w:t></w:r></w:p>');
+    });
+    closeTbl();
+    var body = bodyParts.join('');
+
     var sect = '<w:sectPr><w:footerReference w:type="default" r:id="rIdFooter"/>'
       + '<w:pgSz w:w="' + (a4 ? 11906 : 12240) + '" w:h="' + (a4 ? 16838 : 15840) + '"/>'
       + '<w:pgMar w:top="1247" w:right="1134" w:bottom="1247" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr>';
@@ -1881,8 +1668,8 @@
       + '</Relationships>');
     zip.file('word/styles.xml', docxStylesXml());
     zip.file('word/footer1.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:ftr ' + NS + '>'
-      + '<w:p><w:pPr><w:pStyle w:val="Footer"/><w:jc w:val="right"/></w:pPr>'
-      + '<w:r><w:t xml:space="preserve">' + esc(doc.title) + ' · </w:t></w:r>'
+      + '<w:p><w:pPr><w:pStyle w:val="Footer"/><w:tabs><w:tab w:val="right" w:pos="9638"/></w:tabs></w:pPr>'
+      + '<w:r><w:t xml:space="preserve">' + esc(footLine) + '</w:t></w:r><w:r><w:tab/></w:r>'
       + '<w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r>'
       + '<w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>1</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r>'
       + '</w:p></w:ftr>');
@@ -1902,22 +1689,26 @@
 
   // ---- PDF (direct, jsPDF) ----------------------------------------------
   var PDF_STYLES = {
-    Series: { size: 8, bold: true, color: [74, 85, 104], after: 10 },
-    Title: { size: 22, bold: true, color: [15, 23, 42], after: 10 },
-    Subtitle: { size: 12, italic: true, color: [61, 56, 50], after: 22 },
-    MetaLine: { size: 10, after: 5 },
-    NoticeTitle: { size: 15, bold: true, after: 12 },
-    Heading1: { size: 14, bold: true, color: [17, 94, 89], before: 18, after: 7, keepNext: true },
-    Heading2: { size: 11.5, bold: true, color: [17, 94, 89], before: 10, after: 4, keepNext: true },
-    Body: { size: 10.5, after: 6 },
-    Toc: { size: 10.5, after: 3 },
-    Note: { size: 9.5, italic: true, color: [100, 116, 139], after: 5 },
-    Bullet: { size: 10.5, after: 3, indent: 14 },
-    CalloutLabel: { size: 7.5, bold: true, color: [74, 85, 104], after: 1, keepNext: true },
-    CalloutBody: { size: 10, after: 8, indent: 6 },
-    KVLabel: { size: 8.5, bold: true, color: [74, 85, 104], after: 1, keepNext: true },
-    KVValue: { size: 10.5, after: 5 },
-    Footer: { size: 8, color: [74, 85, 104], after: 2 },
+    Series: { size: 10, bold: true, color: [82, 82, 91], after: 12 },
+    Title: { size: 28, bold: true, color: [24, 24, 27], after: 10, lead: 1.15 },
+    Subtitle: { size: 14, color: [63, 63, 70], after: 34 },
+    MetaLine: { size: 11, after: 0 },
+    NoticeTitle: { size: 16, bold: true, after: 14 },
+    FrontTitle: { size: 18, bold: true, color: [24, 24, 27], after: 12, keepNext: true },
+    Part: { size: 22, bold: true, color: [24, 24, 27], after: 26, keepNext: true, rule: true },
+    Heading1: { size: 15, bold: true, color: [24, 24, 27], before: 22, after: 8, keepNext: true },
+    Heading2: { size: 12, bold: true, color: [24, 24, 27], before: 12, after: 4, keepNext: true },
+    Body: { size: 11, after: 8 },
+    Toc: { size: 11, after: 4, indent: 14 },
+    TocPart: { size: 11, bold: true, before: 10, after: 4 },
+    Note: { size: 10, color: [82, 82, 91], after: 7 },
+    Bullet: { size: 11, after: 4, indent: 16 },
+    CalloutLabel: { size: 8.5, bold: true, color: [82, 82, 91], after: 2, keepNext: true, indent: 12 },
+    CalloutBody: { size: 12, after: 12, indent: 12, bar: true },
+    KVLabel: { size: 9, bold: true, color: [82, 82, 91], after: 1, keepNext: true },
+    KVValue: { size: 11, after: 6 },
+    TableRow: { size: 10.5 },
+    Footer: { size: 8.5, color: [113, 113, 122], after: 2 },
   };
 
   /** Caractères hors police PDF standard (WinAnsi) remplacés ; sinon retour à l'impression. */
@@ -2132,57 +1923,132 @@
   function renderPdf(doc, jspdfNs, fonts) {
     var ns = jspdfNs || (typeof globalThis !== 'undefined' && globalThis.jspdf);
     if (!ns || !ns.jsPDF) throw new Error('jsPDF missing');
-    var paras = flattenBlocks(doc).map(function (x) { return Object.assign({}, x, { text: pdfText(x.text) }); });
-    var safe = paras.every(function (x) { return pdfSafe(x.text); }) && pdfSafe(pdfText(doc.title || ''));
+    var paras = flattenBlocks(doc).map(function (x) {
+      var o = Object.assign({}, x, { text: pdfText(x.text) });
+      if (x.cells) o.cells = x.cells.map(pdfText);
+      return o;
+    });
+    var allText = [];
+    paras.forEach(function (x) { allText.push(x.text || ''); if (x.cells) allText = allText.concat(x.cells); });
+    allText.push(pdfText(doc.title || ''));
+    var safe = allText.every(pdfSafe);
     if (!safe && !fonts) return null;
-    if (!safe && !pdfFontPlan(paras.map(function (x) { return x.text || ''; }).concat([pdfText(doc.title || '')]), fonts.manifest, doc.lang)) return null;
+    if (!safe && !pdfFontPlan(allText, fonts.manifest, doc.lang)) return null;
     var a4 = (doc.pageFormat || (doc.meta && doc.meta.pageFormat)) === 'a4';
     var pdf = new ns.jsPDF({ unit: 'pt', format: a4 ? 'a4' : 'letter', compress: true });
     pdf.setProperties({ title: pdfText(doc.title || ''), creator: 'Mutua' });
     if (doc.lang && pdf.setLanguage) { try { pdf.setLanguage(doc.lang); } catch (e) { /* ignore */ } }
     var W = pdf.internal.pageSize.getWidth();
     var H = pdf.internal.pageSize.getHeight();
-    var M = 60; var BOTTOM = H - 64;
-    var y = M; var first = true;
+    var M = 64; var TOP = 64; var BOTTOM = H - 70; var TW = W - 2 * M;
+    var y = TOP; var first = true; var onCover = true;
+    var INK = [24, 24, 27]; var LINE = [212, 212, 216];
+    var footLine = '';
+    var lastHead = null;
     var uw = safe ? null : unicodeWriter(pdf, fonts);
-    function font(st) {
-      if (uw) return uw.font(st);
-      pdf.setFont('helvetica', st.bold && st.italic ? 'bolditalic' : st.bold ? 'bold' : st.italic ? 'italic' : 'normal');
+    function font(st, bold) {
+      if (bold && !st.bold) st = Object.assign({}, st, { bold: true });
+      if (uw) return uw.font(Object.assign({ color: INK }, st));
+      pdf.setFont('helvetica', st.bold ? 'bold' : 'normal');
       pdf.setFontSize(st.size);
-      var c = st.color || [26, 24, 20];
+      var c = st.color || INK;
       pdf.setTextColor(c[0], c[1], c[2]);
     }
-    function lineH(st) { return st.size * (uw ? 1.45 : 1.35); }
+    function lineH(st) { return st.size * (st.lead || 1.45); }
+    function splitT(t, w) { return uw ? uw.split(t, w) : pdf.splitTextToSize(t, w); }
+    function textAt(t, xL, xR, yy, align) {
+      if (uw) uw.draw(t, xL, xR, yy, align || 'left');
+      else if (align === 'right') pdf.text(t, xR, yy, { align: 'right' });
+      else pdf.text(t, xL, yy);
+    }
+    function rule(c, w, yy) { pdf.setDrawColor(c[0], c[1], c[2]); pdf.setLineWidth(w); pdf.line(M, yy, W - M, yy); }
+    function newPage() { pdf.addPage(); y = TOP; }
+    function colWidths(x) {
+      var n = x.cells.length;
+      if (x.facts && n === 2) return [TW * 0.28, TW * 0.72];
+      if (x.signatures && n === 3) return [TW * 0.38, TW * 0.22, TW * 0.4];
+      if (n === 3) return [TW * 0.48, TW * 0.26, TW * 0.26];
+      var w = []; for (var k = 0; k < n; k += 1) w.push(TW / n); return w;
+    }
+    function drawRow(x) {
+      var st = PDF_STYLES.TableRow; var pad = 6;
+      var ws = colWidths(x);
+      var cellLines = x.cells.map(function (c, k) {
+        font(st, x.head || (x.facts && k === 0));
+        return splitT(c || ' ', ws[k] - 2 * pad);
+      });
+      var nl = Math.max.apply(null, cellLines.map(function (l) { return l.length; }));
+      var rowH = nl * lineH(st) + 2 * pad;
+      if (x.signatures && !x.head) rowH = Math.max(rowH, 36);
+      if (y + rowH > BOTTOM) {
+        newPage();
+        if (lastHead && !x.head) { rule(INK, 1, y); drawRow(lastHead); }
+      }
+      var cx = M;
+      cellLines.forEach(function (lines, k) {
+        font(st, x.head || (x.facts && k === 0));
+        lines.forEach(function (ln, li) { textAt(ln, cx + pad, cx + ws[k] - pad, y + pad + st.size + li * lineH(st)); });
+        cx += ws[k];
+      });
+      y += rowH;
+      if (x.head) rule(INK, 1, y); else rule(LINE, 0.5, y);
+    }
     paras.forEach(function (x, i) {
+      if (x.style === 'Footer') { footLine = footLine || x.text; return; }
       var st = PDF_STYLES[x.style] || PDF_STYLES.Body;
-      if (x.breakBefore && !first) { pdf.addPage(); y = M; }
-      else if (y > M) y += (st.before || 0);
+      if (x.breakBefore && !first) { newPage(); onCover = false; }
+      if (onCover && x.style === 'Series') y = H * 0.3;
+      if (x.cells) {
+        var prev = paras[i - 1];
+        if (!prev || !prev.cells) { y += 4; lastHead = null; if (!x.head) rule(INK, 1, y); }
+        if (x.head) lastHead = x;
+        drawRow(x);
+        var nx = paras[i + 1];
+        if (!nx || !nx.cells) y += 14;
+        first = false;
+        return;
+      }
+      if (x.style === 'MetaLine') {
+        // Couverture : rangées étiquette / valeur entre filets.
+        var bits = x.text.split(' : ');
+        var lab = bits.shift(); var val = bits.join(' : ');
+        if (!paras[i - 1] || paras[i - 1].style !== 'MetaLine') rule(INK, 1.5, y);
+        font(PDF_STYLES.Note, true);
+        textAt(lab, M, M + TW * 0.3, y + 19);
+        font(st);
+        var vl = splitT(val || ' ', TW * 0.68);
+        vl.forEach(function (ln, li) { textAt(ln, M + TW * 0.32, W - M, y + 19 + li * lineH(st)); });
+        y += 12 + vl.length * lineH(st);
+        rule(LINE, 0.5, y);
+        first = false;
+        return;
+      }
+      if (x.style === 'Part') y = Math.max(y, H * 0.14);
+      else if (y > TOP) y += (st.before || 0);
       font(st);
       var indent = st.indent || 0;
-      var lines = uw ? uw.split(x.text || ' ', W - 2 * M - indent) : pdf.splitTextToSize(x.text || ' ', W - 2 * M - indent);
+      var lines = splitT(x.text || ' ', TW - indent);
       var need = lines.length * lineH(st);
-      if (st.keepNext && paras[i + 1]) {
-        var ns2 = PDF_STYLES[paras[i + 1].style] || PDF_STYLES.Body;
-        need += lineH(ns2) * 2;
-      }
-      if (y + Math.min(need, lineH(st) * 3) > BOTTOM) { pdf.addPage(); y = M; }
+      if (st.keepNext && paras[i + 1]) need += lineH(PDF_STYLES[paras[i + 1].style] || PDF_STYLES.Body) * 3;
+      if (y + Math.min(need, lineH(st) * 4) > BOTTOM) newPage();
+      var y0 = y;
       lines.forEach(function (ln) {
-        if (y + lineH(st) > BOTTOM) { pdf.addPage(); y = M; font(st); }
-        if (uw) uw.draw(ln, M + indent, W - M - indent, y + st.size, 'left');
-        else pdf.text(ln, M + indent, y + st.size);
+        if (y + lineH(st) > BOTTOM) { newPage(); font(st); y0 = y; }
+        textAt(ln, M + indent, W - M, y + st.size);
         y += lineH(st);
       });
+      if (st.bar) { pdf.setDrawColor(INK[0], INK[1], INK[2]); pdf.setLineWidth(2.5); pdf.line(M + 1, Math.max(TOP, y0 - 14), M + 1, y); }
+      if (st.rule) { y += 6; rule(INK, 1.5, y); }
       y += st.after || 0;
       first = false;
     });
     var n = pdf.getNumberOfPages();
-    var footTitle = pdfText(doc.title || '');
-    for (var pg = 1; pg <= n; pg += 1) {
+    for (var pg = 2; pg <= n; pg += 1) {
       pdf.setPage(pg);
+      rule(LINE, 0.5, H - 48);
       font(PDF_STYLES.Footer);
-      var label = footTitle.length > 90 ? footTitle.slice(0, 87) + '...' : footTitle;
-      if (uw) uw.draw(label + ' · ' + pg + ' / ' + n, M, W - M, H - 32, 'right');
-      else pdf.text(label + ' · ' + pg + ' / ' + n, W - M, H - 32, { align: 'right' });
+      if (footLine) textAt(footLine, M, W - M - 60, H - 34);
+      textAt(pg + ' / ' + n, M, W - M, H - 34, 'right');
     }
     return pdf;
   }
