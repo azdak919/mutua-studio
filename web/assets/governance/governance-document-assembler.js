@@ -51,7 +51,7 @@
   var STATUS_LABELS = {
     fr: {
       design_draft: 'Version générée',
-      validation_draft: 'Brouillon de validation',
+      validation_draft: 'À valider',
       revised: 'Version révisée',
       proposed_to_assembly: 'Version proposée à l’assemblée',
       adopted: 'Version adoptée',
@@ -60,7 +60,7 @@
     },
     en: {
       design_draft: 'Generated version',
-      validation_draft: 'Validation draft',
+      validation_draft: 'To be validated',
       revised: 'Revised version',
       proposed_to_assembly: 'Proposed to the assembly',
       adopted: 'Adopted version',
@@ -259,8 +259,19 @@
     ['Politiques', 'Policies'],
   ];
 
+  // Typographie des références d'articles : « art. » en minuscule en milieu de phrase
+  // (fr, ca, es, it, pt, nl, ro) ; « Art. » conservé en allemand et en anglais.
+  var ART_LOWER = { fr: 1, ca: 1, es: 1, it: 1, pt: 1, nl: 1, ro: 1, gl: 1, eu: 1, oc: 1 };
+  function articleTypo(text, lang) {
+    var out = String(text);
+    if (ART_LOWER[String(lang || '').split('-')[0]]) out = out.replace(/([^.!?\s]\s+|[(\[«“"])Art\.(?=\s?\d)/g, '$1art.');
+    return out;
+  }
+
   function polishDisplay(text, lang) {
-    if (lang === 'fr' || text == null || text === '') return text;
+    if (text == null || text === '') return text;
+    text = articleTypo(text, lang || 'fr');
+    if (lang === 'fr') return text;
     var out = String(text);
     for (var i = 0; i < FR_EN_DISPLAY.length; i++) {
       if (out.indexOf(FR_EN_DISPLAY[i][0]) !== -1) {
@@ -392,6 +403,14 @@
       var rpu = (typeof window !== 'undefined' && window.MutuaRuntimePacks) ? window.MutuaRuntimePacks[id] : null;
       var st = (rpu && (rpu.name_en || rpu.name)) || id.slice(3).toUpperCase();
       return lang === 'fr' ? (st + ' (États-Unis)') : DI.t(lang, '{st} (United States)', { st: st });
+    }
+    // Pays (feuille à code ISO 3166-1 alpha-2) : nom dans la langue du document via Intl.DisplayNames.
+    var iso = id === 'uk' ? 'GB' : (/^[a-z]{2}$/.test(id) ? id.toUpperCase() : '');
+    if (iso && typeof Intl !== 'undefined' && Intl.DisplayNames) {
+      try {
+        var dn = new Intl.DisplayNames([lang || 'en'], { type: 'region', fallback: 'none' }).of(iso);
+        if (dn) return dn;
+      } catch (e) { /* langue non prise en charge : nom publié ci-dessous */ }
     }
     // Nom publié de la feuille (registre) plutôt que son code.
     var rp = (typeof window !== 'undefined' && window.MutuaRuntimePacks) ? window.MutuaRuntimePacks[id] : null;
@@ -682,7 +701,10 @@
         blocks.push({
           type: 'legalNotice',
           title: s.title,
-          paragraphs: (s.blocks || []).map(function (b) { return b && b.text; }).filter(Boolean),
+          paragraphs: (s.blocks || []).map(function (b) { return b && (b.type === 'h2' ? b.title : b.text); }).filter(Boolean),
+          // Indices des sous-titres (avis dans les autres langues), stylés en sous-titre partout.
+          subheads: (s.blocks || []).filter(function (b) { return b && (b.type === 'h2' ? b.title : b.text); })
+            .reduce(function (acc, b, k) { if (b.type === 'h2') acc.push(k); return acc; }, []),
           credit: DOC_BRAND.creditLine(lang),
         });
         return;
@@ -808,7 +830,7 @@
       title: DI.pick(fr, 'Legal notice'),
       blocks: noticeLangs(ctx.localLang || lang).reduce(function (acc, l, i) {
         // Avis toujours en langue locale, puis français, puis anglais (sans doublon).
-        if (l !== lang) acc.push(P(DI.t(l, 'Legal notice')));
+        if (l !== lang) acc.push(H2('', DI.t(l, 'Legal notice')));
         NOTICE_EN.forEach(function (en) { acc.push(P(DI.t(l, en))); });
         return acc;
       }, []),
@@ -1176,7 +1198,9 @@
         parts.push('</tbody></table></header>');
       } else if (b.type === 'legalNotice') {
         parts.push('<section class="master-legal-notice" aria-label="' + tx(b.title) + '"><h2>' + tx(b.title) + '</h2>');
-        (b.paragraphs || []).forEach(function (pt) { parts.push('<p>' + tx(pt) + '</p>'); });
+        (b.paragraphs || []).forEach(function (pt, k) {
+          parts.push((b.subheads || []).indexOf(k) >= 0 ? '<h3 class="master-notice-sub">' + tx(pt) + '</h3>' : '<p>' + tx(pt) + '</p>');
+        });
         if (b.credit) {
           var em = DOC_BRAND.credit.email;
           parts.push('<p class="master-credit">' + tx(b.credit).replace(em, '<a href="mailto:' + em + '">' + em + '</a>') + '</p>');
@@ -1282,6 +1306,7 @@
       /* Avis, sommaire */
       '.master-legal-notice{padding-top:2rem;page-break-after:always;break-after:page;font-size:0.95rem;color:var(--ink-soft);}',
       '.master-legal-notice h2{font-size:1.2rem;color:var(--ink);margin:0 0 1rem;}',
+      '.master-legal-notice h3.master-notice-sub{font-size:1.05rem;font-weight:700;color:var(--ink);margin:1.4rem 0 0.5rem;}',
       '.master-toc{margin:2rem 0 0;page-break-before:always;break-before:page;}',
       '.master-toc h2{font-size:1.05rem;margin:0 0 0.5rem;}',
       '.master-toc-list{list-style:none;padding:0;margin:0;}',
@@ -1339,7 +1364,7 @@
         p('LegalNoticeTitle', b.title || '');
         var lp = b.paragraphs || [];
         if (b.credit) lp = lp.concat([b.credit]);
-        lp.forEach(function (pt, k) { p(k === lp.length - 1 ? 'LegalNoticeEnd' : 'Body', pt); });
+        lp.forEach(function (pt, k) { p((b.subheads || []).indexOf(k) >= 0 ? 'Heading_20_2' : (k === lp.length - 1 ? 'LegalNoticeEnd' : 'Body'), pt); });
       } else if (b.type === 'toc') {
         p('Heading_20_1', b.title || 'TOC');
         (b.items || []).forEach(function (it) {
@@ -1564,7 +1589,7 @@
         breakNext = true;
       } else if (b.type === 'legalNotice') {
         p('NoticeTitle', b.title || '', { breakBefore: true });
-        (b.paragraphs || []).forEach(function (pt) { p('Body', pt); });
+        (b.paragraphs || []).forEach(function (pt, k) { p((b.subheads || []).indexOf(k) >= 0 ? 'Heading2' : 'Body', pt); });
         if (b.credit) p('Note', b.credit, { link: 'mailto:' + DOC_BRAND.credit.email, credit: true });
         breakNext = true;
       } else if (b.type === 'toc') {

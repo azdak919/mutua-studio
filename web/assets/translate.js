@@ -182,19 +182,7 @@
     if (!host) return;
     host.innerHTML = '';
     var opts = options();
-    if (opts.length === 2) {
-      var other = opts[0] === wanted ? opts[1] : opts[0];
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'translate-toggle';
-      b.id = 'translate-toggle';
-      b.setAttribute('lang', other);
-      b.setAttribute('data-no-i18n', '');
-      b.textContent = NAMES[other] || other;
-      b.addEventListener('click', function () { setLang(other); });
-      host.appendChild(b);
-      return;
-    }
+    // Toujours un sélecteur : il affiche la langue active (pas la langue « d'en face »).
     var sel = document.createElement('select');
     sel.id = 'translate-select';
     sel.className = 'translate-select';
@@ -203,7 +191,7 @@
     opts.forEach(function (l) {
       var o = document.createElement('option');
       o.value = l; o.textContent = NAMES[l] || l; o.setAttribute('lang', l);
-      if (l === wanted) o.selected = true;
+      if (l === lang) o.selected = true;
       sel.appendChild(o);
     });
     sel.addEventListener('change', function () { setLang(sel.value); });
