@@ -63,7 +63,6 @@
       titleCreate: 'Start a co-operative',
       draftNote: '',
       softBase: '',
-      softEnriched: 'Local data available · design draft for your assembly.',
       officialSource: 'Official source',
     },
     fr: {
@@ -116,7 +115,6 @@
       titleCreate: 'Créer une coopérative',
       draftNote: '',
       softBase: '',
-      softEnriched: 'Données locales disponibles · brouillon d’assemblée.',
       officialSource: 'Source officielle',
     },
     es: {
@@ -169,7 +167,6 @@
       titleCreate: 'Crear una cooperativa',
       draftNote: '',
       softBase: '',
-      softEnriched: 'Datos locales disponibles · borrador de asamblea.',
       officialSource: 'Fuente oficial',
     },
     de: {
