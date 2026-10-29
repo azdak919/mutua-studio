@@ -600,8 +600,8 @@
         return;
       }
       if (s.id === 'notice') {
-        // Auteur : source unique (voir AUTHORS). Le courriel s'ajoutera ici une fois confirmé.
-        var author = (typeof window !== 'undefined' && window.MutuaAuthor) || { name: 'Charles Tison', year: 2026, email: '' };
+        // Auteur : source unique (voir AUTHORS).
+        var author = (typeof window !== 'undefined' && window.MutuaAuthor) || { name: 'Charles Tison', year: 2026, email: 'charles@tison.pro' };
         var credit = '© ' + author.year + ' ' + author.name + ' — Mutua' + (author.email ? ' (' + author.email + ')' : '');
         blocks.push({
           type: 'legalNotice',
