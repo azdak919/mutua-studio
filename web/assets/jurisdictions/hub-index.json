@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "generated_at": "2026-10-29T09:57:36Z",
+  "generated_at": "2026-10-29T10:18:51Z",
   "jurisdictions": [
     {
       "id": "ar",
@@ -1443,6 +1443,24 @@
       }
     },
     {
+      "id": "th",
+      "key": "th",
+      "name": "Thailand",
+      "name_en": "Thailand",
+      "country": "TH",
+      "law": "พระราชบัญญัติสหกรณ์ พ.ศ. 2542 (Cooperatives Act B.E. 2542)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=th",
+      "path": "TH",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
       "id": "tn",
       "key": "tn",
       "name": "Tunisia",
@@ -2426,6 +2444,24 @@
       "last_verified": null,
       "generatorUrl": "web/generate.html?jur=uy",
       "path": "UY",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "vn",
+      "key": "vn",
+      "name": "Viet Nam",
+      "name_en": "Viet Nam",
+      "country": "VN",
+      "law": "Luật Hợp tác xã số 17/2023/QH15 — Law on Cooperatives No. 17/2023/QH15",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=vn",
+      "path": "VN",
       "usable_in_studio": true,
       "runtime_readiness": {
         "status": "ready",
@@ -3893,6 +3929,24 @@
       }
     },
     {
+      "id": "th",
+      "key": "th",
+      "name": "Thailand",
+      "name_en": "Thailand",
+      "country": "TH",
+      "law": "พระราชบัญญัติสหกรณ์ พ.ศ. 2542 (Cooperatives Act B.E. 2542)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=th",
+      "path": "TH",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
       "id": "tn",
       "key": "tn",
       "name": "Tunisia",
@@ -4883,6 +4937,24 @@
       }
     },
     {
+      "id": "vn",
+      "key": "vn",
+      "name": "Viet Nam",
+      "name_en": "Viet Nam",
+      "country": "VN",
+      "law": "Luật Hợp tác xã số 17/2023/QH15 — Law on Cooperatives No. 17/2023/QH15",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=vn",
+      "path": "VN",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
       "id": "za",
       "key": "za",
       "name": "Afrique du Sud",
@@ -4903,9 +4975,9 @@
   ],
   "draft": [],
   "counts": {
-    "total": 136,
-    "peer": 136,
+    "total": 138,
+    "peer": 138,
     "SX": 0,
-    "ready": 136
+    "ready": 138
   }
 }
