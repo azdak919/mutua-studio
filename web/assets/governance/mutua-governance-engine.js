@@ -15,15 +15,17 @@
       || 'fr';
     raw = String(raw).toLowerCase();
     if (raw.indexOf('en') === 0) return 'en';
-    // Spanish packs use EN structural strings for now (assembler may polish further)
-    if (raw.indexOf('es') === 0) return 'en';
+    var base = raw.split('-')[0];
+    // Langue avec table de documents (assets/i18n/doc/<l>.js) : rendue dans cette langue.
+    if (base !== 'fr' && DI && DI.tables[base]) return base;
+    if (base !== 'fr') return 'en';
     return 'fr';
   }
 
   /** T(lang, en) : table par langue (clé = anglais). T(lang, fr, en) : forme historique bilingue. */
   function T(lang, fr, en) {
     if (en === undefined) return DI.t(lang, fr);
-    return lang === 'en' ? en : fr;
+    return lang === 'fr' ? fr : DI.t(lang, en);
   }
 
   function scenarioCatalog(lang) {
