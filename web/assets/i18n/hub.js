@@ -19,7 +19,11 @@ window.MutuaHubI18n = {
   "Switch to light theme": "Activer le thème clair",
   "Switch to dark theme": "Activer le thème sombre",
   "Mutua Studio — Choose a place": "Mutua Studio — Choisir un territoire",
-  "Unable to connect.": "Connexion impossible."
+  "Unable to connect.": "Connexion impossible.",
+  "African Union": "Union africaine",
+  "federal": "fédéral",
+  "multi-State co-operatives": "coopératives multi-États",
+  "European Cooperative Society (SCE)": "Société coopérative européenne (SCE)"
  },
  "es": {
   "Free · no account": "Gratis · sin cuenta",
@@ -39,7 +43,11 @@ window.MutuaHubI18n = {
   "Switch to light theme": "Activar el tema claro",
   "Switch to dark theme": "Activar el tema oscuro",
   "Mutua Studio — Choose a place": "Mutua Studio — Elegir un territorio",
-  "Unable to connect.": "Conexión imposible."
+  "Unable to connect.": "Conexión imposible.",
+  "African Union": "Unión Africana",
+  "federal": "federal",
+  "multi-State co-operatives": "cooperativas multiestatales",
+  "European Cooperative Society (SCE)": "Sociedad Cooperativa Europea (SCE)"
  },
  "de": {
   "Free · no account": "Kostenlos · ohne Konto",
@@ -59,7 +67,11 @@ window.MutuaHubI18n = {
   "Switch to light theme": "Helles Design aktivieren",
   "Switch to dark theme": "Dunkles Design aktivieren",
   "Mutua Studio — Choose a place": "Mutua Studio — Gebiet wählen",
-  "Unable to connect.": "Keine Verbindung möglich."
+  "Unable to connect.": "Keine Verbindung möglich.",
+  "African Union": "Afrikanische Union",
+  "federal": "Bund",
+  "multi-State co-operatives": "Mehrstaaten-Genossenschaften",
+  "European Cooperative Society (SCE)": "Europäische Genossenschaft (SCE)"
  },
  "it": {
   "Free · no account": "Gratis · senza account",
@@ -79,7 +91,11 @@ window.MutuaHubI18n = {
   "Switch to light theme": "Attiva il tema chiaro",
   "Switch to dark theme": "Attiva il tema scuro",
   "Mutua Studio — Choose a place": "Mutua Studio — Scegli un territorio",
-  "Unable to connect.": "Connessione impossibile."
+  "Unable to connect.": "Connessione impossibile.",
+  "African Union": "Unione africana",
+  "federal": "federale",
+  "multi-State co-operatives": "cooperative multistatali",
+  "European Cooperative Society (SCE)": "Società cooperativa europea (SCE)"
  },
  "nl": {
   "Free · no account": "Gratis · zonder account",
@@ -99,7 +115,11 @@ window.MutuaHubI18n = {
   "Switch to light theme": "Licht thema inschakelen",
   "Switch to dark theme": "Donker thema inschakelen",
   "Mutua Studio — Choose a place": "Mutua Studio — Kies een gebied",
-  "Unable to connect.": "Geen verbinding mogelijk."
+  "Unable to connect.": "Geen verbinding mogelijk.",
+  "African Union": "Afrikaanse Unie",
+  "federal": "federaal",
+  "multi-State co-operatives": "coöperaties in meerdere staten",
+  "European Cooperative Society (SCE)": "Europese coöperatieve vennootschap (SCE)"
  },
  "pt": {
   "Free · no account": "Grátis · sem conta",
@@ -119,7 +139,11 @@ window.MutuaHubI18n = {
   "Switch to light theme": "Ativar o tema claro",
   "Switch to dark theme": "Ativar o tema escuro",
   "Mutua Studio — Choose a place": "Mutua Studio — Escolher um território",
-  "Unable to connect.": "Ligação impossível."
+  "Unable to connect.": "Ligação impossível.",
+  "African Union": "União Africana",
+  "federal": "federal",
+  "multi-State co-operatives": "cooperativas multiestaduais",
+  "European Cooperative Society (SCE)": "Sociedade Cooperativa Europeia (SCE)"
  },
  "ar": {
   "Free · no account": "مجاني · بدون حساب",
@@ -139,7 +163,11 @@ window.MutuaHubI18n = {
   "Switch to light theme": "تفعيل المظهر الفاتح",
   "Switch to dark theme": "تفعيل المظهر الداكن",
   "Mutua Studio — Choose a place": "Mutua Studio — اختيار إقليم",
-  "Unable to connect.": "تعذّر الاتصال."
+  "Unable to connect.": "تعذّر الاتصال.",
+  "African Union": "الاتحاد الأفريقي",
+  "federal": "اتحادي",
+  "multi-State co-operatives": "تعاونيات متعددة الولايات",
+  "European Cooperative Society (SCE)": "الجمعية التعاونية الأوروبية (SCE)"
  },
  "he": {
   "Free · no account": "חינם · ללא חשבון",
@@ -159,7 +187,11 @@ window.MutuaHubI18n = {
   "Switch to light theme": "הפעלת ערכת נושא בהירה",
   "Switch to dark theme": "הפעלת ערכת נושא כהה",
   "Mutua Studio — Choose a place": "Mutua Studio — בחירת טריטוריה",
-  "Unable to connect.": "לא ניתן להתחבר."
+  "Unable to connect.": "לא ניתן להתחבר.",
+  "African Union": "האיחוד האפריקאי",
+  "federal": "פדרלי",
+  "multi-State co-operatives": "קואופרטיבים רב־מדינתיים",
+  "European Cooperative Society (SCE)": "האגודה השיתופית האירופית (SCE)"
  },
  "bg": {
   "Free · no account": "Безплатно · без акаунт",
@@ -179,7 +211,11 @@ window.MutuaHubI18n = {
   "Switch to light theme": "Включване на светла тема",
   "Switch to dark theme": "Включване на тъмна тема",
   "Mutua Studio — Choose a place": "Mutua Studio — Избор на територия",
-  "Unable to connect.": "Няма връзка."
+  "Unable to connect.": "Няма връзка.",
+  "African Union": "Африкански съюз",
+  "federal": "федерално",
+  "multi-State co-operatives": "многощатски кооперации",
+  "European Cooperative Society (SCE)": "Европейско кооперативно дружество (SCE)"
  },
  "cs": {
   "Free · no account": "Zdarma · bez účtu",
@@ -199,7 +235,11 @@ window.MutuaHubI18n = {
   "Switch to light theme": "Zapnout světlý motiv",
   "Switch to dark theme": "Zapnout tmavý motiv",
   "Mutua Studio — Choose a place": "Mutua Studio — Výběr území",
-  "Unable to connect.": "Nelze se připojit."
+  "Unable to connect.": "Nelze se připojit.",
+  "African Union": "Africká unie",
+  "federal": "federální",
+  "multi-State co-operatives": "družstva působící ve více státech",
+  "European Cooperative Society (SCE)": "Evropská družstevní společnost (SCE)"
  },
  "da": {
   "Free · no account": "Gratis · uden konto",
@@ -219,7 +259,11 @@ window.MutuaHubI18n = {
   "Switch to light theme": "Slå lyst tema til",
   "Switch to dark theme": "Slå mørkt tema til",
   "Mutua Studio — Choose a place": "Mutua Studio — Vælg et område",
-  "Unable to connect.": "Kan ikke oprette forbindelse."
+  "Unable to connect.": "Kan ikke oprette forbindelse.",
+  "African Union": "Den Afrikanske Union",
+  "federal": "føderalt",
+  "multi-State co-operatives": "andelsselskaber i flere delstater",
+  "European Cooperative Society (SCE)": "Europæisk andelsselskab (SCE)"
  },
  "el": {
   "Free · no account": "Δωρεάν · χωρίς λογαριασμό",
@@ -239,7 +283,11 @@ window.MutuaHubI18n = {
   "Switch to light theme": "Ενεργοποίηση φωτεινού θέματος",
   "Switch to dark theme": "Ενεργοποίηση σκούρου θέματος",
   "Mutua Studio — Choose a place": "Mutua Studio — Επιλογή περιοχής",
-  "Unable to connect.": "Αδύνατη η σύνδεση."
+  "Unable to connect.": "Αδύνατη η σύνδεση.",
+  "African Union": "Αφρικανική Ένωση",
+  "federal": "ομοσπονδιακό",
+  "multi-State co-operatives": "πολυπολιτειακοί συνεταιρισμοί",
+  "European Cooperative Society (SCE)": "Ευρωπαϊκή Συνεταιριστική Εταιρεία (SCE)"
  },
  "et": {
   "Free · no account": "Tasuta · ilma kontota",
@@ -259,7 +307,11 @@ window.MutuaHubI18n = {
   "Switch to light theme": "Lülita hele teema sisse",
   "Switch to dark theme": "Lülita tume teema sisse",
   "Mutua Studio — Choose a place": "Mutua Studio — Vali piirkond",
-  "Unable to connect.": "Ühendus ebaõnnestus."
+  "Unable to connect.": "Ühendus ebaõnnestus.",
+  "African Union": "Aafrika Liit",
+  "federal": "föderaalne",
+  "multi-State co-operatives": "mitme osariigi ühistud",
+  "European Cooperative Society (SCE)": "Euroopa ühistu (SCE)"
  },
  "fi": {
   "Free · no account": "Maksuton · ilman tiliä",
@@ -279,7 +331,11 @@ window.MutuaHubI18n = {
   "Switch to light theme": "Ota vaalea teema käyttöön",
   "Switch to dark theme": "Ota tumma teema käyttöön",
   "Mutua Studio — Choose a place": "Mutua Studio — Valitse alue",
-  "Unable to connect.": "Yhteyttä ei voi muodostaa."
+  "Unable to connect.": "Yhteyttä ei voi muodostaa.",
+  "African Union": "Afrikan unioni",
+  "federal": "liittovaltio",
+  "multi-State co-operatives": "usean osavaltion osuuskunnat",
+  "European Cooperative Society (SCE)": "Eurooppaosuuskunta (SCE)"
  },
  "ga": {
   "Free · no account": "Saor in aisce · gan chuntas",
@@ -299,7 +355,11 @@ window.MutuaHubI18n = {
   "Switch to light theme": "Cuir an téama geal ar siúl",
   "Switch to dark theme": "Cuir an téama dorcha ar siúl",
   "Mutua Studio — Choose a place": "Mutua Studio — Roghnaigh críoch",
-  "Unable to connect.": "Ní féidir ceangal."
+  "Unable to connect.": "Ní féidir ceangal.",
+  "African Union": "An tAontas Afracach",
+  "federal": "feidearálach",
+  "multi-State co-operatives": "comharchumainn ilstáit",
+  "European Cooperative Society (SCE)": "Comharchumann Eorpach (SCE)"
  },
  "hi": {
   "Free · no account": "निःशुल्क · बिना खाते के",
@@ -319,7 +379,11 @@ window.MutuaHubI18n = {
   "Switch to light theme": "हल्की थीम चालू करें",
   "Switch to dark theme": "गहरी थीम चालू करें",
   "Mutua Studio — Choose a place": "Mutua Studio — क्षेत्र चुनें",
-  "Unable to connect.": "कनेक्ट नहीं हो सका।"
+  "Unable to connect.": "कनेक्ट नहीं हो सका।",
+  "African Union": "अफ़्रीकी संघ",
+  "federal": "संघीय",
+  "multi-State co-operatives": "बहु-राज्य सहकारी समितियाँ",
+  "European Cooperative Society (SCE)": "यूरोपीय सहकारी सोसाइटी (SCE)"
  },
  "hr": {
   "Free · no account": "Besplatno · bez računa",
@@ -339,7 +403,11 @@ window.MutuaHubI18n = {
   "Switch to light theme": "Uključi svijetlu temu",
   "Switch to dark theme": "Uključi tamnu temu",
   "Mutua Studio — Choose a place": "Mutua Studio — Odabir područja",
-  "Unable to connect.": "Povezivanje nije moguće."
+  "Unable to connect.": "Povezivanje nije moguće.",
+  "African Union": "Afrička unija",
+  "federal": "savezno",
+  "multi-State co-operatives": "zadruge u više saveznih država",
+  "European Cooperative Society (SCE)": "Europska zadruga (SCE)"
  },
  "hu": {
   "Free · no account": "Ingyenes · fiók nélkül",
@@ -359,7 +427,11 @@ window.MutuaHubI18n = {
   "Switch to light theme": "Világos téma bekapcsolása",
   "Switch to dark theme": "Sötét téma bekapcsolása",
   "Mutua Studio — Choose a place": "Mutua Studio — Terület kiválasztása",
-  "Unable to connect.": "Nem sikerült csatlakozni."
+  "Unable to connect.": "Nem sikerült csatlakozni.",
+  "African Union": "Afrikai Unió",
+  "federal": "szövetségi",
+  "multi-State co-operatives": "több államra kiterjedő szövetkezetek",
+  "European Cooperative Society (SCE)": "Európai szövetkezet (SCE)"
  },
  "id": {
   "Free · no account": "Gratis · tanpa akun",
@@ -379,7 +451,11 @@ window.MutuaHubI18n = {
   "Switch to light theme": "Aktifkan tema terang",
   "Switch to dark theme": "Aktifkan tema gelap",
   "Mutua Studio — Choose a place": "Mutua Studio — Pilih wilayah",
-  "Unable to connect.": "Tidak dapat terhubung."
+  "Unable to connect.": "Tidak dapat terhubung.",
+  "African Union": "Uni Afrika",
+  "federal": "federal",
+  "multi-State co-operatives": "koperasi multinegara bagian",
+  "European Cooperative Society (SCE)": "Perkumpulan Koperasi Eropa (SCE)"
  },
  "is": {
   "Free · no account": "Ókeypis · án aðgangs",
@@ -399,7 +475,11 @@ window.MutuaHubI18n = {
   "Switch to light theme": "Kveikja á ljósu þema",
   "Switch to dark theme": "Kveikja á dökku þema",
   "Mutua Studio — Choose a place": "Mutua Studio — Veldu svæði",
-  "Unable to connect.": "Ekki tókst að tengjast."
+  "Unable to connect.": "Ekki tókst að tengjast.",
+  "African Union": "Afríkusambandið",
+  "federal": "alríki",
+  "multi-State co-operatives": "samvinnufélög í fleiri ríkjum",
+  "European Cooperative Society (SCE)": "Evrópskt samvinnufélag (SCE)"
  },
  "ja": {
   "Free · no account": "無料 · アカウント不要",
@@ -419,7 +499,11 @@ window.MutuaHubI18n = {
   "Switch to light theme": "ライトテーマに切り替え",
   "Switch to dark theme": "ダークテーマに切り替え",
   "Mutua Studio — Choose a place": "Mutua Studio — 地域を選ぶ",
-  "Unable to connect.": "接続できません。"
+  "Unable to connect.": "接続できません。",
+  "African Union": "アフリカ連合",
+  "federal": "連邦",
+  "multi-State co-operatives": "複数州協同組合",
+  "European Cooperative Society (SCE)": "欧州協同組合（SCE）"
  },
  "ko": {
   "Free · no account": "무료 · 계정 불필요",
@@ -439,7 +523,11 @@ window.MutuaHubI18n = {
   "Switch to light theme": "밝은 테마 켜기",
   "Switch to dark theme": "어두운 테마 켜기",
   "Mutua Studio — Choose a place": "Mutua Studio — 지역 선택",
-  "Unable to connect.": "연결할 수 없습니다."
+  "Unable to connect.": "연결할 수 없습니다.",
+  "African Union": "아프리카 연합",
+  "federal": "연방",
+  "multi-State co-operatives": "다주 협동조합",
+  "European Cooperative Society (SCE)": "유럽협동조합(SCE)"
  },
  "lt": {
   "Free · no account": "Nemokamai · be paskyros",
@@ -459,7 +547,11 @@ window.MutuaHubI18n = {
   "Switch to light theme": "Įjungti šviesią temą",
   "Switch to dark theme": "Įjungti tamsią temą",
   "Mutua Studio — Choose a place": "Mutua Studio — Pasirinkite teritoriją",
-  "Unable to connect.": "Nepavyko prisijungti."
+  "Unable to connect.": "Nepavyko prisijungti.",
+  "African Union": "Afrikos Sąjunga",
+  "federal": "federalinis",
+  "multi-State co-operatives": "kelių valstijų kooperatyvai",
+  "European Cooperative Society (SCE)": "Europos kooperatinė bendrovė (SCE)"
  },
  "lv": {
   "Free · no account": "Bez maksas · bez konta",
@@ -479,7 +571,11 @@ window.MutuaHubI18n = {
   "Switch to light theme": "Ieslēgt gaišo motīvu",
   "Switch to dark theme": "Ieslēgt tumšo motīvu",
   "Mutua Studio — Choose a place": "Mutua Studio — Izvēlieties teritoriju",
-  "Unable to connect.": "Nevar izveidot savienojumu."
+  "Unable to connect.": "Nevar izveidot savienojumu.",
+  "African Union": "Āfrikas Savienība",
+  "federal": "federālais",
+  "multi-State co-operatives": "vairāku štatu kooperatīvi",
+  "European Cooperative Society (SCE)": "Eiropas kooperatīvā sabiedrība (SCE)"
  },
  "mt": {
   "Free · no account": "B'xejn · mingħajr kont",
@@ -499,7 +595,11 @@ window.MutuaHubI18n = {
   "Switch to light theme": "Attiva t-tema ċara",
   "Switch to dark theme": "Attiva t-tema skura",
   "Mutua Studio — Choose a place": "Mutua Studio — Agħżel territorju",
-  "Unable to connect.": "Ma jistax jiġi konness."
+  "Unable to connect.": "Ma jistax jiġi konness.",
+  "African Union": "L-Unjoni Afrikana",
+  "federal": "federali",
+  "multi-State co-operatives": "kooperattivi f’diversi stati",
+  "European Cooperative Society (SCE)": "Soċjetà Kooperattiva Ewropea (SCE)"
  },
  "nb": {
   "Free · no account": "Gratis · uten konto",
@@ -519,7 +619,11 @@ window.MutuaHubI18n = {
   "Switch to light theme": "Slå på lyst tema",
   "Switch to dark theme": "Slå på mørkt tema",
   "Mutua Studio — Choose a place": "Mutua Studio — Velg et område",
-  "Unable to connect.": "Kan ikke koble til."
+  "Unable to connect.": "Kan ikke koble til.",
+  "African Union": "Den afrikanske union",
+  "federal": "føderalt",
+  "multi-State co-operatives": "samvirkeforetak i flere delstater",
+  "European Cooperative Society (SCE)": "Europeisk samvirkeforetak (SCE)"
  },
  "nn": {
   "Free · no account": "Gratis · utan konto",
@@ -539,7 +643,11 @@ window.MutuaHubI18n = {
   "Switch to light theme": "Slå på lyst tema",
   "Switch to dark theme": "Slå på mørkt tema",
   "Mutua Studio — Choose a place": "Mutua Studio — Vel eit område",
-  "Unable to connect.": "Kan ikkje kople til."
+  "Unable to connect.": "Kan ikkje kople til.",
+  "African Union": "Den afrikanske unionen",
+  "federal": "føderalt",
+  "multi-State co-operatives": "samvirkeføretak i fleire delstatar",
+  "European Cooperative Society (SCE)": "Europeisk samvirkeføretak (SCE)"
  },
  "pl": {
   "Free · no account": "Bezpłatnie · bez konta",
@@ -559,7 +667,11 @@ window.MutuaHubI18n = {
   "Switch to light theme": "Włącz jasny motyw",
   "Switch to dark theme": "Włącz ciemny motyw",
   "Mutua Studio — Choose a place": "Mutua Studio — Wybierz terytorium",
-  "Unable to connect.": "Nie można się połączyć."
+  "Unable to connect.": "Nie można się połączyć.",
+  "African Union": "Unia Afrykańska",
+  "federal": "federalny",
+  "multi-State co-operatives": "spółdzielnie wielostanowe",
+  "European Cooperative Society (SCE)": "Spółdzielnia europejska (SCE)"
  },
  "ro": {
   "Free · no account": "Gratuit · fără cont",
@@ -579,7 +691,11 @@ window.MutuaHubI18n = {
   "Switch to light theme": "Activați tema luminoasă",
   "Switch to dark theme": "Activați tema întunecată",
   "Mutua Studio — Choose a place": "Mutua Studio — Alegeți un teritoriu",
-  "Unable to connect.": "Conexiune imposibilă."
+  "Unable to connect.": "Conexiune imposibilă.",
+  "African Union": "Uniunea Africană",
+  "federal": "federal",
+  "multi-State co-operatives": "cooperative multistatale",
+  "European Cooperative Society (SCE)": "Societatea cooperativă europeană (SCE)"
  },
  "ru": {
   "Free · no account": "Бесплатно · без учётной записи",
@@ -599,7 +715,11 @@ window.MutuaHubI18n = {
   "Switch to light theme": "Включить светлую тему",
   "Switch to dark theme": "Включить тёмную тему",
   "Mutua Studio — Choose a place": "Mutua Studio — Выбор территории",
-  "Unable to connect.": "Не удаётся подключиться."
+  "Unable to connect.": "Не удаётся подключиться.",
+  "African Union": "Африканский союз",
+  "federal": "федеральный уровень",
+  "multi-State co-operatives": "межштатные кооперативы",
+  "European Cooperative Society (SCE)": "Европейское кооперативное общество (SCE)"
  },
  "sk": {
   "Free · no account": "Zadarmo · bez účtu",
@@ -619,7 +739,11 @@ window.MutuaHubI18n = {
   "Switch to light theme": "Zapnúť svetlý motív",
   "Switch to dark theme": "Zapnúť tmavý motív",
   "Mutua Studio — Choose a place": "Mutua Studio — Výber územia",
-  "Unable to connect.": "Nedá sa pripojiť."
+  "Unable to connect.": "Nedá sa pripojiť.",
+  "African Union": "Africká únia",
+  "federal": "federálne",
+  "multi-State co-operatives": "družstvá pôsobiace vo viacerých štátoch",
+  "European Cooperative Society (SCE)": "Európske družstvo (SCE)"
  },
  "sl": {
   "Free · no account": "Brezplačno · brez računa",
@@ -639,7 +763,11 @@ window.MutuaHubI18n = {
   "Switch to light theme": "Vklopi svetlo temo",
   "Switch to dark theme": "Vklopi temno temo",
   "Mutua Studio — Choose a place": "Mutua Studio — Izbira območja",
-  "Unable to connect.": "Povezava ni mogoča."
+  "Unable to connect.": "Povezava ni mogoča.",
+  "African Union": "Afriška unija",
+  "federal": "zvezno",
+  "multi-State co-operatives": "zadruge v več zveznih državah",
+  "European Cooperative Society (SCE)": "Evropska zadruga (SCE)"
  },
  "sv": {
   "Free · no account": "Gratis · utan konto",
@@ -659,7 +787,11 @@ window.MutuaHubI18n = {
   "Switch to light theme": "Aktivera ljust tema",
   "Switch to dark theme": "Aktivera mörkt tema",
   "Mutua Studio — Choose a place": "Mutua Studio — Välj ett område",
-  "Unable to connect.": "Det går inte att ansluta."
+  "Unable to connect.": "Det går inte att ansluta.",
+  "African Union": "Afrikanska unionen",
+  "federal": "federalt",
+  "multi-State co-operatives": "kooperativ i flera delstater",
+  "European Cooperative Society (SCE)": "Europakooperativ (SCE)"
  },
  "th": {
   "Free · no account": "ฟรี · ไม่ต้องมีบัญชี",
@@ -679,7 +811,11 @@ window.MutuaHubI18n = {
   "Switch to light theme": "เปิดธีมสว่าง",
   "Switch to dark theme": "เปิดธีมมืด",
   "Mutua Studio — Choose a place": "Mutua Studio — เลือกพื้นที่",
-  "Unable to connect.": "ไม่สามารถเชื่อมต่อได้"
+  "Unable to connect.": "ไม่สามารถเชื่อมต่อได้",
+  "African Union": "สหภาพแอฟริกา",
+  "federal": "ระดับสหพันธ์",
+  "multi-State co-operatives": "สหกรณ์หลายรัฐ",
+  "European Cooperative Society (SCE)": "สมาคมสหกรณ์ยุโรป (SCE)"
  },
  "tr": {
   "Free · no account": "Ücretsiz · hesap gerekmez",
@@ -699,7 +835,11 @@ window.MutuaHubI18n = {
   "Switch to light theme": "Açık temayı etkinleştir",
   "Switch to dark theme": "Koyu temayı etkinleştir",
   "Mutua Studio — Choose a place": "Mutua Studio — Bölge seçin",
-  "Unable to connect.": "Bağlantı kurulamıyor."
+  "Unable to connect.": "Bağlantı kurulamıyor.",
+  "African Union": "Afrika Birliği",
+  "federal": "federal",
+  "multi-State co-operatives": "çok eyaletli kooperatifler",
+  "European Cooperative Society (SCE)": "Avrupa Kooperatif Şirketi (SCE)"
  },
  "vi": {
   "Free · no account": "Miễn phí · không cần tài khoản",
@@ -719,7 +859,11 @@ window.MutuaHubI18n = {
   "Switch to light theme": "Bật giao diện sáng",
   "Switch to dark theme": "Bật giao diện tối",
   "Mutua Studio — Choose a place": "Mutua Studio — Chọn vùng lãnh thổ",
-  "Unable to connect.": "Không thể kết nối."
+  "Unable to connect.": "Không thể kết nối.",
+  "African Union": "Liên minh châu Phi",
+  "federal": "liên bang",
+  "multi-State co-operatives": "hợp tác xã đa bang",
+  "European Cooperative Society (SCE)": "Hội hợp tác xã châu Âu (SCE)"
  },
  "zh": {
   "Free · no account": "免费 · 无需账户",
@@ -739,7 +883,11 @@ window.MutuaHubI18n = {
   "Switch to light theme": "切换到浅色主题",
   "Switch to dark theme": "切换到深色主题",
   "Mutua Studio — Choose a place": "Mutua Studio — 选择地区",
-  "Unable to connect.": "无法连接。"
+  "Unable to connect.": "无法连接。",
+  "African Union": "非洲联盟",
+  "federal": "联邦",
+  "multi-State co-operatives": "跨邦合作社",
+  "European Cooperative Society (SCE)": "欧洲合作社（SCE）"
  },
  "ca": {
   "Free · no account": "Gratuït · sense compte",
@@ -759,6 +907,10 @@ window.MutuaHubI18n = {
   "Switch to light theme": "Activa el tema clar",
   "Switch to dark theme": "Activa el tema fosc",
   "Mutua Studio — Choose a place": "Mutua Studio — Trieu un territori",
-  "Unable to connect.": "No es pot connectar."
+  "Unable to connect.": "No es pot connectar.",
+  "African Union": "Unió Africana",
+  "federal": "federal",
+  "multi-State co-operatives": "cooperatives multiestatals",
+  "European Cooperative Society (SCE)": "Societat cooperativa europea (SCE)"
  }
 };
