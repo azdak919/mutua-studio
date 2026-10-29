@@ -85,14 +85,13 @@
     'dissolution',
     'optional_policies',
     'member_handbook',
-    'resilience',
     'sources',
     'version_history',
     'adoption',
     'annex_power_matrix',
   ];
 
-  var REMOVED_SECTIONS = ['epistemic_claims', 'professional_validation'];
+  var REMOVED_SECTIONS = ['epistemic_claims', 'professional_validation', 'resilience'];
 
   /** Internal ids → plain language (never show raw ids to founders). */
   var ID_LABELS = {
@@ -1029,7 +1028,7 @@
             em.ratificationDays != null ? ((fr ? 'Délai : ' : 'Deadline: ') + em.ratificationDays + (fr ? ' jours' : ' days')) : '',
           ].filter(Boolean)),
           !em.requiresRatification
-            ? CO('open_question', fr ? 'Urgence sans ratification — faiblesse signalée en {{ref:resilience}}.' : 'Emergency without ratification — weakness in {{ref:resilience}}.')
+            ? CO('open_question', fr ? 'Urgence sans ratification : prévoir une ratification par l’assemblée.' : 'Emergency without ratification: provide ratification by the assembly.')
             : null,
         ].filter(Boolean)
         : [CO('open_question', fr ? 'Aucun pouvoir d’urgence modélisé.' : 'No emergency power modelled.')],
