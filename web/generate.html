@@ -651,6 +651,12 @@ window.addEventListener('DOMContentLoaded', function () {
         if (al === rl) cb.checked = false;
       });
     }
+    // Paramètre d'URL facultatif (tests, relecture) : ?annex=fr,en coche les annexes demandées.
+    var qa = (new URLSearchParams(location.search)).get('annex');
+    if (qa) qa.split(',').forEach(function (al) {
+      var cb = document.getElementById('doc-annex-' + al.trim());
+      if (cb) cb.checked = true;
+    });
     sync();
     ['doc-primary-lang', 'doc-annex-en', 'doc-annex-fr'].forEach(function (id) {
       var e = document.getElementById(id);
