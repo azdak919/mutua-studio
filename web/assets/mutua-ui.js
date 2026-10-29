@@ -361,7 +361,15 @@
       }
       if (progressBar) {
         const pct = Math.round(((index + 1) / steps.length) * 100);
+        // La largeur suit l'étape (le CSS n'utilise pas --progress ; la largeur fixe de 8 % restait figée).
         progressBar.style.setProperty('--progress', pct + '%');
+        progressBar.style.width = pct + '%';
+        const track = progressBar.parentElement;
+        if (track) {
+          track.setAttribute('aria-valuenow', String(index + 1));
+          track.setAttribute('aria-valuemax', String(steps.length));
+          track.setAttribute('aria-valuetext', (frNow ? 'Étape ' : 'Step ') + (index + 1) + ' / ' + steps.length);
+        }
       }
       if (progressText) {
         progressText.textContent = (index + 1) + ' / ' + steps.length;
@@ -385,6 +393,7 @@
       document.querySelectorAll('.step-rail a, .wizard-dots button').forEach((a, i) => {
         const on = i === index;
         a.classList.toggle('is-active', on);
+        a.classList.toggle('is-done', i < index);
         if (on) a.setAttribute('aria-current', 'true');
         else a.removeAttribute('aria-current');
       });
