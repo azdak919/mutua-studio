@@ -601,6 +601,7 @@
   };
 
   function uiLangOf(meta) {
+    if (global.MutuaUiLang === 'fr' || global.MutuaUiLang === 'en') return global.MutuaUiLang;
     const raw = String((meta && (meta.uiLang || meta.lang || meta.langDefault)) || 'en').toLowerCase();
     const base = raw.split('-')[0];
     if (UI[base]) return base;
@@ -875,7 +876,8 @@
     // Always overwrite — never leave a previous jurisdiction’s Ontario/Toronto placeholders.
     setPh('coop-name', namePh ? pre + namePh : '');
     setPh('siege-ville', cityPh ? pre + cityPh : '');
-    setPh('domaine', actPh ? pre + actPh : '');
+    const looksFr = function (x) { return /[éèàçêû]|\b(et|de|la|le|des|du)\b/i.test(x); };
+    setPh('domaine', actPh ? pre + (lang === 'fr' && !looksFr(actPh) ? 'production locale et services de proximité' : actPh) : '');
 
     fillRegionHints(ex, meta, lang);
 
