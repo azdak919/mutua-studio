@@ -529,7 +529,7 @@
     "After {n} months without activity, the board calls the assembly to decide whether to restart or dissolve the co-operative.": "Após {n} meses sem atividade, a direção convoca a assembleia para decidir se a cooperativa recomeça ou é dissolvida.",
     "Only this body can dissolve the co-operative: {b}.": "Só este órgão pode dissolver a cooperativa: {b}.",
     "Remaining assets go to: ": "O património restante vai para: ",
-    "Adopted by the founding assembly held on ____________ in ____________.": "Aprovado pela assembleia de constituição realizada em ____________ em ____________.",
+    "Adopted by the founding assembly held on ____________ in ____________.": "Aprovado pela assembleia de constituição realizada a ____________ em ____________.",
     "Vote: ______ for, ______ against, ______ abstentions.": "Votação: ______ a favor, ______ contra, ______ abstenções.",
     "Shares subscribed": "Títulos subscritos",
     "Chair of the assembly: ____________    Secretary: ____________": "Presidência da assembleia: ____________    Secretariado: ____________",
@@ -546,6 +546,7 @@
     "the co-operative": "a cooperativa",
     "Part 1 — Statutes and bylaws": "Parte 1 — Estatutos e regulamento",
     "Part 2 — Founders’ guide": "Parte 2 — Guia para os fundadores",
-    "article {n}, “{t}”": "o artigo {n}, «{t}»"
+    "article {n}, “{t}”": "o artigo {n}, «{t}»",
+    "Generated version": "Versão gerada"
   });
 })(typeof window !== 'undefined' ? window : globalThis);
