@@ -21,12 +21,14 @@ concurrency:
   group: automerge-${{ github.repository }}-${{ github.event.pull_request.number || github.event.check_suite.head_sha }}
   cancel-in-progress: true
 
+# bot/global-sync-* : fusionnée par le job studio-gate de mutua-ops une fois l'e2e verte (pas ici).
 jobs:
   bot-automerge:
     if: >
       github.event_name == 'pull_request' &&
       github.event.pull_request.draft == false &&
-      startsWith(github.event.pull_request.head.ref, 'bot/')
+      startsWith(github.event.pull_request.head.ref, 'bot/') &&
+      !startsWith(github.event.pull_request.head.ref, 'bot/global-sync-')
     runs-on: ubuntu-24.04
     steps:
       - name: Kill-switch
