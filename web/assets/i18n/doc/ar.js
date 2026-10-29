@@ -549,6 +549,13 @@
     "Part 1 — Statutes and bylaws": "الجزء 1 — النظام الأساسي واللائحة",
     "Part 2 — Founders’ guide": "الجزء 2 — دليل المؤسسين",
     "article {n}, “{t}”": "المادة {n}، «{t}»",
-    "Generated version": "نسخة مُنشأة"
+    "Generated version": "نسخة مُنشأة",
+    "Provide fair work to worker-members by running an enterprise whose purpose is {act} (sector: {s}).": "توفير عمل لائق للأعضاء العاملين من خلال إدارة منشأة غرضها {act} (القطاع: {s}).",
+    "Provide fair work to worker-members. Co-operative purpose: {act} (sector: {s}).": "توفير عمل لائق للأعضاء العاملين. غرض التعاونية: {act} (القطاع: {s}).",
+    "Provide fair work to worker-members by producing and selling {act} (sector: {s}).": "توفير عمل لائق للأعضاء العاملين من خلال إنتاج وبيع {act} (القطاع: {s}).",
+    "Provide members with quality goods or services. Co-operative purpose: {act} (sector: {s}).": "تزويد الأعضاء بسلع أو خدمات ذات جودة. غرض التعاونية: {act} (القطاع: {s}).",
+    "Provide members with quality goods or services related to {act} (sector: {s}).": "تزويد الأعضاء بسلع أو خدمات ذات جودة تتعلق بـ{act} (القطاع: {s}).",
+    "Advance the co-operative mission: {act} (sector: {s}).": "النهوض بالرسالة التعاونية: {act} (القطاع: {s}).",
+    "Advance a co-operative mission focused on {act} (sector: {s}).": "النهوض برسالة تعاونية تتمحور حول {act} (القطاع: {s})."
   });
 })(typeof window !== 'undefined' ? window : globalThis);
