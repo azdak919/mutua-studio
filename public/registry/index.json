@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
   "github_owner": "azdak919",
-  "generated_at": "2026-10-29T10:18:51Z",
+  "generated_at": "2026-10-29T13:57:31Z",
   "notes": [
     "Registry is a catalogue only — legal expression lives in jurisdiction leaves.",
     "Packs are derived projections built by mutua-ops bots.",
@@ -29,6 +29,21 @@
       "deposit_languages": [
         "es"
       ],
+      "languages": {
+        "official": [
+          "es"
+        ],
+        "default": "es",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Ley de Cooperativas (Ley 20.337 y modificatorias)",
+          "url": "https://www.argentina.gob.ar/"
+        },
+        "ui_ready": true,
+        "doc_ready": false,
+        "fallback": ""
+      },
       "ui_languages": [
         "es",
         "en",
@@ -52,7 +67,7 @@
       "pack": {
         "path": "packs/ar/ar@1.0.0.json",
         "content_hash": "sha256:d133f37f52e0e2c4bc6a86903b7f3bf5906c4280b6ac1948f55c0bfe36dbf8f1",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -82,6 +97,21 @@
       "deposit_languages": [
         "de"
       ],
+      "languages": {
+        "official": [
+          "de"
+        ],
+        "default": "de",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Genossenschaftsgesetz (GenG)",
+          "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001680"
+        },
+        "ui_ready": true,
+        "doc_ready": false,
+        "fallback": ""
+      },
       "ui_languages": [
         "de",
         "en",
@@ -105,7 +135,7 @@
       "pack": {
         "path": "packs/at/at@1.0.0.json",
         "content_hash": "sha256:5f4be96bebf90e1bfbdc718d7aad232140de21d990ec4d655f52bcc587eaddb5",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -134,6 +164,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "No single AU co-op statute — member states keep national laws (e.g. ZA already listed)",
+          "url": "https://au.int/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -156,7 +201,7 @@
       "pack": {
         "path": "packs/au/au@1.0.0.json",
         "content_hash": "sha256:f68864dc1a27aa8cab80f18b25d95f89a4cc9b1b746c281652cca202e993bfd4",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -189,6 +234,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Co-operatives National Law (ACT) Act 2017",
+          "url": "https://www.legislation.act.gov.au/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -211,7 +271,7 @@
       "pack": {
         "path": "packs/au-act/au-act@1.0.0.json",
         "content_hash": "sha256:023288131cfb0f3b7329b5075151f8bbc8af03560feb1516a1fe03d98f662f8e",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -240,6 +300,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Co-operatives National Law (NSW) / Co-operatives Act (as applied)",
+          "url": "https://legislation.nsw.gov.au/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -262,7 +337,7 @@
       "pack": {
         "path": "packs/au-nsw/au-nsw@1.0.0.json",
         "content_hash": "sha256:e8b0c68abe24849dc7430536794c99fd7fa594e69e6be4ed570aac13405ca68c",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -291,6 +366,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Co-operatives (National Uniform Legislation) Act 2015 (NT)",
+          "url": "https://legislation.nt.gov.au/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -313,7 +403,7 @@
       "pack": {
         "path": "packs/au-nt/au-nt@1.0.0.json",
         "content_hash": "sha256:df145c3c94d4c97e10d67951adaa0a4afbb7a366d191b8efb7a4cc4845f50980",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -342,6 +432,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Co-operatives National Law Act 2020 (Qld) / CNL application",
+          "url": "https://www.legislation.qld.gov.au/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -364,7 +469,7 @@
       "pack": {
         "path": "packs/au-qld/au-qld@1.0.0.json",
         "content_hash": "sha256:661994d031f4d0a8e958828be13473c1103810601ae8c74df8c031034cbb1781",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -393,6 +498,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Co-operatives National Law (South Australia) Act 2013",
+          "url": "https://www.legislation.sa.gov.au/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -415,7 +535,7 @@
       "pack": {
         "path": "packs/au-sa/au-sa@1.0.0.json",
         "content_hash": "sha256:b0b5e09d008e96c397931a60412f9987e5e82f06a9b362cdc281ce0e921b2ef4",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -444,6 +564,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Co-operatives National Law (Tasmania) Act 2015",
+          "url": "https://www.legislation.tas.gov.au/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -466,7 +601,7 @@
       "pack": {
         "path": "packs/au-tas/au-tas@1.0.0.json",
         "content_hash": "sha256:5a922f1078d62ae7f8e9d8e929ee84234d376ffb5b953ad852d360401562d85c",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -495,6 +630,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Co-operatives National Law Application Act 2013 (Vic)",
+          "url": "https://www.legislation.vic.gov.au/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -517,7 +667,7 @@
       "pack": {
         "path": "packs/au-vic/au-vic@1.0.0.json",
         "content_hash": "sha256:fc7276b922419904f0937d34e1141f797b5a4b528a0ba3da5de5d6938c4ad532",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -546,6 +696,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Co-operatives Act 2009 (WA) / CNL transition — verify",
+          "url": "https://www.legislation.wa.gov.au/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -568,7 +733,7 @@
       "pack": {
         "path": "packs/au-wa/au-wa@1.0.0.json",
         "content_hash": "sha256:90fd620f49012b39f76fc6893275be6612329cc66b133b6ffc3f2862bac2bf0f",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -595,10 +760,31 @@
         "fr": "Belgique"
       },
       "deposit_languages": [
-        "fr"
+        "fr",
+        "nl",
+        "de"
       ],
+      "languages": {
+        "official": [
+          "fr",
+          "nl",
+          "de"
+        ],
+        "default": "fr",
+        "choice": "user",
+        "basis": "constitution",
+        "source": {
+          "title": "Constitution belge, art. 4",
+          "url": "https://www.ejustice.just.fgov.be/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "fr",
+        "nl",
+        "de",
         "en"
       ],
       "status": "active",
@@ -619,7 +805,7 @@
       "pack": {
         "path": "packs/be/be@1.0.0.json",
         "content_hash": "sha256:ecc98dd98b6e7c71929cefb5656f3fb3469e201b6699112897e88ee51be13732",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -649,6 +835,21 @@
       "deposit_languages": [
         "bg"
       ],
+      "languages": {
+        "official": [
+          "bg"
+        ],
+        "default": "bg",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Закон за кооперациите (Co-operatives Act)",
+          "url": "https://dv.parliament.bg/"
+        },
+        "ui_ready": false,
+        "doc_ready": false,
+        "fallback": "en"
+      },
       "ui_languages": [
         "bg",
         "en",
@@ -672,7 +873,7 @@
       "pack": {
         "path": "packs/bg/bg@1.0.0.json",
         "content_hash": "sha256:966b029c96413385835050b1b2c53c6a163c78443eac0bfc83820c97df6fd2b2",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -706,6 +907,21 @@
       "deposit_languages": [
         "pt"
       ],
+      "languages": {
+        "official": [
+          "pt"
+        ],
+        "default": "pt",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Lei nº 5.764/1971 (Política Nacional de Cooperativismo) e alterações",
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/l5764.htm"
+        },
+        "ui_ready": true,
+        "doc_ready": false,
+        "fallback": ""
+      },
       "ui_languages": [
         "pt",
         "en",
@@ -729,7 +945,7 @@
       "pack": {
         "path": "packs/br/br@1.0.0.json",
         "content_hash": "sha256:07d400a3aaa562068c3b2f92770a32b01559ffeb8d31461d3617dade2d2a6ae2",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -758,6 +974,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Cooperatives Act (Alberta)",
+          "url": "https://www.alberta.ca/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -780,7 +1011,7 @@
       "pack": {
         "path": "packs/ca-ab/ca-ab@1.0.0.json",
         "content_hash": "sha256:9858712e5004bebc37d2c95ccf88f013db2ddddc4c94aa5c80370d02a112ec1f",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -809,6 +1040,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Cooperative Association Act",
+          "url": "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/99028_01"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -831,7 +1077,7 @@
       "pack": {
         "path": "packs/ca-bc/ca-bc@1.0.0.json",
         "content_hash": "sha256:c37b688aed441c89712085dc77da2c6ad37d32fb17e6755136550aaaac999ce0",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -858,11 +1104,28 @@
         "fr": "Canada (fédéral)"
       },
       "deposit_languages": [
+        "fr",
         "en"
       ],
+      "languages": {
+        "official": [
+          "fr",
+          "en"
+        ],
+        "default": "fr",
+        "choice": "user",
+        "basis": "constitution",
+        "source": {
+          "title": "Charte canadienne des droits et libertés, art. 16",
+          "url": "https://laws-lois.justice.gc.ca/fra/const/page-12.html"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
-        "en",
-        "fr"
+        "fr",
+        "en"
       ],
       "status": "active",
       "grade": "peer",
@@ -882,7 +1145,7 @@
       "pack": {
         "path": "packs/ca-fed/ca-fed@1.0.0.json",
         "content_hash": "sha256:042b15e3121b223574f30fb1a7cf242926d9fbc095eacb8d27a4b919214a3ba4",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -911,6 +1174,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "The Cooperatives Act",
+          "url": "https://web2.gov.mb.ca/laws/statutes/ccsm/c223.php"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -933,7 +1211,7 @@
       "pack": {
         "path": "packs/ca-mb/ca-mb@1.0.0.json",
         "content_hash": "sha256:f7ad70e42f592484f83c21d8d01e09f32de0091824526f94b60373c68b3ca2a8",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -960,11 +1238,28 @@
         "fr": "Nouveau-Brunswick"
       },
       "deposit_languages": [
+        "fr",
         "en"
       ],
+      "languages": {
+        "official": [
+          "fr",
+          "en"
+        ],
+        "default": "fr",
+        "choice": "user",
+        "basis": "constitution",
+        "source": {
+          "title": "Charte canadienne des droits et libertés, art. 16",
+          "url": "https://laws-lois.justice.gc.ca/fra/const/page-12.html"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
-        "en",
-        "fr"
+        "fr",
+        "en"
       ],
       "status": "active",
       "grade": "peer",
@@ -984,7 +1279,7 @@
       "pack": {
         "path": "packs/ca-nb/ca-nb@1.0.0.json",
         "content_hash": "sha256:48c9fede58ca2bb4abaf1b03775ceb63d0f5f058e8847ab8245d003be0605363",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1013,6 +1308,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Co-operatives Act",
+          "url": "https://www.assembly.nl.ca/legislation/sr/statutes/c35-1.htm"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -1035,7 +1345,7 @@
       "pack": {
         "path": "packs/ca-nl/ca-nl@1.0.0.json",
         "content_hash": "sha256:107dc3e4c303b7e19820a4f4537015a1cc3732f975d6ac92d3aadb77ab12d0a9",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1064,6 +1374,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Co-operative Associations Act",
+          "url": "https://nslegislature.ca/sites/default/files/legc/statutes/co-operative%20associations.pdf"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -1086,7 +1411,7 @@
       "pack": {
         "path": "packs/ca-ns/ca-ns@1.0.0.json",
         "content_hash": "sha256:7d62022d070ba7190ad1bb661bf73ef3f150739de3482cd09e1cd56db75d48eb",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1113,8 +1438,25 @@
         "fr": "Territoires du Nord-Ouest"
       },
       "deposit_languages": [
-        "en"
+        "en",
+        "fr"
       ],
+      "languages": {
+        "official": [
+          "en",
+          "fr"
+        ],
+        "default": "en",
+        "choice": "user",
+        "basis": "statute",
+        "source": {
+          "title": "Official Languages Act (NWT)",
+          "url": "https://www.justice.gov.nt.ca/en/files/legislation/official-languages/official-languages.a.pdf"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -1137,7 +1479,7 @@
       "pack": {
         "path": "packs/ca-nt/ca-nt@1.0.0.json",
         "content_hash": "sha256:ac22540a2420cf94e7422ad659e557cd9d5a0fa26b99b04a6ae439575bdf9c00",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1164,8 +1506,25 @@
         "fr": "Nunavut"
       },
       "deposit_languages": [
-        "en"
+        "en",
+        "fr"
       ],
+      "languages": {
+        "official": [
+          "en",
+          "fr"
+        ],
+        "default": "en",
+        "choice": "user",
+        "basis": "statute",
+        "source": {
+          "title": "Official Languages Act (Nunavut)",
+          "url": "https://www.nunavutlegislation.ca/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -1188,7 +1547,7 @@
       "pack": {
         "path": "packs/ca-nu/ca-nu@1.0.0.json",
         "content_hash": "sha256:e1cfb4d7b2c4cb5a1b6247e17eda076185eaaa6c107abd6a095a8d87ac21aa53",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1217,6 +1576,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Co-operative Corporations Act",
+          "url": "https://www.ontario.ca/laws/statute/90c35"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -1239,7 +1613,7 @@
       "pack": {
         "path": "packs/ca-on/ca-on@1.0.0.json",
         "content_hash": "sha256:b0b06ecfaeb66d7cb9883bbed116a54b95b79b280c7c7f3f5ca53985aba9e60b",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1268,6 +1642,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Co-operative Associations Act",
+          "url": "https://www.princeedwardisland.ca/sites/default/files/legislation/c-23-co-operative_associations_act.pdf"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -1290,7 +1679,7 @@
       "pack": {
         "path": "packs/ca-pe/ca-pe@1.0.0.json",
         "content_hash": "sha256:a38020f6363d88f60019a56b66de77e871e45d393c94e0164ffbae04238105d8",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1319,6 +1708,21 @@
       "deposit_languages": [
         "fr"
       ],
+      "languages": {
+        "official": [
+          "fr"
+        ],
+        "default": "fr",
+        "choice": "fixed",
+        "basis": "statute",
+        "source": {
+          "title": "Charte de la langue française, art. 1",
+          "url": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-11"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "fr",
         "en"
@@ -1341,7 +1745,7 @@
       "pack": {
         "path": "packs/ca-qc/ca-qc@1.0.0.json",
         "content_hash": "sha256:5427e520596bd4f5a8a41d5deba37f2285b1484037a411601465850f859d5b9a",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1370,6 +1774,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "The Co-operatives Act, 1996 (Saskatchewan)",
+          "url": "https://www.saskatchewan.ca/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -1392,7 +1811,7 @@
       "pack": {
         "path": "packs/ca-sk/ca-sk@1.0.0.json",
         "content_hash": "sha256:f7d5d61a26866f31adb72038724bb3e9952857c3c645b5876e1f901deb5b7e55",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1419,8 +1838,25 @@
         "fr": "Yukon"
       },
       "deposit_languages": [
-        "en"
+        "en",
+        "fr"
       ],
+      "languages": {
+        "official": [
+          "en",
+          "fr"
+        ],
+        "default": "en",
+        "choice": "user",
+        "basis": "statute",
+        "source": {
+          "title": "Languages Act (Yukon)",
+          "url": "https://laws.yukon.ca/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -1443,7 +1879,7 @@
       "pack": {
         "path": "packs/ca-yt/ca-yt@1.0.0.json",
         "content_hash": "sha256:57ddd620ae4e33b7f96cd9b07e46e1221e1fabcb22d3d8ce8945fd033a53a67b",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1471,12 +1907,32 @@
         "fr": "Suisse"
       },
       "deposit_languages": [
-        "de"
+        "de",
+        "fr",
+        "it"
       ],
+      "languages": {
+        "official": [
+          "de",
+          "fr",
+          "it"
+        ],
+        "default": "de",
+        "choice": "user",
+        "basis": "constitution",
+        "source": {
+          "title": "Constitution fédérale, art. 70",
+          "url": "https://www.fedlex.admin.ch/eli/cc/1999/404/fr"
+        },
+        "ui_ready": true,
+        "doc_ready": false,
+        "fallback": ""
+      },
       "ui_languages": [
         "de",
-        "en",
-        "fr"
+        "fr",
+        "it",
+        "en"
       ],
       "status": "active",
       "grade": "peer",
@@ -1496,7 +1952,7 @@
       "pack": {
         "path": "packs/ch/ch@1.0.0.json",
         "content_hash": "sha256:fe52a7baa38131c11d96538f37767776bed8016844cc7c6a4a625b6099b23c5a",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1526,6 +1982,21 @@
       "deposit_languages": [
         "es"
       ],
+      "languages": {
+        "official": [
+          "es"
+        ],
+        "default": "es",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Ley General de Cooperativas (DFL N° 5 de 2003) — General Law on Cooperatives",
+          "url": "https://www.bcn.cl/leychile/navegar?idNorma=221322"
+        },
+        "ui_ready": true,
+        "doc_ready": false,
+        "fallback": ""
+      },
       "ui_languages": [
         "es",
         "en",
@@ -1549,7 +2020,7 @@
       "pack": {
         "path": "packs/cl/cl@1.0.0.json",
         "content_hash": "sha256:c461aeb507fb5533b6fd37a47bb91b4e00ffe2fa56dbb5b81d49c847fe1a2be1",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1579,6 +2050,21 @@
       "deposit_languages": [
         "zh"
       ],
+      "languages": {
+        "official": [
+          "zh"
+        ],
+        "default": "zh",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Law of the People's Republic of China on Farmers' Professional Cooperatives (and related co-op forms)",
+          "url": "https://www.npc.gov.cn/"
+        },
+        "ui_ready": false,
+        "doc_ready": false,
+        "fallback": "en"
+      },
       "ui_languages": [
         "zh",
         "en",
@@ -1602,7 +2088,7 @@
       "pack": {
         "path": "packs/cn/cn@1.0.0.json",
         "content_hash": "sha256:90d71589091d9df00844722dc3119e5fbcfee388c742ee8eb14c40f6d143b6dc",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1632,6 +2118,21 @@
       "deposit_languages": [
         "es"
       ],
+      "languages": {
+        "official": [
+          "es"
+        ],
+        "default": "es",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Ley 79 de 1988 — Cooperative Law",
+          "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=9211"
+        },
+        "ui_ready": true,
+        "doc_ready": false,
+        "fallback": ""
+      },
       "ui_languages": [
         "es",
         "en",
@@ -1655,7 +2156,7 @@
       "pack": {
         "path": "packs/co/co@1.0.0.json",
         "content_hash": "sha256:d16495e83a00a5efb87a97f88d909edfd304b6e2b7ba05e913b7e00a5faf1baa",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1683,10 +2184,28 @@
         "fr": "Chypre"
       },
       "deposit_languages": [
-        "el"
+        "el",
+        "tr"
       ],
+      "languages": {
+        "official": [
+          "el",
+          "tr"
+        ],
+        "default": "el",
+        "choice": "user",
+        "basis": "constitution",
+        "source": {
+          "title": "Constitution of Cyprus, art. 3",
+          "url": "https://www.presidency.gov.cy/"
+        },
+        "ui_ready": false,
+        "doc_ready": false,
+        "fallback": "en"
+      },
       "ui_languages": [
         "el",
+        "tr",
         "en",
         "fr"
       ],
@@ -1708,7 +2227,7 @@
       "pack": {
         "path": "packs/cy/cy@1.0.0.json",
         "content_hash": "sha256:7dbe07662c9120bcb6a49eae6749356695ff6aa88c635450eb687af2b1aad0d2",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1742,6 +2261,21 @@
       "deposit_languages": [
         "cs"
       ],
+      "languages": {
+        "official": [
+          "cs"
+        ],
+        "default": "cs",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Zákon o obchodních korporacích (Business Corporations Act)",
+          "url": "https://www.e-sbirka.cz/sb/2012/90"
+        },
+        "ui_ready": false,
+        "doc_ready": false,
+        "fallback": "en"
+      },
       "ui_languages": [
         "cs",
         "en",
@@ -1765,7 +2299,7 @@
       "pack": {
         "path": "packs/cz/cz@1.0.0.json",
         "content_hash": "sha256:e96203aff11baaa8923fe134e9d6e6a319f8efd047bf560736179d3f591b71aa",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1795,6 +2329,21 @@
       "deposit_languages": [
         "de"
       ],
+      "languages": {
+        "official": [
+          "de"
+        ],
+        "default": "de",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Genossenschaftsgesetz (GenG)",
+          "url": "https://www.gesetze-im-internet.de/geng/"
+        },
+        "ui_ready": true,
+        "doc_ready": false,
+        "fallback": ""
+      },
       "ui_languages": [
         "de",
         "en",
@@ -1818,7 +2367,7 @@
       "pack": {
         "path": "packs/de/de@1.0.0.json",
         "content_hash": "sha256:74749b0406414d3f1d4e27872b2d4631f5117dd3084274bcad93bff29f6978ed",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1848,6 +2397,21 @@
       "deposit_languages": [
         "da"
       ],
+      "languages": {
+        "official": [
+          "da"
+        ],
+        "default": "da",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Lov om visse erhvervsdrivende virksomheder (erhvervsvirksomhedsloven)",
+          "url": "https://www.retsinformation.dk/eli/lta/2026/639"
+        },
+        "ui_ready": false,
+        "doc_ready": false,
+        "fallback": "en"
+      },
       "ui_languages": [
         "da",
         "en",
@@ -1871,7 +2435,7 @@
       "pack": {
         "path": "packs/dk/dk@1.0.0.json",
         "content_hash": "sha256:df8ec6d4c31a107ad0ba6ed549e6d0f8afbcd82b1b46769083487e9219330e6b",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1901,6 +2465,21 @@
       "deposit_languages": [
         "et"
       ],
+      "languages": {
+        "official": [
+          "et"
+        ],
+        "default": "et",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Tulundusühistuseadus (Commercial Associations Act)",
+          "url": "https://www.riigiteataja.ee/akt/113022026018"
+        },
+        "ui_ready": false,
+        "doc_ready": false,
+        "fallback": "en"
+      },
       "ui_languages": [
         "et",
         "en",
@@ -1924,7 +2503,7 @@
       "pack": {
         "path": "packs/ee/ee@1.0.0.json",
         "content_hash": "sha256:6bddd0b60124b5f1b8dcb3f6a4309636bf390218a5a0d32dba4d70f239034551",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -1954,6 +2533,21 @@
       "deposit_languages": [
         "ar"
       ],
+      "languages": {
+        "official": [
+          "ar"
+        ],
+        "default": "ar",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Sectoral co-operative laws (Law 109/1975 consumer, 110/1975 productive, 122/1980 agricultural, 14/1981 housing)",
+          "url": "https://www.cabinet.gov.eg/"
+        },
+        "ui_ready": false,
+        "doc_ready": false,
+        "fallback": "en"
+      },
       "ui_languages": [
         "ar",
         "en",
@@ -1977,7 +2571,7 @@
       "pack": {
         "path": "packs/eg/eg@1.0.0.json",
         "content_hash": "sha256:26e8e2039340adc5f33fc9f3673351d3189ace1d0b617c1f73fde4a4ca3b5d78",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2011,6 +2605,21 @@
       "deposit_languages": [
         "es"
       ],
+      "languages": {
+        "official": [
+          "es"
+        ],
+        "default": "es",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Ley 27/1999, de 16 de julio, de Cooperativas",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-15681"
+        },
+        "ui_ready": true,
+        "doc_ready": false,
+        "fallback": ""
+      },
       "ui_languages": [
         "es",
         "en",
@@ -2034,7 +2643,7 @@
       "pack": {
         "path": "packs/es/es@1.0.0.json",
         "content_hash": "sha256:1aafcf6a02886f15522633ef1240bed7b3126d428a098fefc23a1784046300d1",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2061,11 +2670,94 @@
         "fr": "SCE — Société coopérative européenne"
       },
       "deposit_languages": [
-        "en"
-      ],
-      "ui_languages": [
+        "bg",
+        "cs",
+        "da",
+        "de",
+        "el",
         "en",
-        "fr"
+        "es",
+        "et",
+        "fi",
+        "fr",
+        "ga",
+        "hr",
+        "hu",
+        "it",
+        "lt",
+        "lv",
+        "mt",
+        "nl",
+        "pl",
+        "pt",
+        "ro",
+        "sk",
+        "sl",
+        "sv"
+      ],
+      "languages": {
+        "official": [
+          "bg",
+          "cs",
+          "da",
+          "de",
+          "el",
+          "en",
+          "es",
+          "et",
+          "fi",
+          "fr",
+          "ga",
+          "hr",
+          "hu",
+          "it",
+          "lt",
+          "lv",
+          "mt",
+          "nl",
+          "pl",
+          "pt",
+          "ro",
+          "sk",
+          "sl",
+          "sv"
+        ],
+        "default": "fr",
+        "choice": "user",
+        "basis": "statute",
+        "source": {
+          "title": "Règlement n° 1 (1958), langues de l'Union",
+          "url": "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:31958R0001"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
+      "ui_languages": [
+        "fr",
+        "bg",
+        "cs",
+        "da",
+        "de",
+        "el",
+        "en",
+        "es",
+        "et",
+        "fi",
+        "ga",
+        "hr",
+        "hu",
+        "it",
+        "lt",
+        "lv",
+        "mt",
+        "nl",
+        "pl",
+        "pt",
+        "ro",
+        "sk",
+        "sl",
+        "sv"
       ],
       "status": "active",
       "grade": "peer",
@@ -2085,7 +2777,7 @@
       "pack": {
         "path": "packs/eu-sce/eu-sce@1.0.0.json",
         "content_hash": "sha256:fdf1dedc53c55e13233f287a20b9b052e5ba91ad6ac108795e1399cce21b11fa",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2113,10 +2805,28 @@
         "fr": "Finlande"
       },
       "deposit_languages": [
-        "fi"
+        "fi",
+        "sv"
       ],
+      "languages": {
+        "official": [
+          "fi",
+          "sv"
+        ],
+        "default": "fi",
+        "choice": "user",
+        "basis": "constitution",
+        "source": {
+          "title": "Perustuslaki 17 §",
+          "url": "https://www.finlex.fi/fi/laki/ajantasa/1999/19990731"
+        },
+        "ui_ready": false,
+        "doc_ready": false,
+        "fallback": "en"
+      },
       "ui_languages": [
         "fi",
+        "sv",
         "en",
         "fr"
       ],
@@ -2138,7 +2848,7 @@
       "pack": {
         "path": "packs/fi/fi@1.0.0.json",
         "content_hash": "sha256:d03122b6d5a53bf93dd2e87177fe626b8e34d5a92f950917f221ac24fb698b32",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2167,6 +2877,21 @@
       "deposit_languages": [
         "fr"
       ],
+      "languages": {
+        "official": [
+          "fr"
+        ],
+        "default": "fr",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Loi n° 47-1775 du 10 septembre 1947 portant statut de la coopération (et Code de commerce)",
+          "url": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000684004"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "fr",
         "en"
@@ -2189,7 +2914,7 @@
       "pack": {
         "path": "packs/fr/fr@1.0.0.json",
         "content_hash": "sha256:0091ce3ab770b5d26aed32c6139e120dc4b0abac74f35de7184e5651ae2f4ed7",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2216,10 +2941,28 @@
         "fr": "Angleterre et pays de Galles"
       },
       "deposit_languages": [
-        "en"
+        "en",
+        "cy"
       ],
+      "languages": {
+        "official": [
+          "en",
+          "cy"
+        ],
+        "default": "en",
+        "choice": "user",
+        "basis": "statute",
+        "source": {
+          "title": "Welsh Language (Wales) Measure 2011",
+          "url": "https://www.legislation.gov.uk/mwa/2011/1"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
+        "cy",
         "fr"
       ],
       "status": "active",
@@ -2240,7 +2983,7 @@
       "pack": {
         "path": "packs/gb-ews/gb-ews@1.0.0.json",
         "content_hash": "sha256:5ecef6fbe17b4f787231422ebbdbd1094692c6870a8c51df6babd7b48e0de48e",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2267,10 +3010,28 @@
         "fr": "Écosse"
       },
       "deposit_languages": [
-        "en"
+        "en",
+        "gd"
       ],
+      "languages": {
+        "official": [
+          "en",
+          "gd"
+        ],
+        "default": "en",
+        "choice": "user",
+        "basis": "statute",
+        "source": {
+          "title": "Gaelic Language (Scotland) Act 2005",
+          "url": "https://www.legislation.gov.uk/asp/2005/7"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
+        "gd",
         "fr"
       ],
       "status": "active",
@@ -2291,7 +3052,7 @@
       "pack": {
         "path": "packs/gb-sct/gb-sct@1.0.0.json",
         "content_hash": "sha256:3467a5124773fcd12adc722aaf708dcb5dd6a7856b7aafe37f958acae7ce36c8",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2320,6 +3081,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Co-operative Societies Act, 1968 (N.L.C.D. 252)",
+          "url": "https://www.brr.gov.gh/acc/registry/docs/CO-OPERATIVE%20SOCIETIES%20ACT,%201968%20N.L.C.D.%20252.pdf"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -2342,7 +3118,7 @@
       "pack": {
         "path": "packs/gh/gh@1.0.0.json",
         "content_hash": "sha256:d506c079fc53aeb30425fdf06e19821afcb40a757e73bca8f2203e101a820ec2",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2372,6 +3148,21 @@
       "deposit_languages": [
         "el"
       ],
+      "languages": {
+        "official": [
+          "el"
+        ],
+        "default": "el",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Νόμος 1667/1986 — Αστικοί συνεταιρισμοί (Law 1667/1986 on civil co-operatives)",
+          "url": "https://www.et.gr/"
+        },
+        "ui_ready": false,
+        "doc_ready": false,
+        "fallback": "en"
+      },
       "ui_languages": [
         "el",
         "en",
@@ -2395,7 +3186,7 @@
       "pack": {
         "path": "packs/gr/gr@1.0.0.json",
         "content_hash": "sha256:625afefae2f02ca98a1815ca787c8ff53e2b7147ea20e9041cc2b9ee3f138675",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2429,6 +3220,21 @@
       "deposit_languages": [
         "hr"
       ],
+      "languages": {
+        "official": [
+          "hr"
+        ],
+        "default": "hr",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Zakon o zadrugama",
+          "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2011_03_34_764.html"
+        },
+        "ui_ready": false,
+        "doc_ready": false,
+        "fallback": "en"
+      },
       "ui_languages": [
         "hr",
         "en",
@@ -2452,7 +3258,7 @@
       "pack": {
         "path": "packs/hr/hr@1.0.0.json",
         "content_hash": "sha256:724a2e7c913dd15edf9128195249ae26b6b5df619562c8d4826f0c2263a9039e",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2482,6 +3288,21 @@
       "deposit_languages": [
         "hu"
       ],
+      "languages": {
+        "official": [
+          "hu"
+        ],
+        "default": "hu",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Polgári Törvénykönyv (Civil Code), Book Three, Part Four — Szövetkezet",
+          "url": "https://njt.hu/jogszabaly/2013-5-00-00"
+        },
+        "ui_ready": false,
+        "doc_ready": false,
+        "fallback": "en"
+      },
       "ui_languages": [
         "hu",
         "en",
@@ -2505,7 +3326,7 @@
       "pack": {
         "path": "packs/hu/hu@1.0.0.json",
         "content_hash": "sha256:ca1195acbf0820fde2a4e7ecdb06016c2e7a9ba091348fac46511e29558b5355",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2539,6 +3360,21 @@
       "deposit_languages": [
         "id"
       ],
+      "languages": {
+        "official": [
+          "id"
+        ],
+        "default": "id",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Undang-Undang Perkoperasian (Cooperative Law — verify current number)",
+          "url": "https://www.peraturan.go.id/"
+        },
+        "ui_ready": false,
+        "doc_ready": false,
+        "fallback": "en"
+      },
       "ui_languages": [
         "id",
         "en",
@@ -2562,7 +3398,7 @@
       "pack": {
         "path": "packs/id/id@1.0.0.json",
         "content_hash": "sha256:5be2168e6aec9e2a01dded927dcf11fd3842a312bb87036d4379b52e341edf23",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2589,10 +3425,28 @@
         "fr": "Irlande"
       },
       "deposit_languages": [
+        "ga",
         "en"
       ],
+      "languages": {
+        "official": [
+          "ga",
+          "en"
+        ],
+        "default": "en",
+        "choice": "user",
+        "basis": "constitution",
+        "source": {
+          "title": "Bunreacht na hÉireann, art. 8",
+          "url": "https://www.irishstatutebook.ie/eli/cons/en/html"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
+        "ga",
         "fr"
       ],
       "status": "active",
@@ -2613,7 +3467,7 @@
       "pack": {
         "path": "packs/ie/ie@1.0.0.json",
         "content_hash": "sha256:86ab0e206adabf0694684c1d979c16223666cb48c0f941569294c1b3dbdba9a5",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2647,6 +3501,21 @@
       "deposit_languages": [
         "he"
       ],
+      "languages": {
+        "official": [
+          "he"
+        ],
+        "default": "he",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "פקודת האגודות השיתופיות — Co-operative Societies Ordinance",
+          "url": "https://www.btl.gov.il/Laws1/00_0016_000000.pdf"
+        },
+        "ui_ready": false,
+        "doc_ready": false,
+        "fallback": "en"
+      },
       "ui_languages": [
         "he",
         "en",
@@ -2670,7 +3539,7 @@
       "pack": {
         "path": "packs/il/il@1.0.0.json",
         "content_hash": "sha256:375ea943b76ce40e749e6220e5cbec821efc20e37e8fae5c2ccfb5f7d646da5c",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2701,10 +3570,28 @@
         "fr": "Maharashtra (Inde)"
       },
       "deposit_languages": [
+        "mr",
         "en"
       ],
+      "languages": {
+        "official": [
+          "mr",
+          "en"
+        ],
+        "default": "en",
+        "choice": "user",
+        "basis": "constitution",
+        "source": {
+          "title": "Constitution of India, art. 348",
+          "url": "https://legislative.gov.in/constitution-of-india/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
+        "mr",
         "fr"
       ],
       "status": "active",
@@ -2725,7 +3612,7 @@
       "pack": {
         "path": "packs/in-mh/in-mh@1.0.0.json",
         "content_hash": "sha256:3fd8ba66bad7e0d7db51ef92d5d9db2c5a446f44d930579a3a8a69de4fa47ad4",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2752,10 +3639,28 @@
         "fr": "Inde — multi-États"
       },
       "deposit_languages": [
+        "hi",
         "en"
       ],
+      "languages": {
+        "official": [
+          "hi",
+          "en"
+        ],
+        "default": "en",
+        "choice": "user",
+        "basis": "constitution",
+        "source": {
+          "title": "Constitution of India, art. 348",
+          "url": "https://legislative.gov.in/constitution-of-india/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
+        "hi",
         "fr"
       ],
       "status": "active",
@@ -2776,7 +3681,7 @@
       "pack": {
         "path": "packs/in-multi/in-multi@1.0.0.json",
         "content_hash": "sha256:9dc7536fde19bc4f0d8d07a0a42ba26db6eb6d6cd768ba3a7e46187b8b20b844",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2806,6 +3711,21 @@
       "deposit_languages": [
         "is"
       ],
+      "languages": {
+        "official": [
+          "is"
+        ],
+        "default": "is",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Lög um samvinnufélög nr. 22/1991 — Cooperative Societies Act",
+          "url": "https://www.althingi.is/lagas/nuna/1991022.html"
+        },
+        "ui_ready": false,
+        "doc_ready": false,
+        "fallback": "en"
+      },
       "ui_languages": [
         "is",
         "en",
@@ -2829,7 +3749,7 @@
       "pack": {
         "path": "packs/is/is@1.0.0.json",
         "content_hash": "sha256:7c1c69488bfd372bd360272cfd89902b846246e57be9fa19e01d8189832e501c",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2859,6 +3779,21 @@
       "deposit_languages": [
         "it"
       ],
+      "languages": {
+        "official": [
+          "it"
+        ],
+        "default": "it",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Codice civile (titolo VI società cooperative) e leggi speciali",
+          "url": "https://www.normattiva.it/"
+        },
+        "ui_ready": true,
+        "doc_ready": false,
+        "fallback": ""
+      },
       "ui_languages": [
         "it",
         "en",
@@ -2882,7 +3817,7 @@
       "pack": {
         "path": "packs/it/it@1.0.0.json",
         "content_hash": "sha256:41788be017480078fdaa2136b9582c7832cfc4c408e2b9b8c5cd64e90a4279ef",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2912,6 +3847,21 @@
       "deposit_languages": [
         "ja"
       ],
+      "languages": {
+        "official": [
+          "ja"
+        ],
+        "default": "ja",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Sectoral co-op acts (e.g. Agricultural Co-operatives Act, Consumer Co-operative Act) — map by type",
+          "url": "https://www.japaneselawtranslation.go.jp/"
+        },
+        "ui_ready": false,
+        "doc_ready": false,
+        "fallback": "en"
+      },
       "ui_languages": [
         "ja",
         "en",
@@ -2935,7 +3885,7 @@
       "pack": {
         "path": "packs/jp/jp@1.0.0.json",
         "content_hash": "sha256:e08254ea5e7f4c34f9ad7d186965a6573305217bbd98fbf5eb09d8e98e1e1e3d",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -2964,6 +3914,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Co-operative Societies Act",
+          "url": "https://new.kenyalaw.org/akn/ke/act/1997/12/eng@2023-12-11"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -2986,7 +3951,7 @@
       "pack": {
         "path": "packs/ke/ke@1.0.0.json",
         "content_hash": "sha256:a891a6be4ec32f2568ab348d9c8dabd1d2fec1ec0d49b5ed0baf368aacf63ae9",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3016,6 +3981,21 @@
       "deposit_languages": [
         "ko"
       ],
+      "languages": {
+        "official": [
+          "ko"
+        ],
+        "default": "ko",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Framework Act on Cooperatives / related sectoral acts",
+          "url": "https://www.law.go.kr/"
+        },
+        "ui_ready": false,
+        "doc_ready": false,
+        "fallback": "en"
+      },
       "ui_languages": [
         "ko",
         "en",
@@ -3039,7 +4019,7 @@
       "pack": {
         "path": "packs/kr/kr@1.0.0.json",
         "content_hash": "sha256:8b650c9197a73aed09a49d7b074b2b3a31bab331d2313c6ab1fa3ff148fadb37",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3069,6 +4049,21 @@
       "deposit_languages": [
         "lt"
       ],
+      "languages": {
+        "official": [
+          "lt"
+        ],
+        "default": "lt",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Lietuvos Respublikos kooperatinių bendrovių (kooperatyvų) įstatymas — Law on Cooperative Societies",
+          "url": "https://e-seimas.lrs.lt/"
+        },
+        "ui_ready": false,
+        "doc_ready": false,
+        "fallback": "en"
+      },
       "ui_languages": [
         "lt",
         "en",
@@ -3092,7 +4087,7 @@
       "pack": {
         "path": "packs/lt/lt@1.0.0.json",
         "content_hash": "sha256:c713b42bf203fd4158fdc71137d3635928df3ff95859b121b69b9f21476c0415",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3123,10 +4118,31 @@
         "fr": "Luxembourg"
       },
       "deposit_languages": [
-        "fr"
+        "fr",
+        "de",
+        "lb"
       ],
+      "languages": {
+        "official": [
+          "fr",
+          "de",
+          "lb"
+        ],
+        "default": "fr",
+        "choice": "user",
+        "basis": "statute",
+        "source": {
+          "title": "Loi du 24 février 1984 sur le régime des langues",
+          "url": "https://legilux.public.lu/eli/etat/leg/loi/1984/02/24/n1/jo"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "fr",
+        "de",
+        "lb",
         "en"
       ],
       "status": "active",
@@ -3147,7 +4163,7 @@
       "pack": {
         "path": "packs/lu/lu@1.0.0.json",
         "content_hash": "sha256:62df754e45b0debd815f6cfddeee071f09435fe980ef0f916ec593a963a299cc",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3177,6 +4193,21 @@
       "deposit_languages": [
         "lv"
       ],
+      "languages": {
+        "official": [
+          "lv"
+        ],
+        "default": "lv",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Kooperatīvo sabiedrību likums — Cooperative Societies Law",
+          "url": "https://www.vestnesis.lv/op/2018/84.1"
+        },
+        "ui_ready": false,
+        "doc_ready": false,
+        "fallback": "en"
+      },
       "ui_languages": [
         "lv",
         "en",
@@ -3200,7 +4231,7 @@
       "pack": {
         "path": "packs/lv/lv@1.0.0.json",
         "content_hash": "sha256:d69ce378135234d270d1c368538d91b3e5a988adf6d288aa2ef980fb59b1d760",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3227,11 +4258,30 @@
         "fr": "Morocco"
       },
       "deposit_languages": [
-        "fr"
+        "ar",
+        "zgh"
       ],
+      "languages": {
+        "official": [
+          "ar",
+          "zgh"
+        ],
+        "default": "ar",
+        "choice": "user",
+        "basis": "constitution",
+        "source": {
+          "title": "Constitution du Maroc, art. 5",
+          "url": "https://www.sgg.gov.ma/"
+        },
+        "ui_ready": false,
+        "doc_ready": false,
+        "fallback": "en"
+      },
       "ui_languages": [
-        "fr",
-        "en"
+        "ar",
+        "zgh",
+        "en",
+        "fr"
       ],
       "status": "active",
       "grade": "peer",
@@ -3251,7 +4301,7 @@
       "pack": {
         "path": "packs/ma/ma@1.0.0.json",
         "content_hash": "sha256:d6e15f04ed273dbb234a337b903a4fc51a9f71d06eb273d718b1621d92677535",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3278,9 +4328,27 @@
         "fr": "Malte"
       },
       "deposit_languages": [
+        "mt",
         "en"
       ],
+      "languages": {
+        "official": [
+          "mt",
+          "en"
+        ],
+        "default": "mt",
+        "choice": "user",
+        "basis": "constitution",
+        "source": {
+          "title": "Constitution of Malta, art. 5 and 74",
+          "url": "https://legislation.mt/eli/const/eng"
+        },
+        "ui_ready": false,
+        "doc_ready": false,
+        "fallback": "en"
+      },
       "ui_languages": [
+        "mt",
         "en",
         "fr"
       ],
@@ -3302,7 +4370,7 @@
       "pack": {
         "path": "packs/mt/mt@1.0.0.json",
         "content_hash": "sha256:9e7d840570b689ddd7759db30f888b40e09ab459a35c2b87702262f88b563576",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3332,6 +4400,21 @@
       "deposit_languages": [
         "es"
       ],
+      "languages": {
+        "official": [
+          "es"
+        ],
+        "default": "es",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Ley General de Sociedades Cooperativas",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/"
+        },
+        "ui_ready": true,
+        "doc_ready": false,
+        "fallback": ""
+      },
       "ui_languages": [
         "es",
         "en",
@@ -3355,7 +4438,7 @@
       "pack": {
         "path": "packs/mx/mx@1.0.0.json",
         "content_hash": "sha256:325cd7e842ecceb37d3108f5782d2c61d5ec9182944d51b31190d6d3ae3c9a13",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3384,6 +4467,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Nigerian Co-operative Societies Act",
+          "url": "https://nass.gov.ng/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -3406,7 +4504,7 @@
       "pack": {
         "path": "packs/ng/ng@1.0.0.json",
         "content_hash": "sha256:b56882951c0dcd41f90592330b9cc0b0d81ac365aa950a2b7205fdc26b20dd53",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3440,6 +4538,21 @@
       "deposit_languages": [
         "nl"
       ],
+      "languages": {
+        "official": [
+          "nl"
+        ],
+        "default": "nl",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Burgerlijk Wetboek Boek 2, Titel 3 — De coöperatie en de onderlinge waarborgmaatschappij",
+          "url": "https://wetten.overheid.nl/BWBR0003045/"
+        },
+        "ui_ready": true,
+        "doc_ready": false,
+        "fallback": ""
+      },
       "ui_languages": [
         "nl",
         "en",
@@ -3463,7 +4576,7 @@
       "pack": {
         "path": "packs/nl/nl@1.0.0.json",
         "content_hash": "sha256:415d37b3b214d794e883b5f017bb2100f77534a79d36aec9b533a5451ff56ed1",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3491,10 +4604,28 @@
         "fr": "Norvège"
       },
       "deposit_languages": [
-        "nn"
+        "nn",
+        "nb"
       ],
+      "languages": {
+        "official": [
+          "nn",
+          "nb"
+        ],
+        "default": "nn",
+        "choice": "user",
+        "basis": "statute",
+        "source": {
+          "title": "Lov om samvirkeforetak (Lovdata)",
+          "url": "https://lovdata.no/dokument/NL/lov/2007-06-29-81"
+        },
+        "ui_ready": false,
+        "doc_ready": false,
+        "fallback": "en"
+      },
       "ui_languages": [
         "nn",
+        "nb",
         "en",
         "fr"
       ],
@@ -3516,7 +4647,7 @@
       "pack": {
         "path": "packs/no/no@1.0.0.json",
         "content_hash": "sha256:440ad0654f809ab799397821846f027138b4dc04c849c1999c5211baa6a12f3d",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3545,6 +4676,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Co-operative Companies Act 1996",
+          "url": "https://www.legislation.govt.nz/act/public/1996/0024/latest/whole.html"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -3567,7 +4713,7 @@
       "pack": {
         "path": "packs/nz/nz@1.0.0.json",
         "content_hash": "sha256:c4221638191a73116b80fcb3c20d9b6523358bea7f3c232f8ff26653a7359663",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3597,6 +4743,21 @@
       "deposit_languages": [
         "es"
       ],
+      "languages": {
+        "official": [
+          "es"
+        ],
+        "default": "es",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Texto Único Ordenado de la Ley General de Cooperativas (D.S. N° 001-2026-PRODUCE) — General Law on Cooperatives",
+          "url": "https://www.gob.pe/institucion/produce/normas-legales/7658941-001-2026-produce"
+        },
+        "ui_ready": true,
+        "doc_ready": false,
+        "fallback": ""
+      },
       "ui_languages": [
         "es",
         "en",
@@ -3620,7 +4781,7 @@
       "pack": {
         "path": "packs/pe/pe@1.0.0.json",
         "content_hash": "sha256:da772d86820d7f6b1e70a959bfd69aca0f9e776d946321b14b9e80316ce9482b",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3648,11 +4809,28 @@
         "fr": "Philippines"
       },
       "deposit_languages": [
-        "tl"
+        "fil",
+        "en"
       ],
+      "languages": {
+        "official": [
+          "fil",
+          "en"
+        ],
+        "default": "en",
+        "choice": "user",
+        "basis": "constitution",
+        "source": {
+          "title": "1987 Constitution, art. XIV s. 7",
+          "url": "https://www.officialgazette.gov.ph/constitutions/1987-constitution/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
-        "tl",
         "en",
+        "fil",
         "fr"
       ],
       "status": "active",
@@ -3673,7 +4851,7 @@
       "pack": {
         "path": "packs/ph/ph@1.0.0.json",
         "content_hash": "sha256:061f4868e5bfd8b1fe1dfe3fa4e1a9238324163ee440e9e2be8f40ea63986564",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3703,6 +4881,21 @@
       "deposit_languages": [
         "pl"
       ],
+      "languages": {
+        "official": [
+          "pl"
+        ],
+        "default": "pl",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Prawo spółdzielcze (Act of 16 September 1982 — Cooperative Law)",
+          "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000521"
+        },
+        "ui_ready": false,
+        "doc_ready": false,
+        "fallback": "en"
+      },
       "ui_languages": [
         "pl",
         "en",
@@ -3726,7 +4919,7 @@
       "pack": {
         "path": "packs/pl/pl@1.0.0.json",
         "content_hash": "sha256:ef74163f19c2cc8c4c68bb7d0bd3691678081a91b371cc062aa956f6c533e58c",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3756,6 +4949,21 @@
       "deposit_languages": [
         "pt"
       ],
+      "languages": {
+        "official": [
+          "pt"
+        ],
+        "default": "pt",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Código Cooperativo — Lei n.º 119/2015, de 31 de agosto",
+          "url": "https://diariodarepublica.pt/dr/detalhe/lei/119-2015-70139955"
+        },
+        "ui_ready": true,
+        "doc_ready": false,
+        "fallback": ""
+      },
       "ui_languages": [
         "pt",
         "en",
@@ -3779,7 +4987,7 @@
       "pack": {
         "path": "packs/pt/pt@1.0.0.json",
         "content_hash": "sha256:0533f824bf20b7c2e940649f37d2bd3303bb5fb5fa95061765adfa5755c8c631",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3809,6 +5017,21 @@
       "deposit_languages": [
         "ro"
       ],
+      "languages": {
+        "official": [
+          "ro"
+        ],
+        "default": "ro",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Legea nr. 1/2005 privind organizarea și funcționarea cooperației — Law on Cooperation",
+          "url": "https://legislatie.just.ro/"
+        },
+        "ui_ready": false,
+        "doc_ready": false,
+        "fallback": "en"
+      },
       "ui_languages": [
         "ro",
         "en",
@@ -3832,7 +5055,7 @@
       "pack": {
         "path": "packs/ro/ro@1.0.0.json",
         "content_hash": "sha256:1c6302c80085cb217b1a9bfb5b98ead6de9b03e8554b01492df7848b3436c424",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3866,6 +5089,21 @@
       "deposit_languages": [
         "ru"
       ],
+      "languages": {
+        "official": [
+          "ru"
+        ],
+        "default": "ru",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Federal laws on production / consumer cooperatives (verify current titles)",
+          "url": "http://pravo.gov.ru/"
+        },
+        "ui_ready": false,
+        "doc_ready": false,
+        "fallback": "en"
+      },
       "ui_languages": [
         "ru",
         "en",
@@ -3889,7 +5127,7 @@
       "pack": {
         "path": "packs/ru/ru@1.0.0.json",
         "content_hash": "sha256:deb5f53473c9edd582c45a8776394f23645bcd356ff7690b5e3097d3f31df9cf",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3919,6 +5157,21 @@
       "deposit_languages": [
         "ar"
       ],
+      "languages": {
+        "official": [
+          "ar"
+        ],
+        "default": "ar",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Cooperative Societies Law / related regulations (verify official title)",
+          "url": "https://www.my.gov.sa/"
+        },
+        "ui_ready": false,
+        "doc_ready": false,
+        "fallback": "en"
+      },
       "ui_languages": [
         "ar",
         "en",
@@ -3942,7 +5195,7 @@
       "pack": {
         "path": "packs/sa/sa@1.0.0.json",
         "content_hash": "sha256:b4d73bc939502607ec880166e9ae37551e9bc5a5f4f5f329b34e3637ed2798fc",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -3972,6 +5225,21 @@
       "deposit_languages": [
         "sv"
       ],
+      "languages": {
+        "official": [
+          "sv"
+        ],
+        "default": "sv",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Lag (2018:672) om ekonomiska föreningar — Economic Associations Act",
+          "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/lag-2018672-om-ekonomiska-foreningar_sfs-2018-672/"
+        },
+        "ui_ready": false,
+        "doc_ready": false,
+        "fallback": "en"
+      },
       "ui_languages": [
         "sv",
         "en",
@@ -3995,7 +5263,7 @@
       "pack": {
         "path": "packs/se/se@1.0.0.json",
         "content_hash": "sha256:def9b671f0eacc9413d620ffa428d1382ffe1b8d3079b6aff4d8c2fc4012b5f9",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4024,6 +5292,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Co-operative Societies Act 1979",
+          "url": "https://sso.agc.gov.sg/Act/CSA1979"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -4046,7 +5329,7 @@
       "pack": {
         "path": "packs/sg/sg@1.0.0.json",
         "content_hash": "sha256:ae9f9a0897148866e343b190ae4986e0e652dcc1b9015c78e2967161fc3dfcb7",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4076,6 +5359,21 @@
       "deposit_languages": [
         "sl"
       ],
+      "languages": {
+        "official": [
+          "sl"
+        ],
+        "default": "sl",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Zakon o zadrugah (ZZad) — Cooperatives Act",
+          "url": "https://pisrs.si/pregledPredpisa?id=ZAKO217"
+        },
+        "ui_ready": false,
+        "doc_ready": false,
+        "fallback": "en"
+      },
       "ui_languages": [
         "sl",
         "en",
@@ -4099,7 +5397,7 @@
       "pack": {
         "path": "packs/si/si@1.0.0.json",
         "content_hash": "sha256:d562afe9c5ef04c8384e6498929235a9d0867bfffe4fe9cb2c7823ddbf1f1560",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4129,6 +5427,21 @@
       "deposit_languages": [
         "sk"
       ],
+      "languages": {
+        "official": [
+          "sk"
+        ],
+        "default": "sk",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Obchodný zákonník (Commercial Code), Part Two, Title II — Družstvo",
+          "url": "https://www.slov-lex.sk/ezbierka/pravne-predpisy/SK/ZZ/1991/513/"
+        },
+        "ui_ready": false,
+        "doc_ready": false,
+        "fallback": "en"
+      },
       "ui_languages": [
         "sk",
         "en",
@@ -4152,7 +5465,7 @@
       "pack": {
         "path": "packs/sk/sk@1.0.0.json",
         "content_hash": "sha256:6b7dcc5461058e729bbeb00331d4d0677dce7dc29e42c9d0c144e4a22294679f",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4181,6 +5494,21 @@
       "deposit_languages": [
         "fr"
       ],
+      "languages": {
+        "official": [
+          "fr"
+        ],
+        "default": "fr",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Acte uniforme OHADA relatif au droit des sociétés coopératives (AUSCOOP)",
+          "url": "https://www.ohada.org/droit-des-societes-cooperatives/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "fr",
         "en"
@@ -4203,7 +5531,7 @@
       "pack": {
         "path": "packs/sn/sn@1.0.0.json",
         "content_hash": "sha256:de63f21a8b322d68f8f10893390f1f11ed99f2a851ebfef1bf3c239decd338bf",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4233,6 +5561,21 @@
       "deposit_languages": [
         "th"
       ],
+      "languages": {
+        "official": [
+          "th"
+        ],
+        "default": "th",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "พระราชบัญญัติสหกรณ์ พ.ศ. 2542 (Cooperatives Act B.E. 2542)",
+          "url": "https://www.moac.go.th/law_agri-files-391991791823"
+        },
+        "ui_ready": false,
+        "doc_ready": false,
+        "fallback": "en"
+      },
       "ui_languages": [
         "th",
         "en",
@@ -4256,7 +5599,7 @@
       "pack": {
         "path": "packs/th/th@1.0.0.json",
         "content_hash": "sha256:9cf512c26a2401753ea68050a12379da79adff6840095ee361b2af67f7f44079",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4290,6 +5633,21 @@
       "deposit_languages": [
         "ar"
       ],
+      "languages": {
+        "official": [
+          "ar"
+        ],
+        "default": "ar",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Loi n° 67-4 du 19 janvier 1967 portant statut général de la coopération",
+          "url": "https://www.iort.gov.tn/"
+        },
+        "ui_ready": false,
+        "doc_ready": false,
+        "fallback": "en"
+      },
       "ui_languages": [
         "ar",
         "en",
@@ -4313,7 +5671,7 @@
       "pack": {
         "path": "packs/tn/tn@1.0.0.json",
         "content_hash": "sha256:1fac22db606ca398207464d5533b8a5545250daf577c3abd0261076038d55f33",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4347,6 +5705,21 @@
       "deposit_languages": [
         "tr"
       ],
+      "languages": {
+        "official": [
+          "tr"
+        ],
+        "default": "tr",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Kooperatifler Kanunu (Cooperatives Law — verify number)",
+          "url": "https://www.mevzuat.gov.tr/"
+        },
+        "ui_ready": false,
+        "doc_ready": false,
+        "fallback": "en"
+      },
       "ui_languages": [
         "tr",
         "en",
@@ -4370,7 +5743,7 @@
       "pack": {
         "path": "packs/tr/tr@1.0.0.json",
         "content_hash": "sha256:48f89ee5a0c5e09366c868e7bdc3b5f560c2cf4663f61162af0f067f7cd9594a",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4399,6 +5772,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Alaska co-operative / association statute (verify)",
+          "url": "https://www.akleg.gov/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -4421,7 +5809,7 @@
       "pack": {
         "path": "packs/us-ak/us-ak@1.0.0.json",
         "content_hash": "sha256:d04cf860abef5a4de3c5afc9c464c60b7d6d1e40edc5b56bcee67d4fb1420e60",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4450,6 +5838,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Alabama co-operative / association statute (verify)",
+          "url": "https://alison.legislature.state.al.us/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -4472,7 +5875,7 @@
       "pack": {
         "path": "packs/us-al/us-al@1.0.0.json",
         "content_hash": "sha256:d0e1e6f1cca339e4709d2aa9cb9d04f140d72a383affc9b198a770756f77ceb7",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4501,6 +5904,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Arkansas co-operative / association statute (verify)",
+          "url": "https://www.arkleg.state.ar.us/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -4523,7 +5941,7 @@
       "pack": {
         "path": "packs/us-ar/us-ar@1.0.0.json",
         "content_hash": "sha256:faf44d372ed00c2207f6b37fcad55781437ac2dfaf9c7cf02562d0b2339a5e01",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4552,6 +5970,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Arizona co-operative / association statute (verify)",
+          "url": "https://www.azleg.gov/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -4574,7 +6007,7 @@
       "pack": {
         "path": "packs/us-az/us-az@1.0.0.json",
         "content_hash": "sha256:76b538f0e5bb97a23465841acce577c104c21ef3a0a9ee8e492cba8b47a54d9d",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4603,6 +6036,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "California Corporations Code — Cooperative Corporations",
+          "url": "https://leginfo.legislature.ca.gov/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -4625,7 +6073,7 @@
       "pack": {
         "path": "packs/us-ca/us-ca@1.0.0.json",
         "content_hash": "sha256:9ed0bcfa4a14288f311c533f2fa0d15c431686dd0e0d4597d59d999929d7b0ee",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4654,6 +6102,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Colorado Cooperative Corporations Act",
+          "url": "https://leg.colorado.gov/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -4676,7 +6139,7 @@
       "pack": {
         "path": "packs/us-co/us-co@1.0.0.json",
         "content_hash": "sha256:972b36e4ca350b1eb49bfb2d61a2b75e069f3acae377fa83eeb3335c2d57b2e5",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4705,6 +6168,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Connecticut co-operative / association statute (verify)",
+          "url": "https://www.cga.ct.gov/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -4727,7 +6205,7 @@
       "pack": {
         "path": "packs/us-ct/us-ct@1.0.0.json",
         "content_hash": "sha256:5099da03c16a17c3b1250f62ad43ea0ade442b020d570d9b6fa1c46ca8834600",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4756,6 +6234,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "District of Columbia Cooperative Association Act",
+          "url": "https://code.dccouncil.gov/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -4778,7 +6271,7 @@
       "pack": {
         "path": "packs/us-dc/us-dc@1.0.0.json",
         "content_hash": "sha256:fc6229bec92abd57da367d94dd3c7a124f58a20b8971b023bda13916ed75e2f4",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4807,6 +6300,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Delaware co-operative / association statute (verify)",
+          "url": "https://legis.delaware.gov/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -4829,7 +6337,7 @@
       "pack": {
         "path": "packs/us-de/us-de@1.0.0.json",
         "content_hash": "sha256:c7658c06104ff301f27366869cad5d62fc23f4d7f310b1b8335db5eeeee0ce03",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4858,6 +6366,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "statute",
+        "source": {
+          "title": "Executive Order 14224 (2025)",
+          "url": "https://www.federalregister.gov/documents/2025/03/06/2025-03824/designating-english-as-the-official-language-of-the-united-states"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -4880,7 +6403,7 @@
       "pack": {
         "path": "packs/us-fed/us-fed@1.0.0.json",
         "content_hash": "sha256:b35a83edbf226d80d7f1b57eb7342207533e3a760ffaa462d8ad2b20075ccf30",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4909,6 +6432,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Florida co-operative / association statute (verify)",
+          "url": "http://www.leg.state.fl.us/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -4931,7 +6469,7 @@
       "pack": {
         "path": "packs/us-fl/us-fl@1.0.0.json",
         "content_hash": "sha256:19a7c45a89069342b27512b833028a4ea967b5068c8c9ce99332184040cfe638",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4960,6 +6498,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Georgia co-operative / association statute (verify)",
+          "url": "https://www.legis.ga.gov/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -4982,7 +6535,7 @@
       "pack": {
         "path": "packs/us-ga/us-ga@1.0.0.json",
         "content_hash": "sha256:3984fe5ba6a88eae3452e714d3d86cc233e646cc4225e41c537b2da0cc7c0a40",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -5009,10 +6562,28 @@
         "fr": "Hawaï"
       },
       "deposit_languages": [
-        "en"
+        "en",
+        "haw"
       ],
+      "languages": {
+        "official": [
+          "en",
+          "haw"
+        ],
+        "default": "en",
+        "choice": "user",
+        "basis": "constitution",
+        "source": {
+          "title": "Hawaii Constitution, art. XV s. 4",
+          "url": "https://lrb.hawaii.gov/constitution"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
+        "haw",
         "fr"
       ],
       "status": "active",
@@ -5033,7 +6604,7 @@
       "pack": {
         "path": "packs/us-hi/us-hi@1.0.0.json",
         "content_hash": "sha256:6e5745a069130715e83ee9c4975d78bccf6a35298839ac8ef542ee0516a8ed4c",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -5062,6 +6633,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Iowa co-operative / association statute (verify)",
+          "url": "https://www.legis.iowa.gov/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -5084,7 +6670,7 @@
       "pack": {
         "path": "packs/us-ia/us-ia@1.0.0.json",
         "content_hash": "sha256:c88b019dee781fce0fd945994fa0c670989429f24c03f37fcc8aaff9d2812703",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -5113,6 +6699,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Idaho co-operative / association statute (verify)",
+          "url": "https://legislature.idaho.gov/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -5135,7 +6736,7 @@
       "pack": {
         "path": "packs/us-id/us-id@1.0.0.json",
         "content_hash": "sha256:d02afb6f7371cc97b4eb70918b110c8f042701738501e135a0c50329752a4246",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -5164,6 +6765,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Illinois Cooperative Act",
+          "url": "https://www.ilga.gov/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -5186,7 +6802,7 @@
       "pack": {
         "path": "packs/us-il/us-il@1.0.0.json",
         "content_hash": "sha256:d715fd393aee57034b7329e1f23f3fb87b6db6ead9b42406d36700656be24d92",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -5215,6 +6831,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Indiana co-operative / association statute (verify)",
+          "url": "https://iga.in.gov/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -5237,7 +6868,7 @@
       "pack": {
         "path": "packs/us-in/us-in@1.0.0.json",
         "content_hash": "sha256:4832d0860ca1d6ba8ea2b957cc7e6ff0cb63c69954bf1a23c1a8654e526dca0a",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -5266,6 +6897,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Kansas co-operative / association statute (verify)",
+          "url": "http://www.kslegislature.org/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -5288,7 +6934,7 @@
       "pack": {
         "path": "packs/us-ks/us-ks@1.0.0.json",
         "content_hash": "sha256:541b5e70146eb8edb9502ac2872076ec3a6eaaf50f211e9a494b08f055710e08",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -5317,6 +6963,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Kentucky co-operative / association statute (verify)",
+          "url": "https://legislature.ky.gov/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -5339,7 +7000,7 @@
       "pack": {
         "path": "packs/us-ky/us-ky@1.0.0.json",
         "content_hash": "sha256:0c61707255809678b441fa039630d756157ada135bd09a82fa649d9f0fe04840",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -5368,6 +7029,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Louisiana co-operative / association statute (verify)",
+          "url": "https://www.legis.la.gov/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -5390,7 +7066,7 @@
       "pack": {
         "path": "packs/us-la/us-la@1.0.0.json",
         "content_hash": "sha256:20f460226ce7cd8db397ce7acc5088ce46dcfa9dbede49cec02c45363a25d773",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -5419,6 +7095,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Massachusetts General Laws — Cooperative Corporations",
+          "url": "https://malegislature.gov/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -5441,7 +7132,7 @@
       "pack": {
         "path": "packs/us-ma/us-ma@1.0.0.json",
         "content_hash": "sha256:ce8956ed6e6a136269e32a1d3ac1721170f424eacf98af82767fad071c20620b",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -5470,6 +7161,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Maryland co-operative / association statute (verify)",
+          "url": "https://mgaleg.maryland.gov/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -5492,7 +7198,7 @@
       "pack": {
         "path": "packs/us-md/us-md@1.0.0.json",
         "content_hash": "sha256:d34d9ae37cc2cba7d07e2675a91b35a49fe97ec966701e1791f7471f0e06747d",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -5521,6 +7227,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Maine Cooperative Associations",
+          "url": "https://legislature.maine.gov/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -5543,7 +7264,7 @@
       "pack": {
         "path": "packs/us-me/us-me@1.0.0.json",
         "content_hash": "sha256:f9322c8cea85299cf23b9f03f7327da93e7853c7add0992a1774bbc78cb60e8b",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -5572,6 +7293,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Michigan Cooperative Corporation Act",
+          "url": "https://www.legislature.mi.gov/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -5594,7 +7330,7 @@
       "pack": {
         "path": "packs/us-mi/us-mi@1.0.0.json",
         "content_hash": "sha256:fd79a8f7f8438879880fdfaf60aa0ba9ad052bc4d6f5f91e039fb7e5e13fcb3b",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -5623,6 +7359,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Minnesota Cooperative Associations Act",
+          "url": "https://www.revisor.mn.gov/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -5645,7 +7396,7 @@
       "pack": {
         "path": "packs/us-mn/us-mn@1.0.0.json",
         "content_hash": "sha256:5c571a87fd346d5a0aeb3f90ddc025330d71116254b3de6eb200baca998ac57a",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -5674,6 +7425,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Missouri co-operative / association statute (verify)",
+          "url": "https://www.mo.gov/government/legislative-branch/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -5696,7 +7462,7 @@
       "pack": {
         "path": "packs/us-mo/us-mo@1.0.0.json",
         "content_hash": "sha256:9fb27733ee260453eb731065a8045526886f9159d02d5e58c6f591880f17883d",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -5725,6 +7491,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Mississippi co-operative / association statute (verify)",
+          "url": "https://www.legislature.ms.gov/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -5747,7 +7528,7 @@
       "pack": {
         "path": "packs/us-ms/us-ms@1.0.0.json",
         "content_hash": "sha256:afcb1eafa6fefa83ee16a59a34aa33b415b7584c6e37e39dfa5bb758716bd391",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -5776,6 +7557,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Montana co-operative / association statute (verify)",
+          "url": "https://leg.mt.gov/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -5798,7 +7594,7 @@
       "pack": {
         "path": "packs/us-mt/us-mt@1.0.0.json",
         "content_hash": "sha256:e7599b8de69e15b74cd05bb983a84646edb296c875eaf873efa504b2dcf5e9b5",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -5827,6 +7623,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "North Carolina co-operative / association statute (verify)",
+          "url": "https://www.ncleg.gov/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -5849,7 +7660,7 @@
       "pack": {
         "path": "packs/us-nc/us-nc@1.0.0.json",
         "content_hash": "sha256:1920207d60d76fca226d1afb0a1f1391f462f08a1ed6e2a85c76f0b967252f65",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -5878,6 +7689,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "North Dakota co-operative / association statute (verify)",
+          "url": "https://www.ndlegis.gov/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -5900,7 +7726,7 @@
       "pack": {
         "path": "packs/us-nd/us-nd@1.0.0.json",
         "content_hash": "sha256:35db1a637c07cd38fec6b8a42761e660863080b9a9c39e2c8b0ab0fd907f027a",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -5929,6 +7755,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Nebraska co-operative / association statute (verify)",
+          "url": "https://nebraskalegislature.gov/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -5951,7 +7792,7 @@
       "pack": {
         "path": "packs/us-ne/us-ne@1.0.0.json",
         "content_hash": "sha256:5140a47320dbb7724e2dfc671457c6e5416c838b237ad87a381862ecf877c477",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -5980,6 +7821,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "New Hampshire co-operative / association statute (verify)",
+          "url": "https://www.gencourt.state.nh.us/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -6002,7 +7858,7 @@
       "pack": {
         "path": "packs/us-nh/us-nh@1.0.0.json",
         "content_hash": "sha256:e14297ce5c6f30460f49707af54a0348eb2a634ea05a1ad5bd2b7d44ab13a8eb",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -6031,6 +7887,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "New Jersey co-operative / association statute (verify)",
+          "url": "https://www.njleg.state.nj.us/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -6053,7 +7924,7 @@
       "pack": {
         "path": "packs/us-nj/us-nj@1.0.0.json",
         "content_hash": "sha256:c83217848026c8ed0c2cfca7c55b828d1ff75d3b71c6b40de188863c161c92e1",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -6082,6 +7953,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "New Mexico co-operative / association statute (verify)",
+          "url": "https://www.nmlegis.gov/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -6104,7 +7990,7 @@
       "pack": {
         "path": "packs/us-nm/us-nm@1.0.0.json",
         "content_hash": "sha256:7886ee8fdfe263c6de3f8ff381020e0585fad1c54a9e2cabc5a10be7293ed469",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -6133,6 +8019,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Nevada co-operative / association statute (verify)",
+          "url": "https://www.leg.state.nv.us/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -6155,7 +8056,7 @@
       "pack": {
         "path": "packs/us-nv/us-nv@1.0.0.json",
         "content_hash": "sha256:1e465ae98b3a44d43ddfd9f02c6e6af1148d5e17810046b049635959e21db06b",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -6184,6 +8085,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "New York Cooperative Corporations Law",
+          "url": "https://www.nysenate.gov/legislation/laws/CCO"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -6206,7 +8122,7 @@
       "pack": {
         "path": "packs/us-ny/us-ny@1.0.0.json",
         "content_hash": "sha256:19f0dd27588754263b26589a81d855c70d4af45e6c76bf29a7733ff3e9193084",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -6235,6 +8151,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Ohio Cooperative Law",
+          "url": "https://www.legislature.ohio.gov/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -6257,7 +8188,7 @@
       "pack": {
         "path": "packs/us-oh/us-oh@1.0.0.json",
         "content_hash": "sha256:50249cbe4c8da8b243e311f9e4155201205ceddbfd90155b3b342d5e3f7ff6e6",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -6286,6 +8217,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Oklahoma co-operative / association statute (verify)",
+          "url": "http://www.oklegislature.gov/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -6308,7 +8254,7 @@
       "pack": {
         "path": "packs/us-ok/us-ok@1.0.0.json",
         "content_hash": "sha256:4c0276ff5c50f7d4601b119198b3596efdd1a5f53d2b69a22c66fb402f1adf24",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -6337,6 +8283,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Oregon Cooperative Corporation Act",
+          "url": "https://www.oregonlegislature.gov/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -6359,7 +8320,7 @@
       "pack": {
         "path": "packs/us-or/us-or@1.0.0.json",
         "content_hash": "sha256:04d16a6f433600396dd4b319d415836202ad03506ccf2cd4e4fbef9ae8de23d9",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -6388,6 +8349,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Pennsylvania Cooperative Corporation Law",
+          "url": "https://www.legis.state.pa.us/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -6410,7 +8386,7 @@
       "pack": {
         "path": "packs/us-pa/us-pa@1.0.0.json",
         "content_hash": "sha256:ad817b3c83a0ba4382af15c30ae7d2e46659e715b9de145c015a0aecb77e4876",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -6439,6 +8415,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Rhode Island co-operative / association statute (verify)",
+          "url": "https://www.rilegislature.gov/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -6461,7 +8452,7 @@
       "pack": {
         "path": "packs/us-ri/us-ri@1.0.0.json",
         "content_hash": "sha256:e7b15e0b96e5160bc2dd517b29e6b836bf63087e18cf16802e53926bce4d1cf7",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -6490,6 +8481,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "South Carolina co-operative / association statute (verify)",
+          "url": "https://www.scstatehouse.gov/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -6512,7 +8518,7 @@
       "pack": {
         "path": "packs/us-sc/us-sc@1.0.0.json",
         "content_hash": "sha256:638fdc6496de93231c1354a55aacf252eba8a5ed181cac1a3886a06693444569",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -6541,6 +8547,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "South Dakota co-operative / association statute (verify)",
+          "url": "https://sdlegislature.gov/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -6563,7 +8584,7 @@
       "pack": {
         "path": "packs/us-sd/us-sd@1.0.0.json",
         "content_hash": "sha256:8839ee4a39916a023940e952cb9e670997912bb6c04aec393de8d79adc2fbb3f",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -6592,6 +8613,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Tennessee co-operative / association statute (verify)",
+          "url": "https://www.capitol.tn.gov/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -6614,7 +8650,7 @@
       "pack": {
         "path": "packs/us-tn/us-tn@1.0.0.json",
         "content_hash": "sha256:998c0cb9a205e39985b24d51fc7321dca07f5dfe712b94b036d2a53466b8a0b3",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -6643,6 +8679,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Texas Business Organizations Code — Cooperative Associations",
+          "url": "https://capitol.texas.gov/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -6665,7 +8716,7 @@
       "pack": {
         "path": "packs/us-tx/us-tx@1.0.0.json",
         "content_hash": "sha256:2212b04138f8812cebbbae6a1827546bf0e9e260dc937d0eb4fe006a986f4c98",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -6694,6 +8745,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Utah co-operative / association statute (verify)",
+          "url": "https://le.utah.gov/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -6716,7 +8782,7 @@
       "pack": {
         "path": "packs/us-ut/us-ut@1.0.0.json",
         "content_hash": "sha256:156746d1bf069a60eb59aea5320479f9855c5a6b1550ae4d0da06ac5afdcda28",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -6745,6 +8811,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Virginia co-operative / association statute (verify)",
+          "url": "https://lis.virginia.gov/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -6767,7 +8848,7 @@
       "pack": {
         "path": "packs/us-va/us-va@1.0.0.json",
         "content_hash": "sha256:bca6b8f67e8b757b6531f4aad1c8a908508dabf8cc5bc22089f682acb4235c19",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -6796,6 +8877,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Vermont Cooperative Corporations",
+          "url": "https://legislature.vermont.gov/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -6818,7 +8914,7 @@
       "pack": {
         "path": "packs/us-vt/us-vt@1.0.0.json",
         "content_hash": "sha256:d90e6540a1201380b798c49044287e8be14fc9a92457190c06e36e9a855da2cf",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -6847,6 +8943,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Washington Cooperative Associations Act",
+          "url": "https://leg.wa.gov/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -6869,7 +8980,7 @@
       "pack": {
         "path": "packs/us-wa/us-wa@1.0.0.json",
         "content_hash": "sha256:fe6e0d8af86835bf9fa55a1ba0fb823bdfc9e64df4c536ce500803f1bdd8c457",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -6898,6 +9009,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Wisconsin Cooperative Associations Law",
+          "url": "https://docs.legis.wisconsin.gov/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -6920,7 +9046,7 @@
       "pack": {
         "path": "packs/us-wi/us-wi@1.0.0.json",
         "content_hash": "sha256:a5e45da970ad76f5b087adb5961d1592b57cd7b21864a3b9adef4cd0ce1c343d",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -6949,6 +9075,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "West Virginia co-operative / association statute (verify)",
+          "url": "https://www.wvlegislature.gov/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -6971,7 +9112,7 @@
       "pack": {
         "path": "packs/us-wv/us-wv@1.0.0.json",
         "content_hash": "sha256:314ce3fb2135985b73ba1255b0efadfff7991b061e78b8c60e2024ee6e8609f8",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -7000,6 +9141,21 @@
       "deposit_languages": [
         "en"
       ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Wyoming co-operative / association statute (verify)",
+          "url": "https://www.wyoleg.gov/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
         "fr"
@@ -7022,7 +9178,7 @@
       "pack": {
         "path": "packs/us-wy/us-wy@1.0.0.json",
         "content_hash": "sha256:e94fc5f768d8409d30f683b79ef515df0d00f273a791ee9429cae13225868836",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -7052,6 +9208,21 @@
       "deposit_languages": [
         "es"
       ],
+      "languages": {
+        "official": [
+          "es"
+        ],
+        "default": "es",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Ley N° 18.407 de Cooperativas — Cooperatives Law",
+          "url": "https://www.impo.com.uy/bases/leyes/18407-2008"
+        },
+        "ui_ready": true,
+        "doc_ready": false,
+        "fallback": ""
+      },
       "ui_languages": [
         "es",
         "en",
@@ -7075,7 +9246,7 @@
       "pack": {
         "path": "packs/uy/uy@1.0.0.json",
         "content_hash": "sha256:c283197c03ed2c8a2ffa7a0c5fde2780f95fe9c7ec08e7dfb08d6d88b7f0dcc5",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -7105,6 +9276,21 @@
       "deposit_languages": [
         "vi"
       ],
+      "languages": {
+        "official": [
+          "vi"
+        ],
+        "default": "vi",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Luật Hợp tác xã số 17/2023/QH15 — Law on Cooperatives No. 17/2023/QH15",
+          "url": "https://congbao.chinhphu.vn/van-ban/luat-so-17-2023-qh15-39829.htm"
+        },
+        "ui_ready": false,
+        "doc_ready": false,
+        "fallback": "en"
+      },
       "ui_languages": [
         "vi",
         "en",
@@ -7128,7 +9314,7 @@
       "pack": {
         "path": "packs/vn/vn@1.0.0.json",
         "content_hash": "sha256:4fabe845c595512d0bc22807a5a69b3d25cefe4d00ad3dd7fb98741925272c5b",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -7155,10 +9341,55 @@
         "fr": "Afrique du Sud"
       },
       "deposit_languages": [
-        "en"
+        "en",
+        "af",
+        "zu",
+        "xh",
+        "st",
+        "tn",
+        "nso",
+        "ts",
+        "ss",
+        "ve",
+        "nr"
       ],
+      "languages": {
+        "official": [
+          "en",
+          "af",
+          "zu",
+          "xh",
+          "st",
+          "tn",
+          "nso",
+          "ts",
+          "ss",
+          "ve",
+          "nr"
+        ],
+        "default": "en",
+        "choice": "user",
+        "basis": "constitution",
+        "source": {
+          "title": "Constitution of South Africa, s. 6",
+          "url": "https://www.gov.za/documents/constitution/chapter-1-founding-provisions"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
       "ui_languages": [
         "en",
+        "af",
+        "zu",
+        "xh",
+        "st",
+        "tn",
+        "nso",
+        "ts",
+        "ss",
+        "ve",
+        "nr",
         "fr"
       ],
       "status": "active",
@@ -7179,7 +9410,7 @@
       "pack": {
         "path": "packs/za/za@1.0.0.json",
         "content_hash": "sha256:4f6c327837cf1504e986d56d1dea824e6bc19e3409034676cf910c51f0369de3",
-        "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+        "source_commit": "15ce0b9175e9fe755c5b605d6f295c695cd2b933",
         "readiness": {
           "status": "ready",
           "missing": []
