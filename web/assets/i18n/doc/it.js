@@ -333,7 +333,6 @@
     "A person with a conflict declares it, leaves the discussion and does not vote.": "Chi ha un conflitto lo dichiara, lascia la discussione e non vota.",
     "The minutes record the declaration and the withdrawal.": "Il verbale registra la dichiarazione e l’allontanamento.",
     "A contract with a director or a relative is approved by the board without that person, at market terms.": "Un contratto con un amministratore o con un suo familiare è approvato dal consiglio di amministrazione senza tale persona, a condizioni di mercato.",
-    "One member, one vote (subject to legal classes).": "Una testa, un voto (fatte salve le categorie previste dalla legge).",
     "Board runs day-to-day; assembly keeps the mission.": "Il consiglio di amministrazione gestisce l’ordinaria amministrazione; l’assemblea custodisce la missione.",
     "Conflicts disclosed with recusal.": "Conflitti dichiarati, con astensione.",
     "Emergencies ratified on time.": "Urgenze ratificate nei termini.",
@@ -545,6 +544,11 @@
     "Argentina": "Argentina",
     "Slovakia": "Slovacchia",
     "Art. 2514 of the Civil Code requires this lock for co-operatives with prevalent mutuality, and art. 2545-undecies keeps it on conversion.": "L’art. 2514 del Codice civile impone questo vincolo alle cooperative a mutualità prevalente e l’art. 2545-undecies lo mantiene in caso di trasformazione.",
-    "Civil Code, art. 2545-quater": "Codice civile, art. 2545-quater"
+    "Civil Code, art. 2545-quater": "Codice civile, art. 2545-quater",
+    ", and never fewer than {n} members": ", e mai meno di {n} soci",
+    "Founding members": "Soci fondatori",
+    "Shares subscribed: {n}": "Quote sottoscritte: {n}",
+    "Signature: ____________": "Firma: ____________",
+    "One member, one vote.": "Una testa, un voto."
   });
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -333,7 +333,6 @@
     "A person with a conflict declares it, leaves the discussion and does not vote.": "Quem tem um conflito declara-o, sai da discussão e não vota.",
     "The minutes record the declaration and the withdrawal.": "A ata regista a declaração e a saída.",
     "A contract with a director or a relative is approved by the board without that person, at market terms.": "Um contrato com um administrador ou um familiar é aprovado pelo órgão de administração sem essa pessoa, em condições de mercado.",
-    "One member, one vote (subject to legal classes).": "Um cooperador, um voto (sem prejuízo das categorias legais).",
     "Board runs day-to-day; assembly keeps the mission.": "O órgão de administração gere o dia a dia; a assembleia guarda a missão.",
     "Conflicts disclosed with recusal.": "Conflitos declarados, com impedimento.",
     "Emergencies ratified on time.": "Urgências ratificadas dentro do prazo.",
@@ -543,6 +542,11 @@
     "Germany": "Alemanha",
     "France": "França",
     "Argentina": "Argentina",
-    "Slovakia": "Eslováquia"
+    "Slovakia": "Eslováquia",
+    ", and never fewer than {n} members": ", e nunca menos de {n} cooperadores",
+    "Founding members": "Cooperadores fundadores",
+    "Shares subscribed: {n}": "Títulos subscritos: {n}",
+    "Signature: ____________": "Assinatura: ____________",
+    "One member, one vote.": "Um cooperador, um voto."
   });
 })(typeof window !== 'undefined' ? window : globalThis);

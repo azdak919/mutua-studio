@@ -23,7 +23,7 @@
 
   var STATUS_LABELS = {
     fr: {
-      design_draft: 'Brouillon de conception',
+      design_draft: 'Projet',
       validation_draft: 'Brouillon de validation',
       revised: 'Version révisée',
       proposed_to_assembly: 'Version proposée à l’assemblée',
@@ -32,7 +32,7 @@
       archived: 'Version archivée',
     },
     en: {
-      design_draft: 'Design draft',
+      design_draft: 'Draft',
       validation_draft: 'Validation draft',
       revised: 'Revised version',
       proposed_to_assembly: 'Proposed to the assembly',
@@ -378,11 +378,21 @@
     return n + (cap ? '-' + w.replace(/s$/, '') : ' ' + w);
   }
 
+  /** Bloc de signature des membres fondateurs (nom, parts souscrites). */
+  function foundersSignatures(founders, fr) {
+    if (!Array.isArray(founders) || !founders.length) return [];
+    return [{ type: 'h2', title: DI.pick(fr, 'Founding members') }].concat(founders.map(function (f) {
+      var shares = f.shares != null ? '    ' + DI.pickF(fr, 'Shares subscribed: {n}', { n: f.shares }) : '';
+      return { type: 'p', text: f.name + shares + '    ' + DI.pick(fr, 'Signature: ____________') };
+    }));
+  }
+
   function quorumLine(m, fr) {
     if (m.quorumFraction == null) return DI.pick(fr, 'Quorum: —');
     var pct = Math.round(m.quorumFraction * 100) + ' %';
     if (m.quorumMinMembers) {
-      return DI.pickF(fr, 'Quorum: {pct}% of members or {n} members, whichever is fewer', { pct: Math.round(m.quorumFraction * 100), n: m.quorumMinMembers });
+      return DI.pickF(fr, 'Quorum: {pct}% of members or {n} members, whichever is fewer', { pct: Math.round(m.quorumFraction * 100), n: m.quorumMinMembers })
+        + (m.quorumFloorMembers ? DI.pickF(fr, ', and never fewer than {n} members', { n: m.quorumFloorMembers }) : '');
     }
     if (m.quorumOfSeats) {
       return DI.pick(fr, 'Quorum: a majority of directors');
@@ -460,7 +470,7 @@
     var pageFormat = options.pageFormat || packMeta.pageFormat || profile.default_page_size || 'letter';
     var docStatus = options.documentStatus || 'design_draft';
     if (DOCUMENT_STATUSES.indexOf(docStatus) < 0) docStatus = 'design_draft';
-    var docVersion = options.documentVersion || '0.1.0-draft';
+    var docVersion = options.documentVersion || '1.0';
     var generatedAt = packMeta.generatedAt || new Date().toISOString();
     var versionHistory = options.versionHistory || [
       {
@@ -629,7 +639,6 @@
     // Footer — plain language (no leaf/grade/hash dump)
     var footerLines = [
       title,
-      (DI.pick(fr, 'Status: ')) + statusText + ' · v' + docVersion,
       (DI.pick(fr, 'Territory: ')) + territoryLabel(packMeta.leafId || model.jurisdictionLeafId, lang),
     ];
     if (!isAdopted) {
@@ -716,8 +725,6 @@
           [DI.pick(fr, 'Organization'), identity.legalName || identity.displayName || '—'],
           [DI.pick(fr, 'Territory'), territoryLabel(packMeta.leafId || model.jurisdictionLeafId, lang)],
           [DI.pick(fr, 'Registered office'), identity.registeredOfficeCity || '—'],
-          [DI.pick(fr, 'Status'), ctx.statusText],
-          [DI.pick(fr, 'Version'), ctx.docVersion],
           [DI.pick(fr, 'Date'), localizedDate(ctx.generatedAt, lang)],
         ],
         draftBanner: !ctx.isAdopted,
@@ -740,7 +747,7 @@
     // Dragon-panel: scannable one-pager (ops + Mondragón-style principles)
     var reserved = ((model.powers) || []).filter(function (p) { return p.reserved; });
     var powerLines = reserved.slice(0, 6).map(function (p) {
-      return humanId(p.id, lang) + ' → ' + humanId(p.ownerBodyCanonical || p.ownerBody || 'general_assembly', lang);
+      return humanId(p.id, lang) + ' — ' + humanId(p.ownerBodyCanonical || p.ownerBody || 'general_assembly', lang);
     });
     out.executive_summary = {
       title: DI.pick(fr, 'Summary'),
@@ -943,7 +950,7 @@
         ]),
         (cont.vacancyRules && cont.vacancyRules.length)
           ? UL(cont.vacancyRules.map(function (v) {
-            return humanId(v.trigger, lang) + ' → ' + humanId(v.appointmentAuthority, lang);
+            return humanId(v.trigger, lang) + ' — ' + humanId(v.appointmentAuthority, lang);
           }))
           : null,
         P(DI.pickF(fr, 'Each new director completes a short training within {n} months of election (roles, finances, conflicts of interest, co-operative principles) and receives the articles, the by-laws and the latest financial statements.', { n: (S && S.boardTrainingMonths) || 6 })),
@@ -998,7 +1005,7 @@
       blocks: [
         ams.length
           ? UL(ams.map(function (a) {
-            return humanId(a.targetLevel || a.id, lang) + ' → ' + humanId(a.ownerBody, lang) +
+            return humanId(a.targetLevel || a.id, lang) + ' — ' + humanId(a.ownerBody, lang) +
               (a.boardMaySelfLimit ? (DI.pick(fr, ' (board may self-limit)')) : '');
           }))
           : N(DI.pick(fr, 'Amendment rules per territorial framework and charter.')),
@@ -1053,7 +1060,7 @@
     out.member_handbook = {
       title: DI.pick(fr, 'Explanatory member handbook'),
       blocks: [
-        UL(DI.pickAll(fr, ['One member, one vote (subject to legal classes).', 'Board runs day-to-day; assembly keeps the mission.', 'Conflicts disclosed with recusal.', 'Emergencies ratified on time.'])),
+        UL(DI.pickAll(fr, ['One member, one vote.', 'Board runs day-to-day; assembly keeps the mission.', 'Conflicts disclosed with recusal.', 'Emergencies ratified on time.'])),
         H2('1', DI.pick(fr, 'Before you incorporate')),
         UL(DI.pickAll(fr, ['A one-page business plan: need served, customers or users, revenue, costs, break-even point.', 'A first-year budget.', 'A written financial commitment from each founder: shares subscribed and payment date.'])),
         H2('2', DI.pick(fr, 'The first 3 years')),
@@ -1203,7 +1210,7 @@
           : N(DI.pick(fr, 'Adopted version — retain evidence outside Mutua if required.')),
         P(DI.pick(fr, 'Competent body: ____________    Adoption date: ____________    Effective date: ____________')),
         P(DI.pick(fr, 'Vote result (if any): ____________    Attestation: ____________')),
-      ].filter(Boolean),
+      ].concat(foundersSignatures(identity.founders, fr)).filter(Boolean),
     };
 
     // Power matrix annex — human labels only

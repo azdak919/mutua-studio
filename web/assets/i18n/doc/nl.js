@@ -333,7 +333,6 @@
     "A person with a conflict declares it, leaves the discussion and does not vote.": "Wie een conflict heeft, meldt het, verlaat de beraadslaging en stemt niet mee.",
     "The minutes record the declaration and the withdrawal.": "De notulen vermelden de melding en de terugtrekking.",
     "A contract with a director or a relative is approved by the board without that person, at market terms.": "Een overeenkomst met een bestuurder of een verwant wordt door het bestuur goedgekeurd zonder die persoon, tegen marktvoorwaarden.",
-    "One member, one vote (subject to legal classes).": "Eén lid, één stem (onder voorbehoud van wettelijke categorieën).",
     "Board runs day-to-day; assembly keeps the mission.": "Het bestuur leidt de dagelijkse gang van zaken; de vergadering bewaakt de missie.",
     "Conflicts disclosed with recusal.": "Conflicten gemeld, met onthouding.",
     "Emergencies ratified on time.": "Noodgevallen tijdig bekrachtigd.",
@@ -544,6 +543,11 @@
     "France": "Frankrijk",
     "Argentina": "Argentinië",
     "Slovakia": "Slowakije",
-    "Art. 2:23b(1) of the Burgerlijk Wetboek gives the liquidation surplus to those named in the statutes, otherwise to the members, so this lock is written into the statutes.": "Art. 2:23b lid 1 Burgerlijk Wetboek kent het liquidatiesaldo toe aan wie de statuten aanwijzen, anders aan de leden; daarom staat deze vergrendeling in de statuten."
+    "Art. 2:23b(1) of the Burgerlijk Wetboek gives the liquidation surplus to those named in the statutes, otherwise to the members, so this lock is written into the statutes.": "Art. 2:23b lid 1 Burgerlijk Wetboek kent het liquidatiesaldo toe aan wie de statuten aanwijzen, anders aan de leden; daarom staat deze vergrendeling in de statuten.",
+    ", and never fewer than {n} members": ", en nooit minder dan {n} leden",
+    "Founding members": "Oprichtende leden",
+    "Shares subscribed: {n}": "Ingeschreven aandelen: {n}",
+    "Signature: ____________": "Handtekening: ____________",
+    "One member, one vote.": "Eén lid, één stem."
   });
 })(typeof window !== 'undefined' ? window : globalThis);
