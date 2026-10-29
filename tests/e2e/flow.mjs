@@ -14,7 +14,11 @@ export async function fillActiveStep(page, values = {}) {
       const v = await f.evaluate(n => Array.from(n.options).find(o => o.value && !o.disabled)?.value || '');
       if (!v) throw new Error(`select #${id} sans option utilisable`);
       await f.selectOption(v);
-    } else if (type === 'checkbox' || type === 'radio') {
+    } else if (type === 'radio') {
+      const name = await f.getAttribute('name');
+      const any = await page.locator(`input[type=radio][name="${name}"]:checked`).count();
+      if (!any) await f.check();
+    } else if (type === 'checkbox') {
       await f.check();
     } else if (!(await f.inputValue())) {
       await f.fill(values[id] || (type === 'number' ? '3' : 'Projet collectif'));
@@ -42,4 +46,27 @@ export async function nextStep(page, values) {
 export async function openStudio(page, base, jur) {
   await page.goto(base + '/web/generate.html?jur=' + encodeURIComponent(jur), { waitUntil: 'networkidle', timeout: 30_000 });
   await page.locator('body.pack-ready').waitFor({ timeout: 20_000 });
+}
+
+/** Questionnaire d'orientation : répond (première option partout) et renvoie le résultat. */
+export async function runOrientation(page) {
+  const box = page.locator('#orientation');
+  if (!(await box.isVisible().catch(() => false))) return null;
+  await box.locator('summary').click();
+  const qs = box.locator('fieldset.orientation__q');
+  for (let i = 0; i < await qs.count(); i += 1) await qs.nth(i).locator('input[type=radio]').first().check();
+  await box.locator('.orientation__submit').click();
+  await box.locator('.orientation__result:not([hidden])').waitFor({ timeout: 5_000 });
+  return page.evaluate(() => {
+    const host = document.getElementById('orientation-host');
+    const leaf = window.MutuaOrient.leafOf(new URLSearchParams(location.search).get('jur'));
+    return {
+      questions: document.querySelectorAll('#orientation fieldset').length,
+      recommended: host.dataset.recommended, alternative: host.dataset.alternative || '',
+      why: document.querySelector('.orientation__why')?.textContent || '',
+      value: document.getElementById('coop-type').value,
+      allowed: leaf.types.map(t => t.id), irOf: Object.fromEntries(leaf.types.map(t => [t.id, t.ir])),
+      lang: document.documentElement.lang,
+    };
+  });
 }
