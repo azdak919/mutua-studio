@@ -10,7 +10,16 @@
   'use strict';
   // Marque du document : une seule source pour le pied (PDF et HTML/impression) et les métadonnées PDF.
   // « Mutua » est un nom : il ne se traduit pas.
-  var DOC_BRAND = { name: 'Mutua', footer: 'Mutua' };
+  // Licence des modèles et des documents produits : CC0 1.0 (LICENSE.md, OUTPUTS.md du hub).
+  var DOC_BRAND = {
+    name: 'Mutua',
+    symbol: '\u{1F12F}', // 🄯 copyleft ; dessiné à part (aucune police embarquée ne l'a)
+    license: { short: 'CC0 1.0', spdx: 'CC0-1.0', url: 'https://creativecommons.org/publicdomain/zero/1.0/' },
+    // « <année de génération> Mutua · CC0 1.0 » ; chaque rendu ajoute le symbole devant et le numéro de page.
+    footer: function (when) {
+      return (when instanceof Date ? when : new Date()).getFullYear() + ' Mutua · ' + DOC_BRAND.license.short;
+    },
+  };
   var DI = global.MutuaDocI18n;
   if (!DI && typeof require === 'function') { require('../i18n/doc/fr.js'); DI = globalThis.MutuaDocI18n; }
 
@@ -668,7 +677,7 @@
     });
 
     // Pied : « Mutua » seulement (repris en bas de chaque page du PDF, avec le numéro de page).
-    var footerLines = [DOC_BRAND.footer];
+    var footerLines = [DOC_BRAND.footer(new Date())];
     blocks.push({ type: 'docFooter', lines: footerLines });
 
     return {
@@ -1183,7 +1192,14 @@
         parts.push('<p class="master-callout-text">' + tx(b.text) + '</p></aside>');
       } else if (b.type === 'docFooter') {
         parts.push('<footer class="master-footer">');
-        (b.lines || []).forEach(function (ln) { parts.push('<div>' + tx(ln) + '</div>'); });
+        (b.lines || []).forEach(function (ln, i) {
+          if (i === 0) {
+            // Ligne de marque : symbole copyleft (© en miroir, rendu partout) et licence cliquable.
+            var lic = DOC_BRAND.license;
+            var h = tx(ln).replace(lic.short, '<a href="' + lic.url + '" rel="license">' + lic.short + '</a>');
+            parts.push('<div class="master-brand"><span class="copyleft" aria-label="copyleft" style="display:inline-block;transform:scaleX(-1)">©</span> ' + h + '</div>');
+          } else parts.push('<div>' + tx(ln) + '</div>');
+        });
         parts.push('</footer>');
       }
     });
@@ -1614,7 +1630,7 @@
       tbl = null;
     }
     flat.forEach(function (x) {
-      if (x.style === 'Footer') { footLine = footLine || x.text; return; }
+      if (x.style === 'Footer') { footLine = footLine || (DOC_BRAND.symbol + ' ' + x.text); return; }
       if (x.cells) {
         if (!tbl) tbl = [];
         var w = Math.floor(9600 / Math.max(1, x.cells.length));
@@ -1968,6 +1984,7 @@
       },
       split: split,
       draw: draw,
+      width: width,
     };
   }
 
@@ -1991,7 +2008,7 @@
     if (!safe && !pdfFontPlan(allText, fonts.manifest, doc.lang)) return null;
     var a4 = (doc.pageFormat || (doc.meta && doc.meta.pageFormat)) === 'a4';
     var pdf = new ns.jsPDF({ unit: 'pt', format: a4 ? 'a4' : 'letter', compress: true });
-    pdf.setProperties({ title: pdfText(doc.title || ''), creator: DOC_BRAND.name, author: DOC_BRAND.name });
+    pdf.setProperties({ title: pdfText(doc.title || ''), creator: DOC_BRAND.name, author: DOC_BRAND.name, subject: 'License: ' + DOC_BRAND.license.spdx + ' — ' + DOC_BRAND.license.url, keywords: DOC_BRAND.license.spdx });
     if (doc.lang && pdf.setLanguage) { try { pdf.setLanguage(doc.lang); } catch (e) { /* ignore */ } }
     var W = pdf.internal.pageSize.getWidth();
     var H = pdf.internal.pageSize.getHeight();
@@ -2102,7 +2119,27 @@
       pdf.setPage(pg);
       rule(LINE, 0.5, H - 48);
       font(PDF_STYLES.Footer);
-      if (footLine) textAt(footLine, M, W - M - 60, H - 34);
+      if (footLine) {
+        // 🄯 dessiné en vecteur : un © en miroir (cercle + arc ouvert à gauche).
+        var fs = PDF_STYLES.Footer.size, r = fs * 0.36, cx = M + r, cy = H - 34 - fs * 0.33;
+        var fc = PDF_STYLES.Footer.color;
+        pdf.setDrawColor(fc[0], fc[1], fc[2]); pdf.setLineWidth(0.6);
+        pdf.circle(cx, cy, r, 'S');
+        var ri = r * 0.5, prev = null;
+        for (var a = -130; a <= 130; a += 10) {
+          var rad = a * Math.PI / 180, pt = [cx + ri * Math.cos(rad), cy + ri * Math.sin(rad)];
+          if (prev) pdf.line(prev[0], prev[1], pt[0], pt[1]);
+          prev = pt;
+        }
+        var tx0 = M + 2 * r + fs * 0.3;
+        textAt(footLine, tx0, W - M - 60, H - 34);
+        var lic = DOC_BRAND.license, at = footLine.indexOf(lic.short);
+        if (at >= 0 && typeof pdf.link === 'function') {
+          var wPre = uw && uw.width ? uw.width(footLine.slice(0, at)) : pdf.getTextWidth(footLine.slice(0, at));
+          var wLic = uw && uw.width ? uw.width(lic.short) : pdf.getTextWidth(lic.short);
+          pdf.link(tx0 + wPre, H - 34 - fs, wLic, fs * 1.2, { url: lic.url });
+        }
+      }
       textAt(pg + ' / ' + n, M, W - M, H - 34, 'right');
     }
     return pdf;

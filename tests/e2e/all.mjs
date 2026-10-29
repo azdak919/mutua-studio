@@ -205,7 +205,7 @@ async function checkOne(browser, j) {
     const brd = new RegExp(sp(X.board).replace(sp('{n}'), '(\\d+)'));
     const seats = text.match(brd) || (text.includes(X.single) ? [null, '1'] : null);
     if (!text.includes(X.glance)) fail('structure', `page « ${X.glance} » absente`);
-    if (!/(^|\n)\s*Mutua\s+\d+ \/ \d+/m.test(text)) fail('structure', 'pied « Mutua » absent');
+    if (!/(^|\n)\s*\d{4} Mutua · CC0 1\.0\s+\d+ \/ \d+/m.test(text)) fail('structure', 'pied « © année Mutua » absent');
     if (/Charles Tison|tison\.pro/.test(text)) fail('structure', 'nom ou courriel personnel dans le document');
     if (!seats || +seats[1] < (legal.min.single_administrator_max_members ? 1 : Math.min(3, legal.founders)) || +seats[1] > 15) fail('chiffres', `taille du conseil invalide (${seats && seats[1]})`);
     if (!res.currency) fail('chiffres', `devise inconnue pour la part sociale (${res.shareLabel})`);
