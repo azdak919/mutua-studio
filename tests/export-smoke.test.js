@@ -250,3 +250,10 @@ test('survival defaults: reserve minimums for HR and CY', () => {
   assert.ok(SV.LAW.cy.noCap);
   assert.strictEqual(SV.SUPPORT.be.url, 'https://febecoop.be/');
 });
+
+test('sk désigne la Slovaquie, pas la Saskatchewan', () => {
+  const src = require('fs').readFileSync(require('path').join(__dirname, '../web/assets/pack-loader.js'), 'utf8');
+  assert.doesNotMatch(src, /sk:\s*'ca-sk'/);
+  const ui = require('fs').readFileSync(require('path').join(__dirname, '../web/assets/mutua-jur-ui.js'), 'utf8');
+  assert.doesNotMatch(ui, /sk:\s*'ca-sk'/);
+});

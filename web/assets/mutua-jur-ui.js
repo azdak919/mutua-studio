@@ -278,7 +278,7 @@
 
   /**
    * Legacy short Canadian leaf ids → hierarchical (like au-nsw).
-   * Bookmarks ?jur=qc still resolve.
+   * Bookmarks ?jur=qc still resolve. No `sk` alias: sk is Slovakia (use ca-sk).
    */
   const LEGACY_LEAF_ALIASES = {
     qc: 'ca-qc',
@@ -286,7 +286,6 @@
     mb: 'ca-mb',
     bc: 'ca-bc',
     ab: 'ca-ab',
-    sk: 'ca-sk',
     fed: 'ca-fed',
   };
 

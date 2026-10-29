@@ -14,7 +14,7 @@
   /** Legacy short Canadian ids → hierarchical (ca-qc like au-nsw). */
   const LEGACY_LEAF_ALIASES = {
     qc: 'ca-qc', on: 'ca-on', mb: 'ca-mb', bc: 'ca-bc',
-    ab: 'ca-ab', sk: 'ca-sk', fed: 'ca-fed',
+    ab: 'ca-ab', fed: 'ca-fed', // no sk alias: sk is Slovakia
   };
   function resolveLeafId(leafId) {
     const id = String(leafId || '').toLowerCase();
