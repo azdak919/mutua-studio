@@ -600,10 +600,13 @@
         return;
       }
       if (s.id === 'notice') {
+        // Auteur : source unique (voir AUTHORS). Le courriel s'ajoutera ici une fois confirmé.
+        var author = (typeof window !== 'undefined' && window.MutuaAuthor) || { name: 'Charles Tison', year: 2026, email: '' };
+        var credit = '© ' + author.year + ' ' + author.name + ' — Mutua' + (author.email ? ' (' + author.email + ')' : '');
         blocks.push({
           type: 'legalNotice',
           title: s.title,
-          paragraphs: (s.blocks || []).map(function (b) { return b && b.text; }).filter(Boolean),
+          paragraphs: (s.blocks || []).map(function (b) { return b && b.text; }).filter(Boolean).concat([credit]),
         });
         return;
       }
