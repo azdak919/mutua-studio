@@ -281,7 +281,7 @@
 
   function renderRoleMapping(host) {
     if (!host) return;
-    var en = global.MutuaUiLang === 'en';
+    var en = String(global.MutuaUiLang || 'fr').indexOf('fr') !== 0; // français seulement si l’interface est en français
     var legal = en ? 'Chair of the board' : 'Présidence du conseil';
     var orgInput = document.getElementById('gov-chair-org-label');
     var org = (orgInput && orgInput.value) || legal;
