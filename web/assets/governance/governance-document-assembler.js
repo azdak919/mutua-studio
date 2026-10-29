@@ -1151,7 +1151,8 @@
     }
     var page = (doc.pageFormat === 'a4') ? 'A4' : 'letter';
     var parts = [];
-    parts.push('<!DOCTYPE html><html lang="' + esc(doc.lang || 'fr') + '"><head><meta charset="utf-8"/>');
+    var htmlDir = /^(ar|he|iw|fa|ur|yi)$/.test(String(doc.lang || '').toLowerCase().split('-')[0]) ? ' dir="rtl"' : '';
+    parts.push('<!DOCTYPE html><html lang="' + esc(doc.lang || 'fr') + '"' + htmlDir + '><head><meta charset="utf-8"/>');
     parts.push('<meta name="viewport" content="width=device-width,initial-scale=1"/>');
     parts.push('<title>' + tx(doc.title) + '</title><style>');
     printLang = String(doc.lang || '').toLowerCase().split('-')[0];
@@ -1172,7 +1173,7 @@
         parts.push('<p class="master-subtitle">' + tx(b.subtitle) + '</p>');
         parts.push('<table class="master-meta"><tbody>');
         (b.meta || []).forEach(function (row) {
-          parts.push('<tr><th scope="row">' + tx(row[0]) + '</th><td>' + tx(row[1]) + '</td></tr>');
+          parts.push('<tr><th scope="row">' + tx(row[0]) + '</th><td dir="auto">' + tx(row[1]) + '</td></tr>');
         });
         parts.push('</tbody></table></header>');
       } else if (b.type === 'legalNotice') {
@@ -1204,7 +1205,7 @@
         parts.push('<tbody>');
         (b.rows || []).forEach(function (row) {
           parts.push('<tr>' + row.map(function (c, k) {
-            return (b.type === 'facts' && k === 0) ? '<th scope="row">' + tx(c) + '</th>' : '<td>' + tx(c) + '</td>';
+            return (b.type === 'facts' && k === 0) ? '<th scope="row">' + tx(c) + '</th>' : '<td dir="auto">' + tx(c) + '</td>';
           }).join('') + '</tr>');
         });
         parts.push('</tbody></table></div>');
@@ -1233,7 +1234,7 @@
         var kvValue = (lang === 'fr') ? 'Valeur' : DI.t(lang, 'Value');
         parts.push('<div class="table-wrap"><table class="master-kv"><thead><tr><th scope="col">' + esc(kvField) + '</th><th scope="col">' + esc(kvValue) + '</th></tr></thead><tbody>');
         (b.rows || []).forEach(function (row) {
-          parts.push('<tr><th scope="row">' + tx(row[0]) + '</th><td>' + tx(row[1]) + '</td></tr>');
+          parts.push('<tr><th scope="row">' + tx(row[0]) + '</th><td dir="auto">' + tx(row[1]) + '</td></tr>');
         });
         parts.push('</tbody></table></div>');
       } else if (b.type === 'callout') {
@@ -2256,7 +2257,8 @@
         var wOf = function (t) { return uw && uw.width ? uw.width(t) : pdf.getTextWidth(t); };
         // ❤ en texte (U+2764, police Noto Sans Symbols 2 embarquée), en rouge comme en HTML.
         var hAt = footLine.indexOf(DOC_BRAND.heart);
-        if (hAt < 0) textAt(footLine, tx0, W - M - 60, H - 34);
+        // En RTL, les trois morceaux seraient chacun alignés à droite et se superposeraient : une seule ligne.
+        if (hAt < 0 || RTL) textAt(footLine, tx0, W - M - 60, H - 34);
         else {
           var pre = footLine.slice(0, hAt), post = footLine.slice(hAt + DOC_BRAND.heart.length);
           var xH = tx0 + wOf(pre);
@@ -2267,7 +2269,7 @@
           textAt(post, xH + wOf(DOC_BRAND.heart), W - M - 60, H - 34);
         }
         var lic = DOC_BRAND.license, at = footLine.indexOf(lic.short);
-        if (at >= 0 && typeof pdf.link === 'function') {
+        if (at >= 0 && !RTL && typeof pdf.link === 'function') {
           var wPre = wOf(footLine.slice(0, at));
           var wLic = uw && uw.width ? uw.width(lic.short) : pdf.getTextWidth(lic.short);
           pdf.link(tx0 + wPre, H - 34 - fs, wLic, fs * 1.2, { url: lic.url });
