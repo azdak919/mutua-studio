@@ -463,6 +463,7 @@
     "If the person in the role of {c} does not call the meeting, it is called by: {r}.": "{c} görevindeki kişi genel kurulu toplantıya çağırmazsa, çağrıyı yapan: {r}.",
     "A member who cannot attend may give a written proxy to another member. Each person may hold at most one proxy.": "Katılamayan bir üye başka bir üyeye yazılı vekâlet verebilir. Her kişi en fazla bir vekâlet taşıyabilir.",
     "Elections are staggered: about half of the board is elected each year.": "Seçimler kademelidir: her yıl yönetim kurulunun yaklaşık yarısı seçilir.",
+    "This annex is a translation. In case of difference, the main text of the document prevails.": "Bu ek bir çeviridir. Farklılık hâlinde belgenin ana metni geçerlidir.",
     "Secretary-treasurer": "Sekreter-sayman",
     "Director": "Yönetim kurulu üyesi",
     "Other board seats ({n}): {t}.": "Yönetim kurulundaki diğer koltuklar ({n}): {t}.",

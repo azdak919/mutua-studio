@@ -509,6 +509,7 @@
     "If the person in the role of {c} does not call the meeting, it is called by: {r}.": "Beruft die Person in der Funktion {c} die Versammlung nicht ein, beruft sie ein: {r}.",
     "A member who cannot attend may give a written proxy to another member. Each person may hold at most one proxy.": "Ein Mitglied, das nicht teilnehmen kann, darf einem anderen Mitglied eine schriftliche Vollmacht erteilen. Jede Person darf höchstens eine Vollmacht halten.",
     "Elections are staggered: about half of the board is elected each year.": "Die Wahlen sind gestaffelt: Jedes Jahr wird etwa die Hälfte des Vorstands gewählt.",
+    "This annex is a translation. In case of difference, the main text of the document prevails.": "Dieser Anhang ist eine Übersetzung. Bei Abweichungen gilt der Haupttext des Dokuments.",
     "Secretary-treasurer": "Schriftführung und Kasse",
     "Director": "Vorstandsmitglied",
     "Other board seats ({n}): {t}.": "Weitere Sitze im Vorstand ({n}): {t}.",

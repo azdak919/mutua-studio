@@ -463,6 +463,7 @@
     "If the person in the role of {c} does not call the meeting, it is called by: {r}.": "หากผู้ดำรงตำแหน่ง{c}ไม่เรียกประชุม ผู้เรียกประชุมคือ: {r}",
     "A member who cannot attend may give a written proxy to another member. Each person may hold at most one proxy.": "สมาชิกที่มาประชุมไม่ได้อาจมอบฉันทะเป็นหนังสือให้สมาชิกอื่น แต่ละคนรับมอบฉันทะได้ไม่เกินหนึ่งฉบับ",
     "Elections are staggered: about half of the board is elected each year.": "การเลือกตั้งเป็นแบบสลับวาระ: ทุกปีจะเลือกกรรมการประมาณครึ่งหนึ่งของคณะกรรมการ",
+    "This annex is a translation. In case of difference, the main text of the document prevails.": "ภาคผนวกนี้เป็นคำแปล หากมีความแตกต่าง ให้ถือข้อความหลักของเอกสารเป็นสำคัญ",
     "Secretary-treasurer": "เลขานุการและเหรัญญิก",
     "Director": "กรรมการ",
     "Other board seats ({n}): {t}.": "ที่นั่งอื่นในคณะกรรมการ ({n}): {t}",

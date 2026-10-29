@@ -504,6 +504,7 @@
     "If the person in the role of {c} does not call the meeting, it is called by: {r}.": "אם האדם בתפקיד {c} אינו מכנס את האסיפה, מכנס אותה: {r}.",
     "A member who cannot attend may give a written proxy to another member. Each person may hold at most one proxy.": "חבר שאינו יכול להגיע רשאי לתת ייפוי כוח בכתב לחבר אחר. כל אדם רשאי להחזיק לכל היותר ייפוי כוח אחד.",
     "Elections are staggered: about half of the board is elected each year.": "הבחירות מדורגות: בכל שנה נבחרת כמחצית מההנהלה.",
+    "This annex is a translation. In case of difference, the main text of the document prevails.": "נספח זה הוא תרגום. במקרה של סתירה, הנוסח העיקרי של המסמך גובר.",
     "Secretary-treasurer": "מזכירות וגזברות",
     "Director": "חבר/ת הנהלה",
     "Other board seats ({n}): {t}.": "מושבים נוספים בהנהלה ({n}): {t}.",

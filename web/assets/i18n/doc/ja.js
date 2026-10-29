@@ -511,6 +511,7 @@
     "If the person in the role of {c} does not call the meeting, it is called by: {r}.": "{c}の役職にある者が総会を招集しない場合は、次の者が招集します：{r}。",
     "A member who cannot attend may give a written proxy to another member. Each person may hold at most one proxy.": "出席できない組合員は、他の組合員に書面で委任状を渡すことができます。各人が持てる委任状は1通までです。",
     "Elections are staggered: about half of the board is elected each year.": "選挙は段階的に行います。毎年、理事会の約半数を選出します。",
+    "This annex is a translation. In case of difference, the main text of the document prevails.": "この付録は翻訳です。相違がある場合は、文書の本文が優先します。",
     "Secretary-treasurer": "書記兼会計",
     "Director": "理事",
     "Other board seats ({n}): {t}.": "その他の理事会の席（{n}）：{t}。",

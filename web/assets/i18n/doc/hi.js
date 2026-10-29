@@ -463,6 +463,7 @@
     "If the person in the role of {c} does not call the meeting, it is called by: {r}.": "यदि {c} की भूमिका निभाने वाला व्यक्ति सभा नहीं बुलाता, तो उसे बुलाता है: {r}।",
     "A member who cannot attend may give a written proxy to another member. Each person may hold at most one proxy.": "जो सदस्य उपस्थित नहीं हो सकता, वह किसी अन्य सदस्य को लिखित प्रॉक्सी दे सकता है। हर व्यक्ति अधिकतम एक प्रॉक्सी रख सकता है।",
     "Elections are staggered: about half of the board is elected each year.": "चुनाव चरणबद्ध होते हैं: हर वर्ष बोर्ड का लगभग आधा हिस्सा चुना जाता है।",
+    "This annex is a translation. In case of difference, the main text of the document prevails.": "यह परिशिष्ट एक अनुवाद है। किसी अंतर की स्थिति में दस्तावेज़ का मुख्य पाठ मान्य होगा।",
     "Secretary-treasurer": "सचिव-कोषाध्यक्ष",
     "Director": "निदेशक",
     "Other board seats ({n}): {t}.": "बोर्ड की अन्य सीटें ({n}): {t}।",

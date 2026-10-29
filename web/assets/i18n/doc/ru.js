@@ -504,6 +504,7 @@
     "If the person in the role of {c} does not call the meeting, it is called by: {r}.": "Если лицо в должности «{c}» не созывает собрание, его созывает: {r}.",
     "A member who cannot attend may give a written proxy to another member. Each person may hold at most one proxy.": "Член, который не может присутствовать, может выдать письменную доверенность другому члену. У каждого может быть не более одной доверенности.",
     "Elections are staggered: about half of the board is elected each year.": "Выборы проводятся поэтапно: каждый год избирается примерно половина правления.",
+    "This annex is a translation. In case of difference, the main text of the document prevails.": "Это приложение является переводом. В случае расхождений преимущественную силу имеет основной текст документа.",
     "Secretary-treasurer": "Секретарь-казначей",
     "Director": "Член правления",
     "Other board seats ({n}): {t}.": "Другие места в правлении ({n}): {t}.",

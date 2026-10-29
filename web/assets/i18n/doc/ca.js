@@ -526,6 +526,7 @@
     "If the person in the role of {c} does not call the meeting, it is called by: {r}.": "Si la persona que ocupa el càrrec de {c} no convoca l’assemblea, la convoca: {r}.",
     "A member who cannot attend may give a written proxy to another member. Each person may hold at most one proxy.": "Un membre que no pugui assistir pot donar una representació escrita a un altre membre. Cada persona pot tenir com a màxim una representació.",
     "Elections are staggered: about half of the board is elected each year.": "Les eleccions són escalonades: cada any s’elegeix aproximadament la meitat del consell.",
+    "This annex is a translation. In case of difference, the main text of the document prevails.": "Aquest annex és una traducció. En cas de discrepància, preval el text principal del document.",
     "Secretary-treasurer": "Secretaria-tresoreria",
     "Director": "Vocal",
     "Other board seats ({n}): {t}.": "Altres llocs del consell ({n}): {t}.",

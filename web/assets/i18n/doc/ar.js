@@ -511,6 +511,7 @@
     "If the person in the role of {c} does not call the meeting, it is called by: {r}.": "إذا لم يدعُ الشخص الذي يشغل دور {c} إلى الاجتماع، يدعو إليه: {r}.",
     "A member who cannot attend may give a written proxy to another member. Each person may hold at most one proxy.": "يجوز للعضو الذي لا يستطيع الحضور أن يمنح توكيلًا كتابيًا لعضو آخر. ولا يجوز لأي شخص أن يحمل أكثر من توكيل واحد.",
     "Elections are staggered: about half of the board is elected each year.": "الانتخابات متدرجة: يُنتخب نحو نصف مجلس الإدارة كل عام.",
+    "This annex is a translation. In case of difference, the main text of the document prevails.": "هذا الملحق ترجمة. في حال وجود اختلاف، يسود النص الرئيسي للوثيقة.",
     "Secretary-treasurer": "أمانة السر والخزينة",
     "Director": "عضو مجلس الإدارة",
     "Other board seats ({n}): {t}.": "مقاعد أخرى في المجلس ({n}): {t}.",

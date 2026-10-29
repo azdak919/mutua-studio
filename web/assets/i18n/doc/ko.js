@@ -504,6 +504,7 @@
     "If the person in the role of {c} does not call the meeting, it is called by: {r}.": "{c} 직책을 맡은 사람이 총회를 소집하지 않으면 다음이 소집합니다: {r}.",
     "A member who cannot attend may give a written proxy to another member. Each person may hold at most one proxy.": "참석할 수 없는 조합원은 다른 조합원에게 서면 위임장을 줄 수 있습니다. 한 사람은 위임장을 최대 한 장만 가질 수 있습니다.",
     "Elections are staggered: about half of the board is elected each year.": "선거는 시차제로 실시합니다. 매년 이사회의 약 절반을 선출합니다.",
+    "This annex is a translation. In case of difference, the main text of the document prevails.": "이 부록은 번역본입니다. 차이가 있으면 문서의 본문이 우선합니다.",
     "Secretary-treasurer": "서기 겸 회계",
     "Director": "이사",
     "Other board seats ({n}): {t}.": "이사회의 기타 자리({n}): {t}.",

@@ -511,6 +511,7 @@
     "If the person in the role of {c} does not call the meeting, it is called by: {r}.": "Se la persona che ricopre il ruolo di {c} non convoca l’assemblea, la convoca: {r}.",
     "A member who cannot attend may give a written proxy to another member. Each person may hold at most one proxy.": "Un socio che non può partecipare può dare una delega scritta a un altro socio. Ogni persona può avere al massimo una delega.",
     "Elections are staggered: about half of the board is elected each year.": "Le elezioni sono scaglionate: ogni anno viene eletta circa metà del consiglio.",
+    "This annex is a translation. In case of difference, the main text of the document prevails.": "Questo allegato è una traduzione. In caso di divergenza, prevale il testo principale del documento.",
     "Secretary-treasurer": "Segreteria-tesoreria",
     "Director": "Consigliere",
     "Other board seats ({n}): {t}.": "Altri seggi del consiglio ({n}): {t}.",
