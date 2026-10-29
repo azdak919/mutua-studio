@@ -658,7 +658,7 @@
 
   function buildMission(data, lang) {
     const raw = normalizeActivityPhrase(data.domaine);
-    const s = data.scianLabel;
+    let s = data.scianLabel;
     const sentence = looksLikeSentence(raw);
     const ir = coopTypeIr(data);
     if (lang === 'fr') {
@@ -685,6 +685,13 @@
     // Langue du document avec table (assets/i18n/doc/<l>.js) : mission rédigée dans cette langue.
     const DI = global.MutuaDocI18n;
     const dl = String(data.docLang || 'en');
+    // Libellé de secteur SCIAN/NAICS dans la langue du document (table de documents, sinon table d'interface).
+    const sec = SCIAN.find(function (x) { return x.labelEn === s || x.labelFr === s; });
+    if (sec && dl !== 'en') {
+      const dt = DI && DI.tables[dl] && DI.tables[dl][sec.labelEn];
+      const ut = ((global.MutuaI18n || {})[dl] || {})[sec.labelEn];
+      s = dt || ut || s;
+    } else if (sec) s = sec.labelEn;
     const M = (en) => (DI ? DI.t(DI.tables[dl] ? dl : 'en', en, { act: act, s: s }) : en.replace('{act}', act).replace('{s}', s));
     if (ir === 'worker' || ir === 'worker_shareholder') {
       // Prefer "whose purpose is X" when X is already an activity noun phrase
