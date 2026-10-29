@@ -114,12 +114,14 @@
     const list = form._studioSummary;
     if (!list) return;
     const fr = (document.documentElement.lang || 'fr').startsWith('fr');
+    const T = form._touched || new Set();
+    const ifT = (key, v) => (T.has(key) ? v : '');
     const items = [
       [fr ? 'Territoire' : 'Place', document.getElementById('jur-badge')?.textContent || '—'],
-      [fr ? 'Projet' : 'Project', summaryValue('coop-name', '')],
-      [fr ? 'Activité' : 'Activity', summaryValue('domaine', '')],
-      [fr ? 'Forme' : 'Form', summaryValue('coop-type', '')],
-      [fr ? 'Membres' : 'Members', [
+      [fr ? 'Projet' : 'Project', ifT('coop-name', summaryValue('coop-name', ''))],
+      [fr ? 'Activité' : 'Activity', ifT('domaine', summaryValue('domaine', ''))],
+      [fr ? 'Forme' : 'Form', ifT('coop-type', summaryValue('coop-type', ''))],
+      [fr ? 'Membres' : 'Members', !T.has('membres-choice') ? '' : [
         document.getElementById('membres-travailleurs')?.checked ? (fr ? 'travailleurs' : 'workers') : '',
         document.getElementById('membres-utilisateurs')?.checked ? (fr ? 'utilisateurs' : 'users') : '',
         document.getElementById('membres-soutien')?.checked ? (fr ? 'soutien' : 'support') : '',
@@ -183,6 +185,17 @@
         + '<dl class="studio-summary-list"></dl></div>');
     form._studioSummary = summaryPane.querySelector('.studio-summary-list');
     form.addEventListener('change', (e) => { if (e.target && e.target.name === 'nb-admin-choice') form.dataset.boardTouched = '1'; });
+    form._touched = form._touched || new Set();
+    const mark = (e) => {
+      if (!e.isTrusted || !e.target) return;
+      if (e.target.id) form._touched.add(e.target.id);
+      if (e.target.name) form._touched.add(e.target.name);
+      // Choix de forme par carte : le select caché coop-type suit la carte cliquée.
+      if (e.target.name && /coop-type|type-choice/.test(e.target.name)) form._touched.add('coop-type');
+      updateStudioSummary(form);
+    };
+    form.addEventListener('input', mark, true);
+    form.addEventListener('change', mark, true);
 
     workspace.appendChild(stepPane); workspace.appendChild(question); workspace.appendChild(summaryPane);
     const modal = document.getElementById('preview-modal');
