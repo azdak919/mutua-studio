@@ -900,6 +900,10 @@
       ar: 'ARS', au: 'AUD', br: 'BRL', ca: 'CAD', ch: 'CHF', cn: 'CNY', de: 'EUR', es: 'EUR', eu: 'EUR',
       fi: 'EUR', fr: 'EUR', gb: 'GBP', id: 'IDR', in: 'INR', it: 'EUR', jp: 'JPY', ke: 'KES', kr: 'KRW',
       mx: 'MXN', nz: 'NZD', ph: 'PHP', pt: 'EUR', ru: 'RUB', sa: 'SAR', sg: 'SGD', tr: 'TRY', us: 'USD', za: 'ZAR',
+      at: 'EUR', be: 'EUR', bg: 'EUR', hr: 'EUR', cy: 'EUR', ee: 'EUR', gr: 'EUR', ie: 'EUR', lv: 'EUR', lt: 'EUR',
+      lu: 'EUR', mt: 'EUR', nl: 'EUR', sk: 'EUR', si: 'EUR', cz: 'CZK', dk: 'DKK', hu: 'HUF', pl: 'PLN', ro: 'RON',
+      se: 'SEK', no: 'NOK', is: 'ISK', cl: 'CLP', co: 'COP', pe: 'PEN', uy: 'UYU', ng: 'NGN', gh: 'GHS', ma: 'MAD',
+      eg: 'EGP', tn: 'TND', sn: 'XOF', il: 'ILS', vn: 'VND', th: 'THB',
     })[cc] || '';
   }
 

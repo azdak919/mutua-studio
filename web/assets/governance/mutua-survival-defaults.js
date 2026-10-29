@@ -28,6 +28,8 @@
     it: { pct: 30, noCap: true, ref: { fr: 'Codice civile, art. 2545-quater', en: 'Civil Code, art. 2545-quater' } },
     es: { pct: 20, noCap: true, ref: { fr: 'Ley 27/1999, art. 58.1', en: 'Law 27/1999, art. 58.1' } },
     'eu-sce': { pct: 15, capToCapital: true, ref: { fr: 'Règlement (CE) n° 1435/2003, art. 65', en: 'Regulation (EC) No 1435/2003, art. 65' } },
+    hr: { pct: 5, capToCapital: true, ref: { fr: 'Zakon o zadrugama, art. 37(2)', en: 'Cooperatives Act (Zakon o zadrugama), art. 37(2)' } },
+    cy: { pct: 50, noCap: true, ref: { fr: 'Loi 22/1985 sur les sociétés coopératives, art. 41(1)', en: 'Co-operative Societies Law 22/1985, art. 41(1)' } },
   };
 
   var ICA = { name: 'Alliance coopérative internationale (ICA)', nameEn: 'International Cooperative Alliance (ICA)', url: 'https://ica.coop/', level: 'ica' };
@@ -51,6 +53,10 @@
     it: { name: 'Legacoop', url: 'https://www.legacoop.coop/', level: 'national' },
     de: { name: 'DGRV', url: 'https://www.dgrv.de/', level: 'national' },
     pt: { name: 'CASES', url: 'https://cases.pt/', level: 'national' },
+    at: { name: 'Österreichischer Genossenschaftsverband', url: 'https://genossenschaftsverband.at/', level: 'national' },
+    be: { name: 'Febecoop', url: 'https://febecoop.be/', level: 'national' },
+    bg: { name: 'Централен кооперативен съюз', nameEn: 'Central Cooperative Union', url: 'https://cks.bg/', level: 'national' },
+    cy: { name: 'Υπηρεσία Εποπτείας και Ανάπτυξης Συνεργατικών Εταιρειών', nameEn: 'Cooperative Societies’ Supervision and Development Authority', url: 'https://www.gov.cy/cssda/', level: 'national' },
     fi: { name: 'Pellervo', url: 'https://pellervo.fi/', level: 'national' },
     ch: { name: 'Idée Coopérative', url: 'https://www.ideecooperative.ch/', level: 'national' },
     'eu-sce': { name: 'Cooperatives Europe', url: 'https://coopseurope.coop/', level: 'national' },
@@ -81,6 +87,11 @@
     'ca-nu': { fr: 'La résolution de dissolution précise la destination du surplus non réparti (al. 32(3)e) de la Loi sur les associations coopératives) et applique ce blocage.', en: 'The dissolution resolution states the disposition of any undistributed surplus (s. 32(3)(e) of the Co-operative Associations Act) and applies this lock.' },
     'ca-nt': { fr: 'La résolution de dissolution précise la destination du surplus non réparti (al. 32(3)e) de la Loi sur les associations coopératives) et applique ce blocage.', en: 'The dissolution resolution states the disposition of any undistributed surplus (s. 32(3)(e) of the Co-operative Associations Act) and applies this lock.' },
     'ca-yt': { fr: 'La liquidation suit la partie 17 de la Loi sur les sociétés par actions (art. 28 de la Loi sur les associations coopératives) : ce blocage est donc inscrit dans l’acte constitutif.', en: 'Liquidation follows Part 17 of the Business Corporations Act (s. 28 of the Cooperative Associations Act), so this lock is written into the memorandum.' },
+    at: { fr: 'Le § 48 de la Genossenschaftsgesetz permet aux statuts d’écarter le partage du reliquat entre les membres : ce blocage est donc inscrit dans les statuts.', en: '§ 48 of the Genossenschaftsgesetz lets the statutes exclude sharing the remainder among members, so this lock is written into the statutes.' },
+    be: { fr: 'Pour une coopérative agréée, l’art. 8:4 du Code des sociétés et des associations permet ce blocage dans les statuts ; pour une entreprise sociale agréée, l’art. 8:5, § 1er, 3° l’impose (reliquat affecté à une fin conforme à l’objet).', en: 'For an accredited co-operative, art. 8:4 of the Companies and Associations Code allows this lock in the articles; for an accredited social enterprise, art. 8:5 §1 3° requires it (remainder used for a purpose in line with its object).' },
+    bg: { fr: 'L’art. 48 de la Loi sur les coopératives permet aux statuts de régler le sort du reliquat : ce blocage est donc inscrit dans les statuts.', en: 'Art. 48 of the Cooperatives Act lets the statutes govern the remainder, so this lock is written into the statutes.' },
+    hr: { fr: 'L’art. 47 du Zakon o zadrugama impose ce blocage : le reliquat n’est pas partagé entre les membres.', en: 'Art. 47 of the Zakon o zadrugama requires this lock: the remainder is not shared among members.' },
+    cy: { fr: 'L’art. 49(3) de la loi 22/1985 impose ce blocage : le reliquat n’est pas partagé ; il va à l’objet prévu par les statuts ou, à défaut, à une nouvelle coopérative de la même région.', en: 'Art. 49(3) of Law 22/1985 requires this lock: the remainder is not shared; it goes to the purpose set in the by-laws or, failing that, to a new society in the same area.' },
   };
 
   function resolve(id, overrides) {
