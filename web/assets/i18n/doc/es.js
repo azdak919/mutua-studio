@@ -416,7 +416,7 @@
     "Archived version": "Versión archivada",
     "Revised version": "Versión revisada",
     "Superseded version": "Versión sustituida",
-    "Validation draft": "Borrador para validación",
+    "To be validated": "Por validar",
     "Proposed to the assembly": "Propuesto a la asamblea",
     "Amend the charter": "Modificar los estatutos",
     "Amend the constitution / charter": "Modificar los estatutos",
