@@ -723,6 +723,13 @@ window.addEventListener('DOMContentLoaded', function () {
     }
     var renderLang = renderOf(lang);
     var Assembler = window.GovernanceDocumentAssembler || window.MutuaMasterDocument;
+    /** Langue locale de la juridiction (avis juridique : locale, puis fr, puis en). */
+    function jurLocalLang() {
+      var T = window.MutuaJurLanguages || {};
+      var ids = [new URLSearchParams(location.search).get('jur'), packMeta.leafId, packMeta.jurisdiction, packMeta.id].filter(Boolean).map(function (x) { x = String(x).toLowerCase(); return x === 'qc' ? 'ca-qc' : x; });
+      for (var i = 0; i < ids.length; i++) if (T[ids[i]] && T[ids[i]]['default']) return T[ids[i]]['default'];
+      return packMeta.langDefault || lang;
+    }
     function assembleIn(rl, docLangLabel) {
       return window.MutuaDocI18n ? MutuaDocI18n.withLang(rl, function () { return assembleRaw(rl, docLangLabel); }) : assembleRaw(rl, docLangLabel);
     }
@@ -733,6 +740,7 @@ window.addEventListener('DOMContentLoaded', function () {
       return { model: m2, report: rep, doc: Assembler.assemble(mods, {
         lang: rl,
         documentLanguage: docLangLabel,
+        localLang: jurLocalLang(),
         packMeta: packMeta,
         documentProfile: packMeta.document_profile || null,
         model: m2,

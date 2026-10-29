@@ -461,6 +461,21 @@
    * Build canonical document tree from structured modules.
    * Renderers must consume this tree only — no independent section logic.
    */
+  var NOTICE_EN = [
+    'This document is a draft produced automatically by Mutua from your answers and the public laws of the chosen territory.',
+    'It is not legal advice and does not replace advice from a professional. Have it reviewed before any official filing.',
+    'Applicable law always prevails over this document. No compliance is certified automatically.',
+  ];
+  /** Langues de l'avis : langue locale (si une table existe), puis fr, puis en, sans doublon. */
+  function noticeLangs(local) {
+    var out = [];
+    [String(local || 'en').toLowerCase().split('-')[0], 'fr', 'en'].forEach(function (l) {
+      if (l !== 'en' && DI.t(l, NOTICE_EN[0]) === NOTICE_EN[0]) return;
+      if (out.indexOf(l) < 0) out.push(l);
+    });
+    return out;
+  }
+
   function assemble(modules, options) {
     options = options || {};
     var modulesIn = modules || {};
@@ -503,6 +518,7 @@
       packMeta: packMeta,
       profile: profile,
       lang: lang,
+      localLang: options.localLang || documentLanguage,
       fr: fr,
       identity: identity,
       mission: mission,
@@ -740,14 +756,16 @@
     // Seule page d'avis juridique du document : page 2, juste après la couverture.
     out.notice = {
       title: DI.pick(fr, 'Legal notice'),
-      blocks: [
-        P(DI.pick(fr, 'This document is a draft produced automatically by Mutua from your answers and the public laws of the chosen territory.')),
-        P(DI.pick(fr, 'It is not legal advice and does not replace advice from a professional. Have it reviewed before any official filing.')),
-        P(DI.pick(fr, 'Applicable law always prevails over this document. No compliance is certified automatically.')),
+      blocks: noticeLangs(ctx.localLang || lang).reduce(function (acc, l, i) {
+        // Avis toujours en langue locale, puis français, puis anglais (sans doublon).
+        if (l !== lang) acc.push(P(DI.t(l, 'Legal notice')));
+        NOTICE_EN.forEach(function (en) { acc.push(P(DI.t(l, en))); });
+        return acc;
+      }, []).concat([
         !ctx.isAdopted
           ? P(DI.pickF(fr, 'Current status: {s}.', { s: ctx.statusText }))
           : null,
-      ].filter(Boolean),
+      ]).filter(Boolean),
     };
 
     // Dragon-panel: scannable one-pager (ops + Mondragón-style principles)
