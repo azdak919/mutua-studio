@@ -32,7 +32,7 @@
   var READY_UI = ['fr', 'en', 'es', 'ca', 'de', 'it', 'nl', 'pt'].concat(['ar',  'bg',  'cs',  'da',  'el',  'et',  'fi',  'ga',  'he',  'hi',  'hr',  'hu',  'id',  'is',  'ja',  'ko',  'lt',  'lv',  'mt',  'nb',  'nn',  'pl',  'ro',  'ru',  'sk',  'sl',  'sv',  'th',  'tr',  'vi',  'zh']);
   var RTL = ['ar', 'he', 'fa', 'ur'];
   /** Langues des documents : gabarits natifs fr/en, tables assets/i18n/doc/<l>.js pour les autres. */
-  var READY_DOC = ['fr', 'en', 'es', 'de', 'it', 'nl', 'pt', 'ca', 'ar', 'ja', 'zh', 'ko'];
+  var READY_DOC = ['fr', 'en', 'es', 'de', 'it', 'nl', 'pt', 'ca', 'ar', 'ja', 'zh', 'ko', 'el'];
   var NAMES = { fr: 'Français', en: 'English', es: 'Español', de: 'Deutsch', it: 'Italiano', nl: 'Nederlands', pt: 'Português', ca: 'Català',
     ga: 'Gaeilge', mt: 'Malti', lb: 'Lëtzebuergesch', sv: 'Svenska', fi: 'Suomi', nb: 'Norsk bokmål', nn: 'Norsk nynorsk',
     el: 'Ελληνικά', tr: 'Türkçe', ar: 'العربية', zgh: 'ⵜⴰⵎⴰⵣⵉⵖⵜ', hi: 'हिन्दी', mr: 'मराठी', fil: 'Filipino', tl: 'Filipino',
