@@ -78,6 +78,13 @@ async function checkOne(browser, j) {
     else {
       const expUi = L.ready.includes(L.t.default) ? L.t.default : 'en';
       if (L.html !== expUi) fail('langue', `interface en ${L.html} au lieu de ${expUi}`);
+      // Sélecteur de langue : affiche la langue active (jamais l'autre langue).
+      const sel = await page.evaluate(() => {
+        const s = document.getElementById('translate-select');
+        return s ? { v: s.value, shown: s.options[s.selectedIndex]?.getAttribute('lang') } : null;
+      });
+      if (sel && (sel.v !== L.html || sel.shown !== L.html)) fail('langue', `sélecteur sur ${sel.v} alors que l'interface est en ${L.html}`);
+      if (await page.$('#translate-toggle')) fail('langue', 'bouton bascule affichant l’autre langue');
       if ((['ar', 'he'].includes(L.html) ? 'rtl' : 'ltr') !== (L.dir || 'ltr')) fail('langue', `sens d’écriture ${L.dir} pour ${L.html}`);
       if ((expUi !== L.t.default) !== !!L.fb) fail('langue', `signal de repli incohérent (${L.fb})`);
     }

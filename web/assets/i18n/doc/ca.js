@@ -431,7 +431,7 @@
     "Archived version": "Versió arxivada",
     "Revised version": "Versió revisada",
     "Superseded version": "Versió substituïda",
-    "Validation draft": "Esborrany per validar",
+    "To be validated": "Per validar",
     "Proposed to the assembly": "Proposat a l’assemblea",
     "Amend the charter": "Modificar els estatuts",
     "Amend the constitution / charter": "Modificar els estatuts",
