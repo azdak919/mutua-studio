@@ -29,6 +29,7 @@
     'ca-qc': { pct: 10, capByLaw: true, ref: { fr: 'Loi sur les coopératives (RLRQ, c. C-67.2), art. 146', en: 'Cooperatives Act (CQLR, c. C-67.2), s. 146' } },
     fr: { pct: 15, capToCapital: true, ref: { fr: 'Loi n° 47-1775, art. 16', en: 'Law No. 47-1775, art. 16' } },
     it: { pct: 30, noCap: true, ref: { fr: 'Codice civile, art. 2545-quater', en: 'Civil Code, art. 2545-quater' } },
+    'es-ct': { pct: 20, noCap: true, ref: { ca: 'Llei 12/2015, del 9 de juliol, de cooperatives, art. 81.1.a', fr: 'Loi catalane 12/2015 sur les coopératives, art. 81.1.a', en: 'Catalan Law 12/2015 on co-operatives, art. 81.1.a' } },
     es: { pct: 20, noCap: true, ref: { fr: 'Ley 27/1999, art. 58.1', en: 'Law 27/1999, art. 58.1' } },
     'eu-sce': { pct: 15, capToCapital: true, ref: { fr: 'Règlement (CE) n° 1435/2003, art. 65', en: 'Regulation (EC) No 1435/2003, art. 65' } },
     hr: { pct: 5, capToCapital: true, ref: { fr: 'Zakon o zadrugama, art. 37(2)', en: 'Cooperatives Act (Zakon o zadrugama), art. 37(2)' } },
@@ -119,7 +120,7 @@
 
   /** Blocage des actifs : ce que la loi archivée impose ou exige (article cité). */
   var LOCK = {
-    'ca-qc': { fr: 'Les art. 183.10 et 183.11 de la Loi sur les coopératives imposent ce blocage : le reliquat va à une autre coopérative, à une fédération ou à la confédération, jamais aux membres.', en: 'Sections 183.10 and 183.11 of the Cooperatives Act require this lock: the remainder goes to another co-operative, a federation or the confederation, never to members.' },
+    'ca-qc': { full: true, fr: 'À la dissolution ou à la conversion, l’actif qui reste après le paiement des dettes et le remboursement des parts va à une autre coopérative, à une fédération, à une confédération ou au Conseil québécois de la coopération et de la mutualité, jamais aux membres (Loi sur les coopératives, art. 183.10 et 183.11). La conversion en une autre forme de société exige les {maj} des voix exprimées, comme la dissolution.', en: 'On dissolution or conversion, the assets left after paying debts and repaying shares go to another co-operative, a federation, a confederation or the Conseil québécois de la coopération et de la mutualité, never to members (Cooperatives Act, ss. 183.10 and 183.11). Conversion into another type of company requires {maj} of votes cast, like dissolution.' },
     'ca-on': { fr: 'L’al. 162(2)c) de la Loi sur les sociétés coopératives permet d’inscrire ce blocage dans les statuts ; l’art. 171.2 l’impose pour une coopérative de logement sans but lucratif.', en: 'Clause 162(2)(c) of the Co-operative Corporations Act lets the articles provide this lock; s. 171.2 requires it for a non-profit housing co-operative.' },
     'ca-bc': { fr: 'L’art. 196 de la Cooperative Association Act permet d’inscrire ce blocage dans l’acte constitutif et de le rendre inaltérable ; les par. 178.1(4) et (5) l’imposent pour une coopérative de services communautaires.', en: 'Section 196 of the Cooperative Association Act lets the memorandum provide this lock and make it unalterable; s. 178.1(4) and (5) require it for a community service co-operative.' },
     'ca-fed': { fr: 'L’art. 122 de la Loi canadienne sur les coopératives permet d’inscrire ce blocage dans les statuts ; l’al. 354e) l’impose pour une coopérative d’habitation sans but lucratif.', en: 'Section 122 of the Canada Cooperatives Act lets the articles provide this lock; s. 354(e) requires it for a non-profit housing co-operative.' },
@@ -204,7 +205,7 @@
         ? (DI.pick(fr, ', until it equals the share capital'))
         : (DI.pick(fr, ', until it reaches 50% of the share capital'));
     var tail = DI.pick(fr, '. It is never shared among members.');
-    var law = s.lawRef ? DI.pickF(fr, ' (legal minimum: {ref})', { ref: fr ? s.lawRef.fr : DI.pick(fr, s.lawRef.en) }) : '';
+    var law = s.lawRef ? DI.pickF(fr, ' (legal minimum: {ref})', { ref: fr ? s.lawRef.fr : (s.lawRef[DI.lang] || DI.pick(fr, s.lawRef.en)) }) : '';
     return base + cap + law + tail;
   }
 
@@ -216,6 +217,10 @@
 
   function assetLockSentence(s, fr) {
     var maj = fr ? s.conversionMajority : (s.conversionMajority === '3/4' ? DI.pick(fr, 'three quarters') : s.conversionMajority);
+    if (s.assetLockLaw && s.assetLockLaw.full) {
+      var txt = fr ? s.assetLockLaw.fr : (s.assetLockLaw[DI.lang] || DI.pick(fr, s.assetLockLaw.en));
+      return txt.replace('{maj}', fr ? 'trois quarts' : maj);
+    }
     return DI.pickF(fr, 'On dissolution or conversion, the net assets left after paying debts and repaying shares go to another co-operative, a federation or a non-profit with the same mission, never to members. Conversion into another type of company requires {maj} of votes cast, like dissolution.', { maj: maj }) + (s.assetLockLaw ? ' ' + (fr ? s.assetLockLaw.fr : DI.pick(fr, s.assetLockLaw.en)) : '');
   }
 

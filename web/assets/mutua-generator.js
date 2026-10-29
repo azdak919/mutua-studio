@@ -36,7 +36,11 @@
   /** Merge one runtime pack into JUR + MutuaCompiler runtime map */
   function mergeRuntimePack(key, pack) {
     if (!key || !pack) return;
-    const lawName = (pack.law && pack.law.name) || pack.law || '';
+    const lawBase = (pack.law && pack.law.name) || pack.law || '';
+    // Référence courte (ex. « RLRQ, c. C-67.2 ») ajoutée au nom de la loi quand elle est connue.
+    const cit = String((pack.law && pack.law.citation) || '');
+    const lawName = cit && cit.length <= 40 && !/todo|verify|\[/i.test(cit) && lawBase.indexOf(cit) < 0
+      ? lawBase + ' (' + cit + ')' : lawBase;
     const registry = (pack.law && pack.law.registry) || pack.registry || '';
     // Pack types win; never fall back to QC triad for other keys
     const types = Array.isArray(pack.types) ? pack.types : [];
@@ -716,6 +720,12 @@
   /** Structural templates (assembler/compiler): fr native, else English base. */
   function presentLang(docLang) {
     return String(docLang || 'en').indexOf('fr') === 0 ? 'fr' : 'en';
+  }
+
+  /** Mission générée dans une autre langue (annexes fr / en) à partir des mêmes réponses. */
+  function missionIn(jurKey, l) {
+    const data = collectData(jurKey);
+    return buildMission(Object.assign({}, data, { docLang: l }), l);
   }
 
   function collectData(jurKey) {
@@ -2228,6 +2238,7 @@
     buildMission,
     normalizeActivityPhrase,
     collectData,
+    missionIn,
     buildBible,
     generateOdt,
     downloadHandbook,
