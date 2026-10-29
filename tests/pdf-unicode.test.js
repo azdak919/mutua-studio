@@ -34,7 +34,29 @@ for (const [lang, title, meta, key] of CASES) {
   });
 }
 
-test('écriture sans police embarquée (devanagari) : retour à l’impression', async () => {
-  const doc = docOf('hi', 'महाराष्ट्र सहकारी संस्था', [['पता', 'पुणे']]);
+const { pathToFileURL } = require('url');
+const HB = pathToFileURL(path.join(__dirname, '..', 'web', 'assets', 'vendor', 'harfbuzzjs', 'index.mjs')).href;
+
+test('devanagari : mise en forme HarfBuzz, contours dessinés et texte Unicode extractible', async () => {
+  const title = 'महाराष्ट्र सहकारी संस्था';
+  const doc = docOf('hi', title, [['पता', 'पुणे, महाराष्ट्र।'], ['Date', '29 octobre 2026']]);
+  const fonts = await A.loadPdfFonts(doc, { read, harfbuzzUrl: HB });
+  assert.ok(fonts && fonts.need.devanagari && fonts.shapers.devanagari, 'police devanagari + HarfBuzz');
+  const pdf = A.renderPdf(doc, { jsPDF }, fonts);
+  assert.ok(pdf, 'PDF produit');
+  const { execFileSync } = require('child_process');
+  let txt = null;
+  try {
+    const f = path.join(require('os').tmpdir(), 'mutua-deva-' + process.pid + '.pdf');
+    fs.writeFileSync(f, Buffer.from(pdf.output('arraybuffer')));
+    if (process.env.MUTUA_DEVA_OUT) fs.copyFileSync(f, process.env.MUTUA_DEVA_OUT);
+    txt = execFileSync('pdftotext', ['-enc', 'UTF-8', f, '-'], { encoding: 'utf8' });
+    fs.unlinkSync(f);
+  } catch (e) { /* pdftotext absent : vérification d’extraction ignorée */ }
+  if (txt !== null) assert.ok(txt.includes('महाराष्ट्र'), 'texte extractible : ' + txt.slice(0, 120));
+});
+
+test('écriture sans police embarquée (thaï) : retour à l’impression', async () => {
+  const doc = docOf('th', 'สหกรณ์เชียงใหม่', [['ที่อยู่', 'เชียงใหม่']]);
   assert.strictEqual(await A.loadPdfFonts(doc, { read }), null);
 });
