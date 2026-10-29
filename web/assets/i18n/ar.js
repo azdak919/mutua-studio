@@ -6,6 +6,10 @@
   var I = window.MutuaI18n = window.MutuaI18n || {};
   var R = window.MutuaI18nRules = window.MutuaI18nRules || {};
   var D = I.ar = {
+    "workers": "العاملون",
+    "users": "المستخدمون",
+    "support": "الداعمون",
+    "{n} seats": "{n} مقاعد",
     "Start a co-operative": "تأسيس تعاونية",
     "Loading the legal module…": "جارٍ تحميل الوحدة القانونية…",
     "Where and what form?": "أين وبأي شكل؟",
