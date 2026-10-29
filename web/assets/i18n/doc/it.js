@@ -549,6 +549,13 @@
     "Part 1 — Statutes and bylaws": "Parte 1 — Statuto e regolamento",
     "Part 2 — Founders’ guide": "Parte 2 — Guida per i fondatori",
     "article {n}, “{t}”": "l’articolo {n}, «{t}»",
-    "Generated version": "Versione generata"
+    "Generated version": "Versione generata",
+    "Provide fair work to worker-members by running an enterprise whose purpose is {act} (sector: {s}).": "Offrire un lavoro dignitoso ai soci lavoratori gestendo un'impresa che ha per oggetto {act} (settore: {s}).",
+    "Provide fair work to worker-members. Co-operative purpose: {act} (sector: {s}).": "Offrire un lavoro dignitoso ai soci lavoratori. Oggetto della cooperativa: {act} (settore: {s}).",
+    "Provide fair work to worker-members by producing and selling {act} (sector: {s}).": "Offrire un lavoro dignitoso ai soci lavoratori producendo e vendendo {act} (settore: {s}).",
+    "Provide members with quality goods or services. Co-operative purpose: {act} (sector: {s}).": "Fornire ai soci beni o servizi di qualità. Oggetto della cooperativa: {act} (settore: {s}).",
+    "Provide members with quality goods or services related to {act} (sector: {s}).": "Fornire ai soci beni o servizi di qualità legati a {act} (settore: {s}).",
+    "Advance the co-operative mission: {act} (sector: {s}).": "Perseguire la missione cooperativa: {act} (settore: {s}).",
+    "Advance a co-operative mission focused on {act} (sector: {s}).": "Perseguire una missione cooperativa incentrata su {act} (settore: {s})."
   });
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -548,6 +548,13 @@
     "Part 1 — Statutes and bylaws": "Deel 1 — Statuten en huishoudelijk reglement",
     "Part 2 — Founders’ guide": "Deel 2 — Gids voor de oprichters",
     "article {n}, “{t}”": "artikel {n}, ‘{t}’",
-    "Generated version": "Gegenereerde versie"
+    "Generated version": "Gegenereerde versie",
+    "Provide fair work to worker-members by running an enterprise whose purpose is {act} (sector: {s}).": "Werkende leden eerlijk werk bieden door een onderneming te drijven die {act} tot doel heeft (sector: {s}).",
+    "Provide fair work to worker-members. Co-operative purpose: {act} (sector: {s}).": "Werkende leden eerlijk werk bieden. Doel van de coöperatie: {act} (sector: {s}).",
+    "Provide fair work to worker-members by producing and selling {act} (sector: {s}).": "Werkende leden eerlijk werk bieden door {act} te produceren en te verkopen (sector: {s}).",
+    "Provide members with quality goods or services. Co-operative purpose: {act} (sector: {s}).": "Leden goederen of diensten van goede kwaliteit leveren. Doel van de coöperatie: {act} (sector: {s}).",
+    "Provide members with quality goods or services related to {act} (sector: {s}).": "Leden goederen of diensten van goede kwaliteit leveren op het gebied van {act} (sector: {s}).",
+    "Advance the co-operative mission: {act} (sector: {s}).": "De coöperatieve missie uitvoeren: {act} (sector: {s}).",
+    "Advance a co-operative mission focused on {act} (sector: {s}).": "Een coöperatieve missie uitvoeren gericht op {act} (sector: {s})."
   });
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -547,6 +547,13 @@
     "Part 1 — Statutes and bylaws": "Teil 1 — Satzung und Geschäftsordnung",
     "Part 2 — Founders’ guide": "Teil 2 — Leitfaden für die Gründer",
     "article {n}, “{t}”": "Artikel {n}, „{t}“",
-    "Generated version": "Generierte Fassung"
+    "Generated version": "Generierte Fassung",
+    "Provide fair work to worker-members by running an enterprise whose purpose is {act} (sector: {s}).": "Den arbeitenden Mitgliedern faire Arbeit bieten, indem ein Unternehmen mit dem Gegenstand {act} betrieben wird (Branche: {s}).",
+    "Provide fair work to worker-members. Co-operative purpose: {act} (sector: {s}).": "Den arbeitenden Mitgliedern faire Arbeit bieten. Gegenstand der Genossenschaft: {act} (Branche: {s}).",
+    "Provide fair work to worker-members by producing and selling {act} (sector: {s}).": "Den arbeitenden Mitgliedern faire Arbeit bieten durch Herstellung und Verkauf von {act} (Branche: {s}).",
+    "Provide members with quality goods or services. Co-operative purpose: {act} (sector: {s}).": "Den Mitgliedern hochwertige Waren oder Dienstleistungen bereitstellen. Gegenstand der Genossenschaft: {act} (Branche: {s}).",
+    "Provide members with quality goods or services related to {act} (sector: {s}).": "Den Mitgliedern hochwertige Waren oder Dienstleistungen im Bereich {act} bereitstellen (Branche: {s}).",
+    "Advance the co-operative mission: {act} (sector: {s}).": "Den genossenschaftlichen Auftrag verfolgen: {act} (Branche: {s}).",
+    "Advance a co-operative mission focused on {act} (sector: {s}).": "Einen genossenschaftlichen Auftrag mit Schwerpunkt {act} verfolgen (Branche: {s})."
   });
 })(typeof window !== 'undefined' ? window : globalThis);
