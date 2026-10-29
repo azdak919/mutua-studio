@@ -240,3 +240,34 @@
   R.ca.push([/^Legal role: (.+)$/, function (_, x) { return D['Legal role'] + ': ' + (D[x] || x); }]);
   R.ca.push([/^Name used in your organisation: (.+)$/, function (_, x) { return D['Name used in your organisation'] + ': ' + (D[x] || x); }]);
 })();
+/* Postes du conseil et règles optionnelles */
+(function () {
+  var D = (window.MutuaI18n || {}).ca;
+  if (!D) return;
+  Object.assign(D, {
+    "Board role titles": "Títols dels càrrecs del consell",
+    "Choose the title used for each role. Roles required by law cannot be removed.": "Trieu el títol de cada càrrec. Els càrrecs exigits per la llei no es poden treure.",
+    "Chairs the board and the assembly": "Presideix el consell i l’assemblea",
+    "Replaces the chair when absent": "Substitueix la presidència quan és absent",
+    "Keeps the minutes and the records": "Porta les actes i els registres",
+    "Keeps the accounts": "Porta els comptes",
+    "Chair": "Presidència",
+    "Vice-chair": "Vicepresidència",
+    "Secretary": "Secretaria",
+    "Treasurer": "Tresoreria",
+    "Coordinator": "Coordinació",
+    "Spokesperson": "Portaveu",
+    "Custom title": "Títol lliure",
+    "Required by law": "Exigit per la llei",
+    "Prudent default": "Valor prudent per defecte",
+    "These roles cannot be held by the same person:": "Aquests càrrecs no els pot ocupar la mateixa persona:",
+    "Not allowed by the applicable law.": "No permès per la llei aplicable.",
+    "Optional rules": "Regles opcionals",
+    "Proxy voting": "Vot per representació",
+    "A member who cannot attend may give a written proxy to another member. Each person holds at most one proxy.": "Un membre que no pugui assistir pot donar una representació escrita a un altre membre. Cada persona té com a màxim una representació.",
+    "Discipline with appeal to a panel": "Disciplina amb recurs davant un comitè",
+    "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "Un membre pot recórrer una sanció davant 3 membres que no formen part del consell. Si no, el recurs va a l’assemblea.",
+    "Dormancy plan": "Pla d’inactivitat",
+    "After 24 months without activity, the remaining assets go to a sister co-operative.": "Després de 24 mesos sense activitat, els béns restants passen a una cooperativa germana."
+  });
+})();

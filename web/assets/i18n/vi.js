@@ -169,3 +169,35 @@
     "Day-to-day management": "Quản lý hằng ngày"
   });
 })();
+/* Postes du conseil et règles optionnelles */
+(function () {
+  var D = (window.MutuaI18n || {}).vi;
+  if (!D) return;
+  Object.assign(D, {
+    "Board role titles": "Tên các chức danh trong hội đồng quản trị",
+    "Choose the title used for each role. Roles required by law cannot be removed.": "Chọn tên cho từng chức danh. Không thể bỏ các chức danh luật bắt buộc.",
+    "Chairs the board and the assembly": "Chủ trì hội đồng quản trị và đại hội",
+    "Replaces the chair when absent": "Thay chủ tịch khi vắng mặt",
+    "Keeps the minutes and the records": "Lưu biên bản và sổ sách",
+    "Keeps the accounts": "Quản lý tài chính",
+    "Chair": "Chủ tịch",
+    "Vice-chair": "Phó chủ tịch",
+    "Secretary": "Thư ký",
+    "Treasurer": "Thủ quỹ",
+    "Coordinator": "Điều phối viên",
+    "Spokesperson": "Người phát ngôn",
+    "Custom title": "Tên tự đặt",
+    "Required by law": "Luật bắt buộc",
+    "Prudent default": "Mặc định thận trọng",
+    "These roles cannot be held by the same person:": "Một người không được giữ các chức danh này cùng lúc:",
+    "Not allowed by the applicable law.": "Luật áp dụng không cho phép.",
+    "Optional rules": "Quy tắc tùy chọn",
+    "Proxy voting": "Bỏ phiếu ủy quyền",
+    "A member who cannot attend may give a written proxy to another member. Each person holds at most one proxy.": "Thành viên không thể tham dự có thể ủy quyền bằng văn bản cho thành viên khác. Mỗi người giữ tối đa một giấy ủy quyền.",
+    "Discipline with appeal to a panel": "Kỷ luật có quyền khiếu nại lên hội đồng",
+    "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "Thành viên có thể khiếu nại hình thức kỷ luật lên 3 thành viên không thuộc hội đồng quản trị. Nếu không, khiếu nại được đưa ra đại hội.",
+    "Dormancy plan": "Kế hoạch tạm ngưng",
+    "After 24 months without activity, the remaining assets go to a sister co-operative.": "Sau 24 tháng không hoạt động, tài sản còn lại được chuyển cho một hợp tác xã anh em.",
+    "Who decides what": "Ai quyết định việc gì"
+  });
+})();

@@ -248,3 +248,34 @@
   })(window.MutuaI18n.ar, window.MutuaI18nRules.ar);
   /* étapes 2 à 5 (fin) */
 })();
+/* Postes du conseil et règles optionnelles */
+(function () {
+  var D = (window.MutuaI18n || {}).ar;
+  if (!D) return;
+  Object.assign(D, {
+    "Board role titles": "مسميات أدوار مجلس الإدارة",
+    "Choose the title used for each role. Roles required by law cannot be removed.": "اختر المسمى المستخدم لكل دور. لا يمكن حذف الأدوار التي يفرضها القانون.",
+    "Chairs the board and the assembly": "يرأس مجلس الإدارة والجمعية",
+    "Replaces the chair when absent": "ينوب عن الرئاسة عند الغياب",
+    "Keeps the minutes and the records": "يحفظ المحاضر والسجلات",
+    "Keeps the accounts": "يمسك الحسابات",
+    "Chair": "الرئاسة",
+    "Vice-chair": "نيابة الرئاسة",
+    "Secretary": "أمانة السر",
+    "Treasurer": "أمين الصندوق",
+    "Coordinator": "التنسيق",
+    "Spokesperson": "المتحدث الرسمي",
+    "Custom title": "مسمى حر",
+    "Required by law": "يفرضه القانون",
+    "Prudent default": "إعداد احتياطي",
+    "These roles cannot be held by the same person:": "لا يجوز أن يشغل الشخص نفسه هذه الأدوار:",
+    "Not allowed by the applicable law.": "غير مسموح به بموجب القانون المطبق.",
+    "Optional rules": "قواعد اختيارية",
+    "Proxy voting": "التصويت بالوكالة",
+    "A member who cannot attend may give a written proxy to another member. Each person holds at most one proxy.": "يجوز للعضو الذي لا يستطيع الحضور أن يمنح توكيلًا كتابيًا لعضو آخر. ولا يحمل أي شخص أكثر من توكيل واحد.",
+    "Discipline with appeal to a panel": "التأديب مع الطعن أمام لجنة",
+    "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "يجوز للعضو الطعن في العقوبة أمام 3 أعضاء ليسوا في مجلس الإدارة. وإلا يُرفع الطعن إلى الجمعية.",
+    "Dormancy plan": "خطة الخمول",
+    "After 24 months without activity, the remaining assets go to a sister co-operative.": "بعد 24 شهرًا دون نشاط، تؤول الأصول المتبقية إلى تعاونية شقيقة."
+  });
+})();

@@ -247,3 +247,34 @@
   })(window.MutuaI18n.es, window.MutuaI18nRules.es);
   /* étapes 2 à 5 (fin) */
 })();
+/* Postes du conseil et règles optionnelles */
+(function () {
+  var D = (window.MutuaI18n || {}).es;
+  if (!D) return;
+  Object.assign(D, {
+    "Board role titles": "Títulos de los cargos del consejo",
+    "Choose the title used for each role. Roles required by law cannot be removed.": "Elija el título de cada cargo. Los cargos exigidos por la ley no se pueden quitar.",
+    "Chairs the board and the assembly": "Preside el consejo y la asamblea",
+    "Replaces the chair when absent": "Sustituye a la presidencia en su ausencia",
+    "Keeps the minutes and the records": "Lleva las actas y los registros",
+    "Keeps the accounts": "Lleva las cuentas",
+    "Chair": "Presidencia",
+    "Vice-chair": "Vicepresidencia",
+    "Secretary": "Secretaría",
+    "Treasurer": "Tesorería",
+    "Coordinator": "Coordinación",
+    "Spokesperson": "Portavoz",
+    "Custom title": "Título libre",
+    "Required by law": "Exigido por la ley",
+    "Prudent default": "Valor prudente por defecto",
+    "These roles cannot be held by the same person:": "Estos cargos no puede ocuparlos la misma persona:",
+    "Not allowed by the applicable law.": "No permitido por la ley aplicable.",
+    "Optional rules": "Reglas opcionales",
+    "Proxy voting": "Voto por representación",
+    "A member who cannot attend may give a written proxy to another member. Each person holds at most one proxy.": "Un miembro que no pueda asistir puede dar una representación escrita a otro miembro. Cada persona tiene como máximo una representación.",
+    "Discipline with appeal to a panel": "Disciplina con recurso ante un comité",
+    "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "Un miembro puede recurrir una sanción ante 3 miembros que no forman parte del consejo. Si no, el recurso va a la asamblea.",
+    "Dormancy plan": "Plan de inactividad",
+    "After 24 months without activity, the remaining assets go to a sister co-operative.": "Tras 24 meses sin actividad, los bienes restantes pasan a una cooperativa hermana."
+  });
+})();

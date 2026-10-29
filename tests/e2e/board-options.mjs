@@ -1,0 +1,127 @@
+/** SPDX-License-Identifier: AGPL-3.0-only
+ * Postes du conseil et règles optionnelles : chaque option cochée met sa clause dans le PDF,
+ * décochée l'enlève ; les postes exigés par la loi ne se retirent pas ; un titre renommé apparaît
+ * dans le PDF ; la résilience du modèle par défaut est de 20/20.
+ * Usage : MUTUA_TEST_BASE=http://127.0.0.1:<port> node tests/e2e/board-options.mjs
+ * Requiert pdftotext (poppler-utils).
+ */
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { chromium } from 'playwright';
+import { openStudio } from './flow.mjs';
+
+const base = process.env.MUTUA_TEST_BASE || 'http://127.0.0.1:4181';
+const fails = [];
+const ok = (cond, msg) => { if (!cond) fails.push(msg); };
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'mutua-board-'));
+
+async function setForm(page, s) {
+  await page.evaluate((s) => {
+    const set = (id, v) => { const e = document.getElementById(id); if (!e) return; if (e.type === 'checkbox') { if (!e.disabled) e.checked = v; } else e.value = v; e.dispatchEvent(new Event('change', { bubbles: true })); e.dispatchEvent(new Event('input', { bubbles: true })); };
+    set('coop-name', 'Whitewood Coop'); set('siege-ville', 'Whitehorse');
+    for (const [k, v] of Object.entries(s)) set(k, v);
+  }, s);
+}
+/** PDF (texte, sans césures de mise en page) et rapport de résilience pour l'état du formulaire. */
+async function pdfText(page, name) {
+  const r = await page.evaluate(async () => {
+    const m = window.buildMasterNow();
+    const A = window.GovernanceDocumentAssembler;
+    let pdf = A.renderPdf(m, window.jspdf);
+    if (!pdf && A.loadPdfFonts) { const f = await A.loadPdfFonts(m).catch(() => null); if (f) pdf = A.renderPdf(m, window.jspdf, f); }
+    const model = window.MutuaGovernanceUI.collectGovernanceFromForm();
+    const rep = window.MutuaGovernance.runResilience ? window.MutuaGovernance.runResilience(model) : null;
+    const res = rep && (rep.results || rep.scenarios || rep);
+    const list = Array.isArray(res) ? res : [];
+    return { pdf: pdf ? pdf.output('datauristring').split(',')[1] : null, covered: list.filter(x => x.status === 'COVERED').length, total: list.length,
+      gaps: list.filter(x => x.status !== 'COVERED').map(x => x.id) };
+  });
+  if (!r.pdf) throw new Error('PDF non produit (' + name + ')');
+  const file = path.join(tmp, name + '.pdf');
+  fs.writeFileSync(file, Buffer.from(r.pdf, 'base64'));
+  const txt = execFileSync('pdftotext', [file, '-'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).replace(/-\n/g, '').replace(/\s+/g, ' ');
+  return { txt, covered: r.covered, total: r.total, gaps: r.gaps };
+}
+
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+await page.route('**/mutua-geocode-proxy.azdak.workers.dev/**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '[]' }));
+try {
+  // 1. Yukon (anglais) : défaut prudent sur les postes, procuration interdite par la loi.
+  await openStudio(page, base, 'ca-yt');
+  await page.evaluate(() => window.MutuaGovernanceUI.applyRoleLaw());
+  const yt = await page.evaluate(() => ({
+    chair: document.getElementById('role-on-chair').disabled, sec: document.getElementById('role-on-secretary').disabled,
+    treas: document.getElementById('role-on-treasurer').disabled, proxy: document.getElementById('gov-proxy').disabled,
+  }));
+  ok(yt.chair && yt.sec, 'YT : présidence et secrétariat doivent être verrouillés (défaut prudent)');
+  ok(!yt.treas, 'YT : trésorerie doit rester facultative');
+  ok(yt.proxy, 'YT : procuration doit être désactivée (s. 20(3)(b))');
+  // Décocher un poste obligatoire ne le retire pas du modèle.
+  await page.evaluate(() => { const e = document.getElementById('role-on-chair'); e.disabled = false; e.checked = false; });
+  const kept = await page.evaluate(() => window.MutuaGovernanceUI.collectGovernanceFromForm().roles.some(r => r.canonical_id === 'board.chair'));
+  ok(kept, 'YT : le poste obligatoire de présidence ne doit pas pouvoir être retiré');
+
+  // Toutes les options cochées.
+  await setForm(page, { 'gov-discipline-full': true, 'gov-dormancy': true, 'gov-staggered': true, 'role-on-treasurer': true });
+  let on = await pdfText(page, 'yt-on');
+  ok(on.covered === on.total && on.total >= 20, `YT : résilience ${on.covered}/${on.total}, lacunes ${on.gaps.join(', ')}`);
+  ok(/panel of 3 members who do not sit on the board/.test(on.txt), 'YT : clause du comité d’appel absente alors que cochée');
+  ok(/sister co-operative/.test(on.txt), 'YT : clause de dormance absente alors que cochée');
+  ok(/about half of the board is elected each year/.test(on.txt), 'YT : élections échelonnées absentes alors que cochées');
+  ok(!/written proxy/.test(on.txt), 'YT : procuration présente alors que la loi l’interdit');
+  ok(/can never be held by the same person/.test(on.txt), 'YT : cumul interdit (défaut prudent) absent');
+  for (const re of [/called again within 7 days/, /appoints a member within 15 days/, /charter prevails/, /within 15 days to fill them/, /cannot be delegated/, /No amendment to that text may be proposed/, /removed by two thirds of votes cast at an assembly, after written notice of at least 15 days/, /measures are void/]) {
+    ok(re.test(on.txt), 'YT : clause par défaut absente : ' + re);
+  }
+  // Toutes les options décochées.
+  await setForm(page, { 'gov-discipline-full': false, 'gov-dormancy': false, 'gov-staggered': false, 'role-on-treasurer': false });
+  let off = await pdfText(page, 'yt-off');
+  ok(!/panel of 3 members/.test(off.txt), 'YT : comité d’appel présent alors que décoché');
+  ok(/can appeal it to the assembly/.test(off.txt), 'YT : sans comité, l’appel doit aller à l’assemblée');
+  ok(!/sister co-operative/.test(off.txt), 'YT : dormance présente alors que décochée');
+  ok(!/about half of the board/.test(off.txt), 'YT : élections échelonnées présentes alors que décochées');
+  ok(!/Treasurer/.test(off.txt), 'YT : trésorerie présente alors que retirée');
+  ok(off.covered === off.total, `YT (options décochées) : résilience ${off.covered}/${off.total}, lacunes ${off.gaps.join(', ')}`);
+
+  // Titre renommé : visible dans le PDF, à la place du terme légal.
+  await page.evaluate(() => { const e = document.getElementById('role-on-chair'); e.disabled = true; e.checked = true; });
+  await setForm(page, { 'role-title-chair': 'custom', 'role-custom-chair': 'Lead Steward', 'role-title-secretary': 'spokesperson' });
+  const ren = await pdfText(page, 'yt-renamed');
+  ok(/Lead Steward/.test(ren.txt), 'Titre renommé « Lead Steward » absent du PDF');
+  ok(/person in the role of Lead Steward has no casting vote/.test(ren.txt), 'Le titre renommé doit remplacer « chair » dans les clauses');
+  ok(/Spokesperson/.test(ren.txt), 'Titre « Spokesperson » choisi pour le secrétariat absent du PDF');
+
+  // 2. Catalogne : procuration permise ; présidence et secrétariat exigés (art. 55.2.e).
+  await openStudio(page, base, 'es-ct');
+  await page.evaluate(() => window.MutuaGovernanceUI.applyRoleLaw());
+  const ct = await page.evaluate(() => ({ chair: document.getElementById('role-on-chair').disabled, vice: document.getElementById('role-on-vice_chair').disabled,
+    note: document.getElementById('role-law-chair').textContent, proxy: document.getElementById('gov-proxy').disabled }));
+  ok(ct.chair && !ct.vice, 'CT : présidence verrouillée, vice-présidence facultative');
+  ok(/55\.2\.e/.test(ct.note), 'CT : la référence de loi doit s’afficher (art. 55.2.e) : ' + ct.note);
+  ok(!ct.proxy, 'CT : procuration doit être possible (art. 49)');
+  await setForm(page, { langue: 'en', 'gov-proxy': true });
+  const ctOn = await pdfText(page, 'ct-proxy-on');
+  ok(/(written proxy|representació escrita|representación escrita)/.test(ctOn.txt), 'CT : clause de procuration absente alors que cochée');
+  await setForm(page, { 'gov-proxy': false });
+  const ctOff = await pdfText(page, 'ct-proxy-off');
+  ok(!/(written proxy|representació escrita|representación escrita)/.test(ctOff.txt), 'CT : clause de procuration présente alors que décochée');
+
+  // 3. Québec : présidence, vice-présidence, secrétariat exigés (art. 113 et 116), procuration interdite (art. 4).
+  await openStudio(page, base, 'ca-qc');
+  await page.evaluate(() => window.MutuaGovernanceUI.applyRoleLaw());
+  const qc = await page.evaluate(() => ({ c: document.getElementById('role-on-chair').disabled, v: document.getElementById('role-on-vice_chair').disabled,
+    s: document.getElementById('role-on-secretary').disabled, t: document.getElementById('role-on-treasurer').disabled, p: document.getElementById('gov-proxy').disabled }));
+  ok(qc.c && qc.v && qc.s && !qc.t, 'QC : présidence, vice-présidence et secrétariat verrouillés ; trésorerie libre');
+  ok(qc.p, 'QC : procuration interdite (art. 4 2°)');
+  const qcPdf = await pdfText(page, 'qc');
+  ok(/art\. 113/i.test(qcPdf.txt), 'QC : la référence Art. 113 doit figurer dans le PDF');
+  ok(qcPdf.covered === qcPdf.total, `QC : résilience ${qcPdf.covered}/${qcPdf.total}, lacunes ${qcPdf.gaps.join(', ')}`);
+} catch (e) {
+  fails.push('Erreur : ' + (e && e.stack || e));
+}
+await browser.close();
+if (fails.length) { console.error(fails.join('\n')); process.exit(1); }
+console.log('board-options : OK');

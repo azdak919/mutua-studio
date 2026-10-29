@@ -247,3 +247,34 @@
   })(window.MutuaI18n.de, window.MutuaI18nRules.de);
   /* étapes 2 à 5 (fin) */
 })();
+/* Postes du conseil et règles optionnelles */
+(function () {
+  var D = (window.MutuaI18n || {}).de;
+  if (!D) return;
+  Object.assign(D, {
+    "Board role titles": "Titel der Vorstandsfunktionen",
+    "Choose the title used for each role. Roles required by law cannot be removed.": "Wählen Sie den Titel für jede Funktion. Gesetzlich vorgeschriebene Funktionen können nicht entfernt werden.",
+    "Chairs the board and the assembly": "Leitet Vorstand und Versammlung",
+    "Replaces the chair when absent": "Vertritt den Vorsitz bei Abwesenheit",
+    "Keeps the minutes and the records": "Führt Protokolle und Register",
+    "Keeps the accounts": "Führt die Kasse",
+    "Chair": "Vorsitz",
+    "Vice-chair": "Stellvertretender Vorsitz",
+    "Secretary": "Schriftführung",
+    "Treasurer": "Kassenführung",
+    "Coordinator": "Koordination",
+    "Spokesperson": "Sprecherin oder Sprecher",
+    "Custom title": "Eigener Titel",
+    "Required by law": "Gesetzlich vorgeschrieben",
+    "Prudent default": "Vorsichtige Voreinstellung",
+    "These roles cannot be held by the same person:": "Diese Funktionen darf nicht dieselbe Person ausüben:",
+    "Not allowed by the applicable law.": "Nach geltendem Recht nicht erlaubt.",
+    "Optional rules": "Optionale Regeln",
+    "Proxy voting": "Stimmrechtsvollmacht",
+    "A member who cannot attend may give a written proxy to another member. Each person holds at most one proxy.": "Ein Mitglied, das nicht teilnehmen kann, darf einem anderen Mitglied eine schriftliche Vollmacht erteilen. Jede Person hält höchstens eine Vollmacht.",
+    "Discipline with appeal to a panel": "Disziplin mit Berufung an einen Ausschuss",
+    "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "Ein Mitglied kann eine Sanktion bei 3 Mitgliedern anfechten, die nicht im Vorstand sitzen. Sonst geht die Berufung an die Versammlung.",
+    "Dormancy plan": "Ruhensplan",
+    "After 24 months without activity, the remaining assets go to a sister co-operative.": "Nach 24 Monaten ohne Tätigkeit geht das verbleibende Vermögen an eine Schwestergenossenschaft."
+  });
+})();

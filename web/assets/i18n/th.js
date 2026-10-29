@@ -169,3 +169,35 @@
     "Day-to-day management": "การบริหารประจำวัน"
   });
 })();
+/* Postes du conseil et règles optionnelles */
+(function () {
+  var D = (window.MutuaI18n || {}).th;
+  if (!D) return;
+  Object.assign(D, {
+    "Board role titles": "ชื่อตำแหน่งในคณะกรรมการ",
+    "Choose the title used for each role. Roles required by law cannot be removed.": "เลือกชื่อของแต่ละตำแหน่ง ตำแหน่งที่กฎหมายกำหนดไม่สามารถนำออกได้",
+    "Chairs the board and the assembly": "เป็นประธานคณะกรรมการและที่ประชุมใหญ่",
+    "Replaces the chair when absent": "ทำหน้าที่แทนประธานเมื่อไม่อยู่",
+    "Keeps the minutes and the records": "จัดทำรายงานการประชุมและทะเบียน",
+    "Keeps the accounts": "ดูแลบัญชี",
+    "Chair": "ประธาน",
+    "Vice-chair": "รองประธาน",
+    "Secretary": "เลขานุการ",
+    "Treasurer": "เหรัญญิก",
+    "Coordinator": "ผู้ประสานงาน",
+    "Spokesperson": "โฆษก",
+    "Custom title": "ชื่อกำหนดเอง",
+    "Required by law": "กฎหมายกำหนด",
+    "Prudent default": "ค่าเริ่มต้นแบบระมัดระวัง",
+    "These roles cannot be held by the same person:": "บุคคลเดียวกันดำรงตำแหน่งเหล่านี้พร้อมกันไม่ได้:",
+    "Not allowed by the applicable law.": "กฎหมายที่ใช้บังคับไม่อนุญาต",
+    "Optional rules": "กฎเสริม",
+    "Proxy voting": "การลงคะแนนโดยมอบฉันทะ",
+    "A member who cannot attend may give a written proxy to another member. Each person holds at most one proxy.": "สมาชิกที่มาประชุมไม่ได้อาจมอบฉันทะเป็นหนังสือให้สมาชิกอื่น แต่ละคนถือฉันทะได้ไม่เกินหนึ่งฉบับ",
+    "Discipline with appeal to a panel": "วินัยพร้อมการอุทธรณ์ต่อคณะกรรมการพิจารณา",
+    "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "สมาชิกอุทธรณ์บทลงโทษต่อสมาชิก 3 คนที่ไม่ได้เป็นกรรมการได้ มิฉะนั้นการอุทธรณ์จะไปที่ที่ประชุมใหญ่",
+    "Dormancy plan": "แผนพักกิจการ",
+    "After 24 months without activity, the remaining assets go to a sister co-operative.": "หลังจากไม่มีกิจกรรม 24 เดือน ทรัพย์สินที่เหลือจะตกเป็นของสหกรณ์พี่น้อง",
+    "Who decides what": "ใครตัดสินใจเรื่องอะไร"
+  });
+})();

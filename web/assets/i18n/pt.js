@@ -247,3 +247,34 @@
   })(window.MutuaI18n.pt, window.MutuaI18nRules.pt);
   /* étapes 2 à 5 (fin) */
 })();
+/* Postes du conseil et règles optionnelles */
+(function () {
+  var D = (window.MutuaI18n || {}).pt;
+  if (!D) return;
+  Object.assign(D, {
+    "Board role titles": "Títulos dos cargos do conselho",
+    "Choose the title used for each role. Roles required by law cannot be removed.": "Escolha o título de cada cargo. Os cargos exigidos por lei não podem ser retirados.",
+    "Chairs the board and the assembly": "Preside ao conselho e à assembleia",
+    "Replaces the chair when absent": "Substitui a presidência na sua ausência",
+    "Keeps the minutes and the records": "Mantém as atas e os registos",
+    "Keeps the accounts": "Mantém as contas",
+    "Chair": "Presidência",
+    "Vice-chair": "Vice-presidência",
+    "Secretary": "Secretariado",
+    "Treasurer": "Tesouraria",
+    "Coordinator": "Coordenação",
+    "Spokesperson": "Porta-voz",
+    "Custom title": "Título livre",
+    "Required by law": "Exigido por lei",
+    "Prudent default": "Predefinição prudente",
+    "These roles cannot be held by the same person:": "Estes cargos não podem ser ocupados pela mesma pessoa:",
+    "Not allowed by the applicable law.": "Não permitido pela lei aplicável.",
+    "Optional rules": "Regras opcionais",
+    "Proxy voting": "Voto por procuração",
+    "A member who cannot attend may give a written proxy to another member. Each person holds at most one proxy.": "Um membro que não possa comparecer pode dar uma procuração escrita a outro membro. Cada pessoa detém no máximo uma procuração.",
+    "Discipline with appeal to a panel": "Disciplina com recurso para um comité",
+    "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "Um membro pode recorrer de uma sanção para 3 membros que não fazem parte do conselho. Caso contrário, o recurso vai à assembleia.",
+    "Dormancy plan": "Plano de inatividade",
+    "After 24 months without activity, the remaining assets go to a sister co-operative.": "Após 24 meses sem atividade, os bens restantes passam para uma cooperativa irmã."
+  });
+})();

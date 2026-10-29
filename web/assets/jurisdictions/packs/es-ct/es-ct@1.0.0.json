@@ -277,6 +277,26 @@
           "label": "Organismes extraterritorials"
         }
       ]
+    },
+    "board_roles": {
+      "confirmed": true,
+      "source": "Llei 12/2015, de cooperatives (Catalunya)",
+      "required": [
+        {
+          "role": "chair",
+          "ref": "Art. 55.2.e"
+        },
+        {
+          "role": "secretary",
+          "ref": "Art. 55.2.e"
+        }
+      ],
+      "incompatible": [],
+      "proxy": {
+        "allowed": true,
+        "max_per_person": 2,
+        "ref": "Art. 49"
+      }
     }
   },
   "types": [
@@ -420,5 +440,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:802677a13dd3c1f6104b7bb36c46b19c0c99e5c77e74f7884c58bc37d0a9c92a"
+  "contentHash": "sha256:718928d278823bcfe10135353ce30f88d0859a51a64eece968166065f709e80c"
 }

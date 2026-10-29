@@ -244,3 +244,34 @@
   })(window.MutuaI18n.ja, window.MutuaI18nRules.ja);
   /* étapes 2 à 5 (fin) */
 })();
+/* Postes du conseil et règles optionnelles */
+(function () {
+  var D = (window.MutuaI18n || {}).ja;
+  if (!D) return;
+  Object.assign(D, {
+    "Board role titles": "理事会の役職名",
+    "Choose the title used for each role. Roles required by law cannot be removed.": "各役職の名称を選んでください。法律で必要な役職は外せません。",
+    "Chairs the board and the assembly": "理事会と総会の議長を務める",
+    "Replaces the chair when absent": "不在時に理事長を代行する",
+    "Keeps the minutes and the records": "議事録と記録を管理する",
+    "Keeps the accounts": "会計を管理する",
+    "Chair": "理事長",
+    "Vice-chair": "副理事長",
+    "Secretary": "書記",
+    "Treasurer": "会計",
+    "Coordinator": "コーディネーター",
+    "Spokesperson": "広報担当",
+    "Custom title": "自由な名称",
+    "Required by law": "法律で必要",
+    "Prudent default": "慎重な既定値",
+    "These roles cannot be held by the same person:": "次の役職は同じ人が兼ねることはできません：",
+    "Not allowed by the applicable law.": "適用法で認められていません。",
+    "Optional rules": "任意のルール",
+    "Proxy voting": "委任状による投票",
+    "A member who cannot attend may give a written proxy to another member. Each person holds at most one proxy.": "出席できない組合員は、他の組合員に書面で委任状を渡せます。各人が持てる委任状は1通までです。",
+    "Discipline with appeal to a panel": "委員会への不服申立てを伴う懲戒",
+    "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "組合員は、理事でない組合員3名に制裁への不服を申し立てられます。それ以外の場合、申立ては総会に行きます。",
+    "Dormancy plan": "休眠計画",
+    "After 24 months without activity, the remaining assets go to a sister co-operative.": "活動のない状態が24か月続くと、残余財産は姉妹組合に移ります。"
+  });
+})();

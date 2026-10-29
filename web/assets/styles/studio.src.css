@@ -45,6 +45,12 @@
   .translate-select { @apply h-8 rounded-md border border-input bg-background px-2 text-[0.8rem]; }
   .doc-langs { @apply grid gap-2 mb-4; }
   .doc-langs .check-row { @apply flex items-center gap-2 text-sm; }
+  #gov-roles .role-row { @apply border-b border-border py-2; }
+  #gov-roles .role-row__fields { @apply mt-1 flex flex-wrap gap-2; }
+  #gov-roles .role-row__fields .select, #gov-roles .role-row__fields .input { @apply w-auto min-w-40; }
+  #gov-roles .check-row, #gov-options .check-row { @apply flex items-start gap-2 py-1; }
+  #gov-roles .role-row.is-locked input[type="checkbox"] { @apply opacity-60; }
+  #gov-roles [hidden], #gov-options [hidden] { display: none; }
   .doc-langs [hidden] { display: none; }
   .orientation-host[hidden], .orientation [hidden] { display: none; }
   .orientation { @apply mb-4 rounded-lg border bg-muted/30 p-3; }
