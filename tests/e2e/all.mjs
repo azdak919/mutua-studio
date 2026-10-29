@@ -85,6 +85,17 @@ async function checkOne(browser, j) {
     for (let i = 0; i < n - 1; i += 1) {
       if (!orient) {
         orient = await runOrientation(page);
+        if (orient && orient.router) {
+          // Fiche d'aiguillage : pas de document propre ; on vérifie chaque redirection.
+          const o = orient;
+          if (!o.hiddenQs || !o.submitHidden) fail('orientation', 'questions visibles sur une fiche d’aiguillage');
+          if (!o.links.length || o.links.length !== Object.keys(o.expected).length) fail('orientation', `${o.links.length} redirections`);
+          for (const l of o.links) {
+            if (!l.visible || l.jur !== o.expected[l.option] || !l.href.includes(`jur=${encodeURIComponent(l.jur)}`)) fail('orientation', `redirection ${l.option} → ${l.jur}`);
+            if (!all.some(x => x.id === l.jur)) fail('orientation', `fiche cible absente : ${l.jur}`);
+          }
+          return { id: j.id, fails, errors };
+        }
         if (orient) {
           const o = orient;
           if (o.questions < 6 || o.questions > 10) fail('orientation', `${o.questions} questions`);
