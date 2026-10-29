@@ -191,6 +191,8 @@ async function auditOne(browser, j, typeId = null, answers = null) {
       if (law.arts.size) {
         const bad = new Set();
         for (const m of main.matchAll(/\b(?:art(?:icle|ículo|icolo|ikel)?s?\.?|§|section|sec\.)\s*([0-9]+[A-Za-z]?(?:[.:\-][0-9]+[a-z]?)*)/gi)) {
+          // Renvoi interne aux statuts (« voir l’article 10, « Qui décide quoi » ») : pas un article de loi.
+          if (/^,\s*[«“"]/.test(main.slice(m.index + m[0].length, m.index + m[0].length + 4))) continue;
           const c = m[1].toLowerCase();
           // « 58.1 » = art. 58, al. 1 ; « 2:23b » (Boek 2, art. 23b) ; « 811-3 » tel quel.
           const alts = [c, c.split('.')[0], c.split(':').pop(), c.split('(')[0]];
