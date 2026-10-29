@@ -1173,9 +1173,11 @@
     }
     var page = (doc.pageFormat === 'a4') ? 'A4' : 'letter';
     var parts = [];
-    parts.push('<!DOCTYPE html><html lang="' + esc(doc.lang || 'fr') + '"><head><meta charset="utf-8"/>');
+    var htmlDir = /^(ar|he|iw|fa|ur|yi)$/.test(String(doc.lang || '').toLowerCase().split('-')[0]) ? ' dir="rtl"' : '';
+    parts.push('<!DOCTYPE html><html lang="' + esc(doc.lang || 'fr') + '"' + htmlDir + '><head><meta charset="utf-8"/>');
     parts.push('<meta name="viewport" content="width=device-width,initial-scale=1"/>');
     parts.push('<title>' + tx(doc.title) + '</title><style>');
+    printLang = String(doc.lang || '').toLowerCase().split('-')[0];
     parts.push(printCss(page, doc.meta && doc.meta.adopted));
     parts.push('</style></head><body>');
     parts.push('<article class="mutua-master" data-page="' + esc(page) + '">');
@@ -1193,7 +1195,7 @@
         parts.push('<p class="master-subtitle">' + tx(b.subtitle) + '</p>');
         parts.push('<table class="master-meta"><tbody>');
         (b.meta || []).forEach(function (row) {
-          parts.push('<tr><th scope="row">' + tx(row[0]) + '</th><td>' + tx(row[1]) + '</td></tr>');
+          parts.push('<tr><th scope="row">' + tx(row[0]) + '</th><td dir="auto">' + tx(row[1]) + '</td></tr>');
         });
         parts.push('</tbody></table></header>');
       } else if (b.type === 'legalNotice') {
@@ -1227,7 +1229,7 @@
         parts.push('<tbody>');
         (b.rows || []).forEach(function (row) {
           parts.push('<tr>' + row.map(function (c, k) {
-            return (b.type === 'facts' && k === 0) ? '<th scope="row">' + tx(c) + '</th>' : '<td>' + tx(c) + '</td>';
+            return (b.type === 'facts' && k === 0) ? '<th scope="row">' + tx(c) + '</th>' : '<td dir="auto">' + tx(c) + '</td>';
           }).join('') + '</tr>');
         });
         parts.push('</tbody></table></div>');
@@ -1256,7 +1258,7 @@
         var kvValue = (lang === 'fr') ? 'Valeur' : DI.t(lang, 'Value');
         parts.push('<div class="table-wrap"><table class="master-kv"><thead><tr><th scope="col">' + esc(kvField) + '</th><th scope="col">' + esc(kvValue) + '</th></tr></thead><tbody>');
         (b.rows || []).forEach(function (row) {
-          parts.push('<tr><th scope="row">' + tx(row[0]) + '</th><td>' + tx(row[1]) + '</td></tr>');
+          parts.push('<tr><th scope="row">' + tx(row[0]) + '</th><td dir="auto">' + tx(row[1]) + '</td></tr>');
         });
         parts.push('</tbody></table></div>');
       } else if (b.type === 'callout') {
@@ -1280,15 +1282,41 @@
     return parts.join('\n');
   }
 
+  // Impression HTML : mêmes polices Noto (OFL) que le PDF direct, limitées par unicode-range
+  // à leur écriture (le latin reste à la pile système ; une police n'est téléchargée que si le texte l'utilise).
+  var PRINT_FONTS = [
+    ['Mutua Noto Arabic', 'NotoSansArabic', 'U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF', true],
+    ['Mutua Noto Hebrew', 'NotoSansHebrew', 'U+0590-05FF,U+FB1D-FB4F', true],
+    ['Mutua Noto Devanagari', 'NotoSansDevanagari', 'U+0900-097F,U+A8E0-A8FF,U+1CD0-1CFF', true],
+    ['Mutua Noto Thai', 'NotoSansThai', 'U+0E00-0E7F', true],
+    ['Mutua Noto Symbols 2', 'NotoSansSymbols2', 'U+2764', false],
+  ];
+  var PRINT_CJK = { ja: 'NotoSansJP', ko: 'NotoSansKR', zh: 'NotoSansSC' };
+  var PRINT_SCRIPT_FAMILIES = PRINT_FONTS.map(function (f) { return '"' + f[0] + '",'; }).join('');
+  var PRINT_CJK_FAMILY = '"Mutua Noto CJK",';
+  var printLang = '';
+  function printFontFaces() {
+    var css = [];
+    PRINT_FONTS.forEach(function (f) {
+      css.push('@font-face{font-family:"' + f[0] + '";src:url("' + PDF_FONT_BASE + f[1] + '-Regular.ttf") format("truetype");font-weight:400;font-display:block;unicode-range:' + f[2] + ';}');
+      if (f[3]) css.push('@font-face{font-family:"' + f[0] + '";src:url("' + PDF_FONT_BASE + f[1] + '-Bold.ttf") format("truetype");font-weight:600 800;font-display:block;unicode-range:' + f[2] + ';}');
+    });
+    // CJK : une seule famille, choisie selon la langue du document (formes japonaises, coréennes ou chinoises).
+    var cjk = PRINT_CJK[printLang] || 'NotoSansSC';
+    css.push('@font-face{font-family:"Mutua Noto CJK";src:url("' + PDF_FONT_BASE + cjk + '-Regular.ttf") format("truetype");font-display:block;unicode-range:U+1100-11FF,U+2E80-2FDF,U+3000-31FF,U+3400-4DBF,U+4E00-9FFF,U+AC00-D7AF,U+F900-FAFF,U+FF00-FFEF;}');
+    return css.join('');
+  }
+
   function printCss(page, adopted) {
     var size = page === 'A4' || page === 'a4' ? 'A4' : 'letter';
     // Sobre, lisible, imprimable en noir et blanc (palette zinc de Basecoat / Tailwind v4).
     return [
+      printFontFaces(),
       '@page{size:' + size + ';margin:2cm 2cm 2.2cm 2cm;}',
       ':root{--ink:#18181b;--ink-soft:#3f3f46;--muted:#71717a;--line:#e4e4e7;--line-strong:#a1a1aa;',
       '--brand:#18181b;--wash:#fafafa;--paper:#fff;}',
       'html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);',
-      'font-family:"Inter","Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif;',
+      'font-family:' + PRINT_SCRIPT_FAMILIES + '"Inter","Source Sans 3","Segoe UI",system-ui,-apple-system,' + PRINT_CJK_FAMILY + 'sans-serif;',
       'font-size:11pt;line-height:1.6;-webkit-font-smoothing:antialiased;}',
       '.draft-banner{display:none;}',
       '.mutua-master{max-width:44rem;margin:0 auto;padding:0 2rem 3rem;background:var(--paper);overflow-wrap:anywhere;}',
@@ -1820,7 +1848,7 @@
   // chinois, japonais, coréen : Noto Sans SC/JP/KR. Devanagari (hindi, marathi) :
   // glyphes mis en forme par HarfBuzz (WASM, chargé à la demande) et dessinés en
   // contours, avec le texte Unicode invisible par-dessus (recherche, copie, lecteurs
-  // d'écran). Autres écritures complexes (thaï…) : impression navigateur.
+  // d'écran). Thaï : même chemin HarfBuzz (Noto Sans Thai), coupe des lignes par mots (Intl.Segmenter).
   var PDF_FONT_BASE = (function () {
     try {
       var s = typeof document !== 'undefined' && document.currentScript;
@@ -1848,7 +1876,7 @@
     var l = langBase(lang || '');
     var cjk = l === 'ja' ? 'jp' : l === 'ko' ? 'kr' : l === 'zh' ? 'sc'
       : /[\uAC00-\uD7AF\u1100-\u11FF]/.test(all) ? 'kr' : /[\u3040-\u30FF]/.test(all) ? 'jp' : 'sc';
-    var order = ['latin', 'arabic', 'hebrew', 'devanagari', cjk, 'symbols'].filter(function (k) { return manifest.fonts[k]; });
+    var order = ['latin', 'arabic', 'hebrew', 'devanagari', 'thai', cjk, 'symbols'].filter(function (k) { return manifest.fonts[k]; });
     var need = {}; var cache = {};
     for (var i = 0; i < all.length; i += 1) {
       var c = all.codePointAt(i); if (c > 0xffff) i += 1;
@@ -2014,12 +2042,25 @@
       if (r.k === 'arabic' && !r.neutral) return r.t;
       return Array.from(r.t).reverse().join('');
     }
+    // Thaï : pas d'espace entre les mots ; coupure aux limites de mots (Intl.Segmenter), sinon par caractère.
+    var THAI_RE = /[\u0E00-\u0E7F]/;
+    var thaiSeg = null;
+    try { if (typeof Intl !== 'undefined' && Intl.Segmenter) thaiSeg = new Intl.Segmenter('th', { granularity: 'word' }); } catch (e) { thaiSeg = null; }
+    function thaiWords(toks) {
+      var out = [];
+      toks.forEach(function (tok) {
+        if (!THAI_RE.test(tok)) { out.push(tok); return; }
+        if (thaiSeg) { Array.from(thaiSeg.segment(tok)).forEach(function (sg) { out.push(sg.segment); }); return; }
+        out.push(tok);
+      });
+      return out;
+    }
     function split(t, maxW) {
       var lines = [];
       // Chinois et japonais : coupure possible entre chaque caractère ; coréen : coupure aux espaces (mots).
       var TOK = new RegExp('\\s+|[\\u2E80-\\u2FDF\\u3000-\\u30FF\\u3100-\\u31FF\\u3400-\\u4DBF\\u4E00-\\u9FFF\\uF900-\\uFAFF\\uFF00-\\uFFEF]|[^\\s\\u2E80-\\u2FDF\\u3000-\\u30FF\\u3100-\\u31FF\\u3400-\\u4DBF\\u4E00-\\u9FFF\\uF900-\\uFAFF\\uFF00-\\uFFEF]+', 'g');
       String(t).split('\n').forEach(function (para) {
-        var toks = para.match(TOK) || [];
+        var toks = thaiWords(para.match(TOK) || []);
         var line = '';
         toks.forEach(function (tok) {
           var cand = line + tok;
@@ -2241,7 +2282,8 @@
         var wOf = function (t) { return uw && uw.width ? uw.width(t) : pdf.getTextWidth(t); };
         // ❤ en texte (U+2764, police Noto Sans Symbols 2 embarquée), en rouge comme en HTML.
         var hAt = footLine.indexOf(DOC_BRAND.heart);
-        if (hAt < 0) textAt(footLine, tx0, W - M - 60, H - 34);
+        // En RTL, les trois morceaux seraient chacun alignés à droite et se superposeraient : une seule ligne.
+        if (hAt < 0 || RTL) textAt(footLine, tx0, W - M - 60, H - 34);
         else {
           var pre = footLine.slice(0, hAt), post = footLine.slice(hAt + DOC_BRAND.heart.length);
           var xH = tx0 + wOf(pre);
@@ -2252,7 +2294,7 @@
           textAt(post, xH + wOf(DOC_BRAND.heart), W - M - 60, H - 34);
         }
         var lic = DOC_BRAND.license, at = footLine.indexOf(lic.short);
-        if (at >= 0 && typeof pdf.link === 'function') {
+        if (at >= 0 && !RTL && typeof pdf.link === 'function') {
           var wPre = wOf(footLine.slice(0, at));
           var wLic = uw && uw.width ? uw.width(lic.short) : pdf.getTextWidth(lic.short);
           pdf.link(tx0 + wPre, H - 34 - fs, wLic, fs * 1.2, { url: lic.url });
