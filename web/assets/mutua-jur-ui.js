@@ -61,8 +61,8 @@
       law: 'Governing statute',
       change: 'Change territory',
       titleCreate: 'Start a co-operative',
-      draftNote: 'Base structure for this place · same journey as every territory · verification is the user’s responsibility.',
-      softBase: 'Base structure for this place · same journey as every territory · verification is the user’s responsibility.',
+      draftNote: '',
+      softBase: '',
       softEnriched: 'Local data available · design draft for your assembly.',
       officialSource: 'Official source',
     },
@@ -114,8 +114,8 @@
       law: 'Loi applicable',
       change: 'Changer de territoire',
       titleCreate: 'Créer une coopérative',
-      draftNote: 'Structure de base pour ce territoire · même parcours partout · vérification à la charge de l’utilisateur.',
-      softBase: 'Structure de base pour ce territoire · même parcours partout · vérification à la charge de l’utilisateur.',
+      draftNote: '',
+      softBase: '',
       softEnriched: 'Données locales disponibles · brouillon d’assemblée.',
       officialSource: 'Source officielle',
     },
@@ -167,8 +167,8 @@
       law: 'Norma aplicable',
       change: 'Cambiar territorio',
       titleCreate: 'Crear una cooperativa',
-      draftNote: 'Estructura base para este territorio · el mismo recorrido en todos lados · la verificación corresponde al usuario.',
-      softBase: 'Estructura base para este territorio · el mismo recorrido en todos lados · la verificación corresponde al usuario.',
+      draftNote: '',
+      softBase: '',
       softEnriched: 'Datos locales disponibles · borrador de asamblea.',
       officialSource: 'Fuente oficial',
     },
@@ -220,7 +220,7 @@
       law: 'Maßgebliches Gesetz',
       change: 'Gebiet wechseln',
       titleCreate: 'Genossenschaft gründen',
-      draftNote: 'Die lokalen Rechtsvorlagen für dieses Gebiet befinden sich noch im Aufbau. Die Prüfung des Dokuments liegt in der Verantwortung der Nutzerin oder des Nutzers.',
+      draftNote: '',
       officialSource: 'Offizielle Quelle',
     },
     pt: {
@@ -271,7 +271,7 @@
       law: 'Norma aplicável',
       change: 'Mudar território',
       titleCreate: 'Criar uma cooperativa',
-      draftNote: 'Os modelos jurídicos locais deste território ainda estão em construção. A verificação do documento é da responsabilidade do utilizador.',
+      draftNote: '',
       officialSource: 'Fonte oficial',
     },
   };
@@ -883,12 +883,22 @@
     const share = document.getElementById('valeur-part');
     if (share) {
       const cc = iso2(meta);
-      const cur = ({
-        ar: 'ARS', br: 'BRL', ca: 'CAD', us: 'USD', gb: 'GBP',
-        eu: 'EUR', fr: 'EUR', de: 'EUR', mx: 'MXN', jp: 'JPY', au: 'AUD',
-      })[cc] || '';
-      if (cur && !share.value) share.value = cur === 'JPY' ? '1000' : '10';
+      const cur = currencyOf(cc);
+      const big = { JPY: '1000', KRW: '10000', IDR: '100000', INR: '500', PHP: '500', RUB: '1000', ARS: '1000', KES: '1000', TRY: '100', ZAR: '100', CNY: '100' };
+      share.value = big[cur] || '10';
+      share.dataset.currency = cur;
+      const lbl = document.querySelector('label[for="valeur-part"]');
+      if (lbl) lbl.textContent = (lang === 'fr' ? 'Valeur d’une part' : 'Share value') + (cur ? ' (' + cur + ')' : '');
     }
+  }
+
+  /** Devise officielle par pays (code ISO 4217). */
+  function currencyOf(cc) {
+    return ({
+      ar: 'ARS', au: 'AUD', br: 'BRL', ca: 'CAD', ch: 'CHF', cn: 'CNY', de: 'EUR', es: 'EUR', eu: 'EUR',
+      fi: 'EUR', fr: 'EUR', gb: 'GBP', id: 'IDR', in: 'INR', it: 'EUR', jp: 'JPY', ke: 'KES', kr: 'KRW',
+      mx: 'MXN', nz: 'NZD', ph: 'PHP', pt: 'EUR', ru: 'RUB', sa: 'SAR', sg: 'SGD', tr: 'TRY', us: 'USD', za: 'ZAR',
+    })[cc] || '';
   }
 
   function ensureJurIdentityHost() {
@@ -984,16 +994,8 @@
             '</span></p>'
           : '') +
         '<p class="jur-identity__meta">' +
-          '<span class="jur-identity__code" title="Jurisdiction id">' + esc(code) + '</span>' +
           (country
             ? '<span class="jur-identity__country notranslate" translate="no">' + esc(country) + '</span>'
-            : '') +
-          (statusLabel
-            ? '<span class="jur-identity__status jur-identity__status--' +
-              esc(status || 'draft') +
-              '">' +
-              esc(statusLabel) +
-              '</span>'
             : '') +
           '<a class="jur-identity__change" href="../index.html">' + esc(t(lang, 'change')) + '</a>' +
         '</p>' +
@@ -1008,26 +1010,28 @@
             coverage.depth === 'enriched' ||
             status === 'live';
           // scaffold / peer base → base structure line
-          const softKey = enriched && status !== 'scaffold' ? 'softEnriched' : 'softBase';
-          const softLine = t(lang, softKey) || t(lang, 'draftNote');
+          // Ligne sobre : « À jour au …, source : [loi] ».
           const sourceUrl =
             (runtimePack.law && runtimePack.law.source_url) ||
             (meta && meta.law && meta.law.source_url) ||
             (meta && meta.source_url) ||
             '';
-          let noteHtml =
-            '<p class="jur-identity__draft-note" data-soft-transparency="' +
-            (enriched && status !== 'scaffold' ? 'local' : 'base') +
-            '">' +
-            esc(softLine);
+          const asOf = runtimePack.lastVerified || runtimePack.generatedAt || (meta && meta.generatedAt) || '';
+          let asOfText = '';
+          if (asOf) {
+            try {
+              asOfText = new Date(asOf).toLocaleDateString(lang === 'fr' ? 'fr-CA' : (lang || 'en'), { year: 'numeric', month: 'long', day: 'numeric' });
+            } catch (_) { asOfText = String(asOf).slice(0, 10); }
+          }
+          const lawLabel = law || t(lang, 'officialSource');
+          let noteHtml = '<p class="jur-identity__draft-note" data-soft-transparency="' + (enriched ? 'local' : 'base') + '">';
+          if (asOfText) noteHtml += esc((lang === 'fr' ? 'À jour au ' : lang === 'es' ? 'Actualizado al ' : lang === 'de' ? 'Stand: ' : lang === 'pt' ? 'Atualizado em ' : 'Up to date as of ') + asOfText) + ' · ';
+          noteHtml += esc(lang === 'fr' ? 'source : ' : lang === 'es' ? 'fuente: ' : lang === 'de' ? 'Quelle: ' : lang === 'pt' ? 'fonte: ' : 'source: ');
           // Allow https and http (some national portals still use http, e.g. pravo.gov.ru)
           if (sourceUrl && /^https?:\/\//i.test(sourceUrl)) {
-            noteHtml +=
-              ' <a href="' +
-              esc(sourceUrl) +
-              '" target="_blank" rel="noopener noreferrer">' +
-              esc(t(lang, 'officialSource')) +
-              '</a>.';
+            noteHtml += '<a href="' + esc(sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(lawLabel) + '</a>';
+          } else {
+            noteHtml += esc(lawLabel);
           }
           return noteHtml + '</p>';
         })() +
