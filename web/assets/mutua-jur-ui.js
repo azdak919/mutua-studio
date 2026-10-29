@@ -219,7 +219,6 @@
       titleCreate: 'Crear una cooperativa',
       draftNote: '',
       softBase: '',
-      softEnriched: 'Dades locals disponibles.',
       officialSource: 'Font oficial',
     },
     de: {
