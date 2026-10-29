@@ -169,3 +169,35 @@
     "Day-to-day management": "Svakodnevno upravljanje"
   });
 })();
+/* Postes du conseil et règles optionnelles */
+(function () {
+  var D = (window.MutuaI18n || {}).hr;
+  if (!D) return;
+  Object.assign(D, {
+    "Board role titles": "Nazivi funkcija u upravi",
+    "Choose the title used for each role. Roles required by law cannot be removed.": "Odaberite naziv za svaku funkciju. Funkcije koje zakon zahtijeva ne mogu se ukloniti.",
+    "Chairs the board and the assembly": "Predsjeda upravom i skupštinom",
+    "Replaces the chair when absent": "Zamjenjuje predsjednika u odsutnosti",
+    "Keeps the minutes and the records": "Vodi zapisnike i evidencije",
+    "Keeps the accounts": "Vodi račune",
+    "Chair": "Predsjedništvo",
+    "Vice-chair": "Potpredsjedništvo",
+    "Secretary": "Tajnik",
+    "Treasurer": "Blagajnik",
+    "Coordinator": "Koordinacija",
+    "Spokesperson": "Glasnogovornik",
+    "Custom title": "Slobodan naziv",
+    "Required by law": "Zahtijeva zakon",
+    "Prudent default": "Oprezna zadana postavka",
+    "These roles cannot be held by the same person:": "Ove funkcije ne smije obnašati ista osoba:",
+    "Not allowed by the applicable law.": "Nije dopušteno mjerodavnim zakonom.",
+    "Optional rules": "Neobavezna pravila",
+    "Proxy voting": "Glasovanje putem punomoći",
+    "A member who cannot attend may give a written proxy to another member. Each person holds at most one proxy.": "Član koji ne može doći može dati pisanu punomoć drugom članu. Svaka osoba ima najviše jednu punomoć.",
+    "Discipline with appeal to a panel": "Stegovni postupak sa žalbom povjerenstvu",
+    "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "Član se može žaliti na sankciju 3 člana koji nisu u upravi. Inače žalba ide skupštini.",
+    "Dormancy plan": "Plan mirovanja",
+    "After 24 months without activity, the remaining assets go to a sister co-operative.": "Nakon 24 mjeseca bez aktivnosti preostala imovina prelazi na sestrinsku zadrugu.",
+    "Who decides what": "Tko što odlučuje"
+  });
+})();

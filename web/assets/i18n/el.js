@@ -169,3 +169,35 @@
     "Day-to-day management": "Τρέχουσα διαχείριση"
   });
 })();
+/* Postes du conseil et règles optionnelles */
+(function () {
+  var D = (window.MutuaI18n || {}).el;
+  if (!D) return;
+  Object.assign(D, {
+    "Board role titles": "Τίτλοι ρόλων του συμβουλίου",
+    "Choose the title used for each role. Roles required by law cannot be removed.": "Επιλέξτε τον τίτλο κάθε ρόλου. Οι ρόλοι που απαιτεί ο νόμος δεν αφαιρούνται.",
+    "Chairs the board and the assembly": "Προεδρεύει του συμβουλίου και της συνέλευσης",
+    "Replaces the chair when absent": "Αναπληρώνει την προεδρία όταν απουσιάζει",
+    "Keeps the minutes and the records": "Τηρεί τα πρακτικά και τα μητρώα",
+    "Keeps the accounts": "Τηρεί τους λογαριασμούς",
+    "Chair": "Προεδρία",
+    "Vice-chair": "Αντιπροεδρία",
+    "Secretary": "Γραμματεία",
+    "Treasurer": "Ταμίας",
+    "Coordinator": "Συντονισμός",
+    "Spokesperson": "Εκπρόσωπος",
+    "Custom title": "Ελεύθερος τίτλος",
+    "Required by law": "Απαιτείται από τον νόμο",
+    "Prudent default": "Συνετή προεπιλογή",
+    "These roles cannot be held by the same person:": "Αυτοί οι ρόλοι δεν μπορούν να ασκούνται από το ίδιο πρόσωπο:",
+    "Not allowed by the applicable law.": "Δεν επιτρέπεται από τον εφαρμοστέο νόμο.",
+    "Optional rules": "Προαιρετικοί κανόνες",
+    "Proxy voting": "Ψήφος μέσω εξουσιοδότησης",
+    "A member who cannot attend may give a written proxy to another member. Each person holds at most one proxy.": "Μέλος που δεν μπορεί να παραστεί μπορεί να δώσει γραπτή εξουσιοδότηση σε άλλο μέλος. Κάθε πρόσωπο έχει το πολύ μία εξουσιοδότηση.",
+    "Discipline with appeal to a panel": "Πειθαρχία με προσφυγή σε επιτροπή",
+    "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "Ένα μέλος μπορεί να προσφύγει κατά κύρωσης σε 3 μέλη εκτός συμβουλίου. Διαφορετικά, η προσφυγή πηγαίνει στη συνέλευση.",
+    "Dormancy plan": "Σχέδιο αδράνειας",
+    "After 24 months without activity, the remaining assets go to a sister co-operative.": "Μετά από 24 μήνες χωρίς δραστηριότητα, η υπόλοιπη περιουσία περνά σε αδελφό συνεταιρισμό.",
+    "Who decides what": "Ποιος αποφασίζει τι"
+  });
+})();

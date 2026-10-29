@@ -169,3 +169,35 @@
     "Day-to-day management": "रोज़मर्रा का प्रबंधन"
   });
 })();
+/* Postes du conseil et règles optionnelles */
+(function () {
+  var D = (window.MutuaI18n || {}).hi;
+  if (!D) return;
+  Object.assign(D, {
+    "Board role titles": "बोर्ड भूमिकाओं के नाम",
+    "Choose the title used for each role. Roles required by law cannot be removed.": "हर भूमिका के लिए नाम चुनें। कानून द्वारा आवश्यक भूमिकाएँ हटाई नहीं जा सकतीं।",
+    "Chairs the board and the assembly": "बोर्ड और सभा की अध्यक्षता करता है",
+    "Replaces the chair when absent": "अनुपस्थिति में अध्यक्ष का स्थान लेता है",
+    "Keeps the minutes and the records": "कार्यवृत्त और अभिलेख रखता है",
+    "Keeps the accounts": "खाते रखता है",
+    "Chair": "अध्यक्ष",
+    "Vice-chair": "उपाध्यक्ष",
+    "Secretary": "सचिव",
+    "Treasurer": "कोषाध्यक्ष",
+    "Coordinator": "समन्वयक",
+    "Spokesperson": "प्रवक्ता",
+    "Custom title": "अपना नाम",
+    "Required by law": "कानून द्वारा आवश्यक",
+    "Prudent default": "सावधान डिफ़ॉल्ट",
+    "These roles cannot be held by the same person:": "ये भूमिकाएँ एक ही व्यक्ति के पास नहीं हो सकतीं:",
+    "Not allowed by the applicable law.": "लागू कानून के तहत अनुमति नहीं।",
+    "Optional rules": "वैकल्पिक नियम",
+    "Proxy voting": "प्रॉक्सी से मतदान",
+    "A member who cannot attend may give a written proxy to another member. Each person holds at most one proxy.": "जो सदस्य उपस्थित नहीं हो सकता, वह किसी अन्य सदस्य को लिखित प्रॉक्सी दे सकता है। हर व्यक्ति अधिकतम एक प्रॉक्सी रखता है।",
+    "Discipline with appeal to a panel": "समिति में अपील के साथ अनुशासन",
+    "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "सदस्य किसी दंड के विरुद्ध बोर्ड से बाहर के 3 सदस्यों के पास अपील कर सकता है। अन्यथा अपील सभा में जाती है।",
+    "Dormancy plan": "निष्क्रियता योजना",
+    "After 24 months without activity, the remaining assets go to a sister co-operative.": "24 महीने बिना गतिविधि के बाद शेष संपत्ति किसी सहयोगी सहकारी संस्था को जाती है।",
+    "Who decides what": "कौन क्या तय करता है"
+  });
+})();

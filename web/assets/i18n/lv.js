@@ -169,3 +169,35 @@
     "Day-to-day management": "Ikdienas vadība"
   });
 })();
+/* Postes du conseil et règles optionnelles */
+(function () {
+  var D = (window.MutuaI18n || {}).lv;
+  if (!D) return;
+  Object.assign(D, {
+    "Board role titles": "Valdes amatu nosaukumi",
+    "Choose the title used for each role. Roles required by law cannot be removed.": "Izvēlieties katra amata nosaukumu. Likumā prasītos amatus nevar noņemt.",
+    "Chairs the board and the assembly": "Vada valdi un sapulci",
+    "Replaces the chair when absent": "Aizvieto priekšsēdētāju prombūtnē",
+    "Keeps the minutes and the records": "Kārto protokolus un reģistrus",
+    "Keeps the accounts": "Kārto grāmatvedību",
+    "Chair": "Priekšsēdētājs",
+    "Vice-chair": "Priekšsēdētāja vietnieks",
+    "Secretary": "Sekretārs",
+    "Treasurer": "Kasieris",
+    "Coordinator": "Koordinators",
+    "Spokesperson": "Preses pārstāvis",
+    "Custom title": "Brīvs nosaukums",
+    "Required by law": "Prasa likums",
+    "Prudent default": "Piesardzīgs noklusējums",
+    "These roles cannot be held by the same person:": "Šos amatus nedrīkst ieņemt viena un tā pati persona:",
+    "Not allowed by the applicable law.": "Piemērojamais likums neatļauj.",
+    "Optional rules": "Izvēles noteikumi",
+    "Proxy voting": "Balsošana ar pilnvaru",
+    "A member who cannot attend may give a written proxy to another member. Each person holds at most one proxy.": "Biedrs, kas nevar ierasties, var dot rakstisku pilnvaru citam biedram. Katrai personai ir ne vairāk kā viena pilnvara.",
+    "Discipline with appeal to a panel": "Disciplīna ar pārsūdzību komisijai",
+    "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "Biedrs var pārsūdzēt sodu 3 biedriem, kuri nav valdē. Citādi pārsūdzība nonāk sapulcē.",
+    "Dormancy plan": "Snaudas plāns",
+    "After 24 months without activity, the remaining assets go to a sister co-operative.": "Pēc 24 mēnešiem bez darbības atlikušie līdzekļi pāriet māsas kooperatīvam.",
+    "Who decides what": "Kas ko izlemj"
+  });
+})();

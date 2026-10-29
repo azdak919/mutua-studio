@@ -169,3 +169,35 @@
     "Day-to-day management": "Igapäevane juhtimine"
   });
 })();
+/* Postes du conseil et règles optionnelles */
+(function () {
+  var D = (window.MutuaI18n || {}).et;
+  if (!D) return;
+  Object.assign(D, {
+    "Board role titles": "Juhatuse ametite nimetused",
+    "Choose the title used for each role. Roles required by law cannot be removed.": "Valige iga ameti nimetus. Seadusega nõutud ameteid ei saa eemaldada.",
+    "Chairs the board and the assembly": "Juhatab juhatust ja üldkoosolekut",
+    "Replaces the chair when absent": "Asendab esimeest tema äraolekul",
+    "Keeps the minutes and the records": "Peab protokolle ja registreid",
+    "Keeps the accounts": "Peab raamatupidamist",
+    "Chair": "Esimees",
+    "Vice-chair": "Aseesimees",
+    "Secretary": "Sekretär",
+    "Treasurer": "Laekur",
+    "Coordinator": "Koordinaator",
+    "Spokesperson": "Pressiesindaja",
+    "Custom title": "Vaba nimetus",
+    "Required by law": "Seadusega nõutud",
+    "Prudent default": "Ettevaatlik vaikeväärtus",
+    "These roles cannot be held by the same person:": "Neid ameteid ei tohi pidada sama isik:",
+    "Not allowed by the applicable law.": "Kohaldatav seadus ei luba.",
+    "Optional rules": "Valikulised reeglid",
+    "Proxy voting": "Volikirjaga hääletamine",
+    "A member who cannot attend may give a written proxy to another member. Each person holds at most one proxy.": "Liige, kes ei saa osaleda, võib anda teisele liikmele kirjaliku volikirja. Igal isikul on kõige rohkem üks volikiri.",
+    "Discipline with appeal to a panel": "Distsipliin koos kaebusega komisjonile",
+    "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "Liige võib karistuse vaidlustada 3 liikme ees, kes ei kuulu juhatusse. Muidu läheb kaebus üldkoosolekule.",
+    "Dormancy plan": "Uinumiskava",
+    "After 24 months without activity, the remaining assets go to a sister co-operative.": "Pärast 24 kuud tegevuseta läheb ülejäänud vara sõsarühistule.",
+    "Who decides what": "Kes mida otsustab"
+  });
+})();

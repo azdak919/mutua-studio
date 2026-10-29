@@ -247,3 +247,34 @@
   })(window.MutuaI18n.nl, window.MutuaI18nRules.nl);
   /* étapes 2 à 5 (fin) */
 })();
+/* Postes du conseil et règles optionnelles */
+(function () {
+  var D = (window.MutuaI18n || {}).nl;
+  if (!D) return;
+  Object.assign(D, {
+    "Board role titles": "Titels van de bestuursfuncties",
+    "Choose the title used for each role. Roles required by law cannot be removed.": "Kies de titel voor elke functie. Wettelijk verplichte functies kunnen niet worden verwijderd.",
+    "Chairs the board and the assembly": "Zit het bestuur en de vergadering voor",
+    "Replaces the chair when absent": "Vervangt de voorzitter bij afwezigheid",
+    "Keeps the minutes and the records": "Houdt de notulen en registers bij",
+    "Keeps the accounts": "Houdt de rekeningen bij",
+    "Chair": "Voorzitter",
+    "Vice-chair": "Vicevoorzitter",
+    "Secretary": "Secretaris",
+    "Treasurer": "Penningmeester",
+    "Coordinator": "Coördinator",
+    "Spokesperson": "Woordvoerder",
+    "Custom title": "Eigen titel",
+    "Required by law": "Wettelijk verplicht",
+    "Prudent default": "Voorzichtige standaard",
+    "These roles cannot be held by the same person:": "Deze functies mogen niet door dezelfde persoon worden uitgeoefend:",
+    "Not allowed by the applicable law.": "Niet toegestaan door de toepasselijke wet.",
+    "Optional rules": "Optionele regels",
+    "Proxy voting": "Stemmen bij volmacht",
+    "A member who cannot attend may give a written proxy to another member. Each person holds at most one proxy.": "Een lid dat niet aanwezig kan zijn, mag een schriftelijke volmacht geven aan een ander lid. Elke persoon heeft ten hoogste één volmacht.",
+    "Discipline with appeal to a panel": "Tucht met beroep bij een commissie",
+    "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "Een lid kan tegen een sanctie in beroep gaan bij 3 leden die niet in het bestuur zitten. Anders gaat het beroep naar de vergadering.",
+    "Dormancy plan": "Slaapplan",
+    "After 24 months without activity, the remaining assets go to a sister co-operative.": "Na 24 maanden zonder activiteit gaan de resterende bezittingen naar een zustercoöperatie."
+  });
+})();

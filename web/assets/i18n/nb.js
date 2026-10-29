@@ -244,3 +244,34 @@
   })(window.MutuaI18n.nb, window.MutuaI18nRules.nb);
   /* étapes 2 à 5 (fin) */
 })();
+/* Postes du conseil et règles optionnelles */
+(function () {
+  var D = (window.MutuaI18n || {}).nb;
+  if (!D) return;
+  Object.assign(D, {
+    "Board role titles": "Titler på styrevervene",
+    "Choose the title used for each role. Roles required by law cannot be removed.": "Velg tittelen for hvert verv. Verv som loven krever, kan ikke fjernes.",
+    "Chairs the board and the assembly": "Leder styret og årsmøtet",
+    "Replaces the chair when absent": "Trer inn for lederen ved fravær",
+    "Keeps the minutes and the records": "Fører protokoller og registre",
+    "Keeps the accounts": "Fører regnskapet",
+    "Chair": "Styreleder",
+    "Vice-chair": "Nestleder",
+    "Secretary": "Sekretær",
+    "Treasurer": "Kasserer",
+    "Coordinator": "Koordinator",
+    "Spokesperson": "Talsperson",
+    "Custom title": "Egen tittel",
+    "Required by law": "Kreves av loven",
+    "Prudent default": "Forsiktig standard",
+    "These roles cannot be held by the same person:": "Disse vervene kan ikke innehas av samme person:",
+    "Not allowed by the applicable law.": "Ikke tillatt etter gjeldende lov.",
+    "Optional rules": "Valgfrie regler",
+    "Proxy voting": "Stemmegivning med fullmakt",
+    "A member who cannot attend may give a written proxy to another member. Each person holds at most one proxy.": "Et medlem som ikke kan delta, kan gi et annet medlem skriftlig fullmakt. Hver person har høyst én fullmakt.",
+    "Discipline with appeal to a panel": "Disiplin med klage til et utvalg",
+    "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "Et medlem kan klage på en sanksjon til 3 medlemmer som ikke sitter i styret. Ellers går klagen til årsmøtet.",
+    "Dormancy plan": "Hvileplan",
+    "After 24 months without activity, the remaining assets go to a sister co-operative.": "Etter 24 måneder uten aktivitet går de gjenværende midlene til et søsterkooperativ."
+  });
+})();

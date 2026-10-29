@@ -169,3 +169,35 @@
     "Day-to-day management": "Conducere curentă"
   });
 })();
+/* Postes du conseil et règles optionnelles */
+(function () {
+  var D = (window.MutuaI18n || {}).ro;
+  if (!D) return;
+  Object.assign(D, {
+    "Board role titles": "Denumirile funcțiilor din consiliu",
+    "Choose the title used for each role. Roles required by law cannot be removed.": "Alegeți denumirea fiecărei funcții. Funcțiile cerute de lege nu pot fi eliminate.",
+    "Chairs the board and the assembly": "Prezidează consiliul și adunarea",
+    "Replaces the chair when absent": "Înlocuiește președinția în lipsă",
+    "Keeps the minutes and the records": "Ține procesele-verbale și registrele",
+    "Keeps the accounts": "Ține conturile",
+    "Chair": "Președinție",
+    "Vice-chair": "Vicepreședinție",
+    "Secretary": "Secretar",
+    "Treasurer": "Trezorier",
+    "Coordinator": "Coordonare",
+    "Spokesperson": "Purtător de cuvânt",
+    "Custom title": "Denumire liberă",
+    "Required by law": "Cerut de lege",
+    "Prudent default": "Valoare implicită prudentă",
+    "These roles cannot be held by the same person:": "Aceste funcții nu pot fi deținute de aceeași persoană:",
+    "Not allowed by the applicable law.": "Nepermis de legea aplicabilă.",
+    "Optional rules": "Reguli opționale",
+    "Proxy voting": "Vot prin procură",
+    "A member who cannot attend may give a written proxy to another member. Each person holds at most one proxy.": "Un membru care nu poate participa poate da o procură scrisă altui membru. Fiecare persoană deține cel mult o procură.",
+    "Discipline with appeal to a panel": "Disciplină cu apel la un comitet",
+    "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "Un membru poate contesta o sancțiune în fața a 3 membri care nu fac parte din consiliu. Altfel, apelul merge la adunare.",
+    "Dormancy plan": "Plan de inactivitate",
+    "After 24 months without activity, the remaining assets go to a sister co-operative.": "După 24 de luni fără activitate, bunurile rămase trec la o cooperativă soră.",
+    "Who decides what": "Cine ce decide"
+  });
+})();

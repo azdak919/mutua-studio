@@ -375,9 +375,13 @@
     return pack[source] || source;
   }
 
+  // Titres choisis par la coop (model.roleTitles), valables pour tout le document en cours.
+  var ROLE_TITLES = {};
   function humanId(id, lang) {
     if (id == null || id === '') return '—';
     var s = String(id).trim();
+    if (ROLE_TITLES[s]) return ROLE_TITLES[s];
+    if (s === 'chair' && ROLE_TITLES['board.chair']) return ROLE_TITLES['board.chair'];
     var pack = loc(ID_LABELS, lang);
     if (pack[s]) return pack[s];
     // Cross-lang cleanup: FR labels sometimes leak from engine when doc is EN
@@ -766,6 +770,7 @@
     var lang = ctx.lang;
     var modules = ctx.modules;
     var model = ctx.model;
+    ROLE_TITLES = (model && model.roleTitles) || {};
     var packMeta = ctx.packMeta;
     var identity = ctx.identity;
     var mission = ctx.mission;
@@ -927,7 +932,10 @@
         gaRule.noticeDays != null ? DI.pickF(fr, 'Notice of meeting: at least {n} days.', { n: gaRule.noticeDays }) : null,
         quorumLine(gaRule, fr),
         gaRule.alternateConvocationRole
-          ? DI.pickF(fr, 'If the chair does not call the meeting, it is called by: {r}.', { r: humanId(gaRule.alternateConvocationRole, lang) })
+          ? DI.pickF(fr, 'If the person in the role of {c} does not call the meeting, it is called by: {r}.', { c: humanId('board.chair', lang), r: humanId(gaRule.alternateConvocationRole, lang) })
+          : null,
+        gaRule.proxy
+          ? DI.pick(fr, 'A member who cannot attend may give a written proxy to another member. Each person may hold at most one proxy.')
           : null,
         gaRule.reconveneDays
           ? DI.pickF(fr, 'If quorum is not reached, the assembly is called again within {n} days. At the third meeting called for the same agenda, the members present may decide. Amending the charter or removing a director still requires at least {p}% of members present.', { n: gaRule.reconveneDays, p: Math.round((gaRule.quorumProtectedFraction || 0.2) * 100) })
@@ -941,25 +949,47 @@
       boardRule && boardRule.noticeDays != null ? DI.pickF(fr, 'Board meetings: notice of at least {n} days.', { n: boardRule.noticeDays }) : null,
       boardRule ? quorumLine(boardRule, fr) : null,
       DI.pick(fr, 'Director term: ') + plural(term0, DI.pick(fr, 'year'), DI.pick(fr, 'years')) + '.',
-      cont.staggeredElections ? DI.pick(fr, 'Elections are staggered: part of the board is renewed each year.') : null,
+      cont.staggeredElections ? DI.pick(fr, 'Elections are staggered: about half of the board is elected each year.') : null,
       cont.noCandidateRule && cont.noCandidateRule.cooptationDays
         ? DI.pickF(fr, 'If no one runs for a board seat, the board appoints a member within {n} days. The next assembly confirms this choice or holds an election. Until then, a director may temporarily hold two roles.', { n: cont.noCandidateRule.cooptationDays })
         : null,
     ].filter(Boolean);
     var vacancy = (cont.vacancyRules || []).map(function (v) {
+      if (v.trigger === 'chair' && v.appointmentAuthority === 'board') {
+        return DI.pickF(fr, 'If the role of {c} becomes vacant, the board appoints a replacement until the next assembly.', { c: humanId('board.chair', lang) });
+      }
+      if (v.trigger === 'majority_board' && v.appointmentAuthority === 'general_assembly' && v.assemblyWithinDays) {
+        return DI.pickF(fr, 'If more than half of the board seats become vacant, a members’ assembly is called within {n} days to fill them.', { n: v.assemblyWithinDays });
+      }
       var VS = {
-        'chair|board': 'If the chair becomes vacant, the board appoints a replacement until the next assembly.',
         'single|board': 'If a board seat becomes vacant, the board appoints a replacement until the next assembly.',
         'majority_board|general_assembly': 'If more than half of the board seats become vacant, a members’ assembly is called to fill them.',
       }[v.trigger + '|' + v.appointmentAuthority];
       if (VS) return DI.pick(fr, VS);
       return DI.pickF(fr, '{t} vacant: filled by {a} until the next assembly.', { t: humanId(v.trigger, lang), a: humanId(v.appointmentAuthority, lang) });
     });
+    // Postes du conseil : titres choisis, postes imposés par la loi, cumuls interdits.
+    var roleList = (model.roles || []).filter(function (r) { return r && r.canonical_id && /^board\./.test(r.canonical_id); });
+    var officerBlocks = [];
+    if (roleList.length) {
+      officerBlocks.push(P(DI.pickF(fr, 'The board chooses among its directors: {list}.', { list: roleList.map(function (r) { return humanId(r.canonical_id, lang); }).join(', ') })));
+      var reqRoles = roleList.filter(function (r) { return r.requiredByLaw; });
+      if (reqRoles.length) {
+        var reqList = reqRoles.map(function (r) { return humanId(r.canonical_id, lang) + (r.lawRef ? ' (' + r.lawRef + ')' : ''); }).join(', ');
+        officerBlocks.push(P(model.boardRolesLaw && model.boardRolesLaw.confirmed
+          ? DI.pickF(fr, 'Required by law: {list}.', { list: reqList })
+          : DI.pickF(fr, 'Required by these rules: {list}.', { list: reqList })));
+      }
+      (model.incompatibleRoles || []).forEach(function (pair) {
+        officerBlocks.push(P(DI.pickF(fr, 'These roles can never be held by the same person, even temporarily: {a} and {b}.', { a: pair[0], b: pair[1] })));
+      });
+    }
     out.governance = {
       title: DI.pick(fr, 'Board of directors'),
       blocks: [
         P(boardSizeLine(board.sizeTarget)),
         P(DI.pick(fr, 'The board runs day-to-day affairs. It cannot use the powers reserved to the assembly.')),
+      ].concat(officerBlocks).concat([
         UL(boardItems),
         vacancy.length ? H2('1', DI.pick(fr, 'Vacant seats')) : null,
         vacancy.length ? UL(vacancy) : null,
@@ -968,7 +998,7 @@
         cont.archiveCustodyRole || cont.digitalAccessTransfer || cont.bankingAuthorityTransfer
           ? P(DI.pickF(fr, 'Archives are kept by: {r}. When a director leaves, bank and online access are handed over to the board.', { r: humanId(cont.archiveCustodyRole || 'board.secretary', lang) }))
           : null,
-      ].filter(Boolean),
+      ]).filter(Boolean),
     };
 
     out.anti_capture = {
@@ -982,8 +1012,8 @@
           DI.pickF(fr, Number(term0) > 1
             ? '{n}-year terms; at most {max} consecutive terms, then a break of at least one year.'
             : '{n}-year term; at most {max} consecutive terms, then a break of at least one year.', { n: term0, max: maxCons }),
-          DI.pick(fr, 'A tied vote means the motion is rejected. The chair has no casting vote.'),
-          DI.pick(fr, 'The chair cannot force a vote. An item requested by the board or by 10% of members goes on the agenda.'),
+          DI.pickF(fr, 'A tied vote means the motion is rejected. The person in the role of {c} has no casting vote.', { c: humanId('board.chair', lang) }),
+          DI.pickF(fr, 'The person in the role of {c} cannot force a vote. An item requested by the board or by 10% of members goes on the agenda.', { c: humanId('board.chair', lang) }),
           DI.pick(fr, 'Amending the mission or the bylaws requires two thirds of votes cast at the assembly; dissolution or conversion into another type of company requires three quarters.'),
         ]),
       ],
@@ -1028,6 +1058,9 @@
       ].filter(Boolean),
     };
 
+    var dp = model.dueProcess || {};
+    var discAppealPanel = dp.disciplinary && dp.disciplinary.appealBody === 'panel';
+    var removal = dp.removal || null;
     out.due_process = {
       title: DI.pick(fr, 'Conflicts of interest and discipline'),
       blocks: [
@@ -1037,8 +1070,16 @@
         OL(DI.pickAll(fr, ['Direct discussion between the people involved.', 'Mediation by a neutral person or by the federation.', 'Decision by the assembly or arbitration.'])),
         P(DI.pick(fr, 'Graduated sanctions: warning, then suspension, then expulsion by the assembly. The member always has the right to be heard.')),
         H2('3', DI.pick(fr, 'A fair procedure')),
-        P(DI.pick(fr, 'Before any sanction, the member receives the facts in writing, has time to answer and is heard by a neutral decision-maker. The decision is written, gives its reasons and fits the fault. The member can appeal it to the assembly. The file stays confidential and is kept.')),
-      ],
+        P(discAppealPanel
+          ? DI.pick(fr, 'Before any sanction, the member receives the facts in writing, has time to answer and is heard by a neutral decision-maker. The decision is written, gives its reasons and fits the fault. The member can appeal it to a panel of 3 members who do not sit on the board. The file stays confidential and is kept.')
+          : DI.pick(fr, 'Before any sanction, the member receives the facts in writing, has time to answer and is heard by a neutral decision-maker. The decision is written, gives its reasons and fits the fault. The member can appeal it to the assembly. The file stays confidential and is kept.')),
+        removal && removal.noticeDays
+          ? H2('4', DI.pick(fr, 'Removing a director'))
+          : null,
+        removal && removal.noticeDays
+          ? P(DI.pickF(fr, 'A director may be removed by two thirds of votes cast at an assembly, after written notice of at least {n} days and after being heard.', { n: removal.noticeDays }))
+          : null,
+      ].filter(Boolean),
     };
 
     var em = (modules.internalBylaws && modules.internalBylaws.emergency) || model.emergency || {};
@@ -1051,8 +1092,8 @@
             DI.pick(fr, 'Who may act: ') + humanId(em.holderRoleOrBody, lang),
             DI.pick(fr, 'What they may do: temporary measures to protect the co-operative, nothing more.'),
             em.requiresRatification && em.ratificationBody
-              ? DI.pickF(fr, 'Approval within {n} days by: {b}. Otherwise, the measures end.', { b: humanId(em.ratificationBody, lang), n: em.ratificationDays != null ? em.ratificationDays : 14 })
-              : DI.pick(fr, 'Approval: by the members’ assembly at its next meeting. Otherwise, the measures end.'),
+              ? DI.pickF(fr, 'Approval within {n} days by: {b}. Otherwise, the measures are void.', { b: humanId(em.ratificationBody, lang), n: em.ratificationDays != null ? em.ratificationDays : 14 })
+              : DI.pick(fr, 'Approval: by the members’ assembly at its next meeting. Otherwise, the measures are void.'),
           ]),
         ]
         : [P(DI.pick(fr, 'No one has special emergency powers. Urgent decisions follow the usual rules.'))],
@@ -1074,6 +1115,9 @@
         model.amendmentNoticeDays
           ? P(DI.pickF(fr, 'The text of any proposed charter amendment is sent to members at least {n} days before the assembly.', { n: model.amendmentNoticeDays }))
           : null,
+        model.amendmentNoticeDays
+          ? P(DI.pick(fr, 'No amendment to that text may be proposed during the assembly itself.'))
+          : null,
         model.conflictRule && model.conflictRule.charterPrevails
           ? P(DI.pick(fr, 'If two documents of the co-operative contradict each other, the charter prevails. In case of doubt, rules are read in the light of the mission. The board decides how to apply them; the assembly may overturn that decision.'))
           : null,
@@ -1087,6 +1131,9 @@
       blocks: [
         ina.defined && ina.triggerMonths
           ? P(DI.pickF(fr, 'After {n} months without activity, the board calls the assembly to decide whether to restart or dissolve the co-operative.', { n: ina.triggerMonths }))
+          : null,
+        ina.defined && ina.assetsToSisterCoop
+          ? P(DI.pick(fr, 'If the co-operative stays inactive, its remaining assets go to a sister co-operative with a similar purpose, once debts are paid.'))
           : null,
         P(DI.pickF(fr, 'Only this body can dissolve the co-operative: {b}.', { b: humanId(dis.ownerBody || 'general_assembly', lang) })),
         S && SV ? P(SV.assetLockSentence(S, fr)) : null,

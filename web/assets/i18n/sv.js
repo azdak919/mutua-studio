@@ -244,3 +244,34 @@
   })(window.MutuaI18n.sv, window.MutuaI18nRules.sv);
   /* étapes 2 à 5 (fin) */
 })();
+/* Postes du conseil et règles optionnelles */
+(function () {
+  var D = (window.MutuaI18n || {}).sv;
+  if (!D) return;
+  Object.assign(D, {
+    "Board role titles": "Titlar för styrelseuppdragen",
+    "Choose the title used for each role. Roles required by law cannot be removed.": "Välj titel för varje uppdrag. Uppdrag som lagen kräver kan inte tas bort.",
+    "Chairs the board and the assembly": "Leder styrelsen och stämman",
+    "Replaces the chair when absent": "Ersätter ordföranden vid frånvaro",
+    "Keeps the minutes and the records": "För protokoll och register",
+    "Keeps the accounts": "Sköter räkenskaperna",
+    "Chair": "Ordförande",
+    "Vice-chair": "Vice ordförande",
+    "Secretary": "Sekreterare",
+    "Treasurer": "Kassör",
+    "Coordinator": "Samordnare",
+    "Spokesperson": "Talesperson",
+    "Custom title": "Egen titel",
+    "Required by law": "Krävs enligt lag",
+    "Prudent default": "Försiktig standard",
+    "These roles cannot be held by the same person:": "Dessa uppdrag får inte innehas av samma person:",
+    "Not allowed by the applicable law.": "Inte tillåtet enligt tillämplig lag.",
+    "Optional rules": "Valfria regler",
+    "Proxy voting": "Röstning genom ombud",
+    "A member who cannot attend may give a written proxy to another member. Each person holds at most one proxy.": "En medlem som inte kan delta får ge en annan medlem skriftlig fullmakt. Varje person har högst en fullmakt.",
+    "Discipline with appeal to a panel": "Disciplin med överklagande till en nämnd",
+    "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "En medlem kan överklaga en sanktion till 3 medlemmar som inte sitter i styrelsen. Annars går överklagandet till stämman.",
+    "Dormancy plan": "Vilande plan",
+    "After 24 months without activity, the remaining assets go to a sister co-operative.": "Efter 24 månader utan verksamhet går de återstående tillgångarna till ett systerkooperativ."
+  });
+})();

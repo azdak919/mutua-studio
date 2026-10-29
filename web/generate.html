@@ -330,11 +330,43 @@
             <option value="9">9</option>
           </select>
         </div>
-        <div class="q-block">
-          <p class="q-block__title">What internal name for the chair? <span class="text-muted fw-400">(optional)</span></p>
-          <input type="text" id="gov-chair-org-label" class="form-input input" placeholder="e.g. Chair">
+        <div class="q-block" id="gov-roles">
+          <p class="q-block__title">Board role titles</p>
+          <p class="text-sm text-muted-foreground">Choose the title used for each role. Roles required by law cannot be removed.</p>
+          <div class="role-row" data-role="chair">
+            <label class="check-row"><input type="checkbox" id="role-on-chair" checked> <span class="role-row__fn">Chairs the board and the assembly</span></label>
+            <div class="role-row__fields">
+              <select id="role-title-chair" class="form-input select" aria-label="Chairs the board and the assembly"><option value="chair" selected>Chair</option><option value="vice_chair">Vice-chair</option><option value="secretary">Secretary</option><option value="treasurer">Treasurer</option><option value="coordination">Coordinator</option><option value="spokesperson">Spokesperson</option><option value="custom">Custom title</option></select>
+              <input type="text" id="role-custom-chair" class="form-input input" placeholder="Custom title" aria-label="Custom title" hidden>
+            </div>
+            <p class="role-row__law text-sm text-muted-foreground" id="role-law-chair" hidden></p>
+          </div>
+          <div class="role-row" data-role="vice_chair">
+            <label class="check-row"><input type="checkbox" id="role-on-vice_chair" checked> <span class="role-row__fn">Replaces the chair when absent</span></label>
+            <div class="role-row__fields">
+              <select id="role-title-vice_chair" class="form-input select" aria-label="Replaces the chair when absent"><option value="chair">Chair</option><option value="vice_chair" selected>Vice-chair</option><option value="secretary">Secretary</option><option value="treasurer">Treasurer</option><option value="coordination">Coordinator</option><option value="spokesperson">Spokesperson</option><option value="custom">Custom title</option></select>
+              <input type="text" id="role-custom-vice_chair" class="form-input input" placeholder="Custom title" aria-label="Custom title" hidden>
+            </div>
+            <p class="role-row__law text-sm text-muted-foreground" id="role-law-vice_chair" hidden></p>
+          </div>
+          <div class="role-row" data-role="secretary">
+            <label class="check-row"><input type="checkbox" id="role-on-secretary" checked> <span class="role-row__fn">Keeps the minutes and the records</span></label>
+            <div class="role-row__fields">
+              <select id="role-title-secretary" class="form-input select" aria-label="Keeps the minutes and the records"><option value="chair">Chair</option><option value="vice_chair">Vice-chair</option><option value="secretary" selected>Secretary</option><option value="treasurer">Treasurer</option><option value="coordination">Coordinator</option><option value="spokesperson">Spokesperson</option><option value="custom">Custom title</option></select>
+              <input type="text" id="role-custom-secretary" class="form-input input" placeholder="Custom title" aria-label="Custom title" hidden>
+            </div>
+            <p class="role-row__law text-sm text-muted-foreground" id="role-law-secretary" hidden></p>
+          </div>
+          <div class="role-row" data-role="treasurer">
+            <label class="check-row"><input type="checkbox" id="role-on-treasurer" checked> <span class="role-row__fn">Keeps the accounts</span></label>
+            <div class="role-row__fields">
+              <select id="role-title-treasurer" class="form-input select" aria-label="Keeps the accounts"><option value="chair">Chair</option><option value="vice_chair">Vice-chair</option><option value="secretary">Secretary</option><option value="treasurer" selected>Treasurer</option><option value="coordination">Coordinator</option><option value="spokesperson">Spokesperson</option><option value="custom">Custom title</option></select>
+              <input type="text" id="role-custom-treasurer" class="form-input input" placeholder="Custom title" aria-label="Custom title" hidden>
+            </div>
+            <p class="role-row__law text-sm text-muted-foreground" id="role-law-treasurer" hidden></p>
+          </div>
+          <p class="role-rules text-sm" id="gov-roles-rules" hidden></p>
         </div>
-        <div id="gov-role-mapping" class="mt-2"></div>
         <div id="gov-power-preview" class="coherence-box mt-3">
           <p><strong>Members’ meeting</strong>: mission, fundamental rules, dissolution.</p>
           <p><strong>Board</strong>: day-to-day management within set limits.</p>
@@ -397,7 +429,12 @@
         <!-- Sane defaults for assembly dossier (no checkbox fatigue) -->
         <input type="checkbox" id="gov-emergency" checked hidden>
         <input type="checkbox" id="gov-emergency-ratify" checked hidden>
-        <input type="checkbox" id="gov-discipline-full" checked hidden>
+        <div class="q-block" id="gov-options">
+          <p class="q-block__title">Optional rules</p>
+          <label class="check-row"><input type="checkbox" id="gov-proxy"> <span><strong>Proxy voting</strong><br><span class="text-sm text-muted-foreground">A member who cannot attend may give a written proxy to another member. Each person holds at most one proxy.</span><br><span class="text-sm text-muted-foreground" id="gov-proxy-law" hidden></span></span></label>
+          <label class="check-row"><input type="checkbox" id="gov-discipline-full" checked> <span><strong>Discipline with appeal to a panel</strong><br><span class="text-sm text-muted-foreground">A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.</span></span></label>
+          <label class="check-row"><input type="checkbox" id="gov-dormancy" checked> <span><strong>Dormancy plan</strong><br><span class="text-sm text-muted-foreground">After 24 months without activity, the remaining assets go to a sister co-operative.</span></span></label>
+        </div>
         <input type="checkbox" id="gov-dissolution-assets" checked hidden>
         <input type="checkbox" id="gov-founder-plan" hidden>
       </div>
@@ -553,13 +590,7 @@ window.addEventListener('DOMContentLoaded', function () {
     if (c) c.checked = v === 'yes';
   });
 
-  var chair = document.getElementById('gov-chair-org-label');
-  if (chair) {
-    chair.addEventListener('input', function () {
-      if (window.MutuaGovernanceUI) MutuaGovernanceUI.renderRoleMapping(document.getElementById('gov-role-mapping'));
-    });
-    if (window.MutuaGovernanceUI) MutuaGovernanceUI.renderRoleMapping(document.getElementById('gov-role-mapping'));
-  }
+  if (window.MutuaGovernanceUI) MutuaGovernanceUI.wireRoleOptions();
   function runResilienceNow() {
     if (!window.MutuaGovernanceUI || !window.MutuaGovernance) return;
     var model = MutuaGovernanceUI.collectGovernanceFromForm();

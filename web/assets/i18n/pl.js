@@ -244,3 +244,34 @@
   })(window.MutuaI18n.pl, window.MutuaI18nRules.pl);
   /* étapes 2 à 5 (fin) */
 })();
+/* Postes du conseil et règles optionnelles */
+(function () {
+  var D = (window.MutuaI18n || {}).pl;
+  if (!D) return;
+  Object.assign(D, {
+    "Board role titles": "Nazwy funkcji w zarządzie",
+    "Choose the title used for each role. Roles required by law cannot be removed.": "Wybierz nazwę każdej funkcji. Funkcji wymaganych przez prawo nie można usunąć.",
+    "Chairs the board and the assembly": "Przewodniczy zarządowi i zgromadzeniu",
+    "Replaces the chair when absent": "Zastępuje prezesa pod jego nieobecność",
+    "Keeps the minutes and the records": "Prowadzi protokoły i rejestry",
+    "Keeps the accounts": "Prowadzi finanse",
+    "Chair": "Prezes",
+    "Vice-chair": "Wiceprezes",
+    "Secretary": "Sekretarz",
+    "Treasurer": "Skarbnik",
+    "Coordinator": "Koordynacja",
+    "Spokesperson": "Rzecznik",
+    "Custom title": "Własna nazwa",
+    "Required by law": "Wymagane przez prawo",
+    "Prudent default": "Ostrożne ustawienie domyślne",
+    "These roles cannot be held by the same person:": "Tych funkcji nie może pełnić ta sama osoba:",
+    "Not allowed by the applicable law.": "Niedozwolone przez obowiązujące prawo.",
+    "Optional rules": "Zasady opcjonalne",
+    "Proxy voting": "Głosowanie przez pełnomocnika",
+    "A member who cannot attend may give a written proxy to another member. Each person holds at most one proxy.": "Członek, który nie może przybyć, może udzielić pisemnego pełnomocnictwa innemu członkowi. Każda osoba ma najwyżej jedno pełnomocnictwo.",
+    "Discipline with appeal to a panel": "Dyscyplina z odwołaniem do komisji",
+    "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "Członek może odwołać się od sankcji do 3 członków spoza zarządu. W przeciwnym razie odwołanie trafia do zgromadzenia.",
+    "Dormancy plan": "Plan uśpienia",
+    "After 24 months without activity, the remaining assets go to a sister co-operative.": "Po 24 miesiącach bez działalności pozostały majątek przechodzi na spółdzielnię siostrzaną."
+  });
+})();

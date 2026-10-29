@@ -169,3 +169,35 @@
     "Day-to-day management": "Napi irányítás"
   });
 })();
+/* Postes du conseil et règles optionnelles */
+(function () {
+  var D = (window.MutuaI18n || {}).hu;
+  if (!D) return;
+  Object.assign(D, {
+    "Board role titles": "Az igazgatósági tisztségek megnevezése",
+    "Choose the title used for each role. Roles required by law cannot be removed.": "Válassza ki minden tisztség megnevezését. A törvény által előírt tisztségek nem távolíthatók el.",
+    "Chairs the board and the assembly": "Vezeti az igazgatóságot és a közgyűlést",
+    "Replaces the chair when absent": "Távollétében helyettesíti az elnököt",
+    "Keeps the minutes and the records": "Vezeti a jegyzőkönyveket és nyilvántartásokat",
+    "Keeps the accounts": "Vezeti a pénzügyeket",
+    "Chair": "Elnök",
+    "Vice-chair": "Alelnök",
+    "Secretary": "Titkár",
+    "Treasurer": "Pénztáros",
+    "Coordinator": "Koordinátor",
+    "Spokesperson": "Szóvivő",
+    "Custom title": "Egyéni megnevezés",
+    "Required by law": "Törvény írja elő",
+    "Prudent default": "Óvatos alapértelmezés",
+    "These roles cannot be held by the same person:": "Ezeket a tisztségeket nem töltheti be ugyanaz a személy:",
+    "Not allowed by the applicable law.": "Az alkalmazandó jog nem engedi.",
+    "Optional rules": "Választható szabályok",
+    "Proxy voting": "Meghatalmazással szavazás",
+    "A member who cannot attend may give a written proxy to another member. Each person holds at most one proxy.": "Az a tag, aki nem tud részt venni, írásos meghatalmazást adhat egy másik tagnak. Mindenkinél legfeljebb egy meghatalmazás lehet.",
+    "Discipline with appeal to a panel": "Fegyelmi eljárás bizottsághoz fordulással",
+    "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "A tag a szankció ellen 3, az igazgatóságban nem ülő taghoz fordulhat. Egyébként a jogorvoslat a közgyűléshez kerül.",
+    "Dormancy plan": "Szüneteltetési terv",
+    "After 24 months without activity, the remaining assets go to a sister co-operative.": "24 hónap tevékenység nélkül a megmaradt vagyon egy testvérszövetkezethez kerül.",
+    "Who decides what": "Ki miről dönt"
+  });
+})();

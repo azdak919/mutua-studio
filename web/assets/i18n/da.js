@@ -244,3 +244,34 @@
   })(window.MutuaI18n.da, window.MutuaI18nRules.da);
   /* étapes 2 à 5 (fin) */
 })();
+/* Postes du conseil et règles optionnelles */
+(function () {
+  var D = (window.MutuaI18n || {}).da;
+  if (!D) return;
+  Object.assign(D, {
+    "Board role titles": "Titler for bestyrelsens poster",
+    "Choose the title used for each role. Roles required by law cannot be removed.": "Vælg titlen for hver post. Poster, som loven kræver, kan ikke fjernes.",
+    "Chairs the board and the assembly": "Leder bestyrelsen og generalforsamlingen",
+    "Replaces the chair when absent": "Træder i stedet for formanden ved fravær",
+    "Keeps the minutes and the records": "Fører referater og registre",
+    "Keeps the accounts": "Fører regnskabet",
+    "Chair": "Formand",
+    "Vice-chair": "Næstformand",
+    "Secretary": "Sekretær",
+    "Treasurer": "Kasserer",
+    "Coordinator": "Koordinator",
+    "Spokesperson": "Talsperson",
+    "Custom title": "Egen titel",
+    "Required by law": "Krævet ved lov",
+    "Prudent default": "Forsigtig standard",
+    "These roles cannot be held by the same person:": "Disse poster må ikke bestrides af samme person:",
+    "Not allowed by the applicable law.": "Ikke tilladt efter gældende lov.",
+    "Optional rules": "Valgfrie regler",
+    "Proxy voting": "Stemmeafgivning ved fuldmagt",
+    "A member who cannot attend may give a written proxy to another member. Each person holds at most one proxy.": "Et medlem, der ikke kan deltage, kan give et andet medlem skriftlig fuldmagt. Hver person har højst én fuldmagt.",
+    "Discipline with appeal to a panel": "Disciplin med klage til et udvalg",
+    "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "Et medlem kan klage over en sanktion til 3 medlemmer, der ikke sidder i bestyrelsen. Ellers går klagen til generalforsamlingen.",
+    "Dormancy plan": "Hvileplan",
+    "After 24 months without activity, the remaining assets go to a sister co-operative.": "Efter 24 måneder uden aktivitet går de resterende midler til et søsterkooperativ."
+  });
+})();

@@ -210,3 +210,35 @@
     [/^(Members’ meeting|Board): (.+)$/, function (full) { return full.split(': ')[0] + ': ' + full.split(': ').slice(1).join(': ').split(', ').map(function (x) { return EN[x] || x; }).join(', '); }],
   ];
 })();
+/* Postes du conseil et règles optionnelles */
+(function () {
+  var D = window.MutuaI18nFr;
+  if (!D) return;
+  Object.assign(D, {
+    "Board role titles": "Titres des fonctions au conseil",
+    "Choose the title used for each role. Roles required by law cannot be removed.": "Choisissez le titre utilisé pour chaque fonction. Les fonctions exigées par la loi ne peuvent pas être retirées.",
+    "Chairs the board and the assembly": "Préside le conseil et l’assemblée",
+    "Replaces the chair when absent": "Remplace la présidence en cas d’absence",
+    "Keeps the minutes and the records": "Tient les procès-verbaux et les registres",
+    "Keeps the accounts": "Tient les comptes",
+    "Chair": "Présidence",
+    "Vice-chair": "Vice-présidence",
+    "Secretary": "Secrétariat",
+    "Treasurer": "Trésorerie",
+    "Coordinator": "Coordination",
+    "Spokesperson": "Porte-parole",
+    "Custom title": "Titre libre",
+    "Required by law": "Exigé par la loi",
+    "Prudent default": "Défaut prudent",
+    "These roles cannot be held by the same person:": "Ces fonctions ne peuvent pas être exercées par la même personne :",
+    "Not allowed by the applicable law.": "Non permis par la loi applicable.",
+    "Optional rules": "Règles optionnelles",
+    "Proxy voting": "Vote par procuration",
+    "A member who cannot attend may give a written proxy to another member. Each person holds at most one proxy.": "Un membre absent peut donner une procuration écrite à un autre membre. Chaque personne détient au plus une procuration.",
+    "Discipline with appeal to a panel": "Discipline avec appel à un comité",
+    "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "Un membre peut faire appel d’une sanction devant 3 membres qui ne siègent pas au conseil. Sinon, l’appel va à l’assemblée.",
+    "Dormancy plan": "Plan de dormance",
+    "After 24 months without activity, the remaining assets go to a sister co-operative.": "Après 24 mois sans activité, les biens restants vont à une coopérative sœur.",
+    "Who decides what": "Qui décide quoi"
+  });
+})();

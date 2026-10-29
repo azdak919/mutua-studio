@@ -244,3 +244,34 @@
   })(window.MutuaI18n.zh, window.MutuaI18nRules.zh);
   /* étapes 2 à 5 (fin) */
 })();
+/* Postes du conseil et règles optionnelles */
+(function () {
+  var D = (window.MutuaI18n || {}).zh;
+  if (!D) return;
+  Object.assign(D, {
+    "Board role titles": "理事会职务名称",
+    "Choose the title used for each role. Roles required by law cannot be removed.": "为每个职务选择名称。法律要求的职务不能删除。",
+    "Chairs the board and the assembly": "主持理事会和大会",
+    "Replaces the chair when absent": "缺席时代行理事长职务",
+    "Keeps the minutes and the records": "保管会议记录和档案",
+    "Keeps the accounts": "管理账目",
+    "Chair": "理事长",
+    "Vice-chair": "副理事长",
+    "Secretary": "秘书",
+    "Treasurer": "财务",
+    "Coordinator": "协调人",
+    "Spokesperson": "发言人",
+    "Custom title": "自定义名称",
+    "Required by law": "法律要求",
+    "Prudent default": "审慎默认",
+    "These roles cannot be held by the same person:": "以下职务不得由同一人担任：",
+    "Not allowed by the applicable law.": "适用法律不允许。",
+    "Optional rules": "可选规则",
+    "Proxy voting": "委托投票",
+    "A member who cannot attend may give a written proxy to another member. Each person holds at most one proxy.": "不能出席的成员可以书面委托另一名成员。每人最多持有一份委托。",
+    "Discipline with appeal to a panel": "可向委员会申诉的纪律程序",
+    "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "成员可向3名非理事会成员申诉处分。否则由大会处理申诉。",
+    "Dormancy plan": "休眠计划",
+    "After 24 months without activity, the remaining assets go to a sister co-operative.": "连续24个月无活动后，剩余资产转给兄弟合作社。"
+  });
+})();
