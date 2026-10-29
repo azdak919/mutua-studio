@@ -221,4 +221,24 @@
     R.de.push([re, function (full) { return full.replace(re, x[1]); }]);
   });
   R.de.push([/^Change: (.+)$/, function (_, x) { return 'Ändern: ' + (D[x] || x); }]);
+  /* étapes 2 à 5 (début) */
+  (function (D, R) {
+    Object.assign(D, {
+        "Founding members (one per line: name; shares)": "Gründungsmitglieder (eines pro Zeile: Name; Anteile)",
+        "They sign the founding documents. The board keeps at least two members outside it, or a single administrator where the law allows it.": "Sie unterzeichnen die Gründungsunterlagen. Mindestens zwei Mitglieder gehören nicht dem Vorstand an, oder es gibt einen Alleinvorstand, wo das Gesetz es erlaubt.",
+        "Official filings use the legal term. An internal title does not hide responsibility.": "Amtliche Anmeldungen verwenden den gesetzlichen Begriff. Ein interner Titel verdeckt keine Verantwortung.",
+        "Name; 1": "Name; 1",
+        "Legal role": "Gesetzliche Funktion",
+        "Name used in your organisation": "In Ihrer Organisation verwendete Bezeichnung",
+        "e.g.": "z. B.",
+        "Chair of the board": "Vorsitz des Vorstands"
+    });
+    var EG = D['e.g.'];
+    R.push([/^e\.g\. (.+)$/, function (_, x) { return EG + ' ' + (D[x] || x); }]);
+    R.push([/^Legal role: (.+)$/, function (_, x) { return D['Legal role'] + ': ' + (D[x] || x); }]);
+    R.push([/^Name used in your organisation: (.+)$/, function (_, x) { return D['Name used in your organisation'] + ': ' + (D[x] || x); }]);
+    [].forEach(function (x) { var re = new RegExp(x[0]); R.push([re, function (full) { return full.replace(re, x[1]); }]); });
+    if (!R.some(function (r) { return String(r[0]).indexOf('Board') >= 0; })) R.push([/^(Members’ meeting|Board): (.+)$/, function (_, h, l) { return (D[h] || h) + ': ' + l.split(', ').map(function (x) { return D[x] || x; }).join(', '); }]);
+  })(window.MutuaI18n.de, window.MutuaI18nRules.de);
+  /* étapes 2 à 5 (fin) */
 })();
