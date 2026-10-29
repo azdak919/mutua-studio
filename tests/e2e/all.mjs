@@ -89,7 +89,8 @@ async function checkOne(browser, j) {
           const o = orient;
           if (o.questions < 6 || o.questions > 10) fail('orientation', `${o.questions} questions`);
           if (!o.allowed.includes(o.recommended)) fail('orientation', `type recommandé non permis : ${o.recommended}`);
-          if (o.irOf[o.recommended] !== 'worker' && o.allowed.some(t => o.irOf[t] === 'worker')) fail('orientation', `profil travail → ${o.recommended}`);
+          const isWork = (ir) => ir === 'worker' || ir === 'worker_shareholder';
+          if (!isWork(o.irOf[o.recommended]) && o.allowed.some(t => isWork(o.irOf[t]))) fail('orientation', `profil travail → ${o.recommended}`);
           if (!o.alternative || o.alternative === o.recommended) fail('orientation', 'pas d’autre possibilité');
           if (o.value !== o.recommended) fail('orientation', `coop-type non pré-rempli (${o.value})`);
           if (o.why.length < 40 || o.why.includes('{type}')) fail('orientation', 'explication manquante');
