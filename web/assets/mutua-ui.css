@@ -3448,3 +3448,30 @@ pre.handbook-preview {
 [data-theme="dark"] textarea {
   color-scheme: dark;
 }
+
+/* ---- Parcours en 5 étapes (relance) ---------------------------------- */
+.wizard-step__title{font-family:var(--m-font-serif);font-size:var(--m-text-xl);line-height:1.25;margin:0 0 var(--m-space-2);color:var(--m-color-text);}
+.wizard-step__intro{margin:0 0 var(--m-space-6, 1.5rem);color:var(--m-color-text-muted);}
+.wizard-step .sub-step + .sub-step{margin-top:var(--m-space-8, 2rem);padding-top:var(--m-space-6, 1.5rem);border-top:1px solid var(--m-color-border);}
+.wizard-step .sub-step .section-head h3{font-size:var(--m-text-lg);margin:0 0 var(--m-space-3, .75rem);}
+.recap-list{margin:0;border-top:1px solid var(--m-color-border);}
+.recap-list__row{display:grid;grid-template-columns:minmax(7rem,30%) 1fr auto;gap:var(--m-space-3, .75rem);padding:var(--m-space-3, .75rem) 0;border-bottom:1px solid var(--m-color-border);align-items:baseline;}
+.recap-list dt{font-weight:700;color:var(--m-color-text);}
+.recap-list dd{margin:0;color:var(--m-color-text);overflow-wrap:anywhere;}
+.recap-list__action{text-align:right;}
+.link-button{background:none;border:0;padding:0;font:inherit;color:var(--m-color-brand);text-decoration:underline;text-underline-offset:.15em;cursor:pointer;}
+.link-button:hover{color:var(--m-color-brand-hover);text-decoration-thickness:2px;}
+.link-button:focus-visible{outline:3px solid var(--m-color-focus);outline-offset:2px;background:var(--m-color-focus);color:#0b0c0c;text-decoration:none;}
+.doc-preview{border:1px solid var(--m-color-border);border-radius:10px;overflow:hidden;background:#e2e8f0;margin:0 0 var(--m-space-4, 1rem);}
+.doc-preview iframe{display:block;width:100%;height:min(70vh,640px);border:0;background:#e2e8f0;}
+.export-actions{display:flex;flex-wrap:wrap;gap:var(--m-space-2);align-items:center;}
+.export-more{margin-top:var(--m-space-3, .75rem);}
+.export-more summary{cursor:pointer;color:var(--m-color-brand);text-decoration:underline;font-size:var(--m-text-sm);}
+.export-more .export-actions{margin-top:var(--m-space-2);}
+@media (max-width:640px){
+  .recap-list__row{grid-template-columns:1fr auto;}
+  .recap-list dd:not(.recap-list__action){grid-column:1 / -1;grid-row:2;}
+  .recap-list__action{grid-row:1;grid-column:2;}
+  .doc-preview iframe{height:60vh;}
+  .export-actions .btn{flex:1 1 100%;justify-content:center;}
+}

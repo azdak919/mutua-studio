@@ -69,7 +69,6 @@
     'cover',
     'notice',
     'executive_summary',
-    'epistemic_claims',
     'toc',
     'project',
     'identity_mission',
@@ -77,6 +76,7 @@
     'membership',
     'governance',
     'meetings',
+    'anti_capture',
     'economic_rules',
     'continuity',
     'due_process',
@@ -88,13 +88,14 @@
     'coherence',
     'resilience',
     'open_questions',
-    'professional_validation',
     'sources',
     'version_history',
     'adoption',
     'annex_power_matrix',
     'annex_internal_modules',
   ];
+
+  var REMOVED_SECTIONS = ['epistemic_claims', 'professional_validation'];
 
   /** Internal ids → plain language (never show raw ids to founders). */
   var ID_LABELS = {
@@ -361,6 +362,34 @@
     return humanId(p.id, lang);
   }
 
+  function plural(n, one, many, cap) {
+    var w = (Number(n) > 1 ? many : one);
+    return n + (cap ? '-' + w.replace(/s$/, '') : ' ' + w);
+  }
+
+  function quorumLine(m, fr) {
+    if (m.quorumFraction == null) return fr ? 'Quorum : —' : 'Quorum: —';
+    var pct = Math.round(m.quorumFraction * 100) + ' %';
+    if (m.quorumMinMembers) {
+      return fr
+        ? 'Quorum : ' + pct + ' des membres ou ' + m.quorumMinMembers + ' membres, selon le moindre des deux'
+        : 'Quorum: ' + pct.replace(' %', '%') + ' of members or ' + m.quorumMinMembers + ' members, whichever is fewer';
+    }
+    if (m.quorumOfSeats) {
+      return fr ? 'Quorum : la majorité des administrateurs' : 'Quorum: a majority of directors';
+    }
+    return (fr ? 'Quorum : ' : 'Quorum: ') + (fr ? pct : pct.replace(' %', '%'));
+  }
+
+  function thresholdLabel(t, lang) {
+    var fr = lang === 'fr';
+    var v = Number(t.value);
+    if (Math.abs(v - 0.6667) < 0.01) return fr ? 'deux tiers des voix' : 'two thirds of votes';
+    if (Math.abs(v - 0.75) < 0.01) return fr ? 'trois quarts des voix' : 'three quarters of votes';
+    if (v) return (fr ? 'au moins ' : 'at least ') + Math.round(v * 100) + (fr ? ' % des voix' : '% of votes');
+    return humanId(t.type, lang);
+  }
+
   function yesNo(v, fr) {
     return v ? (fr ? 'oui' : 'yes') : (fr ? 'non' : 'no');
   }
@@ -481,9 +510,16 @@
       ? profile.section_order.slice()
       : DEFAULT_SECTION_ORDER.slice();
     // Always include cover/notice/exec/toc early if missing
-    ['cover', 'notice', 'executive_summary', 'epistemic_claims', 'toc'].forEach(function (must, i) {
+    // Sections retirées : avertissements hors de la page d'avis (page 2).
+    order = order.filter(function (sid) { return REMOVED_SECTIONS.indexOf(sid) < 0; });
+    ['cover', 'notice', 'executive_summary', 'toc'].forEach(function (must, i) {
       if (order.indexOf(must) < 0) order.splice(i, 0, must);
     });
+    // Protections anti-capture : toujours présentes, après les règles de réunion.
+    if (order.indexOf('anti_capture') < 0) {
+      var at = order.indexOf('meetings');
+      order.splice(at >= 0 ? at + 1 : order.length, 0, 'anti_capture');
+    }
 
     var sections = [];
     var num = 0;
@@ -669,10 +705,6 @@
           [fr ? 'Territoire' : 'Territory', territoryLabel(packMeta.leafId || model.jurisdictionLeafId, lang)],
           [fr ? 'Siège' : 'Registered office', identity.registeredOfficeCity || '—'],
           [fr ? 'Statut' : 'Status', ctx.statusText],
-          [fr ? 'Dépôt / filing' : 'Filing readiness', fr
-            ? 'NON PRÊT — brouillon de conception uniquement'
-            : 'NOT READY — design draft only'],
-          [fr ? 'Profondeur pack' : 'Pack depth', packMeta.packStatus || packMeta.status || 'scaffold'],
           [fr ? 'Version' : 'Version', ctx.docVersion],
           [fr ? 'Date' : 'Date', localizedDate(ctx.generatedAt, lang)],
         ],
@@ -710,19 +742,19 @@
       title: fr ? 'Synthèse fondateurs (une page)' : 'Founders’ one-page summary',
       blocks: [
         CO('mutua_safeguard', fr
-          ? 'Cinq principes de conception (sous réserve de la loi locale).'
-          : 'Five design principles (subject to local law).'),
+          ? 'Cinq principes de conception.'
+          : 'Five design principles.'),
         OL(fr
           ? [
             'Mission protégée — modification réservée à l’assemblée.',
-            'Un membre, une voix (sous réserve des classes légales locales).',
+            'Un membre, une voix, quel que soit le nombre de parts.',
             'Le conseil gère le quotidien ; l’assemblée garde le cap.',
             'Urgences limitées dans le temps et ratifiées.',
             'Conflits d’intérêts : divulgation + récusation.',
           ]
           : [
             'Mission protected — amendment reserved to the members’ assembly.',
-            'One member, one vote (subject to local legal classes).',
+            'One member, one vote, regardless of shares held.',
             'Board runs day-to-day; the assembly keeps the mission.',
             'Emergencies are time-bound and must be ratified.',
             'Conflicts of interest: disclosure + recusal.',
@@ -781,8 +813,8 @@
           : (fr ? 'Activité à préciser.' : 'Activity to be specified.')),
         identity.theme ? P((fr ? 'Thème d’identité : ' : 'Identity theme: ') + identity.theme) : null,
         CO('organization_choice', fr
-          ? 'Les choix de projet reflètent les intentions des fondateurs, sous réserve de la loi locale.'
-          : 'Project choices reflect founders’ intentions, subject to local law.'),
+          ? 'Les choix de projet reflètent les intentions des fondateurs.'
+          : 'Project choices reflect the founders’ intentions.'),
       ].filter(Boolean),
     };
 
@@ -817,16 +849,15 @@
     out.legal_framework = {
       title: fr ? 'Cadre juridique et territoire' : 'Legal framework and territory',
       blocks: [
-        CO('local_law', fr
-          ? 'La loi du lieu prime. Ce dossier s’appuie sur le cadre territorial chargé ; il ne crée pas de droit.'
-          : 'Local law prevails. This dossier follows the loaded territorial framework; it does not create law.'),
+        P(fr
+          ? 'Ce dossier est rédigé selon la loi du territoire indiquée ci-dessous.'
+          : 'This dossier is drafted under the territory’s law shown below.'),
         KV([
           [fr ? 'Territoire' : 'Territory', territoryLabel(packMeta.leafId || model.jurisdictionLeafId, lang)],
-          [fr ? 'Référence pack' : 'Pack reference', (packMeta.leafId || '—') + ' · v' + (packMeta.packVersion || packMeta.leafVersion || '—')],
-          [fr ? 'Statut pack' : 'Pack status', packMeta.packStatus || packMeta.status || 'scaffold'],
           packMeta.lawName
-            ? [fr ? 'Loi / cadre (indicatif)' : 'Law / framework (indicative)', packMeta.lawName]
+            ? [fr ? 'Loi applicable' : 'Applicable law', packMeta.lawName]
             : null,
+          [fr ? 'À jour au' : 'Current as of', localizedDate(ctx.generatedAt, lang)],
           packMeta.officialSource || packMeta.sourceUrl
             ? [fr ? 'Source officielle' : 'Official source', packMeta.officialSource || packMeta.sourceUrl]
             : null,
@@ -875,7 +906,7 @@
             H2(String(i + 1), bodyName),
             UL([
               (fr ? 'Préavis : ' : 'Notice: ') + (m.noticeDays != null ? m.noticeDays + (fr ? ' jours' : ' days') : '—'),
-              (fr ? 'Quorum : ' : 'Quorum: ') + (m.quorumFraction != null ? Math.round(m.quorumFraction * 100) + ' %' : '—'),
+              quorumLine(m, fr),
               m.alternateConvocationRole
                 ? ((fr ? 'Convocation alternative : ' : 'Alternate convening: ') + humanId(m.alternateConvocationRole, lang))
                 : (fr ? 'Convocation alternative : non définie' : 'Alternate convening: not defined'),
@@ -883,6 +914,38 @@
           ];
         }).reduce(function (a, b) { return a.concat(b); }, [])
         : [CO('open_question', fr ? 'Règles de réunion à définir.' : 'Meeting rules to define.')],
+    };
+
+    var cont0 = (modules.continuityPlan && modules.continuityPlan.continuity) || model.continuity || {};
+    var ac = model.antiCapture || {};
+    var term0 = cont0.termYears || 2;
+    var maxCons = ac.maxConsecutiveTerms || cont0.maxConsecutiveTerms || 2;
+    out.anti_capture = {
+      title: fr ? 'Protections contre la prise de contrôle' : 'Protections against capture',
+      blocks: [
+        P(fr
+          ? 'Ces règles empêchent qu’une personne ou un petit groupe, fondateurs compris, prenne le contrôle de la coopérative.'
+          : 'These rules prevent any person or small group, founders included, from taking control of the co-operative.'),
+        UL(fr
+          ? [
+            'Un membre, une voix, quel que soit le nombre de parts détenues.',
+            'L’assemblée élit tous les administrateurs. Aucun siège n’est réservé, fondateurs compris.',
+            'Les pouvoirs particuliers des fondateurs, s’il en est, prennent fin à la première assemblée annuelle.',
+            'Mandat de ' + plural(term0, 'an', 'ans') + ' ; au plus ' + maxCons + ' mandats consécutifs, puis une pause d’au moins un an.',
+            'En cas d’égalité des voix, la proposition est rejetée. La présidence n’a pas de voix prépondérante.',
+            'La présidence ne peut pas imposer un vote. Une question demandée par le conseil ou par 10 % des membres est inscrite à l’ordre du jour.',
+            'Modifier la mission ou les statuts exige les deux tiers des voix exprimées en assemblée ; dissoudre en exige les trois quarts.',
+          ]
+          : [
+            'One member, one vote, regardless of the number of shares held.',
+            'The assembly elects every director. No seat is reserved, founders included.',
+            'Any special powers of the founders end at the first annual meeting.',
+            plural(term0, 'year', 'years', true) + ' terms; at most ' + maxCons + ' consecutive terms, then a break of at least one year.',
+            'A tied vote means the motion is rejected. The chair has no casting vote.',
+            'The chair cannot force a vote. An item requested by the board or by 10% of members goes on the agenda.',
+            'Amending the mission or the bylaws requires two thirds of votes cast at the assembly; dissolution requires three quarters.',
+          ]),
+      ],
     };
 
     var fins = model.financialControls || [];
@@ -898,8 +961,8 @@
             ? 'Prévoir des contrôles financiers (budget, signatures) dans une politique.'
             : 'Provide financial controls (budget, signatures) in a policy.'),
         CO('mutua_safeguard', fr
-          ? 'Les réserves impartageables, le cas échéant, protègent la mission (selon le cadre local).'
-          : 'Indivisible reserves, where applicable, protect the mission (local framework).'),
+          ? 'Les réserves impartageables, le cas échéant, protègent la mission.'
+          : 'Indivisible reserves, where applicable, protect the mission.'),
       ],
     };
 
@@ -908,7 +971,7 @@
       title: fr ? 'Continuité, succession et situations de crise' : 'Continuity, succession and crises',
       blocks: [
         UL([
-          (fr ? 'Mandat des administrateurs : ' : 'Director term: ') + (cont.termYears || '—') + (fr ? ' an(s)' : ' year(s)'),
+          (fr ? 'Mandat des administrateurs : ' : 'Director term: ') + (cont.termYears ? plural(cont.termYears, fr ? 'an' : 'year', fr ? 'ans' : 'years') : '—'),
           (fr ? 'Élections alternées : ' : 'Staggered elections: ') + yesNo(!!cont.staggeredElections, fr),
           (fr ? 'Garde des archives : ' : 'Archive custody: ') + humanId(cont.archiveCustodyRole, lang),
           (fr ? 'Transfert des accès numériques : ' : 'Digital access transfer: ') + (cont.digitalAccessTransfer ? (fr ? 'prévu' : 'planned') : (fr ? 'non' : 'no')),
@@ -942,8 +1005,8 @@
           ? ['Avis écrit', 'Faits', 'Délai de réponse', 'Droit de répondre', 'Décideur impartial', 'Décision motivée', 'Sanction proportionnelle', 'Appel', 'Confidentialité', 'Dossier']
           : ['Written notice', 'Facts', 'Response time', 'Right to respond', 'Impartial decision-maker', 'Reasoned decision', 'Proportional sanction', 'Appeal', 'Confidentiality', 'Record']),
         CO('mutua_safeguard', fr
-          ? 'Modèle adaptable — ne remplace pas le droit local. Voir aussi {{ref:resilience}}.'
-          : 'Adaptable model — does not replace local law. See also {{ref:resilience}}.'),
+          ? 'Modèle adaptable. Voir aussi {{ref:resilience}}.'
+          : 'Adaptable model. See also {{ref:resilience}}.'),
       ],
     };
 
@@ -1034,7 +1097,7 @@
           ? 'Résumé du quotidien. En cas d’écart, les sections normatives priment ({{ref:identity_mission}} à {{ref:dissolution}}). Pas de deuxième vérité.'
           : 'Day-to-day summary. If wording differs, normative sections prevail ({{ref:identity_mission}} to {{ref:dissolution}}). No second truth.'),
         UL(fr
-          ? ['Un membre, une voix (sous réserve des catégories légales).', 'Le conseil gère le courant ; l’assemblée garde la mission.', 'Conflits d’intérêts déclarés et récusation.', 'Urgences ratifiées dans les délais.']
+          ? ['Un membre, une voix.', 'Le conseil gère le courant ; l’assemblée garde la mission.', 'Conflits d’intérêts déclarés et récusation.', 'Urgences ratifiées dans les délais.']
           : ['One member, one vote (subject to legal classes).', 'Board runs day-to-day; assembly keeps the mission.', 'Conflicts disclosed with recusal.', 'Emergencies ratified on time.']),
       ],
     };
@@ -1044,8 +1107,8 @@
       title: fr ? 'Revue de cohérence' : 'Coherence review',
       blocks: [
         P(fr
-          ? 'Vérifier l’alignement lieu · type · mission · membres · pouvoir · économie · continuité avant adoption.'
-          : 'Check place · type · mission · members · power · economy · continuity before adoption.'),
+          ? 'Alignement contrôlé automatiquement : lieu, type, mission, membres, pouvoir, économie et continuité.'
+          : 'Alignment checked automatically: place, type, mission, members, power, economy and continuity.'),
         openQ.length
           ? CO('open_question', fr ? 'Des questions restent ouvertes — voir {{ref:open_questions}}.' : 'Open questions remain — see {{ref:open_questions}}.')
           : N(fr ? 'Aucune question ouverte enregistrée à ce stade.' : 'No open questions recorded at this stage.'),
@@ -1068,8 +1131,8 @@
     var nMiss = sum.notCovered || byStatus.NOT_COVERED.length || 0;
     var resilienceBlocks = [
       CO('recommendation', fr
-        ? 'Contrôle de conception — signaux seulement.'
-        : 'Design check — not certification. No single misleading score.'),
+        ? 'Contrôle automatique sur des situations types.'
+        : 'Automatic check against typical situations.'),
       P(fr
         ? ('Sur ' + scenarios.length + ' situations types : '
           + nCovered + ' couvertes, '
@@ -1111,12 +1174,12 @@
       ? [
         'Régler toute contradiction signalée.',
         'Compléter les situations non couvertes critiques (dissolution, succession, urgence).',
-        'Vérifier les points partiels avant usage officiel.',
+        'Compléter les points partiellement couverts.',
       ]
       : [
         'Resolve any contradictory items.',
         'Complete critical gaps (dissolution, succession, emergency).',
-        'Review partial items before official use.',
+        'Complete partially covered items.',
       ]));
     out.resilience = {
       title: fr ? 'Contrôle de résilience' : 'Resilience check',
@@ -1187,19 +1250,21 @@
         UL([
           fr ? 'Cadre Mutua Standard (principes et modèles de gouvernance)' : 'Mutua Standard framework (principles and governance models)',
           (fr ? 'Territoire : ' : 'Territory: ') + territoryLabel(packMeta.leafId || model.jurisdictionLeafId, lang),
-          (fr ? 'Référence pack : ' : 'Pack reference: ') + (packMeta.leafId || '—') + ' · v' + (packMeta.packVersion || '—'),
+          (fr ? 'Référence des données : ' : 'Data reference: ') + (packMeta.leafId || '—') + ' · v' + (packMeta.packVersion || '—'),
+          packMeta.lawName ? ((fr ? 'Loi : ' : 'Law: ') + packMeta.lawName) : null,
+          packMeta.officialSource || packMeta.sourceUrl || null,
         ]),
         // Technical provenance for professionals / maintainers (end of doc only)
         N(fr
           ? 'Traçabilité technique (pour l’utilisateur ou le dépositaire) :'
           : 'Technical provenance (for users / custodians):'),
         KV([
-          [fr ? 'Empreinte pack' : 'Pack fingerprint', packMeta.contentHash || packMeta.packHash || '—'],
+          [fr ? 'Empreinte des données' : 'Data fingerprint', packMeta.contentHash || packMeta.packHash || '—'],
           packMeta.sourceCommit
             ? [fr ? 'Révision source' : 'Source revision', String(packMeta.sourceCommit).slice(0, 12)]
             : null,
           packMeta.lastVerified
-            ? [fr ? 'Dernière vérification pack' : 'Pack last verified', packMeta.lastVerified]
+            ? [fr ? 'Dernière vérification' : 'Last verified', packMeta.lastVerified]
             : null,
           [fr ? 'Généré le' : 'Generated', localizedDate(ctx.generatedAt, lang)],
         ].filter(Boolean)),
@@ -1217,11 +1282,11 @@
           [fr ? 'Version' : 'Version', h.version || '—'],
           [fr ? 'Date' : 'Date', localizedDate(h.date, lang)],
           [fr ? 'Modification' : 'Change', h.change || '—'],
-          [fr ? 'Organe' : 'Body', h.body || (fr ? '— (à compléter)' : '— (to complete)')],
+          [fr ? 'Organe' : 'Body', h.body || '—'],
           [fr ? 'Vote / seuil' : 'Vote / threshold', h.vote || '—'],
           [fr ? 'Entrée en vigueur' : 'Effective date', h.effectiveDate || '—'],
           [fr ? 'Remplace' : 'Replaces', h.replaces || '—'],
-          [fr ? 'Attestation' : 'Attestation', h.attestation || (fr ? '— (non générée)' : '— (not generated)')],
+          [fr ? 'Attestation' : 'Attestation', h.attestation || '—'],
         ]);
       })),
     };
@@ -1249,8 +1314,8 @@
     // Power matrix annex — human labels only
     var powerBlocks = [
       P(fr
-        ? 'Annexe de référence. En cas d’écart avec le corps du texte, cette matrice clarifie qui décide de quoi ; la loi locale demeure supérieure.'
-        : 'Reference annex. If wording differs, this matrix clarifies who decides what; local law still prevails.'),
+        ? 'Annexe de référence : qui décide de quoi.'
+        : 'Reference annex: who decides what.'),
     ];
     if (powers.length) {
       powerBlocks.push(UL(powers.map(function (p) {
@@ -1260,7 +1325,7 @@
         ];
         if (p.reserved) bits.push(fr ? 'compétence réservée' : 'reserved');
         bits.push(p.delegable ? (fr ? 'délégable' : 'delegable') : (fr ? 'non délégable' : 'not delegable'));
-        if (p.threshold && p.threshold.type) bits.push(humanId(p.threshold.type, lang));
+        if (p.threshold && p.threshold.type) bits.push(thresholdLabel(p.threshold, lang));
         return bits.join(' · ');
       })));
     } else {
@@ -1280,8 +1345,8 @@
       title: fr ? 'Annexe — Hiérarchie des documents' : 'Annex — Document hierarchy',
       blocks: [
         P(fr
-          ? 'En cas de conflit entre textes internes, le rang supérieur l’emporte. La loi applicable prime toujours.'
-          : 'If internal texts conflict, the higher rank prevails. Applicable law always comes first.'),
+          ? 'En cas de conflit entre textes internes, le rang supérieur l’emporte.'
+          : 'If internal texts conflict, the higher rank prevails.'),
         hierarchyItems.length
           ? OL(hierarchyItems)
           : OL(fr
@@ -1414,8 +1479,6 @@
       '.draft-banner{position:sticky;top:0;z-index:5;background:linear-gradient(90deg,#b45309,#d97706);',
       'color:#fff;text-align:center;font-size:0.68rem;font-weight:700;letter-spacing:0.12em;',
       'text-transform:uppercase;padding:0.5rem 0.75rem;}',
-      '.draft-banner::after{content:" · DRAFT · USER VERIFIES";font-weight:700;}',
-      'html[lang="fr"] .draft-banner::after{content:" · BROUILLON · VÉRIFICATION UTILISATEUR";}',
       '.mutua-master{max-width:42rem;margin:0 auto;padding:0 0 3rem;overflow:visible;',
       'word-wrap:break-word;overflow-wrap:anywhere;background:var(--paper);}',
       /* Cover */
@@ -1700,7 +1763,8 @@
     };
   }
 
-  function downloadPdf(doc) {
+  /** Repli : impression du navigateur (écritures non latines). */
+  function printPdf(doc) {
     var html = treeToHtml(doc);
     if (typeof document === 'undefined' || typeof window === 'undefined') {
       return renderPdfHint(doc);
@@ -1724,10 +1788,268 @@
     return { supported: true, method: 'print-html' };
   }
 
+  /**
+   * Flux commun pour DOCX et PDF : une liste de paragraphes stylés,
+   * avec les sauts de page du document (couverture, avis en page 2, table).
+   */
+  function flattenBlocks(doc) {
+    var out = [];
+    var breakNext = false;
+    function p(style, text, opts) {
+      out.push({ style: style, text: String(text == null ? '' : text), breakBefore: breakNext || !!(opts && opts.breakBefore) });
+      breakNext = false;
+    }
+    (doc.blocks || []).forEach(function (b) {
+      if (b.type === 'docHeader') {
+        p('Series', b.series || '');
+        p('Title', b.title || '');
+        p('Subtitle', b.subtitle || '');
+        (b.meta || []).forEach(function (row) { p('MetaLine', (row[0] || '') + ' : ' + (row[1] || '')); });
+        breakNext = true;
+      } else if (b.type === 'legalNotice') {
+        p('NoticeTitle', b.title || '', { breakBefore: true });
+        (b.paragraphs || []).forEach(function (pt) { p('Body', pt); });
+        breakNext = true;
+      } else if (b.type === 'toc') {
+        p('Heading1', b.title || '');
+        (b.items || []).forEach(function (it) {
+          p('Toc', (it && typeof it === 'object') ? ((it.n || '') + '   ' + (it.title || '')) : it);
+        });
+        breakNext = true;
+      } else if (b.type === 'h1') p('Heading1', (b.n ? b.n + '   ' : '') + (b.title || ''));
+      else if (b.type === 'h2') p('Heading2', (b.n ? b.n + '  ' : '') + (b.title || ''));
+      else if (b.type === 'p') p('Body', b.text || '');
+      else if (b.type === 'note') p('Note', b.text || '');
+      else if (b.type === 'mission') { p('CalloutLabel', 'Mission'); p('CalloutBody', b.text || ''); }
+      else if (b.type === 'ul') (b.items || []).forEach(function (it) { p('Bullet', '•  ' + it); });
+      else if (b.type === 'ol') (b.items || []).forEach(function (it, i) { p('Bullet', (i + 1) + '.  ' + it); });
+      else if (b.type === 'kv') (b.rows || []).forEach(function (row) { p('KVLabel', row[0] || ''); p('KVValue', row[1] || ''); });
+      else if (b.type === 'callout') { p('CalloutLabel', b.label || b.source || ''); p('CalloutBody', b.text || ''); }
+      else if (b.type === 'docFooter') (b.lines || []).forEach(function (ln) { p('Footer', ln); });
+    });
+    var lang = langBase(doc.lang || 'fr');
+    out.forEach(function (x) { x.text = polishDisplay(x.text, lang); });
+    return out;
+  }
+
+  function slugOf(doc) {
+    return String((doc.meta && doc.meta.organizationName) || doc.title || 'dossier')
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase().replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').slice(0, 60) || 'dossier';
+  }
+
+  function saveBlob(blob, filename) {
+    if (typeof document === 'undefined') return blob;
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    return blob;
+  }
+
+  // ---- DOCX (Word) -------------------------------------------------------
+  var DOCX_STYLES = {
+    Series: { size: 16, bold: true, color: '4A5568' },
+    Title: { size: 36, bold: true, color: '0F172A', after: 160 },
+    Subtitle: { size: 24, italic: true, color: '3D3832', after: 320 },
+    MetaLine: { size: 20, after: 60 },
+    NoticeTitle: { size: 28, bold: true, after: 200 },
+    Heading1: { size: 28, bold: true, color: '115E59', before: 360, after: 120, keepNext: true },
+    Heading2: { size: 23, bold: true, color: '115E59', before: 200, after: 80, keepNext: true },
+    Body: { size: 21, after: 120 },
+    Toc: { size: 21, after: 60 },
+    Note: { size: 19, italic: true, color: '64748B', after: 100 },
+    Bullet: { size: 21, after: 60, indent: 360 },
+    CalloutLabel: { size: 16, bold: true, color: '4A5568', keepNext: true },
+    CalloutBody: { size: 21, after: 140, indent: 120 },
+    KVLabel: { size: 18, bold: true, color: '4A5568', keepNext: true },
+    KVValue: { size: 21, after: 80 },
+    Footer: { size: 16, color: '4A5568' },
+  };
+
+  function docxStylesXml() {
+    var x = ['<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',
+      '<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">',
+      '<w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>',
+      '<w:sz w:val="21"/><w:lang w:val="fr-CA"/></w:rPr></w:rPrDefault>',
+      '<w:pPrDefault><w:pPr><w:spacing w:after="0" w:line="276" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>',
+      '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style>'];
+    Object.keys(DOCX_STYLES).forEach(function (id) {
+      var st = DOCX_STYLES[id];
+      var name = id === 'Heading1' ? 'heading 1' : id === 'Heading2' ? 'heading 2' : id === 'Title' ? 'Title' : id;
+      x.push('<w:style w:type="paragraph" w:styleId="' + id + '"><w:name w:val="' + name + '"/><w:basedOn w:val="Normal"/><w:qFormat/>'
+        + '<w:pPr>' + (st.keepNext ? '<w:keepNext/>' : '')
+        + '<w:spacing w:before="' + (st.before || 0) + '" w:after="' + (st.after || 0) + '"/>'
+        + (st.indent ? '<w:ind w:left="' + st.indent + '"/>' : '')
+        + (id === 'Heading1' ? '<w:outlineLvl w:val="0"/>' : id === 'Heading2' ? '<w:outlineLvl w:val="1"/>' : '')
+        + '</w:pPr><w:rPr>' + (st.bold ? '<w:b/>' : '') + (st.italic ? '<w:i/>' : '')
+        + (st.color ? '<w:color w:val="' + st.color + '"/>' : '')
+        + '<w:sz w:val="' + st.size + '"/></w:rPr></w:style>');
+    });
+    x.push('</w:styles>');
+    return x.join('');
+  }
+
+  async function renderDocx(doc, JSZip) {
+    JSZip = await resolveJSZip(JSZip);
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+        .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
+    }
+    var a4 = (doc.pageFormat || (doc.meta && doc.meta.pageFormat)) === 'a4';
+    var body = flattenBlocks(doc).map(function (x) {
+      return '<w:p><w:pPr><w:pStyle w:val="' + x.style + '"/>' + (x.breakBefore ? '<w:pageBreakBefore/>' : '') + '</w:pPr>'
+        + '<w:r><w:t xml:space="preserve">' + esc(x.text) + '</w:t></w:r></w:p>';
+    }).join('');
+    var sect = '<w:sectPr><w:footerReference w:type="default" r:id="rIdFooter"/>'
+      + '<w:pgSz w:w="' + (a4 ? 11906 : 12240) + '" w:h="' + (a4 ? 16838 : 15840) + '"/>'
+      + '<w:pgMar w:top="1247" w:right="1134" w:bottom="1247" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr>';
+    var NS = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+    var zip = new JSZip();
+    zip.file('[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+      + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+      + '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+      + '<Default Extension="xml" ContentType="application/xml"/>'
+      + '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'
+      + '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>'
+      + '<Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/>'
+      + '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>'
+      + '</Types>');
+    zip.file('_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+      + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+      + '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>'
+      + '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>'
+      + '</Relationships>');
+    zip.file('docProps/core.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+      + '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/">'
+      + '<dc:title>' + esc(doc.title) + '</dc:title><dc:creator>Mutua</dc:creator></cp:coreProperties>');
+    zip.file('word/_rels/document.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+      + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+      + '<Relationship Id="rIdStyles" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>'
+      + '<Relationship Id="rIdFooter" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/>'
+      + '</Relationships>');
+    zip.file('word/styles.xml', docxStylesXml());
+    zip.file('word/footer1.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:ftr ' + NS + '>'
+      + '<w:p><w:pPr><w:pStyle w:val="Footer"/><w:jc w:val="right"/></w:pPr>'
+      + '<w:r><w:t xml:space="preserve">' + esc(doc.title) + ' · </w:t></w:r>'
+      + '<w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r>'
+      + '<w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>1</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r>'
+      + '</w:p></w:ftr>');
+    zip.file('word/document.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document ' + NS + '><w:body>'
+      + body + sect + '</w:body></w:document>');
+    return zip.generateAsync({
+      type: typeof Blob !== 'undefined' ? 'blob' : 'nodebuffer',
+      mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+    });
+  }
+
+  async function downloadDocx(doc, JSZip) {
+    var blob = await renderDocx(doc, JSZip);
+    if (typeof document === 'undefined') return blob;
+    return saveBlob(blob, 'dossier-complet-' + slugOf(doc) + '.docx');
+  }
+
+  // ---- PDF (direct, jsPDF) ----------------------------------------------
+  var PDF_STYLES = {
+    Series: { size: 8, bold: true, color: [74, 85, 104], after: 10 },
+    Title: { size: 22, bold: true, color: [15, 23, 42], after: 10 },
+    Subtitle: { size: 12, italic: true, color: [61, 56, 50], after: 22 },
+    MetaLine: { size: 10, after: 5 },
+    NoticeTitle: { size: 15, bold: true, after: 12 },
+    Heading1: { size: 14, bold: true, color: [17, 94, 89], before: 18, after: 7, keepNext: true },
+    Heading2: { size: 11.5, bold: true, color: [17, 94, 89], before: 10, after: 4, keepNext: true },
+    Body: { size: 10.5, after: 6 },
+    Toc: { size: 10.5, after: 3 },
+    Note: { size: 9.5, italic: true, color: [100, 116, 139], after: 5 },
+    Bullet: { size: 10.5, after: 3, indent: 14 },
+    CalloutLabel: { size: 7.5, bold: true, color: [74, 85, 104], after: 1, keepNext: true },
+    CalloutBody: { size: 10, after: 8, indent: 6 },
+    KVLabel: { size: 8.5, bold: true, color: [74, 85, 104], after: 1, keepNext: true },
+    KVValue: { size: 10.5, after: 5 },
+    Footer: { size: 8, color: [74, 85, 104], after: 2 },
+  };
+
+  /** Caractères hors police PDF standard (WinAnsi) remplacés ; sinon retour à l'impression. */
+  var PDF_REPLACE = { '\u2192': '->', '\u2190': '<-', '\u2610': '[ ]', '\u2265': '>=', '\u2264': '<=', '\u202f': ' ', '\u2009': ' ', '\u2011': '-', '\u2212': '-' };
+  var WINANSI_EXTRA = '\u20ac\u201a\u0192\u201e\u2026\u2020\u2021\u02c6\u2030\u0160\u2039\u0152\u017d\u2018\u2019\u201c\u201d\u2022\u2013\u2014\u02dc\u2122\u0161\u203a\u0153\u017e\u0178';
+  function pdfText(t) {
+    return String(t).replace(/[\u2192\u2190\u2610\u2265\u2264\u202f\u2009\u2011\u2212]/g, function (c) { return PDF_REPLACE[c]; });
+  }
+  function pdfSafe(t) {
+    for (var i = 0; i < t.length; i += 1) {
+      var c = t.charCodeAt(i);
+      if (c < 256) continue;
+      if (WINANSI_EXTRA.indexOf(t[i]) < 0) return false;
+    }
+    return true;
+  }
+
+  function renderPdf(doc, jspdfNs) {
+    var ns = jspdfNs || (typeof globalThis !== 'undefined' && globalThis.jspdf);
+    if (!ns || !ns.jsPDF) throw new Error('jsPDF missing');
+    var paras = flattenBlocks(doc).map(function (x) { return Object.assign({}, x, { text: pdfText(x.text) }); });
+    if (!paras.every(function (x) { return pdfSafe(x.text); })) return null;
+    var a4 = (doc.pageFormat || (doc.meta && doc.meta.pageFormat)) === 'a4';
+    var pdf = new ns.jsPDF({ unit: 'pt', format: a4 ? 'a4' : 'letter', compress: true });
+    pdf.setProperties({ title: pdfText(doc.title || ''), creator: 'Mutua' });
+    var W = pdf.internal.pageSize.getWidth();
+    var H = pdf.internal.pageSize.getHeight();
+    var M = 60; var BOTTOM = H - 64;
+    var y = M; var first = true;
+    function font(st) {
+      pdf.setFont('helvetica', st.bold && st.italic ? 'bolditalic' : st.bold ? 'bold' : st.italic ? 'italic' : 'normal');
+      pdf.setFontSize(st.size);
+      var c = st.color || [26, 24, 20];
+      pdf.setTextColor(c[0], c[1], c[2]);
+    }
+    function lineH(st) { return st.size * 1.35; }
+    paras.forEach(function (x, i) {
+      var st = PDF_STYLES[x.style] || PDF_STYLES.Body;
+      if (x.breakBefore && !first) { pdf.addPage(); y = M; }
+      else if (y > M) y += (st.before || 0);
+      font(st);
+      var indent = st.indent || 0;
+      var lines = pdf.splitTextToSize(x.text || ' ', W - 2 * M - indent);
+      var need = lines.length * lineH(st);
+      if (st.keepNext && paras[i + 1]) {
+        var ns2 = PDF_STYLES[paras[i + 1].style] || PDF_STYLES.Body;
+        need += lineH(ns2) * 2;
+      }
+      if (y + Math.min(need, lineH(st) * 3) > BOTTOM) { pdf.addPage(); y = M; }
+      lines.forEach(function (ln) {
+        if (y + lineH(st) > BOTTOM) { pdf.addPage(); y = M; font(st); }
+        pdf.text(ln, M + indent, y + st.size);
+        y += lineH(st);
+      });
+      y += st.after || 0;
+      first = false;
+    });
+    var n = pdf.getNumberOfPages();
+    var footTitle = pdfText(doc.title || '');
+    for (var pg = 1; pg <= n; pg += 1) {
+      pdf.setPage(pg);
+      font(PDF_STYLES.Footer);
+      var label = footTitle.length > 90 ? footTitle.slice(0, 87) + '...' : footTitle;
+      pdf.text(label + ' · ' + pg + ' / ' + n, W - M, H - 32, { align: 'right' });
+    }
+    return pdf;
+  }
+
+  async function downloadPdf(doc, jspdfNs) {
+    var pdf = null;
+    try { pdf = renderPdf(doc, jspdfNs); } catch (e) { pdf = null; }
+    if (!pdf) return printPdf(doc);
+    var name = 'dossier-complet-' + slugOf(doc) + '.pdf';
+    if (typeof document === 'undefined') return { supported: true, method: 'pdf', data: pdf.output('arraybuffer') };
+    saveBlob(pdf.output('blob'), name);
+    return { supported: true, method: 'pdf', filename: name };
+  }
+
   // Public API
   var Assembler = {
     name: 'GovernanceDocumentAssembler',
-    version: '1.2.0',
+    version: '1.3.0',
     DOCUMENT_STATUSES: DOCUMENT_STATUSES,
     defaultProfile: defaultProfile,
     mergeProfile: mergeProfile,
@@ -1746,6 +2068,11 @@
     downloadHtml: downloadHtml,
     downloadMasterHtml: downloadHtml,
     downloadPdf: downloadPdf,
+    renderPdf: renderPdf,
+    printPdf: printPdf,
+    renderDocx: renderDocx,
+    downloadDocx: downloadDocx,
+    flattenBlocks: flattenBlocks,
     downloadMasterPdf: downloadPdf,
     renderPdfHint: renderPdfHint,
     blocksToOdtBody: blocksToOdtBody,

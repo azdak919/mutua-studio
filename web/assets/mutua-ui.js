@@ -150,7 +150,8 @@
     stepPane.className = 'studio-steps';
     stepPane.open = window.innerWidth >= 1100;
     const stepSummary = document.createElement('summary');
-    stepSummary.textContent = fr ? 'Voir les 12 étapes' : 'View the 12 steps';
+    const nSteps = form.querySelectorAll('.wizard-step').length;
+    stepSummary.textContent = fr ? ('Voir les ' + nSteps + ' étapes') : ('View the ' + nSteps + ' steps');
     stepPane.appendChild(stepSummary);
     const rail = document.createElement('ol');
     rail.className = 'step-rail';
@@ -158,7 +159,7 @@
       const item = document.createElement('li');
       const link = document.createElement('a');
       link.href = '#' + step.id;
-      const stepTitle = step.querySelector('h3')?.textContent
+      const stepTitle = step.querySelector('h2, h3')?.textContent
         || ((fr ? 'Étape ' : 'Step ') + (index + 1));
       link.innerHTML = '<span class="step-rail__number">' + (index + 1) + '</span><span>' + stepTitle + '</span>';
       item.appendChild(link); rail.appendChild(item);
@@ -255,7 +256,7 @@
 
     function titles() {
       return steps.map((s, i) => {
-        const h = s.querySelector('h3');
+        const h = s.querySelector('h2, h3');
         return h ? h.textContent.trim() : (isFr() ? 'Étape ' : 'Step ') + (i + 1);
       });
     }
@@ -371,7 +372,7 @@
 
       updateStudioSummary(form);
       if (moveFocus) {
-        const heading = steps[index].querySelector('h3');
+        const heading = steps[index].querySelector('h2, h3');
         if (heading) {
           heading.tabIndex = -1;
           heading.focus({ preventScroll: true });
