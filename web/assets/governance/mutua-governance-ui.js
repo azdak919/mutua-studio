@@ -92,6 +92,16 @@
     var policyEnv = !!document.getElementById('gov-policy-env')?.checked;
     var dissolutionAssets = !!document.getElementById('gov-dissolution-assets')?.checked;
     var defaultName = L(lang, 'Coopérative', 'Co-operative');
+    // Minimums légaux de la feuille (form_options.legal_minimums) : convocation, quorum, conseil.
+    var jurId = (new URLSearchParams(location.search)).get('jur') || 'ca-qc';
+    var LG = global.MutuaLegal;
+    var mins = LG ? LG.minimumsFor(jurId) : {};
+    var founders = LG ? LG.parseFounders(val('fondateurs', '')) : [];
+    var plan = LG ? LG.boardPlan(mins, founders.length, boardSize) : { mode: 'board', seats: boardSize, article: null };
+    var notice = LG ? LG.noticeDays(mins, 10) : { days: 10, article: null };
+    var quorumFloor = LG ? LG.quorumFloor(founders.length) : 3;
+    var single = plan.mode === 'single';
+    var lawBoardMin = (mins.board_min_seats && mins.board_min_seats.value) || 3;
     var chairLabel = L(lang, 'Présidence du conseil', 'Board chair');
     var secLabel = L(lang, 'Secrétariat', 'Secretary');
 
@@ -99,13 +109,14 @@
       schemaVersion: '1.0.0',
       lang: lang === 'es' ? 'en' : lang,
       documentLanguage: lang,
-      jurisdictionLeafId: (new URLSearchParams(location.search)).get('jur') || 'ca-qc',
+      jurisdictionLeafId: jurId,
       identity: {
         legalName: val('coop-name', defaultName),
         displayName: val('coop-name', defaultName),
         sector: val('domaine', ''),
         registeredOfficeCity: val('siege-ville', ''),
         coopTypeLocalId: val('coop-type', ''),
+        founders: founders,
       },
       mission: {
         statement: val('mission-preview', '') || (L(lang, 'Mission liée à ', 'Mission related to ') + val('domaine', L(lang, 'l’activité', 'the activity'))),
@@ -117,7 +128,9 @@
       memberClasses: [],
       bodies: [
         { id: 'ga', canonical_id: 'general_assembly', legal_label: L(lang, 'Assemblée des membres', "Members' assembly") },
-        { id: 'board', canonical_id: 'board', legal_label: L(lang, 'Conseil d’administration', 'Board of directors'), sizeTarget: boardSize, sizeMin: 3, sizeMax: Math.max(boardSize, 9) },
+        single
+          ? { id: 'board', canonical_id: 'board', legal_label: L(lang, 'Administrateur unique', 'Single administrator'), sizeTarget: 1, sizeMin: 1, sizeMax: 1, legalArticle: plan.article }
+          : { id: 'board', canonical_id: 'board', legal_label: L(lang, 'Conseil d’administration', 'Board of directors'), sizeTarget: plan.seats, sizeMin: Math.min(lawBoardMin, plan.seats), sizeMax: Math.max(plan.seats, 9), legalArticle: plan.article },
       ],
       roles: [
         {
@@ -139,9 +152,10 @@
         { id: 'del-limited', fromBody: 'ga', toBody: 'board', scope: 'limited', excludedPowerIds: ['amend.mission', 'amend.constitution', 'dissolve'], normative_level: 'charter', source: 'organization_choice' },
       ],
       meetingRules: [
-        { id: 'm-ga', bodyId: 'ga', noticeDays: 10, quorumFraction: 0.1, quorumMinMembers: 10, quorumProtectedFraction: 0.25, tieMeansRejection: true, chairCastingVote: false, convocationAuthorityRole: 'board.chair', alternateConvocationRole: 'board.secretary', normative_level: 'charter', source: 'organization_choice' },
+        { id: 'm-ga', bodyId: 'ga', noticeDays: notice.days, legalNoticeArticle: notice.article, quorumFraction: 0.1, quorumMinMembers: 10, quorumFloorMembers: quorumFloor, quorumProtectedFraction: 0.25, tieMeansRejection: true, chairCastingVote: false, convocationAuthorityRole: 'board.chair', alternateConvocationRole: 'board.secretary', normative_level: 'charter', source: 'organization_choice' },
+      ].concat(single ? [] : [
         { id: 'm-board', bodyId: 'board', noticeDays: 3, quorumFraction: 0.5, quorumOfSeats: true, tieMeansRejection: true, chairCastingVote: false, normative_level: 'bylaw', source: 'organization_choice' },
-      ],
+      ]),
       continuity: {
         termYears: term,
         maxConsecutiveTerms: 2,
@@ -174,8 +188,9 @@
         holderRoleOrBody: 'board.chair',
         scope: L(lang, 'mesures conservatoires', 'protective interim measures'),
         requiresRatification: emergencyRatify,
-        ratificationBody: 'board',
-        ratificationDays: 14,
+        // Ratification par l'assemblée des membres, convoquée dans le délai légal.
+        ratificationBody: 'general_assembly',
+        ratificationDays: Math.max(30, notice.days + 15),
         lapseIfNotRatified: emergencyRatify,
         normative_level: 'charter',
         source: 'mutua_safeguard',

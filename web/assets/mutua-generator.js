@@ -771,6 +771,7 @@
       valeurPart: val('valeur-part', '10'),
       essaiMois: val('essai-mois', ''),
       nbAdmin: val('nb-admin', '5'),
+      founders: global.MutuaLegal ? MutuaLegal.parseFounders(val('fondateurs', '')) : [],
       mandatAnnees: val('mandat-annees', '3'),
       exerciceFin: val('exercice-fin', lang === 'fr' ? '31 décembre' : 'December 31'),
       langue: val('langue', defaultDocLanguageLabel),
@@ -804,6 +805,12 @@
       }
     }
     data.mission = buildMission(data, lang);
+    // Conseil plafonné à membres − 2 (ou administrateur unique) selon les minimums légaux.
+    if (global.MutuaLegal) {
+      const plan = MutuaLegal.boardPlan(MutuaLegal.minimumsFor(jurKey), data.founders.length, data.nbAdmin);
+      data.boardMode = plan.mode;
+      data.nbAdmin = String(plan.seats);
+    }
     data.sizeLabelResolved = sizeLabel(data.taillePrevue, lang);
     // Pack provenance for exports (OUTPUTS.md)
     var pack = (global.MutuaRuntimePacks && global.MutuaRuntimePacks[jurKey]) || {};
@@ -952,7 +959,8 @@
     ]});
     if (essai) B('p', { text: essai });
     B('h2', { n: '3.7', title: 'Conseil d’administration' });
-    B('p', { text: 'Le conseil compte ' + data.nbAdmin + ' administrateurs, élus pour un mandat de ' + mandat + '. Ils gèrent la coopérative dans le respect de la loi et des décisions de l’assemblée. Les administrateurs issus des membres de soutien, le cas échéant, ne forment pas plus du tiers du conseil.' });
+    if (data.boardMode === 'single') B('p', { text: 'La coopérative est administrée par un administrateur unique, élu pour un mandat de ' + mandat + '.' });
+    else B('p', { text: 'Le conseil compte ' + data.nbAdmin + ' administrateurs, élus pour un mandat de ' + mandat + '. Ils gèrent la coopérative dans le respect de la loi et des décisions de l’assemblée. Les administrateurs issus des membres de soutien, le cas échéant, ne forment pas plus du tiers du conseil.' });
     B('h2', { n: '3.8', title: 'Parts sociales' });
     B('p', { text: 'Chaque membre détient au minimum les parts prévues à l’article 3.6.' + (data.survie && window.MutuaSurvival ? ' ' + MutuaSurvival.redemptionSentence(data.survie, true) : ' Les modalités de paiement et de remboursement sont précisées dans le règlement interne.') });
     B('h2', { n: '3.9', title: 'Réserve générale' });
@@ -1108,7 +1116,9 @@
     ]});
     if (essai) B('p', { text: essai });
     B('h2', { n: '3.7', title: 'Board' });
-    B('p', { text: 'The board has ' + data.nbAdmin + ' directors, elected for ' + mandat + '.' });
+    B('p', { text: data.boardMode === 'single'
+      ? 'The co-operative is managed by a single administrator, elected for ' + mandat + '.'
+      : 'The board has ' + data.nbAdmin + ' directors, elected for ' + mandat + '.' });
     B('h2', { n: '3.8', title: 'Shares' }); B('p', { text: 'Each member holds at least the shares in 3.6.' + (data.survie && window.MutuaSurvival ? ' ' + MutuaSurvival.redemptionSentence(data.survie, false) : ' Details go in the bylaws.') });
     B('h2', { n: '3.9', title: 'Reserve' }); B('p', { text: data.survie && window.MutuaSurvival ? MutuaSurvival.reserveSentence(data.survie, false) : 'Indivisible reserve as required by law — not distributed to members personally.' });
     B('h2', { n: '3.10', title: 'Patronage returns' }); B('p', { text: 'After the reserve, surplus may return to user and worker members. Supporting members typically have no patronage return.' });
@@ -1809,10 +1819,18 @@
     });
   }
 
-  function fillSelectFromValues(id, values, selected) {
+  function fillSelectFromValues(id, values, selected, keepPlaceholder) {
     const sel = document.getElementById(id);
     if (!sel || !Array.isArray(values) || !values.length) return;
+    const first = sel.options[0];
+    const placeholder = keepPlaceholder && first && first.value === '' ? first.textContent : null;
     sel.innerHTML = '';
+    if (placeholder != null) {
+      const o = document.createElement('option');
+      o.value = '';
+      o.textContent = placeholder;
+      sel.appendChild(o);
+    }
     values.forEach(function (item) {
       const value = typeof item === 'object' ? (item.value ?? item.id ?? item.code) : item;
       const label = typeof item === 'object' ? (item.label ?? String(value)) : String(item);
@@ -1831,10 +1849,22 @@
     const defaults = options.defaults || {};
     if (pack.regionMode === 'select') fillRegionSelect(jurKey);
     fillSelectFromValues('langue', options.language_options, defaults.document_language);
-    const sectors = (options.scian_sectors || []).map(function (sector) {
-      return { value: sector.code + '|' + sector.label, label: sector.label };
-    });
-    fillSelectFromValues('secteur-scian', sectors);
+    // Classification locale (ex. CNAE-2025 en Espagne) quand la feuille la fournit ; aucun secteur par défaut.
+    const local = options.sector_classification && Array.isArray(options.sector_classification.sections)
+      ? options.sector_classification : null;
+    const sectors = local
+      ? local.sections.map(function (sec) {
+        return { value: local.name + ' ' + sec.code + '|' + sec.label, label: sec.code + ' · ' + sec.label };
+      })
+      : (options.scian_sectors || []).map(function (sector) {
+        return { value: sector.code + '|' + sector.label, label: sector.label };
+      });
+    fillSelectFromValues('secteur-scian', sectors, null, true);
+    const sectorSel = document.getElementById('secteur-scian');
+    if (sectorSel) {
+      sectorSel.value = '';
+      if (local) sectorSel.dataset.classification = local.name;
+    }
     fillSelectFromValues('taille-prevue', options.size_bands_statcan_inspired, 'micro');
     fillSelectFromValues('nb-admin', options.board_size_suggestions, defaults.board_size);
     // Garde-fou Mutua : mandat de 2 ans par défaut quand la loi le permet.
