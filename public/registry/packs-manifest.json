@@ -1,13 +1,19 @@
 {
   "schema_version": "1",
-  "generated_at": "2026-10-29T05:34:54Z",
-  "source_commit": "3804bcb6b7ddd3e8f9e6b63353573c6b3fafcf7d",
+  "generated_at": "2026-10-29T07:29:29Z",
+  "source_commit": "75bbd05c88cb04602ee0622bbff13e4ca3ee30ee",
   "packs": {
     "ar": {
       "grade": "peer",
       "version": "1.0.0",
       "path": "packs/ar/ar@1.0.0.json",
       "content_hash": "sha256:d133f37f52e0e2c4bc6a86903b7f3bf5906c4280b6ac1948f55c0bfe36dbf8f1"
+    },
+    "at": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/at/at@1.0.0.json",
+      "content_hash": "sha256:5f4be96bebf90e1bfbdc718d7aad232140de21d990ec4d655f52bcc587eaddb5"
     },
     "au": {
       "grade": "peer",
@@ -62,6 +68,18 @@
       "version": "1.0.0",
       "path": "packs/au-wa/au-wa@1.0.0.json",
       "content_hash": "sha256:90fd620f49012b39f76fc6893275be6612329cc66b133b6ffc3f2862bac2bf0f"
+    },
+    "be": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/be/be@1.0.0.json",
+      "content_hash": "sha256:ecc98dd98b6e7c71929cefb5656f3fb3469e201b6699112897e88ee51be13732"
+    },
+    "bg": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/bg/bg@1.0.0.json",
+      "content_hash": "sha256:966b029c96413385835050b1b2c53c6a163c78443eac0bfc83820c97df6fd2b2"
     },
     "br": {
       "grade": "peer",
@@ -165,6 +183,12 @@
       "path": "packs/cn/cn@1.0.0.json",
       "content_hash": "sha256:90d71589091d9df00844722dc3119e5fbcfee388c742ee8eb14c40f6d143b6dc"
     },
+    "cy": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/cy/cy@1.0.0.json",
+      "content_hash": "sha256:7dbe07662c9120bcb6a49eae6749356695ff6aa88c635450eb687af2b1aad0d2"
+    },
     "de": {
       "grade": "peer",
       "version": "1.0.0",
@@ -206,6 +230,12 @@
       "version": "1.0.0",
       "path": "packs/gb-sct/gb-sct@1.0.0.json",
       "content_hash": "sha256:3467a5124773fcd12adc722aaf708dcb5dd6a7856b7aafe37f958acae7ce36c8"
+    },
+    "hr": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/hr/hr@1.0.0.json",
+      "content_hash": "sha256:724a2e7c913dd15edf9128195249ae26b6b5df619562c8d4826f0c2263a9039e"
     },
     "id": {
       "grade": "peer",
