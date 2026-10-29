@@ -1359,6 +1359,38 @@
 
   // ── Renderers consume the same tree ─────────────────────────────────
 
+  /**
+   * Ajoute, en annexe, la version d'un second document dans une autre langue.
+   * Couverture, table, avis juridique et pied du second document sont exclus :
+   * l'avis juridique reste unique (page 2 du document principal).
+   */
+  var ANNEX_TITLE = {
+    fr: { en: 'Annexe — version anglaise', fr: 'Annexe — version française' },
+    en: { en: 'Annex — English version', fr: 'Annex — French version' },
+  };
+  function appendAnnex(master, other, annexLang) {
+    if (!master || !other) return master;
+    var mainL = langBase(master.lang || 'en');
+    var tl = (ANNEX_TITLE[mainL] || ANNEX_TITLE.en)[annexLang] || ('Annex — ' + annexLang);
+    var add = [];
+    var started = false;
+    (other.blocks || []).forEach(function (b) {
+      if (b.type === 'h1') started = true;
+      if (!started) return;
+      if (b.type === 'docHeader' || b.type === 'toc' || b.type === 'legalNotice' || b.type === 'docFooter') return;
+      var c = Object.assign({}, b, { lang: annexLang });
+      if (c.type === 'h1' && c.n != null && c.n !== '') c.n = 'A' + c.n;
+      add.push(c);
+    });
+    if (!add.length) return master;
+    add.unshift({ type: 'h1', n: '', title: tl, lang: mainL, annexStart: true, annexLang: annexLang });
+    var idx = master.blocks.length;
+    for (var i = master.blocks.length - 1; i >= 0; i--) { if (master.blocks[i].type === 'docFooter') { idx = i; break; } }
+    Array.prototype.splice.apply(master.blocks, [idx, 0].concat(add));
+    master.annexLangs = (master.annexLangs || []).concat([annexLang]);
+    return master;
+  }
+
   function treeToHtml(doc) {
     var lang = langBase(doc.lang || 'fr');
     function esc(s) {
@@ -1379,7 +1411,10 @@
       parts.push('<div class="draft-banner" role="status">' + tx(doc.documentStatusLabel || 'DRAFT') + '</div>');
     }
     parts.push('<article class="mutua-master" data-page="' + esc(page) + '">');
+    var baseLang = lang;
     (doc.blocks || []).forEach(function (b) {
+      lang = b.lang ? langBase(b.lang) : baseLang;
+      if (b.annexStart) parts.push('<div class="master-annex-break" style="break-before:page" lang="' + esc(lang) + '"></div>');
       if (b.type === 'docHeader') {
         parts.push('<header class="master-cover">');
         if (b.draftBanner || !(doc.meta && doc.meta.adopted)) {
@@ -1780,11 +1815,15 @@
   function flattenBlocks(doc) {
     var out = [];
     var breakNext = false;
+    var baseL = langBase(doc.lang || 'fr');
+    var curL = baseL;
     function p(style, text, opts) {
-      out.push({ style: style, text: String(text == null ? '' : text), breakBefore: breakNext || !!(opts && opts.breakBefore) });
+      out.push({ style: style, text: String(text == null ? '' : text), lang: curL, breakBefore: breakNext || !!(opts && opts.breakBefore) });
       breakNext = false;
     }
     (doc.blocks || []).forEach(function (b) {
+      curL = b.lang ? langBase(b.lang) : baseL;
+      if (b.annexStart) breakNext = true;
       if (b.type === 'docHeader') {
         p('Series', b.series || '');
         p('Title', b.title || '');
@@ -1812,8 +1851,7 @@
       else if (b.type === 'callout') { if (b.label) p('CalloutLabel', b.label); p('CalloutBody', b.text || ''); }
       else if (b.type === 'docFooter') (b.lines || []).forEach(function (ln) { p('Footer', ln); });
     });
-    var lang = langBase(doc.lang || 'fr');
-    out.forEach(function (x) { x.text = polishDisplay(x.text, lang); });
+    out.forEach(function (x) { x.text = polishDisplay(x.text, x.lang); });
     return out;
   }
 
@@ -2042,6 +2080,7 @@
     /** @deprecated alias */
     assembleMasterDocument: function (modules, opts) { return assemble(modules, opts); },
     treeToHtml: treeToHtml,
+    appendAnnex: appendAnnex,
     masterDocumentToHtml: treeToHtml,
     printCss: printCss,
     polishDisplay: polishDisplay,

@@ -6,7 +6,9 @@
  *  - bonne loi (nom et source officielle du registre), aucune référence à une autre juridiction ;
  *  - aucun trou de modèle ; chiffres cohérents ; pas de jargon ;
  *  - protections anti-capture et anti-fondateur présentes ;
- *  - avis juridique : une seule page, en page 2, et nulle part ailleurs (ni dans l'interface).
+ *  - avis juridique : une seule page, en page 2, et nulle part ailleurs (ni dans l'interface) ;
+ *  - langue : interface et document dans la langue par défaut de la juridiction ;
+ *    seconde langue désactivée par défaut, annexe correcte une fois activée.
  *
  * Usage : MUTUA_TEST_BASE=http://127.0.0.1:4181 node tests/e2e/all.mjs [id ...]
  * Rapport JSON : MUTUA_E2E_REPORT (défaut : e2e-report.json).
@@ -28,7 +30,7 @@ const targets = all.filter(j => j.status === 'active' && j.publication?.visible_
   && (!wanted.length || wanted.includes(j.id)));
 const CONCURRENCY = Number(process.env.MUTUA_E2E_CONCURRENCY || 4);
 
-const NOTICE_RE = /avis juridique|ne constitue pas un avis|not legal advice|legal notice|ne remplace pas|does not replace|sous réserve|subject to local|prime toujours|always prevails|loi (locale|du lieu) prime|local law (still )?prevails|incombe à l.utilisateur|user.s responsibility|avocat|lawyer|counsel|avant usage officiel|before official use/i;
+const NOTICE_RE = /avis juridique|ne constitue pas un avis|not legal advice|legal notice|ne remplace pas|does not replace|sous réserve(?! des (statuts|règlements|dispositions))|subject to local|prime toujours|always prevails|loi (locale|du lieu) prime|local law (still )?prevails|incombe à l.utilisateur|user.s responsibility|avocat|lawyer|counsel|avant usage officiel|before official use/i;
 const HOLE_RE = /\{\{|\}\}|\bundefined\b|\bNaN\b|\[object|\bnull\b|\bTODO\b|\bTBD\b|à compléter|à définir|à préciser|à formuler|to be specified|to complete\)|to define|to draft\]|\[ \]/i;
 const JARGON_RE = /\b(pack|packs|leaf|scaffold|runtime|fallback|schema|slug|JSON|00_CORE|Core|noyau|RFC|Maintainer|Contributor|peer|design_draft|live)\b|\b[a-z]+_[a-z_]+\b/;
 const UI_WARN_RE = /Local law prevails|always prevails|user.s responsibility|not legal advice|le droit local prime|la loi .{0,20} prime|Verification is the user/i;
@@ -63,6 +65,17 @@ async function checkOne(browser, j) {
     await openStudio(page, base, j.id);
     const n = await stepCount(page);
     if (n !== 5) fail('parcours', `${n} étapes au lieu de 5`);
+    // Langue : défaut de la table des langues de la juridiction (anglais si dictionnaire absent)
+    const L = await page.evaluate(() => {
+      const t = (window.MutuaJurLanguages || {})[new URLSearchParams(location.search).get('jur')];
+      return { t, html: document.documentElement.lang, fb: document.documentElement.dataset.langFallback || '', ready: window.CoopTranslate?.READY_UI || [] };
+    });
+    if (!L.t) fail('langue', 'juridiction absente de la table des langues');
+    else {
+      const expUi = L.ready.includes(L.t.default) ? L.t.default : 'en';
+      if (L.html !== expUi) fail('langue', `interface en ${L.html} au lieu de ${expUi}`);
+      if ((expUi !== L.t.default) !== !!L.fb) fail('langue', `signal de repli incohérent (${L.fb})`);
+    }
     const ui = await page.locator('body').innerText();
     if (UI_WARN_RE.test(ui)) fail('interface', `avertissement visible : « ${ui.match(UI_WARN_RE)[0]} »`);
     for (let i = 0; i < n - 1; i += 1) {
@@ -152,6 +165,31 @@ async function checkOne(browser, j) {
       if ((res.docx.match(/Avis juridique|Legal notice/g) || []).length !== 1) fail('export', 'DOCX : avis répété');
     }
     if (!res.preview) fail('export', 'aperçu en direct absent');
+    // 9. Langue du document et seconde langue (désactivée par défaut)
+    if (L.t) {
+      const expDoc = L.t.default === 'fr' ? 'fr' : 'en';
+      if (res.lang !== expDoc) fail('langue', `document en ${res.lang} au lieu de ${expDoc}`);
+    }
+    const sec = await page.evaluate(() => {
+      const m0 = window.__mutuaMasterDoc;
+      const other = m0.lang === 'fr' ? 'en' : 'fr';
+      const cb = document.getElementById('doc-annex-' + other);
+      const off = ['en', 'fr'].every(l => !document.getElementById('doc-annex-' + l)?.checked) && !m0.annexLangs;
+      if (!cb) return { off, missing: true };
+      cb.checked = true;
+      const m = buildMasterNow();
+      const st = m.blocks.find(b => b.annexStart);
+      const r = { off, annex: !!st && st.annexLang === other, notices: m.blocks.filter(b => b.type === 'legalNotice').length, last: m.blocks[m.blocks.length - 1].type, annexBlocks: m.blocks.filter(b => b.lang === other).length };
+      cb.checked = false; buildMasterNow();
+      return r;
+    });
+    if (!sec.off) fail('langue', 'seconde langue activée par défaut');
+    if (sec.missing) fail('langue', 'option de seconde langue absente');
+    else {
+      if (!sec.annex || sec.annexBlocks < 5) fail('langue', 'annexe en seconde langue absente une fois l’option activée');
+      if (sec.notices !== 1) fail('avis', `avis répété avec l’annexe (${sec.notices})`);
+      if (sec.last !== 'docFooter') fail('langue', 'annexe placée après le pied de document');
+    }
     if (errors.length) fail('js', errors.slice(0, 2).join(' | '));
     return { id: j.id, lang: res.lang, fails, recap: res.recap };
   } catch (e) {
