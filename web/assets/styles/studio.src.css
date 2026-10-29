@@ -125,13 +125,15 @@
   .table-wrap { @apply overflow-x-auto; }
 
   /* Juridiction */
-  .jur-identity { @apply flex items-center gap-4 rounded-xl border bg-card p-4 md:p-5; }
-  .jur-identity__flag { @apply grid size-12 shrink-0 place-items-center overflow-hidden rounded-lg border bg-muted text-2xl [&_img]:size-full [&_img]:object-cover; }
-  .jur-identity__body { @apply flex min-w-0 flex-1 flex-col gap-0.5; }
-  .jur-identity__kicker { @apply text-xs font-medium tracking-wide text-muted-foreground uppercase; }
-  .jur-identity__name { @apply m-0 text-lg font-semibold; }
+  .jur-identity { @apply flex items-center gap-4 rounded-xl border bg-card p-4 md:gap-3 md:px-4 md:py-2.5; }
+  .jur-identity__flag { @apply grid size-12 md:size-8 shrink-0 place-items-center overflow-hidden rounded-lg border bg-muted text-2xl [&_img]:size-full [&_img]:object-cover; }
+  .jur-identity__body { @apply flex min-w-0 flex-1 flex-col gap-0.5 md:flex-row md:flex-wrap md:items-center md:gap-x-4 md:gap-y-0; }
+  .jur-identity__body > :not(.jur-identity__kicker):not(.jur-identity__name):not(.jur-identity__law):not(.jur-identity__meta) { @apply md:basis-full md:text-xs; }
+  .jur-identity__kicker { @apply text-xs font-medium tracking-wide text-muted-foreground uppercase md:hidden; }
+  .jur-identity__name { @apply m-0 text-lg font-semibold md:text-base; }
   .jur-identity__country, .jur-identity__meta, .jur-identity__law, .jur-identity__draft-note { @apply text-sm text-muted-foreground; }
   .jur-identity__law-label { @apply font-medium text-foreground; }
+  .jur-identity__country { @apply md:hidden; }
   .jur-identity__change { @apply inline-flex items-center justify-center gap-1.5 rounded-md border border-transparent font-medium whitespace-nowrap transition-all h-8 border-border bg-background px-3 text-xs text-foreground shadow-xs hover:bg-muted; }
   .jur-flag { @apply inline-grid place-items-center overflow-hidden; }
   .jur-flag__img { @apply size-full object-cover; }
