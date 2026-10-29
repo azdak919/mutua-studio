@@ -17,10 +17,18 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
 import { chromium } from 'playwright';
 import { openStudio, stepCount, stepIndex, runOrientation, fillActiveStep } from './e2e/flow.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
+// Noms officiels dans la langue d'origine (même table que le Studio) : l'archive porte souvent le
+// nom avec une glose anglaise ; un nom natif tiré de cette table n'est pas une erreur de document.
+const LAW_NAMES = createRequire(import.meta.url)('../web/assets/i18n/law-names.js');
+function nativeLawNames(id) {
+  const e = LAW_NAMES.names[String(id || '').toLowerCase()];
+  return !e ? [] : typeof e === 'string' ? [e] : Object.values(e);
+}
 const root = path.resolve(here, '..');
 const base = process.env.MUTUA_TEST_BASE || 'http://127.0.0.1:4181';
 const out = process.env.MUTUA_PDF_OUT || path.join(root, 'pdf-audit');
@@ -284,6 +292,8 @@ async function auditOne(browser, j, typeId = null, answers = null, v = null) {
       // si le registre du dépôt de lois porte déjà un nom conforme, c'est un retard de synchro, pas une erreur du document.
       if (!lawOk(cited) && lawOk(norm(srcLawName(j.id))) && norm(srcLawName(j.id)) !== norm(j.law_name))
         W('loi', `synchro en attente : le studio cite « ${info.law} », le dépôt de lois a déjà « ${srcLawName(j.id)} »`);
+      else if (!lawOk(cited) && nativeLawNames(j.id).some(n => norm(n) === cited) && lawOk(norm(j.law_name || srcLawName(j.id))))
+        W('loi', `nom officiel dans la langue d’origine : « ${info.law} » (archive : « ${law.law} »)`);
       else if (!lawOk(cited))
         E('loi', `document cite « ${info.law} » ; loi archivée : « ${law.law} »${j.subdivision || j.id.includes('-') ? ' (loi d’un autre niveau ?)' : ''}`);
       if (law.arts.size) {
@@ -291,6 +301,8 @@ async function auditOne(browser, j, typeId = null, answers = null, v = null) {
         for (const m of main.matchAll(/\b(?:art(?:icle|ículo|icolo|ikel)?s?\.?|§|section|sec\.)\s*([0-9]+[A-Za-z]?(?:[.:\-][0-9]+[a-z]?)*)/gi)) {
           // Renvoi interne aux statuts (« voir l’article 10, « Qui décide quoi » ») : pas un article de loi.
           if (/^\s*,\s*[«“"„‘‚‹']/.test(main.slice(m.index + m[0].length, m.index + m[0].length + 6))) continue;
+          // Désignation de la loi elle-même (« K.S.A. ch. 17 art. 15 », « A.R.S. tit. 10 ch. 19 art. 1 ») : pas un article cité.
+          if (/\bch(?:apter|\.)?\s*[0-9]+[A-Za-z]?\s*,?\s*$/i.test(main.slice(Math.max(0, m.index - 16), m.index))) continue;
           const c = m[1].toLowerCase();
           // « 58.1 » = art. 58, al. 1 ; « 2:23b » (Boek 2, art. 23b) ; « 811-3 » tel quel.
           const alts = [c, c.split('.')[0], c.split(':').pop(), c.split('(')[0]];
