@@ -248,10 +248,10 @@
 
   function renderResiliencePanel(host, model) {
     if (!host || !global.MutuaGovernance) return null;
-    var report = MutuaGovernance.runResilience(model);
+    var lang = (global.MutuaUiLang === 'fr' || global.MutuaUiLang === 'en') ? global.MutuaUiLang : resolveFormLang();
+    var report = MutuaGovernance.runResilience(Object.assign({}, model, { lang: lang }));
     host.innerHTML = '';
     var sum = report.summary || {};
-    var lang = resolveFormLang();
     var total = (report.scenarios || []).length;
     host.appendChild(el('p', { text: L(lang,
       'Sur ' + total + ' situations types, ' + (sum.covered || 0) + ' sont déjà prévues par vos règles.',
@@ -281,14 +281,15 @@
 
   function renderRoleMapping(host) {
     if (!host) return;
-    var legal = 'Présidence du conseil';
+    var en = global.MutuaUiLang === 'en';
+    var legal = en ? 'Chair of the board' : 'Présidence du conseil';
     var orgInput = document.getElementById('gov-chair-org-label');
     var org = (orgInput && orgInput.value) || legal;
     host.innerHTML = '';
     host.appendChild(el('div', { className: 'coherence-box' }, [
-      el('p', { text: 'Fonction juridique : ' + legal }),
-      el('p', { text: 'Nom utilisé dans votre organisation : ' + org }),
-      el('p', { className: 'text-sm text-muted', text: 'Les dépôts officiels utilisent le terme juridique. L’appellation interne ne masque pas la responsabilité.' }),
+      el('p', { text: (en ? 'Legal role: ' : 'Fonction juridique : ') + legal }),
+      el('p', { text: (en ? 'Name used in your organisation: ' : 'Nom utilisé dans votre organisation : ') + org }),
+      el('p', { className: 'text-sm text-muted', text: en ? 'Official filings use the legal term. An internal title does not hide responsibility.' : 'Les dépôts officiels utilisent le terme juridique. L’appellation interne ne masque pas la responsabilité.' }),
     ]));
   }
 
