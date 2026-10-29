@@ -6,6 +6,8 @@
  */
 (function (global) {
   'use strict';
+  var DI = global.MutuaDocI18n;
+  if (!DI && typeof require === 'function') { require('../i18n/doc/fr.js'); DI = globalThis.MutuaDocI18n; }
 
   function resolveLang(model, opts) {
     var raw = (opts && opts.lang)
@@ -18,32 +20,34 @@
     return 'fr';
   }
 
+  /** T(lang, en) : table par langue (clé = anglais). T(lang, fr, en) : forme historique bilingue. */
   function T(lang, fr, en) {
+    if (en === undefined) return DI.t(lang, fr);
     return lang === 'en' ? en : fr;
   }
 
   function scenarioCatalog(lang) {
     return [
-      { id: 'chair_resigns', title: T(lang, 'La présidence démissionne subitement.', 'The chair resigns suddenly.') },
-      { id: 'board_majority_vacant', title: T(lang, 'Plus de la moitié du conseil devient vacante.', 'More than half the board seats become vacant.') },
-      { id: 'no_candidates', title: T(lang, 'Personne ne se présente à un poste.', 'No one stands for a position.') },
-      { id: 'quorum_repeated_failure', title: T(lang, 'Le quorum n’est pas atteint à plusieurs reprises.', 'Quorum is not reached on repeated occasions.') },
-      { id: 'chair_refuses_convocation', title: T(lang, 'La présidence refuse de convoquer une assemblée.', 'The chair refuses to call a members’ meeting.') },
-      { id: 'director_conflict', title: T(lang, 'Un administrateur possède un conflit d’intérêts.', 'A director has a conflict of interest.') },
-      { id: 'board_amends_fundamental', title: T(lang, 'Le conseil veut modifier une règle fondamentale sans consulter les membres.', 'The board wants to change a fundamental rule without consulting members.') },
-      { id: 'urgent_decision', title: T(lang, 'Une décision urgente doit être prise.', 'An urgent decision must be taken.') },
-      { id: 'urgent_not_ratified', title: T(lang, 'Une mesure urgente n’est pas ratifiée.', 'An emergency measure is not ratified.') },
-      { id: 'loss_of_confidence', title: T(lang, 'Un membre du conseil perd la confiance des membres.', 'A board member loses the confidence of the members.') },
-      { id: 'member_sanction', title: T(lang, 'Un membre fait l’objet d’une sanction.', 'A member is subject to a sanction.') },
-      { id: 'sanction_appeal', title: T(lang, 'La personne sanctionnée conteste la décision.', 'The sanctioned person contests the decision.') },
-      { id: 'funder_mission_change', title: T(lang, 'Un financeur exige une modification de mission.', 'A funder requires a mission change.') },
-      { id: 'temporary_majority_mission', title: T(lang, 'Une majorité temporaire veut modifier les objectifs fondamentaux.', 'A temporary majority wants to change fundamental objectives.') },
-      { id: 'inactivity', title: T(lang, 'L’organisation devient inactive.', 'The organization becomes inactive.') },
-      { id: 'dissolution', title: T(lang, 'L’organisation doit être dissoute.', 'The organization must be dissolved.') },
-      { id: 'internal_docs_conflict', title: T(lang, 'Deux documents internes se contredisent.', 'Two internal documents contradict each other.') },
-      { id: 'policy_vs_charter', title: T(lang, 'Une politique contredit la charte.', 'A policy contradicts the charter.') },
-      { id: 'delegation_vs_reserved', title: T(lang, 'Une délégation générale empiète sur une compétence réservée.', 'A general delegation encroaches on a reserved power.') },
-      { id: 'archives_inaccessible', title: T(lang, 'Les archives ou comptes ne sont plus accessibles.', 'Archives or accounts are no longer accessible.') },
+      { id: 'chair_resigns', title: T(lang, 'The chair resigns suddenly.') },
+      { id: 'board_majority_vacant', title: T(lang, 'More than half the board seats become vacant.') },
+      { id: 'no_candidates', title: T(lang, 'No one stands for a position.') },
+      { id: 'quorum_repeated_failure', title: T(lang, 'Quorum is not reached on repeated occasions.') },
+      { id: 'chair_refuses_convocation', title: T(lang, 'The chair refuses to call a members’ meeting.') },
+      { id: 'director_conflict', title: T(lang, 'A director has a conflict of interest.') },
+      { id: 'board_amends_fundamental', title: T(lang, 'The board wants to change a fundamental rule without consulting members.') },
+      { id: 'urgent_decision', title: T(lang, 'An urgent decision must be taken.') },
+      { id: 'urgent_not_ratified', title: T(lang, 'An emergency measure is not ratified.') },
+      { id: 'loss_of_confidence', title: T(lang, 'A board member loses the confidence of the members.') },
+      { id: 'member_sanction', title: T(lang, 'A member is subject to a sanction.') },
+      { id: 'sanction_appeal', title: T(lang, 'The sanctioned person contests the decision.') },
+      { id: 'funder_mission_change', title: T(lang, 'A funder requires a mission change.') },
+      { id: 'temporary_majority_mission', title: T(lang, 'A temporary majority wants to change fundamental objectives.') },
+      { id: 'inactivity', title: T(lang, 'The organization becomes inactive.') },
+      { id: 'dissolution', title: T(lang, 'The organization must be dissolved.') },
+      { id: 'internal_docs_conflict', title: T(lang, 'Two internal documents contradict each other.') },
+      { id: 'policy_vs_charter', title: T(lang, 'A policy contradicts the charter.') },
+      { id: 'delegation_vs_reserved', title: T(lang, 'A general delegation encroaches on a reserved power.') },
+      { id: 'archives_inaccessible', title: T(lang, 'Archives or accounts are no longer accessible.') },
     ];
   }
 
@@ -79,7 +83,7 @@
     var lang = resolveLang(model);
     var issues = [];
     if (!model) {
-      return [{ code: 'NO_MODEL', severity: 'error', message: T(lang, 'Modèle de gouvernance absent.', 'Governance model missing.'), relatedIds: [] }];
+      return [{ code: 'NO_MODEL', severity: 'error', message: T(lang, 'Governance model missing.'), relatedIds: [] }];
     }
 
     ((model.delegationRules) || []).forEach(function (d) {
@@ -106,7 +110,7 @@
           issues.push({
             code: 'QUORUM_ORDINARY_ABOVE_PROTECTED_INCONSISTENT',
             severity: 'warning',
-            message: T(lang, 'Quorum ordinaire supérieur au quorum protégé — vérifier l’intention.', 'Ordinary quorum above protected quorum — check intent.'),
+            message: T(lang, 'Ordinary quorum above protected quorum — check intent.'),
             relatedIds: [m.id],
           });
         }
@@ -114,7 +118,7 @@
           issues.push({
             code: 'QUORUM_PROTECTED_BELOW_ORDINARY',
             severity: 'error',
-            message: T(lang, 'Quorum pour décision protégée inférieur au quorum ordinaire.', 'Protected-decision quorum below ordinary quorum.'),
+            message: T(lang, 'Protected-decision quorum below ordinary quorum.'),
             relatedIds: [m.id],
           });
         }
@@ -126,7 +130,7 @@
       issues.push({
         code: 'EMERGENCY_NO_RATIFICATION',
         severity: 'error',
-        message: T(lang, 'Pouvoir d’urgence sans ratification.', 'Emergency power without ratification.'),
+        message: T(lang, 'Emergency power without ratification.'),
         relatedIds: ['emergency'],
       });
     }
@@ -134,7 +138,7 @@
       issues.push({
         code: 'EMERGENCY_RATIFICATION_BODY_MISSING',
         severity: 'error',
-        message: T(lang, 'Urgence avec ratification mais organe de ratification non défini.', 'Emergency requires ratification but no ratifying body is set.'),
+        message: T(lang, 'Emergency requires ratification but no ratifying body is set.'),
         relatedIds: ['emergency'],
       });
     }
@@ -144,7 +148,7 @@
       issues.push({
         code: 'REMOVAL_WITHOUT_DUE_PROCESS',
         severity: 'error',
-        message: T(lang, 'Destitution sans avis ou sans droit d’être entendu.', 'Removal without notice or right to be heard.'),
+        message: T(lang, 'Removal without notice or right to be heard.'),
         relatedIds: ['removal'],
       });
     }
@@ -154,7 +158,7 @@
       issues.push({
         code: 'SANCTION_NO_APPEAL',
         severity: 'warning',
-        message: T(lang, 'Sanction prévue sans mécanisme d’appel défini.', 'Sanction process without a defined appeal.'),
+        message: T(lang, 'Sanction process without a defined appeal.'),
         relatedIds: ['disciplinary'],
       });
     }
@@ -164,7 +168,7 @@
         issues.push({
           code: 'BOARD_SELF_LIMIT_AMENDMENT',
           severity: 'error',
-          message: T(lang, 'Le conseil peut modifier la règle qui limite son propre pouvoir.', 'The board may amend the rule that limits its own power.'),
+          message: T(lang, 'The board may amend the rule that limits its own power.'),
           relatedIds: [a.id],
         });
       }
@@ -175,7 +179,7 @@
       issues.push({
         code: 'STAGGER_TERM_TOO_SHORT',
         severity: 'warning',
-        message: T(lang, 'Élections alternées avec mandat trop court pour un vrai décalage.', 'Staggered elections with a term too short for real stagger.'),
+        message: T(lang, 'Staggered elections with a term too short for real stagger.'),
         relatedIds: ['continuity'],
       });
     }
@@ -211,7 +215,7 @@
         issues.push({
           code: 'SUCCESSION_NO_AUTHORITY',
           severity: 'warning',
-          message: T(lang, 'Succession / remplacement sans autorité de nomination.', 'Succession / replacement without appointment authority.'),
+          message: T(lang, 'Succession / replacement without appointment authority.'),
           relatedIds: [v.id],
         });
       }
@@ -222,7 +226,7 @@
       issues.push({
         code: 'DISSOLUTION_NO_ASSET_RULE',
         severity: 'warning',
-        message: T(lang, 'Dissolution sans règle de destination des actifs.', 'Dissolution without an asset-destination rule.'),
+        message: T(lang, 'Dissolution without an asset-destination rule.'),
         relatedIds: ['dissolution'],
       });
     }
@@ -245,7 +249,7 @@
         issues.push({
           code: 'VOCAB_WITHOUT_CANONICAL',
           severity: 'warning',
-          message: T(lang, 'Appellation organisationnelle sans identifiant canonique.', 'Organization label without a canonical id.'),
+          message: T(lang, 'Organization label without a canonical id.'),
           relatedIds: [],
         });
       }
@@ -256,7 +260,7 @@
         issues.push({
           code: 'ROLE_LABEL_WITHOUT_CANONICAL',
           severity: 'warning',
-          message: T(lang, 'Rôle avec nom local sans canonical_id.', 'Role with local name but no canonical_id.'),
+          message: T(lang, 'Role with local name but no canonical_id.'),
           relatedIds: [r.id],
         });
       }
@@ -269,7 +273,7 @@
         issues.push({
           code: 'HIERARCHY_LAW_NOT_FIRST',
           severity: 'error',
-          message: T(lang, 'La hiérarchie documentaire ne place pas la loi applicable au sommet.', 'Document hierarchy does not place applicable law at the top.'),
+          message: T(lang, 'Document hierarchy does not place applicable law at the top.'),
           relatedIds: [],
         });
       }
@@ -320,28 +324,28 @@
         vChair && vChair.appointmentAuthority ? 'COVERED' : 'PARTIALLY_COVERED',
         {
           title: SCEN[0].title,
-          powerHolder: (vChair && vChair.appointmentAuthority) || T(lang, 'non défini', 'undefined'),
-          explanation: T(lang, 'Règle de vacance présente; vérifier succession et cooptation.', 'Vacancy rule present; check succession and co-optation.'),
-          remainingWeakness: vChair && vChair.successionOrder && vChair.successionOrder.length ? '' : T(lang, 'Ordre de succession incomplet.', 'Succession order incomplete.'),
+          powerHolder: (vChair && vChair.appointmentAuthority) || T(lang, 'undefined'),
+          explanation: T(lang, 'Vacancy rule present; check succession and co-optation.'),
+          remainingWeakness: vChair && vChair.successionOrder && vChair.successionOrder.length ? '' : T(lang, 'Succession order incomplete.'),
           applicableRuleIds: vChair ? [vChair.id] : [],
         }));
     } else {
       results.push(scenarioResult('chair_resigns', 'NOT_COVERED', {
         title: SCEN[0].title,
-        explanation: T(lang, 'Aucune règle de vacance pour la présidence.', 'No vacancy rule for the chair.'),
+        explanation: T(lang, 'No vacancy rule for the chair.'),
       }));
     }
 
     if (hasVacancy('majority_board')) {
       results.push(scenarioResult('board_majority_vacant', 'COVERED', {
         title: SCEN[1].title,
-        explanation: T(lang, 'Règle de vacance majoritaire du conseil définie.', 'Majority-board vacancy rule defined.'),
+        explanation: T(lang, 'Majority-board vacancy rule defined.'),
         powerHolder: vac.find(function (v) { return v.trigger === 'majority_board'; }).appointmentAuthority || '',
       }));
     } else if (vac.length) {
       results.push(scenarioResult('board_majority_vacant', 'PARTIALLY_COVERED', {
         title: SCEN[1].title,
-        explanation: T(lang, 'Vacances simples prévues, pas de cas de majorité du conseil.', 'Simple vacancies covered; majority-board case not modelled.'),
+        explanation: T(lang, 'Simple vacancies covered; majority-board case not modelled.'),
       }));
     } else {
       results.push(scenarioResult('board_majority_vacant', 'NOT_COVERED', { title: SCEN[1].title }));
@@ -352,10 +356,8 @@
       {
         title: SCEN[2].title,
         explanation: cont.staggeredElections
-          ? T(lang,
-            'Élections alternées réduisent le risque de renouvellement total; procédure d’absence de candidatures non garantie.',
-            'Staggered elections reduce full-board refresh risk; a no-candidate procedure is not guaranteed.')
-          : T(lang, 'Aucune procédure explicite pour absence de candidatures.', 'No explicit procedure for absence of candidates.'),
+          ? T(lang, 'Staggered elections reduce full-board refresh risk; a no-candidate procedure is not guaranteed.')
+          : T(lang, 'No explicit procedure for absence of candidates.'),
       }));
 
     var mAss = meetingFor(model, 'general_assembly');
@@ -364,10 +366,8 @@
       {
         title: SCEN[3].title,
         explanation: mAss
-          ? T(lang,
-            'Quorum défini; procédure de reconvocation / échec répété non toujours modélisée.',
-            'Quorum defined; reconvening / repeated-failure procedure is not always modelled.')
-          : T(lang, 'Pas de règle de quorum d’assemblée.', 'No assembly quorum rule.'),
+          ? T(lang, 'Quorum defined; reconvening / repeated-failure procedure is not always modelled.')
+          : T(lang, 'No assembly quorum rule.'),
       }));
 
     results.push(scenarioResult('chair_refuses_convocation',
@@ -376,8 +376,8 @@
         title: SCEN[4].title,
         powerHolder: (mAss && (mAss.alternateConvocationRole || mAss.convocationAuthorityRole)) || '',
         explanation: mAss && mAss.alternateConvocationRole
-          ? T(lang, 'Autorité alternative de convocation définie.', 'Alternate convening authority defined.')
-          : T(lang, 'Convocation alternative non définie — risque de blocage.', 'Alternate convening not defined — deadlock risk.'),
+          ? T(lang, 'Alternate convening authority defined.')
+          : T(lang, 'Alternate convening not defined — deadlock risk.'),
       }));
 
     results.push(scenarioResult('director_conflict',
@@ -385,7 +385,7 @@
         : (coi.disclosureRequired || coi.recusalRequired ? 'PARTIALLY_COVERED' : 'NOT_COVERED'),
       {
         title: SCEN[5].title,
-        explanation: T(lang, 'Divulgation / récusation selon le modèle de conflits d’intérêts.', 'Disclosure / recusal per the conflict-of-interest model.'),
+        explanation: T(lang, 'Disclosure / recusal per the conflict-of-interest model.'),
       }));
 
     var fundProtected = missionPower && missionPower.reserved && missionPower.ownerBodyCanonical === 'general_assembly';
@@ -396,10 +396,10 @@
         title: SCEN[6].title,
         powerHolder: fundProtected ? 'general_assembly' : '',
         explanation: selfLimit
-          ? T(lang, 'Contradiction: le conseil peut s’affranchir de limites.', 'Contradiction: the board can free itself from limits.')
+          ? T(lang, 'Contradiction: the board can free itself from limits.')
           : (fundProtected
-            ? T(lang, 'Compétence réservée à l’assemblée.', 'Power reserved to the members’ assembly.')
-            : T(lang, 'Protection de la mission non modélisée.', 'Mission protection not modelled.')),
+            ? T(lang, 'Power reserved to the members’ assembly.')
+            : T(lang, 'Mission protection not modelled.')),
       }));
 
     results.push(scenarioResult('urgent_decision',
@@ -420,8 +420,8 @@
         title: SCEN[8].title,
         ratification: em.ratificationBody || '',
         explanation: em.lapseIfNotRatified
-          ? T(lang, 'Mesure urgente caduque si non ratifiée.', 'Emergency measure lapses if not ratified.')
-          : T(lang, 'Sort de la mesure non ratifiée non précisé.', 'Fate of an unratified measure not specified.'),
+          ? T(lang, 'Emergency measure lapses if not ratified.')
+          : T(lang, 'Fate of an unratified measure not specified.'),
       }));
 
     results.push(scenarioResult('loss_of_confidence',
@@ -450,19 +450,15 @@
       {
         title: SCEN[12].title,
         explanation: fundProtected
-          ? T(lang,
-            'Mission protégée; un financeur ne peut pas imposer une modification hors procédure d’assemblée.',
-            'Mission protected; a funder cannot force a change outside the assembly procedure.')
-          : T(lang, 'Protection mission insuffisante face à une pression extérieure.', 'Mission protection insufficient against external pressure.'),
+          ? T(lang, 'Mission protected; a funder cannot force a change outside the assembly procedure.')
+          : T(lang, 'Mission protection insufficient against external pressure.'),
       }));
     results.push(scenarioResult('temporary_majority_mission',
       fundProtected && missionPower && missionPower.threshold && missionPower.threshold.type === 'supermajority'
         ? 'COVERED' : (fundProtected ? 'PARTIALLY_COVERED' : 'NOT_COVERED'),
       {
         title: SCEN[13].title,
-        explanation: T(lang,
-          'Seuil renforcé et réserve à l’assemblée réduisent la capture par majorité temporaire.',
-          'Supermajority threshold and assembly reservation reduce capture by a temporary majority.'),
+        explanation: T(lang, 'Supermajority threshold and assembly reservation reduce capture by a temporary majority.'),
       }));
 
     results.push(scenarioResult('inactivity',
@@ -475,7 +471,7 @@
       {
         title: SCEN[15].title,
         powerHolder: dis.ownerBody || '',
-        remainingWeakness: dis.assetDestinationDefined ? '' : T(lang, 'Destination des actifs manquante.', 'Asset destination missing.'),
+        remainingWeakness: dis.assetDestinationDefined ? '' : T(lang, 'Asset destination missing.'),
       }));
 
     var hierOk = (model.documentHierarchy || []).length >= 3;
@@ -484,10 +480,8 @@
       {
         title: SCEN[16].title,
         explanation: hierOk
-          ? T(lang,
-            'Hiérarchie documentaire définie; résolution de conflit dépend du rang.',
-            'Document hierarchy defined; conflict resolution depends on rank.')
-          : T(lang, 'Pas de hiérarchie documentaire.', 'No document hierarchy.'),
+          ? T(lang, 'Document hierarchy defined; conflict resolution depends on rank.')
+          : T(lang, 'No document hierarchy.'),
       }));
     var badPolicy = ((model.policyModules) || []).some(function (p) {
       return p.normative_level === 'charter' || p.normative_level === 'articles';
@@ -497,10 +491,8 @@
       {
         title: SCEN[17].title,
         explanation: badPolicy
-          ? T(lang, 'Une politique est placée au niveau charte/statuts.', 'A policy is placed at charter/articles level.')
-          : T(lang,
-            'Les politiques doivent céder le pas à la charte si la hiérarchie est respectée.',
-            'Policies must yield to the charter when hierarchy is respected.'),
+          ? T(lang, 'A policy is placed at charter/articles level.')
+          : T(lang, 'Policies must yield to the charter when hierarchy is respected.'),
       }));
 
     results.push(scenarioResult('delegation_vs_reserved',
@@ -510,7 +502,7 @@
         title: SCEN[18].title,
         explanation: byCode.DELEGATION_VS_RESERVED
           ? byCode.DELEGATION_VS_RESERVED.message
-          : T(lang, 'Compétences réservées et délégations à vérifier.', 'Reserved powers and delegations to verify.'),
+          : T(lang, 'Reserved powers and delegations to verify.'),
       }));
 
     results.push(scenarioResult('archives_inaccessible',
@@ -551,14 +543,14 @@
   function defaultDocumentHierarchy(lang) {
     lang = resolveLang({ lang: lang || 'fr' });
     return [
-      { level: 'applicable_law', rank: 1, label: T(lang, 'Loi applicable', 'Applicable law'), prevailsOverLower: true },
-      { level: 'articles', rank: 2, label: T(lang, 'Acte constitutif / statuts', 'Articles of incorporation / bylaws'), prevailsOverLower: true },
-      { level: 'charter', rank: 3, label: T(lang, 'Charte / règlement général', 'Charter / general bylaws'), prevailsOverLower: true },
-      { level: 'bylaw', rank: 4, label: T(lang, 'Règlements internes', 'Internal regulations'), prevailsOverLower: true },
-      { level: 'policy', rank: 5, label: T(lang, 'Politiques', 'Policies'), prevailsOverLower: true },
-      { level: 'resolution', rank: 6, label: T(lang, 'Résolutions', 'Resolutions'), prevailsOverLower: true },
-      { level: 'procedure', rank: 7, label: T(lang, 'Procédures opérationnelles', 'Operational procedures'), prevailsOverLower: true },
-      { level: 'guidance', rank: 8, label: T(lang, 'Manuel explicatif', 'Explanatory handbook'), prevailsOverLower: true },
+      { level: 'applicable_law', rank: 1, label: T(lang, 'Applicable law'), prevailsOverLower: true },
+      { level: 'articles', rank: 2, label: T(lang, 'Articles of incorporation / bylaws'), prevailsOverLower: true },
+      { level: 'charter', rank: 3, label: T(lang, 'Charter / general bylaws'), prevailsOverLower: true },
+      { level: 'bylaw', rank: 4, label: T(lang, 'Internal regulations'), prevailsOverLower: true },
+      { level: 'policy', rank: 5, label: T(lang, 'Policies'), prevailsOverLower: true },
+      { level: 'resolution', rank: 6, label: T(lang, 'Resolutions'), prevailsOverLower: true },
+      { level: 'procedure', rank: 7, label: T(lang, 'Operational procedures'), prevailsOverLower: true },
+      { level: 'guidance', rank: 8, label: T(lang, 'Explanatory handbook'), prevailsOverLower: true },
     ];
   }
 
@@ -601,7 +593,7 @@
 
     return {
       designSummary: {
-        title: T(lang, 'Résumé de conception', 'Design summary'),
+        title: T(lang, 'Design summary'),
         identity: model.identity || {},
         mission: model.mission || {},
         memberClasses: model.memberClasses || [],
@@ -609,43 +601,39 @@
         roles: roleLines,
       },
       articlesDraft: {
-        title: T(lang, 'Projet de statuts (si le pack le permet)', 'Draft articles (if the pack allows)'),
-        note: T(lang,
-          'Contenu sous réserve du pack local; vérification à la charge de l’utilisateur.',
-          'Subject to the local pack; verification is the user’s responsibility.'),
+        title: T(lang, 'Draft articles (if the pack allows)'),
+        note: T(lang, 'Subject to the local pack; verification is the user’s responsibility.'),
         mission: model.mission,
         memberClasses: model.memberClasses,
         registeredOffice: model.identity && model.identity.registeredOfficeCity,
       },
       charter: {
-        title: T(lang, 'Charte / règlement général', 'Charter / general bylaws'),
+        title: T(lang, 'Charter / general bylaws'),
         reservedPowers: reservedPowers(model),
         meetingRules: model.meetingRules || [],
         hierarchy: model.documentHierarchy || defaultDocumentHierarchy(lang),
       },
       internalBylaws: {
-        title: T(lang, 'Règlement intérieur', 'Internal regulations'),
+        title: DI.t(lang, 'Internal regulations', null, '2'),
         continuity: model.continuity || {},
         dueProcess: model.dueProcess || {},
         emergency: model.emergency || {},
       },
       optionalPolicies: {
-        title: T(lang, 'Politiques optionnelles sélectionnées', 'Selected optional policies'),
+        title: T(lang, 'Selected optional policies'),
         modules: model.policyModules || [],
       },
       memberHandbook: {
-        title: T(lang, 'Manuel des membres', 'Member handbook'),
+        title: T(lang, 'Member handbook'),
         vocabulary: model.vocabulary || roleLines,
-        guidance: T(lang,
-          'Document explicatif — ne prime pas sur charte ou statuts.',
-          'Explanatory document — does not override charter or articles.'),
+        guidance: T(lang, 'Explanatory document — does not override charter or articles.'),
       },
       powerMatrix: {
-        title: T(lang, 'Matrice des pouvoirs', 'Power matrix'),
+        title: T(lang, 'Power matrix'),
         powers: powerMatrix,
       },
       continuityPlan: {
-        title: T(lang, 'Plan de continuité', 'Continuity plan'),
+        title: T(lang, 'Continuity plan'),
         continuity: model.continuity || {},
         inactivity: model.inactivityRule || {},
         dissolution: model.dissolutionRule || {},
@@ -654,12 +642,12 @@
       contradictions: report.contradictions,
       openQuestions: model.openQuestions || [],
       professionalValidationDossier: {
-        title: T(lang, 'Dossier de vérification utilisateur', 'User verification dossier'),
+        title: T(lang, 'User verification dossier'),
         items: [
-          T(lang, 'Vérifier la conformité au droit local du pack.', 'Verify conformity with the pack’s local law.'),
-          T(lang, 'Vérifier les seuils et quorums avant usage officiel.', 'Verify thresholds and quorums before official use.'),
-          T(lang, 'Confirmer la destination des actifs en dissolution.', 'Confirm asset destination on dissolution.'),
-          T(lang, 'Relire les compétences réservées avant usage officiel.', 'Re-read reserved powers before official use.'),
+          T(lang, 'Verify conformity with the pack’s local law.'),
+          T(lang, 'Verify thresholds and quorums before official use.'),
+          T(lang, 'Confirm asset destination on dissolution.'),
+          T(lang, 'Re-read reserved powers before official use.'),
         ],
         openQuestions: model.openQuestions || [],
       },
