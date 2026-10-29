@@ -1,0 +1,237 @@
+/* Mise en page de l'aperçu du document généré (pas l'interface). */
+.doc-preview, .mutua-master, .nasa-manual {
+  --s-2: .5rem; --s-3: .75rem; --s-4: 1rem; --s-5: 1.5rem; --s-6: 2rem; --m-space-4: 1rem;
+  --r-sm: 6px; --r-md: 10px; --copper: #9a6b3f; --ink: #1a1814; --accent: #0f766e;
+  --surface: #fff; --surface-2: #f7f6f3; --surface-3: #efede8; --border: #e5e2dc; --m-color-border: #e5e2dc;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif; --font-mono: ui-monospace, Menlo, monospace;
+  --tracking-tight: -0.01em; --text-base: 1rem; --leading-relaxed: 1.65;
+  color: var(--ink); background: var(--surface);
+}
+.doc-preview,
+.doc-content {
+  font-family: var(--font-serif);
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+  color: var(--ink);
+}
+.doc-preview h1,
+.doc-content h1,
+.doc-preview h2,
+.doc-content h2,
+.doc-preview h3,
+.doc-content h3 {
+  font-family: var(--font-serif);
+  color: var(--ink);
+  letter-spacing: var(--tracking-tight);
+}
+.doc-preview h1, .doc-content h1 { font-size: 1.6rem; margin: 0 0 0.8em; }
+.doc-preview h2, .doc-content h2 { font-size: 1.25rem; margin: 1.4em 0 0.5em; color: var(--accent); }
+.doc-preview h3, .doc-content h3 { font-size: 1.05rem; margin: 1.2em 0 0.4em; }
+.doc-preview p, .doc-content p { margin: 0 0 0.85em; }
+.doc-preview code, .doc-content code,
+.doc-preview pre, .doc-content pre {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--surface-3);
+  border-radius: var(--r-sm);
+  padding: 1px 5px;
+}
+.doc-preview pre, .doc-content pre {
+  padding: var(--s-3);
+  overflow: auto;
+  border: 1px solid var(--border);
+}
+.handbook-preview,
+pre.handbook-preview {
+  font-family: "IBM Plex Mono", ui-monospace, "Cascadia Mono", "Courier New", monospace;
+  font-size: 12px;
+  line-height: 1.45;
+  white-space: pre;
+  overflow: auto;
+  margin: 0;
+  padding: var(--s-4);
+  background: var(--surface-2);
+  color: var(--ink);
+  border-radius: var(--r-md);
+  max-height: min(70vh, 640px);
+}
+[data-theme="dark"] .handbook-preview {
+  background: #0e0c0a;
+  color: #e8e0d4;
+}
+.nasa-manual {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: var(--s-6) var(--s-5);
+  background: #f7f4ef;
+  color: #1a1a1a;
+  font-family: "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  border: 1px solid #cfc7bb;
+}
+[data-theme="dark"] .nasa-manual {
+  background: #161410;
+  color: #ebe4d8;
+  border-color: #3a342c;
+}
+.nasa-manual__header {
+  border-bottom: 2px solid currentColor;
+  padding-bottom: var(--s-4);
+  margin-bottom: var(--s-5);
+}
+.nasa-manual__series {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.75;
+  margin-bottom: var(--s-2);
+}
+.nasa-manual__title {
+  font-family: "IBM Plex Sans", Helvetica, Arial, sans-serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 var(--s-2);
+  line-height: 1.2;
+}
+.nasa-manual__subtitle {
+  margin: 0 0 var(--s-4);
+  font-style: italic;
+  opacity: 0.85;
+}
+.nasa-manual__meta {
+  display: grid;
+  gap: 4px 1rem;
+  margin: 0;
+  font-size: 12px;
+}
+.nasa-manual__meta > div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0.5rem; }
+.nasa-manual__meta dt {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 10px;
+  opacity: 0.7;
+}
+.nasa-manual__meta dd { margin: 0; }
+.nasa-manual__toc {
+  margin: 0 0 var(--s-5);
+  padding: var(--s-3) 0;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+}
+.nasa-manual__toc h2 {
+  margin: 0 0 var(--s-2);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.nasa-manual__toc ol {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 13px;
+}
+.nasa-manual__note {
+  border-left: 3px solid var(--copper, #9a6b3f);
+  background: color-mix(in srgb, var(--copper, #9a6b3f) 8%, transparent);
+  padding: var(--s-3) var(--s-4);
+  font-size: 12.5px;
+  font-style: italic;
+  margin: 0 0 var(--s-5);
+}
+.nasa-manual__mission {
+  border-left: 4px solid var(--copper, #9a6b3f);
+  background: color-mix(in srgb, var(--copper, #9a6b3f) 12%, transparent);
+  padding: var(--s-4) var(--s-5);
+  margin: 0 0 var(--s-5);
+  border-radius: 0 6px 6px 0;
+}
+.nasa-manual__mission-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--copper, #9a6b3f);
+  margin-bottom: 0.45rem;
+}
+.nasa-manual__mission p {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.45;
+  text-align: left;
+}
+.nasa-manual__h1 {
+  margin: 1.6rem 0 0.6rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 2px solid var(--copper, #9a6b3f);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.nasa-manual__h2 {
+  margin: 1.1rem 0 0.4rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.nasa-manual__num {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 0.85em;
+  opacity: 0.7;
+  margin-right: 0.25rem;
+}
+.nasa-manual__p {
+  margin: 0 0 0.75rem;
+  text-align: justify;
+  hyphens: auto;
+}
+.nasa-manual__list {
+  margin: 0 0 0.85rem;
+  padding-left: 1.2rem;
+}
+.nasa-manual__list li { margin-bottom: 0.35rem; }
+.nasa-manual__kv {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 1rem;
+  font-size: 13px;
+}
+.nasa-manual__kv th {
+  text-align: left;
+  font-weight: 700;
+  width: 38%;
+  padding: 0.35rem 0.6rem 0.35rem 0;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+  vertical-align: top;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+.nasa-manual__kv td {
+  padding: 0.35rem 0;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+  vertical-align: top;
+}
+.nasa-manual__footer {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 2px solid currentColor;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+.nasa-manual__footer div { margin-bottom: 0.25rem; }
+[data-theme="dark"] .doc-preview,
+[data-theme="dark"] #preview-content {
+  background: var(--surface);
+  color: var(--ink);
+}
+.doc-preview{border:1px solid var(--m-color-border);border-radius:10px;overflow:hidden;background:#e2e8f0;margin:0 0 var(--m-space-4, 1rem);}
+.doc-preview iframe{display:block;width:100%;height:min(70vh,640px);border:0;background:#e2e8f0;}

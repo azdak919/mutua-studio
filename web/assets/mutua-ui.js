@@ -21,6 +21,7 @@
       ? (systemPrefersDark() ? 'dark' : 'light')
       : theme;
     root.setAttribute('data-theme', resolved);
+    root.classList.toggle('dark', resolved === 'dark');
     document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
       btn.setAttribute('aria-label', resolved === 'dark' ? 'Activer le mode clair' : 'Activer le mode sombre');
       btn.setAttribute('title', resolved === 'dark' ? 'Mode clair' : 'Mode sombre');

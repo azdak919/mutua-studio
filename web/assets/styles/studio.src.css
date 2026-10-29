@@ -1,0 +1,175 @@
+/* Studio Mutua — Tailwind CSS v4 (MIT) + Basecoat (MIT). Compilé vers web/assets/studio.css. */
+@import "tailwindcss" source(none);
+@import "basecoat-css";
+@import "./theme.css";
+@import "./document.css";
+@source "../../generate.html";
+@source "../../mutua-viewer.html";
+@source "../mutua-ui.js";
+@source "../studio-home.js";
+@source "../../../index.html";
+@source "../../../404.html";
+@source "../mutua-jur-ui.js";
+@source "../mutua-generator.js";
+@source "../governance/mutua-governance-ui.js";
+
+@layer base {
+  body { @apply bg-muted/40 text-foreground min-h-dvh; }
+  [hidden], .hidden { display: none !important; }
+  h1, h2, h3 { @apply tracking-tight text-balance; }
+  details > summary { @apply cursor-pointer list-none; }
+  details > summary::-webkit-details-marker { display: none; }
+}
+
+@layer components {
+  .m-skip-link { @apply sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-background focus:px-3 focus:py-2 focus:shadow-md; }
+
+  /* En-tête */
+  .topnav { @apply sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b bg-background/85 px-4 backdrop-blur md:px-6; }
+  .topnav__brand { @apply flex min-w-0 items-center gap-2.5 no-underline; }
+  .brand-mark { @apply grid size-8 shrink-0 place-items-center rounded-lg bg-primary text-sm font-semibold text-primary-foreground; }
+  .brand-text { @apply flex min-w-0 flex-col leading-tight; }
+  .brand-text strong { @apply text-sm font-semibold; }
+  .brand-text span { @apply truncate text-xs text-muted-foreground; }
+  .jur-badge-rich__flag, .jur-badge-rich__img { @apply hidden; }
+  .topnav__actions { @apply flex items-center gap-1; }
+  .topnav__actions > a.btn { @apply max-sm:hidden; }
+
+  /* Boutons — variantes Basecoat appliquées aux anciens noms */
+  .btn.btn--primary { @apply bg-primary text-primary-foreground hover:bg-primary/85; }
+  .btn.btn--secondary { @apply border-border bg-background text-foreground shadow-xs hover:bg-muted; }
+  .btn.btn--ghost { @apply bg-transparent text-foreground shadow-none hover:bg-muted; }
+  .btn.btn--sm { @apply h-8 px-3 text-[0.8rem]; }
+  .btn.btn--lg { @apply h-11 px-6 text-[0.95rem]; }
+  .btn.btn--icon { @apply size-9 px-0; }
+  .translate-control button, .translate-toggle { @apply inline-flex items-center justify-center gap-1.5 rounded-md border border-transparent font-medium whitespace-nowrap transition-all h-8 px-3 text-[0.8rem] hover:bg-muted; }
+
+  /* Mise en page */
+  .app-main { @apply mx-auto w-full max-w-7xl px-4 py-6 md:px-6 md:py-10; }
+  .wizard-shell { @apply flex flex-col gap-6; }
+  .studio-workspace { @apply grid gap-6 lg:grid-cols-[220px_minmax(0,1fr)_280px] lg:items-start; }
+  .studio-steps, .studio-summary { @apply rounded-xl border bg-card text-sm lg:sticky lg:top-20; }
+  .studio-steps > summary, .studio-summary > summary { @apply px-4 py-3 font-medium; }
+  .studio-steps[open] > summary, .studio-summary[open] > summary { @apply border-b; }
+  .step-rail { @apply m-0 flex list-none flex-col gap-0.5 p-2; }
+  .step-rail a { @apply flex items-center gap-3 rounded-md px-2 py-2 text-muted-foreground no-underline hover:bg-muted hover:text-foreground; }
+  .step-rail a.is-active, .step-rail li.is-active a, .step-rail a[aria-current] { @apply bg-accent font-medium text-accent-foreground; }
+  .step-rail__number { @apply grid size-6 shrink-0 place-items-center rounded-full border text-xs tabular-nums; }
+  .studio-question { @apply flex min-w-0 flex-col gap-4; }
+  .studio-summary__body { @apply flex flex-col gap-4 p-4; }
+  .studio-save-state { @apply m-0 flex items-center gap-2 text-xs text-muted-foreground before:size-1.5 before:rounded-full before:bg-emerald-500 before:content-['']; }
+  .studio-summary-list { @apply m-0 flex flex-col gap-3; }
+  .studio-summary-list div { @apply flex flex-col gap-0.5; }
+  .studio-summary-list dt, .recap-list dt { @apply text-xs text-muted-foreground; }
+  .studio-summary-list dd, .recap-list dd { @apply m-0 font-medium break-words; }
+  .studio-layer-key { @apply flex flex-wrap gap-1.5; }
+  .studio-layer-key h3 { @apply m-0 mb-1 w-full text-xs font-medium text-muted-foreground; }
+
+  /* Progression */
+  .wizard-toolbar { @apply flex flex-col gap-2; }
+  .progress-meta { @apply flex items-baseline justify-between gap-3 text-sm; }
+  .progress-meta strong { @apply font-medium; }
+  #progress-text { @apply text-xs tabular-nums text-muted-foreground; }
+  .progress-track { @apply h-1.5 w-full overflow-hidden rounded-full bg-muted; }
+  .survey-progress { @apply h-full rounded-full bg-primary transition-[width] duration-300; }
+
+  /* Étapes */
+  .wizard-mode .wizard-step { display: none; }
+  .wizard-mode .wizard-step.is-active-step { display: flex; }
+  .section-card { @apply flex-col gap-8 rounded-xl border bg-card p-5 shadow-xs md:p-8; }
+  .wizard-step__title { @apply m-0 text-2xl font-semibold md:text-3xl; }
+  .journey-intro { @apply m-0 text-[0.95rem] text-muted-foreground; }
+  .wizard-step__intro { @apply -mt-6; }
+  .sub-step { @apply flex flex-col gap-4 border-t pt-6 first-of-type:border-t-0 first-of-type:pt-0; }
+  .section-head h3 { @apply m-0 text-base font-semibold; }
+  .q-block { @apply flex flex-col gap-2; }
+  .q-block__title { @apply m-0 text-sm font-medium; }
+  .q-block__help, .field-hint { @apply m-0 text-sm text-muted-foreground; }
+  .form-grid { @apply grid gap-4; }
+  .form-grid--2 { @apply md:grid-cols-2; }
+  .form-grid > div, .city-field { @apply relative flex flex-col gap-1.5; }
+  .field-label { @apply text-sm font-medium; }
+  .form-input { @apply w-full; }
+  input.form-input:not([type=checkbox]):not([type=radio]) { @apply h-10 rounded-md border border-input bg-background px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50; }
+  select.form-input { @apply h-10 rounded-md border border-input bg-background px-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50; }
+  textarea.form-input { @apply border-input rounded-md border px-3 py-2 text-sm shadow-xs min-h-24 w-full bg-background; }
+
+  /* Cartes de choix */
+  .choice-list { @apply grid gap-2.5 sm:grid-cols-2; }
+  .choice-card { @apply relative flex cursor-pointer items-start gap-3 rounded-lg border bg-background p-4 transition-colors hover:border-foreground/25 hover:bg-muted/40; }
+  .choice-card > input { @apply mt-0.5 size-4 shrink-0 accent-[var(--primary)]; }
+  .choice-card.is-selected, .choice-card:has(input:checked) { @apply border-primary bg-accent/60 ring-1 ring-primary; }
+  .choice-card__body { @apply flex min-w-0 flex-col gap-1; }
+  .choice-card__label { @apply text-sm font-medium; }
+  .choice-card__desc { @apply m-0 text-[0.8rem] leading-snug text-muted-foreground; }
+  .choice-card--locked, .checkbox-card--locked { @apply cursor-not-allowed opacity-60; }
+  .gov-scenario-list { @apply m-0 grid gap-2 pl-5 text-sm; }
+  .coherence-box { @apply rounded-lg border bg-muted/50 p-4 text-sm [&_p]:m-0 [&_p+p]:mt-1.5 [&_ul]:mt-2 [&_ul]:pl-5; }
+
+  /* Pastilles */
+  .chip-row { @apply hidden; }
+  .chip { @apply inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-medium rounded-full border bg-background px-2 py-0.5 text-[0.7rem] font-medium text-foreground; }
+  .chip--law { @apply border-sky-200 bg-sky-50 text-sky-800 dark:border-sky-900 dark:bg-sky-950 dark:text-sky-200; }
+  .chip--mutua { @apply border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950 dark:text-emerald-200; }
+  .chip--user { @apply border-violet-200 bg-violet-50 text-violet-800 dark:border-violet-900 dark:bg-violet-950 dark:text-violet-200; }
+  .chip--pro { @apply border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-200; }
+
+  /* Navigation bas d'étape */
+  .wizard-nav { @apply flex items-center justify-between gap-3 rounded-xl border bg-background px-4 py-3 md:px-5; }
+  .wizard-nav .btn { @apply h-10 px-5; }
+  .wizard-feedback { @apply text-sm text-destructive empty:hidden; }
+
+  /* Récapitulatif, export */
+  .recap-list { @apply m-0 grid gap-x-6 gap-y-3 rounded-lg border p-4 sm:grid-cols-2; }
+  .export-actions { @apply flex flex-wrap gap-2; }
+  .export-more { @apply rounded-lg border p-4 text-sm; }
+  .table-wrap { @apply overflow-x-auto; }
+
+  /* Juridiction */
+  .jur-identity { @apply flex items-center gap-4 rounded-xl border bg-card p-4 md:p-5; }
+  .jur-identity__flag { @apply grid size-12 shrink-0 place-items-center overflow-hidden rounded-lg border bg-muted text-2xl [&_img]:size-full [&_img]:object-cover; }
+  .jur-identity__body { @apply flex min-w-0 flex-1 flex-col gap-0.5; }
+  .jur-identity__kicker { @apply text-xs font-medium tracking-wide text-muted-foreground uppercase; }
+  .jur-identity__name { @apply m-0 text-lg font-semibold; }
+  .jur-identity__country, .jur-identity__meta, .jur-identity__law, .jur-identity__draft-note { @apply text-sm text-muted-foreground; }
+  .jur-identity__law-label { @apply font-medium text-foreground; }
+  .jur-identity__change { @apply inline-flex items-center justify-center gap-1.5 rounded-md border border-transparent font-medium whitespace-nowrap transition-all h-8 border-border bg-background px-3 text-xs text-foreground shadow-xs hover:bg-muted; }
+  .jur-flag { @apply inline-grid place-items-center overflow-hidden; }
+  .jur-flag__img { @apply size-full object-cover; }
+
+  /* Chargement */
+  .pack-load-state { @apply flex items-center gap-4 rounded-xl border bg-card p-5; }
+  .pack-load-state h1 { @apply m-0 text-base font-semibold; }
+  .pack-load-state p { @apply m-0 text-sm text-muted-foreground; }
+  .pack-load-state__spinner { @apply size-6 shrink-0 animate-spin rounded-full border-2 border-muted border-t-primary; }
+  .pack-ready .pack-load-state { display: none; }
+  .pack-pending .studio-workspace { @apply pointer-events-none opacity-40; }
+  .pack-load-actions { @apply mt-3 flex flex-wrap gap-2; }
+
+  /* Suggestions de ville */
+  .city-suggestions { @apply absolute top-full right-0 left-0 z-20 mt-1 m-0 list-none overflow-hidden rounded-md border bg-popover p-1 text-sm shadow-md [&_li]:cursor-pointer [&_li]:rounded-sm [&_li]:px-2 [&_li]:py-1.5 [&_li:hover]:bg-muted; }
+  .city-suggestions__meta { @apply text-xs text-muted-foreground; }
+  .region-auto-badge { @apply inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-medium mt-1 w-fit bg-accent text-accent-foreground; }
+
+  /* Fenêtre d'aperçu */
+  .modal-backdrop { @apply fixed inset-0 z-50 grid place-items-center bg-black/50 p-3 backdrop-blur-sm; }
+  .modal { @apply flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-xl border bg-background shadow-2xl; }
+  .modal__head, .modal__foot { @apply flex items-center justify-between gap-3 border-b px-5 py-3; }
+  .modal__foot { @apply border-t border-b-0; }
+  .modal__body { @apply overflow-auto p-5 md:p-8; }
+
+  /* Notifications */
+  .toast-host { @apply fixed right-4 bottom-20 z-[60] flex max-w-sm flex-col gap-2 md:bottom-4; }
+  .toast { @apply rounded-lg border bg-popover px-4 py-3 text-sm shadow-lg; }
+  .toast--error { @apply border-destructive/40 text-destructive; }
+  .toast--warning { @apply border-amber-300; }
+
+  /* Utilitaires hérités */
+  .text-muted { @apply text-muted-foreground; }
+  .fw-400 { @apply font-normal; }
+  .h4 { @apply text-base font-semibold; }
+  .m-alert { @apply relative grid gap-1 rounded-lg border px-4 py-3 text-sm; }
+  .m-alert--danger { @apply border-destructive/40 text-destructive; }
+  .m-card { @apply rounded-xl border bg-card shadow-xs p-5; }
+  .m-button { @apply inline-flex items-center justify-center gap-1.5 rounded-md border border-transparent font-medium whitespace-nowrap transition-all; }
+}
