@@ -72,7 +72,7 @@
     var lang = resolveFormLang();
     var chairOrg = val('gov-chair-org-label', '');
     var boardSize = parseInt(val('nb-admin', '5'), 10) || 5;
-    var term = parseInt(val('mandat-annees', '3'), 10) || 3;
+    var term = parseInt(val('mandat-annees', '2'), 10) || 2;
     var staggered = !!document.getElementById('gov-staggered')?.checked;
     var emergency = !!document.getElementById('gov-emergency')?.checked;
     var emergencyRatify = !!document.getElementById('gov-emergency-ratify')?.checked;
@@ -127,11 +127,13 @@
         { id: 'del-limited', fromBody: 'ga', toBody: 'board', scope: 'limited', excludedPowerIds: ['amend.mission', 'amend.constitution', 'dissolve'], normative_level: 'charter', source: 'organization_choice' },
       ],
       meetingRules: [
-        { id: 'm-ga', bodyId: 'ga', noticeDays: 10, quorumFraction: 0.5, quorumProtectedFraction: 0.5, convocationAuthorityRole: 'board.chair', alternateConvocationRole: 'board.secretary', normative_level: 'charter', source: 'organization_choice' },
-        { id: 'm-board', bodyId: 'board', noticeDays: 3, quorumFraction: 0.5, normative_level: 'bylaw', source: 'organization_choice' },
+        { id: 'm-ga', bodyId: 'ga', noticeDays: 10, quorumFraction: 0.1, quorumMinMembers: 10, quorumProtectedFraction: 0.25, tieMeansRejection: true, chairCastingVote: false, convocationAuthorityRole: 'board.chair', alternateConvocationRole: 'board.secretary', normative_level: 'charter', source: 'organization_choice' },
+        { id: 'm-board', bodyId: 'board', noticeDays: 3, quorumFraction: 0.5, quorumOfSeats: true, tieMeansRejection: true, chairCastingVote: false, normative_level: 'bylaw', source: 'organization_choice' },
       ],
       continuity: {
         termYears: term,
+        maxConsecutiveTerms: 2,
+        cooldownYears: 1,
         staggeredElections: staggered,
         vacancyRules: [
           { id: 'vac-chair', trigger: 'chair', temporaryReplacement: true, cooptationRequiresRatification: true, appointmentAuthority: 'board', successionOrder: ['board.vice_chair', 'board.secretary'], normative_level: 'charter', source: 'organization_choice' },
