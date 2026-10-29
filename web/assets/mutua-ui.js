@@ -116,17 +116,16 @@
     const fr = (document.documentElement.lang || 'fr').startsWith('fr');
     const items = [
       [fr ? 'Territoire' : 'Place', document.getElementById('jur-badge')?.textContent || '—'],
-      [fr ? 'Projet' : 'Project', summaryValue('coop-name', fr ? 'À définir' : 'To define')],
-      [fr ? 'Activité' : 'Activity', summaryValue('domaine', fr ? 'À définir' : 'To define')],
-      [fr ? 'Forme locale' : 'Local form', summaryValue('coop-type', fr ? 'À choisir' : 'To choose')],
+      [fr ? 'Projet' : 'Project', summaryValue('coop-name', '')],
+      [fr ? 'Activité' : 'Activity', summaryValue('domaine', '')],
+      [fr ? 'Forme' : 'Form', summaryValue('coop-type', '')],
       [fr ? 'Membres' : 'Members', [
         document.getElementById('membres-travailleurs')?.checked ? (fr ? 'travailleurs' : 'workers') : '',
         document.getElementById('membres-utilisateurs')?.checked ? (fr ? 'utilisateurs' : 'users') : '',
         document.getElementById('membres-soutien')?.checked ? (fr ? 'soutien' : 'support') : '',
-      ].filter(Boolean).join(', ') || (fr ? 'À définir' : 'To define')],
-      [fr ? 'Conseil' : 'Board', summaryValue('nb-admin', '—') + (fr ? ' sièges' : ' seats')],
-      [fr ? 'Questions ouvertes' : 'Open questions', document.getElementById('gov-dissolution-assets')?.checked ? '0' : '1+'],
-    ];
+      ].filter(Boolean).join(', ')],
+      [fr ? 'Conseil' : 'Board', form.dataset.boardTouched === '1' ? ((form.querySelector('input[name="nb-admin-choice"]:checked') || {}).value || '') + (fr ? ' sièges' : ' seats') : ''],
+    ].filter(([, v]) => v && !/^\s*(—|-)?\s*$/.test(String(v)) && !/^—.*—$/.test(String(v).trim()));
     list.innerHTML = items.map(([label, value]) =>
       '<div><dt>' + label + '</dt><dd>' + String(value).replace(/</g, '&lt;') + '</dd></div>'
     ).join('');
@@ -177,18 +176,13 @@
     summaryPane.open = window.innerWidth >= 1100;
     summaryPane.innerHTML = (fr
       ? '<summary>Résumé du projet</summary>'
-        + '<div class="studio-summary__body"><p class="studio-save-state" id="studio-save-state" role="status">Sauvegarde locale active</p>'
-        + '<dl class="studio-summary-list"></dl>'
-        + '<div class="studio-layer-key"><h3>Origine des règles</h3>'
-        + '<span class="chip chip--law">Loi locale</span><span class="chip chip--mutua">Garde-fou Mutua</span>'
-        + '<span class="chip chip--user">Votre choix</span><span class="chip chip--pro">À valider</span></div></div>'
+        + '<div class="studio-summary__body"><p class="studio-save-state" id="studio-save-state" role="status" hidden></p>'
+        + '<dl class="studio-summary-list"></dl></div>'
       : '<summary>Project summary</summary>'
-        + '<div class="studio-summary__body"><p class="studio-save-state" id="studio-save-state" role="status">Local save active</p>'
-        + '<dl class="studio-summary-list"></dl>'
-        + '<div class="studio-layer-key"><h3>Where rules come from</h3>'
-        + '<span class="chip chip--law">Local law</span><span class="chip chip--mutua">Mutua safeguard</span>'
-        + '<span class="chip chip--user">Your choice</span><span class="chip chip--pro">To verify</span></div></div>');
+        + '<div class="studio-summary__body"><p class="studio-save-state" id="studio-save-state" role="status" hidden></p>'
+        + '<dl class="studio-summary-list"></dl></div>');
     form._studioSummary = summaryPane.querySelector('.studio-summary-list');
+    form.addEventListener('change', (e) => { if (e.target && e.target.name === 'nb-admin-choice') form.dataset.boardTouched = '1'; });
 
     workspace.appendChild(stepPane); workspace.appendChild(question); workspace.appendChild(summaryPane);
     const modal = document.getElementById('preview-modal');
