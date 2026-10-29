@@ -117,6 +117,7 @@
         "Members": "成员",
         "Member share": "成员股金",
         "For your assembly to settle:": "需要由成员大会决定：",
+        "Who decides what": "谁决定什么",
         "The chair resigns suddenly.": "理事长突然辞职。",
         "More than half the board seats become vacant.": "理事会超过一半的席位出缺。",
         "No one stands for a position.": "没有人竞选某个职位。",

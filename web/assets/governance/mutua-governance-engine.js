@@ -354,17 +354,21 @@
     }
 
     results.push(scenarioResult('no_candidates',
-      cont.staggeredElections || vac.length ? 'PARTIALLY_COVERED' : 'NOT_COVERED',
+      cont.noCandidateRule && cont.noCandidateRule.cooptationDays ? 'COVERED'
+        : (cont.staggeredElections || vac.length ? 'PARTIALLY_COVERED' : 'NOT_COVERED'),
       {
         title: SCEN[2].title,
-        explanation: cont.staggeredElections
+        explanation: cont.noCandidateRule && cont.noCandidateRule.cooptationDays
+          ? T(lang, 'Co-optation by the board, then ratification or election by the next assembly.')
+          : cont.staggeredElections
           ? T(lang, 'Staggered elections reduce full-board refresh risk; a no-candidate procedure is not guaranteed.')
           : T(lang, 'No explicit procedure for absence of candidates.'),
       }));
 
     var mAss = meetingFor(model, 'general_assembly');
     results.push(scenarioResult('quorum_repeated_failure',
-      mAss && mAss.quorumFraction != null ? 'PARTIALLY_COVERED' : 'NOT_COVERED',
+      mAss && mAss.quorumFraction != null
+        ? (mAss.reconveneDays && mAss.presentDecideAtMeeting ? 'COVERED' : 'PARTIALLY_COVERED') : 'NOT_COVERED',
       {
         title: SCEN[3].title,
         explanation: mAss
@@ -478,7 +482,7 @@
 
     var hierOk = (model.documentHierarchy || []).length >= 3;
     results.push(scenarioResult('internal_docs_conflict',
-      hierOk ? 'PARTIALLY_COVERED' : 'NOT_COVERED',
+      hierOk ? (model.conflictRule && model.conflictRule.charterPrevails ? 'COVERED' : 'PARTIALLY_COVERED') : 'NOT_COVERED',
       {
         title: SCEN[16].title,
         explanation: hierOk

@@ -49,6 +49,7 @@
     "Member share": "Quota sociale",
     "Place": "Luogo",
     "For your assembly to settle:": "Da decidere in assemblea:",
+    "Who decides what": "Chi decide cosa",
     "The chair resigns suddenly.": "La presidenza si dimette all’improvviso.",
     "More than half the board seats become vacant.": "Più della metà dei seggi del consiglio resta vacante.",
     "No one stands for a position.": "Nessuno si candida a un incarico.",

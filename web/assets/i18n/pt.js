@@ -49,6 +49,7 @@
     "Member share": "Título de capital",
     "Place": "Local",
     "For your assembly to settle:": "A decidir pela sua assembleia:",
+    "Who decides what": "Quem decide o quê",
     "The chair resigns suddenly.": "A presidência demite-se de repente.",
     "More than half the board seats become vacant.": "Mais de metade dos lugares da direção fica vaga.",
     "No one stands for a position.": "Ninguém se candidata a um cargo.",

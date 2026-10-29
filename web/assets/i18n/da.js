@@ -117,6 +117,7 @@
         "Members": "Medlemmer",
         "Member share": "Medlemsandel",
         "For your assembly to settle:": "Jeres generalforsamling skal afgøre:",
+        "Who decides what": "Hvem bestemmer hvad",
         "The chair resigns suddenly.": "Formanden går pludselig af.",
         "More than half the board seats become vacant.": "Over halvdelen af bestyrelsesposterne bliver ledige.",
         "No one stands for a position.": "Ingen stiller op til en post.",

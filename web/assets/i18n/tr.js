@@ -117,6 +117,7 @@
         "Members": "Ortaklar",
         "Member share": "Ortaklık payı",
         "For your assembly to settle:": "Genel kurulunuzun karara bağlaması gerekenler:",
+        "Who decides what": "Kim neye karar verir",
         "The chair resigns suddenly.": "Başkan aniden istifa eder.",
         "More than half the board seats become vacant.": "Yönetim kurulu üyeliklerinin yarısından fazlası boşalır.",
         "No one stands for a position.": "Hiç kimse bir göreve aday olmaz.",
