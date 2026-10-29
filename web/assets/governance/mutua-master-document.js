@@ -436,8 +436,8 @@
         ]);
         if (pm.contentSummary) P(pm.contentSummary);
         CO('optional_content', fr
-          ? 'Cette politique ne fait pas partie du Core Mutua et ne capture pas la mission fondamentale.'
-          : 'This policy is not part of Mutua Core and must not capture the fundamental mission.');
+          ? 'Cette politique ne fait pas partie des règles fondatrices et ne peut pas détourner la mission.'
+          : 'This policy is not part of the founding rules and cannot divert the mission.');
       });
     } else {
       P(fr ? 'Aucune politique optionnelle sélectionnée.' : 'No optional policy selected.');
@@ -525,9 +525,6 @@
       'Reserved powers before official use',
     ]);
     OL(items);
-    CO('professional', fr
-      ? 'La vérification de ce document incombe à l’utilisateur avant tout usage officiel.'
-      : 'Verification of this document is the user’s responsibility before any official use.');
 
     // ── 23 Sources ──
     H1('21', fr ? 'Sources et références' : 'Sources and references');
