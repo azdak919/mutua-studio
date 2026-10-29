@@ -3,6 +3,7 @@ name: Vérification
 on:
   push:
     branches: [main]
+    paths-ignore: ["**/*.md", "docs/**", "LICENSES/**"]
   pull_request:
   workflow_dispatch: {}
 
@@ -17,7 +18,8 @@ concurrency:
 jobs:
   test:
     name: test
-    runs-on: ubuntu-24.04
+    runs-on: ${{ vars.RUNNER_MODE == 'self' && fromJSON('["self-hosted","mutua"]') || 'ubuntu-24.04' }}
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -42,7 +44,7 @@ jobs:
 
   e2e:
     name: e2e toutes juridictions
-    runs-on: ubuntu-24.04
+    runs-on: ${{ vars.RUNNER_MODE == 'self' && fromJSON('["self-hosted","mutua"]') || 'ubuntu-24.04' }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -61,17 +63,20 @@ jobs:
       - name: Install Playwright Chromium
         if: steps.playwright-cache.outputs.cache-hit != 'true'
         run: npx playwright install chromium
+      - name: Port libre (runner partagé)
+        run: echo "CI_PORT=$(python3 -c 'import socket;s=socket.socket();s.bind(("127.0.0.1",0));print(s.getsockname()[1])')" >> "$GITHUB_ENV"
+
       - name: Start static server
         run: |
-          nohup python3 -m http.server 4181 --bind 127.0.0.1 >"$RUNNER_TEMP/http.log" 2>&1 &
+          nohup python3 -m http.server "$CI_PORT" --bind 127.0.0.1 >"$RUNNER_TEMP/http.log" 2>&1 &
           for i in $(seq 1 20); do
-            curl -fsS http://127.0.0.1:4181/web/generate.html >/dev/null && exit 0
+            curl -fsS http://127.0.0.1:${CI_PORT}/web/generate.html >/dev/null && exit 0
             sleep 1
           done
           cat "$RUNNER_TEMP/http.log"; exit 1
       - name: E2E toutes juridictions (parcours → document → export PDF/DOCX)
         env:
-          MUTUA_TEST_BASE: http://127.0.0.1:4181
+          MUTUA_TEST_BASE: http://127.0.0.1:${{ env.CI_PORT }}
           MUTUA_E2E_CONCURRENCY: '4'
           MUTUA_E2E_REPORT: ${{ runner.temp }}/e2e-report.json
         run: npm run test:e2e
