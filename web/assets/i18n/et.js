@@ -198,6 +198,12 @@
     "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "Liige võib karistuse vaidlustada 3 liikme ees, kes ei kuulu juhatusse. Muidu läheb kaebus üldkoosolekule.",
     "Dormancy plan": "Uinumiskava",
     "After 24 months without activity, the remaining assets go to a sister co-operative.": "Pärast 24 kuud tegevuseta läheb ülejäänud vara sõsarühistule.",
-    "Who decides what": "Kes mida otsustab"
+    "Who decides what": "Kes mida otsustab",
+    "Combine Secretary and Treasurer (Secretary-treasurer)": "Ühenda sekretär ja laekur (sekretär-laekur)",
+    "Suggested for co-ops of 3 to 5 members.": "Soovitatav 3–5 liikmega ühistutele.",
+    "Title of the other board seats": "Juhatuse ülejäänud kohtade nimetus",
+    "Director": "Juhatuse liige",
+    "General manager (outside the board)": "Tegevjuht (väljaspool juhatust)",
+    "Appointed by the board, with no vote on it.": "Määrab juhatus, juhatuses hääleõiguseta."
   });
 })();

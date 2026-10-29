@@ -272,6 +272,12 @@
     "Discipline with appeal to a panel": "Disciplína s odvolaním na komisiu",
     "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "Člen sa môže proti sankcii odvolať k 3 členom, ktorí nie sú v predstavenstve. Inak ide odvolanie na schôdzu.",
     "Dormancy plan": "Plán nečinnosti",
-    "After 24 months without activity, the remaining assets go to a sister co-operative.": "Po 24 mesiacoch bez činnosti prejde zostávajúci majetok na sesterské družstvo."
+    "After 24 months without activity, the remaining assets go to a sister co-operative.": "Po 24 mesiacoch bez činnosti prejde zostávajúci majetok na sesterské družstvo.",
+    "Combine Secretary and Treasurer (Secretary-treasurer)": "Spojiť tajomníka a pokladníka (tajomník-pokladník)",
+    "Suggested for co-ops of 3 to 5 members.": "Odporúča sa pre družstvá s 3 až 5 členmi.",
+    "Title of the other board seats": "Názov ostatných miest v predstavenstve",
+    "Director": "Člen predstavenstva",
+    "General manager (outside the board)": "Generálny riaditeľ (mimo predstavenstva)",
+    "Appointed by the board, with no vote on it.": "Vymenúva ho predstavenstvo, bez hlasovacieho práva v ňom."
   });
 })();

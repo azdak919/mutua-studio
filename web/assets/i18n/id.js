@@ -198,6 +198,12 @@
     "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "Anggota dapat mengajukan banding atas sanksi kepada 3 anggota yang bukan pengurus. Jika tidak, banding diajukan ke rapat anggota.",
     "Dormancy plan": "Rencana dorman",
     "After 24 months without activity, the remaining assets go to a sister co-operative.": "Setelah 24 bulan tanpa kegiatan, aset yang tersisa diserahkan kepada koperasi saudara.",
-    "Who decides what": "Siapa memutuskan apa"
+    "Who decides what": "Siapa memutuskan apa",
+    "Combine Secretary and Treasurer (Secretary-treasurer)": "Gabungkan sekretaris dan bendahara (sekretaris-bendahara)",
+    "Suggested for co-ops of 3 to 5 members.": "Disarankan untuk koperasi dengan 3 hingga 5 anggota.",
+    "Title of the other board seats": "Sebutan kursi pengurus lainnya",
+    "Director": "Anggota pengurus",
+    "General manager (outside the board)": "Manajer umum (di luar pengurus)",
+    "Appointed by the board, with no vote on it.": "Diangkat oleh pengurus, tanpa hak suara di dalamnya."
   });
 })();

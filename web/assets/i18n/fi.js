@@ -198,6 +198,12 @@
     "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "Jäsen voi valittaa seuraamuksesta 3 jäsenelle, jotka eivät ole hallituksessa. Muuten valitus menee kokoukselle.",
     "Dormancy plan": "Lepotilasuunnitelma",
     "After 24 months without activity, the remaining assets go to a sister co-operative.": "24 kuukauden toimettomuuden jälkeen jäljellä oleva omaisuus siirtyy sisarosuuskunnalle.",
-    "Who decides what": "Kuka päättää mistä"
+    "Who decides what": "Kuka päättää mistä",
+    "Combine Secretary and Treasurer (Secretary-treasurer)": "Yhdistä sihteeri ja rahastonhoitaja (sihteeri-rahastonhoitaja)",
+    "Suggested for co-ops of 3 to 5 members.": "Suositellaan 3–5 jäsenen osuuskunnille.",
+    "Title of the other board seats": "Muiden hallituspaikkojen nimike",
+    "Director": "Hallituksen jäsen",
+    "General manager (outside the board)": "Toimitusjohtaja (hallituksen ulkopuolelta)",
+    "Appointed by the board, with no vote on it.": "Hallituksen nimittämä, ei äänioikeutta hallituksessa."
   });
 })();

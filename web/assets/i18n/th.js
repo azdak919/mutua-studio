@@ -198,6 +198,12 @@
     "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "สมาชิกอุทธรณ์บทลงโทษต่อสมาชิก 3 คนที่ไม่ได้เป็นกรรมการได้ มิฉะนั้นการอุทธรณ์จะไปที่ที่ประชุมใหญ่",
     "Dormancy plan": "แผนพักกิจการ",
     "After 24 months without activity, the remaining assets go to a sister co-operative.": "หลังจากไม่มีกิจกรรม 24 เดือน ทรัพย์สินที่เหลือจะตกเป็นของสหกรณ์พี่น้อง",
-    "Who decides what": "ใครตัดสินใจเรื่องอะไร"
+    "Who decides what": "ใครตัดสินใจเรื่องอะไร",
+    "Combine Secretary and Treasurer (Secretary-treasurer)": "รวมเลขานุการและเหรัญญิก (เลขานุการและเหรัญญิก)",
+    "Suggested for co-ops of 3 to 5 members.": "แนะนำสำหรับสหกรณ์ที่มีสมาชิก 3 ถึง 5 คน",
+    "Title of the other board seats": "ชื่อของที่นั่งอื่นในคณะกรรมการ",
+    "Director": "กรรมการ",
+    "General manager (outside the board)": "ผู้จัดการทั่วไป (นอกคณะกรรมการ)",
+    "Appointed by the board, with no vote on it.": "แต่งตั้งโดยคณะกรรมการ ไม่มีสิทธิออกเสียงในคณะกรรมการ"
   });
 })();

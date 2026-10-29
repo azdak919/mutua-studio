@@ -198,6 +198,12 @@
     "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "Membru jista’ jappella minn sanzjoni quddiem 3 membri li mhumiex fil-bord. Inkella, l-appell imur għand l-assemblea.",
     "Dormancy plan": "Pjan ta’ inattività",
     "After 24 months without activity, the remaining assets go to a sister co-operative.": "Wara 24 xahar mingħajr attività, l-assi li jifdal imorru għand kooperattiva oħt.",
-    "Who decides what": "Min jiddeċiedi xiex"
+    "Who decides what": "Min jiddeċiedi xiex",
+    "Combine Secretary and Treasurer (Secretary-treasurer)": "Għaqqad is-Segretarju u t-Teżorier (Segretarju-teżorier)",
+    "Suggested for co-ops of 3 to 5 members.": "Issuġġerit għal koperattivi ta’ 3 sa 5 membri.",
+    "Title of the other board seats": "Titlu tas-siġġijiet l-oħra fil-bord",
+    "Director": "Direttur",
+    "General manager (outside the board)": "Maniġer ġenerali (barra mill-bord)",
+    "Appointed by the board, with no vote on it.": "Maħtur mill-bord, mingħajr vot fih."
   });
 })();

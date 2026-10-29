@@ -268,6 +268,12 @@
     "Discipline with appeal to a panel": "Disciplina amb recurs davant un comitè",
     "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "Un membre pot recórrer una sanció davant 3 membres que no formen part del consell. Si no, el recurs va a l’assemblea.",
     "Dormancy plan": "Pla d’inactivitat",
-    "After 24 months without activity, the remaining assets go to a sister co-operative.": "Després de 24 mesos sense activitat, els béns restants passen a una cooperativa germana."
+    "After 24 months without activity, the remaining assets go to a sister co-operative.": "Després de 24 mesos sense activitat, els béns restants passen a una cooperativa germana.",
+    "Combine Secretary and Treasurer (Secretary-treasurer)": "Unir Secretaria i Tresoreria (Secretaria-tresoreria)",
+    "Suggested for co-ops of 3 to 5 members.": "Suggerit per a cooperatives de 3 a 5 membres.",
+    "Title of the other board seats": "Títol dels altres llocs del consell",
+    "Director": "Vocal",
+    "General manager (outside the board)": "Direcció general (fora del consell)",
+    "Appointed by the board, with no vote on it.": "Nomenada pel consell, sense vot en ell."
   });
 })();

@@ -198,6 +198,12 @@
     "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "A tag a szankció ellen 3, az igazgatóságban nem ülő taghoz fordulhat. Egyébként a jogorvoslat a közgyűléshez kerül.",
     "Dormancy plan": "Szüneteltetési terv",
     "After 24 months without activity, the remaining assets go to a sister co-operative.": "24 hónap tevékenység nélkül a megmaradt vagyon egy testvérszövetkezethez kerül.",
-    "Who decides what": "Ki miről dönt"
+    "Who decides what": "Ki miről dönt",
+    "Combine Secretary and Treasurer (Secretary-treasurer)": "Titkár és pénztáros összevonása (titkár-pénztáros)",
+    "Suggested for co-ops of 3 to 5 members.": "3–5 tagú szövetkezeteknek javasolt.",
+    "Title of the other board seats": "Az igazgatóság többi helyének megnevezése",
+    "Director": "Igazgatósági tag",
+    "General manager (outside the board)": "Ügyvezető (az igazgatóságon kívül)",
+    "Appointed by the board, with no vote on it.": "Az igazgatóság nevezi ki, szavazati jog nélkül."
   });
 })();

@@ -198,6 +198,12 @@
     "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "Félagi getur áfrýjað viðurlögum til 3 félaga sem sitja ekki í stjórn. Annars fer áfrýjunin til aðalfundar.",
     "Dormancy plan": "Dvalaáætlun",
     "After 24 months without activity, the remaining assets go to a sister co-operative.": "Eftir 24 mánuði án starfsemi renna eftirstandandi eignir til systurfélags.",
-    "Who decides what": "Hver ákveður hvað"
+    "Who decides what": "Hver ákveður hvað",
+    "Combine Secretary and Treasurer (Secretary-treasurer)": "Sameina ritara og gjaldkera (ritari-gjaldkeri)",
+    "Suggested for co-ops of 3 to 5 members.": "Mælt með fyrir samvinnufélög með 3 til 5 félaga.",
+    "Title of the other board seats": "Heiti annarra sæta í stjórn",
+    "Director": "Stjórnarmaður",
+    "General manager (outside the board)": "Framkvæmdastjóri (utan stjórnar)",
+    "Appointed by the board, with no vote on it.": "Skipaður af stjórn, án atkvæðisréttar þar."
   });
 })();
