@@ -2027,6 +2027,12 @@
       list.hidden = false;
     }
 
+    // Une réponse tardive du géocodeur ne rouvre jamais la liste une fois le champ quitté :
+    // sinon elle recouvre les champs suivants (type de coop, région) et intercepte les clics.
+    function stillTyping(q) {
+      return document.activeElement === cityInput && cityInput.value.trim() === q;
+    }
+
     async function search(q) {
       if (!q || q.length < 2) {
         hideList();
@@ -2034,6 +2040,7 @@
       }
       try {
         const results = await nominatimSearch(q + ', ' + (getJurMeta(jurKey).province || ''), jurKey);
+        if (!stillTyping(q)) return;
         showResults(results);
       } catch (_) {
         hideList();
@@ -2047,6 +2054,7 @@
     });
 
     cityInput.addEventListener('blur', () => {
+      clearTimeout(timer);
       // delay so click on suggestion still registers
       setTimeout(async () => {
         hideList();
@@ -2057,7 +2065,9 @@
         const regionEmpty = regionEl && !(regionEl.value || '').trim();
         if (regionEmpty) {
           try {
-            await applyPlaceFromQuery(q + ', ' + (getJurMeta(jurKey).province || ''), jurKey);
+            // Réponse tardive : ne pas écraser ce que la personne a saisi entre-temps.
+            const found = await applyPlaceFromQuery(q + ', ' + (getJurMeta(jurKey).province || ''), jurKey, { apply: false });
+            if (found && found.region && regionEl && !(regionEl.value || '').trim() && cityInput.value.trim() === q) setRegionField(found.region);
           } catch (_) { /* ignore */ }
         }
       }, 200);
