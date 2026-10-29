@@ -549,6 +549,13 @@
     "Part 1 — Statutes and bylaws": "第1部 — 定款と規約",
     "Part 2 — Founders’ guide": "第2部 — 設立者のためのガイド",
     "article {n}, “{t}”": "第{n}条「{t}」",
-    "Generated version": "作成された版"
+    "Generated version": "作成された版",
+    "Provide fair work to worker-members by running an enterprise whose purpose is {act} (sector: {s}).": "{act}を目的とする事業を営み、働く組合員に公正な仕事を提供する（業種：{s}）。",
+    "Provide fair work to worker-members. Co-operative purpose: {act} (sector: {s}).": "働く組合員に公正な仕事を提供する。協同組合の目的：{act}（業種：{s}）。",
+    "Provide fair work to worker-members by producing and selling {act} (sector: {s}).": "{act}の生産・販売を通じて、働く組合員に公正な仕事を提供する（業種：{s}）。",
+    "Provide members with quality goods or services. Co-operative purpose: {act} (sector: {s}).": "組合員に質の高い物品またはサービスを提供する。協同組合の目的：{act}（業種：{s}）。",
+    "Provide members with quality goods or services related to {act} (sector: {s}).": "{act}に関する質の高い物品またはサービスを組合員に提供する（業種：{s}）。",
+    "Advance the co-operative mission: {act} (sector: {s}).": "協同組合の使命を推進する：{act}（業種：{s}）。",
+    "Advance a co-operative mission focused on {act} (sector: {s}).": "{act}を中心とする協同組合の使命を推進する（業種：{s}）。"
   });
 })(typeof window !== 'undefined' ? window : globalThis);
