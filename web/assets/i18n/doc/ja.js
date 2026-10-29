@@ -5,6 +5,8 @@
   'use strict';
   var I = global.MutuaDocI18n || (typeof require === 'function' && require('./core.js'));
   I.add('ja', {
+    "Made with ❤ in Québec": "ケベックで ❤ を込めて制作",
+    "Mutua — designed by {name} · {email}": "Mutua — 設計：{name} · {email}",
     "Quorum: —": "定足数：—",
     "Quorum: a majority of directors": "定足数：理事の過半数",
     "Quorum: ": "定足数：",
@@ -292,7 +294,7 @@
     "Articles of incorporation": "定款",
     "Member handbook#2": "組合員ガイド",
     "Section required by the jurisdiction profile — content to complete.": "管轄のプロファイルで求められる節 — 内容を補ってください。",
-    "This document is a draft produced automatically by Mutua from your answers and the public laws of the chosen territory.": "この文書は、あなたの回答と選んだ地域の公開されている法律をもとに、Mutuaが自動で作成した草案です。",
+    "Mutua prepared this document automatically from your answers and the public laws of the chosen territory.": "Mutua が、あなたの回答と選択した地域の公開法令をもとに、この文書を自動的に作成しました。",
     "It is not legal advice and does not replace advice from a professional. Have it reviewed before any official filing.": "法律上の助言ではなく、専門家の助言に代わるものでもありません。正式な届出の前に必ず確認を受けてください。",
     "Applicable law always prevails over this document. No compliance is certified automatically.": "準拠法は常にこの文書に優先します。適合性が自動で証明されることはありません。",
     "Official filings use the legal term. Internal labels do not hide responsibility.": "正式な届出には法律上の用語を使います。内部での呼び名が責任を隠すことはありません。",
@@ -458,7 +460,7 @@
     "Founding members": "設立組合員",
     "Shares subscribed: {n}": "引き受けた出資口数：{n}",
     "Signature: ____________": "署名：____________",
-    "Statutes and bylaws — draft for the founding assembly": "定款と規約 — 設立総会のための案",
+    "Statutes and bylaws — to adopt at the founding assembly": "定款および規約 — 設立総会で採択するもの",
     "Your co-op at a glance": "あなたの協同組合の概要",
     "Name": "名称",
     "Place": "場所",
