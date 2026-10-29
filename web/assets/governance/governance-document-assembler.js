@@ -51,7 +51,7 @@
   var STATUS_LABELS = {
     fr: {
       design_draft: 'Version générée',
-      validation_draft: 'Brouillon de validation',
+      validation_draft: 'À valider',
       revised: 'Version révisée',
       proposed_to_assembly: 'Version proposée à l’assemblée',
       adopted: 'Version adoptée',
@@ -60,7 +60,7 @@
     },
     en: {
       design_draft: 'Generated version',
-      validation_draft: 'Validation draft',
+      validation_draft: 'To be validated',
       revised: 'Revised version',
       proposed_to_assembly: 'Proposed to the assembly',
       adopted: 'Adopted version',
@@ -259,8 +259,19 @@
     ['Politiques', 'Policies'],
   ];
 
+  // Typographie des références d'articles : « art. » en minuscule en milieu de phrase
+  // (fr, ca, es, it, pt, nl, ro) ; « Art. » conservé en allemand et en anglais.
+  var ART_LOWER = { fr: 1, ca: 1, es: 1, it: 1, pt: 1, nl: 1, ro: 1, gl: 1, eu: 1, oc: 1 };
+  function articleTypo(text, lang) {
+    var out = String(text);
+    if (ART_LOWER[String(lang || '').split('-')[0]]) out = out.replace(/([^.!?\s]\s+|[(\[«“"])Art\.(?=\s?\d)/g, '$1art.');
+    return out;
+  }
+
   function polishDisplay(text, lang) {
-    if (lang === 'fr' || text == null || text === '') return text;
+    if (text == null || text === '') return text;
+    text = articleTypo(text, lang || 'fr');
+    if (lang === 'fr') return text;
     var out = String(text);
     for (var i = 0; i < FR_EN_DISPLAY.length; i++) {
       if (out.indexOf(FR_EN_DISPLAY[i][0]) !== -1) {
@@ -808,7 +819,7 @@
       title: DI.pick(fr, 'Legal notice'),
       blocks: noticeLangs(ctx.localLang || lang).reduce(function (acc, l, i) {
         // Avis toujours en langue locale, puis français, puis anglais (sans doublon).
-        if (l !== lang) acc.push(P(DI.t(l, 'Legal notice')));
+        if (l !== lang) acc.push(H2('', DI.t(l, 'Legal notice')));
         NOTICE_EN.forEach(function (en) { acc.push(P(DI.t(l, en))); });
         return acc;
       }, []),

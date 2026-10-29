@@ -409,7 +409,7 @@
     "Archived version": "已归档版本",
     "Revised version": "修订版本",
     "Superseded version": "已被取代的版本",
-    "Validation draft": "待确认草稿",
+    "To be validated": "待确认",
     "Proposed to the assembly": "已提交大会",
     "Amend the charter": "修改章程",
     "Amend the constitution / charter": "修改组织章程／章程",
