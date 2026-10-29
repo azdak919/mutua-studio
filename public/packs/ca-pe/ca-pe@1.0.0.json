@@ -1,0 +1,367 @@
+{
+  "schemaVersion": 1,
+  "leafId": "ca-pe",
+  "leafVersion": "1.0.0",
+  "packVersion": "1.0.0",
+  "specVersion": "1.0.0",
+  "grade": "peer",
+  "sourceCommit": "05c62ebc9249b2a8bdf512139edc81e99477fb6f",
+  "generatedAt": "2026-10-29T05:33:16Z",
+  "lastVerified": null,
+  "status": "scaffold",
+  "path": "CA/PE",
+  "id": "CA-PE",
+  "key": "ca-pe",
+  "name": "Prince Edward Island",
+  "name_en": "Prince Edward Island",
+  "countryName": "Canada",
+  "countryName_en": "Canada",
+  "law": {
+    "name": "Co-operative Associations Act",
+    "source_url": "https://www.princeedwardisland.ca/sites/default/files/legislation/c-23-co-operative_associations_act.pdf",
+    "registry": "Inspector of Co-operatives (Prince Edward Island)"
+  },
+  "legalSources": [
+    {
+      "name": "Co-operative Associations Act",
+      "url": "https://www.princeedwardisland.ca/sites/default/files/legislation/c-23-co-operative_associations_act.pdf"
+    }
+  ],
+  "lexicon": {
+    "mission": "mission",
+    "missionLegal": "objects",
+    "articles": "articles / constitution",
+    "bylaws": "bylaws / internal rules",
+    "board": "board / directors",
+    "shares": "shares / capital",
+    "patronage": "patronage / surplus allocation",
+    "reserve": "reserve",
+    "office": "registered office",
+    "meeting": "general meeting"
+  },
+  "constraints": {
+    "solidarityMinClasses": 0,
+    "supportBoardMaxThird": false,
+    "reserveMinPercent": null,
+    "languageCharter": false
+  },
+  "formOptions": {
+    "_comment": "Generator options: plain language, SCIAN-aligned sectors for StatCan-comparable insight. Local analytics only (no PII).",
+    "jurisdiction": "CA/PE",
+    "inherits": "../TEMPLATE/form_options.json",
+    "member_categories": {
+      "options": [
+        {
+          "id": "user",
+          "label": "User members (persons or corporations that use the services)",
+          "description": "Primary beneficiaries."
+        },
+        {
+          "id": "worker",
+          "label": "Worker members (natural persons working in the co-operative)",
+          "description": "People who work in the co-op."
+        },
+        {
+          "id": "supporting",
+          "label": "Supporting members (persons or corporations with an interest in the object)",
+          "description": "Supporters or investors."
+        }
+      ],
+      "minimum_required": 0,
+      "note": "Categories according to the type of co-operative."
+    },
+    "object_templates": [
+      {
+        "id": "standard_coop_pe",
+        "label": "Carry on a co-operative enterprise",
+        "text": "To carry on a co-operative enterprise for the purpose of providing [SERVICES] to its members in the field of [ACTIVITY], in accordance with co-operative principles and the Mutua framework."
+      }
+    ],
+    "common_activities": [
+      "Agriculture and food",
+      "Housing",
+      "Childcare and education",
+      "Renewable energy",
+      "Social services"
+    ],
+    "board_size_suggestions": [
+      3,
+      5,
+      7
+    ],
+    "term_length_suggestions": [
+      1,
+      2,
+      3
+    ],
+    "territory_suggestions": [
+      "Prince Edward Island",
+      "Queens County",
+      "Prince County"
+    ],
+    "commitment_suggestions": [
+      "Improve access to services",
+      "Create jobs",
+      "Support local communities"
+    ],
+    "fiscal_year_end_suggestions": [
+      "31 December",
+      "31 March"
+    ],
+    "share_value_suggestions": [
+      10,
+      25,
+      50
+    ],
+    "language_options": [
+      {
+        "value": "english",
+        "label": "English (primary)"
+      },
+      {
+        "value": "bilingual",
+        "label": "Bilingual where required"
+      }
+    ],
+    "analytics": {
+      "storage_key": "mutua-insights-v1",
+      "fields": [
+        "type",
+        "scian",
+        "region",
+        "taille"
+      ]
+    },
+    "schema_version": "1.0",
+    "lexicon": {
+      "mission": "mission",
+      "missionLegal": "objects",
+      "articles": "articles / constitution",
+      "bylaws": "bylaws / internal rules",
+      "board": "board / directors",
+      "shares": "shares / capital",
+      "patronage": "patronage / surplus allocation",
+      "reserve": "reserve",
+      "office": "registered office",
+      "meeting": "general meeting"
+    },
+    "cooperative_types": [
+      {
+        "id": "worker",
+        "label": "Worker co-operative",
+        "label_fr": "Coopérative de travailleurs",
+        "ir": "worker",
+        "hint": "Members work in the co-operative.",
+        "defaultMembers": {
+          "user": false,
+          "worker": true,
+          "support": false
+        },
+        "memberMode": "worker_only"
+      },
+      {
+        "id": "consumer",
+        "label": "Consumer / user co-operative",
+        "label_fr": "Coopérative de consommateurs",
+        "ir": "consumer",
+        "hint": "Members use the co-operative's goods or services.",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "user_only"
+      },
+      {
+        "id": "multi",
+        "label": "Multi-stakeholder co-operative",
+        "label_fr": "Coopérative multi-parties",
+        "ir": "multi_stakeholder",
+        "hint": "Several member classes share governance.",
+        "defaultMembers": {
+          "user": true,
+          "worker": true,
+          "support": true
+        },
+        "memberMode": "multi"
+      },
+      {
+        "id": "producer",
+        "label": "Producer co-operative",
+        "label_fr": "Coopérative de producteurs",
+        "ir": "producer",
+        "hint": "Members are independent producers using shared services.",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "user_only"
+      },
+      {
+        "id": "other",
+        "label": "Other co-operative form",
+        "label_fr": "Autre forme coopérative",
+        "ir": "other",
+        "hint": "Local statute may define additional forms.",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      }
+    ],
+    "mission_legal_note": "",
+    "journey": {
+      "style": "question_choices",
+      "document_role": "founding_assembly_dossier",
+      "notes": "Types and membership come from cooperative_types; UI is single-choice questions with explanations."
+    },
+    "ui": {
+      "language": "en"
+    },
+    "registry_label": "Inspector of Co-operatives (Prince Edward Island)"
+  },
+  "types": [
+    {
+      "id": "worker",
+      "label": "Worker co-operative",
+      "label_fr": "Coopérative de travailleurs",
+      "ir": "worker",
+      "hint": "Members work in the co-operative.",
+      "defaultMembers": {
+        "user": false,
+        "worker": true,
+        "support": false
+      },
+      "memberMode": "worker_only"
+    },
+    {
+      "id": "consumer",
+      "label": "Consumer / user co-operative",
+      "label_fr": "Coopérative de consommateurs",
+      "ir": "consumer",
+      "hint": "Members use the co-operative's goods or services.",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "user_only"
+    },
+    {
+      "id": "multi",
+      "label": "Multi-stakeholder co-operative",
+      "label_fr": "Coopérative multi-parties",
+      "ir": "multi_stakeholder",
+      "hint": "Several member classes share governance.",
+      "defaultMembers": {
+        "user": true,
+        "worker": true,
+        "support": true
+      },
+      "memberMode": "multi"
+    },
+    {
+      "id": "producer",
+      "label": "Producer co-operative",
+      "label_fr": "Coopérative de producteurs",
+      "ir": "producer",
+      "hint": "Members are independent producers using shared services.",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "user_only"
+    },
+    {
+      "id": "other",
+      "label": "Other co-operative form",
+      "label_fr": "Autre forme coopérative",
+      "ir": "other",
+      "hint": "Local statute may define additional forms.",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    }
+  ],
+  "typeLabels": {
+    "worker": "Worker",
+    "consumer": "Consumer",
+    "multi_stakeholder": "Multi-stakeholder",
+    "producer": "Producer",
+    "housing": "Housing",
+    "agricultural": "Agricultural",
+    "purchasing": "Purchasing",
+    "general": "Co-operative",
+    "other": "Other co-operative form"
+  },
+  "missionLegalNote": "",
+  "examples": {
+    "cities": "Charlottetown, Summerside, Montague…",
+    "regions": [
+      "Queens County",
+      "Prince County",
+      "Kings County"
+    ],
+    "name": "Charlottetown Workers Co-op",
+    "activity": "local services"
+  },
+  "coverage": {
+    "has_concordance": true,
+    "has_statuts": true,
+    "has_intent_map": true,
+    "has_form_options": true
+  },
+  "templates": {},
+  "lang": "en",
+  "langDefault": "en",
+  "uiLang": "en",
+  "province": "Prince Edward Island",
+  "countryCodes": "ca",
+  "stateNames": [
+    "prince edward island"
+  ],
+  "regionMode": "text",
+  "regionLabelFr": "Région",
+  "regionLabelEn": "Region",
+  "fieldReady": true,
+  "disclaimerLevel": "standard",
+  "hierarchy": "local_law_first_then_core",
+  "licenses": {
+    "jurisdictionKnowledge": "CC-BY-SA-4.0",
+    "templates": "CC-BY-4.0",
+    "schemas": "Apache-2.0",
+    "software": "MPL-2.0",
+    "thirdPartyMaterials": "SEE-THIRD-PARTY-NOTICES"
+  },
+  "attribution": "Based on Mutua — see https://github.com/azdak919/mutua/blob/main/LICENSING.md",
+  "matrix_url": "https://github.com/azdak919/mutua/blob/main/LICENSING.md",
+  "publication": {
+    "visible_in_atlas": true,
+    "visible_in_studio": true
+  },
+  "generatorUrl": "web/generate.html?jur=ca-pe",
+  "usableInStudio": true,
+  "runtimeReadiness": {
+    "status": "ready",
+    "missing": []
+  },
+  "depthSignal": {
+    "label": "enriched",
+    "label_fr": "données locales enrichies",
+    "label_en": "locally enriched data",
+    "signals": {
+      "concordance": true,
+      "statuts": true,
+      "intent_map": true,
+      "form_options": true
+    }
+  },
+  "contentHash": "sha256:80bb071c1e6158f6726925c489917ca4b282254e515cc46e221f08988719192c"
+}
