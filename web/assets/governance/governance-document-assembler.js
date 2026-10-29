@@ -236,7 +236,7 @@
     var out = String(text);
     for (var i = 0; i < FR_EN_DISPLAY.length; i++) {
       if (out.indexOf(FR_EN_DISPLAY[i][0]) !== -1) {
-        out = out.split(FR_EN_DISPLAY[i][0]).join(FR_EN_DISPLAY[i][1]);
+        out = out.split(FR_EN_DISPLAY[i][0]).join(DI.t(lang, FR_EN_DISPLAY[i][1]));
       }
     }
     return out;
@@ -310,23 +310,36 @@
   function langBase(lang) {
     var l = String(lang || 'fr').toLowerCase();
     if (l.indexOf('fr') === 0) return 'fr';
+    var b = l.split('-')[0];
+    // Langue avec table de documents (assets/i18n/doc/<l>.js) : rendue dans cette langue.
+    if (DI && DI.tables[b]) return b;
     return 'en';
   }
 
+  /** Dictionnaire d'étiquettes dans la langue l : natif (fr, en) ou anglais traduit par la table. */
+  function loc(dict, l) {
+    if (dict[l]) return dict[l];
+    var en = dict.en || {};
+    if (l === 'en' || !DI || !DI.tables[l]) return en;
+    var o = {};
+    Object.keys(en).forEach(function (k) { o[k] = typeof en[k] === 'string' ? DI.t(l, en[k]) : en[k]; });
+    return o;
+  }
+
   function statusLabel(status, lang) {
-    var pack = STATUS_LABELS[lang] || STATUS_LABELS.en;
+    var pack = loc(STATUS_LABELS, lang);
     return pack[status] || status;
   }
 
   function sourceLabel(source, lang) {
-    var pack = SOURCE_LABELS[lang] || SOURCE_LABELS.en;
+    var pack = loc(SOURCE_LABELS, lang);
     return pack[source] || source;
   }
 
   function humanId(id, lang) {
     if (id == null || id === '') return '—';
     var s = String(id).trim();
-    var pack = ID_LABELS[lang] || ID_LABELS.en;
+    var pack = loc(ID_LABELS, lang);
     if (pack[s]) return pack[s];
     // Cross-lang cleanup: FR labels sometimes leak from engine when doc is EN
     if (lang !== 'fr' && ID_LABELS.en[s]) return ID_LABELS.en[s];
@@ -343,13 +356,13 @@
 
   function territoryLabel(leafId, lang) {
     var id = String(leafId || '').toLowerCase();
-    var pack = LEAF_LABELS[lang] || LEAF_LABELS.en;
+    var pack = loc(LEAF_LABELS, lang);
     if (pack[id]) return pack[id];
-    if (!id) return lang === 'fr' ? 'Territoire non précisé' : 'Territory not set';
+    if (!id) return lang === 'fr' ? 'Territoire non précisé' : DI.t(lang, 'Territory not set');
     // us-wy → Wyoming-style when unknown: expand common patterns
     if (/^us-[a-z]{2}$/.test(id)) {
       var st = id.slice(3).toUpperCase();
-      return lang === 'fr' ? (st + ' (États-Unis)') : (st + ' (United States)');
+      return lang === 'fr' ? (st + ' (États-Unis)') : DI.t(lang, '{st} (United States)', { st: st });
     }
     return id.toUpperCase();
   }
@@ -369,14 +382,12 @@
     if (m.quorumFraction == null) return DI.pick(fr, 'Quorum: —');
     var pct = Math.round(m.quorumFraction * 100) + ' %';
     if (m.quorumMinMembers) {
-      return fr
-        ? 'Quorum : ' + pct + ' des membres ou ' + m.quorumMinMembers + ' membres, selon le moindre des deux'
-        : 'Quorum: ' + pct.replace(' %', '%') + ' of members or ' + m.quorumMinMembers + ' members, whichever is fewer';
+      return DI.pickF(fr, 'Quorum: {pct}% of members or {n} members, whichever is fewer', { pct: Math.round(m.quorumFraction * 100), n: m.quorumMinMembers });
     }
     if (m.quorumOfSeats) {
       return DI.pick(fr, 'Quorum: a majority of directors');
     }
-    return (DI.pick(fr, 'Quorum: ')) + (fr ? pct : pct.replace(' %', '%'));
+    return DI.pickF(fr, 'Quorum: {pct}%', { pct: Math.round(m.quorumFraction * 100) });
   }
 
   function thresholdLabel(t, lang) {
@@ -395,7 +406,7 @@
   function localizedDate(iso, lang) {
     try {
       var d = iso ? new Date(iso) : new Date();
-      return d.toLocaleDateString(lang === 'fr' ? 'fr-CA' : 'en-CA', {
+      return d.toLocaleDateString(lang === 'fr' ? 'fr-CA' : lang === 'en' ? 'en-CA' : lang, {
         year: 'numeric', month: 'long', day: 'numeric',
       });
     } catch (e) {
@@ -405,12 +416,12 @@
 
   function titleFor(identity, profile, lang, packMeta) {
     var name = (identity && (identity.legalName || identity.displayName)) ||
-      (lang === 'fr' ? 'la coopérative' : 'the co-operative');
+      (lang === 'fr' ? 'la coopérative' : DI.t(lang, 'the co-operative'));
     var tpl = (packMeta && packMeta.masterDocumentTitleTemplate) ||
       profile.title_template ||
       (lang === 'fr'
         ? 'Dossier pour l’assemblée de constitution — {name}'
-        : 'Founding assembly dossier — {name}');
+        : DI.t(lang, 'Founding assembly dossier — {name}', null));
     return String(tpl).replace(/\{name\}/g, name);
   }
 
@@ -497,8 +508,7 @@
           title: sid,
           blocks: [
             { type: 'callout', source: 'open_question', label: sourceLabel('open_question', lang),
-              text: fr ? 'Section requise par le profil juridictionnel — contenu à compléter.'
-                : 'Section required by the jurisdiction profile — content to complete.' },
+              text: DI.pick(fr, 'Section required by the jurisdiction profile — content to complete.') },
           ],
         };
       }
@@ -701,9 +711,7 @@
         title: ctx.title,
         subtitle: ctx.isAdopted
           ? (DI.pick(fr, 'Adopted version — retain adoption records'))
-          : (fr
-            ? 'Projet pour la première assemblée de constitution — non adopté'
-            : 'Draft for the first founding assembly — not adopted'),
+          : (DI.pick(fr, 'Draft for the first founding assembly — not adopted')),
         meta: [
           [DI.pick(fr, 'Organization'), identity.legalName || identity.displayName || '—'],
           [DI.pick(fr, 'Territory'), territoryLabel(packMeta.leafId || model.jurisdictionLeafId, lang)],
@@ -720,19 +728,11 @@
     out.notice = {
       title: DI.pick(fr, 'Legal notice'),
       blocks: [
-        P(fr
-          ? 'Ce document est un brouillon produit automatiquement par Mutua à partir de vos réponses et des lois publiques du territoire choisi.'
-          : 'This document is a draft produced automatically by Mutua from your answers and the public laws of the chosen territory.'),
-        P(fr
-          ? 'Il ne constitue pas un avis juridique et ne remplace pas les conseils d’un professionnel. Faites-le relire avant tout dépôt officiel.'
-          : 'It is not legal advice and does not replace advice from a professional. Have it reviewed before any official filing.'),
-        P(fr
-          ? 'La loi applicable prime toujours sur le présent document. Aucune conformité n’est certifiée automatiquement.'
-          : 'Applicable law always prevails over this document. No compliance is certified automatically.'),
+        P(DI.pick(fr, 'This document is a draft produced automatically by Mutua from your answers and the public laws of the chosen territory.')),
+        P(DI.pick(fr, 'It is not legal advice and does not replace advice from a professional. Have it reviewed before any official filing.')),
+        P(DI.pick(fr, 'Applicable law always prevails over this document. No compliance is certified automatically.')),
         !ctx.isAdopted
-          ? P(fr
-            ? 'Statut actuel : ' + ctx.statusText + '.'
-            : 'Current status: ' + ctx.statusText + '.')
+          ? P(DI.pickF(fr, 'Current status: {s}.', { s: ctx.statusText }))
           : null,
       ].filter(Boolean),
     };
@@ -745,21 +745,13 @@
     out.executive_summary = {
       title: DI.pick(fr, 'Summary'),
       blocks: [
-        OL(fr
-          ? [
-            'Mission protégée — modification réservée à l’assemblée.',
-            'Un membre, une voix, quel que soit le nombre de parts.',
-            'Le conseil gère le quotidien ; l’assemblée garde le cap.',
-            'Urgences limitées dans le temps et ratifiées.',
-            'Conflits d’intérêts : divulgation + récusation.',
-          ]
-          : [
+        OL(DI.pickAll(fr, [
             'Mission protected — amendment reserved to the members’ assembly.',
             'One member, one vote, regardless of shares held.',
             'Board runs day-to-day; the assembly keeps the mission.',
             'Emergencies are time-bound and must be ratified.',
             'Conflicts of interest: disclosure + recusal.',
-          ]),
+          ])),
         H2('', DI.pick(fr, 'Reserved powers (excerpt)')),
         powerLines.length
           ? UL(powerLines)
@@ -772,19 +764,12 @@
       title: DI.pick(fr, 'What Mutua claims — and does not claim'),
       blocks: [
         H2('', DI.pick(fr, 'Claims (product)')),
-        UL(fr
-          ? [
-            'Même parcours fondateur pour chaque territoire du catalogue (équité territoriale).',
-            'Document maître cohérent exportable (PDF / ODT / HTML) avec statut de brouillon visible.',
-            'Garde-fous de conception (mission, réserves, urgence, résilience) signalés comme tels.',
-            'Sources et empreinte pack exposées pour traçabilité.',
-          ]
-          : [
+        UL(DI.pickAll(fr, [
             'Same founder journey for every territory in the catalogue (territorial equity).',
             'One coherent master document exportable (PDF / ODT / HTML) with visible draft status.',
             'Design safeguards (mission, reserved powers, emergency, resilience) labelled as such.',
             'Sources and pack fingerprint exposed for provenance.',
-          ]),
+          ])),
       ],
     };
 
@@ -830,16 +815,12 @@
       blocks: [
         H2('1', DI.pick(fr, 'Mission')),
         { type: 'mission', text: (mission && mission.statement) || (DI.pick(fr, '[Mission to draft]')) },
-        CO(mission.source || 'organization_choice', fr
-          ? 'La mission est protégée ; sa modification relève d’une compétence réservée (voir {{ref:governance}} et {{ref:annex_power_matrix}}).'
-          : 'The mission is protected; amendment is a reserved power (see {{ref:governance}} and {{ref:annex_power_matrix}}).'),
+        CO(mission.source || 'organization_choice', DI.pick(fr, 'The mission is protected; amendment is a reserved power (see {{ref:governance}} and {{ref:annex_power_matrix}}).')),
       ].concat(vocabRows.length
         ? [
           H2('2', DI.pick(fr, 'Internal labels')),
           KV(vocabRows),
-          N(fr
-            ? 'Les dépôts officiels utilisent le terme juridique. L’appellation interne ne masque pas la responsabilité.'
-            : 'Official filings use the legal term. Internal labels do not hide responsibility.'),
+          N(DI.pick(fr, 'Official filings use the legal term. Internal labels do not hide responsibility.')),
         ]
         : []),
     };
@@ -882,9 +863,7 @@
           return (b.legal_label || b.organization_label || b.canonical_id) +
             (b.sizeTarget ? ' (' + (DI.pick(fr, 'target ')) + b.sizeTarget + ')' : '');
         })),
-        CO('mutua_safeguard', fr
-          ? 'Les compétences réservées de l’assemblée ne se délèguent pas. Détail : {{ref:annex_power_matrix}}.'
-          : 'Assembly reserved powers are not delegated. Detail: {{ref:annex_power_matrix}}.'),
+        CO('mutua_safeguard', DI.pick(fr, 'Assembly reserved powers are not delegated. Detail: {{ref:annex_power_matrix}}.')),
       ],
     };
 
@@ -909,9 +888,7 @@
     };
     out.meetings.blocks = out.meetings.blocks.concat([
       H2('', DI.pick(fr, 'Annual meeting')),
-      P(fr
-        ? 'L’assemblée annuelle se tient dans les ' + ((S && S.agmMonths) || 4) + ' mois suivant la fin de l’exercice, ou dans le délai légal s’il est plus court. Le conseil y présente les états financiers. Les membres reçoivent aussi un rapport financier simple au moins deux fois par an.'
-        : 'The annual meeting is held within ' + ((S && S.agmMonths) || 4) + ' months after the financial year ends, or within the legal deadline if shorter. The board presents the financial statements there. Members also receive a simple financial report at least twice a year.'),
+      P(DI.pickF(fr, 'The annual meeting is held within {n} months after the financial year ends, or within the legal deadline if shorter. The board presents the financial statements there. Members also receive a simple financial report at least twice a year.', { n: (S && S.agmMonths) || 4 })),
     ]);
 
     var cont0 = (modules.continuityPlan && modules.continuityPlan.continuity) || model.continuity || {};
@@ -921,28 +898,18 @@
     out.anti_capture = {
       title: DI.pick(fr, 'Protections against capture'),
       blocks: [
-        P(fr
-          ? 'Ces règles empêchent qu’une personne ou un petit groupe, fondateurs compris, prenne le contrôle de la coopérative.'
-          : 'These rules prevent any person or small group, founders included, from taking control of the co-operative.'),
-        UL(fr
-          ? [
-            'Un membre, une voix, quel que soit le nombre de parts détenues.',
-            'L’assemblée élit tous les administrateurs. Aucun siège n’est réservé, fondateurs compris.',
-            'Les pouvoirs particuliers des fondateurs, s’il en est, prennent fin à la première assemblée annuelle.',
-            'Mandat de ' + plural(term0, 'an', 'ans') + ' ; au plus ' + maxCons + ' mandats consécutifs, puis une pause d’au moins un an.',
-            'En cas d’égalité des voix, la proposition est rejetée. La présidence n’a pas de voix prépondérante.',
-            'La présidence ne peut pas imposer un vote. Une question demandée par le conseil ou par 10 % des membres est inscrite à l’ordre du jour.',
-            'Modifier la mission ou les statuts exige les deux tiers des voix exprimées en assemblée ; dissoudre ou convertir la coopérative en une autre forme de société en exige les trois quarts.',
-          ]
-          : [
-            'One member, one vote, regardless of the number of shares held.',
-            'The assembly elects every director. No seat is reserved, founders included.',
-            'Any special powers of the founders end at the first annual meeting.',
-            plural(term0, 'year', 'years', true) + ' terms; at most ' + maxCons + ' consecutive terms, then a break of at least one year.',
-            'A tied vote means the motion is rejected. The chair has no casting vote.',
-            'The chair cannot force a vote. An item requested by the board or by 10% of members goes on the agenda.',
-            'Amending the mission or the bylaws requires two thirds of votes cast at the assembly; dissolution or conversion into another type of company requires three quarters.',
-          ]),
+        P(DI.pick(fr, 'These rules prevent any person or small group, founders included, from taking control of the co-operative.')),
+        UL([
+          DI.pick(fr, 'One member, one vote, regardless of the number of shares held.'),
+          DI.pick(fr, 'The assembly elects every director. No seat is reserved, founders included.'),
+          DI.pick(fr, 'Any special powers of the founders end at the first annual meeting.'),
+          DI.pickF(fr, Number(term0) > 1
+            ? '{n}-year terms; at most {max} consecutive terms, then a break of at least one year.'
+            : '{n}-year term; at most {max} consecutive terms, then a break of at least one year.', { n: term0, max: maxCons }),
+          DI.pick(fr, 'A tied vote means the motion is rejected. The chair has no casting vote.'),
+          DI.pick(fr, 'The chair cannot force a vote. An item requested by the board or by 10% of members goes on the agenda.'),
+          DI.pick(fr, 'Amending the mission or the bylaws requires two thirds of votes cast at the assembly; dissolution or conversion into another type of company requires three quarters.'),
+        ]),
       ],
     };
 
@@ -955,9 +922,7 @@
             var name = f.label || humanId(f.id, lang);
             return name + (f.dualSignature ? (DI.pick(fr, ' — dual signature required')) : '');
           }))
-          : CO('recommendation', fr
-            ? 'Prévoir des contrôles financiers (budget, signatures) dans une politique.'
-            : 'Provide financial controls (budget, signatures) in a policy.'),
+          : CO('recommendation', DI.pick(fr, 'Provide financial controls (budget, signatures) in a policy.')),
         S && SV ? H2('1', DI.pick(fr, 'Indivisible reserve')) : null,
         S && SV ? P(SV.reserveSentence(S, fr)) : null,
         S && SV ? H2('2', DI.pick(fr, 'Share redemption')) : null,
@@ -981,13 +946,9 @@
             return humanId(v.trigger, lang) + ' → ' + humanId(v.appointmentAuthority, lang);
           }))
           : null,
-        P(fr
-          ? 'Chaque nouvel administrateur suit une courte formation dans les ' + ((S && S.boardTrainingMonths) || 6) + ' mois suivant son élection (rôles, finances, conflits d’intérêts, principes coopératifs) et reçoit les statuts, le règlement et les derniers états financiers.'
-          : 'Each new director completes a short training within ' + ((S && S.boardTrainingMonths) || 6) + ' months of election (roles, finances, conflicts of interest, co-operative principles) and receives the articles, the by-laws and the latest financial statements.'),
+        P(DI.pickF(fr, 'Each new director completes a short training within {n} months of election (roles, finances, conflicts of interest, co-operative principles) and receives the articles, the by-laws and the latest financial statements.', { n: (S && S.boardTrainingMonths) || 6 })),
         cont.staggeredElections
-          ? CO('recommendation', fr
-            ? 'L’alternance des mandats favorise la continuité tout en limitant la concentration du pouvoir.'
-            : 'Staggered terms support continuity while limiting power concentration.')
+          ? CO('recommendation', DI.pick(fr, 'Staggered terms support continuity while limiting power concentration.'))
           : null,
       ].filter(Boolean),
     };
@@ -1003,20 +964,12 @@
           (DI.pick(fr, 'Recusal: ')) + (coi.recusalRequired ? (DI.pick(fr, 'yes')) : (DI.pick(fr, 'TBD'))),
         ]),
         H2('1', DI.pick(fr, 'Disciplinary procedure (model)')),
-        OL(fr
-          ? ['Avis écrit', 'Faits', 'Délai de réponse', 'Droit de répondre', 'Décideur impartial', 'Décision motivée', 'Sanction proportionnelle', 'Appel', 'Confidentialité', 'Dossier']
-          : ['Written notice', 'Facts', 'Response time', 'Right to respond', 'Impartial decision-maker', 'Reasoned decision', 'Proportional sanction', 'Appeal', 'Confidentiality', 'Record']),
+        OL(DI.pickAll(fr, ['Written notice', 'Facts', 'Response time', 'Right to respond', 'Impartial decision-maker', 'Reasoned decision', 'Proportional sanction', 'Appeal', 'Confidentiality', 'Record'])),
         H2('2', DI.pick(fr, 'Step-by-step dispute resolution')),
-        OL(fr
-          ? ['Discussion directe entre les personnes concernées.', 'Médiation par une personne neutre ou par la fédération.', 'Décision de l’assemblée ou arbitrage.']
-          : ['Direct discussion between the people involved.', 'Mediation by a neutral person or by the federation.', 'Decision by the assembly or arbitration.']),
-        P(fr
-          ? 'Sanctions graduées : avertissement, puis suspension, puis exclusion par l’assemblée. Le membre a toujours le droit d’être entendu.'
-          : 'Graduated sanctions: warning, then suspension, then expulsion by the assembly. The member always has the right to be heard.'),
+        OL(DI.pickAll(fr, ['Direct discussion between the people involved.', 'Mediation by a neutral person or by the federation.', 'Decision by the assembly or arbitration.'])),
+        P(DI.pick(fr, 'Graduated sanctions: warning, then suspension, then expulsion by the assembly. The member always has the right to be heard.')),
         H2('3', DI.pick(fr, 'Conflict of interest policy')),
-        UL(fr
-          ? ['Chaque administrateur déclare par écrit, chaque année, ses intérêts pouvant entrer en conflit avec ceux de la coopérative.', 'La personne en conflit le déclare, quitte la discussion et ne vote pas.', 'Le procès-verbal note la déclaration et le retrait.', 'Un contrat avec un administrateur ou un proche est approuvé par le conseil sans cette personne, aux conditions du marché.']
-          : ['Each director declares in writing, every year, interests that could conflict with the co-operative’s.', 'A person with a conflict declares it, leaves the discussion and does not vote.', 'The minutes record the declaration and the withdrawal.', 'A contract with a director or a relative is approved by the board without that person, at market terms.']),
+        UL(DI.pickAll(fr, ['Each director declares in writing, every year, interests that could conflict with the co-operative’s.', 'A person with a conflict declares it, leaves the discussion and does not vote.', 'The minutes record the declaration and the withdrawal.', 'A contract with a director or a relative is approved by the board without that person, at market terms.'])),
       ],
     };
 
@@ -1049,9 +1002,7 @@
               (a.boardMaySelfLimit ? (DI.pick(fr, ' (board may self-limit)')) : '');
           }))
           : N(DI.pick(fr, 'Amendment rules per territorial framework and charter.')),
-        CO('mutua_safeguard', fr
-          ? 'Le conseil ne doit pas pouvoir modifier seul les règles qui limitent son pouvoir.'
-          : 'The board must not unilaterally amend rules that limit its power.'),
+        CO('mutua_safeguard', DI.pick(fr, 'The board must not unilaterally amend rules that limit its power.')),
       ],
     };
 
@@ -1093,9 +1044,7 @@
             (DI.pick(fr, 'Adoption: ')) + humanId(pm.adoptionBody, lang),
           ]));
           if (pm.contentSummary) acc.push(P(pm.contentSummary));
-          acc.push(CO('optional_content', fr
-            ? 'Politique volontaire — elle ne remplace pas la mission ni les statuts.'
-            : 'Voluntary policy — it does not replace the mission or articles.'));
+          acc.push(CO('optional_content', DI.pick(fr, 'Voluntary policy — it does not replace the mission or articles.')));
           return acc;
         }, [])
         : [P(DI.pick(fr, 'No optional policy selected.'))],
@@ -1104,17 +1053,11 @@
     out.member_handbook = {
       title: DI.pick(fr, 'Explanatory member handbook'),
       blocks: [
-        UL(fr
-          ? ['Un membre, une voix.', 'Le conseil gère le courant ; l’assemblée garde la mission.', 'Conflits d’intérêts déclarés et récusation.', 'Urgences ratifiées dans les délais.']
-          : ['One member, one vote (subject to legal classes).', 'Board runs day-to-day; assembly keeps the mission.', 'Conflicts disclosed with recusal.', 'Emergencies ratified on time.']),
+        UL(DI.pickAll(fr, ['One member, one vote (subject to legal classes).', 'Board runs day-to-day; assembly keeps the mission.', 'Conflicts disclosed with recusal.', 'Emergencies ratified on time.'])),
         H2('1', DI.pick(fr, 'Before you incorporate')),
-        UL(fr
-          ? ['Un plan d’affaires d’une page : besoin servi, clients ou usagers, revenus, coûts, seuil de rentabilité.', 'Un budget de la première année.', 'L’engagement financier écrit de chaque fondateur : parts souscrites et date de paiement.']
-          : ['A one-page business plan: need served, customers or users, revenue, costs, break-even point.', 'A first-year budget.', 'A written financial commitment from each founder: shares subscribed and payment date.']),
+        UL(DI.pickAll(fr, ['A one-page business plan: need served, customers or users, revenue, costs, break-even point.', 'A first-year budget.', 'A written financial commitment from each founder: shares subscribed and payment date.'])),
         H2('2', DI.pick(fr, 'The first 3 years')),
-        OL(fr
-          ? ['Trimestre 1 : ouvrir le compte bancaire, mettre en place la tenue de livres, adopter le budget.', 'Trimestre 2 : former les administrateurs (dans les 6 mois) ; adopter la politique sur les conflits d’intérêts.', 'Trimestre 3 : premier rapport financier simple aux membres.', 'Trimestre 4 : clore l’exercice ; préparer les états financiers.', 'Année 2, début : première assemblée annuelle avec les états financiers ; affecter la réserve.', 'Année 2 : comparer le réel au plan d’affaires et l’ajuster ; adhérer à une fédération ou à un réseau.', 'Année 3 : renouveler une partie du conseil ; former les nouveaux administrateurs ; revoir le plan pour les années 4 et 5, période où beaucoup de coopératives ferment.']
-          : ['Quarter 1: open the bank account, set up bookkeeping, adopt the budget.', 'Quarter 2: train the directors (within 6 months); adopt the conflict of interest policy.', 'Quarter 3: first simple financial report to members.', 'Quarter 4: close the financial year; prepare the financial statements.', 'Early year 2: first annual meeting with the financial statements; allocate the reserve.', 'Year 2: compare actuals with the business plan and adjust; join a federation or network.', 'Year 3: renew part of the board; train new directors; review the plan for years 4 and 5, when many co-operatives close.']),
+        OL(DI.pickAll(fr, ['Quarter 1: open the bank account, set up bookkeeping, adopt the budget.', 'Quarter 2: train the directors (within 6 months); adopt the conflict of interest policy.', 'Quarter 3: first simple financial report to members.', 'Quarter 4: close the financial year; prepare the financial statements.', 'Early year 2: first annual meeting with the financial statements; allocate the reserve.', 'Year 2: compare actuals with the business plan and adjust; join a federation or network.', 'Year 3: renew part of the board; train new directors; review the plan for years 4 and 5, when many co-operatives close.'])),
         S && S.support
           ? P((DI.pick(fr, 'Get support: ')) + ((!fr && S.support.nameEn) || S.support.name) + ' — ' + S.support.url)
           : null,
@@ -1125,9 +1068,7 @@
     out.coherence = {
       title: DI.pick(fr, 'Coherence review'),
       blocks: [
-        P(fr
-          ? 'Alignement contrôlé automatiquement : lieu, type, mission, membres, pouvoir, économie et continuité.'
-          : 'Alignment checked automatically: place, type, mission, members, power, economy and continuity.'),
+        P(DI.pick(fr, 'Alignment checked automatically: place, type, mission, members, power, economy and continuity.')),
         openQ.length
           ? CO('open_question', DI.pick(fr, 'Open questions remain — see {{ref:open_questions}}.'))
           : N(DI.pick(fr, 'No open questions recorded at this stage.')),
@@ -1149,17 +1090,7 @@
     var nContra = sum.contradictory || byStatus.CONTRADICTORY.length || 0;
     var nMiss = sum.notCovered || byStatus.NOT_COVERED.length || 0;
     var resilienceBlocks = [
-      P(fr
-        ? ('Sur ' + scenarios.length + ' situations types : '
-          + nCovered + ' couvertes, '
-          + nPartial + ' partiellement couvertes, '
-          + nContra + ' contradictoires, '
-          + nMiss + ' non couvertes.')
-        : ('Of ' + scenarios.length + ' typical situations: '
-          + nCovered + ' covered, '
-          + nPartial + ' partial, '
-          + nContra + ' contradictory, '
-          + nMiss + ' not covered.')),
+      P(DI.pickF(fr, 'Of {n} typical situations: {c} covered, {p} partial, {x} contradictory, {m} not covered.', { n: scenarios.length, c: nCovered, p: nPartial, x: nContra, m: nMiss })),
     ];
     // Surface gaps first (client + legal care); list covered only as short titles
     ['CONTRADICTORY', 'NOT_COVERED', 'PARTIALLY_COVERED'].forEach(function (st) {
@@ -1186,17 +1117,11 @@
       }).filter(Boolean)));
     }
     resilienceBlocks.push(H2('', DI.pick(fr, 'Before adopting')));
-    resilienceBlocks.push(UL(fr
-      ? [
-        'Régler toute contradiction signalée.',
-        'Compléter les situations non couvertes critiques (dissolution, succession, urgence).',
-        'Compléter les points partiellement couverts.',
-      ]
-      : [
+    resilienceBlocks.push(UL(DI.pickAll(fr, [
         'Resolve any contradictory items.',
         'Complete critical gaps (dissolution, succession, emergency).',
         'Complete partially covered items.',
-      ]));
+      ])));
     out.resilience = {
       title: DI.pick(fr, 'Resilience check'),
       blocks: resilienceBlocks,
@@ -1210,20 +1135,7 @@
     };
 
     var prof = modules.professionalValidationDossier || {};
-    var counselChecklist = fr
-      ? [
-        '[ ] Identifier la forme juridique exacte et le registre compétent pour ce territoire.',
-        '[ ] Vérifier l’intitulé et la version en vigueur de la loi / du règlement applicable.',
-        '[ ] Contrôler l’objet / mission au regard des exigences locales d’enregistrement.',
-        '[ ] Valider classes de membres, droits de vote et quorum avec le droit local.',
-        '[ ] Valider composition, élection et responsabilité des administrateurs.',
-        '[ ] Valider règles d’urgence, dissolution et destination des actifs.',
-        '[ ] Confirmer qu’aucune clause Mutua ne contredit une règle impérative locale.',
-        '[ ] Préparer les formulaires de dépôt / statuts dans le format exigé par le greffe.',
-        '[ ] Faire signer uniquement après revue et résolution d’assemblée (si requise).',
-        '[ ] Conserver preuves d’adoption, versions et empreinte pack.',
-      ]
-      : [
+    var counselChecklist = DI.pickAll(fr, [
         '[ ] Identify the exact legal form and competent registry for this territory.',
         '[ ] Verify the current title and in-force version of the applicable statute / regulation.',
         '[ ] Check objects / mission against local registration requirements.',
@@ -1234,19 +1146,15 @@
         '[ ] Prepare filing forms / articles in the registry’s required format.',
         '[ ] Sign only under the user’s responsibility (and assembly resolution if required).',
         '[ ] Retain adoption evidence, versions and pack fingerprint.',
-      ];
+      ]);
     out.professional_validation = {
       title: DI.pick(fr, 'Items for user verification'),
       blocks: [
-        CO('professional', fr
-          ? 'Checklist destinée à un avocat / conseil local. Mutua ne coche aucune case.'
-          : 'Checklist for a local counsel. Mutua ticks none of these boxes.'),
+        CO('professional', DI.pick(fr, 'Checklist for a local counsel. Mutua ticks none of these boxes.')),
         H2('', DI.pick(fr, 'Checks before official use')),
         OL(counselChecklist),
         H2('', DI.pick(fr, 'Items from this dossier')),
-        OL(prof.items || (fr
-          ? ['Conformité au droit local du pack', 'Seuils et quorums', 'Destination des actifs', 'Compétences réservées avant usage officiel']
-          : ['Pack local-law compliance', 'Thresholds and quorums', 'Asset destination', 'Reserved powers before official use'])),
+        OL(prof.items || (DI.pickAll(fr, ['Pack local-law compliance', 'Thresholds and quorums', 'Asset destination', 'Reserved powers before official use']))),
         KV([
           [DI.pick(fr, 'Counsel / firm'), '______________________________'],
           [DI.pick(fr, 'Counsel jurisdiction'), '______________________________'],
@@ -1254,9 +1162,7 @@
           [DI.pick(fr, 'Opinion (summary)'), DI.pick(fr, '☐ Not ready  ☐ Ready with conditions  ☐ Ready')],
           [DI.pick(fr, 'Signature'), '______________________________'],
         ]),
-        CO('open_question', fr
-          ? 'Champs vides intentionnels. Mutua ne génère pas d’avis ni de signature.'
-          : 'Blank fields are intentional. Mutua does not generate opinions or signatures.'),
+        CO('open_question', DI.pick(fr, 'Blank fields are intentional. Mutua does not generate opinions or signatures.')),
       ],
     };
 
@@ -1295,12 +1201,8 @@
         !ctx.isAdopted
           ? null
           : N(DI.pick(fr, 'Adopted version — retain evidence outside Mutua if required.')),
-        P(fr
-          ? 'Organe compétent : ____________    Date d’adoption : ____________    Entrée en vigueur : ____________'
-          : 'Competent body: ____________    Adoption date: ____________    Effective date: ____________'),
-        P(fr
-          ? 'Résultat du vote (si pertinent) : ____________    Attestation : ____________'
-          : 'Vote result (if any): ____________    Attestation: ____________'),
+        P(DI.pick(fr, 'Competent body: ____________    Adoption date: ____________    Effective date: ____________')),
+        P(DI.pick(fr, 'Vote result (if any): ____________    Attestation: ____________')),
       ].filter(Boolean),
     };
 
@@ -1334,28 +1236,17 @@
     out.annex_internal_modules = {
       title: DI.pick(fr, 'Annex — Document hierarchy'),
       blocks: [
-        P(fr
-          ? 'En cas de conflit entre textes internes, le rang supérieur l’emporte.'
-          : 'If internal texts conflict, the higher rank prevails.'),
+        P(DI.pick(fr, 'If internal texts conflict, the higher rank prevails.')),
         hierarchyItems.length
           ? OL(hierarchyItems)
-          : OL(fr
-            ? [
-              'Loi applicable',
-              'Acte constitutif / statuts',
-              'Charte / règlement général',
-              'Règlements internes',
-              'Politiques',
-              'Manuel explicatif',
-            ]
-            : [
+          : OL(DI.pickAll(fr, [
               'Applicable law',
               'Articles of incorporation',
               'Charter / general bylaws',
               'Internal rules',
               'Policies',
-              'Member handbook',
-            ]),
+              'Member handbook#2',
+            ])),
       ],
     };
 
@@ -1376,7 +1267,7 @@
   function appendAnnex(master, other, annexLang) {
     if (!master || !other) return master;
     var mainL = langBase(master.lang || 'en');
-    var tl = (ANNEX_TITLE[mainL] || ANNEX_TITLE.en)[annexLang] || ('Annex — ' + annexLang);
+    var tl = ANNEX_TITLE[mainL] ? ANNEX_TITLE[mainL][annexLang] : DI.t(mainL, ANNEX_TITLE.en[annexLang] || ('Annex — ' + annexLang));
     var add = [];
     var started = false;
     (other.blocks || []).forEach(function (b) {
@@ -1469,8 +1360,8 @@
         (b.items || []).forEach(function (it) { parts.push('<li>' + tx(it) + '</li>'); });
         parts.push('</ol>');
       } else if (b.type === 'kv') {
-        var kvField = (lang === 'fr') ? 'Champ' : 'Field';
-        var kvValue = (lang === 'fr') ? 'Valeur' : 'Value';
+        var kvField = (lang === 'fr') ? 'Champ' : DI.t(lang, 'Field');
+        var kvValue = (lang === 'fr') ? 'Valeur' : DI.t(lang, 'Value');
         parts.push('<div class="table-wrap"><table class="master-kv"><thead><tr><th scope="col">' + esc(kvField) + '</th><th scope="col">' + esc(kvValue) + '</th></tr></thead><tbody>');
         (b.rows || []).forEach(function (row) {
           parts.push('<tr><th scope="row">' + tx(row[0]) + '</th><td>' + tx(row[1]) + '</td></tr>');

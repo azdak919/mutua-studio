@@ -18,13 +18,21 @@
     /** Texte en langue l ; {var} remplacé par vars.var. */
     t: function (l, en, vars, ctx) {
       var tb = tables[l];
-      var s = (l !== 'en' && tb && ((ctx && tb[en + '#' + ctx]) || tb[en])) || en;
+      var s = (l !== 'en' && tb && ((ctx && tb[en + '#' + ctx]) || tb[en])) || String(en).replace(/#\d+$/, '');
       if (vars) s = String(s).replace(/\{(\w+)\}/g, function (m, k) { return vars[k] != null ? vars[k] : m; });
       return s;
     },
     /** Remplace « fr ? '…' : '…' » : français si fr, sinon langue courante (anglais par défaut). */
     pick: function (fr, en, ctx) {
       return I.t(fr ? 'fr' : (I.lang === 'fr' ? 'en' : I.lang), en, null, ctx);
+    },
+    /** Même chose pour une liste de textes. */
+    pickAll: function (fr, list) {
+      return list.map(function (en) { return I.pick(fr, en); });
+    },
+    /** Texte à variables : DI.pickF(fr, 'Notice: {n} days', { n: 10 }). */
+    pickF: function (fr, en, vars, ctx) {
+      return I.t(fr ? 'fr' : (I.lang === 'fr' ? 'en' : I.lang), en, vars, ctx);
     },
     /** Exécute fn avec la langue de rendu l. */
     withLang: function (l, fn) {
