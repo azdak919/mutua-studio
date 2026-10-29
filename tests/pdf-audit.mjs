@@ -309,7 +309,10 @@ async function auditOne(browser, j, typeId = null, answers = null, v = null) {
     if (!(info.notice >= 7)) W('convocation', `délai de ${info.notice} j`);
     if (!(info.floor >= 2)) E('quorum', `plancher ${info.floor} membre(s) sur ${fx.nFounders}`);
     const lb = info.min.board_min_seats ? info.min.board_min_seats.value : 3;
-    if (info.seats >= fx.nFounders || (info.seats > fx.nFounders - 2 && info.seats > lb)) E('conseil', `${info.seats} sièges pour ${fx.nFounders} membres`);
+    // Un conseil au minimum légal n'est jamais une erreur, même s'il compte autant de sièges que de fondateurs
+    // (ex. New York : 5 fondateurs et 5 administrateurs minimum, CCO § 11) : même règle que l'e2e.
+    if (info.seats > lb && info.seats > fx.nFounders - 2) E('conseil', `${info.seats} sièges pour ${fx.nFounders} membres`);
+    else if (info.seats >= fx.nFounders) W('conseil', `${info.seats} sièges pour ${fx.nFounders} membres (minimum légal : ${lb})`);
     if (info.ratification && !/^(ga|general_assembly)$/.test(info.ratification)) W('urgence', `ratification par ${info.ratification}`);
     // 3. Avis juridique : page 2 seulement, et trilingue (locale → fr → en)
     const p2 = pages[1] || '';

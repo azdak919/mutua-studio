@@ -224,7 +224,7 @@ async function checkOne(browser, j) {
     if (!text.includes(X.glance)) fail('structure', `page « ${X.glance} » absente`);
     {
       const foot = (res.html.match(/<footer class="master-footer">[\s\S]*?<\/footer>/) || [''])[0];
-      if (!/\d{4}(–\d{4})? Mutua · [\s\S]*rel="license">CC0 1\.0<\/a>/.test(foot)) fail('structure', 'pied « 🄯 année Mutua · … · CC0 1.0 » absent');
+      if (!/\d{4}(–\d{4})? Mutua · [\s\S]*rel="license">CC BY-SA 4\.0<\/a>/.test(foot)) fail('structure', 'pied « 🄯 année Mutua · … · CC BY-SA 4.0 » absent');
       if (/Charles Tison|tison\.pro/.test(foot)) fail('structure', 'nom personnel dans le pied');
       const notice = (res.html.match(/<section class="master-legal-notice"[\s\S]*?<\/section>/) || [''])[0];
       const n = (text.match(/Charles Tison/g) || []).length;
