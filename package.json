@@ -4,7 +4,8 @@
   "scripts": {
     "test": "node --test tests/*.test.js",
     "test:e2e": "node tests/e2e/all.mjs",
-    "build:css": "tailwindcss -i web/assets/styles/studio.src.css -o web/assets/studio.css --minify"
+    "build:css": "tailwindcss -i web/assets/styles/studio.src.css -o web/assets/studio.css --minify",
+    "test:pdf-audit": "node tests/pdf-audit.mjs"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.3",
