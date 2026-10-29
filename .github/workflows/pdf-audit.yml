@@ -1,9 +1,8 @@
 name: Audit PDF toutes juridictions
 
 on:
+  # Plus de run à chaque push : l'audit complet quotidien de mutua-ops couvre main.
   workflow_dispatch: {}
-  push:
-    branches: [main]
 
 permissions:
   contents: read
