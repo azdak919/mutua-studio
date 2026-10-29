@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
-  "generated_at": "2026-10-29T04:06:53Z",
-  "source_commit": "191ac972a0daeeb8ee916517d9a0b927acfe0dd0",
+  "generated_at": "2026-10-29T05:34:54Z",
+  "source_commit": "3804bcb6b7ddd3e8f9e6b63353573c6b3fafcf7d",
   "packs": {
     "ar": {
       "grade": "peer",
@@ -93,11 +93,47 @@
       "path": "packs/ca-mb/ca-mb@1.0.0.json",
       "content_hash": "sha256:f7ad70e42f592484f83c21d8d01e09f32de0091824526f94b60373c68b3ca2a8"
     },
+    "ca-nb": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/ca-nb/ca-nb@1.0.0.json",
+      "content_hash": "sha256:48c9fede58ca2bb4abaf1b03775ceb63d0f5f058e8847ab8245d003be0605363"
+    },
+    "ca-nl": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/ca-nl/ca-nl@1.0.0.json",
+      "content_hash": "sha256:107dc3e4c303b7e19820a4f4537015a1cc3732f975d6ac92d3aadb77ab12d0a9"
+    },
+    "ca-ns": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/ca-ns/ca-ns@1.0.0.json",
+      "content_hash": "sha256:7d62022d070ba7190ad1bb661bf73ef3f150739de3482cd09e1cd56db75d48eb"
+    },
+    "ca-nt": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/ca-nt/ca-nt@1.0.0.json",
+      "content_hash": "sha256:ac22540a2420cf94e7422ad659e557cd9d5a0fa26b99b04a6ae439575bdf9c00"
+    },
+    "ca-nu": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/ca-nu/ca-nu@1.0.0.json",
+      "content_hash": "sha256:e1cfb4d7b2c4cb5a1b6247e17eda076185eaaa6c107abd6a095a8d87ac21aa53"
+    },
     "ca-on": {
       "grade": "peer",
       "version": "1.0.0",
       "path": "packs/ca-on/ca-on@1.0.0.json",
       "content_hash": "sha256:b0b06ecfaeb66d7cb9883bbed116a54b95b79b280c7c7f3f5ca53985aba9e60b"
+    },
+    "ca-pe": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/ca-pe/ca-pe@1.0.0.json",
+      "content_hash": "sha256:a38020f6363d88f60019a56b66de77e871e45d393c94e0164ffbae04238105d8"
     },
     "ca-qc": {
       "grade": "peer",
@@ -110,6 +146,12 @@
       "version": "1.0.0",
       "path": "packs/ca-sk/ca-sk@1.0.0.json",
       "content_hash": "sha256:f7d5d61a26866f31adb72038724bb3e9952857c3c645b5876e1f901deb5b7e55"
+    },
+    "ca-yt": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/ca-yt/ca-yt@1.0.0.json",
+      "content_hash": "sha256:57ddd620ae4e33b7f96cd9b07e46e1221e1fabcb22d3d8ce8945fd033a53a67b"
     },
     "ch": {
       "grade": "peer",
