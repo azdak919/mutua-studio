@@ -20,7 +20,13 @@
   </script>
   <link rel="stylesheet" href="assets/studio.css">
   <script src="assets/mutua-ui.js" defer></script>
+  <script src="assets/jurisdictions/languages.js" defer></script>
   <script src="assets/i18n-fr.js" defer></script>
+  <script src="assets/i18n/es.js" defer></script>
+  <script src="assets/i18n/de.js" defer></script>
+  <script src="assets/i18n/it.js" defer></script>
+  <script src="assets/i18n/nl.js" defer></script>
+  <script src="assets/i18n/pt.js" defer></script>
   <script src="assets/translate.js" defer></script>
   <script src="assets/compiler/mutua-compiler.js" defer></script>
   <script src="assets/mutua-jur-ui.js" defer></script>
@@ -384,6 +390,15 @@
       <!-- 12. Founding assembly -->
       <div id="s12" class="sub-step">
         <div class="section-head"><h3>Your document</h3></div>
+        <div class="doc-langs" id="doc-langs">
+          <div id="doc-primary-wrap" hidden>
+            <label class="field-label" for="doc-primary-lang">Main language of the document</label>
+            <select id="doc-primary-lang" class="form-input select" data-no-i18n></select>
+          </div>
+          <p class="field-hint">Second language (optional)</p>
+          <label class="check-row" id="doc-annex-en-wrap"><input type="checkbox" id="doc-annex-en"> <span>Add an English version (annex)</span></label>
+          <label class="check-row" id="doc-annex-fr-wrap"><input type="checkbox" id="doc-annex-fr"> <span>Add a French version (annex)</span></label>
+        </div>
         <p class="journey-intro" id="gov-docs-preview" hidden></p>
         <div class="doc-preview">
           <iframe id="doc-preview-frame" title="Document preview" loading="lazy" sandbox="allow-same-origin"></iframe>
@@ -560,6 +575,45 @@ window.addEventListener('DOMContentLoaded', function () {
       if (typeof closePreview === 'function') closePreview();
     });
   }
+  function docPrimaryLang() {
+    var sel = document.getElementById('doc-primary-lang');
+    if (sel && sel.value) return sel.value;
+    if (window.CoopTranslate && CoopTranslate.resolveDocumentLang) return CoopTranslate.resolveDocumentLang();
+    return 'en';
+  }
+  function setupDocLangs() {
+    var T = window.CoopTranslate;
+    var t = T && T.getJurLanguages ? T.getJurLanguages() : null;
+    var wrap = document.getElementById('doc-primary-wrap');
+    var sel = document.getElementById('doc-primary-lang');
+    if (sel && t && t.official.length > 1) {
+      sel.innerHTML = '';
+      var cur = T.resolveDocumentLang();
+      t.official.forEach(function (l) {
+        var o = document.createElement('option');
+        o.value = l; o.textContent = T.languageName(l); o.setAttribute('lang', l);
+        if (l === cur) o.selected = true;
+        sel.appendChild(o);
+      });
+      wrap.hidden = false;
+    }
+    function sync() {
+      var rl = docPrimaryLang() === 'fr' ? 'fr' : 'en';
+      ['en', 'fr'].forEach(function (al) {
+        var w = document.getElementById('doc-annex-' + al + '-wrap');
+        var cb = document.getElementById('doc-annex-' + al);
+        if (!w || !cb) return;
+        w.hidden = al === rl;
+        if (al === rl) cb.checked = false;
+      });
+    }
+    sync();
+    ['doc-primary-lang', 'doc-annex-en', 'doc-annex-fr'].forEach(function (id) {
+      var e = document.getElementById(id);
+      if (e) e.addEventListener('change', function () { sync(); if (window.__mutuaMasterDoc) buildMasterNow(); });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupDocLangs); else setupDocLangs();
   function buildMasterNow() {
     if (!window.MutuaGovernance || !window.MutuaGovernanceUI || !(window.GovernanceDocumentAssembler || window.MutuaMasterDocument)) {
       alert(uiIsFr() ? 'Moteur de document non chargé.' : 'Master document engine not loaded.');
@@ -606,45 +660,43 @@ window.addEventListener('DOMContentLoaded', function () {
       var pl = String((packMeta && (packMeta.langDefault || packMeta.uiLang || packMeta.lang)) || 'en').toLowerCase();
       model.lang = (pl.indexOf('fr') === 0) ? 'fr' : 'en';
     }
-    var lang = (function () {
-      if (window.CoopTranslate && typeof CoopTranslate.resolveDocumentLang === 'function') {
-        return CoopTranslate.resolveDocumentLang();
-      }
-      var packLang = (packMeta && (packMeta.uiLang || packMeta.lang || packMeta.langDefault)) || '';
-      if (!packLang) {
-        try {
-          var j = (new URLSearchParams(location.search)).get('jur') || '';
-          var p = (window.MutuaRuntimePacks && MutuaRuntimePacks[j]) || {};
-          packLang = p.uiLang || p.lang || p.langDefault || '';
-        } catch (e) {}
-      }
-      var base = String(packLang || document.documentElement.lang || 'en').toLowerCase().split('-')[0];
-      return base || 'en';
-    })();
-    // Assembler templates: fr native, otherwise English structure (territory labels stay from pack)
-    var renderLang = (lang === 'fr') ? 'fr' : 'en';
-    // Une seule langue pour tout le document (moteur + assembleur).
-    model.lang = renderLang;
-    var report = MutuaGovernance.runResilience(model, { lang: renderLang });
-    window.__mutuaGovModel = model;
-    window.__mutuaGovReport = report;
-    var modules = MutuaGovernance.buildSeparatedDocuments(model, report, packMeta);
+    var lang = docPrimaryLang(packMeta);
+    // Gabarits disponibles : fr et en ; autre langue → anglais, signalé (master.docFallback).
+    function renderOf(l) { return l === 'fr' ? 'fr' : 'en'; }
+    var renderLang = renderOf(lang);
     var Assembler = window.GovernanceDocumentAssembler || window.MutuaMasterDocument;
-    var master = Assembler.assemble(modules, {
-      lang: renderLang,
-      documentLanguage: lang,
-      packMeta: packMeta,
-      documentProfile: packMeta.document_profile || null,
-      model: model,
-      documentStatus: 'design_draft',
-      documentVersion: '0.1.0-draft',
-      pageFormat: packMeta.pageFormat || 'letter',
+    function assembleIn(rl, docLangLabel) {
+      var m2 = Object.assign({}, model, { lang: rl });
+      var rep = MutuaGovernance.runResilience(m2, { lang: rl });
+      var mods = MutuaGovernance.buildSeparatedDocuments(m2, rep, packMeta);
+      return { model: m2, report: rep, doc: Assembler.assemble(mods, {
+        lang: rl,
+        documentLanguage: docLangLabel,
+        packMeta: packMeta,
+        documentProfile: packMeta.document_profile || null,
+        model: m2,
+        documentStatus: 'design_draft',
+        documentVersion: '0.1.0-draft',
+        pageFormat: packMeta.pageFormat || 'letter',
+      }) };
+    }
+    var built = assembleIn(renderLang, lang);
+    model.lang = renderLang;
+    window.__mutuaGovModel = built.model;
+    window.__mutuaGovReport = built.report;
+    var master = built.doc;
+    master.docFallback = renderLang !== lang ? lang : '';
+    ['en', 'fr'].forEach(function (al) {
+      var cb = document.getElementById('doc-annex-' + al);
+      if (!cb || !cb.checked || al === renderLang) return;
+      if (Assembler.appendAnnex) Assembler.appendAnnex(master, assembleIn(al, al).doc, al);
     });
     window.__mutuaMasterDoc = master;
     var frame = document.getElementById('doc-preview-frame');
     if (frame) frame.srcdoc = Assembler.treeToHtml(master);
     return master;
   }
+  window.buildMasterNow = buildMasterNow;
   var prevBtn = document.getElementById('gov-preview-master');
   if (prevBtn) {
     prevBtn.addEventListener('click', function () {
