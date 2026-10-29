@@ -46,6 +46,23 @@
   .doc-langs { @apply grid gap-2 mb-4; }
   .doc-langs .check-row { @apply flex items-center gap-2 text-sm; }
   .doc-langs [hidden] { display: none; }
+  .orientation-host[hidden], .orientation [hidden] { display: none; }
+  .orientation { @apply mb-4 rounded-lg border bg-muted/30 p-3; }
+  .orientation__summary { @apply cursor-pointer text-sm font-medium; }
+  .orientation__form { @apply mt-3 grid gap-4; }
+  .orientation__intro { @apply text-sm text-muted-foreground; }
+  .orientation__q { @apply grid gap-1.5 border-0 p-0 m-0; }
+  .orientation__label { @apply mb-1 text-sm font-medium; }
+  .orientation__opt { @apply flex items-start gap-2 text-sm; }
+  .orientation__opt input { @apply mt-0.5; }
+  .orientation__error { @apply text-sm text-destructive; }
+  .orientation__submit { @apply justify-self-start; }
+  .orientation__result { @apply mt-4 grid gap-3; }
+  .orientation__card { @apply rounded-md border bg-background p-3 grid gap-1; }
+  .orientation__kicker { @apply text-xs uppercase tracking-wide text-muted-foreground; }
+  .orientation__type { @apply font-semibold; }
+  .orientation__why { @apply text-sm; }
+  .orientation__pick, .orientation__go, .orientation__restart { @apply justify-self-start; }
 
   /* Mise en page */
   .app-main { @apply mx-auto w-full max-w-7xl px-4 py-6 md:px-6 md:py-10; }

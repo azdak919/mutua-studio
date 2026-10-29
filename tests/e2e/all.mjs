@@ -17,7 +17,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
-import { openStudio, nextStep, stepCount, stepIndex } from './flow.mjs';
+import { openStudio, nextStep, stepCount, stepIndex, runOrientation } from './flow.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '../..');
@@ -78,7 +78,20 @@ async function checkOne(browser, j) {
     }
     const ui = await page.locator('body').innerText();
     if (UI_WARN_RE.test(ui)) fail('interface', `avertissement visible : « ${ui.match(UI_WARN_RE)[0]} »`);
+    let orient = null;
     for (let i = 0; i < n - 1; i += 1) {
+      if (!orient) {
+        orient = await runOrientation(page);
+        if (orient) {
+          const o = orient;
+          if (o.questions < 6 || o.questions > 10) fail('orientation', `${o.questions} questions`);
+          if (!o.allowed.includes(o.recommended)) fail('orientation', `type recommandé non permis : ${o.recommended}`);
+          if (o.irOf[o.recommended] !== 'worker' && o.allowed.some(t => o.irOf[t] === 'worker')) fail('orientation', `profil travail → ${o.recommended}`);
+          if (!o.alternative || o.alternative === o.recommended) fail('orientation', 'pas d’autre possibilité');
+          if (o.value !== o.recommended) fail('orientation', `coop-type non pré-rempli (${o.value})`);
+          if (o.why.length < 40 || o.why.includes('{type}')) fail('orientation', 'explication manquante');
+        }
+      }
       if (!(await nextStep(page, { 'siege-ville': 'Ville-Test', 'coop-name': 'Coopérative Essai', domaine: 'production locale' }))) {
         const msg = await page.locator('.wizard-error, [role="alert"]').first().innerText().catch(() => '');
         fail('parcours', `bloqué à l'étape ${(await stepIndex(page)) + 1} ${msg}`.trim());
@@ -112,6 +125,7 @@ async function checkOne(browser, j) {
       out.shareLabel = document.querySelector('label[for="valeur-part"]')?.textContent || '';
       return out;
     });
+    if (!orient && await page.evaluate(() => !!window.MutuaOrientation)) fail('orientation', 'questionnaire absent');
     if (!res) { fail('export', 'document non généré'); return { id: j.id, fails, errors }; }
     const text = textOf(res.html);
     const fr = res.lang === 'fr';
