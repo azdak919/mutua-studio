@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "generated_at": "2026-10-29T09:04:57Z",
+  "generated_at": "2026-10-29T09:16:59Z",
   "jurisdictions": [
     {
       "id": "ar",
@@ -957,6 +957,24 @@
       }
     },
     {
+      "id": "lt",
+      "key": "lt",
+      "name": "Lituanie",
+      "name_en": "Lithuania",
+      "country": "LT",
+      "law": "Lietuvos Respublikos kooperatinių bendrovių (kooperatyvų) įstatymas — Law on Cooperative Societies",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=lt",
+      "path": "LT",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
       "id": "lu",
       "key": "lu",
       "name": "Luxembourg",
@@ -968,6 +986,24 @@
       "last_verified": null,
       "generatorUrl": "web/generate.html?jur=lu",
       "path": "LU",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "lv",
+      "key": "lv",
+      "name": "Lettonie",
+      "name_en": "Latvia",
+      "country": "LV",
+      "law": "Kooperatīvo sabiedrību likums — Cooperative Societies Law",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=lv",
+      "path": "LV",
       "usable_in_studio": true,
       "runtime_readiness": {
         "status": "ready",
@@ -1112,6 +1148,24 @@
       "last_verified": null,
       "generatorUrl": "web/generate.html?jur=pt",
       "path": "PT",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "ro",
+      "key": "ro",
+      "name": "Roumanie",
+      "name_en": "Romania",
+      "country": "RO",
+      "law": "Legea nr. 1/2005 privind organizarea și funcționarea cooperației — Law on Cooperation",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=ro",
+      "path": "RO",
       "usable_in_studio": true,
       "runtime_readiness": {
         "status": "ready",
@@ -3155,6 +3209,24 @@
       }
     },
     {
+      "id": "lt",
+      "key": "lt",
+      "name": "Lituanie",
+      "name_en": "Lithuania",
+      "country": "LT",
+      "law": "Lietuvos Respublikos kooperatinių bendrovių (kooperatyvų) įstatymas — Law on Cooperative Societies",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=lt",
+      "path": "LT",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
       "id": "lu",
       "key": "lu",
       "name": "Luxembourg",
@@ -3166,6 +3238,24 @@
       "last_verified": null,
       "generatorUrl": "web/generate.html?jur=lu",
       "path": "LU",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "lv",
+      "key": "lv",
+      "name": "Lettonie",
+      "name_en": "Latvia",
+      "country": "LV",
+      "law": "Kooperatīvo sabiedrību likums — Cooperative Societies Law",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=lv",
+      "path": "LV",
       "usable_in_studio": true,
       "runtime_readiness": {
         "status": "ready",
@@ -3310,6 +3400,24 @@
       "last_verified": null,
       "generatorUrl": "web/generate.html?jur=pt",
       "path": "PT",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "ro",
+      "key": "ro",
+      "name": "Roumanie",
+      "name_en": "Romania",
+      "country": "RO",
+      "law": "Legea nr. 1/2005 privind organizarea și funcționarea cooperației — Law on Cooperation",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=ro",
+      "path": "RO",
       "usable_in_studio": true,
       "runtime_readiness": {
         "status": "ready",
@@ -4399,9 +4507,9 @@
   ],
   "draft": [],
   "counts": {
-    "total": 122,
-    "peer": 122,
+    "total": 125,
+    "peer": 125,
     "SX": 0,
-    "ready": 122
+    "ready": 125
   }
 }
