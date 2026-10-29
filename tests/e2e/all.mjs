@@ -123,6 +123,19 @@ async function checkOne(browser, j) {
         const zip = await window.JSZip.loadAsync(blob);
         out.docx = await zip.file('word/document.xml').async('string');
       } catch (e) { out.docxError = e.message; }
+      // Libellés attendus, tirés des tables du document (indépendant de la langue)
+      const DI = window.MutuaDocI18n, l = m.lang, t = (en, v) => DI.t(l, en, v);
+      out.ready = (window.CoopTranslate && window.CoopTranslate.READY_DOC) || ['fr', 'en'];
+      out.exp = {
+        terms: [t('{n}-year terms; at most {max} consecutive terms, then a break of at least one year.'), t('{n}-year term; at most {max} consecutive terms, then a break of at least one year.')],
+        holes: ['Activity to be specified.', '[Mission to draft]', 'Member classes to specify.', 'Member classes to be specified.', 'Sector to be specified.', 'Meeting rules to define.', 'Section required by the jurisdiction profile — content to complete.'].map(x => t(x)),
+        designDraft: t('Design draft'),
+        dirTerm: t('Director term: '), target: t('target '), notice: t('Legal notice'),
+        quorum: t('Quorum: {pct}% of members or {n} members, whichever is fewer', { pct: 10, n: 10 }),
+        ac: [t('Protections against capture'), t('One member, one vote, regardless of the number of shares held.'), t('Any special powers of the founders end at the first annual meeting.'),
+          t('The assembly elects every director. No seat is reserved, founders included.'), t('A tied vote means the motion is rejected. The chair has no casting vote.'),
+          t('The chair cannot force a vote. An item requested by the board or by 10% of members goes on the agenda.')],
+      };
       out.preview = !!document.getElementById('doc-preview-frame')?.srcdoc;
       out.currency = document.getElementById('valeur-part')?.dataset.currency || '';
       out.shareLabel = document.querySelector('label[for="valeur-part"]')?.textContent || '';
@@ -158,8 +171,8 @@ async function checkOne(browser, j) {
     if (j.id === 'es' && !(orient && orient.scope)) fail('orientation', 'question de portée (communauté autonome) absente');
     if (!res) { fail('export', 'document non généré'); return { id: j.id, fails, errors }; }
     const text = textOf(res.html);
-    const fr = res.lang === 'fr';
     for (const name of ['Anna Puig', 'Jordi Vila', 'Marta Soler']) if (!text.includes(name)) fail('fondateurs', `signature absente : ${name}`);
+    if (text.includes(res.exp.designDraft)) fail('jargon', `jargon : ${res.exp.designDraft}`);
     if (/Design draft|Brouillon de conception|0\.1\.0-draft|subject to legal classes| → /.test(text)) fail('jargon', `jargon : ${(text.match(/.{0,40}(Design draft|Brouillon de conception|0\.1\.0-draft|subject to legal classes| → ).{0,40}/) || [''])[0]}`);
 
     // 1. Bonne loi
@@ -171,14 +184,18 @@ async function checkOne(browser, j) {
     // 3. Trous de modèle
     const hole = text.match(HOLE_RE);
     if (hole) fail('trou', `« ${hole[0]} » — ${text.slice(Math.max(0, hole.index - 60), hole.index + 40).replace(/\n/g, ' ')}`);
+    const X = res.exp;
+    for (const h of X.holes) if (text.includes(h)) fail('trou', `« ${h} »`);
     // 4. Chiffres cohérents
-    const term = res.html.match(/Mandat de (\d+) ans?|(\d+)-years? terms/);
-    const term2 = text.match(/Mandat des administrateurs : (\d+)|Director term: (\d+)/);
-    const t1 = term && (term[1] || term[2]); const t2 = term2 && (term2[1] || term2[2]);
+    const sp = x => esc(x.trim()).replace(/\s+/g, '\\s*');
+    const tre = new RegExp(X.terms.map(x => sp(x).replace(sp('{n}'), '(\\d+)').replace(sp('{max}'), '2')).join('|'));
+    const term = textOf(res.html).match(tre);
+    const term2 = text.match(new RegExp(sp(X.dirTerm) + '\\s*(\\d+)'));
+    const t1 = term && (term[1] || term[2]); const t2 = term2 && term2[1];
     if (!t1 || !t2 || t1 !== t2) fail('chiffres', `durée de mandat incohérente (${t1} / ${t2})`);
-    if (!/Quorum : 10 % des membres ou 10 membres|Quorum: 10% of members or 10 members/.test(text)) fail('chiffres', 'quorum d’assemblée absent ou différent de 10 % / 10 membres');
+    if (!new RegExp(sp(X.quorum)).test(text)) fail('chiffres', `quorum d’assemblée absent ou différent de 10 % / 10 membres (${X.quorum})`);
     for (const m of text.replace(/https?:\/\/\S+/g, '').matchAll(/(\d+(?:[.,]\d+)?)\s?%/g)) if (parseFloat(m[1].replace(',', '.')) > 100) fail('chiffres', `pourcentage > 100 : ${m[0]}`);
-    const seats = text.match(/\((?:cible|target) (\d+)\)/);
+    const seats = text.match(new RegExp('\\(' + sp(X.target) + '\\s*(\\d+)\\)'));
     if (!seats || +seats[1] < (legal.min.single_administrator_max_members ? 1 : Math.min(3, legal.founders)) || +seats[1] > 15) fail('chiffres', `taille du conseil invalide (${seats && seats[1]})`);
     if (!res.currency) fail('chiffres', `devise inconnue pour la part sociale (${res.shareLabel})`);
     // 5. Jargon
@@ -186,9 +203,7 @@ async function checkOne(browser, j) {
     const jar = body.match(JARGON_RE);
     if (jar) fail('jargon', `« ${jar[0]} » — ${body.slice(Math.max(0, jar.index - 50), jar.index + 30).replace(/\n/g, ' ')}`);
     // 6. Anti-capture et anti-fondateur
-    const AC = fr
-      ? [/Protections contre la prise de contrôle/, /Un membre, une voix/, /pouvoirs particuliers des fondateurs.*prennent fin à la première assemblée annuelle/, /Aucun siège n’est réservé, fondateurs compris/, /égalité des voix, la proposition est rejetée/, /au plus 2 mandats consécutifs/, /ne peut pas imposer un vote/]
-      : [/Protections against capture/, /One member, one vote/, /special powers of the founders end at the first annual meeting/, /No seat is reserved, founders included/, /tied vote means the motion is rejected/, /at most 2 consecutive terms/, /cannot force a vote/];
+    const AC = X.ac.map(x => new RegExp(sp(x)));
     for (const re of AC) if (!re.test(text)) fail('protections', `absente : ${re.source}`);
     // 7. Avis juridique : page 2 seulement
     const nNotice = res.blocks.filter(t => t === 'legalNotice').length;
@@ -201,19 +216,20 @@ async function checkOne(browser, j) {
     if (res.pdfError) fail('export', 'PDF : ' + res.pdfError);
     else if (res.pdfPages !== 'print') {
       if (!(res.pdfPages >= 4)) fail('export', `PDF trop court (${res.pdfPages} pages)`);
-      if (!/(Avis juridique|Legal notice)/.test(res.pdfPage2 || '')) fail('export', 'PDF : avis absent de la page 2');
+      if (!(res.pdfPage2 || '').includes(X.notice)) fail('export', 'PDF : avis absent de la page 2');
     }
     if (res.docxError) fail('export', 'DOCX : ' + res.docxError);
     else {
       const paras = res.docx.split('<w:p>');
       const firstBreak = paras.findIndex(p => p.includes('<w:pageBreakBefore/>'));
-      if (firstBreak < 0 || !/Avis juridique|Legal notice/.test(paras[firstBreak])) fail('export', 'DOCX : la page 2 ne commence pas par l’avis');
-      if ((res.docx.match(/Avis juridique|Legal notice/g) || []).length !== 1) fail('export', 'DOCX : avis répété');
+      if (firstBreak < 0 || !paras[firstBreak].includes(X.notice)) fail('export', 'DOCX : la page 2 ne commence pas par l’avis');
+      if (res.docx.split(X.notice).length !== 2) fail('export', 'DOCX : avis répété');
     }
     if (!res.preview) fail('export', 'aperçu en direct absent');
     // 9. Langue du document et seconde langue (désactivée par défaut)
     if (L.t) {
-      const expDoc = L.t.default === 'fr' ? 'fr' : 'en';
+      const base = String(L.t.default || '').toLowerCase().split('-')[0];
+      const expDoc = res.ready.includes(L.t.default) ? L.t.default : res.ready.includes(base) ? base : 'en';
       if (res.lang !== expDoc) fail('langue', `document en ${res.lang} au lieu de ${expDoc}`);
     }
     const sec = await page.evaluate(() => {
