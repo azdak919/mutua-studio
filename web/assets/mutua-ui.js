@@ -114,19 +114,27 @@
     const list = form._studioSummary;
     if (!list) return;
     const fr = (document.documentElement.lang || 'fr').startsWith('fr');
+    // Langues sans « fr » : dictionnaire intégré de l'interface (assets/i18n/<l>.js), sinon anglais.
+    const ul = (document.documentElement.lang || 'en').toLowerCase().split('-')[0];
+    const dict = (window.MutuaI18n || {})[ul] || {};
+    const L = (en, frText, vars) => {
+      let s = fr ? frText : (dict[en] || en);
+      Object.keys(vars || {}).forEach((k) => { s = s.replace('{' + k + '}', vars[k]); });
+      return s;
+    };
     const T = form._touched || new Set();
     const ifT = (key, v) => (T.has(key) ? v : '');
     const items = [
-      [fr ? 'Territoire' : 'Place', document.getElementById('jur-badge')?.textContent || '—'],
-      [fr ? 'Projet' : 'Project', ifT('coop-name', summaryValue('coop-name', ''))],
-      [fr ? 'Activité' : 'Activity', ifT('domaine', summaryValue('domaine', ''))],
-      [fr ? 'Forme' : 'Form', ifT('coop-type', summaryValue('coop-type', ''))],
-      [fr ? 'Membres' : 'Members', !T.has('membres-choice') ? '' : [
-        document.getElementById('membres-travailleurs')?.checked ? (fr ? 'travailleurs' : 'workers') : '',
-        document.getElementById('membres-utilisateurs')?.checked ? (fr ? 'utilisateurs' : 'users') : '',
-        document.getElementById('membres-soutien')?.checked ? (fr ? 'soutien' : 'support') : '',
+      [L('Place', 'Territoire'), document.getElementById('jur-badge')?.textContent || '—'],
+      [L('Project', 'Projet'), ifT('coop-name', summaryValue('coop-name', ''))],
+      [L('Activity', 'Activité'), ifT('domaine', summaryValue('domaine', ''))],
+      [L('Form', 'Forme'), ifT('coop-type', summaryValue('coop-type', ''))],
+      [L('Members', 'Membres'), !T.has('membres-choice') ? '' : [
+        document.getElementById('membres-travailleurs')?.checked ? L('workers', 'travailleurs') : '',
+        document.getElementById('membres-utilisateurs')?.checked ? L('users', 'utilisateurs') : '',
+        document.getElementById('membres-soutien')?.checked ? L('support', 'soutien') : '',
       ].filter(Boolean).join(', ')],
-      [fr ? 'Conseil' : 'Board', form.dataset.boardTouched === '1' ? ((form.querySelector('input[name="nb-admin-choice"]:checked') || {}).value || '') + (fr ? ' sièges' : ' seats') : ''],
+      [L('Board', 'Conseil'), form.dataset.boardTouched === '1' ? L('{n} seats', '{n} sièges', { n: (form.querySelector('input[name="nb-admin-choice"]:checked') || {}).value || '' }) : ''],
     ].filter(([, v]) => v && !/^\s*(—|-)?\s*$/.test(String(v)) && !/^—.*—$/.test(String(v).trim()));
     list.innerHTML = items.map(([label, value]) =>
       '<div><dt>' + label + '</dt><dd>' + String(value).replace(/</g, '&lt;') + '</dd></div>'
