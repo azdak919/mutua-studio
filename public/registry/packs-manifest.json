@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
-  "generated_at": "2026-10-29T08:34:00Z",
-  "source_commit": "e4a3f4073f87c2e3a5ffdc3f5962d7ccc44230ca",
+  "generated_at": "2026-10-29T08:48:50Z",
+  "source_commit": "bb1b633260a3587fe625b726567b672b784c6a7f",
   "packs": {
     "ar": {
       "grade": "peer",
@@ -351,6 +351,12 @@
       "path": "packs/ph/ph@1.0.0.json",
       "content_hash": "sha256:061f4868e5bfd8b1fe1dfe3fa4e1a9238324163ee440e9e2be8f40ea63986564"
     },
+    "pl": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/pl/pl@1.0.0.json",
+      "content_hash": "sha256:ef74163f19c2cc8c4c68bb7d0bd3691678081a91b371cc062aa956f6c533e58c"
+    },
     "pt": {
       "grade": "peer",
       "version": "1.0.0",
@@ -369,11 +375,29 @@
       "path": "packs/sa/sa@1.0.0.json",
       "content_hash": "sha256:b4d73bc939502607ec880166e9ae37551e9bc5a5f4f5f329b34e3637ed2798fc"
     },
+    "se": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/se/se@1.0.0.json",
+      "content_hash": "sha256:def9b671f0eacc9413d620ffa428d1382ffe1b8d3079b6aff4d8c2fc4012b5f9"
+    },
     "sg": {
       "grade": "peer",
       "version": "1.0.0",
       "path": "packs/sg/sg@1.0.0.json",
       "content_hash": "sha256:ae9f9a0897148866e343b190ae4986e0e652dcc1b9015c78e2967161fc3dfcb7"
+    },
+    "si": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/si/si@1.0.0.json",
+      "content_hash": "sha256:d562afe9c5ef04c8384e6498929235a9d0867bfffe4fe9cb2c7823ddbf1f1560"
+    },
+    "sk": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/sk/sk@1.0.0.json",
+      "content_hash": "sha256:6b7dcc5461058e729bbeb00331d4d0677dce7dc29e42c9d0c144e4a22294679f"
     },
     "tr": {
       "grade": "peer",
