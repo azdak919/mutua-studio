@@ -304,7 +304,7 @@ async function auditOne(browser, j, typeId = null, answers = null, v = null) {
     // L'ancienne ligne « Charles Tison — Mutua » a été retirée de la page 2 (#162) ; le pied de page reste seul.
     const COPY = /^\s*Legal notice\s*$/m;
     if (!COPY.test(p2)) E('avis', 'avis absent de la page 2');
-    const pAvis = pages.map((p, i) => COPY.test(p) ? i + 1 : 0).filter(Boolean);
+    const pAvis = pages.map((p, i) => COPY.test(p) && !(annexAt > 0 && text.indexOf(p) >= annexAt) ? i + 1 : 0).filter(Boolean);
     if (pAvis.some(n => n !== 2)) E('avis', `avis aussi en page ${pAvis.filter(n => n !== 2).join(', ')}`);
     pages.forEach((p, i) => { if (i !== 1 && /not legal advice|ne constitue pas un avis|does not replace advice|ne remplace pas/i.test(p) && !(annexAt > 0 && text.indexOf(p) >= annexAt)) E('avis', `avertissement en page ${i + 1}`); });
     const iFr = p2.search(NOTICE_MARK.fr), iEn = p2.search(NOTICE_MARK.en), loc = fx.lang;
@@ -359,6 +359,16 @@ async function auditOne(browser, j, typeId = null, answers = null, v = null) {
     if (v && nA > want.length) E('annexes', `${nA} annexes dans le PDF, ${want.length} demandée(s)`);
     if (nA < want.length) E('annexes', `${nA} annexe(s) trouvée(s) dans le PDF, ${want.length} attendue(s)`);
     if (annexAt > 0 && !text.slice(annexAt).includes(fx.name)) W('annexes', 'nom de la coop absent des annexes');
+    // 7b. Mission rédigée dans la langue de chaque annexe (pas de mission anglaise dans l'annexe française, et inversement)
+    {
+      const heads = [...text.matchAll(/^Annexe? — (?:French version|English version|version française|version anglaise)\s*$/gm)];
+      heads.forEach((h, k) => {
+        const seg = text.slice(h.index, k + 1 < heads.length ? heads[k + 1].index : undefined).replace(/\s+/g, ' ');
+        const fr = /French|française/.test(h[0]);
+        if (fr && /Provide fair work|Provide members with|Advance (?:a|the) co-operative mission/.test(seg)) E('annexes', 'mission en anglais dans l’annexe française');
+        if (!fr && /Offrir du travail digne|Fournir à ses membres|Poursuivre la mission coopérative/.test(seg)) E('annexes', 'mission en français dans l’annexe anglaise');
+      });
+    }
     if (jsErr.length) E('js', jsErr.slice(0, 2).join(' | '));
     info.pages = pages.length - 1;
   } catch (e) { E('exception', e.message.split('\n')[0]); }
