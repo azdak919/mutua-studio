@@ -122,6 +122,11 @@
     var go = el('button', 'btn btn-primary orientation__submit', t.ui.submit);
     go.type = 'submit';
     form.appendChild(go);
+    // Aiguillage pur (ex. Australie : aucune option « rester ») : les questions n'apparaissent pas,
+    // seule la question de portée mène vers la fiche de l'État ou du territoire.
+    if (scope && scope.t && !scope.def.stay.length) {
+      Array.prototype.forEach.call(form.querySelectorAll('fieldset.orientation__q, .orientation__submit'), function (n) { n.hidden = true; });
+    }
     var out = el('div', 'orientation__result');
     out.setAttribute('aria-live', 'polite');
     out.hidden = true;

@@ -112,7 +112,11 @@ test('dossier: summary, single legal notice on page 2, anti-capture, no in-body 
   }
   const foot = doc.blocks[doc.blocks.length - 1];
   assert.strictEqual(foot.type, 'docFooter', 'footer last');
-  assert.deepStrictEqual(foot.lines, ['© 2026 Charles Tison · charles@tison.pro'], 'footer is the credit line only');
+  const yy = new Date().getFullYear();
+  assert.deepStrictEqual(foot.lines, [(yy > 2026 ? '2026–' + yy : String(yy)) + ' Mutua · Made with ❤ in Québec · CC0 1.0'], 'footer: years, Mutua, origin, licence');
+  assert.ok(!/Charles Tison|tison\.pro/.test(foot.lines.join(' ')), 'no personal name in the footer');
+  assert.strictEqual((html.match(/Charles Tison · <a href="mailto:charles@tison\.pro">/g) || []).length, 1, 'credit once, with mailto');
+  assert.ok(/rel="license"/.test(html) && /creativecommons\.org\/publicdomain\/zero\/1\.0/.test(html), 'licence link in HTML footer');
   for (const jargon of [/Mutua safeguard/i, /Local law prevails/i, /Data fingerprint/i, /Open questions/i, /Coherence review/i, /Annex — Document hierarchy/i]) {
     assert.ok(!jargon.test(html), 'no internal wording: ' + jargon);
   }

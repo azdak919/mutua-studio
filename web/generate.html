@@ -901,18 +901,31 @@ window.addEventListener('DOMContentLoaded', function () {
     var t = l && l.querySelector('.choice-card__label');
     return t ? t.textContent.trim() : '';
   }
+  // Sièges réellement retenus (minimum légal, et des membres restent hors du conseil).
+  function effectiveSeats() {
+    var want = textOf('nb-admin');
+    try {
+      var jur = new URLSearchParams(location.search).get('jur');
+      if (window.MutuaLegal && jur) {
+        var n = MutuaLegal.parseFounders(textOf('fondateurs')).length;
+        var plan = MutuaLegal.boardPlan(MutuaLegal.minimumsFor(jur), n, want);
+        return String(plan.seats);
+      }
+    } catch (e) {}
+    return want;
+  }
   function renderRecap() {
     var dl = document.getElementById('recap-list');
     if (!dl) return;
     var fr = uiIsFr();
     var rows = [
-      [fr ? 'Lieu' : 'Place', [textOf('siege-ville'), textOf('region-admin')].filter(Boolean).join(', '), 0],
+      [fr ? 'Lieu' : 'Place', [textOf('siege-ville'), textOf('region-admin').replace(/^\s*[0-9A-Z]{1,3}\s*·\s*/, '')].filter(Boolean).join(', '), 0],
       [fr ? 'Forme' : 'Legal form', textOf('coop-type'), 0],
       [fr ? 'Nom' : 'Name', textOf('coop-name'), 1],
       [fr ? 'Activité' : 'Activity', textOf('domaine'), 1],
       [fr ? 'Membres' : 'Members', checkedLabel('membres-choice') || textOf('membres-type'), 2],
-      [fr ? 'Part sociale' : 'Member share', textOf('valeur-part'), 2],
-      [fr ? 'Conseil' : 'Board', textOf('nb-admin') + (fr ? ' sièges · mandat de ' : ' seats · ') + textOf('mandat-annees') + (fr ? ' ans' : '-year terms'), 3],
+      [fr ? 'Part sociale' : 'Member share', (Number(textOf('parts-sociales')) > 1 ? textOf('parts-sociales') + ' × ' : '') + textOf('valeur-part'), 2],
+      [fr ? 'Conseil' : 'Board', effectiveSeats() + (fr ? ' sièges · mandat de ' : ' seats · ') + textOf('mandat-annees') + (fr ? ' ans' : '-year terms'), 3],
     ];
     dl.textContent = '';
     rows.forEach(function (r) {
