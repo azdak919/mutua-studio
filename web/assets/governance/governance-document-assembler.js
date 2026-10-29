@@ -2032,31 +2032,53 @@
     }
     var cur = { style: 'normal', size: 10 };
     function styleFor(k) { return plan.data[k][cur.style] ? cur.style : (plan.data[k][cur.style.replace('italic', '')] ? cur.style.replace('italic', '') || 'normal' : 'normal'); }
+    // Neutres : espaces, ponctuation, symboles ; chiffres = LTR faible (gardés en ordre).
+    var NEUTRAL_RE = /[\s\p{P}\p{S}]/u;
+    var MIRROR = { '(': ')', ')': '(', '[': ']', ']': '[', '{': '}', '}': '{', '«': '»', '»': '«', '<': '>', '>': '<', '‹': '›', '›': '‹' };
     function runs(t) {
-      var out = []; var pend = '';
+      var out = [];
       for (var i = 0; i < t.length; i += 1) {
         var c = t.codePointAt(i); var ch = String.fromCodePoint(c); if (c > 0xffff) i += 1;
-        var k = /\s/.test(ch) ? null : (fontOf(c) || 'latin');
-        if (k === null) { if (out.length) out[out.length - 1].t += ch; else pend += ch; continue; }
-        if (out.length && out[out.length - 1].k === k) out[out.length - 1].t += ch;
-        else out.push({ k: k, t: (out.length ? '' : pend) + ch });
+        var neutral = NEUTRAL_RE.test(ch);
+        var k = fontOf(c) || 'latin';
+        var dir = neutral ? 'n' : (M[k].rtl && !/\d/.test(ch) ? 'r' : 'l');
+        // Un neutre est dessiné avec la police latine s'il y existe, sinon avec la sienne.
+        if (neutral && plan.data.latin && inRanges(M.latin.ranges, c)) k = 'latin';
+        var last = out[out.length - 1];
+        if (last && last.k === k && last.dir === dir) last.t += ch;
+        else out.push({ k: k, t: ch, dir: dir });
       }
-      if (!out.length && pend) out.push({ k: 'latin', t: pend });
       return out;
     }
     function setRun(k) { pdf.setFont('noto-' + k, styleFor(k)); pdf.setFontSize(cur.size); }
-    function width(t) {
-      return runs(t).reduce(function (w, r) { setRun(r.k); return w + pdf.getTextWidth(r.t); }, 0);
-    }
-    function isRtl(t) {
-      var rs = runs(t);
-      for (var i = 0; i < rs.length; i += 1) { if (/\S/.test(rs[i].t) && !/^[\s\d\p{P}\p{S}]+$/u.test(rs[i].t)) return !!M[rs[i].k].rtl; }
+    function runW(r) { setRun(r.k); return pdf.getTextWidth(r.t); }
+    function width(t) { return runs(t).reduce(function (w, r) { return w + runW(r); }, 0); }
+    function baseRtl(rs) {
+      for (var i = 0; i < rs.length; i += 1) { if (rs[i].dir !== 'n') return rs[i].dir === 'r'; }
       return false;
+    }
+    /** Bidi simplifié (UAX#9 au niveau des segments) : neutres résolus par leurs voisins, sinon direction de base. */
+    function resolve(rs, rtl) {
+      return rs.map(function (r, i) {
+        if (r.dir !== 'n') return r;
+        var prev = null; var next = null;
+        for (var a = i - 1; a >= 0; a -= 1) if (rs[a].dir !== 'n') { prev = rs[a].dir; break; }
+        for (var b = i + 1; b < rs.length; b += 1) if (rs[b].dir !== 'n') { next = rs[b].dir; break; }
+        var d = prev && prev === next ? prev : (rtl ? 'r' : 'l');
+        if (d === 'r') return { k: r.k, dir: 'r', neutral: true, t: r.t.split('').map(function (ch) { return MIRROR[ch] || ch; }).join('') };
+        return { k: r.k, dir: 'l', t: r.t };
+      });
+    }
+    /** Texte visuel d'un segment RTL : l'arabe est mis en forme et inversé par jsPDF ; le reste est inversé ici. */
+    function rtlText(r) {
+      if (r.k === 'arabic' && !r.neutral) return r.t;
+      return Array.from(r.t).reverse().join('');
     }
     function split(t, maxW) {
       var lines = [];
+      var TOK = new RegExp('\\s+|' + CJK_RE.source + '|[^\\s\\u2E80-\\u2FDF\\u3000-\\u30FF\\u3100-\\u31FF\\u3400-\\u4DBF\\u4E00-\\u9FFF\\uAC00-\\uD7AF\\uF900-\\uFAFF\\uFF00-\\uFFEF]+', 'g');
       String(t).split('\n').forEach(function (para) {
-        var toks = para.match(/\s+|[^\s]/gu) ? para.match(new RegExp('\\s+|' + CJK_RE.source + '|[^\\s\\u2E80-\\u2FDF\\u3000-\\u30FF\\u3100-\\u31FF\\u3400-\\u4DBF\\u4E00-\\u9FFF\\uAC00-\\uD7AF\\uF900-\\uFAFF\\uFF00-\\uFFEF]+', 'g')) : [];
+        var toks = para.match(TOK) || [];
         var line = '';
         toks.forEach(function (tok) {
           var cand = line + tok;
@@ -2071,19 +2093,25 @@
       });
       return lines;
     }
-    /** Écrit une ligne ; align 'left' (ou 'right'). Une ligne à base RTL est alignée à droite. */
+    /** Écrit une ligne. align 'right' force l'alignement à droite ; une ligne à base RTL est toujours alignée à droite. */
     function draw(t, xL, xR, y, align) {
-      var rs = runs(t);
-      var rtl = isRtl(t);
-      var ws = rs.map(function (r) { setRun(r.k); return pdf.getTextWidth(r.t); });
-      var total = ws.reduce(function (a, b) { return a + b; }, 0);
-      if (rtl) {
-        var x = (align === 'left' && !rtl) ? xL + total : xR;
-        rs.forEach(function (r, i) { x -= ws[i]; setRun(r.k); pdf.text(r.t, x, y); });
-      } else {
-        var x2 = align === 'right' ? xR - total : xL;
-        rs.forEach(function (r, i) { setRun(r.k); pdf.text(r.t, x2, y); x2 += ws[i]; });
-      }
+      var raw = runs(t);
+      var rtl = baseRtl(raw);
+      var rs = resolve(raw, rtl);
+      // Blocs visuels : suites de segments de même direction.
+      var blocks = [];
+      rs.forEach(function (r) {
+        var last = blocks[blocks.length - 1];
+        if (last && last.dir === r.dir) last.runs.push(r); else blocks.push({ dir: r.dir, runs: [r] });
+      });
+      if (rtl) blocks.reverse();
+      blocks.forEach(function (bk) { if (bk.dir === 'r') bk.runs.reverse(); });
+      var flat = [];
+      blocks.forEach(function (bk) { bk.runs.forEach(function (r) { flat.push(r); }); });
+      var ws = flat.map(runW);
+      var total = ws.reduce(function (s, w) { return s + w; }, 0);
+      var x = (rtl || align === 'right') ? xR - total : xL;
+      flat.forEach(function (r, i) { setRun(r.k); pdf.text(r.dir === 'r' ? rtlText(r) : r.t, x, y); x += ws[i]; });
     }
     return {
       font: function (st) {
