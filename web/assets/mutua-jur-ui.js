@@ -59,7 +59,7 @@
       close: 'Close',
       under: 'Under local law',
       law: 'Governing statute',
-      change: 'Change territory',
+      change: 'Change',
       titleCreate: 'Start a co-operative',
       draftNote: '',
       softBase: '',
@@ -112,7 +112,7 @@
       close: 'Fermer',
       under: 'Sous la loi locale',
       law: 'Loi applicable',
-      change: 'Changer de territoire',
+      change: 'Changer',
       titleCreate: 'Créer une coopérative',
       draftNote: '',
       softBase: '',
@@ -165,7 +165,7 @@
       close: 'Cerrar',
       under: 'Bajo la ley local',
       law: 'Norma aplicable',
-      change: 'Cambiar territorio',
+      change: 'Cambiar',
       titleCreate: 'Crear una cooperativa',
       draftNote: '',
       softBase: '',
@@ -218,7 +218,7 @@
       close: 'Schließen',
       under: 'Nach lokalem Recht',
       law: 'Maßgebliches Gesetz',
-      change: 'Gebiet wechseln',
+      change: 'Ändern',
       titleCreate: 'Genossenschaft gründen',
       draftNote: '',
       officialSource: 'Offizielle Quelle',
@@ -269,7 +269,7 @@
       close: 'Fechar',
       under: 'Sob a lei local',
       law: 'Norma aplicável',
-      change: 'Mudar território',
+      change: 'Mudar',
       titleCreate: 'Criar uma cooperativa',
       draftNote: '',
       officialSource: 'Fonte oficial',
@@ -986,57 +986,10 @@
     host.innerHTML =
       '<div class="jur-identity__flag" aria-hidden="true">' + flagHtml(flag) + '</div>' +
       '<div class="jur-identity__body">' +
-        '<p class="jur-identity__kicker">' + esc(t(lang, 'under')) + '</p>' +
         '<h1 class="jur-identity__name">' + esc(placeLine) + '</h1>' +
-        (law
-          ? '<p class="jur-identity__law"><span class="jur-identity__law-label">' +
-            esc(t(lang, 'law')) +
-            '</span> <span class="jur-identity__law-text">' +
-            esc(law) +
-            '</span></p>'
-          : '') +
         '<p class="jur-identity__meta">' +
-          (country
-            ? '<span class="jur-identity__country notranslate" translate="no">' + esc(country) + '</span>'
-            : '') +
           '<a class="jur-identity__change" href="../index.html">' + esc(t(lang, 'change')) + '</a>' +
         '</p>' +
-        (function () {
-          // Soft transparency (mom test + marketing panel mutua-mom-marketing-export):
-          // always one calm line — base structure vs local data — never grades.
-          const runtimePack = (global.MutuaRuntimePacks && global.MutuaRuntimePacks[jurKey]) || {};
-          const ds = runtimePack.depth_signal || (meta && meta.depth_signal) || {};
-          const coverage = runtimePack.coverage || (meta && meta.coverage) || {};
-          const enriched =
-            ds.label === 'enriched' ||
-            coverage.depth === 'enriched' ||
-            status === 'live';
-          // scaffold / peer base → base structure line
-          // Ligne sobre : « À jour au …, source : [loi] ».
-          const sourceUrl =
-            (runtimePack.law && runtimePack.law.source_url) ||
-            (meta && meta.law && meta.law.source_url) ||
-            (meta && meta.source_url) ||
-            '';
-          const asOf = runtimePack.lastVerified || runtimePack.generatedAt || (meta && meta.generatedAt) || '';
-          let asOfText = '';
-          if (asOf) {
-            try {
-              asOfText = new Date(asOf).toLocaleDateString(lang === 'fr' ? 'fr-CA' : (lang || 'en'), { year: 'numeric', month: 'long', day: 'numeric' });
-            } catch (_) { asOfText = String(asOf).slice(0, 10); }
-          }
-          const lawLabel = law || t(lang, 'officialSource');
-          let noteHtml = '<p class="jur-identity__draft-note" data-soft-transparency="' + (enriched ? 'local' : 'base') + '">';
-          if (asOfText) noteHtml += esc((lang === 'fr' ? 'À jour au ' : lang === 'es' ? 'Actualizado al ' : lang === 'de' ? 'Stand: ' : lang === 'pt' ? 'Atualizado em ' : 'Up to date as of ') + asOfText) + ' · ';
-          noteHtml += esc(lang === 'fr' ? 'source : ' : lang === 'es' ? 'fuente: ' : lang === 'de' ? 'Quelle: ' : lang === 'pt' ? 'fonte: ' : 'source: ');
-          // Allow https and http (some national portals still use http, e.g. pravo.gov.ru)
-          if (sourceUrl && /^https?:\/\//i.test(sourceUrl)) {
-            noteHtml += '<a href="' + esc(sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(lawLabel) + '</a>';
-          } else {
-            noteHtml += esc(lawLabel);
-          }
-          return noteHtml + '</p>';
-        })() +
       '</div>';
 
     // Topnav: flag + full place name (never bare “AU-NT”)
