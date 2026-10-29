@@ -1,0 +1,408 @@
+{
+  "schemaVersion": 1,
+  "leafId": "es-as",
+  "leafVersion": "1.0.0",
+  "packVersion": "1.0.0",
+  "specVersion": "1.0.0",
+  "grade": "peer",
+  "sourceCommit": "f39a5c958d08b38f8d43ac7b3a2f6d668f449769",
+  "generatedAt": "2026-10-29T15:26:51Z",
+  "lastVerified": null,
+  "status": "scaffold",
+  "path": "ES/AS",
+  "id": "ES-AS",
+  "key": "es-as",
+  "name": "Principado de Asturias",
+  "name_en": "Asturias",
+  "countryName": "España",
+  "countryName_en": "Spain",
+  "law": {
+    "name": "Ley del Principado de Asturias 4/2026, de 28 de mayo, de Cooperativas",
+    "source_url": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-13298",
+    "registry": "Local co-operative registry (verify)"
+  },
+  "legalSources": [
+    {
+      "name": "Ley del Principado de Asturias 4/2026, de 28 de mayo, de Cooperativas",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-13298"
+    }
+  ],
+  "lexicon": {
+    "mission": "mission",
+    "missionLegal": "objects",
+    "articles": "articles / constitution",
+    "bylaws": "bylaws / internal rules",
+    "board": "board / directors",
+    "shares": "shares / capital",
+    "patronage": "patronage / surplus allocation",
+    "reserve": "reserve",
+    "office": "registered office",
+    "meeting": "general meeting"
+  },
+  "constraints": {
+    "solidarityMinClasses": 0,
+    "supportBoardMaxThird": false,
+    "reserveMinPercent": null,
+    "languageCharter": false
+  },
+  "formOptions": {
+    "schema_version": "1.0",
+    "jurisdiction": "ES/AS",
+    "lexicon": {
+      "mission": "mission",
+      "missionLegal": "objects",
+      "articles": "articles / constitution",
+      "bylaws": "bylaws / internal rules",
+      "board": "board / directors",
+      "shares": "shares / capital",
+      "patronage": "patronage / surplus allocation",
+      "reserve": "reserve",
+      "office": "registered office",
+      "meeting": "general meeting"
+    },
+    "language_options": [
+      {
+        "value": "es",
+        "label": "Español"
+      },
+      {
+        "value": "en",
+        "label": "English"
+      }
+    ],
+    "cooperative_types": [
+      {
+        "id": "worker",
+        "label": "Worker co-operative",
+        "label_fr": "Coopérative de travailleurs",
+        "ir": "worker",
+        "hint": "Members work in the co-operative.",
+        "defaultMembers": {
+          "user": false,
+          "worker": true,
+          "support": false
+        },
+        "memberMode": "worker_only"
+      },
+      {
+        "id": "consumer",
+        "label": "Consumer / user co-operative",
+        "label_fr": "Coopérative de consommateurs",
+        "ir": "consumer",
+        "hint": "Members use the co-operative's goods or services.",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "user_only"
+      },
+      {
+        "id": "multi",
+        "label": "Multi-stakeholder co-operative",
+        "label_fr": "Coopérative multi-parties",
+        "ir": "multi_stakeholder",
+        "hint": "Several member classes share governance.",
+        "defaultMembers": {
+          "user": true,
+          "worker": true,
+          "support": false
+        },
+        "memberMode": "multi"
+      },
+      {
+        "id": "producer",
+        "label": "Producer co-operative",
+        "label_fr": "Coopérative de producteurs",
+        "ir": "producer",
+        "hint": "Members are independent producers using shared services.",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "user_only"
+      },
+      {
+        "id": "other",
+        "label": "Other co-operative form",
+        "label_fr": "Autre forme coopérative",
+        "ir": "other",
+        "hint": "Local statute may define additional forms.",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      }
+    ],
+    "mission_legal_note": "",
+    "journey": {
+      "style": "question_choices",
+      "document_role": "founding_assembly_dossier",
+      "notes": "Types and membership come from cooperative_types; UI is single-choice questions with explanations."
+    },
+    "ui": {
+      "language": "es"
+    },
+    "defaults": {
+      "document_language": "es"
+    },
+    "legal_minimums": {
+      "_source": {
+        "title": "Ley del Principado de Asturias 4/2026, de 28 de mayo, de Cooperativas",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-13298"
+      },
+      "general_meeting_notice_days": {
+        "value": 15,
+        "article": "Art. 40.2"
+      },
+      "founding_members_min": {
+        "value": 2,
+        "article": "Art. 8"
+      },
+      "board_min_seats": {
+        "value": 3,
+        "article": "Art. 60"
+      }
+    },
+    "sector_classification": {
+      "name": "CNAE-2025",
+      "title": "Real Decreto 10/2025, de 14 de enero, por el que se aprueba la Clasificación Nacional de Actividades Económicas 2025 (CNAE-2025)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2025-587",
+      "sections": [
+        {
+          "code": "A",
+          "label": "Agricultura, ganadería, silvicultura y pesca"
+        },
+        {
+          "code": "B",
+          "label": "Industrias extractivas"
+        },
+        {
+          "code": "C",
+          "label": "Industria manufacturera"
+        },
+        {
+          "code": "D",
+          "label": "Suministro de energía eléctrica, gas, vapor y aire acondicionado"
+        },
+        {
+          "code": "E",
+          "label": "Suministro de agua, actividades de saneamiento, gestión de residuos y descontaminación"
+        },
+        {
+          "code": "F",
+          "label": "Construcción"
+        },
+        {
+          "code": "G",
+          "label": "Comercio al por mayor y al por menor"
+        },
+        {
+          "code": "H",
+          "label": "Transporte y almacenamiento"
+        },
+        {
+          "code": "I",
+          "label": "Hostelería"
+        },
+        {
+          "code": "J",
+          "label": "Actividades de edición, radiodifusión y producción y distribución de contenidos"
+        },
+        {
+          "code": "K",
+          "label": "Telecomunicaciones, programación informática, consultoría, infraestructura informática y otros servicios de información"
+        },
+        {
+          "code": "L",
+          "label": "Actividades financieras y de seguros"
+        },
+        {
+          "code": "M",
+          "label": "Actividades inmobiliarias"
+        },
+        {
+          "code": "N",
+          "label": "Actividades profesionales, científicas y técnicas"
+        },
+        {
+          "code": "O",
+          "label": "Actividades administrativas y servicios auxiliares"
+        },
+        {
+          "code": "P",
+          "label": "Administración pública y defensa; Seguridad Social obligatoria"
+        },
+        {
+          "code": "Q",
+          "label": "Educación"
+        },
+        {
+          "code": "R",
+          "label": "Actividades sanitarias y de servicios sociales"
+        },
+        {
+          "code": "S",
+          "label": "Actividades artísticas, deportivas y de entretenimiento"
+        },
+        {
+          "code": "T",
+          "label": "Otros servicios"
+        },
+        {
+          "code": "U",
+          "label": "Actividades de los hogares como empleadores de personal doméstico y como productores de bienes y servicios para uso propio"
+        },
+        {
+          "code": "V",
+          "label": "Organismos extraterritoriales"
+        }
+      ]
+    }
+  },
+  "types": [
+    {
+      "id": "worker",
+      "label": "Worker co-operative",
+      "label_fr": "Coopérative de travailleurs",
+      "ir": "worker",
+      "hint": "Members work in the co-operative.",
+      "defaultMembers": {
+        "user": false,
+        "worker": true,
+        "support": false
+      },
+      "memberMode": "worker_only"
+    },
+    {
+      "id": "consumer",
+      "label": "Consumer / user co-operative",
+      "label_fr": "Coopérative de consommateurs",
+      "ir": "consumer",
+      "hint": "Members use the co-operative's goods or services.",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "user_only"
+    },
+    {
+      "id": "multi",
+      "label": "Multi-stakeholder co-operative",
+      "label_fr": "Coopérative multi-parties",
+      "ir": "multi_stakeholder",
+      "hint": "Several member classes share governance.",
+      "defaultMembers": {
+        "user": true,
+        "worker": true,
+        "support": false
+      },
+      "memberMode": "multi"
+    },
+    {
+      "id": "producer",
+      "label": "Producer co-operative",
+      "label_fr": "Coopérative de producteurs",
+      "ir": "producer",
+      "hint": "Members are independent producers using shared services.",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "user_only"
+    },
+    {
+      "id": "other",
+      "label": "Other co-operative form",
+      "label_fr": "Autre forme coopérative",
+      "ir": "other",
+      "hint": "Local statute may define additional forms.",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    }
+  ],
+  "typeLabels": {
+    "worker": "de trabajo",
+    "consumer": "de consumidores",
+    "multi_stakeholder": "integral / mixta",
+    "producer": "de productores",
+    "housing": "de vivienda",
+    "agricultural": "agropecuaria",
+    "purchasing": "de aprovisionamiento",
+    "general": "",
+    "other": "Other co-operative form"
+  },
+  "missionLegalNote": "",
+  "examples": {
+    "cities": "Madrid, Barcelona, Valencia…",
+    "regions": [
+      "Cataluña",
+      "Andalucía",
+      "Madrid",
+      "País Vasco"
+    ],
+    "name": "Cooperativa de Trabajo Madrid",
+    "activity": "servicios locales y comercio justo"
+  },
+  "coverage": {
+    "has_concordance": true,
+    "has_statuts": true,
+    "has_intent_map": true,
+    "has_form_options": true
+  },
+  "templates": {},
+  "lang": "es",
+  "langDefault": "es",
+  "uiLang": "es",
+  "province": "Principado de Asturias",
+  "countryCodes": "es",
+  "stateNames": [
+    "principado de asturias"
+  ],
+  "regionMode": "text",
+  "regionLabelFr": "Région",
+  "regionLabelEn": "Region",
+  "fieldReady": true,
+  "disclaimerLevel": "standard",
+  "hierarchy": "local_law_first_then_core",
+  "licenses": {
+    "jurisdictionKnowledge": "CC-BY-SA-4.0",
+    "templates": "CC-BY-4.0",
+    "schemas": "Apache-2.0",
+    "software": "MPL-2.0",
+    "thirdPartyMaterials": "SEE-THIRD-PARTY-NOTICES"
+  },
+  "attribution": "Based on Mutua — see https://github.com/azdak919/mutua/blob/main/LICENSING.md",
+  "matrix_url": "https://github.com/azdak919/mutua/blob/main/LICENSING.md",
+  "publication": {
+    "visible_in_atlas": true,
+    "visible_in_studio": true
+  },
+  "generatorUrl": "web/generate.html?jur=es-as",
+  "usableInStudio": true,
+  "runtimeReadiness": {
+    "status": "ready",
+    "missing": []
+  },
+  "depthSignal": {
+    "label": "enriched",
+    "label_fr": "données locales enrichies",
+    "label_en": "locally enriched data",
+    "signals": {
+      "concordance": true,
+      "statuts": true,
+      "intent_map": true,
+      "form_options": true
+    }
+  },
+  "contentHash": "sha256:25d54cf0959abcc905362433ee93d2398902f5c794ec308618f4cceb8828cee7"
+}

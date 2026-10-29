@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "generated_at": "2026-10-29T13:57:31Z",
+  "generated_at": "2026-10-29T15:26:51Z",
   "jurisdictions": [
     {
       "id": "ar",
@@ -652,7 +652,7 @@
     {
       "id": "cl",
       "key": "cl",
-      "name": "Chile",
+      "name": "Chili",
       "name_en": "Chile",
       "country": "CL",
       "law": "Ley General de Cooperativas (DFL N° 5 de 2003) — General Law on Cooperatives",
@@ -696,7 +696,7 @@
     {
       "id": "co",
       "key": "co",
-      "name": "Colombia",
+      "name": "Colombie",
       "name_en": "Colombia",
       "country": "CO",
       "law": "Ley 79 de 1988 — Cooperative Law",
@@ -829,7 +829,7 @@
     {
       "id": "eg",
       "key": "eg",
-      "name": "Egypt",
+      "name": "Égypte",
       "name_en": "Egypt",
       "country": "EG",
       "law": "Sectoral co-operative laws (Law 109/1975 consumer, 110/1975 productive, 122/1980 agricultural, 14/1981 housing)",
@@ -851,8 +851,8 @@
     {
       "id": "es",
       "key": "es",
-      "name": "Espagne (niveau national)",
-      "name_en": "Spain (national scope)",
+      "name": "Espagne (loi de l'État : plusieurs communautés autonomes, Ceuta et Melilla)",
+      "name_en": "Spain (State law: several autonomous communities, Ceuta and Melilla)",
       "country": "ES",
       "law": "Ley 27/1999, de 16 de julio, de Cooperativas",
       "grade": "peer",
@@ -868,6 +868,385 @@
       "lang_default": "es",
       "lang_official": [
         "es"
+      ]
+    },
+    {
+      "id": "es-an",
+      "key": "es-an",
+      "name": "Andalousie",
+      "name_en": "Andalusia",
+      "country": "ES",
+      "law": "Ley 14/2011, de 23 de diciembre, de Sociedades Cooperativas Andaluzas",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=es-an",
+      "path": "ES/AN",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "es",
+      "lang_official": [
+        "es"
+      ]
+    },
+    {
+      "id": "es-ar",
+      "key": "es-ar",
+      "name": "Aragon",
+      "name_en": "Aragon",
+      "country": "ES",
+      "law": "Decreto Legislativo 2/2014, de 29 de agosto, texto refundido de la Ley de Cooperativas de Aragón",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=es-ar",
+      "path": "ES/AR",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "es",
+      "lang_official": [
+        "es"
+      ]
+    },
+    {
+      "id": "es-as",
+      "key": "es-as",
+      "name": "Asturies",
+      "name_en": "Asturias",
+      "country": "ES",
+      "law": "Ley del Principado de Asturias 4/2026, de 28 de mayo, de Cooperativas",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=es-as",
+      "path": "ES/AS",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "es",
+      "lang_official": [
+        "es"
+      ]
+    },
+    {
+      "id": "es-cb",
+      "key": "es-cb",
+      "name": "Cantabrie",
+      "name_en": "Cantabria",
+      "country": "ES",
+      "law": "Ley 6/2013, de 6 de noviembre, de Cooperativas de Cantabria",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=es-cb",
+      "path": "ES/CB",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "es",
+      "lang_official": [
+        "es"
+      ]
+    },
+    {
+      "id": "es-cl",
+      "key": "es-cl",
+      "name": "Castille-et-León",
+      "name_en": "Castile and León",
+      "country": "ES",
+      "law": "Ley 4/2002, de 11 de abril, de Cooperativas de la Comunidad de Castilla y León",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=es-cl",
+      "path": "ES/CL",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "es",
+      "lang_official": [
+        "es"
+      ]
+    },
+    {
+      "id": "es-cm",
+      "key": "es-cm",
+      "name": "Castille-La Manche",
+      "name_en": "Castile-La Mancha",
+      "country": "ES",
+      "law": "Ley 11/2010, de 4 de noviembre, de Cooperativas de Castilla-La Mancha",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=es-cm",
+      "path": "ES/CM",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "es",
+      "lang_official": [
+        "es"
+      ]
+    },
+    {
+      "id": "es-cn",
+      "key": "es-cn",
+      "name": "Canaries",
+      "name_en": "Canary Islands",
+      "country": "ES",
+      "law": "Ley 4/2022, de 31 de octubre, de Sociedades Cooperativas de Canarias",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=es-cn",
+      "path": "ES/CN",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "es",
+      "lang_official": [
+        "es"
+      ]
+    },
+    {
+      "id": "es-ct",
+      "key": "es-ct",
+      "name": "Catalogne",
+      "name_en": "Catalonia",
+      "country": "ES",
+      "law": "Llei 12/2015, del 9 de juliol, de cooperatives",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=es-ct",
+      "path": "ES/CT",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "ca",
+      "lang_official": [
+        "ca",
+        "es"
+      ]
+    },
+    {
+      "id": "es-ex",
+      "key": "es-ex",
+      "name": "Estrémadure",
+      "name_en": "Extremadura",
+      "country": "ES",
+      "law": "Ley 9/2018, de 30 de octubre, de sociedades cooperativas de Extremadura",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=es-ex",
+      "path": "ES/EX",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "es",
+      "lang_official": [
+        "es"
+      ]
+    },
+    {
+      "id": "es-ga",
+      "key": "es-ga",
+      "name": "Galice",
+      "name_en": "Galicia",
+      "country": "ES",
+      "law": "Ley 5/1998, de 18 de diciembre, de Cooperativas de Galicia",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=es-ga",
+      "path": "ES/GA",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "es",
+      "lang_official": [
+        "es",
+        "gl"
+      ]
+    },
+    {
+      "id": "es-ib",
+      "key": "es-ib",
+      "name": "Îles Baléares",
+      "name_en": "Balearic Islands",
+      "country": "ES",
+      "law": "Ley 5/2023, de 8 de marzo, de sociedades cooperativas de las Illes Balears",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=es-ib",
+      "path": "ES/IB",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "es",
+      "lang_official": [
+        "es",
+        "ca"
+      ]
+    },
+    {
+      "id": "es-mc",
+      "key": "es-mc",
+      "name": "Région de Murcie",
+      "name_en": "Region of Murcia",
+      "country": "ES",
+      "law": "Ley 8/2006, de 16 de noviembre, de Sociedades Cooperativas de la Región de Murcia",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=es-mc",
+      "path": "ES/MC",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "es",
+      "lang_official": [
+        "es"
+      ]
+    },
+    {
+      "id": "es-md",
+      "key": "es-md",
+      "name": "Communauté de Madrid",
+      "name_en": "Community of Madrid",
+      "country": "ES",
+      "law": "Ley 2/2023, de 24 de febrero, de Cooperativas de la Comunidad de Madrid",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=es-md",
+      "path": "ES/MD",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "es",
+      "lang_official": [
+        "es"
+      ]
+    },
+    {
+      "id": "es-nc",
+      "key": "es-nc",
+      "name": "Navarre",
+      "name_en": "Navarre",
+      "country": "ES",
+      "law": "Ley Foral 14/2006, de 11 de diciembre, de Cooperativas de Navarra",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=es-nc",
+      "path": "ES/NC",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "es",
+      "lang_official": [
+        "es"
+      ]
+    },
+    {
+      "id": "es-pv",
+      "key": "es-pv",
+      "name": "Pays basque (Euskadi)",
+      "name_en": "Basque Country",
+      "country": "ES",
+      "law": "Ley 11/2019, de 20 de diciembre, de Cooperativas de Euskadi",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=es-pv",
+      "path": "ES/PV",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "es",
+      "lang_official": [
+        "es",
+        "eu"
+      ]
+    },
+    {
+      "id": "es-ri",
+      "key": "es-ri",
+      "name": "La Rioja",
+      "name_en": "La Rioja",
+      "country": "ES",
+      "law": "Ley 4/2001, de 2 de julio, de Cooperativas de La Rioja",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=es-ri",
+      "path": "ES/RI",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "es",
+      "lang_official": [
+        "es"
+      ]
+    },
+    {
+      "id": "es-vc",
+      "key": "es-vc",
+      "name": "Communauté valencienne",
+      "name_en": "Valencian Community",
+      "country": "ES",
+      "law": "Decreto Legislativo 2/2015, de 15 de mayo, texto refundido de la Ley de Cooperativas de la Comunitat Valenciana",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=es-vc",
+      "path": "ES/VC",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "es",
+      "lang_official": [
+        "es",
+        "ca"
       ]
     },
     {
@@ -1142,7 +1521,7 @@
     {
       "id": "il",
       "key": "il",
-      "name": "Israel",
+      "name": "Israël",
       "name_en": "Israel",
       "country": "IL",
       "law": "פקודת האגודות השיתופיות — Co-operative Societies Ordinance",
@@ -1388,7 +1767,7 @@
     {
       "id": "ma",
       "key": "ma",
-      "name": "Morocco",
+      "name": "Maroc",
       "name_en": "Morocco",
       "country": "MA",
       "law": "Loi n° 112-12 relative aux coopératives",
@@ -1545,7 +1924,7 @@
     {
       "id": "pe",
       "key": "pe",
-      "name": "Peru",
+      "name": "Pérou",
       "name_en": "Peru",
       "country": "PE",
       "law": "Texto Único Ordenado de la Ley General de Cooperativas (D.S. N° 001-2026-PRODUCE) — General Law on Cooperatives",
@@ -1788,7 +2167,7 @@
     {
       "id": "sn",
       "key": "sn",
-      "name": "Senegal",
+      "name": "Sénégal",
       "name_en": "Senegal",
       "country": "SN",
       "law": "Acte uniforme OHADA relatif au droit des sociétés coopératives (AUSCOOP)",
@@ -1810,7 +2189,7 @@
     {
       "id": "th",
       "key": "th",
-      "name": "Thailand",
+      "name": "Thaïlande",
       "name_en": "Thailand",
       "country": "TH",
       "law": "พระราชบัญญัติสหกรณ์ พ.ศ. 2542 (Cooperatives Act B.E. 2542)",
@@ -1832,7 +2211,7 @@
     {
       "id": "tn",
       "key": "tn",
-      "name": "Tunisia",
+      "name": "Tunisie",
       "name_en": "Tunisia",
       "country": "TN",
       "law": "Loi n° 67-4 du 19 janvier 1967 portant statut général de la coopération",
@@ -3043,7 +3422,7 @@
     {
       "id": "vn",
       "key": "vn",
-      "name": "Viet Nam",
+      "name": "Viêt Nam",
       "name_en": "Viet Nam",
       "country": "VN",
       "law": "Luật Hợp tác xã số 17/2023/QH15 — Law on Cooperatives No. 17/2023/QH15",
@@ -3746,7 +4125,7 @@
     {
       "id": "cl",
       "key": "cl",
-      "name": "Chile",
+      "name": "Chili",
       "name_en": "Chile",
       "country": "CL",
       "law": "Ley General de Cooperativas (DFL N° 5 de 2003) — General Law on Cooperatives",
@@ -3790,7 +4169,7 @@
     {
       "id": "co",
       "key": "co",
-      "name": "Colombia",
+      "name": "Colombie",
       "name_en": "Colombia",
       "country": "CO",
       "law": "Ley 79 de 1988 — Cooperative Law",
@@ -3923,7 +4302,7 @@
     {
       "id": "eg",
       "key": "eg",
-      "name": "Egypt",
+      "name": "Égypte",
       "name_en": "Egypt",
       "country": "EG",
       "law": "Sectoral co-operative laws (Law 109/1975 consumer, 110/1975 productive, 122/1980 agricultural, 14/1981 housing)",
@@ -3945,8 +4324,8 @@
     {
       "id": "es",
       "key": "es",
-      "name": "Espagne (niveau national)",
-      "name_en": "Spain (national scope)",
+      "name": "Espagne (loi de l'État : plusieurs communautés autonomes, Ceuta et Melilla)",
+      "name_en": "Spain (State law: several autonomous communities, Ceuta and Melilla)",
       "country": "ES",
       "law": "Ley 27/1999, de 16 de julio, de Cooperativas",
       "grade": "peer",
@@ -3962,6 +4341,385 @@
       "lang_default": "es",
       "lang_official": [
         "es"
+      ]
+    },
+    {
+      "id": "es-an",
+      "key": "es-an",
+      "name": "Andalousie",
+      "name_en": "Andalusia",
+      "country": "ES",
+      "law": "Ley 14/2011, de 23 de diciembre, de Sociedades Cooperativas Andaluzas",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=es-an",
+      "path": "ES/AN",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "es",
+      "lang_official": [
+        "es"
+      ]
+    },
+    {
+      "id": "es-ar",
+      "key": "es-ar",
+      "name": "Aragon",
+      "name_en": "Aragon",
+      "country": "ES",
+      "law": "Decreto Legislativo 2/2014, de 29 de agosto, texto refundido de la Ley de Cooperativas de Aragón",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=es-ar",
+      "path": "ES/AR",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "es",
+      "lang_official": [
+        "es"
+      ]
+    },
+    {
+      "id": "es-as",
+      "key": "es-as",
+      "name": "Asturies",
+      "name_en": "Asturias",
+      "country": "ES",
+      "law": "Ley del Principado de Asturias 4/2026, de 28 de mayo, de Cooperativas",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=es-as",
+      "path": "ES/AS",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "es",
+      "lang_official": [
+        "es"
+      ]
+    },
+    {
+      "id": "es-cb",
+      "key": "es-cb",
+      "name": "Cantabrie",
+      "name_en": "Cantabria",
+      "country": "ES",
+      "law": "Ley 6/2013, de 6 de noviembre, de Cooperativas de Cantabria",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=es-cb",
+      "path": "ES/CB",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "es",
+      "lang_official": [
+        "es"
+      ]
+    },
+    {
+      "id": "es-cl",
+      "key": "es-cl",
+      "name": "Castille-et-León",
+      "name_en": "Castile and León",
+      "country": "ES",
+      "law": "Ley 4/2002, de 11 de abril, de Cooperativas de la Comunidad de Castilla y León",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=es-cl",
+      "path": "ES/CL",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "es",
+      "lang_official": [
+        "es"
+      ]
+    },
+    {
+      "id": "es-cm",
+      "key": "es-cm",
+      "name": "Castille-La Manche",
+      "name_en": "Castile-La Mancha",
+      "country": "ES",
+      "law": "Ley 11/2010, de 4 de noviembre, de Cooperativas de Castilla-La Mancha",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=es-cm",
+      "path": "ES/CM",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "es",
+      "lang_official": [
+        "es"
+      ]
+    },
+    {
+      "id": "es-cn",
+      "key": "es-cn",
+      "name": "Canaries",
+      "name_en": "Canary Islands",
+      "country": "ES",
+      "law": "Ley 4/2022, de 31 de octubre, de Sociedades Cooperativas de Canarias",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=es-cn",
+      "path": "ES/CN",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "es",
+      "lang_official": [
+        "es"
+      ]
+    },
+    {
+      "id": "es-ct",
+      "key": "es-ct",
+      "name": "Catalogne",
+      "name_en": "Catalonia",
+      "country": "ES",
+      "law": "Llei 12/2015, del 9 de juliol, de cooperatives",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=es-ct",
+      "path": "ES/CT",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "ca",
+      "lang_official": [
+        "ca",
+        "es"
+      ]
+    },
+    {
+      "id": "es-ex",
+      "key": "es-ex",
+      "name": "Estrémadure",
+      "name_en": "Extremadura",
+      "country": "ES",
+      "law": "Ley 9/2018, de 30 de octubre, de sociedades cooperativas de Extremadura",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=es-ex",
+      "path": "ES/EX",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "es",
+      "lang_official": [
+        "es"
+      ]
+    },
+    {
+      "id": "es-ga",
+      "key": "es-ga",
+      "name": "Galice",
+      "name_en": "Galicia",
+      "country": "ES",
+      "law": "Ley 5/1998, de 18 de diciembre, de Cooperativas de Galicia",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=es-ga",
+      "path": "ES/GA",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "es",
+      "lang_official": [
+        "es",
+        "gl"
+      ]
+    },
+    {
+      "id": "es-ib",
+      "key": "es-ib",
+      "name": "Îles Baléares",
+      "name_en": "Balearic Islands",
+      "country": "ES",
+      "law": "Ley 5/2023, de 8 de marzo, de sociedades cooperativas de las Illes Balears",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=es-ib",
+      "path": "ES/IB",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "es",
+      "lang_official": [
+        "es",
+        "ca"
+      ]
+    },
+    {
+      "id": "es-mc",
+      "key": "es-mc",
+      "name": "Région de Murcie",
+      "name_en": "Region of Murcia",
+      "country": "ES",
+      "law": "Ley 8/2006, de 16 de noviembre, de Sociedades Cooperativas de la Región de Murcia",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=es-mc",
+      "path": "ES/MC",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "es",
+      "lang_official": [
+        "es"
+      ]
+    },
+    {
+      "id": "es-md",
+      "key": "es-md",
+      "name": "Communauté de Madrid",
+      "name_en": "Community of Madrid",
+      "country": "ES",
+      "law": "Ley 2/2023, de 24 de febrero, de Cooperativas de la Comunidad de Madrid",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=es-md",
+      "path": "ES/MD",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "es",
+      "lang_official": [
+        "es"
+      ]
+    },
+    {
+      "id": "es-nc",
+      "key": "es-nc",
+      "name": "Navarre",
+      "name_en": "Navarre",
+      "country": "ES",
+      "law": "Ley Foral 14/2006, de 11 de diciembre, de Cooperativas de Navarra",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=es-nc",
+      "path": "ES/NC",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "es",
+      "lang_official": [
+        "es"
+      ]
+    },
+    {
+      "id": "es-pv",
+      "key": "es-pv",
+      "name": "Pays basque (Euskadi)",
+      "name_en": "Basque Country",
+      "country": "ES",
+      "law": "Ley 11/2019, de 20 de diciembre, de Cooperativas de Euskadi",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=es-pv",
+      "path": "ES/PV",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "es",
+      "lang_official": [
+        "es",
+        "eu"
+      ]
+    },
+    {
+      "id": "es-ri",
+      "key": "es-ri",
+      "name": "La Rioja",
+      "name_en": "La Rioja",
+      "country": "ES",
+      "law": "Ley 4/2001, de 2 de julio, de Cooperativas de La Rioja",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=es-ri",
+      "path": "ES/RI",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "es",
+      "lang_official": [
+        "es"
+      ]
+    },
+    {
+      "id": "es-vc",
+      "key": "es-vc",
+      "name": "Communauté valencienne",
+      "name_en": "Valencian Community",
+      "country": "ES",
+      "law": "Decreto Legislativo 2/2015, de 15 de mayo, texto refundido de la Ley de Cooperativas de la Comunitat Valenciana",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=es-vc",
+      "path": "ES/VC",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "es",
+      "lang_official": [
+        "es",
+        "ca"
       ]
     },
     {
@@ -4236,7 +4994,7 @@
     {
       "id": "il",
       "key": "il",
-      "name": "Israel",
+      "name": "Israël",
       "name_en": "Israel",
       "country": "IL",
       "law": "פקודת האגודות השיתופיות — Co-operative Societies Ordinance",
@@ -4482,7 +5240,7 @@
     {
       "id": "ma",
       "key": "ma",
-      "name": "Morocco",
+      "name": "Maroc",
       "name_en": "Morocco",
       "country": "MA",
       "law": "Loi n° 112-12 relative aux coopératives",
@@ -4639,7 +5397,7 @@
     {
       "id": "pe",
       "key": "pe",
-      "name": "Peru",
+      "name": "Pérou",
       "name_en": "Peru",
       "country": "PE",
       "law": "Texto Único Ordenado de la Ley General de Cooperativas (D.S. N° 001-2026-PRODUCE) — General Law on Cooperatives",
@@ -4882,7 +5640,7 @@
     {
       "id": "sn",
       "key": "sn",
-      "name": "Senegal",
+      "name": "Sénégal",
       "name_en": "Senegal",
       "country": "SN",
       "law": "Acte uniforme OHADA relatif au droit des sociétés coopératives (AUSCOOP)",
@@ -4904,7 +5662,7 @@
     {
       "id": "th",
       "key": "th",
-      "name": "Thailand",
+      "name": "Thaïlande",
       "name_en": "Thailand",
       "country": "TH",
       "law": "พระราชบัญญัติสหกรณ์ พ.ศ. 2542 (Cooperatives Act B.E. 2542)",
@@ -4926,7 +5684,7 @@
     {
       "id": "tn",
       "key": "tn",
-      "name": "Tunisia",
+      "name": "Tunisie",
       "name_en": "Tunisia",
       "country": "TN",
       "law": "Loi n° 67-4 du 19 janvier 1967 portant statut général de la coopération",
@@ -6137,7 +6895,7 @@
     {
       "id": "vn",
       "key": "vn",
-      "name": "Viet Nam",
+      "name": "Viêt Nam",
       "name_en": "Viet Nam",
       "country": "VN",
       "law": "Luật Hợp tác xã số 17/2023/QH15 — Law on Cooperatives No. 17/2023/QH15",
@@ -6191,9 +6949,9 @@
   ],
   "draft": [],
   "counts": {
-    "total": 138,
-    "peer": 138,
+    "total": 155,
+    "peer": 155,
     "SX": 0,
-    "ready": 138
+    "ready": 155
   }
 }
