@@ -416,7 +416,7 @@
     "Archived version": "نسخة مؤرشفة",
     "Revised version": "نسخة منقّحة",
     "Superseded version": "نسخة مستبدَلة",
-    "Validation draft": "مسودة للتحقق",
+    "To be validated": "للتحقق",
     "Proposed to the assembly": "مقترحة على الجمعية",
     "Amend the charter": "تعديل النظام الأساسي",
     "Amend the constitution / charter": "تعديل النظام الأساسي",
