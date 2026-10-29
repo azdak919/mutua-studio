@@ -502,6 +502,7 @@
     "If the person in the role of {c} does not call the meeting, it is called by: {r}.": "Αν το πρόσωπο που ασκεί τον ρόλο {c} δεν συγκαλέσει τη συνέλευση, τη συγκαλεί: {r}.",
     "A member who cannot attend may give a written proxy to another member. Each person may hold at most one proxy.": "Μέλος που δεν μπορεί να παραστεί μπορεί να δώσει γραπτή εξουσιοδότηση σε άλλο μέλος. Κάθε πρόσωπο μπορεί να έχει το πολύ μία εξουσιοδότηση.",
     "Elections are staggered: about half of the board is elected each year.": "Οι εκλογές είναι κλιμακωτές: κάθε χρόνο εκλέγεται περίπου το μισό συμβούλιο.",
+    "This annex is a translation. In case of difference, the main text of the document prevails.": "Το παρόν παράρτημα είναι μετάφραση. Σε περίπτωση απόκλισης, υπερισχύει το κύριο κείμενο του εγγράφου.",
     "Secretary-treasurer": "Γραμματεία-ταμείο",
     "Director": "Μέλος του συμβουλίου",
     "Other board seats ({n}): {t}.": "Άλλες θέσεις στο συμβούλιο ({n}): {t}.",

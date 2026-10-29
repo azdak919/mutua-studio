@@ -142,6 +142,8 @@
       policy: 'Politique',
       day_to_day: 'Gestion courante',
       'amend.mission': 'Modifier la mission',
+      'approve.accounts': 'Approuver les états financiers',
+      'remove.director': 'Destituer un membre du conseil',
       'amend.constitution': 'Modifier les statuts / la charte',
       dissolve: 'Dissoudre la coopérative',
       measures_conservatoires: 'Mesures conservatoires',
@@ -174,6 +176,8 @@
       policy: 'Policy',
       day_to_day: 'Day-to-day management',
       'amend.mission': 'Amend the mission',
+      'approve.accounts': 'Approve the financial statements',
+      'remove.director': 'Remove a director',
       'amend.constitution': 'Amend the constitution / charter',
       dissolve: 'Dissolve the co-operative',
       measures_conservatoires: 'Protective interim measures',
@@ -377,6 +381,21 @@
 
   // Titres choisis par la coop (model.roleTitles), valables pour tout le document en cours.
   var ROLE_TITLES = {};
+  // Titres des fonctions dans la langue du document (y compris l'annexe) ; un titre libre reste tel quel.
+  var ROLE_TITLE_FR = { chair: 'Présidence', vice_chair: 'Vice-présidence', secretary: 'Secrétariat', treasurer: 'Trésorerie', coordination: 'Coordination', spokesperson: 'Porte-parole', secretary_treasurer: 'Secrétariat-trésorerie' };
+  var ROLE_TITLE_EN = { chair: 'Chair', vice_chair: 'Vice-chair', secretary: 'Secretary', treasurer: 'Treasurer', coordination: 'Coordinator', spokesperson: 'Spokesperson', secretary_treasurer: 'Secretary-treasurer' };
+  function roleTitleIn(key, lang) {
+    var l = langBase(lang || 'en');
+    if (l === 'fr') return ROLE_TITLE_FR[key] || key;
+    return DI ? DI.t(l, ROLE_TITLE_EN[key] || key) : (ROLE_TITLE_EN[key] || key);
+  }
+  function localRoleTitles(model, lang) {
+    var src = model && model.roleTitleSrc;
+    if (!src) return (model && model.roleTitles) || {};
+    var o = {};
+    Object.keys(src).forEach(function (cid) { var x = src[cid] || {}; o[cid] = x.custom || roleTitleIn(x.key, lang); });
+    return o;
+  }
   function humanId(id, lang) {
     if (id == null || id === '') return '—';
     var s = String(id).trim();
@@ -770,7 +789,7 @@
     var lang = ctx.lang;
     var modules = ctx.modules;
     var model = ctx.model;
-    ROLE_TITLES = (model && model.roleTitles) || {};
+    ROLE_TITLES = localRoleTitles(model, lang);
     var packMeta = ctx.packMeta;
     var identity = ctx.identity;
     var mission = ctx.mission;
@@ -882,7 +901,9 @@
     var vocab = (modules.memberHandbook && modules.memberHandbook.vocabulary) ||
       (modules.designSummary && modules.designSummary.roles) || [];
     var vocabRows = (vocab || []).map(function (v) {
-      var legal = v.legal || v.legal_label || humanId(v.canonical || v.canonical_id, lang);
+      var rk = String(v.canonical || v.canonical_id || '').replace(/^board\./, '');
+      var legal = ROLE_TITLE_EN[rk] ? roleTitleIn(rk, lang) : (v.legal || v.legal_label || humanId(v.canonical || v.canonical_id, lang));
+      if (ROLE_TITLE_EN[rk] && ROLE_TITLES[v.canonical || v.canonical_id]) v = Object.assign({}, v, { organization_label: ROLE_TITLES[v.canonical || v.canonical_id] });
       var org = v.organization || v.organization_label || '';
       if (!org || org === legal) return null;
       return [legal, org];
@@ -980,8 +1001,10 @@
           ? DI.pickF(fr, 'Required by law: {list}.', { list: reqList })
           : DI.pickF(fr, 'Required by these rules: {list}.', { list: reqList })));
       }
-      (model.incompatibleRoles || []).forEach(function (pair) {
-        officerBlocks.push(P(DI.pickF(fr, 'These roles can never be held by the same person, even temporarily: {a} and {b}.', { a: pair[0], b: pair[1] })));
+      (model.incompatibleRoleIds || model.incompatibleRoles || []).forEach(function (pair) {
+        var a = model.incompatibleRoleIds ? humanId(pair[0], lang) : pair[0];
+        var b2 = model.incompatibleRoleIds ? humanId(pair[1], lang) : pair[1];
+        officerBlocks.push(P(DI.pickF(fr, 'These roles can never be held by the same person, even temporarily: {a} and {b}.', { a: a, b: b2 })));
       });
     }
     var otherSeats = Number(board.sizeTarget || 0) - roleList.length;
@@ -1224,10 +1247,12 @@
       if (b.type === 'docHeader' || b.type === 'toc' || b.type === 'legalNotice' || b.type === 'docFooter') return;
       var c = Object.assign({}, b, { lang: annexLang });
       if (c.type === 'h1' && c.n != null && c.n !== '') c.n = 'A' + c.n;
+      if (c.type === 'h2' && /^\d+\./.test(String(c.n || ''))) c.n = 'A' + c.n;
       add.push(c);
     });
     if (!add.length) return master;
     add.unshift({ type: 'h1', n: '', title: tl, lang: mainL, annexStart: true, annexLang: annexLang });
+    add.splice(1, 0, { type: 'p', text: DI.t(mainL, 'This annex is a translation. In case of difference, the main text of the document prevails.'), lang: mainL }, { type: 'p', text: DI.t(annexLang, 'This annex is a translation. In case of difference, the main text of the document prevails.'), lang: annexLang });
     var idx = master.blocks.length;
     for (var i = master.blocks.length - 1; i >= 0; i--) { if (master.blocks[i].type === 'docFooter') { idx = i; break; } }
     Array.prototype.splice.apply(master.blocks, [idx, 0].concat(add));

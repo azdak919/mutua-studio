@@ -504,6 +504,7 @@
     "If the person in the role of {c} does not call the meeting, it is called by: {r}.": "如担任{c}职务的人不召集大会，由以下人员召集：{r}。",
     "A member who cannot attend may give a written proxy to another member. Each person may hold at most one proxy.": "不能出席的成员可以书面委托另一名成员代理。每人最多只能接受一份委托。",
     "Elections are staggered: about half of the board is elected each year.": "选举分期进行：每年选举约一半的理事会成员。",
+    "This annex is a translation. In case of difference, the main text of the document prevails.": "本附录为译文。如有不一致，以文件正文为准。",
     "Secretary-treasurer": "秘书兼财务",
     "Director": "理事",
     "Other board seats ({n}): {t}.": "理事会其他席位（{n}）：{t}。",

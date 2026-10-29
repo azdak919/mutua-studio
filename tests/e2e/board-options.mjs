@@ -152,6 +152,18 @@ try {
   ok(bigQc <= 4 || new RegExp('Autres sièges du conseil \\(' + (bigQc - 4) + '\\) : Administrateur·rice\\.').test(qc7.txt), 'QC : les autres sièges doivent s’appeler « Administrateur·rice » par défaut');
   ok(/art\. 113/i.test(qcPdf.txt), 'QC : la référence Art. 113 doit figurer dans le PDF');
   ok(qcPdf.covered === qcPdf.total, `QC : résilience ${qcPdf.covered}/${qcPdf.total}, lacunes ${qcPdf.gaps.join(', ')}`);
+  // 4. Dossier bilingue (QC, français + annexe anglaise) : titres et libellés traduits dans l'annexe.
+  await page.goto(base + '/web/generate.html?jur=ca-qc&annex=fr,en', { waitUntil: 'networkidle' });
+  await page.locator('body.pack-ready').waitFor({ timeout: 20000 });
+  await setForm(page, { 'doc-annex-en': true, 'role-combine-st': true, 'role-title-chair': 'custom', 'role-custom-chair': 'Coordination générale' });
+  const bi = await pdfText(page, 'qc-bilingue');
+  const [frPart, enPart = ''] = bi.txt.split('Annexe — version anglaise');
+  ok(enPart.length > 1000, 'Bilingue : annexe anglaise absente');
+  ok(/le texte principal du document fait foi/.test(enPart) && /main text of the document prevails/.test(enPart), 'Bilingue : la mention « le texte principal fait foi » doit ouvrir l’annexe');
+  ok(/Secrétariat-trésorerie/.test(frPart) && /Secretary-treasurer/.test(enPart) && !/Secrétariat-trésorerie/.test(enPart), 'Bilingue : le poste combiné doit être traduit dans l’annexe');
+  ok(/Vice-chair/.test(enPart) && /Coordination générale/.test(enPart), 'Bilingue : titres usuels traduits, titre libre conservé');
+  ok(/Approve the financial statements/.test(enPart) && /Approuver les états financiers/.test(frPart) && !/Approve Accounts|Remove Director/.test(bi.txt), 'Bilingue : libellés des pouvoirs réservés bruts');
+  ok(/A5\.1 Vacant seats/.test(enPart), 'Bilingue : les sous-sections de l’annexe doivent être numérotées A5.1');
 } catch (e) {
   fails.push('Erreur : ' + (e && e.stack || e));
 }

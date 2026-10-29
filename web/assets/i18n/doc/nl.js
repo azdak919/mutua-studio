@@ -510,6 +510,7 @@
     "If the person in the role of {c} does not call the meeting, it is called by: {r}.": "Als de persoon in de functie {c} de vergadering niet bijeenroept, doet dit: {r}.",
     "A member who cannot attend may give a written proxy to another member. Each person may hold at most one proxy.": "Een lid dat niet aanwezig kan zijn, mag een schriftelijke volmacht geven aan een ander lid. Elke persoon mag ten hoogste één volmacht hebben.",
     "Elections are staggered: about half of the board is elected each year.": "De verkiezingen zijn gespreid: elk jaar wordt ongeveer de helft van het bestuur gekozen.",
+    "This annex is a translation. In case of difference, the main text of the document prevails.": "Deze bijlage is een vertaling. Bij verschillen geldt de hoofdtekst van het document.",
     "Secretary-treasurer": "Secretaris-penningmeester",
     "Director": "Bestuurslid",
     "Other board seats ({n}): {t}.": "Overige bestuurszetels ({n}): {t}.",
