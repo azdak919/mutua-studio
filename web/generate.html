@@ -31,6 +31,7 @@
   <script src="assets/governance/governance-document-assembler.js" defer></script>
   <!-- Vendored for GitHub Pages (node_modules is not published). CDN fallback in ensureJSZip(). -->
   <script src="assets/vendor/jszip.min.js"></script>
+  <script src="assets/vendor/jspdf.umd.min.js" defer></script>
   <style>
     /* Token-based only — dark mode inherits from mutua-ui.css */
     .chip-row { display:flex; flex-wrap:wrap; gap:0.4rem; margin:0 0 0.75rem; }
@@ -97,7 +98,7 @@
 
     <div class="wizard-toolbar" aria-label="Progress">
       <div class="progress-meta">
-        <strong id="wizard-step-label">Step 1 of 12 — Place</strong>
+        <strong id="wizard-step-label">Step 1 of 5 — Where and what form?</strong>
         <span id="progress-text">1 / 12</span>
       </div>
       <div class="progress-track" aria-hidden="true">
@@ -106,13 +107,15 @@
     </div>
 
     <form id="survey-form">
+
+      <!-- Étape 1 sur 5 -->
+      <section id="g1" class="section section-card wizard-step is-active-step" aria-labelledby="g1-title">
+        <h2 class="wizard-step__title" id="g1-title">Where and what form?</h2>
+        <p class="journey-intro wizard-step__intro">The place sets the law; the type sets the form.</p>
       <!-- 1. Lieu -->
-      <div id="s1" class="section section-card wizard-step is-active-step">
+      <div id="s1" class="sub-step">
         <div class="section-head"><h3>Place</h3></div>
-        <div class="chip-row">
-          <span class="chip chip--law">Local law prevails</span>
-        </div>
-        <p class="journey-intro">Where the co-operative will be formed. The law of this place always prevails.</p>
+        <p class="journey-intro">Where the co-operative will be formed.</p>
         <div class="form-grid form-grid--2">
           <div>
             <label class="field-label" for="siege-ville">Registered office (city) *</label>
@@ -130,14 +133,31 @@
           </div>
         </div>
       </div>
+      <!-- 3. Type -->
+      <div id="s3" class="sub-step">
+        <div class="section-head"><h3>Co-operative type</h3></div>
+        <div class="q-block">
+          <p class="q-block__title">Which legal form matches your project?</p>
+          <p class="q-block__help" id="coop-type-hint">Each choice follows the law of this territory. Read the explanation before choosing.</p>
+          <select id="coop-type" required class="form-input select" hidden aria-hidden="true" tabindex="-1">
+            <option value="">—</option>
+          </select>
+          <div class="choice-list" id="coop-type-choices" role="radiogroup" aria-label="Co-operative type"></div>
+        </div>
+      </div>
+      </section>
 
+      <!-- Étape 2 sur 5 -->
+      <section id="g2" class="section section-card wizard-step" aria-labelledby="g2-title">
+        <h2 class="wizard-step__title" id="g2-title">Your project and its purpose</h2>
+        <p class="journey-intro wizard-step__intro">In everyday words. The purpose is written for you.</p>
       <!-- 2. Description du projet -->
-      <div id="s2" class="section section-card wizard-step">
+      <div id="s2" class="sub-step">
         <div class="section-head"><h3>Your project</h3></div>
         <div class="chip-row">
           <span class="chip chip--user">Your preference</span>
         </div>
-        <p class="journey-intro">Describe the human project before legal jargon.</p>
+        <p class="journey-intro">Describe your project in your own words.</p>
         <div class="form-grid form-grid--2">
           <div style="grid-column:1/-1">
             <label class="field-label" for="coop-name">Co-op name *</label>
@@ -165,22 +185,8 @@
           </div>
         </div>
       </div>
-
-      <!-- 3. Type -->
-      <div id="s3" class="section section-card wizard-step">
-        <div class="section-head"><h3>Co-operative type</h3></div>
-        <div class="q-block">
-          <p class="q-block__title">Which legal form matches your project?</p>
-          <p class="q-block__help" id="coop-type-hint">Each choice follows the law of this territory. Read the explanation before choosing.</p>
-          <select id="coop-type" required class="form-input select" hidden aria-hidden="true" tabindex="-1">
-            <option value="">—</option>
-          </select>
-          <div class="choice-list" id="coop-type-choices" role="radiogroup" aria-label="Co-operative type"></div>
-        </div>
-      </div>
-
       <!-- 4. Mission -->
-      <div id="s4" class="section section-card wizard-step">
+      <div id="s4" class="sub-step">
         <div class="section-head"><h3>Purpose of the co-operative</h3></div>
         <div class="q-block">
           <p class="q-block__title">Here is the purpose proposed from your description</p>
@@ -189,9 +195,14 @@
             placeholder="Generated from your activity and chosen type."></textarea>
         </div>
       </div>
+      </section>
 
+      <!-- Étape 3 sur 5 -->
+      <section id="g3" class="section section-card wizard-step" aria-labelledby="g3-title">
+        <h2 class="wizard-step__title" id="g3-title">Members and shares</h2>
+        <p class="journey-intro wizard-step__intro">Who can join, and what joining costs.</p>
       <!-- 5. Membres -->
-      <div id="s5" class="section section-card wizard-step">
+      <div id="s5" class="sub-step">
         <div class="section-head"><h3>Who are the members?</h3></div>
         <div class="q-block">
           <p class="q-block__title">Which member composition do you want?</p>
@@ -205,9 +216,38 @@
           </div>
         </div>
       </div>
+      <!-- 7. Economy -->
+      <div id="s7" class="sub-step">
+        <div class="section-head"><h3>Shares and fiscal year</h3></div>
+        <div class="q-block">
+          <p class="q-block__title">Which share rules and calendar?</p>
+          <p class="q-block__help">Indicative values for the assembly dossier. Confirm amounts and reserve under local law.</p>
+          <div class="form-grid form-grid--2">
+            <div>
+              <label class="field-label" for="exercice-fin">Fiscal year end</label>
+              <select id="exercice-fin" class="form-input select"></select>
+            </div>
+            <div>
+              <label class="field-label" for="parts-sociales">Required shares (number)</label>
+              <input type="number" id="parts-sociales" value="1" min="1" class="form-input input">
+            </div>
+            <div>
+              <label class="field-label" for="valeur-part">Share value</label>
+              <input type="text" id="valeur-part" value="10" class="form-input input">
+            </div>
+          </div>
+          <p class="field-hint mt-3">Indivisible reserve: included by default in the dossier (confirm under local law).</p>
+          <input type="checkbox" id="reserve-impartageable" checked hidden aria-hidden="true">
+        </div>
+      </div>
+      </section>
 
+      <!-- Étape 4 sur 5 -->
+      <section id="g4" class="section section-card wizard-step" aria-labelledby="g4-title">
+        <h2 class="wizard-step__title" id="g4-title">Board and protections</h2>
+        <p class="journey-intro wizard-step__intro">Who runs the co-op day to day, for how long, and with which safeguards.</p>
       <!-- 6. Conseil -->
-      <div id="s6" class="section section-card wizard-step">
+      <div id="s6" class="sub-step">
         <div class="section-head"><h3>Board of directors</h3></div>
         <div class="q-block">
           <p class="q-block__title">How many directors do you expect?</p>
@@ -260,34 +300,8 @@
           <p><strong>Board</strong>: day-to-day management within set limits.</p>
         </div>
       </div>
-
-      <!-- 7. Economy -->
-      <div id="s7" class="section section-card wizard-step">
-        <div class="section-head"><h3>Shares and fiscal year</h3></div>
-        <div class="q-block">
-          <p class="q-block__title">Which share rules and calendar?</p>
-          <p class="q-block__help">Indicative values for the assembly dossier. Confirm amounts and reserve under local law.</p>
-          <div class="form-grid form-grid--2">
-            <div>
-              <label class="field-label" for="exercice-fin">Fiscal year end</label>
-              <select id="exercice-fin" class="form-input select"></select>
-            </div>
-            <div>
-              <label class="field-label" for="parts-sociales">Required shares (number)</label>
-              <input type="number" id="parts-sociales" value="1" min="1" class="form-input input">
-            </div>
-            <div>
-              <label class="field-label" for="valeur-part">Share value ($)</label>
-              <input type="text" id="valeur-part" value="10" class="form-input input">
-            </div>
-          </div>
-          <p class="field-hint mt-3">Indivisible reserve: included by default in the dossier (confirm under local law).</p>
-          <input type="checkbox" id="reserve-impartageable" checked hidden aria-hidden="true">
-        </div>
-      </div>
-
       <!-- 8. Mandats -->
-      <div id="s8" class="section section-card wizard-step">
+      <div id="s8" class="sub-step">
         <div class="section-head"><h3>Terms and continuity</h3></div>
         <div class="q-block">
           <p class="q-block__title">What term length for directors?</p>
@@ -300,15 +314,15 @@
                 <p class="choice-card__desc">Frequent renewal. Useful in a highly experimental start-up phase.</p>
               </div>
             </label>
-            <label class="choice-card" for="mandat-2">
-              <input type="radio" name="mandat-choice" id="mandat-2" value="2">
+            <label class="choice-card is-selected" for="mandat-2">
+              <input type="radio" name="mandat-choice" id="mandat-2" value="2" checked>
               <div class="choice-card__body">
                 <span class="choice-card__label">2 years</span>
                 <p class="choice-card__desc">A balance between learning and accountability.</p>
               </div>
             </label>
-            <label class="choice-card is-selected" for="mandat-3">
-              <input type="radio" name="mandat-choice" id="mandat-3" value="3" checked>
+            <label class="choice-card" for="mandat-3">
+              <input type="radio" name="mandat-choice" id="mandat-3" value="3">
               <div class="choice-card__body">
                 <span class="choice-card__label">3 years</span>
                 <p class="choice-card__desc">A common length for a first constitution: the board has time to act.</p>
@@ -317,8 +331,8 @@
           </div>
           <select id="mandat-annees" hidden aria-hidden="true" tabindex="-1">
             <option value="1">1</option>
-            <option value="2">2</option>
-            <option value="3" selected>3</option>
+            <option value="2" selected>2</option>
+            <option value="3">3</option>
           </select>
         </div>
         <div class="q-block">
@@ -349,9 +363,8 @@
         <input type="checkbox" id="gov-dissolution-assets" checked hidden>
         <input type="checkbox" id="gov-founder-plan" hidden>
       </div>
-
       <!-- 9. Politique -->
-      <div id="s9" class="section section-card wizard-step">
+      <div id="s9" class="sub-step">
         <div class="section-head"><h3>Voluntary commitments</h3></div>
         <div class="q-block">
           <p class="q-block__title">Do you want an environment module in the dossier?</p>
@@ -377,9 +390,21 @@
           <input type="checkbox" id="analytics-optin" hidden aria-hidden="true">
         </div>
       </div>
+      </section>
+
+      <!-- Étape 5 sur 5 -->
+      <section id="g5" class="section section-card wizard-step" aria-labelledby="g5-title">
+        <h2 class="wizard-step__title" id="g5-title">Check and download</h2>
+        <p class="journey-intro wizard-step__intro">Review your answers, preview the document, then download it.</p>
+      <!-- 11. Synthèse -->
+      <div id="s11" class="sub-step">
+        <div class="section-head"><h3>Your answers</h3></div>
+        <dl class="recap-list" id="recap-list" aria-live="polite"></dl>
+        <ul id="coherence-list" hidden></ul>
+      </div>
 
       <!-- 10. Résilience (auto) -->
-      <div id="s10" class="section section-card wizard-step">
+      <div id="s10" class="sub-step">
         <div class="section-head"><h3>Resilience check</h3></div>
         <div class="q-block">
           <p class="q-block__title">Does your dossier hold up in crisis situations?</p>
@@ -388,42 +413,28 @@
           <div id="gov-resilience-panel" class="mt-4" aria-live="polite"></div>
         </div>
       </div>
-
-      <!-- 11. Synthèse -->
-      <div id="s11" class="section section-card wizard-step">
-        <div class="section-head"><h3>Summary before dossier</h3></div>
-        <div class="q-block">
-          <p class="q-block__title">Check that your answers align</p>
-          <p class="q-block__help">Place, type, mission, members, board, economy, continuity.</p>
-          <div class="coherence-box" id="coherence-summary" aria-live="polite">
-            <ul id="coherence-list"></ul>
-          </div>
-        </div>
-      </div>
-
       <!-- 12. Founding assembly -->
-      <div id="s12" class="section section-card wizard-step">
-        <div class="section-head"><h3>Assembly dossier</h3></div>
-        <div class="assembly-ready-box">
-          <h4>Ready for the first founding assembly</h4>
-          <p>A single governance or constitution document for founding members. Format: PDF, ODT or DOCX. Verification is the user’s responsibility.</p>
+      <div id="s12" class="sub-step">
+        <div class="section-head"><h3>Your document</h3></div>
+        <p class="journey-intro" id="gov-docs-preview">Charter, bylaws and members’ manual in a single document.</p>
+        <div class="doc-preview">
+          <iframe id="doc-preview-frame" title="Document preview" loading="lazy" sandbox="allow-same-origin"></iframe>
         </div>
-        <div id="gov-docs-preview" class="coherence-box" style="margin-bottom:1rem"></div>
-        <div class="generator-sticky-actions" style="flex-wrap:wrap;gap:0.5rem;align-items:center">
-          <button type="button" id="gov-preview-master" class="btn btn--secondary">Preview</button>
-          <!-- Mom / marketing: PDF is the primary expectation; honest path = browser print → Save as PDF -->
-          <button type="button" id="gov-export-master-pdf" class="btn btn--primary btn--lg" title="Opens print → Save as PDF">Download PDF</button>
-          <button type="button" id="gov-export-master-odt" class="btn btn--secondary">Download ODT (editable)</button>
-          <details id="gov-advanced-exports" style="width:100%;margin-top:0.5rem">
-            <summary class="text-sm" style="cursor:pointer">Other formats</summary>
-            <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.5rem">
-              <button type="button" id="gov-export-master-html" class="btn btn--secondary">Printable HTML</button>
-              <button type="button" id="gov-export-json" class="btn btn--ghost">Technical data (JSON)</button>
-            </div>
-          </details>
-          <p class="field-hint" id="gov-export-pdf-hint" style="width:100%;margin:0.25rem 0 0">PDF opens your browser print dialog — choose « Save as PDF ».</p>
+        <div class="export-actions">
+          <button type="button" id="gov-export-master-pdf" class="btn btn--primary btn--lg">Download PDF</button>
+          <button type="button" id="gov-export-master-docx" class="btn btn--secondary">Word (DOCX)</button>
+          <button type="button" id="gov-export-master-odt" class="btn btn--secondary">LibreOffice (ODT)</button>
+          <button type="button" id="gov-preview-master" class="btn btn--ghost">Open full screen</button>
         </div>
+        <details id="gov-advanced-exports" class="export-more">
+          <summary>Other formats</summary>
+          <div class="export-actions">
+            <button type="button" id="gov-export-master-html" class="btn btn--ghost">HTML</button>
+            <button type="button" id="gov-export-json" class="btn btn--ghost">Data (JSON)</button>
+          </div>
+        </details>
       </div>
+      </section>
 
     </form>
 
@@ -515,13 +526,7 @@ window.addEventListener('DOMContentLoaded', function () {
   var runBtn = document.getElementById('gov-run-resilience');
   if (runBtn) runBtn.addEventListener('click', runResilienceNow);
   // Auto-run when the resilience step becomes active (less checkbox / button fatigue)
-  var resStep = document.getElementById('s10');
-  if (resStep && typeof MutationObserver !== 'undefined') {
-    var mo = new MutationObserver(function () {
-      if (!resStep.hidden && resStep.classList.contains('is-active-step')) runResilienceNow();
-    });
-    mo.observe(resStep, { attributes: true, attributeFilter: ['class', 'hidden', 'style'] });
-  }
+
   /** Load JSZip for ODT (vendored path, then CDN). node_modules is not on GitHub Pages. */
   function ensureJSZip() {
     return new Promise(function (resolve, reject) {
@@ -592,7 +597,7 @@ window.addEventListener('DOMContentLoaded', function () {
       alert(uiIsFr() ? 'Moteur de document non chargé.' : 'Master document engine not loaded.');
       return null;
     }
-    var model = window.__mutuaGovModel || MutuaGovernanceUI.collectGovernanceFromForm();
+    var model = MutuaGovernanceUI.collectGovernanceFromForm();
     var packMeta = {};
     try {
       var jur = (new URLSearchParams(location.search)).get('jur') || 'ca-qc';
@@ -629,10 +634,6 @@ window.addEventListener('DOMContentLoaded', function () {
       var pl = String((packMeta && (packMeta.langDefault || packMeta.uiLang || packMeta.lang)) || 'en').toLowerCase();
       model.lang = (pl.indexOf('fr') === 0) ? 'fr' : 'en';
     }
-    var report = window.__mutuaGovReport || MutuaGovernance.runResilience(model, { lang: model.lang });
-    window.__mutuaGovModel = model;
-    window.__mutuaGovReport = report;
-    var modules = MutuaGovernance.buildSeparatedDocuments(model, report, packMeta);
     var lang = (function () {
       if (window.CoopTranslate && typeof CoopTranslate.resolveDocumentLang === 'function') {
         return CoopTranslate.resolveDocumentLang();
@@ -650,6 +651,12 @@ window.addEventListener('DOMContentLoaded', function () {
     })();
     // Assembler templates: fr native, otherwise English structure (territory labels stay from pack)
     var renderLang = (lang === 'fr') ? 'fr' : 'en';
+    // Une seule langue pour tout le document (moteur + assembleur).
+    model.lang = renderLang;
+    var report = MutuaGovernance.runResilience(model, { lang: renderLang });
+    window.__mutuaGovModel = model;
+    window.__mutuaGovReport = report;
+    var modules = MutuaGovernance.buildSeparatedDocuments(model, report, packMeta);
     var Assembler = window.GovernanceDocumentAssembler || window.MutuaMasterDocument;
     var master = Assembler.assemble(modules, {
       lang: renderLang,
@@ -662,24 +669,8 @@ window.addEventListener('DOMContentLoaded', function () {
       pageFormat: packMeta.pageFormat || 'letter',
     });
     window.__mutuaMasterDoc = master;
-    var prev = document.getElementById('gov-docs-preview');
-    if (prev) {
-      var fr = (renderLang === 'fr' || uiIsFr());
-      var statusLabel = (master.documentStatusLabel
-        || (fr ? 'Brouillon de conception' : 'Design draft'));
-      // Founder-facing only — no leaf id, grade, or technical status codes
-      prev.innerHTML = '<p><strong>' + (master.title || '') + '</strong></p>' +
-        '<p class="text-sm text-muted">' +
-        (fr
-          ? 'Document unique pour l’assemblée · ' + statusLabel
-          : 'Single document for the assembly · ' + statusLabel) +
-        '</p>' +
-        '<p class="text-sm">' +
-        (fr
-          ? 'Prêt à présenter aux membres fondateurs.'
-          : 'Ready to present to founding members.') +
-        '</p>';
-    }
+    var frame = document.getElementById('doc-preview-frame');
+    if (frame) frame.srcdoc = Assembler.treeToHtml(master);
     return master;
   }
   var prevBtn = document.getElementById('gov-preview-master');
@@ -703,27 +694,37 @@ window.addEventListener('DOMContentLoaded', function () {
   }
   var pdfBtn = document.getElementById('gov-export-master-pdf');
   if (pdfBtn) {
-    pdfBtn.addEventListener('click', function () {
+    pdfBtn.addEventListener('click', async function () {
       var master = buildMasterNow();
       if (!master) return;
       var Assembler = window.GovernanceDocumentAssembler || window.MutuaMasterDocument;
-      if (Assembler && typeof Assembler.downloadPdf === 'function') {
-        Assembler.downloadPdf(master);
-      } else if (Assembler && typeof Assembler.treeToHtml === 'function') {
-        var w = window.open('', '_blank');
-        if (w) {
-          w.document.write(Assembler.treeToHtml(master));
-          w.document.close();
-          setTimeout(function () { try { w.focus(); w.print(); } catch (e) {} }, 250);
+      pdfBtn.disabled = true;
+      try {
+        var res = await Assembler.downloadPdf(master, window.jspdf);
+        if (window.MutuaUI && res && res.method === 'pdf') {
+          MutuaUI.toast(uiIsFr() ? 'PDF téléchargé.' : 'PDF downloaded.', 'success');
         }
+      } catch (err) {
+        alert(err && err.message ? err.message : String(err));
+      } finally {
+        pdfBtn.disabled = false;
       }
-      if (window.MutuaUI) {
-        MutuaUI.toast(
-          uiIsFr()
-            ? 'Impression ouverte — choisissez « Enregistrer en PDF ».'
-            : 'Print dialog opened — choose « Save as PDF ».',
-          'success'
-        );
+    });
+  }
+  var docxBtn = document.getElementById('gov-export-master-docx');
+  if (docxBtn) {
+    docxBtn.addEventListener('click', async function () {
+      var master = buildMasterNow();
+      if (!master) return;
+      docxBtn.disabled = true;
+      try {
+        var JSZip = await ensureJSZip();
+        await (window.GovernanceDocumentAssembler || window.MutuaMasterDocument).downloadDocx(master, JSZip);
+        if (window.MutuaUI) MutuaUI.toast(uiIsFr() ? 'Document Word téléchargé.' : 'Word document downloaded.', 'success');
+      } catch (err) {
+        alert(err && err.message ? err.message : String(err));
+      } finally {
+        docxBtn.disabled = false;
       }
     });
   }
@@ -783,37 +784,66 @@ window.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  var s11 = document.getElementById('s11');
-  if (s11) {
-    var obs = new MutationObserver(function () {
-      if (!s11.classList.contains('is-active-step')) return;
-      var list = document.getElementById('coherence-list');
-      if (!list) return;
-      function v(id) {
-        var e = document.getElementById(id);
-        if (!e) return '—';
-        if (e.type === 'checkbox') return e.checked ? 'yes' : 'no';
-        return (e.value || '—').toString();
-      }
-      var items = [
-        'Place: ' + v('siege-ville') + ', ' + v('region-admin'),
-        'Project: ' + v('coop-name') + ' — ' + v('domaine'),
-        'Type: ' + (document.getElementById('coop-type') && document.getElementById('coop-type').selectedOptions[0] ? document.getElementById('coop-type').selectedOptions[0].text : '—'),
-        'Board: ' + v('nb-admin') + ' · term ' + v('mandat-annees') + ' · staggered ' + v('gov-staggered'),
-        'Emergency + ratification: ' + v('gov-emergency') + ' / ' + v('gov-emergency-ratify'),
-        'Full discipline: ' + v('gov-discipline-full'),
-        'Dissolution (assets): ' + v('gov-dissolution-assets')
-      ];
-      list.innerHTML = items.map(function (x) { return '<li>' + x + '</li>'; }).join('');
-    });
-    obs.observe(s11, { attributes: true, attributeFilter: ['class', 'hidden', 'style'] });
+  // Étape 5 : récapitulatif, contrôle de résilience et aperçu, recalculés à chaque entrée.
+  var finalStep = document.getElementById('g5');
+  function textOf(id) {
+    var e = document.getElementById(id);
+    if (!e) return '';
+    if (e.tagName === 'SELECT') return e.selectedOptions[0] ? e.selectedOptions[0].text : '';
+    return (e.value || '').toString();
   }
-  var s12 = document.getElementById('s12');
-  if (s12) {
-    var finalObserver = new MutationObserver(function () {
-      if (s12.classList.contains('is-active-step') && !window.__mutuaMasterDoc) buildMasterNow();
+  function checkedLabel(name) {
+    var r = document.querySelector('input[name="' + name + '"]:checked');
+    var l = r && r.closest('label');
+    var t = l && l.querySelector('.choice-card__label');
+    return t ? t.textContent.trim() : '';
+  }
+  function renderRecap() {
+    var dl = document.getElementById('recap-list');
+    if (!dl) return;
+    var fr = uiIsFr();
+    var rows = [
+      [fr ? 'Lieu' : 'Place', [textOf('siege-ville'), textOf('region-admin')].filter(Boolean).join(', '), 0],
+      [fr ? 'Forme' : 'Legal form', textOf('coop-type'), 0],
+      [fr ? 'Nom' : 'Name', textOf('coop-name'), 1],
+      [fr ? 'Activité' : 'Activity', textOf('domaine'), 1],
+      [fr ? 'Membres' : 'Members', checkedLabel('membres-choice') || textOf('membres-type'), 2],
+      [fr ? 'Part sociale' : 'Member share', textOf('valeur-part'), 2],
+      [fr ? 'Conseil' : 'Board', textOf('nb-admin') + (fr ? ' sièges · mandat de ' : ' seats · ') + textOf('mandat-annees') + (fr ? ' ans' : '-year terms'), 3],
+    ];
+    dl.textContent = '';
+    rows.forEach(function (r) {
+      var row = document.createElement('div');
+      row.className = 'recap-list__row';
+      var dt = document.createElement('dt'); dt.textContent = r[0];
+      var dd = document.createElement('dd'); dd.textContent = r[1] || '—';
+      var act = document.createElement('dd');
+      act.className = 'recap-list__action';
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'link-button';
+      btn.textContent = fr ? 'Modifier' : 'Change';
+      btn.setAttribute('aria-label', (fr ? 'Modifier : ' : 'Change: ') + r[0]);
+      btn.addEventListener('click', function () {
+        var form = document.getElementById('survey-form');
+        if (form && form._wizardApi) form._wizardApi.go(r[2]);
+      });
+      act.appendChild(btn);
+      row.appendChild(dt); row.appendChild(dd); row.appendChild(act);
+      dl.appendChild(row);
     });
-    finalObserver.observe(s12, { attributes: true, attributeFilter: ['class', 'hidden', 'style'] });
+  }
+  if (finalStep && typeof MutationObserver !== 'undefined') {
+    var wasActive = false;
+    new MutationObserver(function () {
+      var active = finalStep.classList.contains('is-active-step');
+      if (active && !wasActive) {
+        renderRecap();
+        runResilienceNow();
+        buildMasterNow();
+      }
+      wasActive = active;
+    }).observe(finalStep, { attributes: true, attributeFilter: ['class', 'hidden', 'style'] });
   }
 });
 </script>
