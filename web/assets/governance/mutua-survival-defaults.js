@@ -72,6 +72,17 @@
     return ICA;
   }
 
+  /** Blocage des actifs : ce que la loi archivée impose ou exige (article cité). */
+  var LOCK = {
+    'ca-nl': { fr: 'Comme l’exige l’art. 115(5) de la Co-operatives Act, après les dettes et le remboursement des sommes dues aux membres, y compris le capital social versé, le reliquat va à un organisme sans but lucratif ou une coopérative à but charitable, à une coopérative aux objets semblables ou à un fonds de développement coopératif.', en: 'As s. 115(5) of the Co-operatives Act requires, after debts and the return of members’ funds, including original share capital, the remainder goes to a charitable or benevolent non-profit or co-operative, a co-operative with similar objects, or a co-operative development fund.' },
+    'ca-ns': { fr: 'Pour une association sans but lucratif, l’art. 61G de la Co-operative Associations Act impose que le reliquat aille à un organisme sans but lucratif (fraternel, caritatif, communautaire ou de développement), que les statuts peuvent désigner. Pour les autres associations, ce blocage figure dans les statuts constitutifs.', en: 'For a non-profit association, s. 61G of the Co-operative Associations Act requires the remainder to go to a fraternal, charitable, community, developmental or other non-profit organization, which the articles or by-laws may name. For other associations, this lock is written into the articles.' },
+    'ca-nb': { fr: 'La loi répartit par défaut le reliquat entre les membres « sous réserve des statuts et des règlements » (par. 97(11)d) de la Loi sur les coopératives) : ce blocage est donc inscrit dans les statuts constitutifs.', en: 'By default the law shares the remainder among members “subject to its articles and by-laws” (s. 97(11)(d) of the Cooperatives Act), so this lock is written into the articles.' },
+    'ca-pe': { fr: 'La résolution de dissolution soumise à l’inspecteur (art. 43 de la Co-operative Associations Act) applique ce blocage.', en: 'The dissolution resolution submitted to the inspector (s. 43 of the Co-operative Associations Act) applies this lock.' },
+    'ca-nu': { fr: 'La résolution de dissolution précise la destination du surplus non réparti (al. 32(3)e) de la Loi sur les associations coopératives) et applique ce blocage.', en: 'The dissolution resolution states the disposition of any undistributed surplus (s. 32(3)(e) of the Co-operative Associations Act) and applies this lock.' },
+    'ca-nt': { fr: 'La résolution de dissolution précise la destination du surplus non réparti (al. 32(3)e) de la Loi sur les associations coopératives) et applique ce blocage.', en: 'The dissolution resolution states the disposition of any undistributed surplus (s. 32(3)(e) of the Co-operative Associations Act) and applies this lock.' },
+    'ca-yt': { fr: 'La liquidation suit la partie 17 de la Loi sur les sociétés par actions (art. 28 de la Loi sur les associations coopératives) : ce blocage est donc inscrit dans l’acte constitutif.', en: 'Liquidation follows Part 17 of the Business Corporations Act (s. 28 of the Cooperative Associations Act), so this lock is written into the memorandum.' },
+  };
+
   function resolve(id, overrides) {
     id = String(id || '').toLowerCase();
     var o = overrides || {};
@@ -97,6 +108,7 @@
       boardTrainingMonths: DEFAULTS.boardTrainingMonths,
       agmMonths: DEFAULTS.agmMonths,
       support: support(id),
+      assetLockLaw: LOCK[id] || null,
     };
   }
 
@@ -124,8 +136,8 @@
 
   function assetLockSentence(s, fr) {
     return fr
-      ? 'À la dissolution ou à la conversion, l’actif net restant après le paiement des dettes et le remboursement des parts va à une autre coopérative, à une fédération ou à un organisme sans but lucratif de même mission, jamais aux membres. La conversion en une autre forme de société exige les ' + s.conversionMajority + ' des voix exprimées, comme la dissolution.'
-      : 'On dissolution or conversion, the net assets left after paying debts and repaying shares go to another co-operative, a federation or a non-profit with the same mission, never to members. Conversion into another type of company requires ' + (s.conversionMajority === '3/4' ? 'three quarters' : s.conversionMajority) + ' of votes cast, like dissolution.';
+      ? 'À la dissolution ou à la conversion, l’actif net restant après le paiement des dettes et le remboursement des parts va à une autre coopérative, à une fédération ou à un organisme sans but lucratif de même mission, jamais aux membres. La conversion en une autre forme de société exige les ' + s.conversionMajority + ' des voix exprimées, comme la dissolution.' + (s.assetLockLaw ? ' ' + s.assetLockLaw.fr : '')
+      : 'On dissolution or conversion, the net assets left after paying debts and repaying shares go to another co-operative, a federation or a non-profit with the same mission, never to members. Conversion into another type of company requires ' + (s.conversionMajority === '3/4' ? 'three quarters' : s.conversionMajority) + ' of votes cast, like dissolution.' + (s.assetLockLaw ? ' ' + s.assetLockLaw.en : '');
   }
 
   function summaryLine(s, fr) {
