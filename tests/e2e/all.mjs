@@ -142,7 +142,7 @@ async function checkOne(browser, j) {
           t('The assembly elects every director. No seat is reserved, founders included.'), t('A tied vote means the motion is rejected. The chair has no casting vote.'),
           t('The chair cannot force a vote. An item requested by the board or by 10% of members goes on the agenda.')],
       };
-      for (const nl of out.exp.noticeLangs) out.exp.noticeFirst[nl] = DI.t(nl, 'This document is a draft produced automatically by Mutua from your answers and the public laws of the chosen territory.');
+      for (const nl of out.exp.noticeLangs) out.exp.noticeFirst[nl] = DI.t(nl, 'Mutua prepared this document automatically from your answers and the public laws of the chosen territory.');
       out.preview = !!document.getElementById('doc-preview-frame')?.srcdoc;
       out.currency = document.getElementById('valeur-part')?.dataset.currency || '';
       out.shareLabel = document.querySelector('label[for="valeur-part"]')?.textContent || '';
@@ -205,7 +205,8 @@ async function checkOne(browser, j) {
     const brd = new RegExp(sp(X.board).replace(sp('{n}'), '(\\d+)'));
     const seats = text.match(brd) || (text.includes(X.single) ? [null, '1'] : null);
     if (!text.includes(X.glance)) fail('structure', `page « ${X.glance} » absente`);
-    if (!text.includes('© 2026 Charles Tison · charles@tison.pro')) fail('structure', 'mention de droit d’auteur absente du pied');
+    if (!/(^|\n)\s*Mutua\s+\d+ \/ \d+/m.test(text)) fail('structure', 'pied « Mutua » absent');
+    if (/Charles Tison|tison\.pro/.test(text)) fail('structure', 'nom ou courriel personnel dans le document');
     if (!seats || +seats[1] < (legal.min.single_administrator_max_members ? 1 : Math.min(3, legal.founders)) || +seats[1] > 15) fail('chiffres', `taille du conseil invalide (${seats && seats[1]})`);
     if (!res.currency) fail('chiffres', `devise inconnue pour la part sociale (${res.shareLabel})`);
     // 5. Jargon

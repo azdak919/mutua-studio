@@ -8,6 +8,9 @@
  */
 (function (global) {
   'use strict';
+  // Marque du document : une seule source pour le pied (PDF et HTML/impression) et les métadonnées PDF.
+  // « Mutua » est un nom : il ne se traduit pas.
+  var DOC_BRAND = { name: 'Mutua', footer: 'Mutua' };
   var DI = global.MutuaDocI18n;
   if (!DI && typeof require === 'function') { require('../i18n/doc/fr.js'); DI = globalThis.MutuaDocI18n; }
 
@@ -362,7 +365,8 @@
     if (!id) return lang === 'fr' ? 'Territoire non précisé' : DI.t(lang, 'Territory not set');
     // us-wy → Wyoming-style when unknown: expand common patterns
     if (/^us-[a-z]{2}$/.test(id)) {
-      var st = id.slice(3).toUpperCase();
+      var rpu = (typeof window !== 'undefined' && window.MutuaRuntimePacks) ? window.MutuaRuntimePacks[id] : null;
+      var st = (rpu && (rpu.name_en || rpu.name)) || id.slice(3).toUpperCase();
       return lang === 'fr' ? (st + ' (États-Unis)') : DI.t(lang, '{st} (United States)', { st: st });
     }
     // Nom publié de la feuille (registre) plutôt que son code.
@@ -461,7 +465,7 @@
    * Renderers must consume this tree only — no independent section logic.
    */
   var NOTICE_EN = [
-    'This document is a draft produced automatically by Mutua from your answers and the public laws of the chosen territory.',
+    'Mutua prepared this document automatically from your answers and the public laws of the chosen territory.',
     'It is not legal advice and does not replace advice from a professional. Have it reviewed before any official filing.',
     'Applicable law always prevails over this document. No compliance is certified automatically.',
   ];
@@ -663,9 +667,8 @@
       (s.blocks || []).forEach(function (b) { blocks.push(b); });
     });
 
-    // Pied : le droit d'auteur seulement (repris en bas de chaque page du PDF).
-    var au = (typeof window !== 'undefined' && window.MutuaAuthor) || { name: 'Charles Tison', year: 2026, email: 'charles@tison.pro' };
-    var footerLines = ['© ' + au.year + ' ' + au.name + (au.email ? ' · ' + au.email : '')];
+    // Pied : « Mutua » seulement (repris en bas de chaque page du PDF, avec le numéro de page).
+    var footerLines = [DOC_BRAND.footer];
     blocks.push({ type: 'docFooter', lines: footerLines });
 
     return {
@@ -763,7 +766,7 @@
         type: 'docHeader',
         series: ctx.isAdopted
           ? DI.pick(fr, 'Statutes and bylaws')
-          : DI.pick(fr, 'Statutes and bylaws — draft for the founding assembly'),
+          : DI.pick(fr, 'Statutes and bylaws — to adopt at the founding assembly'),
         title: ctx.title,
         subtitle: territory,
         meta: [
@@ -783,11 +786,7 @@
         if (l !== lang) acc.push(P(DI.t(l, 'Legal notice')));
         NOTICE_EN.forEach(function (en) { acc.push(P(DI.t(l, en))); });
         return acc;
-      }, []).concat([
-        !ctx.isAdopted
-          ? P(DI.pickF(fr, 'Current status: {s}.', { s: ctx.statusText }))
-          : null,
-      ]).filter(Boolean),
+      }, []),
     };
 
     // Votre coop en bref : une page, sans jargon.
@@ -1992,7 +1991,7 @@
     if (!safe && !pdfFontPlan(allText, fonts.manifest, doc.lang)) return null;
     var a4 = (doc.pageFormat || (doc.meta && doc.meta.pageFormat)) === 'a4';
     var pdf = new ns.jsPDF({ unit: 'pt', format: a4 ? 'a4' : 'letter', compress: true });
-    pdf.setProperties({ title: pdfText(doc.title || ''), creator: 'Mutua' });
+    pdf.setProperties({ title: pdfText(doc.title || ''), creator: DOC_BRAND.name, author: DOC_BRAND.name });
     if (doc.lang && pdf.setLanguage) { try { pdf.setLanguage(doc.lang); } catch (e) { /* ignore */ } }
     var W = pdf.internal.pageSize.getWidth();
     var H = pdf.internal.pageSize.getHeight();

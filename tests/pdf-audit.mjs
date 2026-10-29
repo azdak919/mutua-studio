@@ -300,8 +300,8 @@ async function auditOne(browser, j, typeId = null, answers = null, v = null) {
     if (info.ratification && !/^(ga|general_assembly)$/.test(info.ratification)) W('urgence', `ratification par ${info.ratification}`);
     // 3. Avis juridique : page 2 seulement, et trilingue (locale → fr → en)
     const p2 = pages[1] || '';
-    // Repère indépendant de la langue : la ligne de droits d'auteur, propre à l'avis.
-    const COPY = /Charles Tison — Mutua/;
+    // Repère : la phrase d'avis anglaise, toujours présente dans l'avis de la page 2.
+    const COPY = /Mutua prepared this document/;
     if (!COPY.test(p2)) E('avis', 'avis absent de la page 2');
     const pAvis = pages.map((p, i) => COPY.test(p) ? i + 1 : 0).filter(Boolean);
     if (pAvis.some(n => n !== 2)) E('avis', `avis aussi en page ${pAvis.filter(n => n !== 2).join(', ')}`);
