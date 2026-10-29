@@ -1798,7 +1798,12 @@
     fillSelectFromValues('secteur-scian', sectors);
     fillSelectFromValues('taille-prevue', options.size_bands_statcan_inspired, 'micro');
     fillSelectFromValues('nb-admin', options.board_size_suggestions, defaults.board_size);
-    fillSelectFromValues('mandat-annees', options.term_length_suggestions, defaults.term_years);
+    // Garde-fou Mutua : mandat de 2 ans par défaut quand la loi le permet.
+    const terms = (options.term_length_suggestions || []).map(String);
+    const term = (!terms.length || terms.indexOf('2') >= 0) ? 2 : defaults.term_years;
+    fillSelectFromValues('mandat-annees', options.term_length_suggestions, term);
+    const termRadio = document.getElementById('mandat-' + term);
+    if (termRadio) termRadio.click();
     fillSelectFromValues('exercice-fin', options.fiscal_year_end_suggestions, defaults.fiscal_year_end);
     const share = document.getElementById('valeur-part');
     if (share && defaults.share_value != null) share.value = String(defaults.share_value);
