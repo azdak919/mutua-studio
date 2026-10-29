@@ -192,7 +192,7 @@ async function auditOne(browser, j, typeId = null, answers = null) {
         const bad = new Set();
         for (const m of main.matchAll(/\b(?:art(?:icle|ículo|icolo|ikel)?s?\.?|§|section|sec\.)\s*([0-9]+[A-Za-z]?(?:[.:\-][0-9]+[a-z]?)*)/gi)) {
           // Renvoi interne aux statuts (« voir l’article 10, « Qui décide quoi » ») : pas un article de loi.
-          if (/^,\s*[«“"]/.test(main.slice(m.index + m[0].length, m.index + m[0].length + 4))) continue;
+          if (/^,\s*[«“"„‘‚‹']/.test(main.slice(m.index + m[0].length, m.index + m[0].length + 4))) continue;
           const c = m[1].toLowerCase();
           // « 58.1 » = art. 58, al. 1 ; « 2:23b » (Boek 2, art. 23b) ; « 811-3 » tel quel.
           const alts = [c, c.split('.')[0], c.split(':').pop(), c.split('(')[0]];
@@ -225,7 +225,8 @@ async function auditOne(browser, j, typeId = null, answers = null) {
     const tri = iFr >= 0 && iEn >= 0 && iFr < iEn && (['fr', 'en'].includes(loc) || p2.slice(0, Math.min(iFr, iEn)).replace(/\s+/g, ' ').length > 120);
     if (!tri) W('avis-trilingue', `page 2 sans l’avis ${loc === 'fr' || loc === 'en' ? 'fr + en' : loc + ' → fr → en'} (attendu après le travail i18n)`);
     // 4. Jargon (document principal)
-    const jar = main.replace(/https?:\/\/\S+/g, '').replace(/\S*[\/][\S]*/g, '').replace(/^\S*-\S*_\S*$/gm, '').replace(/sha256:[0-9a-f]+/g, '').replace(/\S+@\S+/g, '').match(JARGON_RE);
+    // Une URL coupée en fin de ligne continue sur la suivante (« …_asso\nciations_act.pdf ») : on retire aussi ce bout.
+    const jar = main.replace(/https?:\/\/\S+(?:\n[ \t]*[^\s/]*\.(?:pdf|html?|aspx?|php)\b\S*)?/g, '').replace(/\S*[\/][\S]*/g, '').replace(/^\S*-\S*_\S*$/gm, '').replace(/sha256:[0-9a-f]+/g, '').replace(/\S+@\S+/g, '').match(JARGON_RE);
     if (jar) E('jargon', `« ${jar[0]} »`);
     // 5. Langue du document vs langue de la juridiction (avertissement tant que l'i18n n'est pas fusionnée)
     if (info.lang !== loc) W('langue', `document en ${info.lang}, langue de la juridiction : ${loc}`);
