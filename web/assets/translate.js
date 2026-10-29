@@ -29,7 +29,7 @@
     try { return String(new URLSearchParams(location.search).get('jur') || '').toLowerCase(); } catch (_) { return ''; }
   }
 
-  var READY_UI = ['fr', 'en', 'es', 'de', 'it', 'nl', 'pt'].concat(['ar',  'bg',  'cs',  'da',  'el',  'et',  'fi',  'ga',  'he',  'hi',  'hr',  'hu',  'id',  'is',  'ja',  'ko',  'lt',  'lv',  'mt',  'nb',  'nn',  'pl',  'ro',  'ru',  'sk',  'sl',  'sv',  'th',  'tr',  'vi',  'zh']);
+  var READY_UI = ['fr', 'en', 'es', 'ca', 'de', 'it', 'nl', 'pt'].concat(['ar',  'bg',  'cs',  'da',  'el',  'et',  'fi',  'ga',  'he',  'hi',  'hr',  'hu',  'id',  'is',  'ja',  'ko',  'lt',  'lv',  'mt',  'nb',  'nn',  'pl',  'ro',  'ru',  'sk',  'sl',  'sv',  'th',  'tr',  'vi',  'zh']);
   var RTL = ['ar', 'he', 'fa', 'ur'];
   /** Langues des documents : gabarits natifs fr/en, tables assets/i18n/doc/<l>.js pour les autres. */
   var READY_DOC = ['fr', 'en', 'es', 'de', 'it', 'nl', 'pt', 'ca', 'ar', 'ja'];
