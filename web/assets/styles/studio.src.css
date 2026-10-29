@@ -74,6 +74,8 @@
   .step-rail { @apply m-0 flex list-none flex-col gap-0.5 p-2; }
   .step-rail a { @apply flex items-center gap-3 rounded-md px-2 py-2 text-muted-foreground no-underline hover:bg-muted hover:text-foreground; }
   .step-rail a.is-active, .step-rail li.is-active a, .step-rail a[aria-current] { @apply bg-accent font-medium text-accent-foreground; }
+  .step-rail a.is-done { @apply text-foreground; }
+  .step-rail a.is-done .step-rail__number { @apply border-primary bg-primary text-primary-foreground; }
   .step-rail__number { @apply grid size-6 shrink-0 place-items-center rounded-full border text-xs tabular-nums; }
   .studio-question { @apply flex min-w-0 flex-col gap-4; }
   .studio-summary__body { @apply flex flex-col gap-4 p-4; }

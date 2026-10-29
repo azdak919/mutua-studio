@@ -92,3 +92,7 @@ jobs:
         env:
           MUTUA_TEST_BASE: http://127.0.0.1:${{ env.CI_PORT }}
         run: node tests/e2e/yukon-city.mjs
+      - name: E2E barre de progression (ordi + mobile)
+        env:
+          MUTUA_TEST_BASE: http://127.0.0.1:${{ env.CI_PORT }}
+        run: node tests/e2e/progress-bar.mjs
