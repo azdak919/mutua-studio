@@ -130,7 +130,7 @@
       [fr ? 'Version du Standard' : 'Standard version', packMeta.specVersion || '1.0.0'],
       [fr ? 'Hash du pack' : 'Pack hash', packMeta.contentHash || packMeta.packHash || '—'],
       [fr ? 'Commit source' : 'Source commit', packMeta.sourceCommit || '—'],
-      [fr ? 'Dernière vérification pack' : 'Pack last verified', packMeta.lastVerified || '—'],
+      [fr ? 'Dernière vérification pack' : 'Pack last verified', packMeta.lastVerified || (fr ? 'non vérifiée' : 'not verified')],
       [fr ? 'Date de génération' : 'Generated at', generatedAt],
       [fr ? 'Langue du document' : 'Document language', lang],
       [fr ? 'Statut' : 'Status', docStatus],
