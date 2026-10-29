@@ -23,7 +23,7 @@
 
   var STATUS_LABELS = {
     fr: {
-      design_draft: 'Projet',
+      design_draft: 'Version générée',
       validation_draft: 'Brouillon de validation',
       revised: 'Version révisée',
       proposed_to_assembly: 'Version proposée à l’assemblée',
@@ -32,7 +32,7 @@
       archived: 'Version archivée',
     },
     en: {
-      design_draft: 'Draft',
+      design_draft: 'Generated version',
       validation_draft: 'Validation draft',
       revised: 'Revised version',
       proposed_to_assembly: 'Proposed to the assembly',
@@ -490,13 +490,13 @@
     var pageFormat = options.pageFormat || packMeta.pageFormat || profile.default_page_size || 'letter';
     var docStatus = options.documentStatus || 'design_draft';
     if (DOCUMENT_STATUSES.indexOf(docStatus) < 0) docStatus = 'design_draft';
-    var docVersion = options.documentVersion || '1.0';
+    var docVersion = options.documentVersion || '1.0.0';
     var generatedAt = packMeta.generatedAt || new Date().toISOString();
     var versionHistory = options.versionHistory || [
       {
         version: docVersion,
         date: generatedAt,
-        change: DI.pick(fr, 'Studio generation (draft)'),
+        change: DI.pick(fr, 'Studio generation'),
         body: '',
         vote: '',
         effectiveDate: '',
@@ -1105,9 +1105,6 @@
     parts.push('<title>' + tx(doc.title) + '</title><style>');
     parts.push(printCss(page, doc.meta && doc.meta.adopted));
     parts.push('</style></head><body>');
-    if (!(doc.meta && doc.meta.adopted)) {
-      parts.push('<div class="draft-banner" role="status">' + tx(doc.documentStatusLabel || 'DRAFT') + '</div>');
-    }
     parts.push('<article class="mutua-master" data-page="' + esc(page) + '">');
     var baseLang = lang;
     (doc.blocks || []).forEach(function (b) {
@@ -1115,7 +1112,7 @@
       if (b.annexStart) parts.push('<div class="master-annex-break" style="break-before:page" lang="' + esc(lang) + '"></div>');
       if (b.type === 'docHeader') {
         parts.push('<header class="master-cover">');
-        if (b.draftBanner || !(doc.meta && doc.meta.adopted)) {
+        if (doc.documentStatus && !/draft/.test(doc.documentStatus) && doc.documentStatusLabel) {
           parts.push('<p class="cover-status">' + tx(doc.documentStatusLabel || '') + '</p>');
         }
         parts.push('<p class="master-series">' + tx(b.series) + '</p>');
@@ -1266,9 +1263,6 @@
     var out = [];
     function p(style, text) {
       out.push('<text:p text:style-name="' + style + '">' + escXml(text) + '</text:p>');
-    }
-    if (!(doc.meta && doc.meta.adopted)) {
-      p('DraftBanner', doc.documentStatusLabel || 'DRAFT');
     }
     (doc.blocks || []).forEach(function (b) {
       if (b.type === 'docHeader') {
