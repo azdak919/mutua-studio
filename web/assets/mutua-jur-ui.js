@@ -886,7 +886,7 @@
     if (share) {
       const cc = iso2(meta);
       const cur = currencyOf(cc);
-      const big = { JPY: '1000', KRW: '10000', IDR: '100000', INR: '500', PHP: '500', RUB: '1000', ARS: '1000', KES: '1000', TRY: '100', ZAR: '100', CNY: '100' };
+      const big = { JPY: '1000', KRW: '10000', IDR: '100000', INR: '500', PHP: '500', RUB: '1000', ARS: '1000', KES: '1000', TRY: '100', ZAR: '100', CNY: '100', CZK: '250', DKK: '100', HUF: '5000', PLN: '50', RON: '50', SEK: '100', NOK: '100', ISK: '1500', RSD: '1000', MKD: '500', ALL: '1000', UAH: '500', AMD: '5000' };
       share.value = big[cur] || '10';
       share.dataset.currency = cur;
       const lbl = document.querySelector('label[for="valeur-part"]');
@@ -900,6 +900,13 @@
       ar: 'ARS', au: 'AUD', br: 'BRL', ca: 'CAD', ch: 'CHF', cn: 'CNY', de: 'EUR', es: 'EUR', eu: 'EUR',
       fi: 'EUR', fr: 'EUR', gb: 'GBP', id: 'IDR', in: 'INR', it: 'EUR', jp: 'JPY', ke: 'KES', kr: 'KRW',
       mx: 'MXN', nz: 'NZD', ph: 'PHP', pt: 'EUR', ru: 'RUB', sa: 'SAR', sg: 'SGD', tr: 'TRY', us: 'USD', za: 'ZAR',
+      // Union européenne (zone euro, y compris la Bulgarie depuis 2026, et devises nationales)
+      at: 'EUR', be: 'EUR', bg: 'EUR', cy: 'EUR', ee: 'EUR', gr: 'EUR', hr: 'EUR', ie: 'EUR', lt: 'EUR',
+      lu: 'EUR', lv: 'EUR', mt: 'EUR', nl: 'EUR', si: 'EUR', sk: 'EUR',
+      cz: 'CZK', dk: 'DKK', hu: 'HUF', pl: 'PLN', ro: 'RON', se: 'SEK',
+      // Reste de l'Europe
+      no: 'NOK', is: 'ISK', li: 'CHF', mc: 'EUR', sm: 'EUR', va: 'EUR', ad: 'EUR', me: 'EUR', xk: 'EUR',
+      rs: 'RSD', ba: 'BAM', mk: 'MKD', al: 'ALL', md: 'MDL', ua: 'UAH', by: 'BYN', ge: 'GEL', am: 'AMD',
     })[cc] || '';
   }
 
