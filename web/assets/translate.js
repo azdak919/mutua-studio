@@ -2,13 +2,15 @@
 /**
  * Mutua — langue de l’interface (intégrée, sans service de traduction).
  *
- * Deux langues : français (par défaut) et anglais (option).
- * Choix : préférence enregistrée → Québec / France en français →
- * navigateur anglais → anglais ; sinon français.
+ * Page d’une juridiction : langue officielle par défaut (table
+ * assets/jurisdictions/languages.js, issue de <feuille>/languages.json),
+ * sélecteur limité aux langues officielles + English + Français.
+ * Sans juridiction (accueil) : français.
+ * Une langue sans dictionnaire prêt bascule en anglais, signalé par
+ * html[data-lang-fallback] et window.MutuaLangStatus (aucun bandeau).
  *
- * Le gabarit HTML est écrit en anglais ; le dictionnaire intégré
- * (assets/i18n-fr.js) fournit le français pour chaque libellé.
- * La langue du document produit est celle du territoire (resolveDocumentLang).
+ * Le gabarit HTML est écrit en anglais ; les dictionnaires intégrés
+ * (assets/i18n-fr.js, assets/i18n/*.js) fournissent chaque libellé.
  */
 (function () {
   'use strict';
@@ -27,29 +29,59 @@
     try { return String(new URLSearchParams(location.search).get('jur') || '').toLowerCase(); } catch (_) { return ''; }
   }
 
-  function storedLang() {
-    try {
-      var v = localStorage.getItem(STORAGE_KEY);
-      return v === 'fr' || v === 'en' ? v : '';
-    } catch (_) { return ''; }
+  var READY_UI = ['fr', 'en', 'es', 'de', 'it', 'nl', 'pt'];
+  var READY_DOC = ['fr', 'en'];
+  var NAMES = { fr: 'Français', en: 'English', es: 'Español', de: 'Deutsch', it: 'Italiano', nl: 'Nederlands', pt: 'Português',
+    ga: 'Gaeilge', mt: 'Malti', lb: 'Lëtzebuergesch', sv: 'Svenska', fi: 'Suomi', nb: 'Norsk bokmål', nn: 'Norsk nynorsk',
+    el: 'Ελληνικά', tr: 'Türkçe', ar: 'العربية', zgh: 'ⵜⴰⵎⴰⵣⵉⵖⵜ', hi: 'हिन्दी', mr: 'मराठी', fil: 'Filipino', tl: 'Filipino',
+    gd: 'Gàidhlig', cy: 'Cymraeg', haw: 'ʻŌlelo Hawaiʻi', af: 'Afrikaans', zu: 'isiZulu', xh: 'isiXhosa', st: 'Sesotho', tn: 'Setswana',
+    nso: 'Sepedi', ts: 'Xitsonga', ss: 'siSwati', ve: 'Tshivenḓa', nr: 'isiNdebele', bg: 'Български', cs: 'Čeština', da: 'Dansk',
+    et: 'Eesti', hr: 'Hrvatski', hu: 'Magyar', lt: 'Lietuvių', lv: 'Latviešu', pl: 'Polski', ro: 'Română', sk: 'Slovenčina', sl: 'Slovenščina',
+    he: 'עברית', id: 'Bahasa Indonesia', is: 'Íslenska', ja: '日本語', ko: '한국어', ru: 'Русский', th: 'ไทย', vi: 'Tiếng Việt', zh: '中文' };
+
+  function jurTable() {
+    var t = window.MutuaJurLanguages || {};
+    var j = jurFromUrl();
+    if (j === 'qc') j = 'ca-qc';
+    return t[j] || null;
   }
 
-  /** Langue d’interface choisie (fr ou en). */
-  function decideLang() {
-    var s = storedLang();
-    if (s) return s;
-    var jur = jurFromUrl();
-    if (jur === 'ca-qc' || jur === 'qc' || jur === 'fr' || jur.indexOf('fr-') === 0) return 'fr';
-    var nav = String((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
-    if (nav.indexOf('en') === 0) return 'en';
-    return 'fr';
+  function storedLang(key) {
+    try { return String(localStorage.getItem(key) || ''); } catch (_) { return ''; }
   }
 
-  lang = decideLang();
+  /** Langues proposées : officielles + English + Français. */
+  function options() {
+    var t = jurTable();
+    var out = [];
+    (t ? t.official : ['fr']).concat(['en', 'fr']).forEach(function (l) { if (out.indexOf(l) < 0) out.push(l); });
+    return out;
+  }
+
+  /** Langue voulue : choix enregistré pour cette juridiction → défaut de la table → français. */
+  function decideWanted() {
+    var t = jurTable();
+    var opts = options();
+    var j = jurFromUrl();
+    var s = j ? storedLang(STORAGE_KEY + ':' + j) : '';
+    if (s && opts.indexOf(s) >= 0) return s;
+    if (t) return t['default'];
+    s = storedLang(STORAGE_KEY);
+    return s === 'en' ? 'en' : 'fr';
+  }
+
+  var wanted = decideWanted();
+  lang = READY_UI.indexOf(wanted) >= 0 ? wanted : 'en';
   window.MutuaUiLang = lang;
+  window.MutuaLangStatus = { wanted: wanted, ui: lang, uiFallback: lang !== wanted, official: (jurTable() || {}).official || [], options: options() };
   document.documentElement.lang = lang;
+  if (lang !== wanted) document.documentElement.setAttribute('data-lang-fallback', wanted);
 
-  function dict() { return (lang === 'fr' ? window.MutuaI18nFr : window.MutuaI18nEn) || {}; }
+  function dict() {
+    if (lang === 'fr') return window.MutuaI18nFr || {};
+    if (lang === 'en') return window.MutuaI18nEn || {};
+    return (window.MutuaI18n && window.MutuaI18n[lang]) || {};
+  }
 
   function norm(s) { return String(s).replace(/\s+/g, ' ').trim(); }
 
@@ -59,7 +91,7 @@
     var d = dict();
     if (Object.prototype.hasOwnProperty.call(d, core)) return d[core];
     // Patterns « Step 2 of 5 — Title », « 3 / 5 », etc.
-    var rules = (lang === 'fr' ? window.MutuaI18nFrRules : window.MutuaI18nEnRules) || [];
+    var rules = (lang === 'fr' ? window.MutuaI18nFrRules : lang === 'en' ? window.MutuaI18nEnRules : (window.MutuaI18nRules && window.MutuaI18nRules[lang])) || [];
     for (var i = 0; i < rules.length; i += 1) {
       var m = core.match(rules[i][0]);
       if (m) return rules[i][1].apply(null, m);
@@ -145,21 +177,39 @@
   function renderToggle() {
     var host = document.getElementById('translate-control');
     if (!host) return;
-    var other = lang === 'fr' ? 'en' : 'fr';
     host.innerHTML = '';
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'translate-toggle';
-    b.id = 'translate-toggle';
-    b.setAttribute('lang', other);
-    b.setAttribute('data-no-i18n', '');
-    b.textContent = other === 'en' ? 'English' : 'Français';
-    b.addEventListener('click', function () { setLang(other); });
-    host.appendChild(b);
+    var opts = options();
+    if (opts.length === 2) {
+      var other = opts[0] === wanted ? opts[1] : opts[0];
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'translate-toggle';
+      b.id = 'translate-toggle';
+      b.setAttribute('lang', other);
+      b.setAttribute('data-no-i18n', '');
+      b.textContent = NAMES[other] || other;
+      b.addEventListener('click', function () { setLang(other); });
+      host.appendChild(b);
+      return;
+    }
+    var sel = document.createElement('select');
+    sel.id = 'translate-select';
+    sel.className = 'translate-select';
+    sel.setAttribute('data-no-i18n', '');
+    sel.setAttribute('aria-label', 'Language');
+    opts.forEach(function (l) {
+      var o = document.createElement('option');
+      o.value = l; o.textContent = NAMES[l] || l; o.setAttribute('lang', l);
+      if (l === wanted) o.selected = true;
+      sel.appendChild(o);
+    });
+    sel.addEventListener('change', function () { setLang(sel.value); });
+    host.appendChild(sel);
   }
 
   function setLang(next) {
-    try { localStorage.setItem(STORAGE_KEY, next); } catch (_) { /* privé */ }
+    var j = jurFromUrl();
+    try { localStorage.setItem(j ? STORAGE_KEY + ':' + j : STORAGE_KEY, next); } catch (_) { /* privé */ }
     location.reload();
   }
 
@@ -170,8 +220,15 @@
     try { document.dispatchEvent(new CustomEvent('mutua:i18n', { detail: { displayLang: lang, documentLang: resolveDocumentLang() } })); } catch (_) {}
   }
 
+  /** Langue principale du document : langue choisie si officielle, sinon défaut de la juridiction. */
   function resolveDocumentLang() {
-    return territoryLang || lang;
+    var t = jurTable();
+    if (!t) return territoryLang || lang;
+    return t.official.indexOf(wanted) >= 0 ? wanted : t['default'];
+  }
+  function documentFallback(l) {
+    l = l || resolveDocumentLang();
+    return READY_DOC.indexOf(l) >= 0 ? '' : 'en';
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
@@ -187,5 +244,12 @@
     resolveDisplayLang: function () { return lang; },
     resolveDocumentLang: resolveDocumentLang,
     getTerritoryLang: function () { return territoryLang; },
+    getWanted: function () { return wanted; },
+    getOptions: options,
+    getJurLanguages: jurTable,
+    documentFallback: documentFallback,
+    languageName: function (l) { return NAMES[l] || l; },
+    READY_UI: READY_UI,
+    READY_DOC: READY_DOC,
   };
 })();
