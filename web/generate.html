@@ -23,6 +23,7 @@
   <script src="assets/jurisdictions/languages.js" defer></script>
   <script src="assets/i18n-fr.js" defer></script>
   <script src="assets/i18n/es.js" defer></script>
+  <script src="assets/i18n/ca.js" defer></script>
   <script src="assets/i18n/de.js" defer></script>
   <script src="assets/i18n/it.js" defer></script>
   <script src="assets/i18n/nl.js" defer></script>
@@ -64,6 +65,7 @@
   <script src="assets/compiler/mutua-compiler.js" defer></script>
   <script src="assets/mutua-jur-ui.js" defer></script>
   <script src="assets/pack-loader.js" defer></script>
+  <script src="assets/i18n/law-names.js" defer></script>
   <script src="assets/mutua-generator.js" defer></script>
   <script src="assets/i18n/doc/core.js" defer></script>
   <script src="assets/governance/mutua-legal-minimums.js" defer></script>
@@ -76,6 +78,9 @@
   <script src="assets/i18n/doc/ca.js" defer></script>
   <script src="assets/i18n/doc/ar.js" defer></script>
   <script src="assets/i18n/doc/ru.js" defer></script>
+  <script src="assets/i18n/doc/ko.js" defer></script>
+  <script src="assets/i18n/doc/zh.js" defer></script>
+  <script src="assets/i18n/doc/ja.js" defer></script>
   <script src="assets/governance/mutua-governance-engine.js" defer></script>
   <script src="assets/governance/mutua-governance-ui.js" defer></script>
   <script src="assets/governance/mutua-survival-defaults.js" defer></script>
@@ -902,18 +907,31 @@ window.addEventListener('DOMContentLoaded', function () {
     var t = l && l.querySelector('.choice-card__label');
     return t ? t.textContent.trim() : '';
   }
+  // Sièges réellement retenus (minimum légal, et des membres restent hors du conseil).
+  function effectiveSeats() {
+    var want = textOf('nb-admin');
+    try {
+      var jur = new URLSearchParams(location.search).get('jur');
+      if (window.MutuaLegal && jur) {
+        var n = MutuaLegal.parseFounders(textOf('fondateurs')).length;
+        var plan = MutuaLegal.boardPlan(MutuaLegal.minimumsFor(jur), n, want);
+        return String(plan.seats);
+      }
+    } catch (e) {}
+    return want;
+  }
   function renderRecap() {
     var dl = document.getElementById('recap-list');
     if (!dl) return;
     var fr = uiIsFr();
     var rows = [
-      [fr ? 'Lieu' : 'Place', [textOf('siege-ville'), textOf('region-admin')].filter(Boolean).join(', '), 0],
+      [fr ? 'Lieu' : 'Place', [textOf('siege-ville'), textOf('region-admin').replace(/^\s*[0-9A-Z]{1,3}\s*·\s*/, '')].filter(Boolean).join(', '), 0],
       [fr ? 'Forme' : 'Legal form', textOf('coop-type'), 0],
       [fr ? 'Nom' : 'Name', textOf('coop-name'), 1],
       [fr ? 'Activité' : 'Activity', textOf('domaine'), 1],
       [fr ? 'Membres' : 'Members', checkedLabel('membres-choice') || textOf('membres-type'), 2],
-      [fr ? 'Part sociale' : 'Member share', textOf('valeur-part'), 2],
-      [fr ? 'Conseil' : 'Board', textOf('nb-admin') + (fr ? ' sièges · mandat de ' : ' seats · ') + textOf('mandat-annees') + (fr ? ' ans' : '-year terms'), 3],
+      [fr ? 'Part sociale' : 'Member share', (Number(textOf('parts-sociales')) > 1 ? textOf('parts-sociales') + ' × ' : '') + textOf('valeur-part'), 2],
+      [fr ? 'Conseil' : 'Board', effectiveSeats() + (fr ? ' sièges · mandat de ' : ' seats · ') + textOf('mandat-annees') + (fr ? ' ans' : '-year terms'), 3],
     ];
     dl.textContent = '';
     rows.forEach(function (r) {

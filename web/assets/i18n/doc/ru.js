@@ -5,6 +5,8 @@
   'use strict';
   var I = global.MutuaDocI18n || (typeof require === 'function' && require('./core.js'));
   I.add('ru', {
+    "Made with ❤ in Québec": "Сделано с ❤ в Квебеке",
+    "Mutua — designed by {name} · {email}": "Mutua — автор: {name} · {email}",
     "Quorum: —": "Кворум: —",
     "Quorum: a majority of directors": "Кворум: большинство членов правления",
     "Quorum: ": "Кворум: ",
@@ -292,7 +294,7 @@
     "Articles of incorporation": "Учредительный документ",
     "Member handbook#2": "Справочник члена",
     "Section required by the jurisdiction profile — content to complete.": "Раздел, требуемый профилем юрисдикции, — содержание подлежит заполнению.",
-    "This document is a draft produced automatically by Mutua from your answers and the public laws of the chosen territory.": "Этот документ — проект, автоматически подготовленный Mutua на основе ваших ответов и общедоступных законов выбранной территории.",
+    "Mutua prepared this document automatically from your answers and the public laws of the chosen territory.": "Mutua автоматически подготовила этот документ на основе ваших ответов и общедоступных законов выбранной территории.",
     "It is not legal advice and does not replace advice from a professional. Have it reviewed before any official filing.": "Он не является юридической консультацией и не заменяет совета специалиста. Покажите его специалисту перед любой официальной подачей.",
     "Applicable law always prevails over this document. No compliance is certified automatically.": "Применимое право всегда имеет преимущество перед этим документом. Соответствие не удостоверяется автоматически.",
     "Official filings use the legal term. Internal labels do not hide responsibility.": "В официальных документах используется юридический термин. Внутренние названия не скрывают ответственности.",
@@ -458,7 +460,7 @@
     "Founding members": "Члены-учредители",
     "Shares subscribed: {n}": "Подписано паёв: {n}",
     "Signature: ____________": "Подпись: ____________",
-    "Statutes and bylaws — draft for the founding assembly": "Устав и внутренние правила — проект для учредительного собрания",
+    "Statutes and bylaws — to adopt at the founding assembly": "Устав и внутренние правила — для принятия учредительным собранием",
     "Your co-op at a glance": "Ваш кооператив вкратце",
     "Name": "Название",
     "Place": "Место",
