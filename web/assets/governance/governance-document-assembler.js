@@ -913,6 +913,12 @@
       cont.staggeredElections ? DI.pick(fr, 'Elections are staggered: part of the board is renewed each year.') : null,
     ].filter(Boolean);
     var vacancy = (cont.vacancyRules || []).map(function (v) {
+      var VS = {
+        'chair|board': 'If the chair becomes vacant, the board appoints a replacement until the next assembly.',
+        'single|board': 'If a board seat becomes vacant, the board appoints a replacement until the next assembly.',
+        'majority_board|general_assembly': 'If more than half of the board seats become vacant, a members’ assembly is called to fill them.',
+      }[v.trigger + '|' + v.appointmentAuthority];
+      if (VS) return DI.pick(fr, VS);
       return DI.pickF(fr, '{t} vacant: filled by {a} until the next assembly.', { t: humanId(v.trigger, lang), a: humanId(v.appointmentAuthority, lang) });
     });
     out.governance = {
@@ -951,14 +957,37 @@
 
     var fins = model.financialControls || [];
     var dual = fins.some(function (f) { return f.dualSignature; });
+    var mn = 0;
+    var shareBlock = (function () {
+      var sh = identity.shares || {};
+      var val = Number(String(sh.value == null ? '' : sh.value).replace(',', '.'));
+      if (!(val > 0)) return null;
+      var cnt = Math.max(1, Math.floor(Number(sh.count) || 1));
+      function money(x, cur) {
+        try { return cur ? new Intl.NumberFormat(lang, { style: 'currency', currency: cur, maximumFractionDigits: x % 1 ? 2 : 0 }).format(x) : String(x); }
+        catch (e) { return String(x) + (cur ? ' ' + cur : ''); }
+      }
+      var cur = sh.currency || '';
+      var txt = DI.pickF(fr, cnt > 1
+        ? 'Each member subscribes {n} shares with a par value of {v} each, that is {t}.'
+        : 'Each member subscribes {n} share with a par value of {v}.', { n: cnt, v: money(val, cur), t: money(val * cnt, cur) });
+      var cm = identity.capitalMin;
+      if (cm && Number(cm.value) > 0) {
+        txt += ' ' + DI.pickF(fr, 'The share capital is at least {m}, fully subscribed and paid up ({law}, {art}).', {
+          m: money(Number(cm.value), cm.currency || cur), law: packMeta.lawName || '', art: cm.article || '' }).replace(' (, )', '').replace('(, ', '(').replace(', )', ')');
+      }
+      return txt;
+    })();
     out.economic_rules = {
       title: DI.pick(fr, 'Money and reserves'),
       blocks: [
-        S && SV ? H2('1', DI.pick(fr, 'Indivisible reserve')) : null,
+        shareBlock ? H2(String(++mn), DI.pick(fr, 'Member shares')) : null,
+        shareBlock ? P(shareBlock) : null,
+        S && SV ? H2(String(++mn), DI.pick(fr, 'Indivisible reserve')) : null,
         S && SV ? P(SV.reserveSentence(S, fr)) : null,
-        S && SV ? H2('2', DI.pick(fr, 'Share redemption')) : null,
+        S && SV ? H2(String(++mn), DI.pick(fr, 'Share redemption')) : null,
         S && SV ? P(SV.redemptionSentence(S, fr)) : null,
-        H2(S && SV ? '3' : '1', DI.pick(fr, 'Budget and signatures')),
+        H2(String(++mn), DI.pick(fr, 'Budget and signatures')),
         P(dual
           ? DI.pick(fr, 'The board adopts a budget each year. Every payment needs two signatures.')
           : DI.pick(fr, 'The board adopts a budget each year and decides who may sign payments.')),
@@ -1281,6 +1310,7 @@
       '.master-table thead th,.master-kv thead th{border-bottom:2px solid var(--brand);font-weight:600;font-size:0.85rem;}',
       '.master-facts th{width:28%;font-weight:600;color:var(--ink-soft);}',
       '.master-sign td{height:2.2rem;}.master-sign td:last-child{width:40%;}',
+      '.master-sign tr{break-inside:avoid;page-break-inside:avoid;}.table-wrap:has(.master-sign){break-after:avoid;page-break-after:avoid;}',
       /* Pied */
       '.master-credit{margin-top:2.5rem;font-size:0.85rem;color:var(--muted);}',
       '@media print{.master-legal-notice{display:flex;flex-direction:column;min-height:228mm;}.master-credit{margin-top:auto;margin-bottom:0;}}',
@@ -2068,7 +2098,7 @@
       if (n === 3) return [TW * 0.48, TW * 0.26, TW * 0.26];
       var w = []; for (var k = 0; k < n; k += 1) w.push(TW / n); return w;
     }
-    function drawRow(x) {
+    function drawRow(x, keepAfter) {
       var st = PDF_STYLES.TableRow; var pad = 6;
       var ws = colWidths(x);
       var cellLines = x.cells.map(function (c, k) {
@@ -2078,7 +2108,8 @@
       var nl = Math.max.apply(null, cellLines.map(function (l) { return l.length; }));
       var rowH = nl * lineH(st) + 2 * pad;
       if (x.signatures && !x.head) rowH = Math.max(rowH, 36);
-      if (y + rowH > BOTTOM) {
+      // Dernière ligne de signatures : garder la ligne qui suit sur la même page.
+      if (y + rowH + (keepAfter || 0) > BOTTOM) {
         newPage();
         if (lastHead && !x.head) { rule(INK, 1, y); drawRow(lastHead); }
       }
@@ -2102,7 +2133,8 @@
         var prev = paras[i - 1];
         if (!prev || !prev.cells) { y += 4; lastHead = null; if (!x.head) rule(INK, 1, y); }
         if (x.head) lastHead = x;
-        drawRow(x);
+        var nxt = paras[i + 1];
+        drawRow(x, (x.signatures && !x.head && !(nxt && nxt.cells)) ? 48 : 0);
         var nx = paras[i + 1];
         if (!nx || !nx.cells) y += 14;
         first = false;

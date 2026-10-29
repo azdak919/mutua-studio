@@ -117,6 +117,12 @@
         registeredOfficeCity: val('siege-ville', ''),
         coopTypeLocalId: val('coop-type', ''),
         founders: founders,
+        shares: {
+          count: val('parts-sociales', '1'),
+          value: val('valeur-part', ''),
+          currency: ((document.getElementById('valeur-part') || {}).dataset || {}).currency || '',
+        },
+        capitalMin: mins.share_capital_min || null,
       },
       mission: {
         statement: val('mission-preview', '') || (L(lang, 'Mission liée à ', 'Mission related to ') + val('domaine', L(lang, 'l’activité', 'the activity'))),
