@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
-  "generated_at": "2026-10-29T10:18:51Z",
-  "source_commit": "8d92506e2278be9d22b79f85ada23f5b73d13e54",
+  "generated_at": "2026-10-29T15:26:51Z",
+  "source_commit": "f39a5c958d08b38f8d43ac7b3a2f6d668f449769",
   "packs": {
     "ar": {
       "grade": "peer",
@@ -235,7 +235,109 @@
       "grade": "peer",
       "version": "1.0.0",
       "path": "packs/es/es@1.0.0.json",
-      "content_hash": "sha256:1aafcf6a02886f15522633ef1240bed7b3126d428a098fefc23a1784046300d1"
+      "content_hash": "sha256:724b59ef5b141162d2579ddc7f6640a9de02b6526fa9883154b911392ea9df43"
+    },
+    "es-an": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/es-an/es-an@1.0.0.json",
+      "content_hash": "sha256:42a641430684521f8fbb499df4706a42b2cfca6e00aa0efef3c465ef7a25b156"
+    },
+    "es-ar": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/es-ar/es-ar@1.0.0.json",
+      "content_hash": "sha256:41532936b2e9d55050aaabab3cf5d6edbaaa65550c659d0a6e8cc47ea4d3c1ec"
+    },
+    "es-as": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/es-as/es-as@1.0.0.json",
+      "content_hash": "sha256:25d54cf0959abcc905362433ee93d2398902f5c794ec308618f4cceb8828cee7"
+    },
+    "es-cb": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/es-cb/es-cb@1.0.0.json",
+      "content_hash": "sha256:ef37a97aac220577986960b532c022ac170752dc9fa7358654aa2fa99f62f0dc"
+    },
+    "es-cl": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/es-cl/es-cl@1.0.0.json",
+      "content_hash": "sha256:6d9794871f2fbfec1b37e246405780b53ac4e4b96fb6aed7353e06c4f64e0046"
+    },
+    "es-cm": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/es-cm/es-cm@1.0.0.json",
+      "content_hash": "sha256:608d01dded2af3a0f7e23dfee45024fecb40f067e870a5bcf6e96ceeef7c0000"
+    },
+    "es-cn": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/es-cn/es-cn@1.0.0.json",
+      "content_hash": "sha256:ebe4486d208830c0cc7fc417ec8b6aa110929bd2c89c49775dfa515c71237314"
+    },
+    "es-ct": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/es-ct/es-ct@1.0.0.json",
+      "content_hash": "sha256:a237bab2e6742581d40b3c551f5c2b88f3f038ccc6a7e96de5e352f438c0d05c"
+    },
+    "es-ex": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/es-ex/es-ex@1.0.0.json",
+      "content_hash": "sha256:d97a18322284b79e96372ae5f150fe702a41ff2fe7046463210e7ae4c1d3d7dd"
+    },
+    "es-ga": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/es-ga/es-ga@1.0.0.json",
+      "content_hash": "sha256:b6b6327b59c90f5a0d415fc8f96092ee78c266810ca56d3076b7b04732d5bcd4"
+    },
+    "es-ib": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/es-ib/es-ib@1.0.0.json",
+      "content_hash": "sha256:8423142db3f15201942a12d35b10a9924a54e71b54c97760c29d545276744ab4"
+    },
+    "es-mc": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/es-mc/es-mc@1.0.0.json",
+      "content_hash": "sha256:db0ac4b05ee8ac781a71924662704aa180ba1ed9de562ac9b128215fd9002516"
+    },
+    "es-md": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/es-md/es-md@1.0.0.json",
+      "content_hash": "sha256:4d3d58911295b2d511ab0fe0e2172cba17253c8fea5b8f705b0cf9a591c35912"
+    },
+    "es-nc": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/es-nc/es-nc@1.0.0.json",
+      "content_hash": "sha256:83cd97977f0bc70d42f249a820edc90399fc53a7b523403c6c6ff738f82cd963"
+    },
+    "es-pv": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/es-pv/es-pv@1.0.0.json",
+      "content_hash": "sha256:7545e7be3e4e46636f24398e32d0b5246f2c7b3553e0d0ff257f6e3765deade1"
+    },
+    "es-ri": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/es-ri/es-ri@1.0.0.json",
+      "content_hash": "sha256:d988b8ebd4df527101298fa9265b596ca51c9d9affe0ab187aa9c84e26ee81bc"
+    },
+    "es-vc": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/es-vc/es-vc@1.0.0.json",
+      "content_hash": "sha256:c800eca79c01120f162a13adaa9c72d905212979badb9d505990aeb5248b9566"
     },
     "eu-sce": {
       "grade": "peer",

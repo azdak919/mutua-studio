@@ -5,15 +5,15 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "95dd7110f7285d2b39d61c87b63269d0b232e87f",
-  "generatedAt": "2026-10-29T08:01:03Z",
+  "sourceCommit": "f39a5c958d08b38f8d43ac7b3a2f6d668f449769",
+  "generatedAt": "2026-10-29T15:26:51Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "ES",
   "id": "ES",
   "key": "es",
-  "name": "España (ámbito estatal)",
-  "name_en": "Spain (national scope)",
+  "name": "España (ley estatal: varias comunidades autónomas, Ceuta y Melilla)",
+  "name_en": "Spain (State law: several autonomous communities, Ceuta and Melilla)",
   "countryName": "España",
   "countryName_en": "Spain",
   "law": {
@@ -149,6 +149,128 @@
     },
     "ui": {
       "language": "es"
+    },
+    "legal_minimums": {
+      "_source": {
+        "title": "Ley 27/1999, de 16 de julio, de Cooperativas",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-15681"
+      },
+      "general_meeting_notice_days": {
+        "value": 15,
+        "article": "Art. 24.1"
+      },
+      "founding_members_min": {
+        "value": 3,
+        "article": "Art. 8"
+      },
+      "board_min_seats": {
+        "value": 3,
+        "article": "Art. 33"
+      },
+      "single_administrator_max_members": {
+        "value": 9,
+        "article": "Art. 32.1"
+      },
+      "small_coop_board": {
+        "members_max": 3,
+        "seats": 2,
+        "article": "Art. 33"
+      }
+    },
+    "sector_classification": {
+      "name": "CNAE-2025",
+      "title": "Real Decreto 10/2025, de 14 de enero, por el que se aprueba la Clasificación Nacional de Actividades Económicas 2025 (CNAE-2025)",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2025-587",
+      "sections": [
+        {
+          "code": "A",
+          "label": "Agricultura, ganadería, silvicultura y pesca"
+        },
+        {
+          "code": "B",
+          "label": "Industrias extractivas"
+        },
+        {
+          "code": "C",
+          "label": "Industria manufacturera"
+        },
+        {
+          "code": "D",
+          "label": "Suministro de energía eléctrica, gas, vapor y aire acondicionado"
+        },
+        {
+          "code": "E",
+          "label": "Suministro de agua, actividades de saneamiento, gestión de residuos y descontaminación"
+        },
+        {
+          "code": "F",
+          "label": "Construcción"
+        },
+        {
+          "code": "G",
+          "label": "Comercio al por mayor y al por menor"
+        },
+        {
+          "code": "H",
+          "label": "Transporte y almacenamiento"
+        },
+        {
+          "code": "I",
+          "label": "Hostelería"
+        },
+        {
+          "code": "J",
+          "label": "Actividades de edición, radiodifusión y producción y distribución de contenidos"
+        },
+        {
+          "code": "K",
+          "label": "Telecomunicaciones, programación informática, consultoría, infraestructura informática y otros servicios de información"
+        },
+        {
+          "code": "L",
+          "label": "Actividades financieras y de seguros"
+        },
+        {
+          "code": "M",
+          "label": "Actividades inmobiliarias"
+        },
+        {
+          "code": "N",
+          "label": "Actividades profesionales, científicas y técnicas"
+        },
+        {
+          "code": "O",
+          "label": "Actividades administrativas y servicios auxiliares"
+        },
+        {
+          "code": "P",
+          "label": "Administración pública y defensa; Seguridad Social obligatoria"
+        },
+        {
+          "code": "Q",
+          "label": "Educación"
+        },
+        {
+          "code": "R",
+          "label": "Actividades sanitarias y de servicios sociales"
+        },
+        {
+          "code": "S",
+          "label": "Actividades artísticas, deportivas y de entretenimiento"
+        },
+        {
+          "code": "T",
+          "label": "Otros servicios"
+        },
+        {
+          "code": "U",
+          "label": "Actividades de los hogares como empleadores de personal doméstico y como productores de bienes y servicios para uso propio"
+        },
+        {
+          "code": "V",
+          "label": "Organismos extraterritoriales"
+        }
+      ]
     }
   },
   "types": [
@@ -251,10 +373,10 @@
   "lang": "es",
   "langDefault": "es",
   "uiLang": "es",
-  "province": "España (ámbito estatal)",
+  "province": "España (ley estatal: varias comunidades autónomas, Ceuta y Melilla)",
   "countryCodes": "es",
   "stateNames": [
-    "españa (ámbito estatal)"
+    "españa (ley estatal: varias comunidades autónomas, ceuta y melilla)"
   ],
   "regionMode": "text",
   "regionLabelFr": "Région",
@@ -292,5 +414,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:1aafcf6a02886f15522633ef1240bed7b3126d428a098fefc23a1784046300d1"
+  "contentHash": "sha256:724b59ef5b141162d2579ddc7f6640a9de02b6526fa9883154b911392ea9df43"
 }
