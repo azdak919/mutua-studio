@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
-  "generated_at": "2026-10-29T18:13:40Z",
-  "source_commit": "986df7d7d22efb6fcfc7ad4fb614aa3dd8f0c028",
+  "generated_at": "2026-10-29T19:27:30Z",
+  "source_commit": "84629423f8894e19f9b9f87274863da0fd09e53a",
   "packs": {
     "ar": {
       "grade": "peer",
@@ -169,7 +169,7 @@
       "grade": "peer",
       "version": "1.0.0",
       "path": "packs/ca-sk/ca-sk@1.0.0.json",
-      "content_hash": "sha256:4e321bf71830c78c3b23919a745d729f381d749eedbf25a7f35dfbe2563db428"
+      "content_hash": "sha256:96f37063feb59c9d67c58364fe9b227ea0a6857c76fe6fb7284777a286f5c8a5"
     },
     "ca-yt": {
       "grade": "peer",
@@ -429,6 +429,24 @@
       "path": "packs/il/il@1.0.0.json",
       "content_hash": "sha256:72fd53c3ba7ab7a33dc5188af79ef98e5b09e48ae2df995914f436013c32a477"
     },
+    "in-gj": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/in-gj/in-gj@1.0.0.json",
+      "content_hash": "sha256:96533caf73ecb38300970a7c5cbb4b80ed29774fbf02d4fb39a1c6584a984699"
+    },
+    "in-hr": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/in-hr/in-hr@1.0.0.json",
+      "content_hash": "sha256:df1c697640a626b86bd089ab26742a24fd68b2b683d53444b95c7dc724596006"
+    },
+    "in-kl": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/in-kl/in-kl@1.0.0.json",
+      "content_hash": "sha256:1b26e06c6969eea9b38bad98ac1d1f78b422a6b35089c699d958af3c840c9339"
+    },
     "in-mh": {
       "grade": "peer",
       "version": "1.0.0",
@@ -440,6 +458,12 @@
       "version": "1.0.0",
       "path": "packs/in-multi/in-multi@1.0.0.json",
       "content_hash": "sha256:f8824cf66ec83add19d596212d407ee266119cb8d3afb869521e35d794592cb9"
+    },
+    "in-tg": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/in-tg/in-tg@1.0.0.json",
+      "content_hash": "sha256:9c899e948c5561b8104acbb9fba642726385ecc0834293c795239404ea191d79"
     },
     "is": {
       "grade": "peer",
@@ -548,6 +572,12 @@
       "version": "1.0.0",
       "path": "packs/pk-kp/pk-kp@1.0.0.json",
       "content_hash": "sha256:93c42d0c7a98ecfd72d2d3a95b6b46fcd9101d8b1ed323e1624878e118d10bda"
+    },
+    "pk-sd": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/pk-sd/pk-sd@1.0.0.json",
+      "content_hash": "sha256:f7bb19b4c0ed9608e7e8b55289e5c216dae2300987e8ac9a16c6ee3efe4cd2de"
     },
     "pl": {
       "grade": "peer",

@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "generated_at": "2026-10-29T18:13:40Z",
+  "generated_at": "2026-10-29T19:27:30Z",
   "jurisdictions": [
     {
       "id": "ar",
@@ -608,7 +608,7 @@
       "name": "Saskatchewan",
       "name_en": "Saskatchewan",
       "country": "CA",
-      "law": "The Co-operatives Act, 1996 (Saskatchewan)",
+      "law": "The Co-operatives Act, 1996",
       "grade": "peer",
       "status": "active",
       "last_verified": null,
@@ -1608,6 +1608,72 @@
       ]
     },
     {
+      "id": "in-gj",
+      "key": "in-gj",
+      "name": "Gujarat",
+      "name_en": "Gujarat",
+      "country": "IN",
+      "law": "Gujarat Co-operative Societies Act, 1961",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=in-gj",
+      "path": "IN/GJ",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "en",
+      "lang_official": [
+        "en"
+      ]
+    },
+    {
+      "id": "in-hr",
+      "key": "in-hr",
+      "name": "Haryana",
+      "name_en": "Haryana",
+      "country": "IN",
+      "law": "Haryana Co-operative Societies Act, 1984",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=in-hr",
+      "path": "IN/HR",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "en",
+      "lang_official": [
+        "en"
+      ]
+    },
+    {
+      "id": "in-kl",
+      "key": "in-kl",
+      "name": "Kerala",
+      "name_en": "Kerala",
+      "country": "IN",
+      "law": "Kerala Co-operative Societies Act, 1969",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=in-kl",
+      "path": "IN/KL",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "en",
+      "lang_official": [
+        "en"
+      ]
+    },
+    {
       "id": "in-mh",
       "key": "in-mh",
       "name": "Maharashtra (Inde)",
@@ -1650,6 +1716,28 @@
       "lang_default": "en",
       "lang_official": [
         "hi",
+        "en"
+      ]
+    },
+    {
+      "id": "in-tg",
+      "key": "in-tg",
+      "name": "Telangana",
+      "name_en": "Telangana",
+      "country": "IN",
+      "law": "Telangana Co-operative Societies Act, 1964",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=in-tg",
+      "path": "IN/TG",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "en",
+      "lang_official": [
         "en"
       ]
     },
@@ -2045,6 +2133,28 @@
       "last_verified": null,
       "generatorUrl": "web/generate.html?jur=pk-kp",
       "path": "PK/KP",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "en",
+      "lang_official": [
+        "en"
+      ]
+    },
+    {
+      "id": "pk-sd",
+      "key": "pk-sd",
+      "name": "Sindh",
+      "name_en": "Sindh",
+      "country": "PK",
+      "law": "Sindh Co-operative Societies Act, 2020",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=pk-sd",
+      "path": "PK/SD",
       "usable_in_studio": true,
       "runtime_readiness": {
         "status": "ready",
@@ -4193,7 +4303,7 @@
       "name": "Saskatchewan",
       "name_en": "Saskatchewan",
       "country": "CA",
-      "law": "The Co-operatives Act, 1996 (Saskatchewan)",
+      "law": "The Co-operatives Act, 1996",
       "grade": "peer",
       "status": "active",
       "last_verified": null,
@@ -5193,6 +5303,72 @@
       ]
     },
     {
+      "id": "in-gj",
+      "key": "in-gj",
+      "name": "Gujarat",
+      "name_en": "Gujarat",
+      "country": "IN",
+      "law": "Gujarat Co-operative Societies Act, 1961",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=in-gj",
+      "path": "IN/GJ",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "en",
+      "lang_official": [
+        "en"
+      ]
+    },
+    {
+      "id": "in-hr",
+      "key": "in-hr",
+      "name": "Haryana",
+      "name_en": "Haryana",
+      "country": "IN",
+      "law": "Haryana Co-operative Societies Act, 1984",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=in-hr",
+      "path": "IN/HR",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "en",
+      "lang_official": [
+        "en"
+      ]
+    },
+    {
+      "id": "in-kl",
+      "key": "in-kl",
+      "name": "Kerala",
+      "name_en": "Kerala",
+      "country": "IN",
+      "law": "Kerala Co-operative Societies Act, 1969",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=in-kl",
+      "path": "IN/KL",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "en",
+      "lang_official": [
+        "en"
+      ]
+    },
+    {
       "id": "in-mh",
       "key": "in-mh",
       "name": "Maharashtra (Inde)",
@@ -5235,6 +5411,28 @@
       "lang_default": "en",
       "lang_official": [
         "hi",
+        "en"
+      ]
+    },
+    {
+      "id": "in-tg",
+      "key": "in-tg",
+      "name": "Telangana",
+      "name_en": "Telangana",
+      "country": "IN",
+      "law": "Telangana Co-operative Societies Act, 1964",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=in-tg",
+      "path": "IN/TG",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "en",
+      "lang_official": [
         "en"
       ]
     },
@@ -5630,6 +5828,28 @@
       "last_verified": null,
       "generatorUrl": "web/generate.html?jur=pk-kp",
       "path": "PK/KP",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "en",
+      "lang_official": [
+        "en"
+      ]
+    },
+    {
+      "id": "pk-sd",
+      "key": "pk-sd",
+      "name": "Sindh",
+      "name_en": "Sindh",
+      "country": "PK",
+      "law": "Sindh Co-operative Societies Act, 2020",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=pk-sd",
+      "path": "PK/SD",
       "usable_in_studio": true,
       "runtime_readiness": {
         "status": "ready",
@@ -7173,9 +7393,9 @@
   ],
   "in_test": [],
   "counts": {
-    "total": 160,
-    "peer": 160,
+    "total": 165,
+    "peer": 165,
     "SX": 0,
-    "ready": 160
+    "ready": 165
   }
 }
