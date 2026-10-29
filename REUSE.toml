@@ -1,0 +1,27 @@
+version = 1
+SPDX-PackageName = "mutua-studio"
+SPDX-PackageDownloadLocation = "https://github.com/azdak919/mutua-studio"
+
+[[annotations]]
+path = ["**"]
+precedence = "closest"
+SPDX-FileCopyrightText = "azdak919"
+SPDX-License-Identifier = "AGPL-3.0-only"
+
+[[annotations]]
+path = ["**/*.md"]
+precedence = "closest"
+SPDX-FileCopyrightText = "azdak919"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = ["web/assets/design-system/mutua.css", "web/assets/design-system/mutua-tokens.css", "web/assets/design-system/mutua.js", "web/assets/design-system/projection.json"]
+precedence = "override"
+SPDX-FileCopyrightText = "azdak919"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = ["LICENSE", "LICENSES/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "Auteurs respectifs des licences"
+SPDX-License-Identifier = "LicenseRef-Not-Copyrightable"
