@@ -206,8 +206,13 @@ async function checkOne(browser, j) {
     const brd = new RegExp(sp(X.board).replace(sp('{n}'), '(\\d+)'));
     const seats = text.match(brd) || (text.includes(X.single) ? [null, '1'] : null);
     if (!text.includes(X.glance)) fail('structure', `page « ${X.glance} » absente`);
-    if (!/(^|\n)\s*\d{4} Mutua · CC0 1\.0\s+\d+ \/ \d+/m.test(text)) fail('structure', 'pied « © année Mutua » absent');
-    if (/Charles Tison|tison\.pro/.test(text)) fail('structure', 'nom ou courriel personnel dans le document');
+    if (!/(^|\n)\s*\d{4}(–\d{4})? Mutua · [^\n]+ · CC0 1\.0\s+\d+ \/ \d+/m.test(text)) fail('structure', 'pied « © année Mutua » absent');
+    {
+      const pagesT = text.split('\f');
+      const hits = pagesT.map((pg, i) => (pg.match(/Charles Tison · charles@tison\.pro/g) || []).length ? i + 1 : 0).filter(Boolean);
+      const n = (text.match(/Charles Tison/g) || []).length;
+      if (n !== 1 || hits.join() !== '2') fail('structure', `crédit attendu une fois en page 2 (trouvé ${n} fois, pages ${hits.join(',') || 'aucune'})`);
+    }
     if (!seats || +seats[1] < (legal.min.single_administrator_max_members ? 1 : Math.min(3, legal.founders)) || +seats[1] > 15) fail('chiffres', `taille du conseil invalide (${seats && seats[1]})`);
     if (!res.currency) fail('chiffres', `devise inconnue pour la part sociale (${res.shareLabel})`);
     // 5. Jargon

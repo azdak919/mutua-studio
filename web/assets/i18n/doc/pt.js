@@ -292,6 +292,8 @@
     "Articles of incorporation": "Ato constitutivo",
     "Member handbook#2": "Guia para os cooperadores",
     "Section required by the jurisdiction profile — content to complete.": "Secção exigida pelo perfil da jurisdição — conteúdo a completar.",
+    "Made with ❤ in Québec": "Feito com ❤ no Quebec",
+    "Mutua — designed by {name} · {email}": "Mutua — concebido por {name} · {email}",
     "Mutua prepared this document automatically from your answers and the public laws of the chosen territory.": "A Mutua preparou este documento automaticamente a partir das suas respostas e das leis públicas do território escolhido.",
     "It is not legal advice and does not replace advice from a professional. Have it reviewed before any official filing.": "Não constitui aconselhamento jurídico nem substitui o parecer de um profissional. Mande-o rever antes de qualquer entrega oficial.",
     "Applicable law always prevails over this document. No compliance is certified automatically.": "O direito aplicável prevalece sempre sobre este documento. Nenhuma conformidade é certificada automaticamente.",

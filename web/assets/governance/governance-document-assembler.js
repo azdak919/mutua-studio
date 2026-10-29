@@ -15,9 +15,23 @@
     name: 'Mutua',
     symbol: '\u{1F12F}', // 🄯 copyleft ; dessiné à part (aucune police embarquée ne l'a)
     license: { short: 'CC0 1.0', spdx: 'CC0-1.0', url: 'https://creativecommons.org/publicdomain/zero/1.0/' },
-    // « <année de génération> Mutua · CC0 1.0 » ; chaque rendu ajoute le symbole devant et le numéro de page.
-    footer: function (when) {
-      return (when instanceof Date ? when : new Date()).getFullYear() + ' Mutua · ' + DOC_BRAND.license.short;
+    // Année de création : premier commit des dépôts Mutua (mutua-studio, 14 juin 2026).
+    createdYear: 2026,
+    // Origine : projet lancé au Québec (premier territoire, ca-qc). ❤ dessiné en vecteur dans le PDF.
+    origin: 'Made with ❤ in Québec',
+    heart: '❤',
+    // Crédit : page 2 seulement, une seule fois, dans la langue du document.
+    credit: { name: 'Charles Tison', email: 'charles@tison.pro', key: 'Mutua — designed by {name} · {email}' },
+    // « <création>–<année> Mutua · Projet né au Québec · CC0 1.0 » ; chaque rendu ajoute 🄯 devant et le numéro de page.
+    footer: function (when, lang) {
+      var y = (when instanceof Date ? when : new Date()).getFullYear();
+      var years = y > DOC_BRAND.createdYear ? DOC_BRAND.createdYear + '–' + y : String(y);
+      var origin = DI ? DI.t(lang || 'en', DOC_BRAND.origin) : DOC_BRAND.origin;
+      return years + ' Mutua · ' + origin + ' · ' + DOC_BRAND.license.short;
+    },
+    creditLine: function (lang) {
+      var c = DOC_BRAND.credit;
+      return DI ? DI.t(lang || 'en', c.key, { name: c.name, email: c.email }) : c.key.replace('{name}', c.name).replace('{email}', c.email);
     },
   };
   var DI = global.MutuaDocI18n;
@@ -663,11 +677,12 @@
         return;
       }
       if (s.id === 'notice') {
-        // Le crédit d'auteur figure uniquement dans le pied de page.
+        // Crédit de conception : une seule fois, en bas de la page 2 (jamais dans le pied ni la couverture).
         blocks.push({
           type: 'legalNotice',
           title: s.title,
           paragraphs: (s.blocks || []).map(function (b) { return b && b.text; }).filter(Boolean),
+          credit: DOC_BRAND.creditLine(lang),
         });
         return;
       }
@@ -677,7 +692,7 @@
     });
 
     // Pied : « Mutua » seulement (repris en bas de chaque page du PDF, avec le numéro de page).
-    var footerLines = [DOC_BRAND.footer(new Date())];
+    var footerLines = [DOC_BRAND.footer(new Date(), lang)];
     blocks.push({ type: 'docFooter', lines: footerLines });
 
     return {
@@ -1132,6 +1147,10 @@
       } else if (b.type === 'legalNotice') {
         parts.push('<section class="master-legal-notice" aria-label="' + tx(b.title) + '"><h2>' + tx(b.title) + '</h2>');
         (b.paragraphs || []).forEach(function (pt) { parts.push('<p>' + tx(pt) + '</p>'); });
+        if (b.credit) {
+          var em = DOC_BRAND.credit.email;
+          parts.push('<p class="master-credit">' + tx(b.credit).replace(em, '<a href="mailto:' + em + '">' + em + '</a>') + '</p>');
+        }
         parts.push('</section>');
       } else if (b.type === 'toc') {
         // Plain list — items already carry their section numbers (avoid double numbering)
@@ -1196,7 +1215,7 @@
           if (i === 0) {
             // Ligne de marque : symbole copyleft (© en miroir, rendu partout) et licence cliquable.
             var lic = DOC_BRAND.license;
-            var h = tx(ln).replace(lic.short, '<a href="' + lic.url + '" rel="license">' + lic.short + '</a>');
+            var h = tx(ln).replace(DOC_BRAND.heart, '<span class="heart" aria-label="love" style="color:#dc2626">' + DOC_BRAND.heart + '</span>').replace(lic.short, '<a href="' + lic.url + '" rel="license">' + lic.short + '</a>');
             parts.push('<div class="master-brand"><span class="copyleft" aria-label="copyleft" style="display:inline-block;transform:scaleX(-1)">©</span> ' + h + '</div>');
           } else parts.push('<div>' + tx(ln) + '</div>');
         });
@@ -1286,6 +1305,7 @@
       } else if (b.type === 'legalNotice') {
         p('LegalNoticeTitle', b.title || '');
         var lp = b.paragraphs || [];
+        if (b.credit) lp = lp.concat([b.credit]);
         lp.forEach(function (pt, k) { p(k === lp.length - 1 ? 'LegalNoticeEnd' : 'Body', pt); });
       } else if (b.type === 'toc') {
         p('Heading_20_1', b.title || 'TOC');
@@ -1494,6 +1514,7 @@
     var curL = baseL;
     function p(style, text, opts) {
       var x = { style: style, text: String(text == null ? '' : text), lang: curL, breakBefore: breakNext || !!(opts && opts.breakBefore) };
+      if (opts && opts.link) x.link = opts.link;
       if (opts && opts.cells) { x.cells = opts.cells.map(function (c) { return String(c == null ? '' : c); }); x.head = !!opts.head; x.facts = !!opts.facts; x.signatures = !!opts.signatures; }
       out.push(x);
       breakNext = false;
@@ -1510,6 +1531,7 @@
       } else if (b.type === 'legalNotice') {
         p('NoticeTitle', b.title || '', { breakBefore: true });
         (b.paragraphs || []).forEach(function (pt) { p('Body', pt); });
+        if (b.credit) p('Note', b.credit, { link: 'mailto:' + DOC_BRAND.credit.email });
         breakNext = true;
       } else if (b.type === 'toc') {
         p('FrontTitle', b.title || '', { breakBefore: true });
@@ -2001,7 +2023,8 @@
       return o;
     });
     var allText = [];
-    paras.forEach(function (x) { allText.push(x.text || ''); if (x.cells) allText = allText.concat(x.cells); });
+    // ❤ du pied : dessiné en vecteur, hors police.
+    paras.forEach(function (x) { allText.push(x.style === 'Footer' ? String(x.text || '').split(DOC_BRAND.heart).join('') : (x.text || '')); if (x.cells) allText = allText.concat(x.cells); });
     allText.push(pdfText(doc.title || ''));
     var safe = allText.every(pdfSafe);
     if (!safe && !fonts) return null;
@@ -2107,6 +2130,7 @@
       lines.forEach(function (ln) {
         if (y + lineH(st) > BOTTOM) { newPage(); font(st); y0 = y; }
         textAt(ln, M + indent, W - M, y + st.size);
+        if (x.link && typeof pdf.link === 'function') pdf.link(M + indent, y, TW - indent, lineH(st), { url: x.link });
         y += lineH(st);
       });
       if (st.bar) { pdf.setDrawColor(INK[0], INK[1], INK[2]); pdf.setLineWidth(2.5); pdf.line(M + 1, Math.max(TOP, y0 - 14), M + 1, y); }
@@ -2132,10 +2156,24 @@
           prev = pt;
         }
         var tx0 = M + 2 * r + fs * 0.3;
-        textAt(footLine, tx0, W - M - 60, H - 34);
+        var wOf = function (t) { return uw && uw.width ? uw.width(t) : pdf.getTextWidth(t); };
+        var hp = footLine.indexOf(DOC_BRAND.heart);
+        if (hp < 0) textAt(footLine, tx0, W - M - 60, H - 34);
+        else {
+          // Texte avant, cœur vectoriel rouge, texte après (aucune police embarquée n'a ❤).
+          var pre = footLine.slice(0, hp), post = footLine.slice(hp + 1);
+          textAt(pre, tx0, W - M - 60, H - 34);
+          var hx = tx0 + wOf(pre), hs = fs * 0.72, hy = H - 34 - fs * 0.62;
+          pdf.setFillColor(220, 38, 38);
+          pdf.circle(hx + hs * 0.27, hy + hs * 0.27, hs * 0.26, 'F');
+          pdf.circle(hx + hs * 0.73, hy + hs * 0.27, hs * 0.26, 'F');
+          pdf.triangle(hx + hs * 0.02, hy + hs * 0.36, hx + hs * 0.98, hy + hs * 0.36, hx + hs * 0.5, hy + hs * 0.95, 'F');
+          font(PDF_STYLES.Footer);
+          textAt(post, hx + hs, W - M - 60, H - 34);
+        }
         var lic = DOC_BRAND.license, at = footLine.indexOf(lic.short);
         if (at >= 0 && typeof pdf.link === 'function') {
-          var wPre = uw && uw.width ? uw.width(footLine.slice(0, at)) : pdf.getTextWidth(footLine.slice(0, at));
+          var wPre = wOf(footLine.slice(0, at).replace(DOC_BRAND.heart, '')) + (hp >= 0 ? fs * 0.72 : 0);
           var wLic = uw && uw.width ? uw.width(lic.short) : pdf.getTextWidth(lic.short);
           pdf.link(tx0 + wPre, H - 34 - fs, wLic, fs * 1.2, { url: lic.url });
         }

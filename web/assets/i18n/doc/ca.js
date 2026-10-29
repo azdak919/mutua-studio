@@ -292,6 +292,8 @@
     "Articles of incorporation": "Estatuts socials",
     "Member handbook#2": "Guia per als socis",
     "Section required by the jurisdiction profile — content to complete.": "Secció exigida pel perfil de la jurisdicció — contingut per completar.",
+    "Made with ❤ in Québec": "Fet amb ❤ al Quebec",
+    "Mutua — designed by {name} · {email}": "Mutua — dissenyat per {name} · {email}",
     "Mutua prepared this document automatically from your answers and the public laws of the chosen territory.": "Mutua ha preparat aquest document automàticament a partir de les vostres respostes i de les lleis públiques del territori escollit.",
     "It is not legal advice and does not replace advice from a professional. Have it reviewed before any official filing.": "No constitueix assessorament jurídic ni substitueix el consell d’un professional. Feu-lo revisar abans de qualsevol presentació oficial.",
     "Applicable law always prevails over this document. No compliance is certified automatically.": "El dret aplicable sempre preval sobre aquest document. No es certifica automàticament cap conformitat.",
