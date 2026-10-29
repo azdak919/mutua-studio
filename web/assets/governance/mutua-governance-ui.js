@@ -252,44 +252,28 @@
     host.innerHTML = '';
     var sum = report.summary || {};
     var lang = resolveFormLang();
-    host.appendChild(el('div', { className: 'coherence-box' }, [
-      el('p', { text: L(lang,
-        'Contrôle de résilience — signaux de conception.',
-        'Resilience check — design signals.') }),
-      el('p', { text: L(lang,
-        'Couverts : ' + (sum.covered || 0) + ' · Partiels : ' + (sum.partial || 0) +
-        ' · Non couverts : ' + (sum.notCovered || 0) + ' · Contradictions : ' + (sum.contradictory || 0),
-        'Covered: ' + (sum.covered || 0) + ' · Partial: ' + (sum.partial || 0) +
-        ' · Not covered: ' + (sum.notCovered || 0) + ' · Contradictions: ' + (sum.contradictory || 0)) }),
-    ]));
-
-    var ul = el('ul', { className: 'gov-scenario-list' });
-    (report.scenarios || []).forEach(function (s) {
-      var li = el('li', {});
-      li.appendChild(el('span', { className: statusClass(s.status), text: s.status }));
-      li.appendChild(document.createTextNode(' ' + (s.title || s.id)));
-      if (s.explanation) {
-        li.appendChild(el('div', { className: 'text-sm text-muted', text: s.explanation }));
-      }
-      ul.appendChild(li);
-    });
-    host.appendChild(ul);
-
+    var total = (report.scenarios || []).length;
+    host.appendChild(el('p', { text: L(lang,
+      'Sur ' + total + ' situations types, ' + (sum.covered || 0) + ' sont déjà prévues par vos règles.',
+      'Of ' + total + ' typical situations, ' + (sum.covered || 0) + ' are already handled by your rules.') }));
+    var gaps = (report.scenarios || []).filter(function (s) { return String(s.status).toUpperCase() !== 'COVERED'; });
+    if (gaps.length) {
+      host.appendChild(el('p', { text: L(lang, 'À préciser par votre assemblée :', 'For your assembly to settle:') }));
+      var ul = el('ul', { className: 'gov-scenario-list' });
+      gaps.forEach(function (s) { ul.appendChild(el('li', { text: s.title || '' })); });
+      host.appendChild(ul);
+    }
     if (report.contradictions && report.contradictions.length) {
-      host.appendChild(el('h4', { text: 'Contradictions détectées' }));
       var cul = el('ul', {});
-      report.contradictions.forEach(function (c) {
-        cul.appendChild(el('li', { text: '[' + c.severity + '] ' + c.code + ' — ' + c.message }));
-      });
+      report.contradictions.forEach(function (c) { cul.appendChild(el('li', { text: c.message })); });
+      host.appendChild(el('p', { text: L(lang, 'Règles qui se contredisent :', 'Rules that conflict:') }));
       host.appendChild(cul);
     }
-
-    // Power map
     var dist = MutuaGovernance.powerDistributionView(model);
-    host.appendChild(el('h4', { text: 'Répartition du pouvoir' }));
+    var lab = function (p) { return p.label || ''; };
     host.appendChild(el('div', { className: 'coherence-box' }, [
-      el('p', { text: 'Assemblée (réservés en gras conceptuel) : ' + dist.assembly.map(function (p) { return p.id + (p.reserved ? '*' : ''); }).join(', ') }),
-      el('p', { text: 'Conseil : ' + dist.board.map(function (p) { return p.id; }).join(', ') }),
+      el('p', { text: L(lang, 'Assemblée des membres : ', 'Members’ meeting: ') + dist.assembly.map(lab).filter(Boolean).join(', ') }),
+      el('p', { text: L(lang, 'Conseil : ', 'Board: ') + dist.board.map(lab).filter(Boolean).join(', ') }),
     ]));
 
     return report;
