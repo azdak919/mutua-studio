@@ -112,7 +112,8 @@ test('dossier: summary, single legal notice on page 2, anti-capture, no in-body 
   }
   const foot = doc.blocks[doc.blocks.length - 1];
   assert.strictEqual(foot.type, 'docFooter', 'footer last');
-  assert.deepStrictEqual(foot.lines, ['Mutua'], 'footer is « Mutua » only');
+  assert.deepStrictEqual(foot.lines, [new Date().getFullYear() + ' Mutua · CC0 1.0'], 'footer is « year Mutua · licence » only');
+  assert.ok(/rel="license"/.test(html) && /creativecommons\.org\/publicdomain\/zero\/1\.0/.test(html), 'licence link in HTML footer');
   assert.ok(!/Charles Tison|tison\.pro/.test(html), 'no personal name or email in the document');
   for (const jargon of [/Mutua safeguard/i, /Local law prevails/i, /Data fingerprint/i, /Open questions/i, /Coherence review/i, /Annex — Document hierarchy/i]) {
     assert.ok(!jargon.test(html), 'no internal wording: ' + jargon);
