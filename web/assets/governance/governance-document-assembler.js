@@ -85,14 +85,11 @@
     'dissolution',
     'optional_policies',
     'member_handbook',
-    'coherence',
     'resilience',
-    'open_questions',
     'sources',
     'version_history',
     'adoption',
     'annex_power_matrix',
-    'annex_internal_modules',
   ];
 
   var REMOVED_SECTIONS = ['epistemic_claims', 'professional_validation'];
@@ -680,7 +677,7 @@
     var out = {};
 
     function CO(source, text) {
-      return { type: 'callout', source: source, label: sourceLabel(source, lang), text: text };
+      void sourceLabel; return { type: 'callout', source: source, label: '', text: text };
     }
     function P(text) { return { type: 'p', text: text }; }
     function N(text) { return { type: 'note', text: text }; }
@@ -739,11 +736,8 @@
       return humanId(p.id, lang) + ' → ' + humanId(p.ownerBodyCanonical || p.ownerBody || 'general_assembly', lang);
     });
     out.executive_summary = {
-      title: fr ? 'Synthèse fondateurs (une page)' : 'Founders’ one-page summary',
+      title: fr ? 'Synthèse' : 'Summary',
       blocks: [
-        CO('mutua_safeguard', fr
-          ? 'Cinq principes de conception.'
-          : 'Five design principles.'),
         OL(fr
           ? [
             'Mission protégée — modification réservée à l’assemblée.',
@@ -812,9 +806,6 @@
           ? ((fr ? 'Activité : ' : 'Activity: ') + identity.sector)
           : (fr ? 'Activité à préciser.' : 'Activity to be specified.')),
         identity.theme ? P((fr ? 'Thème d’identité : ' : 'Identity theme: ') + identity.theme) : null,
-        CO('organization_choice', fr
-          ? 'Les choix de projet reflètent les intentions des fondateurs.'
-          : 'Project choices reflect the founders’ intentions.'),
       ].filter(Boolean),
     };
 
@@ -849,9 +840,6 @@
     out.legal_framework = {
       title: fr ? 'Cadre juridique et territoire' : 'Legal framework and territory',
       blocks: [
-        P(fr
-          ? 'Ce dossier est rédigé selon la loi du territoire indiquée ci-dessous.'
-          : 'This dossier is drafted under the territory’s law shown below.'),
         KV([
           [fr ? 'Territoire' : 'Territory', territoryLabel(packMeta.leafId || model.jurisdictionLeafId, lang)],
           packMeta.lawName
@@ -890,9 +878,6 @@
         CO('mutua_safeguard', fr
           ? 'Les compétences réservées de l’assemblée ne se délèguent pas. Détail : {{ref:annex_power_matrix}}.'
           : 'Assembly reserved powers are not delegated. Detail: {{ref:annex_power_matrix}}.'),
-        P(fr
-          ? 'La matrice complète des pouvoirs figure en annexe pour éviter de dupliquer les règles ici.'
-          : 'The full power matrix appears in the annex to avoid duplicating rules here.'),
       ],
     };
 
@@ -1004,9 +989,6 @@
         OL(fr
           ? ['Avis écrit', 'Faits', 'Délai de réponse', 'Droit de répondre', 'Décideur impartial', 'Décision motivée', 'Sanction proportionnelle', 'Appel', 'Confidentialité', 'Dossier']
           : ['Written notice', 'Facts', 'Response time', 'Right to respond', 'Impartial decision-maker', 'Reasoned decision', 'Proportional sanction', 'Appeal', 'Confidentiality', 'Record']),
-        CO('mutua_safeguard', fr
-          ? 'Modèle adaptable. Voir aussi {{ref:resilience}}.'
-          : 'Adaptable model. See also {{ref:resilience}}.'),
       ],
     };
 
@@ -1083,8 +1065,8 @@
           ]));
           if (pm.contentSummary) acc.push(P(pm.contentSummary));
           acc.push(CO('optional_content', fr
-            ? 'Politique volontaire — elle ne remplace pas la mission ni les statuts. Voir aussi la hiérarchie en {{ref:annex_internal_modules}}.'
-            : 'Voluntary policy — it does not replace the mission or articles. See hierarchy in {{ref:annex_internal_modules}}.'));
+            ? 'Politique volontaire — elle ne remplace pas la mission ni les statuts.'
+            : 'Voluntary policy — it does not replace the mission or articles.'));
           return acc;
         }, [])
         : [P(fr ? 'Aucune politique optionnelle sélectionnée.' : 'No optional policy selected.')],
@@ -1093,9 +1075,6 @@
     out.member_handbook = {
       title: fr ? 'Manuel explicatif destiné aux membres' : 'Explanatory member handbook',
       blocks: [
-        P(fr
-          ? 'Résumé du quotidien. En cas d’écart, les sections normatives priment ({{ref:identity_mission}} à {{ref:dissolution}}). Pas de deuxième vérité.'
-          : 'Day-to-day summary. If wording differs, normative sections prevail ({{ref:identity_mission}} to {{ref:dissolution}}). No second truth.'),
         UL(fr
           ? ['Un membre, une voix.', 'Le conseil gère le courant ; l’assemblée garde la mission.', 'Conflits d’intérêts déclarés et récusation.', 'Urgences ratifiées dans les délais.']
           : ['One member, one vote (subject to legal classes).', 'Board runs day-to-day; assembly keeps the mission.', 'Conflicts disclosed with recusal.', 'Emergencies ratified on time.']),
@@ -1130,9 +1109,6 @@
     var nContra = sum.contradictory || byStatus.CONTRADICTORY.length || 0;
     var nMiss = sum.notCovered || byStatus.NOT_COVERED.length || 0;
     var resilienceBlocks = [
-      CO('recommendation', fr
-        ? 'Contrôle automatique sur des situations types.'
-        : 'Automatic check against typical situations.'),
       P(fr
         ? ('Sur ' + scenarios.length + ' situations types : '
           + nCovered + ' couvertes, '
@@ -1248,35 +1224,17 @@
       title: fr ? 'Sources et références' : 'Sources and references',
       blocks: [
         UL([
-          fr ? 'Cadre Mutua Standard (principes et modèles de gouvernance)' : 'Mutua Standard framework (principles and governance models)',
           (fr ? 'Territoire : ' : 'Territory: ') + territoryLabel(packMeta.leafId || model.jurisdictionLeafId, lang),
-          (fr ? 'Référence des données : ' : 'Data reference: ') + (packMeta.leafId || '—') + ' · v' + (packMeta.packVersion || '—'),
           packMeta.lawName ? ((fr ? 'Loi : ' : 'Law: ') + packMeta.lawName) : null,
           packMeta.officialSource || packMeta.sourceUrl || null,
         ]),
-        // Technical provenance for professionals / maintainers (end of doc only)
-        N(fr
-          ? 'Traçabilité technique (pour l’utilisateur ou le dépositaire) :'
-          : 'Technical provenance (for users / custodians):'),
-        KV([
-          [fr ? 'Empreinte des données' : 'Data fingerprint', packMeta.contentHash || packMeta.packHash || '—'],
-          packMeta.sourceCommit
-            ? [fr ? 'Révision source' : 'Source revision', String(packMeta.sourceCommit).slice(0, 12)]
-            : null,
-          packMeta.lastVerified
-            ? [fr ? 'Dernière vérification' : 'Last verified', packMeta.lastVerified]
-            : null,
-          [fr ? 'Généré le' : 'Generated', localizedDate(ctx.generatedAt, lang)],
-        ].filter(Boolean)),
+        P((fr ? 'Généré le ' : 'Generated ') + localizedDate(ctx.generatedAt, lang)),
       ],
     };
 
     out.version_history = {
       title: fr ? 'Historique des versions' : 'Version history',
       blocks: [
-        P(fr
-          ? 'Champs : version, date, nature, organe, vote, entrée en vigueur, version remplacée, attestation (sans signature fictive).'
-          : 'Fields: version, date, nature, body, vote, effective date, replaced version, attestation (no fake signatures).'),
       ].concat((ctx.versionHistory || []).map(function (h) {
         return KV([
           [fr ? 'Version' : 'Version', h.version || '—'],
@@ -1295,9 +1253,7 @@
       title: fr ? 'Adoption et signatures' : 'Adoption and signatures',
       blocks: [
         !ctx.isAdopted
-          ? CO('open_question', fr
-            ? 'Ce document n’est pas marqué comme adopté. Ne pas ajouter de signatures fictives.'
-            : 'This document is not marked adopted. Do not add fictitious signatures.')
+          ? null
           : N(fr ? 'Version adoptée — conserver les preuves hors Mutua si requis.' : 'Adopted version — retain evidence outside Mutua if required.'),
         P(fr
           ? 'Organe compétent : ____________    Date d’adoption : ____________    Entrée en vigueur : ____________'
@@ -1305,17 +1261,11 @@
         P(fr
           ? 'Résultat du vote (si pertinent) : ____________    Attestation : ____________'
           : 'Vote result (if any): ____________    Attestation: ____________'),
-        N(fr
-          ? 'Les champs vides sont volontaires. Mutua ne génère pas de signatures.'
-          : 'Blank fields are intentional. Mutua does not generate signatures.'),
-      ],
+      ].filter(Boolean),
     };
 
     // Power matrix annex — human labels only
     var powerBlocks = [
-      P(fr
-        ? 'Annexe de référence : qui décide de quoi.'
-        : 'Reference annex: who decides what.'),
     ];
     if (powers.length) {
       powerBlocks.push(UL(powers.map(function (p) {
@@ -1453,7 +1403,7 @@
         parts.push('</tbody></table></div>');
       } else if (b.type === 'callout') {
         parts.push('<aside class="master-callout master-callout--' + esc(b.source || 'recommendation') + '" role="note">');
-        parts.push('<p class="master-callout-label">' + tx(b.label || b.source) + '</p>');
+        if (b.label) parts.push('<p class="master-callout-label">' + tx(b.label) + '</p>');
         parts.push('<p class="master-callout-text">' + tx(b.text) + '</p></aside>');
       } else if (b.type === 'docFooter') {
         parts.push('<footer class="master-footer">');
@@ -1610,7 +1560,7 @@
       else if (b.type === 'ul') (b.items || []).forEach(function (it) { p('Bullet', '• ' + it); });
       else if (b.type === 'ol') (b.items || []).forEach(function (it, i) { p('Bullet', (i + 1) + '. ' + it); });
       else if (b.type === 'kv') (b.rows || []).forEach(function (row) { p('KVLabel', row[0] || ''); p('KVValue', row[1] || ''); });
-      else if (b.type === 'callout') { p('CalloutLabel', b.label || b.source || ''); p('CalloutBody', b.text || ''); }
+      else if (b.type === 'callout') { if (b.label) p('CalloutLabel', b.label); p('CalloutBody', b.text || ''); }
       else if (b.type === 'docFooter') (b.lines || []).forEach(function (ln) { p('FooterLine', ln); });
     });
     return out.join('\n');
@@ -1824,7 +1774,7 @@
       else if (b.type === 'ul') (b.items || []).forEach(function (it) { p('Bullet', '•  ' + it); });
       else if (b.type === 'ol') (b.items || []).forEach(function (it, i) { p('Bullet', (i + 1) + '.  ' + it); });
       else if (b.type === 'kv') (b.rows || []).forEach(function (row) { p('KVLabel', row[0] || ''); p('KVValue', row[1] || ''); });
-      else if (b.type === 'callout') { p('CalloutLabel', b.label || b.source || ''); p('CalloutBody', b.text || ''); }
+      else if (b.type === 'callout') { if (b.label) p('CalloutLabel', b.label); p('CalloutBody', b.text || ''); }
       else if (b.type === 'docFooter') (b.lines || []).forEach(function (ln) { p('Footer', ln); });
     });
     var lang = langBase(doc.lang || 'fr');

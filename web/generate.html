@@ -84,11 +84,9 @@
       <!-- Étape 1 sur 5 -->
       <section id="g1" class="section section-card wizard-step is-active-step" aria-labelledby="g1-title">
         <h2 class="wizard-step__title" id="g1-title">Where and what form?</h2>
-        <p class="journey-intro wizard-step__intro">The place sets the law; the type sets the form.</p>
       <!-- 1. Lieu -->
       <div id="s1" class="sub-step">
         <div class="section-head"><h3>Place</h3></div>
-        <p class="journey-intro">Where the co-operative will be formed.</p>
         <div class="form-grid form-grid--2">
           <div>
             <label class="field-label" for="siege-ville">Registered office (city) *</label>
@@ -110,7 +108,7 @@
         <div class="section-head"><h3>Co-operative type</h3></div>
         <div class="q-block">
           <p class="q-block__title">Which legal form matches your project?</p>
-          <p class="q-block__help" id="coop-type-hint">Each choice follows the law of this territory. Read the explanation before choosing.</p>
+          <p class="q-block__help" id="coop-type-hint" hidden></p>
           <select id="coop-type" required class="form-input select" hidden aria-hidden="true" tabindex="-1">
             <option value="">—</option>
           </select>
@@ -122,14 +120,12 @@
       <!-- Étape 2 sur 5 -->
       <section id="g2" class="section section-card wizard-step" aria-labelledby="g2-title">
         <h2 class="wizard-step__title" id="g2-title">Your project and its purpose</h2>
-        <p class="journey-intro wizard-step__intro">In everyday words. The purpose is written for you.</p>
       <!-- 2. Description du projet -->
       <div id="s2" class="sub-step">
         <div class="section-head"><h3>Your project</h3></div>
         <div class="chip-row">
           <span class="chip chip--user">Your preference</span>
         </div>
-        <p class="journey-intro">Describe your project in your own words.</p>
         <div class="form-grid form-grid--2">
           <div style="grid-column:1/-1">
             <label class="field-label" for="coop-name">Co-op name *</label>
@@ -162,7 +158,6 @@
         <div class="section-head"><h3>Purpose of the co-operative</h3></div>
         <div class="q-block">
           <p class="q-block__title">Here is the purpose proposed from your description</p>
-          <p class="q-block__help">It will appear in the founding-assembly dossier. You can refine it as needed.</p>
           <textarea id="mission-preview" class="form-input input" rows="4" readonly
             placeholder="Generated from your activity and chosen type."></textarea>
         </div>
@@ -172,13 +167,12 @@
       <!-- Étape 3 sur 5 -->
       <section id="g3" class="section section-card wizard-step" aria-labelledby="g3-title">
         <h2 class="wizard-step__title" id="g3-title">Members and shares</h2>
-        <p class="journey-intro wizard-step__intro">Who can join, and what joining costs.</p>
       <!-- 5. Membres -->
       <div id="s5" class="sub-step">
         <div class="section-head"><h3>Who are the members?</h3></div>
         <div class="q-block">
           <p class="q-block__title">Which member composition do you want?</p>
-          <p class="q-block__help" id="membres-hint">The type you chose determines the possible options.</p>
+          <p class="q-block__help" id="membres-hint" hidden></p>
           <div class="choice-list" id="membres-choices" role="radiogroup" aria-label="Member composition"></div>
           <!-- Hidden model fields (driven by choices) -->
           <div id="membres-cards" hidden>
@@ -193,7 +187,6 @@
         <div class="section-head"><h3>Shares and fiscal year</h3></div>
         <div class="q-block">
           <p class="q-block__title">Which share rules and calendar?</p>
-          <p class="q-block__help">Indicative values for the assembly dossier. Confirm amounts and reserve under local law.</p>
           <div class="form-grid form-grid--2">
             <div>
               <label class="field-label" for="exercice-fin">Fiscal year end</label>
@@ -208,7 +201,6 @@
               <input type="text" id="valeur-part" value="10" class="form-input input">
             </div>
           </div>
-          <p class="field-hint mt-3">Indivisible reserve: included by default in the dossier (confirm under local law).</p>
           <input type="checkbox" id="reserve-impartageable" checked hidden aria-hidden="true">
         </div>
       </div>
@@ -217,13 +209,11 @@
       <!-- Étape 4 sur 5 -->
       <section id="g4" class="section section-card wizard-step" aria-labelledby="g4-title">
         <h2 class="wizard-step__title" id="g4-title">Board and protections</h2>
-        <p class="journey-intro wizard-step__intro">Who runs the co-op day to day, for how long, and with which safeguards.</p>
       <!-- 6. Conseil -->
       <div id="s6" class="sub-step">
         <div class="section-head"><h3>Board of directors</h3></div>
         <div class="q-block">
           <p class="q-block__title">How many directors do you expect?</p>
-          <p class="q-block__help">The members’ meeting keeps the mission and dissolution. The board handles day-to-day affairs.</p>
           <div class="choice-list" role="radiogroup" aria-label="Board size">
             <label class="choice-card" for="nb-admin-3">
               <input type="radio" name="nb-admin-choice" id="nb-admin-3" value="3">
@@ -263,7 +253,6 @@
         </div>
         <div class="q-block">
           <p class="q-block__title">What internal name for the chair? <span class="text-muted fw-400">(optional)</span></p>
-          <p class="q-block__help">The legal term remains “chair of the board”. An internal name does not hide responsibility.</p>
           <input type="text" id="gov-chair-org-label" class="form-input input" placeholder="e.g. Chair">
         </div>
         <div id="gov-role-mapping" class="mt-2"></div>
@@ -277,7 +266,6 @@
         <div class="section-head"><h3>Terms and continuity</h3></div>
         <div class="q-block">
           <p class="q-block__title">What term length for directors?</p>
-          <p class="q-block__help">Longer = more stability. Shorter = more frequent renewal.</p>
           <div class="choice-list" role="radiogroup" aria-label="Term length">
             <label class="choice-card" for="mandat-1">
               <input type="radio" name="mandat-choice" id="mandat-1" value="1">
@@ -309,7 +297,6 @@
         </div>
         <div class="q-block">
           <p class="q-block__title">Do you want staggered elections?</p>
-          <p class="q-block__help">Part of the board is elected at each meeting, to avoid full turnover at once.</p>
           <div class="choice-list" role="radiogroup" aria-label="Staggered elections">
             <label class="choice-card is-selected" for="stagger-yes">
               <input type="radio" name="stagger-choice" id="stagger-yes" value="yes" checked>
@@ -340,7 +327,6 @@
         <div class="section-head"><h3>Voluntary commitments</h3></div>
         <div class="q-block">
           <p class="q-block__title">Do you want an environment module in the dossier?</p>
-          <p class="q-block__help">This is not a constitutional rule. It is a policy the board can revise.</p>
           <div class="choice-list" role="radiogroup" aria-label="Environment module">
             <label class="choice-card" for="env-yes">
               <input type="radio" name="env-choice" id="env-yes" value="yes">
@@ -367,7 +353,6 @@
       <!-- Étape 5 sur 5 -->
       <section id="g5" class="section section-card wizard-step" aria-labelledby="g5-title">
         <h2 class="wizard-step__title" id="g5-title">Check and download</h2>
-        <p class="journey-intro wizard-step__intro">Review your answers, preview the document, then download it.</p>
       <!-- 11. Synthèse -->
       <div id="s11" class="sub-step">
         <div class="section-head"><h3>Your answers</h3></div>
@@ -380,7 +365,6 @@
         <div class="section-head"><h3>Resilience check</h3></div>
         <div class="q-block">
           <p class="q-block__title">Does your dossier hold up in crisis situations?</p>
-          <p class="q-block__help">Automatic analysis (resignation, quorum, emergency…). No checkboxes — re-run only if you change earlier choices.</p>
           <button type="button" class="btn btn--secondary" id="gov-run-resilience">Re-run analysis</button>
           <div id="gov-resilience-panel" class="mt-4" aria-live="polite"></div>
         </div>
@@ -388,7 +372,7 @@
       <!-- 12. Founding assembly -->
       <div id="s12" class="sub-step">
         <div class="section-head"><h3>Your document</h3></div>
-        <p class="journey-intro" id="gov-docs-preview">Charter, bylaws and members’ manual in a single document.</p>
+        <p class="journey-intro" id="gov-docs-preview" hidden></p>
         <div class="doc-preview">
           <iframe id="doc-preview-frame" title="Document preview" loading="lazy" sandbox="allow-same-origin"></iframe>
         </div>
