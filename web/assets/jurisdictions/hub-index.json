@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "generated_at": "2026-10-29T08:34:00Z",
+  "generated_at": "2026-10-29T08:48:50Z",
   "jurisdictions": [
     {
       "id": "ar",
@@ -1047,6 +1047,24 @@
       }
     },
     {
+      "id": "pl",
+      "key": "pl",
+      "name": "Pologne",
+      "name_en": "Poland",
+      "country": "PL",
+      "law": "Prawo spółdzielcze (Act of 16 September 1982 — Cooperative Law)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=pl",
+      "path": "PL",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
       "id": "pt",
       "key": "pt",
       "name": "Portugal",
@@ -1101,6 +1119,24 @@
       }
     },
     {
+      "id": "se",
+      "key": "se",
+      "name": "Suède",
+      "name_en": "Sweden",
+      "country": "SE",
+      "law": "Lag (2018:672) om ekonomiska föreningar — Economic Associations Act",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=se",
+      "path": "SE",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
       "id": "sg",
       "key": "sg",
       "name": "Singapour",
@@ -1112,6 +1148,42 @@
       "last_verified": null,
       "generatorUrl": "web/generate.html?jur=sg",
       "path": "SG",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "si",
+      "key": "si",
+      "name": "Slovénie",
+      "name_en": "Slovenia",
+      "country": "SI",
+      "law": "Zakon o zadrugah (ZZad) — Cooperatives Act",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=si",
+      "path": "SI",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "sk",
+      "key": "sk",
+      "name": "Slovaquie",
+      "name_en": "Slovakia",
+      "country": "SK",
+      "law": "Obchodný zákonník (Commercial Code), Part Two, Title II — Družstvo",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=sk",
+      "path": "SK",
       "usable_in_studio": true,
       "runtime_readiness": {
         "status": "ready",
@@ -3137,6 +3209,24 @@
       }
     },
     {
+      "id": "pl",
+      "key": "pl",
+      "name": "Pologne",
+      "name_en": "Poland",
+      "country": "PL",
+      "law": "Prawo spółdzielcze (Act of 16 September 1982 — Cooperative Law)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=pl",
+      "path": "PL",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
       "id": "pt",
       "key": "pt",
       "name": "Portugal",
@@ -3191,6 +3281,24 @@
       }
     },
     {
+      "id": "se",
+      "key": "se",
+      "name": "Suède",
+      "name_en": "Sweden",
+      "country": "SE",
+      "law": "Lag (2018:672) om ekonomiska föreningar — Economic Associations Act",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=se",
+      "path": "SE",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
       "id": "sg",
       "key": "sg",
       "name": "Singapour",
@@ -3202,6 +3310,42 @@
       "last_verified": null,
       "generatorUrl": "web/generate.html?jur=sg",
       "path": "SG",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "si",
+      "key": "si",
+      "name": "Slovénie",
+      "name_en": "Slovenia",
+      "country": "SI",
+      "law": "Zakon o zadrugah (ZZad) — Cooperatives Act",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=si",
+      "path": "SI",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "sk",
+      "key": "sk",
+      "name": "Slovaquie",
+      "name_en": "Slovakia",
+      "country": "SK",
+      "law": "Obchodný zákonník (Commercial Code), Part Two, Title II — Družstvo",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=sk",
+      "path": "SK",
       "usable_in_studio": true,
       "runtime_readiness": {
         "status": "ready",
@@ -4183,9 +4327,9 @@
   ],
   "draft": [],
   "counts": {
-    "total": 116,
-    "peer": 116,
+    "total": 120,
+    "peer": 120,
     "SX": 0,
-    "ready": 116
+    "ready": 120
   }
 }
