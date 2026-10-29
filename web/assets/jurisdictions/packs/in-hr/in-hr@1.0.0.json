@@ -1,0 +1,306 @@
+{
+  "schemaVersion": 1,
+  "leafId": "in-hr",
+  "leafVersion": "1.0.0",
+  "packVersion": "1.0.0",
+  "specVersion": "1.0.0",
+  "grade": "peer",
+  "sourceCommit": "84629423f8894e19f9b9f87274863da0fd09e53a",
+  "generatedAt": "2026-10-29T19:27:30Z",
+  "lastVerified": null,
+  "status": "scaffold",
+  "path": "IN/HR",
+  "id": "IN-HR",
+  "key": "in-hr",
+  "name": "Haryana",
+  "name_en": "Haryana",
+  "countryName": "India",
+  "countryName_en": "India",
+  "law": {
+    "name": "Haryana Co-operative Societies Act, 1984",
+    "source_url": "https://indiacode.gov.in/handle/123456789/554572",
+    "registry": "Local co-operative registry (verify)",
+    "citation": "The Haryana Co-operative Societies Act, 1984 (Haryana Act No. 22 of 1984), amended up to May 2013 — India Code"
+  },
+  "legalSources": [
+    {
+      "name": "Haryana Co-operative Societies Act, 1984",
+      "url": "https://indiacode.gov.in/handle/123456789/554572"
+    }
+  ],
+  "lexicon": {
+    "mission": "mission",
+    "missionLegal": "objects",
+    "articles": "articles / constitution",
+    "bylaws": "bylaws / internal rules",
+    "board": "board / directors",
+    "shares": "shares / capital",
+    "patronage": "patronage / surplus allocation",
+    "reserve": "reserve",
+    "office": "registered office",
+    "meeting": "general meeting"
+  },
+  "constraints": {
+    "solidarityMinClasses": 0,
+    "supportBoardMaxThird": false,
+    "reserveMinPercent": null,
+    "languageCharter": false
+  },
+  "formOptions": {
+    "schema_version": "1.0",
+    "lexicon": {
+      "mission": "mission",
+      "missionLegal": "objects",
+      "articles": "articles / constitution",
+      "bylaws": "bylaws / internal rules",
+      "board": "board / directors",
+      "shares": "shares / capital",
+      "patronage": "patronage / surplus allocation",
+      "reserve": "reserve",
+      "office": "registered office",
+      "meeting": "general meeting"
+    },
+    "language_options": [
+      {
+        "value": "en",
+        "label": "English"
+      },
+      {
+        "value": "fr",
+        "label": "Français"
+      }
+    ],
+    "cooperative_types": [
+      {
+        "id": "worker",
+        "label": "Worker co-operative",
+        "label_fr": "Coopérative de travailleurs",
+        "ir": "worker",
+        "hint": "Members work in the co-operative.",
+        "defaultMembers": {
+          "user": false,
+          "worker": true,
+          "support": false
+        },
+        "memberMode": "worker_only"
+      },
+      {
+        "id": "consumer",
+        "label": "Consumer / user co-operative",
+        "label_fr": "Coopérative de consommateurs",
+        "ir": "consumer",
+        "hint": "Members use the co-operative's goods or services.",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "user_only"
+      },
+      {
+        "id": "multi",
+        "label": "Multi-stakeholder co-operative",
+        "label_fr": "Coopérative multi-parties",
+        "ir": "multi_stakeholder",
+        "hint": "Several member classes share governance.",
+        "defaultMembers": {
+          "user": true,
+          "worker": true,
+          "support": true
+        },
+        "memberMode": "multi"
+      },
+      {
+        "id": "producer",
+        "label": "Producer co-operative",
+        "label_fr": "Coopérative de producteurs",
+        "ir": "producer",
+        "hint": "Members are independent producers using shared services.",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "user_only"
+      },
+      {
+        "id": "other",
+        "label": "Other co-operative form",
+        "label_fr": "Autre forme coopérative",
+        "ir": "other",
+        "hint": "Local statute may define additional forms.",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      }
+    ],
+    "mission_legal_note": "",
+    "jurisdiction": "IN/HR",
+    "journey": {
+      "style": "question_choices",
+      "document_role": "founding_assembly_dossier",
+      "notes": "Types and membership come from cooperative_types; UI is single-choice questions with explanations."
+    },
+    "ui": {
+      "language": "en"
+    },
+    "defaults": {
+      "document_language": "en"
+    },
+    "legal_minimums": {
+      "_source": {
+        "title": "Haryana Co-operative Societies Act, 1984",
+        "url": "https://indiacode.gov.in/handle/123456789/554572"
+      },
+      "founding_members_min": {
+        "value": 10,
+        "article": "s. 7(2)(a)"
+      }
+    }
+  },
+  "types": [
+    {
+      "id": "worker",
+      "label": "Worker co-operative",
+      "label_fr": "Coopérative de travailleurs",
+      "ir": "worker",
+      "hint": "Members work in the co-operative.",
+      "defaultMembers": {
+        "user": false,
+        "worker": true,
+        "support": false
+      },
+      "memberMode": "worker_only"
+    },
+    {
+      "id": "consumer",
+      "label": "Consumer / user co-operative",
+      "label_fr": "Coopérative de consommateurs",
+      "ir": "consumer",
+      "hint": "Members use the co-operative's goods or services.",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "user_only"
+    },
+    {
+      "id": "multi",
+      "label": "Multi-stakeholder co-operative",
+      "label_fr": "Coopérative multi-parties",
+      "ir": "multi_stakeholder",
+      "hint": "Several member classes share governance.",
+      "defaultMembers": {
+        "user": true,
+        "worker": true,
+        "support": true
+      },
+      "memberMode": "multi"
+    },
+    {
+      "id": "producer",
+      "label": "Producer co-operative",
+      "label_fr": "Coopérative de producteurs",
+      "ir": "producer",
+      "hint": "Members are independent producers using shared services.",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "user_only"
+    },
+    {
+      "id": "other",
+      "label": "Other co-operative form",
+      "label_fr": "Autre forme coopérative",
+      "ir": "other",
+      "hint": "Local statute may define additional forms.",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    }
+  ],
+  "typeLabels": {
+    "worker": "Worker",
+    "consumer": "Consumer",
+    "multi_stakeholder": "Multi-stakeholder",
+    "producer": "Producer",
+    "housing": "Housing",
+    "agricultural": "Agricultural",
+    "purchasing": "Purchasing",
+    "general": "Co-operative",
+    "other": "Other co-operative form"
+  },
+  "missionLegalNote": "",
+  "examples": {
+    "cities": "Mumbai, Pune, Bengaluru…",
+    "regions": [
+      "Maharashtra",
+      "Karnataka",
+      "Gujarat",
+      "Tamil Nadu"
+    ],
+    "name": "Mumbai Co-operative",
+    "activity": "producer marketing and local services"
+  },
+  "coverage": {
+    "has_concordance": true,
+    "has_statuts": true,
+    "has_intent_map": true,
+    "has_form_options": true
+  },
+  "templates": {},
+  "lang": "en",
+  "langDefault": "en",
+  "uiLang": "en",
+  "province": "Haryana",
+  "countryCodes": "in",
+  "stateNames": [
+    "haryana"
+  ],
+  "regionMode": "text",
+  "regionLabelFr": "Région",
+  "regionLabelEn": "Region",
+  "fieldReady": true,
+  "disclaimerLevel": "standard",
+  "hierarchy": "local_law_first_then_core",
+  "licenses": {
+    "jurisdictionKnowledge": "CC-BY-SA-4.0",
+    "templates": "CC-BY-4.0",
+    "schemas": "Apache-2.0",
+    "software": "MPL-2.0",
+    "thirdPartyMaterials": "SEE-THIRD-PARTY-NOTICES"
+  },
+  "attribution": "Based on Mutua — see https://github.com/azdak919/mutua/blob/main/LICENSING.md",
+  "matrix_url": "https://github.com/azdak919/mutua/blob/main/LICENSING.md",
+  "publication": {
+    "visible_in_atlas": true,
+    "visible_in_studio": true
+  },
+  "generatorUrl": "web/generate.html?jur=in-hr",
+  "usableInStudio": true,
+  "runtimeReadiness": {
+    "status": "ready",
+    "missing": []
+  },
+  "depthSignal": {
+    "label": "enriched",
+    "label_fr": "données locales enrichies",
+    "label_en": "locally enriched data",
+    "signals": {
+      "concordance": true,
+      "statuts": true,
+      "intent_map": true,
+      "form_options": true
+    }
+  },
+  "contentHash": "sha256:df1c697640a626b86bd089ab26742a24fd68b2b683d53444b95c7dc724596006"
+}
