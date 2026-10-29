@@ -102,7 +102,7 @@ async function checkOne(browser, j) {
       }
     }
     await page.waitForFunction(() => !!window.__mutuaMasterDoc, null, { timeout: 10_000 }).catch(() => {});
-    const res = await page.evaluate(async () => {
+    const res = await page.evaluate(async (id) => {
       const A = window.GovernanceDocumentAssembler;
       const m = window.__mutuaMasterDoc;
       if (!m) return null;
@@ -130,17 +130,21 @@ async function checkOne(browser, j) {
         terms: [t('{n}-year terms; at most {max} consecutive terms, then a break of at least one year.'), t('{n}-year term; at most {max} consecutive terms, then a break of at least one year.')],
         holes: ['Activity to be specified.', '[Mission to draft]', 'Member classes to specify.', 'Member classes to be specified.', 'Sector to be specified.', 'Meeting rules to define.', 'Section required by the jurisdiction profile — content to complete.'].map(x => t(x)),
         designDraft: t('Design draft'),
+        noticeLangs: (() => { const R = out.ready, j = String(((window.MutuaJurLanguages || {})[id === 'qc' ? 'ca-qc' : id] || {}).default || 'en').toLowerCase().split('-')[0];
+          return [j, 'fr', 'en'].filter((x, i, a) => R.includes(x) && a.indexOf(x) === i); })(),
+        noticeFirst: {},
         dirTerm: t('Director term: '), target: t('target '), notice: t('Legal notice'),
         quorum: t('Quorum: {pct}% of members or {n} members, whichever is fewer', { pct: 10, n: 10 }),
         ac: [t('Protections against capture'), t('One member, one vote, regardless of the number of shares held.'), t('Any special powers of the founders end at the first annual meeting.'),
           t('The assembly elects every director. No seat is reserved, founders included.'), t('A tied vote means the motion is rejected. The chair has no casting vote.'),
           t('The chair cannot force a vote. An item requested by the board or by 10% of members goes on the agenda.')],
       };
+      for (const nl of out.exp.noticeLangs) out.exp.noticeFirst[nl] = DI.t(nl, 'This document is a draft produced automatically by Mutua from your answers and the public laws of the chosen territory.');
       out.preview = !!document.getElementById('doc-preview-frame')?.srcdoc;
       out.currency = document.getElementById('valeur-part')?.dataset.currency || '';
       out.shareLabel = document.querySelector('label[for="valeur-part"]')?.textContent || '';
       return out;
-    });
+    }, j.id);
     if (!orient && await page.evaluate(() => !!window.MutuaOrientation)) fail('orientation', 'questionnaire absent');
     // Minimums légaux de la feuille : convocation, conseil (membres − 2 ou administrateur unique), ratification.
     const legal = await page.evaluate(() => {
@@ -209,6 +213,11 @@ async function checkOne(browser, j) {
     const nNotice = res.blocks.filter(t => t === 'legalNotice').length;
     if (nNotice !== 1 || res.blocks[0] !== 'docHeader' || res.blocks[1] !== 'legalNotice') fail('avis', `ordre des blocs : ${res.blocks.slice(0, 3).join(',')} (${nNotice} avis)`);
     const noticeHtml = (res.html.match(/<section class="master-legal-notice"[\s\S]*?<\/section>/) || [''])[0];
+    {
+      const nt = textOf(noticeHtml), pos = X.noticeLangs.map(nl => nt.indexOf(X.noticeFirst[nl]));
+      if (pos.some(p => p < 0) || pos.some((p, i) => i && p <= pos[i - 1])) fail('avis', `avis attendu en ${X.noticeLangs.join(' → ')} (positions ${pos.join(',')})`);
+      if (X.noticeLangs.length !== new Set(X.noticeLangs).size || X.noticeLangs.length < 2) fail('avis', `langues de l’avis : ${X.noticeLangs.join(',')}`);
+    }
     const outside = textOf(res.html.replace(noticeHtml, ''));
     const warn = outside.match(NOTICE_RE);
     if (warn) fail('avis', `avertissement hors page 2 : « ${warn[0]} » — ${outside.slice(Math.max(0, warn.index - 60), warn.index + 40).replace(/\n/g, ' ')}`);
