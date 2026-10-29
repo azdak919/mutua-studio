@@ -1047,7 +1047,7 @@
     if (share) {
       const cc = iso2(meta);
       const cur = currencyOf(cc);
-      const big = { JPY: '1000', KRW: '10000', IDR: '100000', INR: '500', PHP: '500', RUB: '1000', ARS: '1000', KES: '1000', TRY: '100', ZAR: '100', CNY: '100' };
+      const big = { JPY: '1000', KRW: '10000', IDR: '100000', INR: '500', PHP: '500', RUB: '1000', ARS: '1000', KES: '1000', PKR: '1000', TRY: '100', ZAR: '100', CNY: '100' };
       share.value = big[cur] || '10';
       share.dataset.currency = cur;
       const lbl = document.querySelector('label[for="valeur-part"]');
@@ -1064,7 +1064,7 @@
       at: 'EUR', be: 'EUR', bg: 'EUR', hr: 'EUR', cy: 'EUR', ee: 'EUR', gr: 'EUR', ie: 'EUR', lv: 'EUR', lt: 'EUR',
       lu: 'EUR', mt: 'EUR', nl: 'EUR', sk: 'EUR', si: 'EUR', cz: 'CZK', dk: 'DKK', hu: 'HUF', pl: 'PLN', ro: 'RON',
       se: 'SEK', no: 'NOK', is: 'ISK', cl: 'CLP', co: 'COP', pe: 'PEN', uy: 'UYU', ng: 'NGN', gh: 'GHS', ma: 'MAD',
-      eg: 'EGP', tn: 'TND', sn: 'XOF', il: 'ILS', vn: 'VND', th: 'THB',
+      eg: 'EGP', tn: 'TND', sn: 'XOF', il: 'ILS', vn: 'VND', th: 'THB', pk: 'PKR',
     })[cc] || '';
   }
 
