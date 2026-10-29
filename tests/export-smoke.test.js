@@ -210,3 +210,10 @@ test('topgun printCss: brand hierarchy + EN table headers', () => {
   assert.ok(html.includes('Board of directors'), 'Conseil polished');
   assert.strictEqual(Assembler.territoryLabel('us-wy', 'en'), 'Wyoming (United States)');
 });
+
+test('survival defaults: asset lock cites the local law where it sets the rule', () => {
+  const SV = require(path.join(ROOT, 'web/assets/governance/mutua-survival-defaults.js'));
+  assert.match(SV.assetLockSentence(SV.resolve('ca-nl'), true), /115\(5\)/);
+  assert.match(SV.assetLockSentence(SV.resolve('ca-ns'), false), /61G/);
+  assert.doesNotMatch(SV.assetLockSentence(SV.resolve('ca-qc'), true), /art\./);
+});
