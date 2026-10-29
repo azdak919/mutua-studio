@@ -815,7 +815,7 @@
 
     // Step label base (wizard may rewrite later)
     const step = document.getElementById('wizard-step-label');
-    if (step) step.textContent = t(lang, 'step').replace('{n}', '1').replace('{total}', '4');
+    if (step) step.textContent = t(lang, 'step').replace('{n}', '1').replace('{total}', String(document.querySelectorAll('.wizard-step').length || 5));
 
     // Home link
     const home = document.querySelector('.topnav__actions a.btn');
