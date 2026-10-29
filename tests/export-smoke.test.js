@@ -233,6 +233,13 @@ test('survival defaults: asset lock cites the local law where it sets the rule',
   assert.match(SV.assetLockSentence(SV.resolve('mt'), false), /105\(3\)/);
   assert.match(SV.assetLockSentence(SV.resolve('nl'), false), /23b\(1\)/);
   assert.strictEqual(SV.LAW.mt.pct, 20);
+  assert.match(SV.assetLockSentence(SV.resolve('pl'), false), /125 § 5/);
+  assert.match(SV.assetLockSentence(SV.resolve('sk'), false), /259\(3\)/);
+  assert.match(SV.assetLockSentence(SV.resolve('si'), false), /Art\. 48/);
+  assert.match(SV.assetLockSentence(SV.resolve('se'), false), /2018:672/);
+  assert.strictEqual(SV.LAW.pl.pct, 5);
+  assert.strictEqual(SV.LAW.sk.pct, 10);
+  assert.strictEqual(SV.LAW.si.pct, 5);
 });
 
 test('survival defaults: reserve minimums for HR and CY', () => {
