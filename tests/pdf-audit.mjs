@@ -101,6 +101,14 @@ function archivedLaw(j) {
   for (const m of md.matchAll(/^#{2,4}\s+(?:Art(?:icle|ículo|icolo|ikel|\.)?|Section|Sec\.|§|Rule|Regulation)\s*([0-9]+[A-Za-z]?(?:[.:\-][0-9A-Za-z]+)*)/gim)) arts.add(m[1].toLowerCase());
   return { law, arts };
 }
+/** Nom de loi dans le registre du dépôt de lois (source de la synchro), ou ''. */
+let SRC_REG;
+function srcLawName(id) {
+  if (SRC_REG === undefined) {
+    try { SRC_REG = JSON.parse(fs.readFileSync(path.join(archive, 'registry/registry.json'), 'utf8')); } catch { SRC_REG = null; }
+  }
+  return SRC_REG?.jurisdictions?.find(x => x.id === id)?.law_name || '';
+}
 function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
 
 /** Réponses au questionnaire qui font recommander chaque type permis (glouton puis recherche locale). */
@@ -271,7 +279,12 @@ async function auditOne(browser, j, typeId = null, answers = null, v = null) {
     else if (law) {
       const cited = norm(info.law); const arch = norm(law.law);
       const core = arch.split(' ').filter(w => /\d/.test(w)).join(' ');
-      if (!cited || !(arch.includes(cited) || cited.includes(arch) || (core && core.split(' ').every(t => cited.includes(t)))))
+      const lawOk = (c) => c && (arch.includes(c) || c.includes(arch) || (core && core.split(' ').every(t => c.includes(t))));
+      // Le dépôt des lois peut avoir un nom plus récent que celui du studio (synchro pas encore passée) :
+      // si le registre du dépôt de lois porte déjà un nom conforme, c'est un retard de synchro, pas une erreur du document.
+      if (!lawOk(cited) && lawOk(norm(srcLawName(j.id))) && norm(srcLawName(j.id)) !== norm(j.law_name))
+        W('loi', `synchro en attente : le studio cite « ${info.law} », le dépôt de lois a déjà « ${srcLawName(j.id)} »`);
+      else if (!lawOk(cited))
         E('loi', `document cite « ${info.law} » ; loi archivée : « ${law.law} »${j.subdivision || j.id.includes('-') ? ' (loi d’un autre niveau ?)' : ''}`);
       if (law.arts.size) {
         const bad = new Set();
