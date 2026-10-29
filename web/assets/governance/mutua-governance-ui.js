@@ -22,17 +22,23 @@
 
 
   function resolveFormLang() {
+    // Langue du document (contrôleur de langues) quand une table de documents existe (hors fr/en natifs).
+    var CT = global.CoopTranslate;
+    var dl = CT && CT.resolveDocumentLang ? docTable(CT.resolveDocumentLang()) : '';
+    if (dl && dl !== 'fr') return dl;
     var e = document.getElementById('langue');
     if (e && e.value) {
       var v = String(e.value).toLowerCase();
       if (v.indexOf('fr') === 0) return 'fr';
       if (v.indexOf('es') === 0) return 'es';
+      if (docTable(v)) return docTable(v);
       return 'en';
     }
     if (global.__mutuaPack && (global.__mutuaPack.langDefault || global.__mutuaPack.uiLang || global.__mutuaPack.lang)) {
       var p = String(global.__mutuaPack.langDefault || global.__mutuaPack.uiLang || global.__mutuaPack.lang).toLowerCase();
       if (p.indexOf('fr') === 0) return 'fr';
       if (p.indexOf('es') === 0) return 'es';
+      if (docTable(p)) return docTable(p);
       return 'en';
     }
     var jur = '';
@@ -47,9 +53,15 @@
     return 'en';
   }
 
+  /** Langue avec table de documents (assets/i18n/doc/<l>.js), sinon ''. */
+  function docTable(v) {
+    var b = String(v || '').toLowerCase().split('-')[0];
+    return (global.MutuaDocI18n && global.MutuaDocI18n.tables[b]) ? b : '';
+  }
+
   function L(lang, fr, en) {
-    // es → en structural labels (Spanish copy can be added later)
-    return (lang === 'fr') ? fr : en;
+    if (lang === 'fr') return fr;
+    return global.MutuaDocI18n ? global.MutuaDocI18n.t(lang, en) : en;
   }
 
   function statusClass(st) {

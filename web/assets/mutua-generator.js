@@ -675,24 +675,27 @@
     }
     let act = raw.replace(/^(de la |de l'|du |des |de |d')/i, '').trim();
     if (sentence) act = act.charAt(0).toLowerCase() + act.slice(1);
+    // Langue du document avec table (assets/i18n/doc/<l>.js) : mission rédigée dans cette langue.
+    const DI = global.MutuaDocI18n;
+    const dl = String(data.docLang || 'en');
+    const M = (en) => (DI ? DI.t(DI.tables[dl] ? dl : 'en', en, { act: act, s: s }) : en.replace('{act}', act).replace('{s}', s));
     if (ir === 'worker' || ir === 'worker_shareholder') {
       // Prefer "whose purpose is X" when X is already an activity noun phrase
       if (!sentence && /^(construction|production|manufacture|sale|distribution|repair|design|training)\b/i.test(act)) {
-        return 'Provide fair work to worker-members by running an enterprise whose purpose is '
-          + act + ' (sector: ' + s + ').';
+        return M('Provide fair work to worker-members by running an enterprise whose purpose is {act} (sector: {s}).');
       }
       return sentence
-        ? ('Provide fair work to worker-members. Co-operative purpose: ' + act + ' (sector: ' + s + ').')
-        : ('Provide fair work to worker-members by producing and selling ' + act + ' (sector: ' + s + ').');
+        ? M('Provide fair work to worker-members. Co-operative purpose: {act} (sector: {s}).')
+        : M('Provide fair work to worker-members by producing and selling {act} (sector: {s}).');
     }
     if (ir === 'consumer') {
       return sentence
-        ? ('Provide members with quality goods or services. Co-operative purpose: ' + act + ' (sector: ' + s + ').')
-        : ('Provide members with quality goods or services related to ' + act + ' (sector: ' + s + ').');
+        ? M('Provide members with quality goods or services. Co-operative purpose: {act} (sector: {s}).')
+        : M('Provide members with quality goods or services related to {act} (sector: {s}).');
     }
     return sentence
-      ? ('Advance the co-operative mission: ' + act + ' (sector: ' + s + ').')
-      : ('Advance a co-operative mission focused on ' + act + ' (sector: ' + s + ').');
+      ? M('Advance the co-operative mission: {act} (sector: {s}).')
+      : M('Advance a co-operative mission focused on {act} (sector: {s}).');
   }
 
   /**

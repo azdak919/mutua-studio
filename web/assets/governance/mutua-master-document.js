@@ -101,9 +101,7 @@
       type: 'docHeader',
       series: DI.pick(fr, 'MUTUA · MASTER DOSSIER'),
       title: title,
-      subtitle: fr
-        ? 'Document unique de gouvernance / constitution'
-        : 'Single governance / constitution document',
+      subtitle: DI.pick(fr, 'Single governance / constitution document'),
       meta: [
         [DI.pick(fr, 'Organization'), identity.legalName || identity.displayName || '—'],
         [DI.pick(fr, 'Jurisdiction'), packMeta.leafId || model.jurisdictionLeafId || '—'],
@@ -116,9 +114,7 @@
 
     // ── 2 Important notice ──
     H1('1', DI.pick(fr, 'Responsibility'));
-    P(fr
-      ? 'Mutua produit un document unique de gouvernance ou de constitution à partir de vos choix. La vérification incombe à l’utilisateur. La loi locale prime.'
-      : 'Mutua produces a single governance or constitution document from your choices. Verification is the user’s responsibility. Local law prevails.');
+    P(DI.pick(fr, 'Mutua produces a single governance or constitution document from your choices. Verification is the user’s responsibility. Local law prevails.'));
 
     // ── 3 Metadata ──
     H1('2', DI.pick(fr, 'Document metadata'));
@@ -140,32 +136,7 @@
     ]);
 
     // ── 4 TOC ──
-    var tocItems = fr ? [
-      '1  Responsabilité',
-      '2  Métadonnées',
-      '3  Présentation du projet',
-      '4  Identité, mission et objet',
-      '5  Cadre juridique',
-      '6  Membres',
-      '7  Organes, rôles et pouvoir',
-      '8  Décision et réunions',
-      '9  Organisation économique',
-      '10 Continuité et crises',
-      '11 Conflits d’intérêts et équité procédurale',
-      '12 Urgence et ratification',
-      '13 Modification des règles',
-      '14 Inactivité et dissolution',
-      '15 Politiques optionnelles',
-      '16 Manuel explicatif (résumé)',
-      '17 Revue de cohérence',
-      '18 Rapport de résilience',
-      '19 Questions ouvertes',
-      '20 Vérification utilisateur',
-      '21 Sources et références',
-      '22 Historique des versions',
-      '23 Adoption / signature',
-      'A  Annexes techniques',
-    ] : [
+    var tocItems = DI.pickAll(fr, [
       '1  Responsibility',
       '2  Metadata',
       '3  Project overview',
@@ -190,7 +161,7 @@
       '22 Version history',
       '23 Adoption / signature',
       'A  Technical annexes',
-    ];
+    ]);
     blocks.push({ type: 'toc', title: DI.pick(fr, 'Table of contents'), items: tocItems });
 
     // ── 5 Project ──
@@ -199,17 +170,13 @@
       ? (DI.pick(fr, 'Sector / activity: ')) + identity.sector
       : (DI.pick(fr, 'Sector to be specified.')));
     if (identity.theme) P((DI.pick(fr, 'Identity theme: ')) + identity.theme);
-    CO('organization_choice', fr
-      ? 'Les choix de projet ci-dessous reflètent les intentions des fondateurs, sous réserve de la loi locale.'
-      : 'Project choices below reflect founders’ intentions, subject to local law.');
+    CO('organization_choice', DI.pick(fr, 'Project choices below reflect founders’ intentions, subject to local law.'));
 
     // ── 6 Identity & mission ──
     H1('4', DI.pick(fr, 'Identity, mission and purpose'));
     H2('4.1', DI.pick(fr, 'Mission'));
     blocks.push({ type: 'mission', text: (mission && mission.statement) || (DI.pick(fr, '[Mission to draft]')) });
-    CO(mission.source || 'mutua_safeguard', fr
-      ? 'La mission est protégée : sa modification relève d’une compétence réservée de l’assemblée (garde-fou Mutua / droit local selon le pack).'
-      : 'The mission is protected: amendment is a reserved power of the members’ meeting (Mutua safeguard / local law per pack).');
+    CO(mission.source || 'mutua_safeguard', DI.pick(fr, 'The mission is protected: amendment is a reserved power of the members’ meeting (Mutua safeguard / local law per pack).'));
 
     H2('4.2', DI.pick(fr, 'Organization vocabulary'));
     var vocab = modules.memberHandbook && modules.memberHandbook.vocabulary
@@ -221,16 +188,12 @@
           (DI.pick(fr, 'Internal name: ')) + (v.organization || v.organization_label || '—'),
         ];
       }));
-      NOTE(fr
-        ? 'Les dépôts officiels utilisent le terme juridique. L’appellation interne ne masque pas la responsabilité.'
-        : 'Official filings use the legal term. Internal labels do not hide responsibility.');
+      NOTE(DI.pick(fr, 'Official filings use the legal term. Internal labels do not hide responsibility.'));
     }
 
     // ── 7 Legal frame ──
     H1('5', DI.pick(fr, 'Legal framework and applicable jurisdiction'));
-    CO('local_law', fr
-      ? 'La loi du lieu prime. Les formulations de ce dossier s’alignent sur le pack chargé ; elles ne créent pas de droit.'
-      : 'Local law prevails. Wording follows the loaded pack; it does not create law.');
+    CO('local_law', DI.pick(fr, 'Local law prevails. Wording follows the loaded pack; it does not create law.'));
     KV([
       [DI.pick(fr, 'Leaf'), packMeta.leafId || '—'],
       [DI.pick(fr, 'Hash'), packMeta.contentHash || packMeta.packHash || '—'],
@@ -266,9 +229,7 @@
         ];
       }));
     }
-    CO('mutua_safeguard', fr
-      ? 'Les compétences réservées de l’assemblée (mission, charte, dissolution) ne se délèguent pas au conseil.'
-      : 'Assembly reserved powers (mission, charter, dissolution) are not delegated to the board.');
+    CO('mutua_safeguard', DI.pick(fr, 'Assembly reserved powers (mission, charter, dissolution) are not delegated to the board.'));
 
     // ── 10 Meetings ──
     H1('8', DI.pick(fr, 'Decision-making and meeting rules'));
@@ -293,13 +254,9 @@
         return (f.label || f.id) + (f.dualSignature ? (DI.pick(fr, ' — dual signature')) : '');
       }));
     } else {
-      CO('recommendation', fr
-        ? 'Prévoir au minimum des contrôles financiers (budget, signatures) dans une politique financière.'
-        : 'Provide at least basic financial controls (budget, signatures) in a financial policy.');
+      CO('recommendation', DI.pick(fr, 'Provide at least basic financial controls (budget, signatures) in a financial policy.'));
     }
-    CO('mutua_safeguard', fr
-      ? 'Les réserves impartageables, lorsqu’elles s’appliquent, protègent la mission dans le temps (expression locale selon le pack).'
-      : 'Indivisible reserves, where applicable, protect the mission over time (local expression per pack).');
+    CO('mutua_safeguard', DI.pick(fr, 'Indivisible reserves, where applicable, protect the mission over time (local expression per pack).'));
 
     // ── 12 Continuity ──
     H1('10', DI.pick(fr, 'Continuity, succession and crises'));
@@ -320,9 +277,7 @@
       }));
     }
     if (cont.staggeredElections) {
-      CO('recommendation', fr
-        ? 'Élections alternées : meilleure continuité, renouvellement partiel, attention à la concentration du pouvoir résiduel.'
-        : 'Staggered elections: better continuity and partial renewal; watch residual power concentration.');
+      CO('recommendation', DI.pick(fr, 'Staggered elections: better continuity and partial renewal; watch residual power concentration.'));
     }
 
     // ── 13 Due process ──
@@ -358,9 +313,7 @@
       'Confidentiality',
       'Record keeping',
     ]);
-    CO('mutua_safeguard', fr
-      ? 'Ce modèle procédural est adaptable ; il ne remplace pas les obligations légales du lieu.'
-      : 'This procedural model is adaptable; it does not replace local legal duties.');
+    CO('mutua_safeguard', DI.pick(fr, 'This procedural model is adaptable; it does not replace local legal duties.'));
 
     // ── 14 Emergency ──
     H1('12', DI.pick(fr, 'Emergency powers and ratification'));
@@ -375,9 +328,7 @@
         em.lapseIfNotRatified ? (DI.pick(fr, 'Lapses if not ratified: yes')) : (DI.pick(fr, 'Lapse: not specified')),
       ].filter(Boolean));
       if (!em.requiresRatification) {
-        CO('open_question', fr
-          ? 'Urgence sans ratification : faiblesse de conception signalée par le moteur de résilience.'
-          : 'Emergency without ratification: design weakness flagged by the resilience engine.');
+        CO('open_question', DI.pick(fr, 'Emergency without ratification: design weakness flagged by the resilience engine.'));
       }
     } else {
       CO('open_question', DI.pick(fr, 'No emergency power modelled.'));
@@ -393,9 +344,7 @@
           (a.boardMaySelfLimit ? (DI.pick(fr, ' [⚠ self-limit amendment]')) : '');
       }));
     }
-    CO('mutua_safeguard', fr
-      ? 'Le conseil ne doit pas pouvoir modifier seul les règles qui limitent son pouvoir.'
-      : 'The board must not unilaterally amend the rules that limit its own power.');
+    CO('mutua_safeguard', DI.pick(fr, 'The board must not unilaterally amend the rules that limit its own power.'));
 
     // ── 16 Inactivity & dissolution ──
     H1('14', DI.pick(fr, 'Inactivity and dissolution'));
@@ -416,9 +365,7 @@
           (dis.assetDestinationDefined ? (dis.assetDestination || (DI.pick(fr, 'defined'))) : (DI.pick(fr, 'not defined'))),
       ]);
       if (!dis.assetDestinationDefined) {
-        CO('professional', fr
-          ? 'Dissolution sans destination d’actifs : à compléter avant toute adoption.'
-          : 'Dissolution without asset destination: complete before adoption.');
+        CO('professional', DI.pick(fr, 'Dissolution without asset destination: complete before adoption.'));
       }
     } else {
       CO('open_question', DI.pick(fr, 'Dissolution not modelled.'));
@@ -437,9 +384,7 @@
           pm.voluntary ? (DI.pick(fr, 'Voluntary')) : (DI.pick(fr, 'Recommended / required as applicable')),
         ]);
         if (pm.contentSummary) P(pm.contentSummary);
-        CO('optional_content', fr
-          ? 'Cette politique ne fait pas partie des règles fondatrices et ne peut pas détourner la mission.'
-          : 'This policy is not part of the founding rules and cannot divert the mission.');
+        CO('optional_content', DI.pick(fr, 'This policy is not part of the founding rules and cannot divert the mission.'));
       });
     } else {
       P(DI.pick(fr, 'No optional policy selected.'));
@@ -447,41 +392,26 @@
 
     // ── 18 Member handbook summary (pointer, not second truth) ──
     H1('16', DI.pick(fr, 'Member handbook (explanatory summary)'));
-    P(fr
-      ? 'Cette section résume le fonctionnement au quotidien. En cas d’écart, les sections normatives (statuts, charte, règlements) priment — voir la hiérarchie documentaire en annexe.'
-      : 'This section summarizes day-to-day operation. If wording differs, the normative sections (articles, charter, bylaws) prevail — see the document hierarchy in the annex.');
-    NOTE(fr
-      ? 'Référence canonique : chapitres 4 à 14 du présent dossier. Le manuel n’introduit pas de deuxième vérité.'
-      : 'Canonical reference: chapters 4–14 of this dossier. The handbook does not introduce a second truth.');
-    UL(fr ? [
-      'Un membre, une voix (sous réserve des catégories prévues par la loi et les statuts).',
-      'Le conseil gère le courant ; l’assemblée garde la mission et les règles fondamentales.',
-      'Les conflits d’intérêts se déclarent ; la récusation s’applique.',
-      'Les urgences se ratifient dans les délais prévus.',
-    ] : [
+    P(DI.pick(fr, 'This section summarizes day-to-day operation. If wording differs, the normative sections (articles, charter, bylaws) prevail — see the document hierarchy in the annex.'));
+    NOTE(DI.pick(fr, 'Canonical reference: chapters 4–14 of this dossier. The handbook does not introduce a second truth.'));
+    UL(DI.pickAll(fr, [
       'One member, one vote (subject to classes under law and articles).',
       'The board runs day-to-day matters; the assembly keeps the mission and fundamental rules.',
       'Conflicts of interest are disclosed; recusal applies.',
       'Emergency measures are ratified within the stated deadlines.',
-    ]);
+    ]));
 
     // ── 19 Coherence ──
     H1('17', DI.pick(fr, 'Coherence review'));
     var openQ = modules.openQuestions || model.openQuestions || [];
-    P(fr
-      ? 'Vérifiez l’alignement lieu · type · mission · membres · pouvoir · économie · continuité avant toute adoption.'
-      : 'Check alignment of place · type · mission · members · power · economy · continuity before adoption.');
+    P(DI.pick(fr, 'Check alignment of place · type · mission · members · power · economy · continuity before adoption.'));
     if (openQ.length) {
-      CO('open_question', fr
-        ? 'Des questions ouvertes restent listées au chapitre 19.'
-        : 'Open questions remain listed in chapter 19.');
+      CO('open_question', DI.pick(fr, 'Open questions remain listed in chapter 19.'));
     }
 
     // ── 20 Resilience report (annex-like but numbered) ──
     H1('18', DI.pick(fr, 'Resilience report'));
-    CO('recommendation', fr
-      ? 'Signaux de conception pour la discussion d’équipe.'
-      : 'Design signals for team discussion.');
+    CO('recommendation', DI.pick(fr, 'Design signals for team discussion.'));
     var report = modules.resilienceReport || {};
     var sum = report.summary || {};
     P((DI.pick(fr, 'Summary: ')) +
@@ -515,17 +445,12 @@
     // ── 22 Professional validation ──
     H1('20', DI.pick(fr, 'Items for user verification'));
     var prof = modules.professionalValidationDossier || {};
-    var items = prof.items || (fr ? [
-      'Conformité au droit local du pack',
-      'Seuils, quorums et majorités',
-      'Destination des actifs en dissolution',
-      'Compétences réservées avant usage officiel',
-    ] : [
+    var items = prof.items || (DI.pickAll(fr, [
       'Compliance with pack local law',
       'Thresholds, quorums and majorities',
       'Asset destination on dissolution',
       'Reserved powers before official use',
-    ]);
+    ]));
     OL(items);
 
     // ── 23 Sources ──
@@ -544,18 +469,12 @@
 
     // ── 25 Adoption ──
     H1('23', DI.pick(fr, 'Adoption / signature block'));
-    P(fr
-      ? 'Réservé à l’organe compétent sous la responsabilité de l’utilisateur. Ne pas signer un brouillon non revu.'
-      : 'Reserved for the competent body. Signing is the user’s responsibility.');
-    P(fr
-      ? 'Date d’adoption : ____________    Organe : ____________    Signature : ____________'
-      : 'Adoption date: ____________    Body: ____________    Signature: ____________');
+    P(DI.pick(fr, 'Reserved for the competent body. Signing is the user’s responsibility.'));
+    P(DI.pick(fr, 'Adoption date: ____________    Body: ____________    Signature: ____________'));
 
     // ── Annex A ──
     H1('A', DI.pick(fr, 'Annex — Internal architecture (technical)'));
-    P(fr
-      ? 'Les modules suivants existent dans le modèle structuré Mutua. Ils sont assemblés dans le présent document maître ; ils ne constituent pas des fichiers livrables séparés pour l’entrepreneur.'
-      : 'The following modules exist in the Mutua structured model. They are assembled into this master document; they are not separate entrepreneur-facing files.');
+    P(DI.pick(fr, 'The following modules exist in the Mutua structured model. They are assembled into this master document; they are not separate entrepreneur-facing files.'));
     UL([
       'designSummary', 'articlesDraft', 'charter', 'internalBylaws', 'optionalPolicies',
       'memberHandbook', 'powerMatrix', 'continuityPlan', 'resilienceReport',
@@ -576,9 +495,7 @@
         (DI.pick(fr, 'Status: ')) + docStatus + ' · v' + docVersion,
         (DI.pick(fr, 'Leaf ')) + (packMeta.leafId || '—'),
         (packMeta.contentHash || packMeta.packHash || '').slice(0, 24) + ((packMeta.contentHash || '').length > 24 ? '…' : ''),
-        fr
-          ? 'Document maître unique Mutua — modularité interne, sortie unique.'
-          : 'Mutua single master document — internal modularity, single output.',
+        DI.pick(fr, 'Mutua single master document — internal modularity, single output.'),
       ],
     });
 
