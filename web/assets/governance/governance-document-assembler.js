@@ -246,7 +246,7 @@
       'ca-ab': 'Alberta', 'ca-mb': 'Manitoba', 'ca-sk': 'Saskatchewan', 'ca-fed': 'Fédéral (Canada)',
       // legacy short ids
       qc: 'Québec (Canada)', on: 'Ontario (Canada)', bc: 'Colombie-Britannique',
-      ab: 'Alberta', mb: 'Manitoba', sk: 'Saskatchewan', fed: 'Fédéral (Canada)',
+      ab: 'Alberta', mb: 'Manitoba', fed: 'Fédéral (Canada)', sk: 'Slovaquie',
       fr: 'France', de: 'Allemagne', es: 'Espagne',
       'us-wy': 'Wyoming (États-Unis)', ar: 'Argentine',
     },
@@ -254,7 +254,7 @@
       'ca-qc': 'Quebec (Canada)', 'ca-on': 'Ontario (Canada)', 'ca-bc': 'British Columbia',
       'ca-ab': 'Alberta', 'ca-mb': 'Manitoba', 'ca-sk': 'Saskatchewan', 'ca-fed': 'Federal (Canada)',
       qc: 'Quebec (Canada)', on: 'Ontario (Canada)', bc: 'British Columbia',
-      ab: 'Alberta', mb: 'Manitoba', sk: 'Saskatchewan', fed: 'Federal (Canada)',
+      ab: 'Alberta', mb: 'Manitoba', fed: 'Federal (Canada)', sk: 'Slovakia',
       fr: 'France', de: 'Germany', es: 'Spain',
       'us-wy': 'Wyoming (United States)', wy: 'Wyoming (United States)',
       ar: 'Argentina', 'us-ca': 'California (United States)',
