@@ -108,6 +108,7 @@ test('dossier: summary, single legal notice on page 2, anti-capture, no in-body 
     assert.ok(!jargon.test(html), 'no internal wording: ' + jargon);
   }
   assert.ok(!/What Mutua claims/i.test(html), 'no epistemic section');
+  assert.ok(!/Resilience check/i.test(html), 'no resilience section');
   assert.ok(/Protections against capture/i.test(html), 'anti-capture section');
   // Une seule page d'avis juridique, en page 2 (juste après la couverture).
   assert.strictEqual((html.match(/class="master-legal-notice"/g) || []).length, 1, 'one legal notice');
