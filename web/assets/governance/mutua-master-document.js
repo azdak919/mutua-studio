@@ -82,7 +82,7 @@
     var mission = (modules.designSummary && modules.designSummary.mission) || model.mission || {};
     var title = titleFor({ identity: identity }, packMeta, lang);
     var generatedAt = (packMeta.generatedAt) || new Date().toISOString();
-    var docVersion = opts.documentVersion || '0.1.0-draft';
+    var docVersion = opts.documentVersion || '1.0';
     var docStatus = opts.documentStatus || (DI.pick(fr, 'draft'));
     var pageFormat = opts.pageFormat || packMeta.pageFormat || 'letter'; // letter | a4
 
@@ -272,7 +272,7 @@
     if (vac.length) {
       H2('10.1', DI.pick(fr, 'Vacancy rules'));
       UL(vac.map(function (v) {
-        return v.trigger + ' → ' + (v.appointmentAuthority || '?') +
+        return v.trigger + ' — ' + (v.appointmentAuthority || '?') +
           (v.cooptationRequiresRatification ? (DI.pick(fr, ' (co-option to ratify)')) : '');
       }));
     }
@@ -340,7 +340,7 @@
     if (model.amendmentRules) ams = model.amendmentRules;
     if (ams.length) {
       UL(ams.map(function (a) {
-        return (a.targetLevel || a.id) + ' → ' + (a.ownerBody || '') +
+        return (a.targetLevel || a.id) + ' — ' + (a.ownerBody || '') +
           (a.boardMaySelfLimit ? (DI.pick(fr, ' [⚠ self-limit amendment]')) : '');
       }));
     }
@@ -492,7 +492,6 @@
       type: 'docFooter',
       lines: [
         title,
-        (DI.pick(fr, 'Status: ')) + docStatus + ' · v' + docVersion,
         (DI.pick(fr, 'Leaf ')) + (packMeta.leafId || '—'),
         (packMeta.contentHash || packMeta.packHash || '').slice(0, 24) + ((packMeta.contentHash || '').length > 24 ? '…' : ''),
         DI.pick(fr, 'Mutua single master document — internal modularity, single output.'),

@@ -333,7 +333,6 @@
     "A person with a conflict declares it, leaves the discussion and does not vote.": "Wer einen Konflikt hat, legt ihn offen, verlässt die Beratung und stimmt nicht mit.",
     "The minutes record the declaration and the withdrawal.": "Das Protokoll hält die Offenlegung und den Ausstand fest.",
     "A contract with a director or a relative is approved by the board without that person, at market terms.": "Ein Vertrag mit einem Vorstandsmitglied oder einem Angehörigen wird vom Vorstand ohne diese Person und zu Marktbedingungen genehmigt.",
-    "One member, one vote (subject to legal classes).": "Ein Mitglied, eine Stimme (vorbehaltlich gesetzlicher Klassen).",
     "Board runs day-to-day; assembly keeps the mission.": "Der Vorstand führt die laufenden Geschäfte; die Versammlung wahrt den Auftrag.",
     "Conflicts disclosed with recusal.": "Konflikte offengelegt, mit Ausstand.",
     "Emergencies ratified on time.": "Notfälle fristgerecht genehmigt.",
@@ -543,6 +542,11 @@
     "Germany": "Deutschland",
     "France": "Frankreich",
     "Argentina": "Argentinien",
-    "Slovakia": "Slowakei"
+    "Slovakia": "Slowakei",
+    ", and never fewer than {n} members": ", jedoch nie weniger als {n} Mitglieder",
+    "Founding members": "Gründungsmitglieder",
+    "Shares subscribed: {n}": "Gezeichnete Anteile: {n}",
+    "Signature: ____________": "Unterschrift: ____________",
+    "One member, one vote.": "Ein Mitglied, eine Stimme."
   });
 })(typeof window !== 'undefined' ? window : globalThis);

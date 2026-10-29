@@ -129,6 +129,7 @@ async function checkOne(browser, j) {
       out.exp = {
         terms: [t('{n}-year terms; at most {max} consecutive terms, then a break of at least one year.'), t('{n}-year term; at most {max} consecutive terms, then a break of at least one year.')],
         holes: ['Activity to be specified.', '[Mission to draft]', 'Member classes to specify.', 'Member classes to be specified.', 'Sector to be specified.', 'Meeting rules to define.', 'Section required by the jurisdiction profile — content to complete.'].map(x => t(x)),
+        designDraft: t('Design draft'),
         dirTerm: t('Director term: '), target: t('target '), notice: t('Legal notice'),
         quorum: t('Quorum: {pct}% of members or {n} members, whichever is fewer', { pct: 10, n: 10 }),
         ac: [t('Protections against capture'), t('One member, one vote, regardless of the number of shares held.'), t('Any special powers of the founders end at the first annual meeting.'),
@@ -170,6 +171,9 @@ async function checkOne(browser, j) {
     if (j.id === 'es' && !(orient && orient.scope)) fail('orientation', 'question de portée (communauté autonome) absente');
     if (!res) { fail('export', 'document non généré'); return { id: j.id, fails, errors }; }
     const text = textOf(res.html);
+    for (const name of ['Anna Puig', 'Jordi Vila', 'Marta Soler']) if (!text.includes(name)) fail('fondateurs', `signature absente : ${name}`);
+    if (text.includes(res.exp.designDraft)) fail('jargon', `jargon : ${res.exp.designDraft}`);
+    if (/Design draft|Brouillon de conception|0\.1\.0-draft|subject to legal classes| → /.test(text)) fail('jargon', `jargon : ${(text.match(/.{0,40}(Design draft|Brouillon de conception|0\.1\.0-draft|subject to legal classes| → ).{0,40}/) || [''])[0]}`);
 
     // 1. Bonne loi
     if (!text.includes(j.law_name)) fail('loi', `nom de la loi absent (${j.law_name})`);

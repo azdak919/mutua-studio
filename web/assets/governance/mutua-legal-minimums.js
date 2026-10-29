@@ -68,24 +68,6 @@
     return { mode: 'board', seats: Math.min(lawMin, n), article: lawArt };
   }
 
-  if (DI && DI.add) {
-    DI.add('fr', {
-      'Single administrator': 'Administrateur unique',
-      ', and never fewer than {n} members': ', et jamais moins de {n} membres',
-      'Founding members': 'Membres fondateurs',
-      'Shares subscribed': 'Parts souscrites',
-      'Name': 'Nom',
-      'Legal minimum: {a}': 'Minimum légal : {a}',
-    });
-    DI.add('es', {
-      'Single administrator': 'Administrador único',
-      ', and never fewer than {n} members': ', y nunca menos de {n} personas socias',
-      'Founding members': 'Personas socias fundadoras',
-      'Shares subscribed': 'Aportaciones suscritas',
-      'Name': 'Nombre',
-      'Legal minimum: {a}': 'Mínimo legal: {a}',
-    });
-  }
 
   var api = { minimumsFor: minimumsFor, parseFounders: parseFounders, noticeDays: noticeDays, quorumFloor: quorumFloor, boardPlan: boardPlan };
   global.MutuaLegal = api;

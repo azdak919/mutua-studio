@@ -333,7 +333,6 @@
     "A person with a conflict declares it, leaves the discussion and does not vote.": "Quien tenga un conflicto lo declara, se retira del debate y no vota.",
     "The minutes record the declaration and the withdrawal.": "El acta recoge la declaración y la retirada.",
     "A contract with a director or a relative is approved by the board without that person, at market terms.": "Cualquier contrato con un consejero o con un familiar suyo lo aprueba el consejo rector sin esa persona, en condiciones de mercado.",
-    "One member, one vote (subject to legal classes).": "Un socio, un voto (sin perjuicio de las clases legales).",
     "Board runs day-to-day; assembly keeps the mission.": "El consejo rector gestiona el día a día; la asamblea conserva la misión.",
     "Conflicts disclosed with recusal.": "Conflictos declarados, con abstención.",
     "Emergencies ratified on time.": "Urgencias ratificadas en plazo.",
@@ -545,6 +544,11 @@
     "Argentina": "Argentina",
     "Slovakia": "Eslovaquia",
     "Art. 75.2 of Law 27/1999 requires this lock: the education fund and the remainder are not shared among members.": "El art. 75.2 de la Ley 27/1999 impone este bloqueo: el fondo de educación y el haber sobrante no se reparten entre los socios.",
-    "Law 27/1999, art. 58.1": "Ley 27/1999, art. 58.1"
+    "Law 27/1999, art. 58.1": "Ley 27/1999, art. 58.1",
+    ", and never fewer than {n} members": ", y nunca menos de {n} socios",
+    "Founding members": "Socios fundadores",
+    "Shares subscribed: {n}": "Aportaciones suscritas: {n}",
+    "Signature: ____________": "Firma: ____________",
+    "One member, one vote.": "Un socio, un voto."
   });
 })(typeof window !== 'undefined' ? window : globalThis);
