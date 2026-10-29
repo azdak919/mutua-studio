@@ -14,12 +14,11 @@
         var k = 'mutua-theme';
         var t = localStorage.getItem(k) || 'system';
         var dark = t === 'dark' || (t === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
-        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light'); if (dark) document.documentElement.classList.add('dark');
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/design-system/mutua.css">
-  <link rel="stylesheet" href="assets/mutua-ui.css">
+  <link rel="stylesheet" href="assets/studio.css">
   <script src="assets/mutua-ui.js" defer></script>
   <script src="assets/i18n-fr.js" defer></script>
   <script src="assets/translate.js" defer></script>
@@ -33,24 +32,6 @@
   <!-- Vendored for GitHub Pages (node_modules is not published). CDN fallback in ensureJSZip(). -->
   <script src="assets/vendor/jszip.min.js"></script>
   <script src="assets/vendor/jspdf.umd.min.js" defer></script>
-  <style>
-    /* Token-based only — dark mode inherits from mutua-ui.css */
-    .chip-row { display:flex; flex-wrap:wrap; gap:0.4rem; margin:0 0 0.75rem; }
-    .chip {
-      font-size:0.72rem; font-weight:600; letter-spacing:0.02em;
-      padding:0.2rem 0.55rem; border-radius:999px; border:1px solid transparent;
-    }
-    .journey-intro { font-size:0.95rem; color:var(--muted); margin:0 0 1rem; }
-    .coherence-box {
-      background:var(--surface-2); border:1px solid var(--border); border-radius:12px;
-      padding:1rem; margin-top:0.75rem; font-size:0.92rem; color:var(--ink);
-    }
-    .coherence-box ul { margin:0.4rem 0 0; padding-left:1.2rem; }
-    @media (max-width: 719px) {
-      .chip-row { gap:0.3rem; }
-      .q-block__title { font-size:1rem; }
-    }
-  </style>
 </head>
 <body class="mutua-app wizard-mode pack-pending">
 <a class="m-skip-link" href="#survey-form">Skip to the active question</a>
@@ -112,7 +93,6 @@
           <div>
             <label class="field-label" for="siege-ville">Registered office (city) *</label>
             <input type="text" id="siege-ville" required class="form-input input" autocomplete="address-level2">
-            <p class="field-hint">Start typing for place suggestions.</p>
           </div>
           <div>
             <label class="field-label" for="region-admin">Region *</label>
