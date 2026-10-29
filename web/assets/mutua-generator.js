@@ -239,8 +239,8 @@
     }
     // peer / ready / anything else: equal journey
     return fr
-      ? 'Parcours égal pour ce territoire. La vérification du document incombe à l’utilisateur.'
-      : 'Equal journey for this place. Document verification is the user’s responsibility.';
+      ? 'Parcours complet pour ce territoire.'
+      : 'Full journey for this place.';
   }
 
   async function loadJurisdictionPack(leafId) {
@@ -866,8 +866,8 @@
     ]});
     B('p', { text: 'Les secteurs SCIAN (Statistique Canada) et les régions administratives servent à situer le projet de façon comparable d’une juridiction à l’autre.' });
 
-    B('h2', { n: '1.1', title: 'Principes fondateurs (noyà Mutua — universels)' });
-    B('p', { text: 'Ces principes viennent du noyau du projet (00_CORE). Ils s’appliquent partout ; chaque juridiction les exprime selon sa loi, sans les contredire. Modifier une province n’autorise pas à inventer des règles paradoxales ailleurs : la loi locale prime toujours ; l’intention du noyau reste la même.' });
+    B('h2', { n: '1.1', title: 'Principes fondateurs (communs à toutes les coopératives Mutua)' });
+    B('p', { text: 'Ces principes s’appliquent partout. Chaque territoire les exprime selon sa propre loi, sans les contredire.' });
     B('ul', { items: [
       'Mission unique — la coop existe pour un but clair ; le reste est bruit.',
       'Décisions fondées sur des preuves — faits et raisonnement, pas pression de clan.',
@@ -879,7 +879,7 @@
 
     B('h1', { n: '2.0', title: 'But de la coopérative (mission)' });
     B('mission', { text: missionText });
-    B('p', { text: 'Ce but est le cap de l’organisation. Tout le reste (statuts, règlement, pratiques) doit le servir — ici comme dans toute autre juridiction qui reprend le même noyau.' });
+    B('p', { text: 'Ce but est le cap de l’organisation. Tout le reste (statuts, règlement, pratiques) doit le servir — ici comme dans toute autre juridiction qui reprend les mêmes principes.' });
 
     B('h1', { n: '3.0', title: 'Statuts' });
     B('h2', { n: '3.1', title: 'Dénomination' });
@@ -980,13 +980,13 @@
     B('p', { text: 'Ordre de priorité — du plus fort au plus souple. Rien en bas ne peut contredire ce qui est au-dessus.' });
     B('kv', { rows: [
       ['1 — Loi locale', data.meta.law + ' (toujours en premier)'],
-      ['2 — Noyau Mutua', 'Mission, preuves, neutralité, délibération, réserves (universel)'],
+      ['2 — Principes communs', 'Mission, preuves, neutralité, délibération, réserves (universel)'],
       ['3 — Statuts', 'Adaptation locale de ce manuel'],
       ['4 — Règlement interne', 'Détail de fonctionnement'],
       ['5 — Pratique', 'Mode d’emploi et usages quotidiens'],
     ]});
-    B('p', { text: 'Le travail fait dans une juridiction (ex. Québec) se reproduit ailleurs en adaptant l’expression locale, jamais en contredisant la loi du lieu ni l’intention du noyau. Les bots Mutua surveillent cette cohérence et proposent des améliorations locales sans réécrire silencieusement le Core.' });
-    B('docFooter', { lines: ['FIN DU MANUEL', 'Mutua — aide au démarrage · structure top-down', 'Vérification à la charge de l’utilisateur'] });
+    B('p', { text: 'Le travail fait dans une juridiction (ex. Québec) se reproduit ailleurs en adaptant l’expression locale, jamais en contredisant la loi du lieu ni les principes communs.' });
+    B('docFooter', { lines: ['FIN DU MANUEL', 'Mutua — aide au démarrage'] });
 
     return { lang: 'fr', title: nom, blocks: blocks };
   }
@@ -1033,8 +1033,8 @@
       ['Expected size', sizeLabel(data.taillePrevue, 'en')],
       ['Language', data.langue], ['Fiscal year end', data.exerciceFin],
     ]});
-    B('h2', { n: '1.1', title: 'Core principles (universal Mutua kernel)' });
-    B('p', { text: 'These principles come from the project core (00_CORE). They apply everywhere; each jurisdiction expresses them under local law without contradicting them. Changing one province does not authorize paradoxical rules elsewhere: local law always wins; Core intent stays the same.' });
+    B('h2', { n: '1.1', title: 'Founding principles (shared by all Mutua co-ops)' });
+    B('p', { text: 'These principles apply everywhere. Each territory expresses them under its own law, without contradicting them.' });
     B('ul', { items: [
       'Single mission — the co-op exists for a clear purpose.',
       'Evidence-based decisions — facts and reasoning, not faction pressure.',
@@ -1045,7 +1045,7 @@
     ]});
     B('h1', { n: '2.0', title: 'Purpose (mission)' });
     B('mission', { text: missionText });
-    B('p', { text: 'This purpose is the organization’s north star. Everything else must serve it — here and in any other jurisdiction reusing the same Core.' });
+    B('p', { text: 'This purpose is the organization’s north star. Everything else must serve it — here and in any other jurisdiction reusing the same principles.' });
     B('h1', { n: '3.0', title: 'Articles' });
     B('h2', { n: '3.1', title: 'Name' }); B('p', { text: 'The co-operative is named ' + nom + '.' });
     B('h2', { n: '3.2', title: 'Registered office' }); B('p', { text: 'The registered office is in ' + data.siegeVille + ', ' + data.meta.province + '.' });
@@ -1107,13 +1107,13 @@
     B('p', { text: 'Priority order — strongest first. Nothing below may contradict what is above.' });
     B('kv', { rows: [
       ['1 — Local statute', data.meta.law + ' (always first)'],
-      ['2 — Mutua Core', 'Mission, evidence, neutrality, deliberation, reserves (universal)'],
+      ['2 — Shared principles', 'Mission, evidence, neutrality, deliberation, reserves (universal)'],
       ['3 — These articles', 'Local adaptation of this handbook'],
       ['4 — Bylaws', 'Operational detail'],
       ['5 — Practice', 'Field manual and day-to-day use'],
     ]});
-    B('p', { text: 'Work done in one jurisdiction (e.g. Québec) reproduces elsewhere by adapting local expression — never by contradicting local law or Core intent. Mutua bots watch this coherence and propose local improvements without silently rewriting Core.' });
-    B('docFooter', { lines: ['END OF HANDBOOK', 'Mutua — start-up aid · top-down structure', 'Verification is the user’s responsibility'] });
+    B('p', { text: 'Work done in one jurisdiction (e.g. Québec) reproduces elsewhere by adapting local expression — never by contradicting local law or the shared principles.' });
+    B('docFooter', { lines: ['END OF HANDBOOK', 'Mutua — start-up aid'] });
     return { lang: 'en', title: nom, blocks: blocks };
   }
 

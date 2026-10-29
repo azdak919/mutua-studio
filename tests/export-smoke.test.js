@@ -105,7 +105,11 @@ test('dragon-panel dossier includes exec summary, epistemic non-claims, user ver
   const html = Assembler.treeToHtml(doc);
   assert.ok(/Founders. one-page summary|Founders’ one-page summary/i.test(html), 'executive summary');
   assert.ok(/What Mutua claims/i.test(html), 'epistemic claims section');
-  assert.ok(/Non-claims \(law \/ compliance\)|Mutua-generated document; verification is the user/i.test(html), 'non-claims');
+  // Une seule page d'avis juridique, en page 2 (juste après la couverture).
+  assert.strictEqual((html.match(/class="master-legal-notice"/g) || []).length, 1, 'one legal notice');
+  assert.ok(html.indexOf('<header class="master-cover"') < html.indexOf('<section class="master-legal-notice"'), 'notice after cover');
+  assert.ok(html.indexOf('<section class="master-legal-notice"') < html.indexOf('<nav class="master-toc"'), 'notice before TOC');
+  assert.strictEqual((html.match(/not legal advice/gi) || []).length, 1, 'legal-advice wording only once');
   assert.ok(/DRAFT|USER VERIFIES|Draft until the founding assembly/i.test(html), 'filing readiness framing');
   assert.ok(/Checks before official use/i.test(html), 'counsel checklist');
   assert.ok(/Mutua ticks none of these boxes/i.test(html), 'counsel humility');
