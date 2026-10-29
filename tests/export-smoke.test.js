@@ -103,7 +103,10 @@ test('dossier: summary, single legal notice on page 2, anti-capture, no in-body 
     pageFormat: 'letter',
   });
   const html = Assembler.treeToHtml(doc);
-  assert.ok(/Founders. one-page summary|Founders’ one-page summary/i.test(html), 'executive summary');
+  assert.ok(/\nSummary<\/h2>/.test(html), 'executive summary');
+  for (const jargon of [/Mutua safeguard/i, /Local law prevails/i, /Data fingerprint/i, /Open questions/i, /Coherence review/i, /Annex — Document hierarchy/i]) {
+    assert.ok(!jargon.test(html), 'no internal wording: ' + jargon);
+  }
   assert.ok(!/What Mutua claims/i.test(html), 'no epistemic section');
   assert.ok(/Protections against capture/i.test(html), 'anti-capture section');
   // Une seule page d'avis juridique, en page 2 (juste après la couverture).
