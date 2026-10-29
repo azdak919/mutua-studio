@@ -512,6 +512,12 @@
       title: 'Saskatchewan',
       credit: 'Wikimedia Commons',
     },
+    'ca-yt': {
+      kind: 'image',
+      src: 'https://upload.wikimedia.org/wikipedia/commons/6/69/Flag_of_Yukon.svg',
+      title: 'Yukon',
+      credit: 'Wikimedia Commons (domaine public)',
+    },
     'ca-fed': {
       kind: 'country',
       iso: 'ca',

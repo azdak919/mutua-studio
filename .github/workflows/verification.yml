@@ -88,3 +88,5 @@ jobs:
         env:
           MUTUA_TEST_BASE: http://127.0.0.1:${{ env.CI_PORT }}
         run: node tests/e2e/type-choice-mobile.mjs
+          - name: Yukon — drapeau et suggestions de ville (ordi + mobile)
+            run: node tests/e2e/yukon-city.mjs
