@@ -156,7 +156,11 @@ async function auditOne(browser, j, typeId = null, answers = null) {
         founders: (g.identity.founders || []).length, ratification: (g.emergency || {}).ratificationBody || '',
         sector: secEl ? (secEl.selectedOptions[0] || {}).textContent || '' : '', sectorKey: secEl ? secEl.value : '', type: document.getElementById('coop-type')?.value || '',
       };
-      const pdf = A.renderPdf(m, window.jspdf);
+      let pdf = A.renderPdf(m, window.jspdf);
+      if (!pdf && A.loadPdfFonts) {
+        const fonts = await A.loadPdfFonts(m).catch(() => null);
+        if (fonts) { pdf = A.renderPdf(m, window.jspdf, fonts); r.fonts = Object.keys(fonts.need); }
+      }
       if (!pdf) { r.pdf = null; r.html = A.treeToHtml(m); return r; }
       r.pdf = pdf.output('datauristring').split(',')[1];
       return r;
