@@ -272,6 +272,12 @@
     "Discipline with appeal to a panel": "Дисциплина с обжалованием в комиссии",
     "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "Член может обжаловать взыскание у 3 членов, не входящих в правление. Иначе жалоба идёт на собрание.",
     "Dormancy plan": "План при бездействии",
-    "After 24 months without activity, the remaining assets go to a sister co-operative.": "После 24 месяцев без деятельности оставшееся имущество переходит к родственному кооперативу."
+    "After 24 months without activity, the remaining assets go to a sister co-operative.": "После 24 месяцев без деятельности оставшееся имущество переходит к родственному кооперативу.",
+    "Combine Secretary and Treasurer (Secretary-treasurer)": "Объединить секретаря и казначея (секретарь-казначей)",
+    "Suggested for co-ops of 3 to 5 members.": "Рекомендуется для кооперативов из 3–5 членов.",
+    "Title of the other board seats": "Название остальных мест в правлении",
+    "Director": "Член правления",
+    "General manager (outside the board)": "Генеральный директор (вне правления)",
+    "Appointed by the board, with no vote on it.": "Назначается правлением, без права голоса в нём."
   });
 })();

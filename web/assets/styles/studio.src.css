@@ -50,6 +50,7 @@
   #gov-roles .role-row__fields .select, #gov-roles .role-row__fields .input { @apply w-auto min-w-40; }
   #gov-roles .check-row, #gov-options .check-row { @apply flex items-start gap-2 py-1; }
   #gov-roles .role-row.is-locked input[type="checkbox"] { @apply opacity-60; }
+  #gov-roles .role-row.is-combined { @apply opacity-50; }
   #gov-roles [hidden], #gov-options [hidden] { display: none; }
   .doc-langs [hidden] { display: none; }
   .orientation-host[hidden], .orientation [hidden] { display: none; }

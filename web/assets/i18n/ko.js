@@ -272,6 +272,12 @@
     "Discipline with appeal to a panel": "위원회 이의 제기를 포함한 징계",
     "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "조합원은 이사가 아닌 조합원 3명에게 제재에 대한 이의를 제기할 수 있습니다. 그렇지 않으면 총회로 갑니다.",
     "Dormancy plan": "휴면 계획",
-    "After 24 months without activity, the remaining assets go to a sister co-operative.": "24개월 동안 활동이 없으면 남은 재산은 자매 협동조합으로 넘어갑니다."
+    "After 24 months without activity, the remaining assets go to a sister co-operative.": "24개월 동안 활동이 없으면 남은 재산은 자매 협동조합으로 넘어갑니다.",
+    "Combine Secretary and Treasurer (Secretary-treasurer)": "서기와 회계 겸임(서기 겸 회계)",
+    "Suggested for co-ops of 3 to 5 members.": "조합원 3~5명의 협동조합에 권장됩니다.",
+    "Title of the other board seats": "이사회 기타 자리의 명칭",
+    "Director": "이사",
+    "General manager (outside the board)": "총괄 관리자(이사회 외부)",
+    "Appointed by the board, with no vote on it.": "이사회가 임명하며 이사회 의결권이 없습니다."
   });
 })();

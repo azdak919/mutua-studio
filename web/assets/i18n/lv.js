@@ -198,6 +198,12 @@
     "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "Biedrs var pārsūdzēt sodu 3 biedriem, kuri nav valdē. Citādi pārsūdzība nonāk sapulcē.",
     "Dormancy plan": "Snaudas plāns",
     "After 24 months without activity, the remaining assets go to a sister co-operative.": "Pēc 24 mēnešiem bez darbības atlikušie līdzekļi pāriet māsas kooperatīvam.",
-    "Who decides what": "Kas ko izlemj"
+    "Who decides what": "Kas ko izlemj",
+    "Combine Secretary and Treasurer (Secretary-treasurer)": "Apvienot sekretāru un kasieri (sekretārs-kasieris)",
+    "Suggested for co-ops of 3 to 5 members.": "Ieteicams kooperatīviem ar 3 līdz 5 biedriem.",
+    "Title of the other board seats": "Pārējo valdes vietu nosaukums",
+    "Director": "Valdes loceklis",
+    "General manager (outside the board)": "Izpilddirektors (ārpus valdes)",
+    "Appointed by the board, with no vote on it.": "Ieceļ valde, bez balsstiesībām tajā."
   });
 })();

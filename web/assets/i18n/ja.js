@@ -272,6 +272,12 @@
     "Discipline with appeal to a panel": "委員会への不服申立てを伴う懲戒",
     "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "組合員は、理事でない組合員3名に制裁への不服を申し立てられます。それ以外の場合、申立ては総会に行きます。",
     "Dormancy plan": "休眠計画",
-    "After 24 months without activity, the remaining assets go to a sister co-operative.": "活動のない状態が24か月続くと、残余財産は姉妹組合に移ります。"
+    "After 24 months without activity, the remaining assets go to a sister co-operative.": "活動のない状態が24か月続くと、残余財産は姉妹組合に移ります。",
+    "Combine Secretary and Treasurer (Secretary-treasurer)": "書記と会計を兼任（書記兼会計）",
+    "Suggested for co-ops of 3 to 5 members.": "組合員3〜5人の協同組合におすすめ。",
+    "Title of the other board seats": "その他の理事の席の名称",
+    "Director": "理事",
+    "General manager (outside the board)": "総支配人（理事会外）",
+    "Appointed by the board, with no vote on it.": "理事会が任命し、理事会での議決権はありません。"
   });
 })();

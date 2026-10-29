@@ -198,6 +198,12 @@
     "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "Član se može žaliti na sankciju 3 člana koji nisu u upravi. Inače žalba ide skupštini.",
     "Dormancy plan": "Plan mirovanja",
     "After 24 months without activity, the remaining assets go to a sister co-operative.": "Nakon 24 mjeseca bez aktivnosti preostala imovina prelazi na sestrinsku zadrugu.",
-    "Who decides what": "Tko što odlučuje"
+    "Who decides what": "Tko što odlučuje",
+    "Combine Secretary and Treasurer (Secretary-treasurer)": "Spoji tajnika i blagajnika (tajnik-blagajnik)",
+    "Suggested for co-ops of 3 to 5 members.": "Preporučeno za zadruge s 3 do 5 članova.",
+    "Title of the other board seats": "Naziv ostalih mjesta u upravi",
+    "Director": "Član uprave",
+    "General manager (outside the board)": "Glavni direktor (izvan uprave)",
+    "Appointed by the board, with no vote on it.": "Imenuje ga uprava, bez prava glasa u njoj."
   });
 })();

@@ -272,6 +272,12 @@
     "Discipline with appeal to a panel": "Kurula itiraz hakkıyla disiplin",
     "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "Bir üye yaptırıma, yönetim kurulunda olmayan 3 üyeye itiraz edebilir. Aksi halde itiraz genel kurula gider.",
     "Dormancy plan": "Uyku planı",
-    "After 24 months without activity, the remaining assets go to a sister co-operative.": "24 ay faaliyetsizlikten sonra kalan varlıklar bir kardeş kooperatife geçer."
+    "After 24 months without activity, the remaining assets go to a sister co-operative.": "24 ay faaliyetsizlikten sonra kalan varlıklar bir kardeş kooperatife geçer.",
+    "Combine Secretary and Treasurer (Secretary-treasurer)": "Sekreterlik ve saymanlığı birleştir (sekreter-sayman)",
+    "Suggested for co-ops of 3 to 5 members.": "3 ila 5 üyeli kooperatifler için önerilir.",
+    "Title of the other board seats": "Yönetim kurulundaki diğer koltukların unvanı",
+    "Director": "Yönetim kurulu üyesi",
+    "General manager (outside the board)": "Genel müdür (kurul dışından)",
+    "Appointed by the board, with no vote on it.": "Yönetim kurulunca atanır, kurulda oy hakkı yoktur."
   });
 })();

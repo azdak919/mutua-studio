@@ -984,6 +984,13 @@
         officerBlocks.push(P(DI.pickF(fr, 'These roles can never be held by the same person, even temporarily: {a} and {b}.', { a: pair[0], b: pair[1] })));
       });
     }
+    var otherSeats = Number(board.sizeTarget || 0) - roleList.length;
+    if (otherSeats > 0) {
+      officerBlocks.push(P(DI.pickF(fr, 'Other board seats ({n}): {t}.', { n: otherSeats, t: model.otherSeatsTitle || DI.pick(fr, 'Director') })));
+    }
+    if (model.generalManager) {
+      officerBlocks.push(P(DI.pick(fr, 'The board may appoint a general manager who is not a director. The general manager has no vote on the board, attends its meetings when invited and reports to it.')));
+    }
     out.governance = {
       title: DI.pick(fr, 'Board of directors'),
       blocks: [

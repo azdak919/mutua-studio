@@ -54,10 +54,12 @@ try {
   await page.evaluate(() => window.MutuaGovernanceUI.applyRoleLaw());
   const yt = await page.evaluate(() => ({
     chair: document.getElementById('role-on-chair').disabled, sec: document.getElementById('role-on-secretary').disabled,
-    treas: document.getElementById('role-on-treasurer').disabled, proxy: document.getElementById('gov-proxy').disabled,
+    treas: document.getElementById('role-on-treasurer').disabled, vice: document.getElementById('role-on-vice_chair').disabled,
+    allOn: ['chair', 'vice_chair', 'secretary', 'treasurer'].every(r => document.getElementById('role-on-' + r).checked), proxy: document.getElementById('gov-proxy').disabled,
   }));
-  ok(yt.chair && yt.sec, 'YT : présidence et secrétariat doivent être verrouillés (défaut prudent)');
-  ok(!yt.treas, 'YT : trésorerie doit rester facultative');
+  ok(yt.chair && yt.sec && yt.treas, 'YT : présidence, secrétariat et trésorerie doivent être verrouillés (défaut prudent)');
+  ok(!yt.vice, 'YT : vice-présidence doit rester facultative');
+  ok(yt.allOn, 'YT : les quatre postes doivent être cochés d’office');
   ok(yt.proxy, 'YT : procuration doit être désactivée (s. 20(3)(b))');
   // Décocher un poste obligatoire ne le retire pas du modèle.
   await page.evaluate(() => { const e = document.getElementById('role-on-chair'); e.disabled = false; e.checked = false; });
@@ -65,7 +67,7 @@ try {
   ok(kept, 'YT : le poste obligatoire de présidence ne doit pas pouvoir être retiré');
 
   // Toutes les options cochées.
-  await setForm(page, { 'gov-discipline-full': true, 'gov-dormancy': true, 'gov-staggered': true, 'role-on-treasurer': true });
+  await setForm(page, { 'gov-discipline-full': true, 'gov-dormancy': true, 'gov-staggered': true, 'role-on-vice_chair': true });
   let on = await pdfText(page, 'yt-on');
   ok(on.covered === on.total && on.total >= 20, `YT : résilience ${on.covered}/${on.total}, lacunes ${on.gaps.join(', ')}`);
   ok(/panel of 3 members who do not sit on the board/.test(on.txt), 'YT : clause du comité d’appel absente alors que cochée');
@@ -77,13 +79,14 @@ try {
     ok(re.test(on.txt), 'YT : clause par défaut absente : ' + re);
   }
   // Toutes les options décochées.
-  await setForm(page, { 'gov-discipline-full': false, 'gov-dormancy': false, 'gov-staggered': false, 'role-on-treasurer': false });
+  await setForm(page, { 'gov-discipline-full': false, 'gov-dormancy': false, 'gov-staggered': false, 'role-on-vice_chair': false });
   let off = await pdfText(page, 'yt-off');
   ok(!/panel of 3 members/.test(off.txt), 'YT : comité d’appel présent alors que décoché');
   ok(/can appeal it to the assembly/.test(off.txt), 'YT : sans comité, l’appel doit aller à l’assemblée');
   ok(!/sister co-operative/.test(off.txt), 'YT : dormance présente alors que décochée');
   ok(!/about half of the board/.test(off.txt), 'YT : élections échelonnées présentes alors que décochées');
-  ok(!/Treasurer/.test(off.txt), 'YT : trésorerie présente alors que retirée');
+  ok(!/Vice-chair/.test(off.txt), 'YT : vice-présidence présente alors que retirée');
+  ok(/Required by these rules: Chair, Secretary, Treasurer/.test(off.txt), 'YT : la trésorerie doit être exigée par le défaut prudent');
   ok(off.covered === off.total, `YT (options décochées) : résilience ${off.covered}/${off.total}, lacunes ${off.gaps.join(', ')}`);
 
   // Titre renommé : visible dans le PDF, à la place du terme légal.
@@ -93,6 +96,32 @@ try {
   ok(/Lead Steward/.test(ren.txt), 'Titre renommé « Lead Steward » absent du PDF');
   ok(/person in the role of Lead Steward has no casting vote/.test(ren.txt), 'Le titre renommé doit remplacer « chair » dans les clauses');
   ok(/Spokesperson/.test(ren.txt), 'Titre « Spokesperson » choisi pour le secrétariat absent du PDF');
+
+  // Poste combiné, direction générale, titre des autres sièges.
+  const maxSeats = () => page.evaluate(() => Math.max(...[...document.getElementById('nb-admin').options].map(o => Number(o.value))));
+  const big = await maxSeats();
+  ok(big >= 5, 'YT : il faut au moins 5 sièges possibles pour tester les autres sièges (' + big + ')');
+  await setForm(page, { 'role-title-chair': 'chair', 'role-title-secretary': 'secretary', 'role-on-vice_chair': true, 'nb-admin': String(big), fondateurs: 'Ana\nBo\nCy\nDee' });
+  await page.evaluate(() => window.MutuaGovernanceUI.applyRoleLaw());
+  const cmb = await page.evaluate(() => ({ row: !document.getElementById('role-combine-row').hidden, hint: !document.getElementById('role-combine-hint').hidden,
+    gm: document.getElementById('gov-general-manager').checked }));
+  ok(cmb.row, 'YT : le poste combiné Secrétariat-trésorerie doit être proposé (cumul permis)');
+  ok(cmb.hint, 'YT : le poste combiné doit être suggéré pour 4 membres');
+  ok(!cmb.gm, 'La direction générale doit être décochée par défaut');
+  // Le nombre de sièges est plafonné par le nombre de fondateurs : 9 fondateurs pour un conseil de 7.
+  await setForm(page, { fondateurs: 'Ana\nBo\nCy\nDee\nEd\nFay\nGus\nHal\nIva', 'nb-admin': String(big) });
+  const base0 = await pdfText(page, 'yt-seats');
+  ok(new RegExp('Other board seats \\(' + (big - 4) + '\\): Director\\.').test(base0.txt), 'YT : les autres sièges doivent s’appeler « Director » par défaut (' + big + ' sièges)');
+  ok(!/general manager/.test(base0.txt), 'YT : direction générale présente alors que décochée');
+  ok(!/Secretary-treasurer/.test(base0.txt), 'YT : poste combiné présent alors que décoché');
+  await setForm(page, { 'role-combine-st': true, 'gov-general-manager': true, 'role-other-title': 'Steward' });
+  const cmbOn = await pdfText(page, 'yt-combined');
+  ok(/The board chooses among its directors: Chair, Vice-chair, Secretary-treasurer\./.test(cmbOn.txt), 'YT : le poste combiné doit remplacer Secrétariat et Trésorerie');
+  ok(/Chair and Secretary-treasurer/.test(cmbOn.txt), 'YT : le cumul interdit doit viser le poste combiné');
+  ok(new RegExp('Other board seats \\(' + (big - 3) + '\\): Steward\\.').test(cmbOn.txt), 'YT : le titre renommé des autres sièges doit apparaître');
+  ok(/may appoint a general manager who is not a director\. The general manager has no vote on the board/.test(cmbOn.txt), 'YT : clause de direction générale absente alors que cochée');
+  ok(cmbOn.covered === cmbOn.total, `YT (poste combiné) : résilience ${cmbOn.covered}/${cmbOn.total}, lacunes ${cmbOn.gaps.join(', ')}`);
+  await setForm(page, { 'role-combine-st': false, 'gov-general-manager': false, 'role-other-title': '', 'nb-admin': '3', fondateurs: '' });
 
   // 2. Catalogne : procuration permise ; présidence et secrétariat exigés (art. 55.2.e).
   await openStudio(page, base, 'es-ct');
@@ -113,10 +142,14 @@ try {
   await openStudio(page, base, 'ca-qc');
   await page.evaluate(() => window.MutuaGovernanceUI.applyRoleLaw());
   const qc = await page.evaluate(() => ({ c: document.getElementById('role-on-chair').disabled, v: document.getElementById('role-on-vice_chair').disabled,
-    s: document.getElementById('role-on-secretary').disabled, t: document.getElementById('role-on-treasurer').disabled, p: document.getElementById('gov-proxy').disabled }));
-  ok(qc.c && qc.v && qc.s && !qc.t, 'QC : présidence, vice-présidence et secrétariat verrouillés ; trésorerie libre');
+    s: document.getElementById('role-on-secretary').disabled, t: document.getElementById('role-on-treasurer').disabled, all: ['chair', 'vice_chair', 'secretary', 'treasurer'].every(r => document.getElementById('role-on-' + r).checked), p: document.getElementById('gov-proxy').disabled }));
+  ok(qc.c && qc.v && qc.s && !qc.t && qc.all, 'QC : présidence, vice-présidence et secrétariat verrouillés ; trésorerie cochée mais libre');
   ok(qc.p, 'QC : procuration interdite (art. 4 2°)');
   const qcPdf = await pdfText(page, 'qc');
+  const bigQc = await maxSeats();
+  await setForm(page, { fondateurs: 'Ana\nBo\nCy\nDee\nEd\nFay\nGus\nHal\nIva', 'nb-admin': String(bigQc) });
+  const qc7 = await pdfText(page, 'qc7');
+  ok(bigQc <= 4 || new RegExp('Autres sièges du conseil \\(' + (bigQc - 4) + '\\) : Administrateur·rice\\.').test(qc7.txt), 'QC : les autres sièges doivent s’appeler « Administrateur·rice » par défaut');
   ok(/art\. 113/i.test(qcPdf.txt), 'QC : la référence Art. 113 doit figurer dans le PDF');
   ok(qcPdf.covered === qcPdf.total, `QC : résilience ${qcPdf.covered}/${qcPdf.total}, lacunes ${qcPdf.gaps.join(', ')}`);
 } catch (e) {

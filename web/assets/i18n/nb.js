@@ -272,6 +272,12 @@
     "Discipline with appeal to a panel": "Disiplin med klage til et utvalg",
     "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "Et medlem kan klage på en sanksjon til 3 medlemmer som ikke sitter i styret. Ellers går klagen til årsmøtet.",
     "Dormancy plan": "Hvileplan",
-    "After 24 months without activity, the remaining assets go to a sister co-operative.": "Etter 24 måneder uten aktivitet går de gjenværende midlene til et søsterkooperativ."
+    "After 24 months without activity, the remaining assets go to a sister co-operative.": "Etter 24 måneder uten aktivitet går de gjenværende midlene til et søsterkooperativ.",
+    "Combine Secretary and Treasurer (Secretary-treasurer)": "Slå sammen sekretær og kasserer (sekretær-kasserer)",
+    "Suggested for co-ops of 3 to 5 members.": "Foreslått for samvirker med 3 til 5 medlemmer.",
+    "Title of the other board seats": "Tittel på de øvrige styreplassene",
+    "Director": "Styremedlem",
+    "General manager (outside the board)": "Daglig leder (utenfor styret)",
+    "Appointed by the board, with no vote on it.": "Ansatt av styret, uten stemmerett i styret."
   });
 })();

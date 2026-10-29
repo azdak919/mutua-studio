@@ -275,6 +275,12 @@
     "Discipline with appeal to a panel": "Disciplina con recurso ante un comité",
     "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "Un miembro puede recurrir una sanción ante 3 miembros que no forman parte del consejo. Si no, el recurso va a la asamblea.",
     "Dormancy plan": "Plan de inactividad",
-    "After 24 months without activity, the remaining assets go to a sister co-operative.": "Tras 24 meses sin actividad, los bienes restantes pasan a una cooperativa hermana."
+    "After 24 months without activity, the remaining assets go to a sister co-operative.": "Tras 24 meses sin actividad, los bienes restantes pasan a una cooperativa hermana.",
+    "Combine Secretary and Treasurer (Secretary-treasurer)": "Unir Secretaría y Tesorería (Secretaría-tesorería)",
+    "Suggested for co-ops of 3 to 5 members.": "Sugerido para cooperativas de 3 a 5 miembros.",
+    "Title of the other board seats": "Título de los demás puestos del consejo",
+    "Director": "Vocal",
+    "General manager (outside the board)": "Dirección general (fuera del consejo)",
+    "Appointed by the board, with no vote on it.": "Nombrada por el consejo, sin voto en él."
   });
 })();
