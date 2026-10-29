@@ -36,7 +36,7 @@ jobs:
           }
 
   e2e:
-    name: e2e Québec
+    name: e2e toutes juridictions
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -64,7 +64,9 @@ jobs:
             sleep 1
           done
           cat "$RUNNER_TEMP/http.log"; exit 1
-      - name: E2E Québec (parcours → document maître → export)
+      - name: E2E toutes juridictions (parcours → document → export PDF/DOCX)
         env:
           MUTUA_TEST_BASE: http://127.0.0.1:4181
+          MUTUA_E2E_CONCURRENCY: '4'
+          MUTUA_E2E_REPORT: ${{ runner.temp }}/e2e-report.json
         run: npm run test:e2e
