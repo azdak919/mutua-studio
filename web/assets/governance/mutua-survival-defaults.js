@@ -23,7 +23,7 @@
   // capToCapital : la loi exige de doter jusqu'à ce que la réserve égale le capital.
   // noCap : la dotation est due quel que soit le montant de la réserve.
   var LAW = {
-    'ca-qc': { pct: 10, capByLaw: true, ref: { fr: 'Loi sur les coopératives (RLRQ, c. C-67.2)', en: 'Cooperatives Act (CQLR, c. C-67.2)' } },
+    'ca-qc': { pct: 10, capByLaw: true, ref: { fr: 'Loi sur les coopératives (RLRQ, c. C-67.2), art. 146', en: 'Cooperatives Act (CQLR, c. C-67.2), s. 146' } },
     fr: { pct: 15, capToCapital: true, ref: { fr: 'Loi n° 47-1775, art. 16', en: 'Law No. 47-1775, art. 16' } },
     it: { pct: 30, noCap: true, ref: { fr: 'Codice civile, art. 2545-quater', en: 'Civil Code, art. 2545-quater' } },
     es: { pct: 20, noCap: true, ref: { fr: 'Ley 27/1999, art. 58.1', en: 'Law 27/1999, art. 58.1' } },
@@ -66,6 +66,7 @@
     'in-mh': { name: 'National Cooperative Union of India', url: 'https://ncui.coop/', level: 'national' },
     'in-multi': { name: 'National Cooperative Union of India', url: 'https://ncui.coop/', level: 'national' },
     ph: { name: 'Cooperative Development Authority', url: 'https://cda.gov.ph/', level: 'national' },
+    cz: { name: 'Družstevní Asociace ČR', nameEn: 'Cooperative Association of the Czech Republic', url: 'https://www.dacr.cz/', level: 'national' },
     sg: { name: 'Singapore National Co-operative Federation', url: 'https://www.sncf.coop/', level: 'national' },
   };
 
@@ -80,6 +81,15 @@
 
   /** Blocage des actifs : ce que la loi archivée impose ou exige (article cité). */
   var LOCK = {
+    'ca-qc': { fr: 'Les art. 183.10 et 183.11 de la Loi sur les coopératives imposent ce blocage : le reliquat va à une autre coopérative, à une fédération ou à la confédération, jamais aux membres.', en: 'Sections 183.10 and 183.11 of the Cooperatives Act require this lock: the remainder goes to another co-operative, a federation or the confederation, never to members.' },
+    'ca-on': { fr: 'L’al. 162(2)c) de la Loi sur les sociétés coopératives permet d’inscrire ce blocage dans les statuts ; l’art. 171.2 l’impose pour une coopérative de logement sans but lucratif.', en: 'Clause 162(2)(c) of the Co-operative Corporations Act lets the articles provide this lock; s. 171.2 requires it for a non-profit housing co-operative.' },
+    'ca-bc': { fr: 'L’art. 196 de la Cooperative Association Act permet d’inscrire ce blocage dans l’acte constitutif et de le rendre inaltérable ; les par. 178.1(4) et (5) l’imposent pour une coopérative de services communautaires.', en: 'Section 196 of the Cooperative Association Act lets the memorandum provide this lock and make it unalterable; s. 178.1(4) and (5) require it for a community service co-operative.' },
+    'ca-fed': { fr: 'L’art. 122 de la Loi canadienne sur les coopératives permet d’inscrire ce blocage dans les statuts ; l’al. 354e) l’impose pour une coopérative d’habitation sans but lucratif.', en: 'Section 122 of the Canada Cooperatives Act lets the articles provide this lock; s. 354(e) requires it for a non-profit housing co-operative.' },
+    fr: { fr: 'L’art. 19 de la loi n° 47-1775 impose ce blocage : l’actif net, après remboursement du capital versé, va à d’autres coopératives ou à une autre entreprise de l’économie sociale et solidaire.', en: 'Art. 19 of Law No. 47-1775 requires this lock: net assets, after repaying paid-up capital, go to other co-operatives or another social and solidarity economy enterprise.' },
+    es: { fr: 'L’art. 75.2 de la Ley 27/1999 impose ce blocage : le fonds d’éducation et le reliquat ne sont pas partagés entre les membres.', en: 'Art. 75.2 of Law 27/1999 requires this lock: the education fund and the remainder are not shared among members.' },
+    it: { fr: 'L’art. 2514 du Codice civile impose ce blocage aux coopératives à mutualité prépondérante, et l’art. 2545-undecies le maintient en cas de transformation.', en: 'Art. 2514 of the Civil Code requires this lock for co-operatives with prevalent mutuality, and art. 2545-undecies keeps it on conversion.' },
+    'eu-sce': { fr: 'L’art. 75 du règlement (CE) n° 1435/2003 impose ce blocage : l’actif net est attribué selon le principe de dévolution désintéressée.', en: 'Art. 75 of Regulation (EC) No 1435/2003 requires this lock: net assets are distributed on the principle of disinterested distribution.' },
+    cz: { fr: 'Le § 38(3) de la loi n° 90/2012 Sb. permet aux statuts d’écarter le partage du reliquat : ce blocage est donc inscrit dans les statuts. Pour une coopérative sociale, le § 772 l’impose.', en: '§ 38(3) of Act No. 90/2012 Coll. lets the statutes set aside sharing of the remainder, so this lock is written into the statutes. For a social co-operative, § 772 requires it.' },
     'ca-nl': { fr: 'Comme l’exige l’art. 115(5) de la Co-operatives Act, après les dettes et le remboursement des sommes dues aux membres, y compris le capital social versé, le reliquat va à un organisme sans but lucratif ou une coopérative à but charitable, à une coopérative aux objets semblables ou à un fonds de développement coopératif.', en: 'As s. 115(5) of the Co-operatives Act requires, after debts and the return of members’ funds, including original share capital, the remainder goes to a charitable or benevolent non-profit or co-operative, a co-operative with similar objects, or a co-operative development fund.' },
     'ca-ns': { fr: 'Pour une association sans but lucratif, l’art. 61G de la Co-operative Associations Act impose que le reliquat aille à un organisme sans but lucratif (fraternel, caritatif, communautaire ou de développement), que les statuts peuvent désigner. Pour les autres associations, ce blocage figure dans les statuts constitutifs.', en: 'For a non-profit association, s. 61G of the Co-operative Associations Act requires the remainder to go to a fraternal, charitable, community, developmental or other non-profit organization, which the articles or by-laws may name. For other associations, this lock is written into the articles.' },
     'ca-nb': { fr: 'La loi répartit par défaut le reliquat entre les membres « sous réserve des statuts et des règlements » (par. 97(11)d) de la Loi sur les coopératives) : ce blocage est donc inscrit dans les statuts constitutifs.', en: 'By default the law shares the remainder among members “subject to its articles and by-laws” (s. 97(11)(d) of the Cooperatives Act), so this lock is written into the articles.' },
