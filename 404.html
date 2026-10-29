@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Page introuvable — Mutua Studio</title>
+  <link rel="stylesheet" href="/mutua-studio/web/assets/studio.css">
+  <script>
+    /* Anciennes pages par province (generate-mutua-charter-*.html) : une seule application désormais. */
+    (function () {
+      var m = location.pathname.match(/generate-mutua-charter(?:-([a-z-]+))?\.html$/);
+      if (!m) return;
+      var id = m[1] || 'ca-qc';
+      if (id.indexOf('-') < 0) id = 'ca-' + id;
+      location.replace(location.pathname.replace(/[^/]*$/, 'generate.html') + '?jur=' + id + location.hash);
+    })();
+  </script>
+</head>
+<body class="grid min-h-dvh place-items-center bg-background p-6">
+  <main class="max-w-md text-center">
+    <p class="text-sm text-muted-foreground">404</p>
+    <h1 class="mt-2 text-2xl font-semibold">Cette page n’existe plus</h1>
+    <p class="mt-2 text-muted-foreground">Repartez de l’accueil pour choisir votre territoire.</p>
+    <a class="btn mt-6" href="/mutua-studio/">Retour à l’accueil</a>
+  </main>
+</body>
+</html>
