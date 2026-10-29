@@ -118,7 +118,7 @@ async function checkOne(browser, j) {
     const t1 = term && (term[1] || term[2]); const t2 = term2 && (term2[1] || term2[2]);
     if (!t1 || !t2 || t1 !== t2) fail('chiffres', `durée de mandat incohérente (${t1} / ${t2})`);
     if (!/Quorum : 10 % des membres ou 10 membres|Quorum: 10% of members or 10 members/.test(text)) fail('chiffres', 'quorum d’assemblée absent ou différent de 10 % / 10 membres');
-    for (const m of text.matchAll(/(\d+(?:[.,]\d+)?)\s?%/g)) if (parseFloat(m[1].replace(',', '.')) > 100) fail('chiffres', `pourcentage > 100 : ${m[0]}`);
+    for (const m of text.replace(/https?:\/\/\S+/g, '').matchAll(/(\d+(?:[.,]\d+)?)\s?%/g)) if (parseFloat(m[1].replace(',', '.')) > 100) fail('chiffres', `pourcentage > 100 : ${m[0]}`);
     const seats = text.match(/\((?:cible|target) (\d+)\)/);
     if (!seats || +seats[1] < 3 || +seats[1] > 15) fail('chiffres', `taille du conseil invalide (${seats && seats[1]})`);
     if (!res.currency) fail('chiffres', `devise inconnue pour la part sociale (${res.shareLabel})`);
