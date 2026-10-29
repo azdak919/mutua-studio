@@ -195,3 +195,8 @@
 /* Ligne de résumé réserve / rachat (étape Membres et parts) */
 #survie-resume { color: var(--color-text, inherit); }
 .survie-modifier { background: none; border: 0; padding: 0; font: inherit; color: var(--color-primary, #0f6b4f); text-decoration: underline; cursor: pointer; }
+
+/* Mobile : une option longue (ex. « English (primary under Ontario law) … ») élargissait la colonne
+   de la grille au-delà de l'écran ; la page dézoomait et les touchers tombaient à côté. */
+.form-grid > * { min-width: 0; }
+select.form-input, .form-input.select { max-width: 100%; min-width: 0; }

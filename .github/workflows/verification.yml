@@ -84,3 +84,7 @@ jobs:
         env:
           MUTUA_TEST_BASE: http://127.0.0.1:${{ env.CI_PORT }}
         run: node tests/e2e/city-suggestions.mjs
+      - name: E2E mobile — choix du type de coop (chaque type passe à l'étape suivante)
+        env:
+          MUTUA_TEST_BASE: http://127.0.0.1:${{ env.CI_PORT }}
+        run: node tests/e2e/type-choice-mobile.mjs
