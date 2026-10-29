@@ -61,14 +61,55 @@ function archivedLaw(j) {
 }
 function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
 
-async function auditOne(browser, j) {
+/** Réponses au questionnaire qui font recommander chaque type permis (glouton puis recherche locale). */
+async function planTypes(browser, j) {
+  const ctx = await browser.newContext();
+  const page = await ctx.newPage();
+  try {
+    await page.goto(`${base}/web/generate.html?jur=${encodeURIComponent(j.id)}`, { waitUntil: 'networkidle', timeout: 30_000 });
+    await page.locator('body.pack-ready').waitFor({ timeout: 20_000 });
+    return await page.evaluate((jur) => {
+      const O = window.MutuaOrient; const leaf = O && O.leafOf(jur);
+      if (!leaf) return null;
+      const opts = {};
+      leaf.questions.forEach(q => { opts[q] = Array.from(document.querySelectorAll(`input[name="orient-${q}"]`)).map(i => i.value); });
+      const plan = {};
+      for (const t of leaf.types) {
+        const ans = {};
+        for (const q of leaf.questions) {
+          let best = opts[q][0], bs = -Infinity;
+          for (const o of opts[q]) { const r = O.score(jur, { ...ans, [q]: o }); const me = r.find(x => x.id === t.id); const oth = Math.max(...r.filter(x => x.id !== t.id).map(x => x.score), -1e9); if (me.score - oth > bs) { bs = me.score - oth; best = o; } }
+          ans[q] = best;
+        }
+        for (let pass = 0; pass < 3 && O.score(jur, ans)[0].id !== t.id; pass++)
+          for (const q of leaf.questions) for (const o of opts[q]) { const a2 = { ...ans, [q]: o }; if (O.score(jur, a2)[0].id === t.id) { Object.assign(ans, a2); break; } }
+        plan[t.id] = O.score(jur, ans)[0].id === t.id ? ans : null;
+      }
+      return plan;
+    }, j.id);
+  } catch { return null; } finally { await ctx.close(); }
+}
+
+async function answerOrientation(page, answers) {
+  const box = page.locator('#orientation');
+  if (!(await box.isVisible().catch(() => false))) return null;
+  await box.locator('summary').click();
+  const scope = box.locator('fieldset.orientation__scope');
+  if (await scope.count()) await scope.locator('input[type=radio]').first().check();
+  for (const [q, o] of Object.entries(answers)) await box.locator(`input[name="orient-${q}"][value="${o}"]`).check();
+  await box.locator('.orientation__submit').click();
+  await box.locator('.orientation__result:not([hidden])').waitFor({ timeout: 5_000 });
+  return page.evaluate(() => ({ recommended: document.getElementById('orientation-host').dataset.recommended, value: document.getElementById('coop-type').value }));
+}
+
+async function auditOne(browser, j, typeId = null, answers = null) {
   const fx = fixtureFor(j);
   const errs = []; const warns = [];
   const E = (c, m) => errs.push(`${c} : ${m}`); const W = (c, m) => warns.push(`${c} : ${m}`);
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   const page = await ctx.newPage();
   const jsErr = []; page.on('pageerror', e => jsErr.push(e.message));
-  const file = path.join(out, `${j.id}.pdf`);
+  const file = path.join(out, typeId ? `${j.id}__${typeId}.pdf` : `${j.id}.pdf`);
   let info = {};
   try {
     await page.goto(`${base}/web/generate.html?jur=${encodeURIComponent(j.id)}&annex=fr,en`, { waitUntil: 'networkidle', timeout: 30_000 });
@@ -77,11 +118,18 @@ async function auditOne(browser, j) {
     let orient = null;
     const values = { 'siege-ville': fx.city, 'coop-name': fx.name, domaine: fx.act[1], fondateurs: fx.founders };
     for (let i = 0; i < n - 1; i += 1) {
-      if (!orient) orient = await runOrientation(page).catch(() => null);
+      if (!orient) {
+        orient = answers ? await answerOrientation(page, answers).catch(() => null) : await runOrientation(page).catch(() => null);
+        if (orient && typeId && !answers) {
+          const okSel = await page.evaluate((t) => { const s = document.getElementById('coop-type'); if (!s || !Array.from(s.options).some(o => o.value === t)) return false; s.value = t; s.dispatchEvent(new Event('change', { bubbles: true })); return true; }, typeId);
+          if (!okSel) E('orientation', `type ${typeId} absent de la liste des types`);
+        }
+        else if (orient && typeId && (orient.recommended !== typeId || orient.value !== typeId)) E('orientation', `réponses prévues pour ${typeId}, recommandé ${orient.recommended}, pré-rempli ${orient.value}`);
+      }
       // Secteur : choisi selon l'activité, pas la première option venue.
       const sec = page.locator('.wizard-step.is-active-step #secteur-scian:visible');
       if (await sec.count() && !(await sec.inputValue())) {
-        const v = await sec.evaluate((s, re) => { const r = new RegExp(re, 'i'); const o = Array.from(s.options).filter(o => o.value && !o.disabled); return (o.find(x => r.test(x.textContent)) || {}).value || ''; }, fx.act[2].source);
+        const v = await sec.evaluate((s, re) => { const r = new RegExp(re, 'i'); const o = Array.from(s.options).filter(o => o.value && !o.disabled); return (o.find(x => r.test(x.value + ' ' + x.textContent)) || {}).value || ''; }, fx.act[2].source);
         if (v) await sec.selectOption(v);
       }
       const before = await stepIndex(page);
@@ -106,9 +154,13 @@ async function auditOne(browser, j) {
         law: (pack.law && pack.law.name) || '', min: (pack.formOptions && pack.formOptions.legal_minimums) || {},
         notice: ga.noticeDays, floor: ga.quorumFloorMembers, seats: board.sizeTarget,
         founders: (g.identity.founders || []).length, ratification: (g.emergency || {}).ratificationBody || '',
-        sector: secEl ? (secEl.selectedOptions[0] || {}).textContent || '' : '', type: document.getElementById('coop-type')?.value || '',
+        sector: secEl ? (secEl.selectedOptions[0] || {}).textContent || '' : '', sectorKey: secEl ? secEl.value : '', type: document.getElementById('coop-type')?.value || '',
       };
-      const pdf = A.renderPdf(m, window.jspdf);
+      let pdf = A.renderPdf(m, window.jspdf);
+      if (!pdf && A.loadPdfFonts) {
+        const fonts = await A.loadPdfFonts(m).catch(() => null);
+        if (fonts) { pdf = A.renderPdf(m, window.jspdf, fonts); r.fonts = Object.keys(fonts.need); }
+      }
       if (!pdf) { r.pdf = null; r.html = A.treeToHtml(m); return r; }
       r.pdf = pdf.output('datauristring').split(',')[1];
       return r;
@@ -161,7 +213,11 @@ async function auditOne(browser, j) {
     if (info.ratification && !/^(ga|general_assembly)$/.test(info.ratification)) W('urgence', `ratification par ${info.ratification}`);
     // 3. Avis juridique : page 2 seulement, et trilingue (locale → fr → en)
     const p2 = pages[1] || '';
-    if (!/Avis juridique|Legal notice|Aviso legal|Avís legal|Rechtlicher Hinweis|Aviso jurídico|Note legali|Juridische/i.test(p2)) E('avis', 'avis absent de la page 2');
+    // Repère indépendant de la langue : la ligne de droits d'auteur, propre à l'avis.
+    const COPY = /Charles Tison — Mutua/;
+    if (!COPY.test(p2)) E('avis', 'avis absent de la page 2');
+    const pAvis = pages.map((p, i) => COPY.test(p) ? i + 1 : 0).filter(Boolean);
+    if (pAvis.some(n => n !== 2)) E('avis', `avis aussi en page ${pAvis.filter(n => n !== 2).join(', ')}`);
     pages.forEach((p, i) => { if (i !== 1 && /not legal advice|ne constitue pas un avis|does not replace advice|ne remplace pas/i.test(p) && !(annexAt > 0 && text.indexOf(p) >= annexAt)) E('avis', `avertissement en page ${i + 1}`); });
     const iFr = p2.search(NOTICE_MARK.fr), iEn = p2.search(NOTICE_MARK.en), loc = fx.lang;
     const tri = iFr >= 0 && iEn >= 0 && iFr < iEn && (['fr', 'en'].includes(loc) || p2.slice(0, Math.min(iFr, iEn)).replace(/\s+/g, ' ').length > 120);
@@ -173,7 +229,7 @@ async function auditOne(browser, j) {
     if (info.lang !== loc) W('langue', `document en ${info.lang}, langue de la juridiction : ${loc}`);
     // 6. Secteur et fondateurs
     if (!info.sector) E('secteur', 'aucun secteur');
-    else if (!fx.act[2].test(info.sector)) W('secteur', `« ${info.sector.trim()} » pour « ${fx.act[1]} »`);
+    else if (!fx.act[2].test(info.sectorKey + ' ' + info.sector)) W('secteur', `« ${info.sector.trim()} » pour « ${fx.act[1]} »`);
     if (info.founders !== fx.nFounders) E('fondateurs', `${info.founders} fondateurs lus sur ${fx.nFounders}`);
     const missingF = FX.names[fx.lang in FX.names ? fx.lang : 'en'].filter(nm => !main.includes(nm));
     if (missingF.length) E('fondateurs', `absents du document : ${missingF.join(', ')}`);
@@ -188,20 +244,34 @@ async function auditOne(browser, j) {
     info.pages = pages.length - 1;
   } catch (e) { E('exception', e.message.split('\n')[0]); }
   finally { await ctx.close(); }
-  return { id: j.id, name: j.names.fr || j.names.en, city: fx.city, coop: fx.name, pdf: fs.existsSync(file) ? file : '', lang: info.lang, law: info.law, type: info.type, sector: info.sector, pages: info.pages, errs, warns };
+  return { id: j.id, typeId, name: j.names.fr || j.names.en, city: fx.city, coop: fx.name, pdf: fs.existsSync(file) ? file : '', lang: info.lang, law: info.law, type: info.type, sector: info.sector, pages: info.pages, errs, warns };
 }
 
 const browser = await chromium.launch({ headless: true });
 const results = []; const queue = targets.slice();
 await Promise.all(Array.from({ length: CONCURRENCY }, async () => {
   while (queue.length) {
-    const j = queue.shift(); const r = await auditOne(browser, j); results.push(r);
-    console.log(`${r.errs.length ? '✗' : '✓'} ${j.id}${r.errs.length ? '\n    ' + r.errs.join('\n    ') : ''}`);
+    const j = queue.shift();
+    const plan = await planTypes(browser, j);
+    const runs = plan ? Object.entries(plan) : [[null, null]];
+    for (const [t, ans] of runs) {
+      let r;
+      if (t && !ans) {
+        // Type jamais en tête (ex. même profil qu'un autre type) : on le choisit à la main après le questionnaire.
+        r = await auditOne(browser, j, t, null);
+        r.warns.unshift(`orientation : type ${t} jamais recommandé par le questionnaire (choisi à la main)`);
+      }
+      else r = await auditOne(browser, j, t, ans);
+      results.push(r);
+      console.log(`${r.errs.length ? '✗' : '✓'} ${j.id}${t ? ' · ' + t : ''}${r.errs.length ? '\n    ' + r.errs.join('\n    ') : ''}`);
+    }
   }
 }));
 await browser.close();
-results.sort((a, b) => a.id.localeCompare(b.id));
+results.sort((a, b) => a.id.localeCompare(b.id) || String(a.typeId).localeCompare(String(b.typeId)));
 const ok = results.filter(r => !r.errs.length).length;
-fs.writeFileSync(path.join(out, 'report.json'), JSON.stringify({ base, total: results.length, ok, results }, null, 2));
-console.log(`\n${ok}/${results.length} PDF conformes.`);
+const jurs = [...new Set(results.map(r => r.id))]; const jOk = jurs.filter(id => results.filter(r => r.id === id).every(r => !r.errs.length)).length;
+
+fs.writeFileSync(path.join(out, 'report.json'), JSON.stringify({ base, total: results.length, ok, jurisdictions: jurs.length, jurisdictionsOk: jOk, results }, null, 2));
+console.log(`\n${ok}/${results.length} PDF conformes ; ${jOk}/${jurs.length} juridictions conformes pour tous leurs types.`);
 process.exit(process.env.MUTUA_PDF_AUDIT_STRICT ? (ok === results.length ? 0 : 1) : 0);
