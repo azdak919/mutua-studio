@@ -198,6 +198,12 @@
     "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "Féadfaidh ball achomharc a dhéanamh i gcoinne smachtbhanna chuig 3 bhall nach bhfuil ar an mbord. Seachas sin, téann an t-achomharc chuig an tionól.",
     "Dormancy plan": "Plean díomhaoinis",
     "After 24 months without activity, the remaining assets go to a sister co-operative.": "Tar éis 24 mhí gan ghníomhaíocht, téann na sócmhainní atá fágtha chuig comharchumann deirfiúrach.",
-    "Who decides what": "Cé a chinneann cad"
+    "Who decides what": "Cé a chinneann cad",
+    "Combine Secretary and Treasurer (Secretary-treasurer)": "Rúnaí agus Cisteoir a chomhcheangal (Rúnaí-cisteoir)",
+    "Suggested for co-ops of 3 to 5 members.": "Molta do chomharchumainn le 3 go 5 bhall.",
+    "Title of the other board seats": "Teideal na suíochán eile ar an mbord",
+    "Director": "Stiúrthóir",
+    "General manager (outside the board)": "Bainisteoir ginearálta (lasmuigh den bhord)",
+    "Appointed by the board, with no vote on it.": "Ceaptha ag an mbord, gan vóta air."
   });
 })();

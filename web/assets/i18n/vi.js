@@ -198,6 +198,12 @@
     "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "Thành viên có thể khiếu nại hình thức kỷ luật lên 3 thành viên không thuộc hội đồng quản trị. Nếu không, khiếu nại được đưa ra đại hội.",
     "Dormancy plan": "Kế hoạch tạm ngưng",
     "After 24 months without activity, the remaining assets go to a sister co-operative.": "Sau 24 tháng không hoạt động, tài sản còn lại được chuyển cho một hợp tác xã anh em.",
-    "Who decides what": "Ai quyết định việc gì"
+    "Who decides what": "Ai quyết định việc gì",
+    "Combine Secretary and Treasurer (Secretary-treasurer)": "Gộp thư ký và thủ quỹ (thư ký kiêm thủ quỹ)",
+    "Suggested for co-ops of 3 to 5 members.": "Gợi ý cho hợp tác xã có 3 đến 5 thành viên.",
+    "Title of the other board seats": "Tên các ghế còn lại trong hội đồng",
+    "Director": "Thành viên hội đồng",
+    "General manager (outside the board)": "Giám đốc điều hành (ngoài hội đồng)",
+    "Appointed by the board, with no vote on it.": "Do hội đồng bổ nhiệm, không có quyền biểu quyết trong hội đồng."
   });
 })();

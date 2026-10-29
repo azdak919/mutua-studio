@@ -276,6 +276,12 @@
     "Discipline with appeal to a panel": "التأديب مع الطعن أمام لجنة",
     "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "يجوز للعضو الطعن في العقوبة أمام 3 أعضاء ليسوا في مجلس الإدارة. وإلا يُرفع الطعن إلى الجمعية.",
     "Dormancy plan": "خطة الخمول",
-    "After 24 months without activity, the remaining assets go to a sister co-operative.": "بعد 24 شهرًا دون نشاط، تؤول الأصول المتبقية إلى تعاونية شقيقة."
+    "After 24 months without activity, the remaining assets go to a sister co-operative.": "بعد 24 شهرًا دون نشاط، تؤول الأصول المتبقية إلى تعاونية شقيقة.",
+    "Combine Secretary and Treasurer (Secretary-treasurer)": "دمج أمانة السر والخزينة",
+    "Suggested for co-ops of 3 to 5 members.": "مقترح للتعاونيات التي تضم من 3 إلى 5 أعضاء.",
+    "Title of the other board seats": "مسمى المقاعد الأخرى في المجلس",
+    "Director": "عضو مجلس الإدارة",
+    "General manager (outside the board)": "مدير عام (من خارج المجلس)",
+    "Appointed by the board, with no vote on it.": "يعيّنه المجلس، دون حق التصويت فيه."
   });
 })();

@@ -23,7 +23,7 @@
    */
   var PRUDENT_ROLES = {
     confirmed: false,
-    required: [{ role: 'chair', ref: null }, { role: 'secretary', ref: null }],
+    required: [{ role: 'chair', ref: null }, { role: 'secretary', ref: null }, { role: 'treasurer', ref: null }],
     incompatible: [['chair', 'treasurer']],
     proxy: { allowed: true, max_per_person: 1, ref: null, confirmed: false },
   };

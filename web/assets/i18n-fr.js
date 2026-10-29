@@ -239,6 +239,12 @@
     "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "Un membre peut faire appel d’une sanction devant 3 membres qui ne siègent pas au conseil. Sinon, l’appel va à l’assemblée.",
     "Dormancy plan": "Plan de dormance",
     "After 24 months without activity, the remaining assets go to a sister co-operative.": "Après 24 mois sans activité, les biens restants vont à une coopérative sœur.",
-    "Who decides what": "Qui décide quoi"
+    "Who decides what": "Qui décide quoi",
+    "Combine Secretary and Treasurer (Secretary-treasurer)": "Réunir Secrétariat et Trésorerie (Secrétariat-trésorerie)",
+    "Suggested for co-ops of 3 to 5 members.": "Suggéré pour les coops de 3 à 5 membres.",
+    "Title of the other board seats": "Titre des autres sièges du conseil",
+    "Director": "Administrateur·rice",
+    "General manager (outside the board)": "Direction générale (hors conseil)",
+    "Appointed by the board, with no vote on it.": "Nommée par le conseil, sans droit de vote au conseil."
   });
 })();
