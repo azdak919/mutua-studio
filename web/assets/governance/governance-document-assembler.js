@@ -8,6 +8,8 @@
  */
 (function (global) {
   'use strict';
+  var DI = global.MutuaDocI18n;
+  if (!DI && typeof require === 'function') { require('../i18n/doc/fr.js'); DI = globalThis.MutuaDocI18n; }
 
   var DOCUMENT_STATUSES = [
     'design_draft',
@@ -364,7 +366,7 @@
   }
 
   function quorumLine(m, fr) {
-    if (m.quorumFraction == null) return fr ? 'Quorum : —' : 'Quorum: —';
+    if (m.quorumFraction == null) return DI.pick(fr, 'Quorum: —');
     var pct = Math.round(m.quorumFraction * 100) + ' %';
     if (m.quorumMinMembers) {
       return fr
@@ -372,22 +374,22 @@
         : 'Quorum: ' + pct.replace(' %', '%') + ' of members or ' + m.quorumMinMembers + ' members, whichever is fewer';
     }
     if (m.quorumOfSeats) {
-      return fr ? 'Quorum : la majorité des administrateurs' : 'Quorum: a majority of directors';
+      return DI.pick(fr, 'Quorum: a majority of directors');
     }
-    return (fr ? 'Quorum : ' : 'Quorum: ') + (fr ? pct : pct.replace(' %', '%'));
+    return (DI.pick(fr, 'Quorum: ')) + (fr ? pct : pct.replace(' %', '%'));
   }
 
   function thresholdLabel(t, lang) {
     var fr = lang === 'fr';
     var v = Number(t.value);
-    if (Math.abs(v - 0.6667) < 0.01) return fr ? 'deux tiers des voix' : 'two thirds of votes';
-    if (Math.abs(v - 0.75) < 0.01) return fr ? 'trois quarts des voix' : 'three quarters of votes';
-    if (v) return (fr ? 'au moins ' : 'at least ') + Math.round(v * 100) + (fr ? ' % des voix' : '% of votes');
+    if (Math.abs(v - 0.6667) < 0.01) return DI.pick(fr, 'two thirds of votes');
+    if (Math.abs(v - 0.75) < 0.01) return DI.pick(fr, 'three quarters of votes');
+    if (v) return (DI.pick(fr, 'at least ')) + Math.round(v * 100) + (DI.pick(fr, '% of votes'));
     return humanId(t.type, lang);
   }
 
   function yesNo(v, fr) {
-    return v ? (fr ? 'oui' : 'yes') : (fr ? 'non' : 'no');
+    return v ? (DI.pick(fr, 'yes')) : (DI.pick(fr, 'no'));
   }
 
   function localizedDate(iso, lang) {
@@ -453,7 +455,7 @@
       {
         version: docVersion,
         date: generatedAt,
-        change: fr ? 'Génération Studio (brouillon)' : 'Studio generation (draft)',
+        change: DI.pick(fr, 'Studio generation (draft)'),
         body: '',
         vote: '',
         effectiveDate: '',
@@ -558,7 +560,7 @@
     sections.forEach(function (s) {
       if (s.id === 'toc') {
         s.blocks = [
-          { type: 'toc', title: fr ? 'Table des matières' : 'Table of contents', items: tocItems },
+          { type: 'toc', title: DI.pick(fr, 'Table of contents'), items: tocItems },
         ];
       }
       // Resolve cross-ref placeholders in text (including power matrix cells)
@@ -617,11 +619,11 @@
     // Footer — plain language (no leaf/grade/hash dump)
     var footerLines = [
       title,
-      (fr ? 'Statut : ' : 'Status: ') + statusText + ' · v' + docVersion,
-      (fr ? 'Territoire : ' : 'Territory: ') + territoryLabel(packMeta.leafId || model.jurisdictionLeafId, lang),
+      (DI.pick(fr, 'Status: ')) + statusText + ' · v' + docVersion,
+      (DI.pick(fr, 'Territory: ')) + territoryLabel(packMeta.leafId || model.jurisdictionLeafId, lang),
     ];
     if (!isAdopted) {
-      footerLines.push(fr ? 'DOCUMENT NON ADOPTÉ — BROUILLON' : 'NOT ADOPTED — DRAFT');
+      footerLines.push(DI.pick(fr, 'NOT ADOPTED — DRAFT'));
     }
     blocks.push({ type: 'docFooter', lines: footerLines });
 
@@ -695,20 +697,20 @@
       title: 'cover',
       blocks: [{
         type: 'docHeader',
-        series: fr ? 'MUTUA · DOSSIER DE CONSTITUTION ET DE GOUVERNANCE' : 'MUTUA · INCORPORATION AND GOVERNANCE DOSSIER',
+        series: DI.pick(fr, 'MUTUA · INCORPORATION AND GOVERNANCE DOSSIER'),
         title: ctx.title,
         subtitle: ctx.isAdopted
-          ? (fr ? 'Version adoptée — conserver les preuves d’adoption' : 'Adopted version — retain adoption records')
+          ? (DI.pick(fr, 'Adopted version — retain adoption records'))
           : (fr
             ? 'Projet pour la première assemblée de constitution — non adopté'
             : 'Draft for the first founding assembly — not adopted'),
         meta: [
-          [fr ? 'Organisation' : 'Organization', identity.legalName || identity.displayName || '—'],
-          [fr ? 'Territoire' : 'Territory', territoryLabel(packMeta.leafId || model.jurisdictionLeafId, lang)],
-          [fr ? 'Siège' : 'Registered office', identity.registeredOfficeCity || '—'],
-          [fr ? 'Statut' : 'Status', ctx.statusText],
-          [fr ? 'Version' : 'Version', ctx.docVersion],
-          [fr ? 'Date' : 'Date', localizedDate(ctx.generatedAt, lang)],
+          [DI.pick(fr, 'Organization'), identity.legalName || identity.displayName || '—'],
+          [DI.pick(fr, 'Territory'), territoryLabel(packMeta.leafId || model.jurisdictionLeafId, lang)],
+          [DI.pick(fr, 'Registered office'), identity.registeredOfficeCity || '—'],
+          [DI.pick(fr, 'Status'), ctx.statusText],
+          [DI.pick(fr, 'Version'), ctx.docVersion],
+          [DI.pick(fr, 'Date'), localizedDate(ctx.generatedAt, lang)],
         ],
         draftBanner: !ctx.isAdopted,
       }],
@@ -716,7 +718,7 @@
 
     // Seule page d'avis juridique du document : page 2, juste après la couverture.
     out.notice = {
-      title: fr ? 'Avis juridique' : 'Legal notice',
+      title: DI.pick(fr, 'Legal notice'),
       blocks: [
         P(fr
           ? 'Ce document est un brouillon produit automatiquement par Mutua à partir de vos réponses et des lois publiques du territoire choisi.'
@@ -741,7 +743,7 @@
       return humanId(p.id, lang) + ' → ' + humanId(p.ownerBodyCanonical || p.ownerBody || 'general_assembly', lang);
     });
     out.executive_summary = {
-      title: fr ? 'Synthèse' : 'Summary',
+      title: DI.pick(fr, 'Summary'),
       blocks: [
         OL(fr
           ? [
@@ -758,18 +760,18 @@
             'Emergencies are time-bound and must be ratified.',
             'Conflicts of interest: disclosure + recusal.',
           ]),
-        H2('', fr ? 'Compétences réservées (extrait)' : 'Reserved powers (excerpt)'),
+        H2('', DI.pick(fr, 'Reserved powers (excerpt)')),
         powerLines.length
           ? UL(powerLines)
-          : P(fr ? 'Matrice des pouvoirs en annexe.' : 'See power matrix annex.'),
+          : P(DI.pick(fr, 'See power matrix annex.')),
       ],
     };
 
     // Karp-grade: what we claim vs do not claim
     out.epistemic_claims = {
-      title: fr ? 'Ce que Mutua affirme — et n’affirme pas' : 'What Mutua claims — and does not claim',
+      title: DI.pick(fr, 'What Mutua claims — and does not claim'),
       blocks: [
-        H2('', fr ? 'Affirmations (produit)' : 'Claims (product)'),
+        H2('', DI.pick(fr, 'Claims (product)')),
         UL(fr
           ? [
             'Même parcours fondateur pour chaque territoire du catalogue (équité territoriale).',
@@ -788,29 +790,29 @@
 
     // Slim identity card (optional if profile still lists metadata)
     out.metadata = {
-      title: fr ? 'Fiche d’identité' : 'Identity card',
+      title: DI.pick(fr, 'Identity card'),
       blocks: [
         KV([
-          [fr ? 'Nom légal' : 'Legal name', identity.legalName || '—'],
-          [fr ? 'Nom d’usage' : 'Display name', identity.displayName || '—'],
-          [fr ? 'Siège' : 'Registered office', identity.registeredOfficeCity || '—'],
-          [fr ? 'Type' : 'Type', humanId(identity.coopTypeLocalId, lang)],
-          [fr ? 'Territoire' : 'Territory', territoryLabel(packMeta.leafId || model.jurisdictionLeafId, lang)],
-          [fr ? 'Statut du document' : 'Document status', ctx.statusText],
-          [fr ? 'Version' : 'Version', ctx.docVersion],
+          [DI.pick(fr, 'Legal name'), identity.legalName || '—'],
+          [DI.pick(fr, 'Display name'), identity.displayName || '—'],
+          [DI.pick(fr, 'Registered office'), identity.registeredOfficeCity || '—'],
+          [DI.pick(fr, 'Type'), humanId(identity.coopTypeLocalId, lang)],
+          [DI.pick(fr, 'Territory'), territoryLabel(packMeta.leafId || model.jurisdictionLeafId, lang)],
+          [DI.pick(fr, 'Document status'), ctx.statusText],
+          [DI.pick(fr, 'Version'), ctx.docVersion],
         ]),
       ],
     };
 
-    out.toc = { title: fr ? 'Table des matières' : 'Table of contents', blocks: [] };
+    out.toc = { title: DI.pick(fr, 'Table of contents'), blocks: [] };
 
     out.project = {
-      title: fr ? 'Présentation du projet coopératif' : 'Co-operative project overview',
+      title: DI.pick(fr, 'Co-operative project overview'),
       blocks: [
         P(identity.sector
-          ? ((fr ? 'Activité : ' : 'Activity: ') + identity.sector)
-          : (fr ? 'Activité à préciser.' : 'Activity to be specified.')),
-        identity.theme ? P((fr ? 'Thème d’identité : ' : 'Identity theme: ') + identity.theme) : null,
+          ? ((DI.pick(fr, 'Activity: ')) + identity.sector)
+          : (DI.pick(fr, 'Activity to be specified.'))),
+        identity.theme ? P((DI.pick(fr, 'Identity theme: ')) + identity.theme) : null,
       ].filter(Boolean),
     };
 
@@ -824,16 +826,16 @@
       return [legal, org];
     }).filter(Boolean);
     out.identity_mission = {
-      title: fr ? 'Identité, mission et objet' : 'Identity, mission and purpose',
+      title: DI.pick(fr, 'Identity, mission and purpose'),
       blocks: [
-        H2('1', fr ? 'Mission' : 'Mission'),
-        { type: 'mission', text: (mission && mission.statement) || (fr ? '[Mission à formuler]' : '[Mission to draft]') },
+        H2('1', DI.pick(fr, 'Mission')),
+        { type: 'mission', text: (mission && mission.statement) || (DI.pick(fr, '[Mission to draft]')) },
         CO(mission.source || 'organization_choice', fr
           ? 'La mission est protégée ; sa modification relève d’une compétence réservée (voir {{ref:governance}} et {{ref:annex_power_matrix}}).'
           : 'The mission is protected; amendment is a reserved power (see {{ref:governance}} and {{ref:annex_power_matrix}}).'),
       ].concat(vocabRows.length
         ? [
-          H2('2', fr ? 'Appellations internes' : 'Internal labels'),
+          H2('2', DI.pick(fr, 'Internal labels')),
           KV(vocabRows),
           N(fr
             ? 'Les dépôts officiels utilisent le terme juridique. L’appellation interne ne masque pas la responsabilité.'
@@ -843,16 +845,16 @@
     };
 
     out.legal_framework = {
-      title: fr ? 'Cadre juridique et territoire' : 'Legal framework and territory',
+      title: DI.pick(fr, 'Legal framework and territory'),
       blocks: [
         KV([
-          [fr ? 'Territoire' : 'Territory', territoryLabel(packMeta.leafId || model.jurisdictionLeafId, lang)],
+          [DI.pick(fr, 'Territory'), territoryLabel(packMeta.leafId || model.jurisdictionLeafId, lang)],
           packMeta.lawName
-            ? [fr ? 'Loi applicable' : 'Applicable law', packMeta.lawName]
+            ? [DI.pick(fr, 'Applicable law'), packMeta.lawName]
             : null,
-          [fr ? 'À jour au' : 'Current as of', localizedDate(ctx.generatedAt, lang)],
+          [DI.pick(fr, 'Current as of'), localizedDate(ctx.generatedAt, lang)],
           packMeta.officialSource || packMeta.sourceUrl
-            ? [fr ? 'Source officielle' : 'Official source', packMeta.officialSource || packMeta.sourceUrl]
+            ? [DI.pick(fr, 'Official source'), packMeta.officialSource || packMeta.sourceUrl]
             : null,
         ].filter(Boolean)),
       ].concat((ctx.profile.mandatory_notices || []).map(function (n) {
@@ -862,23 +864,23 @@
 
     var members = (modules.designSummary && modules.designSummary.memberClasses) || model.memberClasses || [];
     out.membership = {
-      title: fr ? 'Membres et catégories de membres' : 'Members and member classes',
+      title: DI.pick(fr, 'Members and member classes'),
       blocks: members.length
         ? [UL(members.map(function (m) {
-          var vote = m.voting === false ? (fr ? 'sans droit de vote' : 'non-voting') : (fr ? 'votant' : 'voting');
+          var vote = m.voting === false ? (DI.pick(fr, 'non-voting')) : (DI.pick(fr, 'voting'));
           return (m.legal_label || m.organization_label || m.canonical_id || m.id) + ' — ' + vote;
         }))]
-        : [CO('open_question', fr ? 'Catégories de membres à préciser.' : 'Member classes to specify.')],
+        : [CO('open_question', DI.pick(fr, 'Member classes to specify.'))],
     };
 
     var bodies = (modules.designSummary && modules.designSummary.bodies) || model.bodies || [];
     var powers = (modules.powerMatrix && modules.powerMatrix.powers) || [];
     out.governance = {
-      title: fr ? 'Organes, rôles et répartition du pouvoir' : 'Bodies, roles and power',
+      title: DI.pick(fr, 'Bodies, roles and power'),
       blocks: [
         UL(bodies.map(function (b) {
           return (b.legal_label || b.organization_label || b.canonical_id) +
-            (b.sizeTarget ? ' (' + (fr ? 'cible ' : 'target ') + b.sizeTarget + ')' : '');
+            (b.sizeTarget ? ' (' + (DI.pick(fr, 'target ')) + b.sizeTarget + ')' : '');
         })),
         CO('mutua_safeguard', fr
           ? 'Les compétences réservées de l’assemblée ne se délèguent pas. Détail : {{ref:annex_power_matrix}}.'
@@ -888,25 +890,25 @@
 
     var meetings = (modules.charter && modules.charter.meetingRules) || model.meetingRules || [];
     out.meetings = {
-      title: fr ? 'Règles de décision et de réunion' : 'Decision-making and meeting rules',
+      title: DI.pick(fr, 'Decision-making and meeting rules'),
       blocks: meetings.length
         ? meetings.map(function (m, i) {
           var bodyName = humanId(m.bodyId || m.id, lang);
           return [
             H2(String(i + 1), bodyName),
             UL([
-              (fr ? 'Préavis : ' : 'Notice: ') + (m.noticeDays != null ? m.noticeDays + (fr ? ' jours' : ' days') : '—'),
+              (DI.pick(fr, 'Notice: ')) + (m.noticeDays != null ? m.noticeDays + (DI.pick(fr, ' days')) : '—'),
               quorumLine(m, fr),
               m.alternateConvocationRole
-                ? ((fr ? 'Convocation alternative : ' : 'Alternate convening: ') + humanId(m.alternateConvocationRole, lang))
-                : (fr ? 'Convocation alternative : non définie' : 'Alternate convening: not defined'),
+                ? ((DI.pick(fr, 'Alternate convening: ')) + humanId(m.alternateConvocationRole, lang))
+                : (DI.pick(fr, 'Alternate convening: not defined')),
             ]),
           ];
         }).reduce(function (a, b) { return a.concat(b); }, [])
-        : [CO('open_question', fr ? 'Règles de réunion à définir.' : 'Meeting rules to define.')],
+        : [CO('open_question', DI.pick(fr, 'Meeting rules to define.'))],
     };
     out.meetings.blocks = out.meetings.blocks.concat([
-      H2('', fr ? 'Assemblée annuelle' : 'Annual meeting'),
+      H2('', DI.pick(fr, 'Annual meeting')),
       P(fr
         ? 'L’assemblée annuelle se tient dans les ' + ((S && S.agmMonths) || 4) + ' mois suivant la fin de l’exercice, ou dans le délai légal s’il est plus court. Le conseil y présente les états financiers. Les membres reçoivent aussi un rapport financier simple au moins deux fois par an.'
         : 'The annual meeting is held within ' + ((S && S.agmMonths) || 4) + ' months after the financial year ends, or within the legal deadline if shorter. The board presents the financial statements there. Members also receive a simple financial report at least twice a year.'),
@@ -917,7 +919,7 @@
     var term0 = cont0.termYears || 2;
     var maxCons = ac.maxConsecutiveTerms || cont0.maxConsecutiveTerms || 2;
     out.anti_capture = {
-      title: fr ? 'Protections contre la prise de contrôle' : 'Protections against capture',
+      title: DI.pick(fr, 'Protections against capture'),
       blocks: [
         P(fr
           ? 'Ces règles empêchent qu’une personne ou un petit groupe, fondateurs compris, prenne le contrôle de la coopérative.'
@@ -946,33 +948,33 @@
 
     var fins = model.financialControls || [];
     out.economic_rules = {
-      title: fr ? 'Organisation économique' : 'Economic organization',
+      title: DI.pick(fr, 'Economic organization'),
       blocks: [
         fins.length
           ? UL(fins.map(function (f) {
             var name = f.label || humanId(f.id, lang);
-            return name + (f.dualSignature ? (fr ? ' — double signature requise' : ' — dual signature required') : '');
+            return name + (f.dualSignature ? (DI.pick(fr, ' — dual signature required')) : '');
           }))
           : CO('recommendation', fr
             ? 'Prévoir des contrôles financiers (budget, signatures) dans une politique.'
             : 'Provide financial controls (budget, signatures) in a policy.'),
-        S && SV ? H2('1', fr ? 'Réserve impartageable' : 'Indivisible reserve') : null,
+        S && SV ? H2('1', DI.pick(fr, 'Indivisible reserve')) : null,
         S && SV ? P(SV.reserveSentence(S, fr)) : null,
-        S && SV ? H2('2', fr ? 'Remboursement des parts' : 'Share redemption') : null,
+        S && SV ? H2('2', DI.pick(fr, 'Share redemption')) : null,
         S && SV ? P(SV.redemptionSentence(S, fr)) : null,
       ].filter(Boolean),
     };
 
     var cont = (modules.continuityPlan && modules.continuityPlan.continuity) || model.continuity || {};
     out.continuity = {
-      title: fr ? 'Continuité, succession et situations de crise' : 'Continuity, succession and crises',
+      title: DI.pick(fr, 'Continuity, succession and crises'),
       blocks: [
         UL([
-          (fr ? 'Mandat des administrateurs : ' : 'Director term: ') + (cont.termYears ? plural(cont.termYears, fr ? 'an' : 'year', fr ? 'ans' : 'years') : '—'),
-          (fr ? 'Élections alternées : ' : 'Staggered elections: ') + yesNo(!!cont.staggeredElections, fr),
-          (fr ? 'Garde des archives : ' : 'Archive custody: ') + humanId(cont.archiveCustodyRole, lang),
-          (fr ? 'Transfert des accès numériques : ' : 'Digital access transfer: ') + (cont.digitalAccessTransfer ? (fr ? 'prévu' : 'planned') : (fr ? 'non' : 'no')),
-          (fr ? 'Transfert des pouvoirs bancaires : ' : 'Banking authority transfer: ') + (cont.bankingAuthorityTransfer ? (fr ? 'prévu' : 'planned') : (fr ? 'non' : 'no')),
+          (DI.pick(fr, 'Director term: ')) + (cont.termYears ? plural(cont.termYears, DI.pick(fr, 'year'), DI.pick(fr, 'years')) : '—'),
+          (DI.pick(fr, 'Staggered elections: ')) + yesNo(!!cont.staggeredElections, fr),
+          (DI.pick(fr, 'Archive custody: ')) + humanId(cont.archiveCustodyRole, lang),
+          (DI.pick(fr, 'Digital access transfer: ')) + (cont.digitalAccessTransfer ? (DI.pick(fr, 'planned')) : (DI.pick(fr, 'no'))),
+          (DI.pick(fr, 'Banking authority transfer: ')) + (cont.bankingAuthorityTransfer ? (DI.pick(fr, 'planned')) : (DI.pick(fr, 'no'))),
         ]),
         (cont.vacancyRules && cont.vacancyRules.length)
           ? UL(cont.vacancyRules.map(function (v) {
@@ -994,24 +996,24 @@
     var coi = dp.conflictOfInterest || {};
     var disc = dp.disciplinary || {};
     out.due_process = {
-      title: fr ? 'Conflits d’intérêts et équité procédurale' : 'Conflicts of interest and due process',
+      title: DI.pick(fr, 'Conflicts of interest and due process'),
       blocks: [
         UL([
-          (fr ? 'Divulgation : ' : 'Disclosure: ') + (coi.disclosureRequired ? (fr ? 'oui' : 'yes') : (fr ? 'à définir' : 'TBD')),
-          (fr ? 'Récusation : ' : 'Recusal: ') + (coi.recusalRequired ? (fr ? 'oui' : 'yes') : (fr ? 'à définir' : 'TBD')),
+          (DI.pick(fr, 'Disclosure: ')) + (coi.disclosureRequired ? (DI.pick(fr, 'yes')) : (DI.pick(fr, 'TBD'))),
+          (DI.pick(fr, 'Recusal: ')) + (coi.recusalRequired ? (DI.pick(fr, 'yes')) : (DI.pick(fr, 'TBD'))),
         ]),
-        H2('1', fr ? 'Procédure disciplinaire (modèle)' : 'Disciplinary procedure (model)'),
+        H2('1', DI.pick(fr, 'Disciplinary procedure (model)')),
         OL(fr
           ? ['Avis écrit', 'Faits', 'Délai de réponse', 'Droit de répondre', 'Décideur impartial', 'Décision motivée', 'Sanction proportionnelle', 'Appel', 'Confidentialité', 'Dossier']
           : ['Written notice', 'Facts', 'Response time', 'Right to respond', 'Impartial decision-maker', 'Reasoned decision', 'Proportional sanction', 'Appeal', 'Confidentiality', 'Record']),
-        H2('2', fr ? 'Règlement des conflits par étapes' : 'Step-by-step dispute resolution'),
+        H2('2', DI.pick(fr, 'Step-by-step dispute resolution')),
         OL(fr
           ? ['Discussion directe entre les personnes concernées.', 'Médiation par une personne neutre ou par la fédération.', 'Décision de l’assemblée ou arbitrage.']
           : ['Direct discussion between the people involved.', 'Mediation by a neutral person or by the federation.', 'Decision by the assembly or arbitration.']),
         P(fr
           ? 'Sanctions graduées : avertissement, puis suspension, puis exclusion par l’assemblée. Le membre a toujours le droit d’être entendu.'
           : 'Graduated sanctions: warning, then suspension, then expulsion by the assembly. The member always has the right to be heard.'),
-        H2('3', fr ? 'Politique sur les conflits d’intérêts' : 'Conflict of interest policy'),
+        H2('3', DI.pick(fr, 'Conflict of interest policy')),
         UL(fr
           ? ['Chaque administrateur déclare par écrit, chaque année, ses intérêts pouvant entrer en conflit avec ceux de la coopérative.', 'La personne en conflit le déclare, quitte la discussion et ne vote pas.', 'Le procès-verbal note la déclaration et le retrait.', 'Un contrat avec un administrateur ou un proche est approuvé par le conseil sans cette personne, aux conditions du marché.']
           : ['Each director declares in writing, every year, interests that could conflict with the co-operative’s.', 'A person with a conflict declares it, leaves the discussion and does not vote.', 'The minutes record the declaration and the withdrawal.', 'A contract with a director or a relative is approved by the board without that person, at market terms.']),
@@ -1020,33 +1022,33 @@
 
     var em = (modules.internalBylaws && modules.internalBylaws.emergency) || model.emergency || {};
     out.emergency = {
-      title: fr ? 'Pouvoirs d’urgence et ratification' : 'Emergency powers and ratification',
+      title: DI.pick(fr, 'Emergency powers and ratification'),
       blocks: em.enabled
         ? [
           UL([
-            (fr ? 'Titulaire : ' : 'Holder: ') + humanId(em.holderRoleOrBody, lang),
-            (fr ? 'Portée : ' : 'Scope: ') + humanId(em.scope, lang),
-            (fr ? 'Ratification : ' : 'Ratification: ') + (em.requiresRatification ? (fr ? 'requise' : 'required') : (fr ? 'non' : 'no')),
-            em.ratificationBody ? ((fr ? 'Organe de ratification : ' : 'Ratifying body: ') + humanId(em.ratificationBody, lang)) : '',
-            em.ratificationDays != null ? ((fr ? 'Délai : ' : 'Deadline: ') + em.ratificationDays + (fr ? ' jours' : ' days')) : '',
+            (DI.pick(fr, 'Holder: ')) + humanId(em.holderRoleOrBody, lang),
+            (DI.pick(fr, 'Scope: ')) + humanId(em.scope, lang),
+            (DI.pick(fr, 'Ratification: ')) + (em.requiresRatification ? (DI.pick(fr, 'required')) : (DI.pick(fr, 'no'))),
+            em.ratificationBody ? ((DI.pick(fr, 'Ratifying body: ')) + humanId(em.ratificationBody, lang)) : '',
+            em.ratificationDays != null ? ((DI.pick(fr, 'Deadline: ')) + em.ratificationDays + (DI.pick(fr, ' days'))) : '',
           ].filter(Boolean)),
           !em.requiresRatification
-            ? CO('open_question', fr ? 'Urgence sans ratification : prévoir une ratification par l’assemblée.' : 'Emergency without ratification: provide ratification by the assembly.')
+            ? CO('open_question', DI.pick(fr, 'Emergency without ratification: provide ratification by the assembly.'))
             : null,
         ].filter(Boolean)
-        : [CO('open_question', fr ? 'Aucun pouvoir d’urgence modélisé.' : 'No emergency power modelled.')],
+        : [CO('open_question', DI.pick(fr, 'No emergency power modelled.'))],
     };
 
     var ams = model.amendmentRules || [];
     out.amendments = {
-      title: fr ? 'Modification des règles' : 'Amending the rules',
+      title: DI.pick(fr, 'Amending the rules'),
       blocks: [
         ams.length
           ? UL(ams.map(function (a) {
             return humanId(a.targetLevel || a.id, lang) + ' → ' + humanId(a.ownerBody, lang) +
-              (a.boardMaySelfLimit ? (fr ? ' (le conseil peut s’auto-limiter)' : ' (board may self-limit)') : '');
+              (a.boardMaySelfLimit ? (DI.pick(fr, ' (board may self-limit)')) : '');
           }))
-          : N(fr ? 'Règles d’amendement selon le cadre territorial et la charte.' : 'Amendment rules per territorial framework and charter.'),
+          : N(DI.pick(fr, 'Amendment rules per territorial framework and charter.')),
         CO('mutua_safeguard', fr
           ? 'Le conseil ne doit pas pouvoir modifier seul les règles qui limitent son pouvoir.'
           : 'The board must not unilaterally amend rules that limit its power.'),
@@ -1056,39 +1058,39 @@
     var ina = (modules.continuityPlan && modules.continuityPlan.inactivity) || model.inactivityRule || {};
     var dis = (modules.continuityPlan && modules.continuityPlan.dissolution) || model.dissolutionRule || {};
     out.dissolution = {
-      title: fr ? 'Inactivité et dissolution' : 'Inactivity and dissolution',
+      title: DI.pick(fr, 'Inactivity and dissolution'),
       blocks: [
-        H2('1', fr ? 'Inactivité' : 'Inactivity'),
+        H2('1', DI.pick(fr, 'Inactivity')),
         ina.defined
-          ? P((fr ? 'Déclencheur : ' : 'Trigger: ') + (ina.triggerMonths || '—') + (fr ? ' mois.' : ' months.') +
-            (ina.revivalProcedure ? (fr ? ' Relance prévue.' : ' Revival planned.') : ''))
-          : CO('open_question', fr ? 'Inactivité non définie.' : 'Inactivity not defined.'),
-        H2('2', fr ? 'Dissolution' : 'Dissolution'),
+          ? P((DI.pick(fr, 'Trigger: ')) + (ina.triggerMonths || '—') + (DI.pick(fr, ' months.')) +
+            (ina.revivalProcedure ? (DI.pick(fr, ' Revival planned.')) : ''))
+          : CO('open_question', DI.pick(fr, 'Inactivity not defined.')),
+        H2('2', DI.pick(fr, 'Dissolution')),
         dis.defined
           ? UL([
-            (fr ? 'Organe : ' : 'Body: ') + humanId(dis.ownerBody, lang),
-            (fr ? 'Destination des actifs : ' : 'Asset destination: ') + (dis.assetDestinationDefined
-              ? (dis.assetDestination || (fr ? 'définie' : 'defined'))
-              : (fr ? 'non définie' : 'not defined')),
+            (DI.pick(fr, 'Body: ')) + humanId(dis.ownerBody, lang),
+            (DI.pick(fr, 'Asset destination: ')) + (dis.assetDestinationDefined
+              ? (dis.assetDestination || (DI.pick(fr, 'defined')))
+              : (DI.pick(fr, 'not defined'))),
           ])
-          : CO('open_question', fr ? 'Dissolution non modélisée.' : 'Dissolution not modelled.'),
+          : CO('open_question', DI.pick(fr, 'Dissolution not modelled.')),
         S && SV ? P(SV.assetLockSentence(S, fr)) : null,
         dis.defined && !dis.assetDestinationDefined && !(S && SV)
-          ? CO('professional', fr ? 'Destination des actifs à compléter avant adoption.' : 'Asset destination required before adoption.')
+          ? CO('professional', DI.pick(fr, 'Asset destination required before adoption.'))
           : null,
       ].filter(Boolean),
     };
 
     var policies = (modules.optionalPolicies && modules.optionalPolicies.modules) || model.policyModules || [];
     out.optional_policies = {
-      title: fr ? 'Politiques optionnelles sélectionnées' : 'Selected optional policies',
+      title: DI.pick(fr, 'Selected optional policies'),
       blocks: policies.length
         ? policies.reduce(function (acc, pm) {
           acc.push(H2('', pm.title || humanId(pm.id, lang)));
           acc.push(UL([
-            (fr ? 'Catégorie : ' : 'Category: ') + humanId(pm.category, lang),
-            (fr ? 'Niveau normatif : ' : 'Normative level: ') + humanId(pm.normative_level || 'policy', lang),
-            (fr ? 'Adoption : ' : 'Adoption: ') + humanId(pm.adoptionBody, lang),
+            (DI.pick(fr, 'Category: ')) + humanId(pm.category, lang),
+            (DI.pick(fr, 'Normative level: ')) + humanId(pm.normative_level || 'policy', lang),
+            (DI.pick(fr, 'Adoption: ')) + humanId(pm.adoptionBody, lang),
           ]));
           if (pm.contentSummary) acc.push(P(pm.contentSummary));
           acc.push(CO('optional_content', fr
@@ -1096,39 +1098,39 @@
             : 'Voluntary policy — it does not replace the mission or articles.'));
           return acc;
         }, [])
-        : [P(fr ? 'Aucune politique optionnelle sélectionnée.' : 'No optional policy selected.')],
+        : [P(DI.pick(fr, 'No optional policy selected.'))],
     };
 
     out.member_handbook = {
-      title: fr ? 'Manuel explicatif destiné aux membres' : 'Explanatory member handbook',
+      title: DI.pick(fr, 'Explanatory member handbook'),
       blocks: [
         UL(fr
           ? ['Un membre, une voix.', 'Le conseil gère le courant ; l’assemblée garde la mission.', 'Conflits d’intérêts déclarés et récusation.', 'Urgences ratifiées dans les délais.']
           : ['One member, one vote (subject to legal classes).', 'Board runs day-to-day; assembly keeps the mission.', 'Conflicts disclosed with recusal.', 'Emergencies ratified on time.']),
-        H2('1', fr ? 'Avant de vous constituer' : 'Before you incorporate'),
+        H2('1', DI.pick(fr, 'Before you incorporate')),
         UL(fr
           ? ['Un plan d’affaires d’une page : besoin servi, clients ou usagers, revenus, coûts, seuil de rentabilité.', 'Un budget de la première année.', 'L’engagement financier écrit de chaque fondateur : parts souscrites et date de paiement.']
           : ['A one-page business plan: need served, customers or users, revenue, costs, break-even point.', 'A first-year budget.', 'A written financial commitment from each founder: shares subscribed and payment date.']),
-        H2('2', fr ? 'Les 3 premières années' : 'The first 3 years'),
+        H2('2', DI.pick(fr, 'The first 3 years')),
         OL(fr
           ? ['Trimestre 1 : ouvrir le compte bancaire, mettre en place la tenue de livres, adopter le budget.', 'Trimestre 2 : former les administrateurs (dans les 6 mois) ; adopter la politique sur les conflits d’intérêts.', 'Trimestre 3 : premier rapport financier simple aux membres.', 'Trimestre 4 : clore l’exercice ; préparer les états financiers.', 'Année 2, début : première assemblée annuelle avec les états financiers ; affecter la réserve.', 'Année 2 : comparer le réel au plan d’affaires et l’ajuster ; adhérer à une fédération ou à un réseau.', 'Année 3 : renouveler une partie du conseil ; former les nouveaux administrateurs ; revoir le plan pour les années 4 et 5, période où beaucoup de coopératives ferment.']
           : ['Quarter 1: open the bank account, set up bookkeeping, adopt the budget.', 'Quarter 2: train the directors (within 6 months); adopt the conflict of interest policy.', 'Quarter 3: first simple financial report to members.', 'Quarter 4: close the financial year; prepare the financial statements.', 'Early year 2: first annual meeting with the financial statements; allocate the reserve.', 'Year 2: compare actuals with the business plan and adjust; join a federation or network.', 'Year 3: renew part of the board; train new directors; review the plan for years 4 and 5, when many co-operatives close.']),
         S && S.support
-          ? P((fr ? 'Se faire accompagner : ' : 'Get support: ') + ((!fr && S.support.nameEn) || S.support.name) + ' — ' + S.support.url)
+          ? P((DI.pick(fr, 'Get support: ')) + ((!fr && S.support.nameEn) || S.support.name) + ' — ' + S.support.url)
           : null,
       ].filter(Boolean),
     };
 
     var openQ = modules.openQuestions || model.openQuestions || [];
     out.coherence = {
-      title: fr ? 'Revue de cohérence' : 'Coherence review',
+      title: DI.pick(fr, 'Coherence review'),
       blocks: [
         P(fr
           ? 'Alignement contrôlé automatiquement : lieu, type, mission, membres, pouvoir, économie et continuité.'
           : 'Alignment checked automatically: place, type, mission, members, power, economy and continuity.'),
         openQ.length
-          ? CO('open_question', fr ? 'Des questions restent ouvertes — voir {{ref:open_questions}}.' : 'Open questions remain — see {{ref:open_questions}}.')
-          : N(fr ? 'Aucune question ouverte enregistrée à ce stade.' : 'No open questions recorded at this stage.'),
+          ? CO('open_question', DI.pick(fr, 'Open questions remain — see {{ref:open_questions}}.'))
+          : N(DI.pick(fr, 'No open questions recorded at this stage.')),
       ],
     };
 
@@ -1171,19 +1173,19 @@
       });
     });
     if (byStatus.COVERED.length) {
-      resilienceBlocks.push(H2('', fr ? 'Situations déjà prévues' : 'Situations already addressed'));
+      resilienceBlocks.push(H2('', DI.pick(fr, 'Situations already addressed')));
       resilienceBlocks.push(UL(byStatus.COVERED.map(function (s) {
         return s.title || humanId(s.id, lang);
       })));
     }
     var contras = modules.contradictions || report.contradictions || [];
     if (contras.length) {
-      resilienceBlocks.push(H2('', fr ? 'Contradictions structurelles' : 'Structural contradictions'));
+      resilienceBlocks.push(H2('', DI.pick(fr, 'Structural contradictions')));
       resilienceBlocks.push(UL(contras.map(function (c) {
         return (c.message || c.code || '').trim();
       }).filter(Boolean)));
     }
-    resilienceBlocks.push(H2('', fr ? 'Avant d’adopter' : 'Before adopting'));
+    resilienceBlocks.push(H2('', DI.pick(fr, 'Before adopting')));
     resilienceBlocks.push(UL(fr
       ? [
         'Régler toute contradiction signalée.',
@@ -1196,15 +1198,15 @@
         'Complete partially covered items.',
       ]));
     out.resilience = {
-      title: fr ? 'Contrôle de résilience' : 'Resilience check',
+      title: DI.pick(fr, 'Resilience check'),
       blocks: resilienceBlocks,
     };
 
     out.open_questions = {
-      title: fr ? 'Questions ouvertes' : 'Open questions',
+      title: DI.pick(fr, 'Open questions'),
       blocks: openQ.length
         ? [OL(openQ)]
-        : [P(fr ? 'Aucune question ouverte.' : 'No open questions.')],
+        : [P(DI.pick(fr, 'No open questions.'))],
     };
 
     var prof = modules.professionalValidationDossier || {};
@@ -1234,23 +1236,23 @@
         '[ ] Retain adoption evidence, versions and pack fingerprint.',
       ];
     out.professional_validation = {
-      title: fr ? 'Points à vérifier (utilisateur)' : 'Items for user verification',
+      title: DI.pick(fr, 'Items for user verification'),
       blocks: [
         CO('professional', fr
           ? 'Checklist destinée à un avocat / conseil local. Mutua ne coche aucune case.'
           : 'Checklist for a local counsel. Mutua ticks none of these boxes.'),
-        H2('', fr ? 'Points à vérifier avant usage officiel' : 'Checks before official use'),
+        H2('', DI.pick(fr, 'Checks before official use')),
         OL(counselChecklist),
-        H2('', fr ? 'Points issus de ce dossier' : 'Items from this dossier'),
+        H2('', DI.pick(fr, 'Items from this dossier')),
         OL(prof.items || (fr
           ? ['Conformité au droit local du pack', 'Seuils et quorums', 'Destination des actifs', 'Compétences réservées avant usage officiel']
           : ['Pack local-law compliance', 'Thresholds and quorums', 'Asset destination', 'Reserved powers before official use'])),
         KV([
-          [fr ? 'Professionnel / cabinet' : 'Counsel / firm', '______________________________'],
-          [fr ? 'Juridiction d’exercice' : 'Counsel jurisdiction', '______________________________'],
-          [fr ? 'Date de revue' : 'Review date', '______________________________'],
-          [fr ? 'Avis (résumé)' : 'Opinion (summary)', fr ? '☐ Non prêt  ☐ Prêt sous conditions  ☐ Prêt' : '☐ Not ready  ☐ Ready with conditions  ☐ Ready'],
-          [fr ? 'Signature' : 'Signature', '______________________________'],
+          [DI.pick(fr, 'Counsel / firm'), '______________________________'],
+          [DI.pick(fr, 'Counsel jurisdiction'), '______________________________'],
+          [DI.pick(fr, 'Review date'), '______________________________'],
+          [DI.pick(fr, 'Opinion (summary)'), DI.pick(fr, '☐ Not ready  ☐ Ready with conditions  ☐ Ready')],
+          [DI.pick(fr, 'Signature'), '______________________________'],
         ]),
         CO('open_question', fr
           ? 'Champs vides intentionnels. Mutua ne génère pas d’avis ni de signature.'
@@ -1259,40 +1261,40 @@
     };
 
     out.sources = {
-      title: fr ? 'Sources et références' : 'Sources and references',
+      title: DI.pick(fr, 'Sources and references'),
       blocks: [
         UL([
-          (fr ? 'Territoire : ' : 'Territory: ') + territoryLabel(packMeta.leafId || model.jurisdictionLeafId, lang),
-          packMeta.lawName ? ((fr ? 'Loi : ' : 'Law: ') + packMeta.lawName) : null,
+          (DI.pick(fr, 'Territory: ')) + territoryLabel(packMeta.leafId || model.jurisdictionLeafId, lang),
+          packMeta.lawName ? ((DI.pick(fr, 'Law: ')) + packMeta.lawName) : null,
           packMeta.officialSource || packMeta.sourceUrl || null,
         ]),
-        P((fr ? 'Généré le ' : 'Generated ') + localizedDate(ctx.generatedAt, lang)),
+        P((DI.pick(fr, 'Generated ')) + localizedDate(ctx.generatedAt, lang)),
       ],
     };
 
     out.version_history = {
-      title: fr ? 'Historique des versions' : 'Version history',
+      title: DI.pick(fr, 'Version history'),
       blocks: [
       ].concat((ctx.versionHistory || []).map(function (h) {
         return KV([
-          [fr ? 'Version' : 'Version', h.version || '—'],
-          [fr ? 'Date' : 'Date', localizedDate(h.date, lang)],
-          [fr ? 'Modification' : 'Change', h.change || '—'],
-          [fr ? 'Organe' : 'Body', h.body || '—'],
-          [fr ? 'Vote / seuil' : 'Vote / threshold', h.vote || '—'],
-          [fr ? 'Entrée en vigueur' : 'Effective date', h.effectiveDate || '—'],
-          [fr ? 'Remplace' : 'Replaces', h.replaces || '—'],
-          [fr ? 'Attestation' : 'Attestation', h.attestation || '—'],
+          [DI.pick(fr, 'Version'), h.version || '—'],
+          [DI.pick(fr, 'Date'), localizedDate(h.date, lang)],
+          [DI.pick(fr, 'Change'), h.change || '—'],
+          [DI.pick(fr, 'Body'), h.body || '—'],
+          [DI.pick(fr, 'Vote / threshold'), h.vote || '—'],
+          [DI.pick(fr, 'Effective date'), h.effectiveDate || '—'],
+          [DI.pick(fr, 'Replaces'), h.replaces || '—'],
+          [DI.pick(fr, 'Attestation'), h.attestation || '—'],
         ]);
       })),
     };
 
     out.adoption = {
-      title: fr ? 'Adoption et signatures' : 'Adoption and signatures',
+      title: DI.pick(fr, 'Adoption and signatures'),
       blocks: [
         !ctx.isAdopted
           ? null
-          : N(fr ? 'Version adoptée — conserver les preuves hors Mutua si requis.' : 'Adopted version — retain evidence outside Mutua if required.'),
+          : N(DI.pick(fr, 'Adopted version — retain evidence outside Mutua if required.')),
         P(fr
           ? 'Organe compétent : ____________    Date d’adoption : ____________    Entrée en vigueur : ____________'
           : 'Competent body: ____________    Adoption date: ____________    Effective date: ____________'),
@@ -1309,18 +1311,18 @@
       powerBlocks.push(UL(powers.map(function (p) {
         var bits = [
           powerLabel(p, lang),
-          (fr ? 'organe : ' : 'body: ') + humanId(p.owner || p.ownerBodyCanonical, lang),
+          (DI.pick(fr, 'body: ')) + humanId(p.owner || p.ownerBodyCanonical, lang),
         ];
-        if (p.reserved) bits.push(fr ? 'compétence réservée' : 'reserved');
-        bits.push(p.delegable ? (fr ? 'délégable' : 'delegable') : (fr ? 'non délégable' : 'not delegable'));
+        if (p.reserved) bits.push(DI.pick(fr, 'reserved'));
+        bits.push(p.delegable ? (DI.pick(fr, 'delegable')) : (DI.pick(fr, 'not delegable')));
         if (p.threshold && p.threshold.type) bits.push(thresholdLabel(p.threshold, lang));
         return bits.join(' · ');
       })));
     } else {
-      powerBlocks.push(CO('open_question', fr ? 'Aucun pouvoir modélisé.' : 'No powers modelled.'));
+      powerBlocks.push(CO('open_question', DI.pick(fr, 'No powers modelled.')));
     }
     out.annex_power_matrix = {
-      title: fr ? 'Annexe — Matrice des pouvoirs' : 'Annex — Power matrix',
+      title: DI.pick(fr, 'Annex — Power matrix'),
       blocks: powerBlocks,
     };
 
@@ -1330,7 +1332,7 @@
         return h.label || humanId(h.level, lang);
       });
     out.annex_internal_modules = {
-      title: fr ? 'Annexe — Hiérarchie des documents' : 'Annex — Document hierarchy',
+      title: DI.pick(fr, 'Annex — Document hierarchy'),
       blocks: [
         P(fr
           ? 'En cas de conflit entre textes internes, le rang supérieur l’emporte.'
