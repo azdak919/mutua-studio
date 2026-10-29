@@ -215,7 +215,11 @@ test('survival defaults: asset lock cites the local law where it sets the rule',
   const SV = require(path.join(ROOT, 'web/assets/governance/mutua-survival-defaults.js'));
   assert.match(SV.assetLockSentence(SV.resolve('ca-nl'), true), /115\(5\)/);
   assert.match(SV.assetLockSentence(SV.resolve('ca-ns'), false), /61G/);
-  assert.doesNotMatch(SV.assetLockSentence(SV.resolve('ca-qc'), true), /art\./);
+  assert.match(SV.assetLockSentence(SV.resolve('ca-qc'), true), /183\.10/);
+  assert.match(SV.assetLockSentence(SV.resolve('fr'), true), /art\. 19/);
+  assert.match(SV.assetLockSentence(SV.resolve('es'), false), /75\.2/);
+  assert.match(SV.assetLockSentence(SV.resolve('cz'), false), /§ 38\(3\)/);
+  assert.match(SV.resolve('ca-qc').lawRef.fr, /art\. 146/);
   assert.match(SV.assetLockSentence(SV.resolve('cy'), true), /49\(3\)/);
   assert.match(SV.assetLockSentence(SV.resolve('hr'), false), /art\. 47/i);
   assert.match(SV.assetLockSentence(SV.resolve('at'), false), /§ 48/);
