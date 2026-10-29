@@ -39,8 +39,11 @@
     const lawBase = (pack.law && pack.law.name) || pack.law || '';
     // Référence courte (ex. « RLRQ, c. C-67.2 ») ajoutée au nom de la loi quand elle est connue.
     const cit = String((pack.law && pack.law.citation) || '');
-    const lawName = cit && cit.length <= 40 && !/todo|verify|\[/i.test(cit) && lawBase.indexOf(cit) < 0
+    const packLaw = cit && cit.length <= 40 && !/todo|verify|\[/i.test(cit) && lawBase.indexOf(cit) < 0
       ? lawBase + ' (' + cit + ')' : lawBase;
+    // Nom officiel de la loi dans la langue du document (assets/i18n/law-names.js), sinon le pack.
+    const LN = global.MutuaLawNames;
+    const lawName = LN ? LN.lawName(key, pack.uiLang || pack.lang || '', packLaw) : packLaw;
     const registry = (pack.law && pack.law.registry) || pack.registry || '';
     // Pack types win; never fall back to QC triad for other keys
     const types = Array.isArray(pack.types) ? pack.types : [];

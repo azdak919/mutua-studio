@@ -17,6 +17,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
+import { createRequire } from 'node:module';
+const LAW_NAMES = createRequire(import.meta.url)('../../web/assets/i18n/law-names.js');
 import { openStudio, nextStep, stepCount, stepIndex, runOrientation } from './flow.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -195,7 +197,9 @@ async function checkOne(browser, j) {
     if (/Design draft|Brouillon de conception|0\.1\.0-draft|subject to legal classes| → /.test(text)) fail('jargon', `jargon : ${(text.match(/.{0,40}(Design draft|Brouillon de conception|0\.1\.0-draft|subject to legal classes| → ).{0,40}/) || [''])[0]}`);
 
     // 1. Bonne loi
-    if (!text.includes(j.law_name)) fail('loi', `nom de la loi absent (${j.law_name})`);
+    // Nom officiel dans la langue du document (assets/i18n/law-names.js), sinon celui du pack.
+    const lawName = LAW_NAMES.lawName(j.id, (j.ui_languages || j.languages || [])[0] || '', j.law_name);
+    if (!text.includes(lawName)) fail('loi', `nom de la loi absent (${lawName})`);
     if (!text.includes(j.source_url)) fail('loi', `source officielle absente (${j.source_url})`);
     // 2. Aucune autre juridiction
     for (const mk of foreignMarkers(j)) if (text.includes(mk)) fail('juridiction', `référence étrangère : ${mk}`);
@@ -229,7 +233,7 @@ async function checkOne(browser, j) {
     if (!seats || +seats[1] < (legal.min.single_administrator_max_members ? 1 : Math.min(3, legal.founders)) || +seats[1] > 15) fail('chiffres', `taille du conseil invalide (${seats && seats[1]})`);
     if (!res.currency) fail('chiffres', `devise inconnue pour la part sociale (${res.shareLabel})`);
     // 5. Jargon
-    const body = text.replace(/https?:\/\/\S+/g, '').replace(/sha256:[0-9a-f]+/g, '').replace(j.law_name, '');
+    const body = text.replace(/https?:\/\/\S+/g, '').replace(/sha256:[0-9a-f]+/g, '').replace(j.law_name, '').replace(LAW_NAMES.lawName(j.id, (j.ui_languages || j.languages || [])[0] || '', ''), '');
     const jar = body.match(JARGON_RE);
     if (jar) fail('jargon', `« ${jar[0]} » — ${body.slice(Math.max(0, jar.index - 50), jar.index + 30).replace(/\n/g, ' ')}`);
     // 6. Anti-capture et anti-fondateur
