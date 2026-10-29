@@ -132,6 +132,12 @@ test('survival defaults: local law wins when stricter', () => {
   const SV = require(path.join(ROOT, 'web/assets/governance/mutua-survival-defaults.js'));
   assert.strictEqual(SV.resolve('it').reservePct, 30);
   assert.strictEqual(SV.resolve('es').reservePct, 20);
+  assert.strictEqual(SV.resolve('cl').reservePct, 18);
+  assert.strictEqual(SV.resolve('co').reservePct, 20);
+  assert.strictEqual(SV.resolve('pe').reservePct, 20);
+  assert.strictEqual(SV.resolve('uy').reservePct, 15);
+  assert.strictEqual(SV.resolve('pe').support.url, 'https://confenacoope.com/');
+  assert.strictEqual(SV.resolve('ca-pe').support.url === 'https://confenacoope.com/', false, 'pe vs ca-pe');
   assert.strictEqual(SV.resolve('fr').reserveCap, 'capital');
   assert.strictEqual(SV.resolve('us-ny').reservePct, 10);
   assert.strictEqual(SV.resolve('it', { reservePct: 5 }).reservePct, 30, 'cannot go below law');
@@ -216,6 +222,10 @@ test('survival defaults: asset lock cites the local law where it sets the rule',
   assert.match(SV.assetLockSentence(SV.resolve('ca-nl'), true), /115\(5\)/);
   assert.match(SV.assetLockSentence(SV.resolve('ca-ns'), false), /61G/);
   assert.match(SV.assetLockSentence(SV.resolve('ca-qc'), true), /183\.10/);
+  assert.match(SV.assetLockSentence(SV.resolve('cl'), false), /[Aa]rt\. 40/);
+  assert.match(SV.assetLockSentence(SV.resolve('co'), false), /121/);
+  assert.match(SV.assetLockSentence(SV.resolve('pe'), false), /55/);
+  assert.match(SV.assetLockSentence(SV.resolve('uy'), false), /INACOOP/);
   assert.match(SV.assetLockSentence(SV.resolve('fr'), true), /art\. 19/);
   assert.match(SV.assetLockSentence(SV.resolve('es'), false), /75\.2/);
   assert.match(SV.assetLockSentence(SV.resolve('cz'), false), /§ 38\(3\)/);
