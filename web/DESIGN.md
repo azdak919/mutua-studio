@@ -29,7 +29,7 @@ Le shell UI reste `assets/mutua-generator.js` (collecte + géo + wizard).
 2. **Ton professionnel** — gouvernance coopérative, pas de jargon de projet / bots / « manuel de coop » fantaisiste.
 3. **Une chose à la fois** — hub → 4 étapes → téléchargement.
 4. **Pas de double page** — jamais de générateur dans un iframe.
-5. **Un accent, papier chaud** — voir `assets/mutua-ui.css`.
+5. **Un seul système** — Basecoat (MIT) sur Tailwind CSS v4 (MIT), source `assets/styles/`, compilé dans `assets/studio.css` (`npm run build:css`).
 6. **Langues (module de traduction, refonte)** — `assets/translate.js` :
    - **Langue du territoire** (défaut sur un parcours juridictionnel) — UI et document dans la langue officielle du pack (`uiLang`).
    - **Original (English)** — base plateforme en anglais, sans traduction automatique.
@@ -42,10 +42,9 @@ Le shell UI reste `assets/mutua-generator.js` (collecte + géo + wizard).
 |---|---|
 | `index.html` | Accueil : choisir la juridiction |
 | `assets/mutua-generator.js` | Collecte, manuel texte ASCII, stats locales |
-| `assets/mutua-ui.css` | Design system |
+| `assets/styles/*.css` → `assets/studio.css` | Interface (Basecoat + Tailwind, compilé) |
 | `assets/mutua-ui.js` | Thème + assistant d’étapes |
-| `assets/translate.js` | Traduction de page |
-| `generate-mutua-charter*.html` | Coques minces par province |
+| `assets/i18n-fr.js`, `assets/translate.js` | Langue d’interface intégrée (français par défaut) |
 | `mutua-viewer.html` | Lecture des textes du cadre |
 
 ## Document produit

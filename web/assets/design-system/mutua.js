@@ -33,6 +33,7 @@
 
   function applyTheme(theme) {
     root.dataset.theme = theme;
+    root.classList.toggle('dark', theme === 'dark');
     try { localStorage.setItem('mutua-theme', theme); } catch (_) {}
     document.querySelectorAll('[data-theme-toggle]').forEach(function (button) {
       button.textContent = theme === 'dark' ? '☀' : '☾';
