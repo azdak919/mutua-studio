@@ -24,6 +24,11 @@ export async function fillActiveStep(page, values = {}) {
       await f.fill(values[id] || (type === 'number' ? '3' : 'Projet collectif'));
     }
   }
+  // Champs facultatifs fournis explicitement (ex. membres fondateurs).
+  for (const [id, v] of Object.entries(values)) {
+    const f = page.locator(`.wizard-step.is-active-step #${id}:visible`);
+    if (await f.count() && !(await f.inputValue())) await f.fill(v);
+  }
 }
 
 export async function stepIndex(page) {
@@ -54,6 +59,9 @@ export async function runOrientation(page) {
   if (!(await box.isVisible().catch(() => false))) return null;
   await box.locator('summary').click();
   const qs = box.locator('fieldset.orientation__q');
+  // Portée : la première option reste sur la fiche courante (ex. « plusieurs communautés »).
+  const scope = box.locator('fieldset.orientation__scope');
+  if (await scope.count()) await scope.locator('input[type=radio]').first().check();
   for (let i = 0; i < await qs.count(); i += 1) await qs.nth(i).locator('input[type=radio]').first().check();
   await box.locator('.orientation__submit').click();
   await box.locator('.orientation__result:not([hidden])').waitFor({ timeout: 5_000 });
@@ -61,7 +69,8 @@ export async function runOrientation(page) {
     const host = document.getElementById('orientation-host');
     const leaf = window.MutuaOrient.leafOf(new URLSearchParams(location.search).get('jur'));
     return {
-      questions: document.querySelectorAll('#orientation fieldset').length,
+      questions: document.querySelectorAll('#orientation fieldset.orientation__q').length,
+      scope: !!document.querySelector('#orientation fieldset.orientation__scope'),
       recommended: host.dataset.recommended, alternative: host.dataset.alternative || '',
       why: document.querySelector('.orientation__why')?.textContent || '',
       value: document.getElementById('coop-type').value,

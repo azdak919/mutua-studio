@@ -28,6 +28,8 @@ const all = registry.jurisdictions;
 const wanted = process.argv.slice(2);
 const targets = all.filter(j => j.status === 'active' && j.publication?.visible_in_studio !== false
   && (!wanted.length || wanted.includes(j.id)));
+const FOUNDERS = 'Anna Puig; 2\nJordi Vila; 1\nMarta Soler; 1';
+if (!wanted.length && !targets.some(j => j.id === 'es-ct')) throw new Error('es-ct (Catalogne) absente du registre actif');
 const CONCURRENCY = Number(process.env.MUTUA_E2E_CONCURRENCY || 4);
 
 const NOTICE_RE = /avis juridique|ne constitue pas un avis|not legal advice|legal notice|ne remplace pas|does not replace|sous réserve(?! des (statuts|règlements|dispositions))|subject to local|prime toujours|always prevails|loi (locale|du lieu) prime|local law (still )?prevails|incombe à l.utilisateur|user.s responsibility|avocat|lawyer|counsel|avant usage officiel|before official use/i;
@@ -93,7 +95,7 @@ async function checkOne(browser, j) {
           if (o.why.length < 40 || o.why.includes('{type}')) fail('orientation', 'explication manquante');
         }
       }
-      if (!(await nextStep(page, { 'siege-ville': 'Ville-Test', 'coop-name': 'Coopérative Essai', domaine: 'production locale' }))) {
+      if (!(await nextStep(page, { 'siege-ville': 'Ville-Test', 'coop-name': 'Coopérative Essai', domaine: 'production locale', fondateurs: FOUNDERS }))) {
         const msg = await page.locator('.wizard-error, [role="alert"]').first().innerText().catch(() => '');
         fail('parcours', `bloqué à l'étape ${(await stepIndex(page)) + 1} ${msg}`.trim());
         break;
@@ -127,6 +129,33 @@ async function checkOne(browser, j) {
       return out;
     });
     if (!orient && await page.evaluate(() => !!window.MutuaOrientation)) fail('orientation', 'questionnaire absent');
+    // Minimums légaux de la feuille : convocation, conseil (membres − 2 ou administrateur unique), ratification.
+    const legal = await page.evaluate(() => {
+      const jur = new URLSearchParams(location.search).get('jur');
+      const pack = (window.MutuaRuntimePacks || {})[jur] || {};
+      const g = window.MutuaGovernanceUI.collectGovernanceFromForm();
+      const ga = g.meetingRules.find(r => r.bodyId === 'ga') || {};
+      const board = g.bodies.find(b => b.id === 'board') || {};
+      return {
+        min: (pack.formOptions && pack.formOptions.legal_minimums) || {},
+        sector: document.getElementById('secteur-scian')?.dataset.classification || '',
+        hasLocalSectors: !!(pack.formOptions && pack.formOptions.sector_classification),
+        notice: ga.noticeDays, floor: ga.quorumFloorMembers, seats: board.sizeTarget,
+        founders: (g.identity.founders || []).length,
+        ratification: (g.emergency || {}).ratificationBody || '',
+      };
+    });
+    const lawNotice = legal.min.general_meeting_notice_days;
+    if (lawNotice && !(legal.notice >= lawNotice.value)) fail('loi', `convocation ${legal.notice} j < ${lawNotice.value} j (${lawNotice.article})`);
+    if (legal.founders !== 3) fail('fondateurs', `${legal.founders} fondateurs lus`);
+    else {
+      const lawBoard = legal.min.board_min_seats ? legal.min.board_min_seats.value : 3;
+      if (legal.seats > Math.max(1, legal.founders - 2) && legal.seats > lawBoard) fail('conseil', `${legal.seats} sièges pour ${legal.founders} membres`);
+      if (!(legal.floor >= 2)) fail('quorum', 'pas de plancher pour une petite coopérative');
+    }
+    if (legal.ratification && legal.ratification !== 'general_assembly') fail('urgence', `ratification par ${legal.ratification}`);
+    if (legal.hasLocalSectors && !legal.sector) fail('secteur', 'classification locale non utilisée');
+    if (j.id === 'es' && !(orient && orient.scope)) fail('orientation', 'question de portée (communauté autonome) absente');
     if (!res) { fail('export', 'document non généré'); return { id: j.id, fails, errors }; }
     const text = textOf(res.html);
     const fr = res.lang === 'fr';
@@ -148,7 +177,7 @@ async function checkOne(browser, j) {
     if (!/Quorum : 10 % des membres ou 10 membres|Quorum: 10% of members or 10 members/.test(text)) fail('chiffres', 'quorum d’assemblée absent ou différent de 10 % / 10 membres');
     for (const m of text.replace(/https?:\/\/\S+/g, '').matchAll(/(\d+(?:[.,]\d+)?)\s?%/g)) if (parseFloat(m[1].replace(',', '.')) > 100) fail('chiffres', `pourcentage > 100 : ${m[0]}`);
     const seats = text.match(/\((?:cible|target) (\d+)\)/);
-    if (!seats || +seats[1] < 3 || +seats[1] > 15) fail('chiffres', `taille du conseil invalide (${seats && seats[1]})`);
+    if (!seats || +seats[1] < (legal.min.single_administrator_max_members ? 1 : Math.min(3, legal.founders)) || +seats[1] > 15) fail('chiffres', `taille du conseil invalide (${seats && seats[1]})`);
     if (!res.currency) fail('chiffres', `devise inconnue pour la part sociale (${res.shareLabel})`);
     // 5. Jargon
     const body = text.replace(/https?:\/\/\S+/g, '').replace(/sha256:[0-9a-f]+/g, '').replace(j.law_name, '');
