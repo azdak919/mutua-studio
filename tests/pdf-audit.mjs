@@ -117,7 +117,8 @@ function srcLawName(id) {
   }
   return SRC_REG?.jurisdictions?.find(x => x.id === id)?.law_name || '';
 }
-function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
+// Lettres de toutes les écritures (kanji, kana, cyrillique…) : sinon un nom de loi japonais se réduit à « ».
+function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim(); }
 
 /** Réponses au questionnaire qui font recommander chaque type permis (glouton puis recherche locale). */
 async function planTypes(browser, j) {
@@ -232,7 +233,10 @@ async function auditOne(browser, j, typeId = null, answers = null, v = null) {
       await fillActiveStep(page, values);
       await page.locator('#wizard-next').click();
       await page.waitForTimeout(50);
-      if ((await stepIndex(page)) <= before) { E('parcours', `bloqué à l'étape ${before + 1}`); break; }
+      if ((await stepIndex(page)) <= before) {
+        const why = await page.evaluate(() => { const f = document.getElementById('wizard-feedback'); return f && !f.hidden ? f.textContent.trim() : ''; }).catch(() => '');
+        E('parcours', `bloqué à l'étape ${before + 1}${why ? ` (« ${why} »)` : ''}`); break;
+      }
     }
     if (v) await applyVariant(page, v);
     if (!orient) W('orientation', 'questionnaire non trouvé');
@@ -298,11 +302,14 @@ async function auditOne(browser, j, typeId = null, answers = null, v = null) {
         E('loi', `document cite « ${info.law} » ; loi archivée : « ${law.law} »${j.subdivision || j.id.includes('-') ? ' (loi d’un autre niveau ?)' : ''}`);
       if (law.arts.size) {
         const bad = new Set();
-        for (const m of main.matchAll(/\b(?:art(?:icle|ículo|icolo|ikel)?s?\.?|§|section|sec\.)\s*([0-9]+[A-Za-z]?(?:[.:\-][0-9]+[a-z]?)*)/gi)) {
+        // Le nom de la loi lui-même (« K.S.A. ch. 17 art. 15 ») désigne un chapitre, pas un article cité.
+        const lawRx = (n) => new RegExp(String(n).trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+'), 'g');
+        const scan = [info.law, j.law_name].filter(Boolean).reduce((t, n) => t.replace(lawRx(n), ' '), main);
+        for (const m of scan.matchAll(/\b(?:art(?:icle|ículo|icolo|ikel)?s?\.?|§|section|sec\.)\s*([0-9]+[A-Za-z]?(?:[.:\-][0-9]+[a-z]?)*)/gi)) {
           // Renvoi interne aux statuts (« voir l’article 10, « Qui décide quoi » ») : pas un article de loi.
-          if (/^\s*,\s*[«“"„‘‚‹']/.test(main.slice(m.index + m[0].length, m.index + m[0].length + 6))) continue;
+          if (/^\s*,\s*[«“"„‘‚‹']/.test(scan.slice(m.index + m[0].length, m.index + m[0].length + 6))) continue;
           // Désignation de la loi elle-même (« K.S.A. ch. 17 art. 15 », « A.R.S. tit. 10 ch. 19 art. 1 ») : pas un article cité.
-          if (/\bch(?:apter|\.)?\s*[0-9]+[A-Za-z]?\s*,?\s*$/i.test(main.slice(Math.max(0, m.index - 16), m.index))) continue;
+          if (/\bch(?:apter|\.)?\s*[0-9]+[A-Za-z]?\s*,?\s*$/i.test(scan.slice(Math.max(0, m.index - 16), m.index))) continue;
           const c = m[1].toLowerCase();
           // « 58.1 » = art. 58, al. 1 ; « 2:23b » (Boek 2, art. 23b) ; « 811-3 » tel quel.
           const alts = [c, c.split('.')[0], c.split(':').pop(), c.split('(')[0]];
