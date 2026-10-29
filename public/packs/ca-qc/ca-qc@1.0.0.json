@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "191ac972a0daeeb8ee916517d9a0b927acfe0dd0",
-  "generatedAt": "2026-10-29T04:06:53Z",
+  "sourceCommit": "13cbbd3fb549b0bddc27db0d3d387543aa2587a6",
+  "generatedAt": "2026-10-29T17:47:49Z",
   "lastVerified": null,
   "status": "live",
   "path": "CA/QC",
@@ -19,7 +19,8 @@
   "law": {
     "name": "Loi sur les coopératives",
     "source_url": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-67.2",
-    "registry": "Registraire des entreprises du Québec (REQ)"
+    "registry": "Registraire des entreprises du Québec (REQ)",
+    "citation": "RLRQ, c. C-67.2"
   },
   "legalSources": [
     {
@@ -395,6 +396,20 @@
       "style": "question_choices",
       "document_role": "founding_assembly_dossier",
       "notes": "Types and membership come from cooperative_types; UI is single-choice questions with explanations."
+    },
+    "legal_minimums": {
+      "_source": {
+        "title": "Loi sur les coopératives (RLRQ, c. C-67.2)",
+        "url": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-67.2"
+      },
+      "founding_members_min": {
+        "value": 5,
+        "article": "Art. 6"
+      },
+      "board_min_seats": {
+        "value": 3,
+        "article": "Art. 80"
+      }
     }
   },
   "types": [
@@ -530,5 +545,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:5427e520596bd4f5a8a41d5deba37f2285b1484037a411601465850f859d5b9a"
+  "contentHash": "sha256:99281b5c1e8daa535f016ded1f533351c6fedf888187d5ba9ecd6c21ac571352"
 }
