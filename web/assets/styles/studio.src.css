@@ -166,7 +166,9 @@
 
   /* Suggestions de ville */
   .city-suggestions { @apply absolute top-full right-0 left-0 z-20 mt-1 m-0 list-none overflow-hidden rounded-md border bg-popover p-1 text-sm shadow-md [&_li]:cursor-pointer [&_li]:rounded-sm [&_li]:px-2 [&_li]:py-1.5 [&_li:hover]:bg-muted; }
-  .city-suggestions__meta { @apply text-xs text-muted-foreground; }
+  .city-suggestions__meta { @apply block text-xs text-muted-foreground; }
+  .city-suggestions button { @apply flex w-full flex-col items-start gap-0.5 border-0 bg-transparent p-0 text-start whitespace-normal break-words; }
+  .city-suggestions__name { @apply block font-semibold text-foreground; }
   .region-auto-badge { @apply inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-medium mt-1 w-fit bg-accent text-accent-foreground; }
 
   /* Fenêtre d'aperçu */

@@ -486,6 +486,41 @@
     return label ? { code: label, label } : null;
   }
 
+  // Principales municipalités locales : Nominatim ne fait pas de recherche par préfixe
+  // (« White » ne renvoie que rivières et sommets, jamais Whitehorse).
+  const LOCAL_SETTLEMENTS = {
+    'ca-yt': ['Whitehorse', 'Dawson City', 'Watson Lake', 'Haines Junction', 'Carmacks', 'Mayo', 'Faro', 'Teslin', 'Ross River', 'Old Crow', 'Carcross', 'Beaver Creek', 'Pelly Crossing', 'Destruction Bay', 'Burwash Landing'],
+  };
+  const SETTLEMENT_TYPES = ['city', 'town', 'village', 'municipality', 'hamlet', 'suburb', 'quarter', 'neighbourhood', 'borough', 'locality', 'isolated_dwelling', 'county', 'administrative'];
+
+  function isSettlement(r) {
+    if (!r || r._local) return true;
+    if (r.class && r.class !== 'place' && r.class !== 'boundary') return false;
+    const t = r.addresstype || r.type || '';
+    return !t || SETTLEMENT_TYPES.indexOf(t) >= 0;
+  }
+
+  /** Villes d'abord, correspondances par préfixe d'abord, sans doublons. */
+  function rankCityResults(results, q, jurKey) {
+    const meta = getJurMeta(jurKey);
+    const nq = normKey(q);
+    const region = meta.province || (meta.stateNames || [])[0] || '';
+    const local = (LOCAL_SETTLEMENTS[jurKey] || [])
+      .filter((n) => normKey(n).startsWith(nq))
+      .map((n) => ({ _local: true, name: n, display_name: n + (region ? ', ' + region : ''), address: { city: n, state: region } }));
+    const all = local.concat((results || []).filter(isSettlement));
+    const seen = new Set();
+    const out = [];
+    all.forEach((r, i) => {
+      const k = normKey(cityLabelFromResult(r));
+      if (!k || seen.has(k)) return;
+      seen.add(k);
+      out.push({ r, i, pre: k.startsWith(nq) ? 0 : 1 });
+    });
+    out.sort((a, b) => a.pre - b.pre || a.i - b.i);
+    return out.map((o) => o.r).slice(0, 8);
+  }
+
   function cityLabelFromResult(result) {
     const addr = result.address || {};
     return (
@@ -2000,10 +2035,14 @@
         const city = cityLabelFromResult(r);
         // External geo data: build text nodes, never markup.
         const cityEl = document.createElement('span');
+        cityEl.className = 'city-suggestions__name';
         cityEl.textContent = city;
         const metaEl = document.createElement('span');
         metaEl.className = 'city-suggestions__meta';
-        metaEl.textContent = r.display_name || '';
+        // Région seule (sans répéter le nom de la ville).
+        const parts = String(r.display_name || '').split(',').map((x) => x.trim()).filter(Boolean);
+        if (parts.length && normKey(parts[0]) === normKey(city)) parts.shift();
+        metaEl.textContent = parts.join(', ');
         btn.appendChild(cityEl);
         btn.appendChild(metaEl);
         btn.addEventListener('click', () => {
@@ -2041,9 +2080,10 @@
       try {
         const results = await nominatimSearch(q + ', ' + (getJurMeta(jurKey).province || ''), jurKey);
         if (!stillTyping(q)) return;
-        showResults(results);
+        showResults(rankCityResults(results, q, jurKey));
       } catch (_) {
-        hideList();
+        if (stillTyping(q)) showResults(rankCityResults([], q, jurKey));
+        else hideList();
       }
     }
 
