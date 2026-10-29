@@ -72,7 +72,7 @@
     var lang = resolveFormLang();
     var chairOrg = val('gov-chair-org-label', '');
     var boardSize = parseInt(val('nb-admin', '5'), 10) || 5;
-    var term = parseInt(val('mandat-annees', '3'), 10) || 3;
+    var term = parseInt(val('mandat-annees', '2'), 10) || 2;
     var staggered = !!document.getElementById('gov-staggered')?.checked;
     var emergency = !!document.getElementById('gov-emergency')?.checked;
     var emergencyRatify = !!document.getElementById('gov-emergency-ratify')?.checked;
@@ -127,11 +127,13 @@
         { id: 'del-limited', fromBody: 'ga', toBody: 'board', scope: 'limited', excludedPowerIds: ['amend.mission', 'amend.constitution', 'dissolve'], normative_level: 'charter', source: 'organization_choice' },
       ],
       meetingRules: [
-        { id: 'm-ga', bodyId: 'ga', noticeDays: 10, quorumFraction: 0.5, quorumProtectedFraction: 0.5, convocationAuthorityRole: 'board.chair', alternateConvocationRole: 'board.secretary', normative_level: 'charter', source: 'organization_choice' },
-        { id: 'm-board', bodyId: 'board', noticeDays: 3, quorumFraction: 0.5, normative_level: 'bylaw', source: 'organization_choice' },
+        { id: 'm-ga', bodyId: 'ga', noticeDays: 10, quorumFraction: 0.1, quorumMinMembers: 10, quorumProtectedFraction: 0.25, tieMeansRejection: true, chairCastingVote: false, convocationAuthorityRole: 'board.chair', alternateConvocationRole: 'board.secretary', normative_level: 'charter', source: 'organization_choice' },
+        { id: 'm-board', bodyId: 'board', noticeDays: 3, quorumFraction: 0.5, quorumOfSeats: true, tieMeansRejection: true, chairCastingVote: false, normative_level: 'bylaw', source: 'organization_choice' },
       ],
       continuity: {
         termYears: term,
+        maxConsecutiveTerms: 2,
+        cooldownYears: 1,
         staggeredElections: staggered,
         vacancyRules: [
           { id: 'vac-chair', trigger: 'chair', temporaryReplacement: true, cooptationRequiresRatification: true, appointmentAuthority: 'board', successionOrder: ['board.vice_chair', 'board.secretary'], normative_level: 'charter', source: 'organization_choice' },
@@ -250,44 +252,28 @@
     host.innerHTML = '';
     var sum = report.summary || {};
     var lang = resolveFormLang();
-    host.appendChild(el('div', { className: 'coherence-box' }, [
-      el('p', { text: L(lang,
-        'Contrôle de résilience — signaux de conception.',
-        'Resilience check — design signals.') }),
-      el('p', { text: L(lang,
-        'Couverts : ' + (sum.covered || 0) + ' · Partiels : ' + (sum.partial || 0) +
-        ' · Non couverts : ' + (sum.notCovered || 0) + ' · Contradictions : ' + (sum.contradictory || 0),
-        'Covered: ' + (sum.covered || 0) + ' · Partial: ' + (sum.partial || 0) +
-        ' · Not covered: ' + (sum.notCovered || 0) + ' · Contradictions: ' + (sum.contradictory || 0)) }),
-    ]));
-
-    var ul = el('ul', { className: 'gov-scenario-list' });
-    (report.scenarios || []).forEach(function (s) {
-      var li = el('li', {});
-      li.appendChild(el('span', { className: statusClass(s.status), text: s.status }));
-      li.appendChild(document.createTextNode(' ' + (s.title || s.id)));
-      if (s.explanation) {
-        li.appendChild(el('div', { className: 'text-sm text-muted', text: s.explanation }));
-      }
-      ul.appendChild(li);
-    });
-    host.appendChild(ul);
-
+    var total = (report.scenarios || []).length;
+    host.appendChild(el('p', { text: L(lang,
+      'Sur ' + total + ' situations types, ' + (sum.covered || 0) + ' sont déjà prévues par vos règles.',
+      'Of ' + total + ' typical situations, ' + (sum.covered || 0) + ' are already handled by your rules.') }));
+    var gaps = (report.scenarios || []).filter(function (s) { return String(s.status).toUpperCase() !== 'COVERED'; });
+    if (gaps.length) {
+      host.appendChild(el('p', { text: L(lang, 'À préciser par votre assemblée :', 'For your assembly to settle:') }));
+      var ul = el('ul', { className: 'gov-scenario-list' });
+      gaps.forEach(function (s) { ul.appendChild(el('li', { text: s.title || '' })); });
+      host.appendChild(ul);
+    }
     if (report.contradictions && report.contradictions.length) {
-      host.appendChild(el('h4', { text: 'Contradictions détectées' }));
       var cul = el('ul', {});
-      report.contradictions.forEach(function (c) {
-        cul.appendChild(el('li', { text: '[' + c.severity + '] ' + c.code + ' — ' + c.message }));
-      });
+      report.contradictions.forEach(function (c) { cul.appendChild(el('li', { text: c.message })); });
+      host.appendChild(el('p', { text: L(lang, 'Règles qui se contredisent :', 'Rules that conflict:') }));
       host.appendChild(cul);
     }
-
-    // Power map
     var dist = MutuaGovernance.powerDistributionView(model);
-    host.appendChild(el('h4', { text: 'Répartition du pouvoir' }));
+    var lab = function (p) { return p.label || ''; };
     host.appendChild(el('div', { className: 'coherence-box' }, [
-      el('p', { text: 'Assemblée (réservés en gras conceptuel) : ' + dist.assembly.map(function (p) { return p.id + (p.reserved ? '*' : ''); }).join(', ') }),
-      el('p', { text: 'Conseil : ' + dist.board.map(function (p) { return p.id; }).join(', ') }),
+      el('p', { text: L(lang, 'Assemblée des membres : ', 'Members’ meeting: ') + dist.assembly.map(lab).filter(Boolean).join(', ') }),
+      el('p', { text: L(lang, 'Conseil : ', 'Board: ') + dist.board.map(lab).filter(Boolean).join(', ') }),
     ]));
 
     return report;
