@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
-  "generated_at": "2026-10-29T08:48:50Z",
-  "source_commit": "bb1b633260a3587fe625b726567b672b784c6a7f",
+  "generated_at": "2026-10-29T09:04:57Z",
+  "source_commit": "ba4dc40be308b4369fcf55c1d26afa7cb7cd92d4",
   "packs": {
     "ar": {
       "grade": "peer",
@@ -291,6 +291,12 @@
       "path": "packs/in-multi/in-multi@1.0.0.json",
       "content_hash": "sha256:9dc7536fde19bc4f0d8d07a0a42ba26db6eb6d6cd768ba3a7e46187b8b20b844"
     },
+    "is": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/is/is@1.0.0.json",
+      "content_hash": "sha256:7c1c69488bfd372bd360272cfd89902b846246e57be9fa19e01d8189832e501c"
+    },
     "it": {
       "grade": "peer",
       "version": "1.0.0",
@@ -338,6 +344,12 @@
       "version": "1.0.0",
       "path": "packs/nl/nl@1.0.0.json",
       "content_hash": "sha256:415d37b3b214d794e883b5f017bb2100f77534a79d36aec9b533a5451ff56ed1"
+    },
+    "no": {
+      "grade": "peer",
+      "version": "1.0.0",
+      "path": "packs/no/no@1.0.0.json",
+      "content_hash": "sha256:440ad0654f809ab799397821846f027138b4dc04c849c1999c5211baa6a12f3d"
     },
     "nz": {
       "grade": "peer",
