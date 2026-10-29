@@ -5,6 +5,8 @@
   'use strict';
   var I = global.MutuaDocI18n || (typeof require === 'function' && require('./core.js'));
   I.add('zh', {
+    "Made with ❤ in Québec": "在魁北克用 ❤ 制作",
+    "Mutua — designed by {name} · {email}": "Mutua — 设计者：{name} · {email}",
     "Quorum: —": "法定人数：—",
     "Quorum: a majority of directors": "法定人数：董事过半数",
     "Quorum: ": "法定人数：",
@@ -292,7 +294,7 @@
     "Articles of incorporation": "组织章程",
     "Member handbook#2": "社员手册",
     "Section required by the jurisdiction profile — content to complete.": "法域概况要求的部分 — 内容待补充。",
-    "This document is a draft produced automatically by Mutua from your answers and the public laws of the chosen territory.": "本文件是 Mutua 根据您的回答和所选地区的公开法律自动生成的草稿。",
+    "Mutua prepared this document automatically from your answers and the public laws of the chosen territory.": "Mutua 根据您的回答和所选地区的公开法律自动编制了本文件。",
     "It is not legal advice and does not replace advice from a professional. Have it reviewed before any official filing.": "本文件不构成法律意见，也不能替代专业人士的建议。在正式提交之前，请请人审阅。",
     "Applicable law always prevails over this document. No compliance is certified automatically.": "适用法律始终优先于本文件。任何合规性均不会被自动认证。",
     "Official filings use the legal term. Internal labels do not hide responsibility.": "正式申报使用法定用语。内部名称不能掩盖责任。",
@@ -458,7 +460,7 @@
     "Founding members": "创始社员",
     "Shares subscribed: {n}": "认购股数：{n}",
     "Signature: ____________": "签名：____________",
-    "Statutes and bylaws — draft for the founding assembly": "章程与内部规章 — 提交设立大会的草案",
+    "Statutes and bylaws — to adopt at the founding assembly": "章程与内部规则——提交成立大会通过",
     "Your co-op at a glance": "您的合作社一览",
     "Name": "名称",
     "Place": "地点",
