@@ -506,7 +506,7 @@
     "Archives are kept by: {r}. When a director leaves, bank and online access are handed over to the board.": "Los archivos los custodia: {r}. Cuando un consejero se va, los accesos bancarios y en línea se entregan al consejo.",
     "Money and reserves": "Dinero y reservas",
     "Budget and signatures": "Presupuesto y firmas",
-    "The board adopts a budget each year. Every payment needs two signatures.": "El consejo aprueba un presupuesto cada año. Todo pago requiere dos firmas.",
+    "The board adopts a budget each year. Every payment needs two signatures.": "El consejo aprueba un presupuesto cada año. Cada pago requiere dos firmas.",
     "The board adopts a budget each year and decides who may sign payments.": "El consejo aprueba un presupuesto cada año y decide quién puede firmar los pagos.",
     "Conflicts of interest and discipline": "Conflictos de intereses y disciplina",
     "Settling disputes": "Resolver los conflictos",
