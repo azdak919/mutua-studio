@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "191ac972a0daeeb8ee916517d9a0b927acfe0dd0",
-  "generatedAt": "2026-10-29T04:06:53Z",
+  "sourceCommit": "0bea58fe0e2aceb8e01273c7c1860447f2b43c5e",
+  "generatedAt": "2026-10-29T17:32:37Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "US/NY",
@@ -149,6 +149,20 @@
     },
     "ui": {
       "language": "en"
+    },
+    "legal_minimums": {
+      "_source": {
+        "title": "New York Cooperative Corporations Law",
+        "url": "https://www.nysenate.gov/legislation/laws/CCO"
+      },
+      "founding_members_min": {
+        "value": 5,
+        "article": "§ 11"
+      },
+      "board_min_seats": {
+        "value": 5,
+        "article": "§ 11"
+      }
     }
   },
   "types": [
@@ -291,5 +305,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:19f0dd27588754263b26589a81d855c70d4af45e6c76bf29a7733ff3e9193084"
+  "contentHash": "sha256:4377cc08a18bf2c366bb6b32e18d7ba3187215d6b4cf93266956ebcd792f1c7d"
 }
