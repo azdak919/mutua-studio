@@ -737,6 +737,14 @@ window.addEventListener('DOMContentLoaded', function () {
     }
     function assembleRaw(rl, docLangLabel) {
       var m2 = Object.assign({}, model, { lang: rl });
+      // Annexe dans une autre langue : la mission générée (champ en lecture seule) est rédigée dans cette langue.
+      if (rl !== renderLang && model.mission && window.MutuaGen && MutuaGen.missionIn) {
+        try {
+          var jurQ = new URLSearchParams(location.search).get('jur') || 'ca-qc';
+          var mt = MutuaGen.missionIn(jurQ, rl);
+          if (mt) m2.mission = Object.assign({}, model.mission, { statement: mt });
+        } catch (e) { /* garde la mission d’origine */ }
+      }
       var rep = MutuaGovernance.runResilience(m2, { lang: rl });
       var mods = MutuaGovernance.buildSeparatedDocuments(m2, rep, packMeta);
       return { model: m2, report: rep, doc: Assembler.assemble(mods, {
