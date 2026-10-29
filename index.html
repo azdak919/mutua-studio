@@ -3,62 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cdn.jsdelivr.net https://flagcdn.com https://upload.wikimedia.org; connect-src 'self' https://translate.googleapis.com https://api.mymemory.translated.net; object-src 'none'; base-uri 'self'; form-action 'self'">
-  <meta name="description" content="Mutua Studio — concevoir la gouvernance et les documents d’une coopérative.">
-  <title>Mutua Studio — Commencer un projet</title>
-  <link rel="stylesheet" href="web/assets/design-system/mutua.css">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cdn.jsdelivr.net https://flagcdn.com https://upload.wikimedia.org; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="description" content="Mutua Studio — rédigez les statuts et le règlement de votre coopérative en cinq étapes.">
+  <title>Mutua Studio — Choisir un territoire</title>
+  <link rel="stylesheet" href="web/assets/studio.css">
   <script src="web/assets/design-system/mutua.js" defer></script>
   <script src="web/assets/studio-home.js" defer></script>
 </head>
-<body>
+<body class="bg-background">
 <a class="m-skip-link" href="#main">Aller au contenu</a>
-<header class="m-topnav"><div class="m-topnav__inner">
-  <a class="m-brand" href="./" aria-current="page"><span class="m-brand__mark" aria-hidden="true">M</span>Mutua Studio</a>
-  <button class="m-button m-button--secondary m-icon-button m-nav-toggle" type="button" data-nav-toggle aria-controls="studio-nav" aria-expanded="false" aria-label="Menu">☰</button>
-  <nav class="m-nav" id="studio-nav">
-    <a href="https://azdak919.github.io/mutua/create.html" aria-current="page">Créer</a>
-    <a href="https://azdak919.github.io/mutua/atlas.html">Atlas</a>
-    <a href="https://azdak919.github.io/mutua/standard.html">Standard</a>
-    <a href="https://azdak919.github.io/mutua/docs.html">Documentation</a>
-    <a href="https://azdak919.github.io/mutua/status.html">Statut</a>
-  </nav>
-  <div class="m-topnav__actions">
-    <button class="m-button m-button--quiet" data-locale-toggle>English</button>
-    <button class="m-button m-button--quiet m-icon-button" data-theme-toggle aria-label="Thème">☾</button>
+<header class="topnav">
+  <a class="topnav__brand" href="https://azdak919.github.io/mutua/"><span class="brand-mark" aria-hidden="true">M</span><span class="brand-text"><strong>Mutua</strong><span>Studio</span></span></a>
+  <div class="topnav__actions">
+    <button class="btn btn--ghost btn--sm" type="button" data-locale-toggle>English</button>
+    <button class="btn btn--ghost btn--icon" type="button" data-theme-toggle aria-label="Thème">☾</button>
   </div>
-</div></header>
-<main class="m-main" id="main">
-  <section class="m-hero">
-    <div>
-      <span class="m-eyebrow">Mutua Studio</span>
-      <h1 data-fr="Transformez votre projet en règles claires." data-en="Turn your project into clear rules.">Transformez votre projet en règles claires.</h1>
-      <p class="m-hero__lead" data-fr="Un même parcours pour tous les territoires. Douze étapes, un résumé vivant, un dossier à faire réviser avant dépôt." data-en="One journey for every place. Twelve steps, a living summary, one file to review before filing.">Un même parcours pour tous les territoires. Douze étapes, un résumé vivant, un dossier à faire réviser avant dépôt.</p>
-      <div class="m-actions">
-        <a class="m-button" href="#places" data-fr="Choisir mon territoire" data-en="Choose my place">Choisir mon territoire</a>
-        <a class="m-button m-button--secondary" href="https://azdak919.github.io/mutua/atlas.html" data-fr="Voir l’Atlas" data-en="Open Atlas">Voir l’Atlas</a>
-      </div>
-    </div>
-    <aside class="m-card">
-      <h2 style="font-size:1.45rem" data-fr="Sur votre appareil" data-en="On your device">Sur votre appareil</h2>
-      <p data-fr="Vos réponses restent dans ce navigateur. Pas de compte requis. Seules les suggestions de ville et les traductions optionnelles interrogent des services externes — jamais votre dossier." data-en="Your answers stay in this browser. No account required. Only city suggestions and optional translations query external services — never your dossier.">Vos réponses restent dans ce navigateur. Pas de compte requis. Seules les suggestions de ville et les traductions optionnelles interrogent des services externes — jamais votre dossier.</p>
-    </aside>
+</header>
+<main id="main" class="mx-auto w-full max-w-6xl px-4 py-10 md:px-6 md:py-16">
+  <section class="max-w-2xl">
+    <span class="badge bg-accent text-accent-foreground" data-fr="Gratuit · sans compte" data-en="Free · no account">Gratuit · sans compte</span>
+    <h1 class="mt-4 text-4xl font-semibold tracking-tight md:text-5xl" data-fr="Où sera votre coopérative ?" data-en="Where will your co-op be?">Où sera votre coopérative ?</h1>
+    <p class="mt-4 text-lg text-muted-foreground" data-fr="Choisissez le territoire : le parcours suit la loi qui s’y applique. Cinq étapes, et vos réponses restent sur votre appareil." data-en="Pick the place: the journey follows the law that applies there. Five steps, and your answers stay on your device.">Choisissez le territoire : le parcours suit la loi qui s’y applique. Cinq étapes, et vos réponses restent sur votre appareil.</p>
   </section>
-
-  <section class="m-section" id="places">
-    <h2 data-fr="Territoires" data-en="Places">Territoires</h2>
-    <p class="m-section__intro" data-fr="Chaque lieu s’ouvre de la même manière. Le droit local s’applique en coulisse." data-en="Every place opens the same way. Local law applies behind the scenes.">Chaque lieu s’ouvre de la même manière. Le droit local s’applique en coulisse.</p>
-    <div id="studio-ready-list" class="m-grid m-grid--3" style="margin-top:1.5rem" aria-live="polite">
-      <div class="m-loading">Chargement…</div>
+  <section id="places" class="mt-10">
+    <label class="sr-only" for="place-filter" data-fr="Chercher un territoire" data-en="Search a place">Chercher un territoire</label>
+    <input id="place-filter" class="input h-11 w-full max-w-md bg-background" type="search" autocomplete="off" placeholder="Chercher : Québec, Ontario, New York, France…" data-fr-placeholder="Chercher : Québec, Ontario, New York, France…" data-en-placeholder="Search: Québec, Ontario, New York, France…">
+    <div id="studio-ready-list" class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-live="polite">
+      <p class="text-sm text-muted-foreground">Chargement…</p>
     </div>
   </section>
 </main>
-<footer class="m-footer"><div class="m-footer__inner">
-  <span>Mutua Studio · AGPL-3.0-only</span>
-  <nav>
-    <a href="https://azdak919.github.io/mutua/governance.html">Gouvernance</a>
-    <a href="https://azdak919.github.io/mutua/outputs.html">Documents</a>
-    <a href="https://github.com/azdak919/mutua-studio">Code source</a>
-  </nav>
-</div></footer>
+<footer class="border-t">
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-6 text-sm text-muted-foreground md:px-6">
+    <span>Mutua · AGPL-3.0</span>
+    <nav class="flex gap-4"><a class="hover:text-foreground" href="https://azdak919.github.io/mutua/">Accueil</a><a class="hover:text-foreground" href="https://azdak919.github.io/mutua/docs.html">Aide</a><a class="hover:text-foreground" href="https://github.com/azdak919/mutua-studio">Code source</a></nav>
+  </div>
+</footer>
 </body>
 </html>
