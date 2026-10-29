@@ -56,7 +56,40 @@ test('devanagari : mise en forme HarfBuzz, contours dessinés et texte Unicode e
   if (txt !== null) assert.ok(txt.includes('महाराष्ट्र'), 'texte extractible : ' + txt.slice(0, 120));
 });
 
-test('écriture sans police embarquée (thaï) : retour à l’impression', async () => {
-  const doc = docOf('th', 'สหกรณ์เชียงใหม่', [['ที่อยู่', 'เชียงใหม่']]);
+test('thaï : Noto Sans Thai mise en forme par HarfBuzz, coupe aux mots, texte extractible', async () => {
+  const long = 'สหกรณ์นี้ดำเนินกิจการเพื่อประโยชน์ของสมาชิกทุกคนโดยไม่แสวงหากำไรสูงสุดและสมาชิกแต่ละคนมีหนึ่งเสียงไม่ว่าจะถือหุ้นจำนวนเท่าใด'.repeat(3);
+  const doc = docOf('th', 'สหกรณ์เชียงใหม่', [['ที่อยู่', 'เชียงใหม่'], ['หมายเหตุ', long]]);
+  const fonts = await A.loadPdfFonts(doc, { read, harfbuzzUrl: HB });
+  assert.ok(fonts && fonts.need.thai && fonts.shapers.thai, 'police thaï + HarfBuzz');
+  const pdf = A.renderPdf(doc, { jsPDF }, fonts);
+  assert.ok(pdf, 'PDF produit');
+  const { execFileSync } = require('child_process');
+  let txt = null;
+  try {
+    const f = path.join(require('os').tmpdir(), 'mutua-thai-' + process.pid + '.pdf');
+    fs.writeFileSync(f, Buffer.from(pdf.output('arraybuffer')));
+    txt = execFileSync('pdftotext', ['-enc', 'UTF-8', f, '-'], { encoding: 'utf8' });
+    fs.unlinkSync(f);
+  } catch (e) { /* pdftotext absent */ }
+  if (txt !== null) {
+    assert.ok(txt.includes('เชียงใหม่'), 'texte extractible : ' + txt.slice(0, 120));
+    assert.ok(txt.split('\n').filter(l => /[\u0E00-\u0E7F]/.test(l)).length > 3, 'long texte thaï coupé sur plusieurs lignes');
+  }
+});
+
+test('écriture sans police embarquée (éthiopien) : retour à l’impression', async () => {
+  const doc = docOf('am', 'የኅብረት ሥራ ማህበር', [['አድራሻ', 'አዲስ አበባ']]);
   assert.strictEqual(await A.loadPdfFonts(doc, { read }), null);
+});
+
+test('impression HTML : polices Noto déclarées (@font-face) pour chaque écriture', () => {
+  for (const [lang, fam, file] of [['ar', 'Mutua Noto Arabic', 'NotoSansArabic'], ['he', 'Mutua Noto Hebrew', 'NotoSansHebrew'],
+    ['hi', 'Mutua Noto Devanagari', 'NotoSansDevanagari'], ['th', 'Mutua Noto Thai', 'NotoSansThai'],
+    ['ja', 'Mutua Noto CJK', 'NotoSansJP'], ['ko', 'Mutua Noto CJK', 'NotoSansKR'], ['zh', 'Mutua Noto CJK', 'NotoSansSC']]) {
+    const html = A.treeToHtml({ lang, title: 'x', blocks: [] });
+    assert.ok(html.includes('font-family:"' + fam + '"'), lang + ' : @font-face ' + fam);
+    assert.ok(html.includes(file + '-Regular.ttf'), lang + ' : fichier ' + file);
+    assert.ok(new RegExp('font-family:[^;]*"' + fam + '"').test(html.replace(/@font-face\{[^}]*\}/g, '')), lang + ' : famille dans la pile');
+  }
+  for (const f of ['NotoSansThai-Regular.ttf', 'NotoSansThai-Bold.ttf', 'OFL.txt']) assert.ok(fs.existsSync(path.join(FONTS, f)), f);
 });
