@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "generated_at": "2026-10-29T08:48:50Z",
+  "generated_at": "2026-10-29T09:04:57Z",
   "jurisdictions": [
     {
       "id": "ar",
@@ -867,6 +867,24 @@
       }
     },
     {
+      "id": "is",
+      "key": "is",
+      "name": "Islande",
+      "name_en": "Iceland",
+      "country": "IS",
+      "law": "Lög um samvinnufélög nr. 22/1991 — Cooperative Societies Act",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=is",
+      "path": "IS",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
       "id": "it",
       "key": "it",
       "name": "Italie (national)",
@@ -1004,6 +1022,24 @@
       "last_verified": null,
       "generatorUrl": "web/generate.html?jur=nl",
       "path": "NL",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "no",
+      "key": "no",
+      "name": "Norvège",
+      "name_en": "Norway",
+      "country": "NO",
+      "law": "Lov om samvirkeforetak (samvirkelova) — Co-operatives Act",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=no",
+      "path": "NO",
       "usable_in_studio": true,
       "runtime_readiness": {
         "status": "ready",
@@ -3029,6 +3065,24 @@
       }
     },
     {
+      "id": "is",
+      "key": "is",
+      "name": "Islande",
+      "name_en": "Iceland",
+      "country": "IS",
+      "law": "Lög um samvinnufélög nr. 22/1991 — Cooperative Societies Act",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=is",
+      "path": "IS",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
       "id": "it",
       "key": "it",
       "name": "Italie (national)",
@@ -3166,6 +3220,24 @@
       "last_verified": null,
       "generatorUrl": "web/generate.html?jur=nl",
       "path": "NL",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "no",
+      "key": "no",
+      "name": "Norvège",
+      "name_en": "Norway",
+      "country": "NO",
+      "law": "Lov om samvirkeforetak (samvirkelova) — Co-operatives Act",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=no",
+      "path": "NO",
       "usable_in_studio": true,
       "runtime_readiness": {
         "status": "ready",
@@ -4327,9 +4399,9 @@
   ],
   "draft": [],
   "counts": {
-    "total": 120,
-    "peer": 120,
+    "total": 122,
+    "peer": 122,
     "SX": 0,
-    "ready": 120
+    "ready": 122
   }
 }
