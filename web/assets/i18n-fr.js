@@ -3,6 +3,14 @@
 (function () {
   'use strict';
   window.MutuaI18nFr = {
+    'Switch to dark mode': 'Activer le mode sombre',
+    'Switch to light mode': 'Activer le mode clair',
+    'Dark mode': 'Mode sombre',
+    'Light mode': 'Mode clair',
+    'Main language of the document': 'Langue principale du document',
+    'Second language (optional)': 'Deuxième langue (facultatif)',
+    'Add an English version (annex)': 'Ajouter une version anglaise (annexe)',
+    'Add a French version (annex)': 'Ajouter une version française (annexe)',
     'Skip to the active question': 'Aller à la question en cours',
     'Start a co-operative | Mutua': 'Créer une coopérative | Mutua',
     'Loading the legal module…': 'Chargement…',
@@ -190,11 +198,14 @@
     'Membres utilisateurs uniquement': 'User members only',
     'Utilisateurs + membres de soutien': 'Users + supporting members',
     'Membres travailleurs uniquement': 'Worker members only',
+    'Forme': 'Form', 'Activité': 'Activity', 'Membres': 'Members', 'Nom': 'Name', 'Part sociale': 'Member share', 'Lieu': 'Place', 'Conseil': 'Board', 'Projet': 'Project', 'Territoire': 'Territory',
     'Modifier la mission': 'Amend the mission', 'Modifier la charte': 'Amend the charter', 'Dissoudre': 'Dissolve', 'Gestion courante': 'Day-to-day management',
   };
   Object.keys(MORE).forEach(function (k) { EN[k] = MORE[k]; });
   window.MutuaI18nEn = EN;
   window.MutuaI18nEnRules = [
+    [/^Modifier : (.+)$/, function (_, x) { return 'Change: ' + (EN[x] || x); }],
+    [/^(\d+) sièges · mandat de (\d+) ans?$/, function (_, a, b) { return a + ' seats · ' + b + '-year terms'; }],
     [/^Forms for (.+) — (.+)$/, function (full) { return full.replace(/Loi sur les coopératives/, 'Cooperatives Act'); }],
     [/^(Members’ meeting|Board): (.+)$/, function (full) { return full.split(': ')[0] + ': ' + full.split(': ').slice(1).join(': ').split(', ').map(function (x) { return EN[x] || x; }).join(', '); }],
   ];

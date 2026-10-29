@@ -98,7 +98,7 @@
   }
 
   function resolveUiLang(meta) {
-    if (global.MutuaUiLang === 'fr' || global.MutuaUiLang === 'en') return global.MutuaUiLang;
+    if (global.MutuaUiLang) return global.MutuaUiLang;
     if (global.MutuaJurUI && MutuaJurUI.uiLangOf) return MutuaJurUI.uiLangOf(meta);
     const raw = String((meta && (meta.uiLang || meta.lang || meta.langDefault)) || 'en').toLowerCase();
     return raw.split('-')[0] || 'en';
