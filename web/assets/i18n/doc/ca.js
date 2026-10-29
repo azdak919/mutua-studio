@@ -5,6 +5,21 @@
   'use strict';
   var I = global.MutuaDocI18n || (typeof require === 'function' && require('./core.js'));
   I.add('ca', {
+    "Agriculture, forestry, fishing": "Agricultura, silvicultura i pesca",
+    "Food & beverage manufacturing": "Fabricació d'aliments i begudes",
+    "Construction": "Construcció",
+    "Retail trade": "Comerç al detall",
+    "Transportation & warehousing": "Transport i emmagatzematge",
+    "Information & culture": "Informació i cultura",
+    "Finance & insurance": "Finances i assegurances",
+    "Real estate": "Immobiliari",
+    "Professional services": "Serveis professionals",
+    "Educational services": "Ensenyament",
+    "Health care & social assistance": "Salut i serveis socials",
+    "Arts, entertainment, recreation": "Arts, espectacles i lleure",
+    "Accommodation & food services": "Allotjament i restauració",
+    "Other services": "Altres serveis",
+    "Other / multi-sector": "Altres / diversos sectors",
     "Quorum: —": "Quòrum: —",
     "Quorum: a majority of directors": "Quòrum: la majoria dels consellers",
     "Quorum: ": "Quòrum: ",
