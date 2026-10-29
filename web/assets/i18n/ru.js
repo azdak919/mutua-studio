@@ -117,6 +117,7 @@
         "Members": "Члены",
         "Member share": "Паевой взнос",
         "For your assembly to settle:": "Вашему собранию нужно решить:",
+        "Who decides what": "Кто что решает",
         "The chair resigns suddenly.": "Председатель внезапно уходит в отставку.",
         "More than half the board seats become vacant.": "Освобождается более половины мест в правлении.",
         "No one stands for a position.": "Никто не выдвигается на должность.",
@@ -242,4 +243,35 @@
     if (!R.some(function (r) { return String(r[0]).indexOf('Board') >= 0; })) R.push([/^(Members’ meeting|Board): (.+)$/, function (_, h, l) { return (D[h] || h) + ': ' + l.split(', ').map(function (x) { return D[x] || x; }).join(', '); }]);
   })(window.MutuaI18n.ru, window.MutuaI18nRules.ru);
   /* étapes 2 à 5 (fin) */
+})();
+/* Postes du conseil et règles optionnelles */
+(function () {
+  var D = (window.MutuaI18n || {}).ru;
+  if (!D) return;
+  Object.assign(D, {
+    "Board role titles": "Названия должностей в правлении",
+    "Choose the title used for each role. Roles required by law cannot be removed.": "Выберите название каждой должности. Должности, требуемые законом, удалить нельзя.",
+    "Chairs the board and the assembly": "Председательствует в правлении и на собрании",
+    "Replaces the chair when absent": "Заменяет председателя в его отсутствие",
+    "Keeps the minutes and the records": "Ведёт протоколы и реестры",
+    "Keeps the accounts": "Ведёт счета",
+    "Chair": "Председатель",
+    "Vice-chair": "Заместитель председателя",
+    "Secretary": "Секретарь",
+    "Treasurer": "Казначей",
+    "Coordinator": "Координатор",
+    "Spokesperson": "Представитель",
+    "Custom title": "Своё название",
+    "Required by law": "Требуется по закону",
+    "Prudent default": "Осторожная настройка по умолчанию",
+    "These roles cannot be held by the same person:": "Эти должности не может занимать одно и то же лицо:",
+    "Not allowed by the applicable law.": "Не допускается применимым законом.",
+    "Optional rules": "Дополнительные правила",
+    "Proxy voting": "Голосование по доверенности",
+    "A member who cannot attend may give a written proxy to another member. Each person holds at most one proxy.": "Член, который не может присутствовать, может выдать письменную доверенность другому члену. У каждого не более одной доверенности.",
+    "Discipline with appeal to a panel": "Дисциплина с обжалованием в комиссии",
+    "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "Член может обжаловать взыскание у 3 членов, не входящих в правление. Иначе жалоба идёт на собрание.",
+    "Dormancy plan": "План при бездействии",
+    "After 24 months without activity, the remaining assets go to a sister co-operative.": "После 24 месяцев без деятельности оставшееся имущество переходит к родственному кооперативу."
+  });
 })();

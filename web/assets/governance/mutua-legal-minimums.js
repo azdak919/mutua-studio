@@ -16,6 +16,38 @@
     return (pack && pack.formOptions && pack.formOptions.legal_minimums) || {};
   }
 
+  /**
+   * Postes du conseil imposés par la loi (form_options.board_roles).
+   * Sans donnée confirmée : défaut prudent (présidence et secrétariat obligatoires,
+   * présidence et trésorerie non cumulables, procuration permise à une par personne).
+   */
+  var PRUDENT_ROLES = {
+    confirmed: false,
+    required: [{ role: 'chair', ref: null }, { role: 'secretary', ref: null }],
+    incompatible: [['chair', 'treasurer']],
+    proxy: { allowed: true, max_per_person: 1, ref: null, confirmed: false },
+  };
+  function boardRolesFor(jur) {
+    var packs = global.MutuaRuntimePacks || {};
+    var k = String(jur || '').toLowerCase();
+    var pack = packs[k] || packs[k.toUpperCase()] || null;
+    var br = pack && pack.formOptions && pack.formOptions.board_roles;
+    if (!br) return JSON.parse(JSON.stringify(PRUDENT_ROLES));
+    var out = {
+      confirmed: br.confirmed !== false,
+      source: br.source || null,
+      required: (br.required || []).slice(),
+      incompatible: (br.incompatible || []).slice(),
+      proxy: br.proxy ? Object.assign({ confirmed: true }, br.proxy) : PRUDENT_ROLES.proxy,
+    };
+    if (!out.confirmed) {
+      // Loi non confirmée sur les postes : on garde le défaut prudent pour les postes et les cumuls.
+      out.required = PRUDENT_ROLES.required.slice();
+      out.incompatible = PRUDENT_ROLES.incompatible.slice();
+    }
+    return out;
+  }
+
   /** « Nom ; parts » par ligne (séparateurs ; | tabulation, ou nombre final). */
   function parseFounders(text) {
     return String(text || '').split(/\r?\n/).map(function (line) {
@@ -69,7 +101,7 @@
   }
 
 
-  var api = { minimumsFor: minimumsFor, parseFounders: parseFounders, noticeDays: noticeDays, quorumFloor: quorumFloor, boardPlan: boardPlan };
+  var api = { minimumsFor: minimumsFor, parseFounders: parseFounders, noticeDays: noticeDays, quorumFloor: quorumFloor, boardPlan: boardPlan, boardRolesFor: boardRolesFor, PRUDENT_ROLES: PRUDENT_ROLES };
   global.MutuaLegal = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

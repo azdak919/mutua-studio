@@ -82,7 +82,6 @@
       return e.value || d;
     }
     var lang = resolveFormLang();
-    var chairOrg = val('gov-chair-org-label', '');
     var boardSize = parseInt(val('nb-admin', '5'), 10) || 5;
     var term = parseInt(val('mandat-annees', '2'), 10) || 2;
     var staggered = !!document.getElementById('gov-staggered')?.checked;
@@ -102,8 +101,12 @@
     var quorumFloor = LG ? LG.quorumFloor(founders.length) : 3;
     var single = plan.mode === 'single';
     var lawBoardMin = (mins.board_min_seats && mins.board_min_seats.value) || 3;
-    var chairLabel = L(lang, 'Présidence du conseil', 'Board chair');
-    var secLabel = L(lang, 'Secrétariat', 'Secretary');
+    var rolesLaw = applyRoleLaw(jurId);
+    var roleSel = collectRoles(lang, rolesLaw);
+    var titleOf = function (r) { return (roleSel.byRole[r] && roleSel.byRole[r].title) || roleTitle(lang, r); };
+    var chairLabel = titleOf('chair');
+    var proxyOn = !!document.getElementById('gov-proxy')?.checked && !(rolesLaw.proxy && rolesLaw.proxy.allowed === false);
+    var dormancy = !!document.getElementById('gov-dormancy')?.checked;
 
     var model = {
       schemaVersion: '1.0.0',
@@ -138,27 +141,23 @@
           ? { id: 'board', canonical_id: 'board', legal_label: L(lang, 'Administrateur unique', 'Single administrator'), sizeTarget: 1, sizeMin: 1, sizeMax: 1, legalArticle: plan.article }
           : { id: 'board', canonical_id: 'board', legal_label: L(lang, 'Conseil d’administration', 'Board of directors'), sizeTarget: plan.seats, sizeMin: Math.min(lawBoardMin, plan.seats), sizeMax: Math.max(plan.seats, 9), legalArticle: plan.article },
       ],
-      roles: [
-        {
-          id: 'chair',
-          canonical_id: 'board.chair',
-          legal_label: chairLabel,
-          organization_label: chairOrg || chairLabel,
-          bodyId: 'board',
-        },
-        { id: 'sec', canonical_id: 'board.secretary', legal_label: secLabel, bodyId: 'board' },
-      ],
+      roles: roleSel.list,
+      roleTitles: roleSel.titles,
+      incompatibleRoles: roleSel.incompatible,
+      boardRolesLaw: { confirmed: rolesLaw.confirmed, source: rolesLaw.source || null },
       powers: [
         { id: 'amend.mission', label: L(lang, 'Modifier la mission', 'Amend the mission'), ownerBodyCanonical: 'general_assembly', reserved: true, delegable: false, threshold: { type: 'supermajority', value: 0.6667 }, normative_level: 'articles', source: 'mutua_safeguard' },
         { id: 'amend.constitution', label: L(lang, 'Modifier la charte', 'Amend the charter'), ownerBodyCanonical: 'general_assembly', reserved: true, delegable: false, threshold: { type: 'supermajority', value: 0.6667 }, normative_level: 'charter', source: 'mutua_safeguard' },
         { id: 'day_to_day', label: L(lang, 'Gestion courante', 'Day-to-day management'), ownerBodyCanonical: 'board', reserved: false, delegable: true, normative_level: 'charter', source: 'organization_choice' },
+        { id: 'approve.accounts', label: L(lang, 'Approuver les états financiers', 'Approve the financial statements'), ownerBodyCanonical: 'general_assembly', reserved: true, delegable: false, threshold: { type: 'majority', value: 0.5 }, normative_level: 'charter', source: 'mutua_safeguard' },
+        { id: 'remove.director', label: L(lang, 'Destituer un membre du conseil', 'Remove a director'), ownerBodyCanonical: 'general_assembly', reserved: true, delegable: false, threshold: { type: 'supermajority', value: 0.6667 }, normative_level: 'charter', source: 'mutua_safeguard' },
         { id: 'dissolve', label: L(lang, 'Dissoudre', 'Dissolve'), ownerBodyCanonical: 'general_assembly', reserved: true, delegable: false, threshold: { type: 'supermajority', value: 0.75 }, normative_level: 'articles', source: 'local_law' },
       ],
       delegationRules: [
-        { id: 'del-limited', fromBody: 'ga', toBody: 'board', scope: 'limited', excludedPowerIds: ['amend.mission', 'amend.constitution', 'dissolve'], normative_level: 'charter', source: 'organization_choice' },
+        { id: 'del-limited', fromBody: 'ga', toBody: 'board', scope: 'limited', excludedPowerIds: ['amend.mission', 'amend.constitution', 'approve.accounts', 'remove.director', 'dissolve'], normative_level: 'charter', source: 'organization_choice' },
       ],
       meetingRules: [
-        { id: 'm-ga', bodyId: 'ga', noticeDays: notice.days, legalNoticeArticle: notice.article, quorumFraction: 0.1, quorumMinMembers: 10, quorumFloorMembers: quorumFloor, quorumProtectedFraction: 0.25, tieMeansRejection: true, chairCastingVote: false, convocationAuthorityRole: 'board.chair', alternateConvocationRole: 'board.secretary', normative_level: 'charter', source: 'organization_choice' },
+        { id: 'm-ga', bodyId: 'ga', noticeDays: notice.days, legalNoticeArticle: notice.article, quorumFraction: 0.1, quorumMinMembers: 10, quorumFloorMembers: quorumFloor, quorumProtectedFraction: 0.2, reconveneDays: 7, presentDecideAtMeeting: 3, proxy: proxyOn ? { maxPerPerson: 1, lawRef: (rolesLaw.proxy && rolesLaw.proxy.ref) || null } : null, tieMeansRejection: true, chairCastingVote: false, convocationAuthorityRole: 'board.chair', alternateConvocationRole: 'board.secretary', normative_level: 'charter', source: 'organization_choice' },
       ].concat(single ? [] : [
         { id: 'm-board', bodyId: 'board', noticeDays: 3, quorumFraction: 0.5, quorumOfSeats: true, tieMeansRejection: true, chairCastingVote: false, normative_level: 'bylaw', source: 'organization_choice' },
       ]),
@@ -170,8 +169,9 @@
         vacancyRules: [
           { id: 'vac-chair', trigger: 'chair', temporaryReplacement: true, cooptationRequiresRatification: true, appointmentAuthority: 'board', successionOrder: ['board.vice_chair', 'board.secretary'], normative_level: 'charter', source: 'organization_choice' },
           { id: 'vac-single', trigger: 'single', temporaryReplacement: true, cooptationRequiresRatification: true, appointmentAuthority: 'board', normative_level: 'charter', source: 'organization_choice' },
-          { id: 'vac-maj', trigger: 'majority_board', temporaryReplacement: true, appointmentAuthority: 'general_assembly', cooptationRequiresRatification: true, normative_level: 'charter', source: 'organization_choice' },
+          { id: 'vac-maj', trigger: 'majority_board', temporaryReplacement: true, appointmentAuthority: 'general_assembly', cooptationRequiresRatification: true, assemblyWithinDays: 15, normative_level: 'charter', source: 'organization_choice' },
         ],
+        noCandidateRule: { cooptationDays: 15, ratifiedByAssembly: true, interimCumulAllowed: true, normative_level: 'charter', source: 'mutua_safeguard' },
         archiveCustodyRole: 'board.secretary',
         digitalAccessTransfer: true,
         bankingAuthorityTransfer: true,
@@ -179,15 +179,15 @@
       },
       dueProcess: {
         conflictOfInterest: { disclosureRequired: true, recusalRequired: true, normative_level: 'bylaw', source: 'mutua_safeguard' },
-        disciplinary: discFull ? {
+        // Sans comité d'appel, l'appel va à l'assemblée (indépendante du conseil qui sanctionne).
+        disciplinary: {
           writtenNotice: true, factsDescribed: true, responseDelayDays: 10, rightToRespond: true,
           impartialDecider: true, reasonedDecision: true, proportionalSanction: true,
           appealDefined: true, appealIndependent: true, confidentiality: true, recordKept: true,
+          appealBody: discFull ? 'panel' : 'general_assembly', appealPanelSize: discFull ? 3 : null,
           normative_level: 'bylaw', source: 'mutua_safeguard',
-        } : {
-          writtenNotice: false, appealDefined: false, normative_level: 'bylaw', source: 'open_question',
         },
-        removal: { noticeRequired: true, rightToBeHeard: true, ownerBody: 'general_assembly', normative_level: 'charter', source: 'organization_choice' },
+        removal: { noticeRequired: true, noticeDays: 15, rightToBeHeard: true, threshold: { type: 'supermajority', value: 0.6667 }, ownerBody: 'general_assembly', normative_level: 'charter', source: 'mutua_safeguard' },
       },
       emergency: {
         enabled: emergency,
@@ -206,10 +206,12 @@
       ],
       policyModules: [],
       documentHierarchy: (global.MutuaGovernance && MutuaGovernance.defaultDocumentHierarchy(lang)) || [],
+      conflictRule: { charterPrevails: true, interpretByMission: true, boardDecides: true, assemblyMayOverturn: true, normative_level: 'charter', source: 'mutua_safeguard' },
+      amendmentNoticeDays: 15,
       amendmentRules: [
         { id: 'am-charter', targetLevel: 'charter', ownerBody: 'general_assembly', boardMaySelfLimit: false, threshold: { type: 'supermajority', value: 0.6667 }, source: 'mutua_safeguard', normative_level: 'charter' },
       ],
-      inactivityRule: { defined: true, triggerMonths: 24, revivalProcedure: true, normative_level: 'charter', source: 'recommendation' },
+      inactivityRule: { defined: true, triggerMonths: 24, revivalProcedure: true, assetsToSisterCoop: dormancy, normative_level: 'charter', source: 'recommendation' },
       dissolutionRule: {
         defined: true,
         ownerBody: 'general_assembly',
@@ -221,9 +223,7 @@
         normative_level: 'articles',
         source: 'local_law',
       },
-      vocabulary: [
-        { canonical_id: 'board.chair', legal_label: chairLabel, organization_label: chairOrg || chairLabel, usedInOfficialFilings: false },
-      ],
+      vocabulary: roleSel.vocabulary,
       openQuestions: [],
     };
 
@@ -305,11 +305,152 @@
     var dist = MutuaGovernance.powerDistributionView(model);
     var lab = function (p) { return p.label || ''; };
     host.appendChild(el('div', { className: 'coherence-box' }, [
+      el('strong', { text: L(lang, 'Qui décide quoi', 'Who decides what') }),
       el('p', { text: L(lang, 'Assemblée des membres : ', 'Members’ meeting: ') + dist.assembly.map(lab).filter(Boolean).join(', ') }),
       el('p', { text: L(lang, 'Conseil : ', 'Board: ') + dist.board.map(lab).filter(Boolean).join(', ') }),
     ]));
 
     return report;
+  }
+
+
+  var ROLE_IDS = ['chair', 'vice_chair', 'secretary', 'treasurer'];
+  // Titres proposés : formes épicènes en français, termes usuels ailleurs (traduits par le dictionnaire des documents).
+  var TITLE_FR = { chair: 'Présidence', vice_chair: 'Vice-présidence', secretary: 'Secrétariat', treasurer: 'Trésorerie', coordination: 'Coordination', spokesperson: 'Porte-parole' };
+  var TITLE_EN = { chair: 'Chair', vice_chair: 'Vice-chair', secretary: 'Secretary', treasurer: 'Treasurer', coordination: 'Coordinator', spokesperson: 'Spokesperson' };
+  function roleTitle(lang, key) {
+    return L(lang, TITLE_FR[key] || key, TITLE_EN[key] || key);
+  }
+  function lawFor(jur) {
+    var LG = global.MutuaLegal;
+    return LG && LG.boardRolesFor ? LG.boardRolesFor(jur) : { confirmed: false, required: [], incompatible: [], proxy: {} };
+  }
+  function jurNow() { return (new URLSearchParams(location.search)).get('jur') || 'ca-qc'; }
+
+  /** Verrouille les postes obligatoires et la procuration selon la loi ; idempotent. */
+  function applyRoleLaw(jur) {
+    var law = lawFor(jur || jurNow());
+    var req = {};
+    (law.required || []).forEach(function (r) { req[r.role] = r.ref || ''; });
+    ROLE_IDS.forEach(function (r) {
+      var on = document.getElementById('role-on-' + r);
+      var row = on && on.closest('.role-row');
+      var note = document.getElementById('role-law-' + r);
+      if (!on) return;
+      var locked = Object.prototype.hasOwnProperty.call(req, r);
+      if (locked) on.checked = true;
+      on.disabled = locked;
+      if (row) row.classList.toggle('is-locked', locked);
+      if (note) {
+        note.hidden = !locked;
+        note.textContent = '';
+        if (locked) {
+          note.appendChild(el('span', { text: 'Required by law' }));
+          note.appendChild(document.createTextNode(req[r] ? ' (' + req[r] + ')' : ''));
+          if (!law.confirmed) { note.appendChild(document.createTextNode(' · ')); note.appendChild(el('span', { text: 'Prudent default' })); }
+        }
+      }
+    });
+    var rules = document.getElementById('gov-roles-rules');
+    if (rules) {
+      var pairs = (law.incompatible || []);
+      rules.hidden = !pairs.length;
+      rules.textContent = '';
+      if (pairs.length) {
+        rules.appendChild(el('span', { text: 'These roles cannot be held by the same person:' }));
+        rules.appendChild(document.createTextNode(' ' + pairs.map(function (p) { return p.map(function (r) { return currentTitle(r); }).join(' + '); }).join(' ; ')));
+      }
+    }
+    var px = document.getElementById('gov-proxy');
+    var pxNote = document.getElementById('gov-proxy-law');
+    if (px) {
+      var banned = law.proxy && law.proxy.allowed === false;
+      if (banned) px.checked = false;
+      px.disabled = !!banned;
+      if (pxNote) {
+        pxNote.hidden = !banned;
+        pxNote.textContent = '';
+        if (banned) {
+          pxNote.appendChild(el('span', { text: 'Not allowed by the applicable law.' }));
+          if (law.proxy.ref) pxNote.appendChild(document.createTextNode(' (' + law.proxy.ref + ')'));
+        }
+      }
+    }
+    return law;
+  }
+  function currentTitle(r) {
+    var sel = document.getElementById('role-title-' + r);
+    if (!sel) return TITLE_EN[r] || r;
+    if (sel.value === 'custom') {
+      var c = document.getElementById('role-custom-' + r);
+      return (c && c.value.trim()) || (sel.selectedOptions[0] || {}).textContent || r;
+    }
+    return (sel.selectedOptions[0] || {}).textContent || TITLE_EN[sel.value] || r;
+  }
+
+  /** Postes retenus et titres choisis (dans la langue du document). */
+  function collectRoles(lang, law) {
+    var req = {};
+    (law.required || []).forEach(function (r) { req[r.role] = r.ref || ''; });
+    var out = { list: [], titles: {}, byRole: {}, vocabulary: [], incompatible: [] };
+    ROLE_IDS.forEach(function (r) {
+      var on = document.getElementById('role-on-' + r);
+      var required = Object.prototype.hasOwnProperty.call(req, r);
+      var enabled = required || !on || on.checked;
+      if (!enabled) return;
+      var sel = document.getElementById('role-title-' + r);
+      var key = (sel && sel.value) || r;
+      var title;
+      if (key === 'custom') {
+        var c = document.getElementById('role-custom-' + r);
+        title = (c && c.value.trim()) || roleTitle(lang, r);
+      } else {
+        title = roleTitle(lang, key);
+      }
+      var legal = roleTitle(lang, r);
+      var cid = 'board.' + r;
+      out.titles[cid] = title;
+      out.byRole[r] = { title: title, required: required };
+      out.list.push({ id: r, canonical_id: cid, legal_label: legal, organization_label: title, bodyId: 'board', requiredByLaw: required, lawRef: required ? (req[r] || null) : null });
+      if (title !== legal) out.vocabulary.push({ canonical_id: cid, legal_label: legal, organization_label: title, usedInOfficialFilings: false });
+    });
+    (law.incompatible || []).forEach(function (p) {
+      if (out.byRole[p[0]] && out.byRole[p[1]]) out.incompatible.push([out.titles['board.' + p[0]], out.titles['board.' + p[1]]]);
+    });
+    return out;
+  }
+
+  /** Branche le choix des titres, la loi et les défauts selon la taille. */
+  function wireRoleOptions() {
+    ROLE_IDS.forEach(function (r) {
+      var sel = document.getElementById('role-title-' + r);
+      var c = document.getElementById('role-custom-' + r);
+      if (sel && c) {
+        var sync = function () { c.hidden = sel.value !== 'custom'; applyRoleLaw(); };
+        sel.addEventListener('change', sync);
+        c.addEventListener('input', function () { applyRoleLaw(); });
+        sync();
+      }
+    });
+    var disc = document.getElementById('gov-discipline-full');
+    if (disc) disc.addEventListener('change', function () { disc.dataset.touched = '1'; });
+    function sizeDefault() {
+      if (!disc || disc.dataset.touched) return;
+      var LG = global.MutuaLegal;
+      var f = LG ? LG.parseFounders((document.getElementById('fondateurs') || {}).value || '').length : 0;
+      var size = (document.getElementById('taille-prevue') || {}).value || 'micro';
+      // Comité d'appel coché par défaut au-delà de 10 membres.
+      disc.checked = f > 10 || ['petite', 'moyenne', 'grande'].indexOf(size) >= 0;
+    }
+    ['fondateurs', 'taille-prevue'].forEach(function (id) {
+      var e = document.getElementById(id);
+      if (e) { e.addEventListener('input', sizeDefault); e.addEventListener('change', sizeDefault); }
+    });
+    sizeDefault();
+    applyRoleLaw();
+    // Les packs arrivent parfois après le script : on réapplique la loi.
+    var tries = 0;
+    var t = setInterval(function () { applyRoleLaw(); if (++tries > 20 || (global.MutuaRuntimePacks && Object.keys(global.MutuaRuntimePacks).length)) clearInterval(t); }, 250);
   }
 
   function renderRoleMapping(host) {
@@ -331,5 +472,7 @@
     resolveFormLang: resolveFormLang,
     renderResiliencePanel: renderResiliencePanel,
     renderRoleMapping: renderRoleMapping,
+    wireRoleOptions: wireRoleOptions,
+    applyRoleLaw: applyRoleLaw,
   };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -117,6 +117,7 @@
         "Members": "조합원",
         "Member share": "출자금",
         "For your assembly to settle:": "총회에서 정할 사항:",
+        "Who decides what": "누가 무엇을 결정하나",
         "The chair resigns suddenly.": "이사장이 갑자기 사임한다.",
         "More than half the board seats become vacant.": "이사회 자리의 절반 이상이 공석이 된다.",
         "No one stands for a position.": "직책에 출마하는 사람이 없다.",
@@ -242,4 +243,35 @@
     if (!R.some(function (r) { return String(r[0]).indexOf('Board') >= 0; })) R.push([/^(Members’ meeting|Board): (.+)$/, function (_, h, l) { return (D[h] || h) + ': ' + l.split(', ').map(function (x) { return D[x] || x; }).join(', '); }]);
   })(window.MutuaI18n.ko, window.MutuaI18nRules.ko);
   /* étapes 2 à 5 (fin) */
+})();
+/* Postes du conseil et règles optionnelles */
+(function () {
+  var D = (window.MutuaI18n || {}).ko;
+  if (!D) return;
+  Object.assign(D, {
+    "Board role titles": "이사회 직책 명칭",
+    "Choose the title used for each role. Roles required by law cannot be removed.": "각 직책의 명칭을 고르세요. 법률이 요구하는 직책은 뺄 수 없습니다.",
+    "Chairs the board and the assembly": "이사회와 총회를 주재합니다",
+    "Replaces the chair when absent": "부재 시 이사장을 대신합니다",
+    "Keeps the minutes and the records": "회의록과 기록을 관리합니다",
+    "Keeps the accounts": "회계를 관리합니다",
+    "Chair": "이사장",
+    "Vice-chair": "부이사장",
+    "Secretary": "서기",
+    "Treasurer": "재무",
+    "Coordinator": "코디네이터",
+    "Spokesperson": "대변인",
+    "Custom title": "직접 입력",
+    "Required by law": "법률상 필수",
+    "Prudent default": "신중한 기본값",
+    "These roles cannot be held by the same person:": "다음 직책은 같은 사람이 맡을 수 없습니다:",
+    "Not allowed by the applicable law.": "적용 법률상 허용되지 않습니다.",
+    "Optional rules": "선택 규칙",
+    "Proxy voting": "위임 투표",
+    "A member who cannot attend may give a written proxy to another member. Each person holds at most one proxy.": "참석할 수 없는 조합원은 다른 조합원에게 서면 위임장을 줄 수 있습니다. 한 사람은 위임장을 최대 한 장만 가집니다.",
+    "Discipline with appeal to a panel": "위원회 이의 제기를 포함한 징계",
+    "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "조합원은 이사가 아닌 조합원 3명에게 제재에 대한 이의를 제기할 수 있습니다. 그렇지 않으면 총회로 갑니다.",
+    "Dormancy plan": "휴면 계획",
+    "After 24 months without activity, the remaining assets go to a sister co-operative.": "24개월 동안 활동이 없으면 남은 재산은 자매 협동조합으로 넘어갑니다."
+  });
 })();

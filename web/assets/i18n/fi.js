@@ -169,3 +169,35 @@
     "Day-to-day management": "Päivittäinen johtaminen"
   });
 })();
+/* Postes du conseil et règles optionnelles */
+(function () {
+  var D = (window.MutuaI18n || {}).fi;
+  if (!D) return;
+  Object.assign(D, {
+    "Board role titles": "Hallituksen tehtävien nimikkeet",
+    "Choose the title used for each role. Roles required by law cannot be removed.": "Valitse kunkin tehtävän nimike. Lain vaatimia tehtäviä ei voi poistaa.",
+    "Chairs the board and the assembly": "Johtaa hallitusta ja kokousta",
+    "Replaces the chair when absent": "Toimii puheenjohtajan sijaisena",
+    "Keeps the minutes and the records": "Pitää pöytäkirjat ja rekisterit",
+    "Keeps the accounts": "Hoitaa tilit",
+    "Chair": "Puheenjohtaja",
+    "Vice-chair": "Varapuheenjohtaja",
+    "Secretary": "Sihteeri",
+    "Treasurer": "Rahastonhoitaja",
+    "Coordinator": "Koordinaattori",
+    "Spokesperson": "Tiedottaja",
+    "Custom title": "Oma nimike",
+    "Required by law": "Laki vaatii",
+    "Prudent default": "Varovainen oletus",
+    "These roles cannot be held by the same person:": "Samaa henkilöä ei saa valita näihin tehtäviin:",
+    "Not allowed by the applicable law.": "Sovellettava laki ei salli.",
+    "Optional rules": "Valinnaiset säännöt",
+    "Proxy voting": "Valtakirjalla äänestäminen",
+    "A member who cannot attend may give a written proxy to another member. Each person holds at most one proxy.": "Jäsen, joka ei pääse paikalle, voi antaa kirjallisen valtakirjan toiselle jäsenelle. Kullakin on enintään yksi valtakirja.",
+    "Discipline with appeal to a panel": "Kurinpito ja valitus toimikunnalle",
+    "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "Jäsen voi valittaa seuraamuksesta 3 jäsenelle, jotka eivät ole hallituksessa. Muuten valitus menee kokoukselle.",
+    "Dormancy plan": "Lepotilasuunnitelma",
+    "After 24 months without activity, the remaining assets go to a sister co-operative.": "24 kuukauden toimettomuuden jälkeen jäljellä oleva omaisuus siirtyy sisarosuuskunnalle.",
+    "Who decides what": "Kuka päättää mistä"
+  });
+})();

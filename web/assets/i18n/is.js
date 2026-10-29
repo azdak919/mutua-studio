@@ -169,3 +169,35 @@
     "Day-to-day management": "Dagleg stjórnun"
   });
 })();
+/* Postes du conseil et règles optionnelles */
+(function () {
+  var D = (window.MutuaI18n || {}).is;
+  if (!D) return;
+  Object.assign(D, {
+    "Board role titles": "Heiti embætta í stjórn",
+    "Choose the title used for each role. Roles required by law cannot be removed.": "Veldu heiti hvers embættis. Embætti sem lög krefjast er ekki hægt að fjarlægja.",
+    "Chairs the board and the assembly": "Stýrir stjórn og aðalfundi",
+    "Replaces the chair when absent": "Leysir formann af í fjarveru",
+    "Keeps the minutes and the records": "Heldur fundargerðir og skrár",
+    "Keeps the accounts": "Sér um reikninga",
+    "Chair": "Formaður",
+    "Vice-chair": "Varaformaður",
+    "Secretary": "Ritari",
+    "Treasurer": "Gjaldkeri",
+    "Coordinator": "Samhæfingaraðili",
+    "Spokesperson": "Talsmaður",
+    "Custom title": "Eigið heiti",
+    "Required by law": "Krafist samkvæmt lögum",
+    "Prudent default": "Varfærin sjálfgefin stilling",
+    "These roles cannot be held by the same person:": "Sami aðili má ekki gegna þessum embættum:",
+    "Not allowed by the applicable law.": "Ekki heimilt samkvæmt gildandi lögum.",
+    "Optional rules": "Valfrjálsar reglur",
+    "Proxy voting": "Atkvæði með umboði",
+    "A member who cannot attend may give a written proxy to another member. Each person holds at most one proxy.": "Félagi sem kemst ekki getur gefið öðrum félaga skriflegt umboð. Hver aðili fer með mest eitt umboð.",
+    "Discipline with appeal to a panel": "Agaferli með áfrýjun til nefndar",
+    "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "Félagi getur áfrýjað viðurlögum til 3 félaga sem sitja ekki í stjórn. Annars fer áfrýjunin til aðalfundar.",
+    "Dormancy plan": "Dvalaáætlun",
+    "After 24 months without activity, the remaining assets go to a sister co-operative.": "Eftir 24 mánuði án starfsemi renna eftirstandandi eignir til systurfélags.",
+    "Who decides what": "Hver ákveður hvað"
+  });
+})();

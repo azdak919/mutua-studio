@@ -117,6 +117,7 @@
         "Members": "Medlemmer",
         "Member share": "Medlemsinnskot",
         "For your assembly to settle:": "Årsmøtet dykkar må avgjere:",
+        "Who decides what": "Kven bestemmer kva",
         "The chair resigns suddenly.": "Leiaren går brått av.",
         "More than half the board seats become vacant.": "Over halvparten av styreplassane vert ledige.",
         "No one stands for a position.": "Ingen stiller til eit verv.",
@@ -242,4 +243,35 @@
     if (!R.some(function (r) { return String(r[0]).indexOf('Board') >= 0; })) R.push([/^(Members’ meeting|Board): (.+)$/, function (_, h, l) { return (D[h] || h) + ': ' + l.split(', ').map(function (x) { return D[x] || x; }).join(', '); }]);
   })(window.MutuaI18n.nn, window.MutuaI18nRules.nn);
   /* étapes 2 à 5 (fin) */
+})();
+/* Postes du conseil et règles optionnelles */
+(function () {
+  var D = (window.MutuaI18n || {}).nn;
+  if (!D) return;
+  Object.assign(D, {
+    "Board role titles": "Titlar på styreverva",
+    "Choose the title used for each role. Roles required by law cannot be removed.": "Vel tittelen for kvart verv. Verv som lova krev, kan ikkje fjernast.",
+    "Chairs the board and the assembly": "Leiar styret og årsmøtet",
+    "Replaces the chair when absent": "Trer inn for leiaren ved fråvær",
+    "Keeps the minutes and the records": "Fører protokollar og register",
+    "Keeps the accounts": "Fører rekneskapen",
+    "Chair": "Styreleiar",
+    "Vice-chair": "Nestleiar",
+    "Secretary": "Sekretær",
+    "Treasurer": "Kasserar",
+    "Coordinator": "Koordinator",
+    "Spokesperson": "Talsperson",
+    "Custom title": "Eigen tittel",
+    "Required by law": "Krevst av lova",
+    "Prudent default": "Varsam standard",
+    "These roles cannot be held by the same person:": "Desse verva kan ikkje innehavast av same person:",
+    "Not allowed by the applicable law.": "Ikkje tillate etter gjeldande lov.",
+    "Optional rules": "Valfrie reglar",
+    "Proxy voting": "Røysting med fullmakt",
+    "A member who cannot attend may give a written proxy to another member. Each person holds at most one proxy.": "Eit medlem som ikkje kan delta, kan gi eit anna medlem skriftleg fullmakt. Kvar person har høgst éi fullmakt.",
+    "Discipline with appeal to a panel": "Disiplin med klage til eit utval",
+    "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "Eit medlem kan klage på ein sanksjon til 3 medlemmer som ikkje sit i styret. Elles går klaga til årsmøtet.",
+    "Dormancy plan": "Kvileplan",
+    "After 24 months without activity, the remaining assets go to a sister co-operative.": "Etter 24 månader utan aktivitet går dei attverande midlane til eit systerkooperativ."
+  });
 })();

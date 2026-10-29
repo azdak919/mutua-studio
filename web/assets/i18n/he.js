@@ -117,6 +117,7 @@
         "Members": "חברים",
         "Member share": "מניית חבר",
         "For your assembly to settle:": "האסיפה שלכם צריכה להכריע:",
+        "Who decides what": "מי מחליט על מה",
         "The chair resigns suddenly.": "היו״ר מתפטר בפתאומיות.",
         "More than half the board seats become vacant.": "יותר ממחצית המושבים בוועד מתפנים.",
         "No one stands for a position.": "אף אחד אינו מתמודד על תפקיד.",
@@ -242,4 +243,35 @@
     if (!R.some(function (r) { return String(r[0]).indexOf('Board') >= 0; })) R.push([/^(Members’ meeting|Board): (.+)$/, function (_, h, l) { return (D[h] || h) + ': ' + l.split(', ').map(function (x) { return D[x] || x; }).join(', '); }]);
   })(window.MutuaI18n.he, window.MutuaI18nRules.he);
   /* étapes 2 à 5 (fin) */
+})();
+/* Postes du conseil et règles optionnelles */
+(function () {
+  var D = (window.MutuaI18n || {}).he;
+  if (!D) return;
+  Object.assign(D, {
+    "Board role titles": "שמות התפקידים בהנהלה",
+    "Choose the title used for each role. Roles required by law cannot be removed.": "בחרו את השם של כל תפקיד. אי אפשר להסיר תפקידים שהחוק מחייב.",
+    "Chairs the board and the assembly": "עומד/ת בראש ההנהלה והאסיפה",
+    "Replaces the chair when absent": "ממלא/ת את מקום היו״ר בהיעדרו",
+    "Keeps the minutes and the records": "מנהל/ת את הפרוטוקולים והרישומים",
+    "Keeps the accounts": "מנהל/ת את החשבונות",
+    "Chair": "יושב/ת ראש",
+    "Vice-chair": "סגנ/ית יושב/ת ראש",
+    "Secretary": "מזכירות",
+    "Treasurer": "גזברות",
+    "Coordinator": "תיאום",
+    "Spokesperson": "דוברות",
+    "Custom title": "שם חופשי",
+    "Required by law": "נדרש על פי חוק",
+    "Prudent default": "ברירת מחדל זהירה",
+    "These roles cannot be held by the same person:": "תפקידים אלה אינם יכולים להיות בידי אותו אדם:",
+    "Not allowed by the applicable law.": "אסור לפי החוק החל.",
+    "Optional rules": "כללים אופציונליים",
+    "Proxy voting": "הצבעה באמצעות ייפוי כוח",
+    "A member who cannot attend may give a written proxy to another member. Each person holds at most one proxy.": "חבר שאינו יכול להגיע רשאי לתת ייפוי כוח בכתב לחבר אחר. כל אדם מחזיק לכל היותר ייפוי כוח אחד.",
+    "Discipline with appeal to a panel": "משמעת עם ערעור לוועדה",
+    "A member can appeal a sanction to 3 members who do not sit on the board. Otherwise, the appeal goes to the assembly.": "חבר יכול לערער על סנקציה בפני 3 חברים שאינם בהנהלה. אחרת, הערעור עובר לאסיפה.",
+    "Dormancy plan": "תוכנית רדומה",
+    "After 24 months without activity, the remaining assets go to a sister co-operative.": "אחרי 24 חודשים ללא פעילות, הנכסים הנותרים עוברים לקואופרטיב אחות."
+  });
 })();
