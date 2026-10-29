@@ -170,3 +170,7 @@
   .m-card { @apply rounded-xl border bg-card shadow-xs p-5; }
   .m-button { @apply inline-flex items-center justify-center gap-1.5 rounded-md border border-transparent font-medium whitespace-nowrap transition-all; }
 }
+
+/* Ligne de résumé réserve / rachat (étape Membres et parts) */
+#survie-resume { color: var(--color-text, inherit); }
+.survie-modifier { background: none; border: 0; padding: 0; font: inherit; color: var(--color-primary, #0f6b4f); text-decoration: underline; cursor: pointer; }
