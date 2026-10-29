@@ -8,6 +8,9 @@
   else root.MutuaSurvival = api;
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
+  var G = typeof window !== 'undefined' ? window : globalThis;
+  var DI = G.MutuaDocI18n;
+  if (!DI && typeof require === 'function') { require('../i18n/doc/fr.js'); DI = G.MutuaDocI18n; }
 
   var DEFAULTS = {
     reservePct: 10,            // % de l'excédent annuel
@@ -196,13 +199,13 @@
       ? 'Chaque année, au moins ' + s.reservePct + ' % de l’excédent est versé à une réserve impartageable'
       : 'Each year, at least ' + s.reservePct + '% of the surplus goes to an indivisible reserve';
     var cap = s.reserveCap === 'none'
-      ? (fr ? ', quel que soit son montant' : ', whatever its amount')
+      ? (DI.pick(fr, ', whatever its amount'))
       : s.reserveCap === 'law'
-        ? (fr ? ', selon les seuils fixés par la loi' : ', following the thresholds set by law')
+        ? (DI.pick(fr, ', following the thresholds set by law'))
       : s.reserveCap === 'capital'
-        ? (fr ? ', jusqu’à ce qu’elle égale le capital social' : ', until it equals the share capital')
-        : (fr ? ', jusqu’à ce qu’elle atteigne 50 % du capital social' : ', until it reaches 50% of the share capital');
-    var tail = fr ? '. Elle n’est jamais partagée entre les membres.' : '. It is never shared among members.';
+        ? (DI.pick(fr, ', until it equals the share capital'))
+        : (DI.pick(fr, ', until it reaches 50% of the share capital'));
+    var tail = DI.pick(fr, '. It is never shared among members.');
     var law = s.lawRef ? (fr ? ' (minimum légal : ' + s.lawRef.fr + ')' : ' (legal minimum: ' + s.lawRef.en + ')') : '';
     return base + cap + law + tail;
   }
