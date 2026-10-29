@@ -133,7 +133,10 @@ async function checkOne(browser, j) {
         noticeLangs: (() => { const R = out.ready, j = String(((window.MutuaJurLanguages || {})[id === 'qc' ? 'ca-qc' : id] || {}).default || 'en').toLowerCase().split('-')[0];
           return [j, 'fr', 'en'].filter((x, i, a) => R.includes(x) && a.indexOf(x) === i); })(),
         noticeFirst: {},
-        dirTerm: t('Director term: '), target: t('target '), notice: t('Legal notice'),
+        dirTerm: t('Director term: '), notice: t('Legal notice'),
+        board: t('The board has {n} members, elected by the members’ assembly.'),
+        single: t('The co-operative has a single director, elected by the members’ assembly.'),
+        glance: t('Your co-op at a glance'),
         quorum: t('Quorum: {pct}% of members or {n} members, whichever is fewer', { pct: 10, n: 10 }),
         ac: [t('Protections against capture'), t('One member, one vote, regardless of the number of shares held.'), t('Any special powers of the founders end at the first annual meeting.'),
           t('The assembly elects every director. No seat is reserved, founders included.'), t('A tied vote means the motion is rejected. The chair has no casting vote.'),
@@ -199,7 +202,10 @@ async function checkOne(browser, j) {
     if (!t1 || !t2 || t1 !== t2) fail('chiffres', `durée de mandat incohérente (${t1} / ${t2})`);
     if (!new RegExp(sp(X.quorum)).test(text)) fail('chiffres', `quorum d’assemblée absent ou différent de 10 % / 10 membres (${X.quorum})`);
     for (const m of text.replace(/https?:\/\/\S+/g, '').matchAll(/(\d+(?:[.,]\d+)?)\s?%/g)) if (parseFloat(m[1].replace(',', '.')) > 100) fail('chiffres', `pourcentage > 100 : ${m[0]}`);
-    const seats = text.match(new RegExp('\\(' + sp(X.target) + '\\s*(\\d+)\\)'));
+    const brd = new RegExp(sp(X.board).replace(sp('{n}'), '(\\d+)'));
+    const seats = text.match(brd) || (text.includes(X.single) ? [null, '1'] : null);
+    if (!text.includes(X.glance)) fail('structure', `page « ${X.glance} » absente`);
+    if (!text.includes('© 2026 Charles Tison · charles@tison.pro')) fail('structure', 'mention de droit d’auteur absente du pied');
     if (!seats || +seats[1] < (legal.min.single_administrator_max_members ? 1 : Math.min(3, legal.founders)) || +seats[1] > 15) fail('chiffres', `taille du conseil invalide (${seats && seats[1]})`);
     if (!res.currency) fail('chiffres', `devise inconnue pour la part sociale (${res.shareLabel})`);
     // 5. Jargon

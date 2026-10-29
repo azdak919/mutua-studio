@@ -103,7 +103,16 @@ test('dossier: summary, single legal notice on page 2, anti-capture, no in-body 
     pageFormat: 'letter',
   });
   const html = Assembler.treeToHtml(doc);
-  assert.ok(/\nSummary<\/h2>/.test(html), 'executive summary');
+  assert.ok(/\nYour co-op at a glance<\/h2>/.test(html), 'one-page summary');
+  assert.ok(html.indexOf('Your co-op at a glance') < html.indexOf('<nav class="master-toc"'), 'summary before contents');
+  assert.ok(/Part 1 — Statutes and bylaws/.test(html) && /Part 2 — Founders’ guide/.test(html), 'two parts');
+  assert.ok(/<th scope="col">Majority needed<\/th>/.test(html), 'who-decides-what table');
+  for (const jargon of [/Design draft/, /subject to legal classes/i, / -> /, /Document version/i]) {
+    assert.ok(!jargon.test(html), 'plain wording: ' + jargon);
+  }
+  const foot = doc.blocks[doc.blocks.length - 1];
+  assert.strictEqual(foot.type, 'docFooter', 'footer last');
+  assert.deepStrictEqual(foot.lines, ['© 2026 Charles Tison · charles@tison.pro'], 'footer is the credit line only');
   for (const jargon of [/Mutua safeguard/i, /Local law prevails/i, /Data fingerprint/i, /Open questions/i, /Coherence review/i, /Annex — Document hierarchy/i]) {
     assert.ok(!jargon.test(html), 'no internal wording: ' + jargon);
   }
@@ -191,13 +200,14 @@ test('governance engine emits EN resilience titles when model.lang=en', () => {
   assert.ok(titles.includes('No one stands for a position.'), 'EN no-candidates');
 });
 
-test('topgun printCss: brand hierarchy + EN table headers', () => {
+test('printCss: sober hierarchy + EN table headers', () => {
   const Assembler = require(ASSEMBLER);
   const css = Assembler.printCss('letter', false);
   assert.ok(css.includes('--brand'), 'CSS custom properties for brand');
-  assert.ok(css.includes('#0f766e') || css.includes('var(--brand)'), 'teal brand present');
+  assert.ok(css.includes('var(--brand)'), 'brand variable used');
   assert.ok(css.includes('.master-cover'), 'cover styles');
-  assert.ok(css.includes('linear-gradient'), 'cover gradient');
+  assert.ok(!css.includes('linear-gradient'), 'sober, prints in black and white');
+  assert.ok(css.includes('font-size:11pt'), '11 pt body');
 
   const enDoc = {
     lang: 'en',
