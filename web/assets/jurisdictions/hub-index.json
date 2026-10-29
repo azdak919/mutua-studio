@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "generated_at": "2026-10-29T05:34:54Z",
+  "generated_at": "2026-10-29T07:29:29Z",
   "jurisdictions": [
     {
       "id": "ar",
@@ -14,6 +14,24 @@
       "last_verified": null,
       "generatorUrl": "web/generate.html?jur=ar",
       "path": "AR",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "at",
+      "key": "at",
+      "name": "Austria",
+      "name_en": "Austria",
+      "country": "AT",
+      "law": "Genossenschaftsgesetz (GenG)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=at",
+      "path": "AT",
       "usable_in_studio": true,
       "runtime_readiness": {
         "status": "ready",
@@ -176,6 +194,42 @@
       "last_verified": null,
       "generatorUrl": "web/generate.html?jur=au-wa",
       "path": "AU/WA",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "be",
+      "key": "be",
+      "name": "Belgium",
+      "name_en": "Belgium",
+      "country": "BE",
+      "law": "Code des sociétés et des associations (CSA), Book 6 and Book 8",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=be",
+      "path": "BE",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "bg",
+      "key": "bg",
+      "name": "Bulgaria",
+      "name_en": "Bulgaria",
+      "country": "BG",
+      "law": "Закон за кооперациите (Co-operatives Act)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=bg",
+      "path": "BG",
       "usable_in_studio": true,
       "runtime_readiness": {
         "status": "ready",
@@ -489,6 +543,24 @@
       }
     },
     {
+      "id": "cy",
+      "key": "cy",
+      "name": "Cyprus",
+      "name_en": "Cyprus",
+      "country": "CY",
+      "law": "Ο περί Συνεργατικών Εταιρειών Νόμος (Co-operative Societies Law)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=cy",
+      "path": "CY",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
       "id": "de",
       "key": "de",
       "name": "Germany (national)",
@@ -608,6 +680,24 @@
       "last_verified": null,
       "generatorUrl": "web/generate.html?jur=gb-sct",
       "path": "GB/SCT",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "hr",
+      "key": "hr",
+      "name": "Croatia",
+      "name_en": "Croatia",
+      "country": "HR",
+      "law": "Zakon o zadrugama",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=hr",
+      "path": "HR",
       "usable_in_studio": true,
       "runtime_readiness": {
         "status": "ready",
@@ -1859,6 +1949,24 @@
       }
     },
     {
+      "id": "at",
+      "key": "at",
+      "name": "Austria",
+      "name_en": "Austria",
+      "country": "AT",
+      "law": "Genossenschaftsgesetz (GenG)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=at",
+      "path": "AT",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
       "id": "au",
       "key": "au",
       "name": "Union africaine (coordination)",
@@ -2014,6 +2122,42 @@
       "last_verified": null,
       "generatorUrl": "web/generate.html?jur=au-wa",
       "path": "AU/WA",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "be",
+      "key": "be",
+      "name": "Belgium",
+      "name_en": "Belgium",
+      "country": "BE",
+      "law": "Code des sociétés et des associations (CSA), Book 6 and Book 8",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=be",
+      "path": "BE",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "bg",
+      "key": "bg",
+      "name": "Bulgaria",
+      "name_en": "Bulgaria",
+      "country": "BG",
+      "law": "Закон за кооперациите (Co-operatives Act)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=bg",
+      "path": "BG",
       "usable_in_studio": true,
       "runtime_readiness": {
         "status": "ready",
@@ -2327,6 +2471,24 @@
       }
     },
     {
+      "id": "cy",
+      "key": "cy",
+      "name": "Cyprus",
+      "name_en": "Cyprus",
+      "country": "CY",
+      "law": "Ο περί Συνεργατικών Εταιρειών Νόμος (Co-operative Societies Law)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=cy",
+      "path": "CY",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
       "id": "de",
       "key": "de",
       "name": "Germany (national)",
@@ -2446,6 +2608,24 @@
       "last_verified": null,
       "generatorUrl": "web/generate.html?jur=gb-sct",
       "path": "GB/SCT",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "hr",
+      "key": "hr",
+      "name": "Croatia",
+      "name_en": "Croatia",
+      "country": "HR",
+      "law": "Zakon o zadrugama",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=hr",
+      "path": "HR",
       "usable_in_studio": true,
       "runtime_readiness": {
         "status": "ready",
@@ -3679,9 +3859,9 @@
   ],
   "draft": [],
   "counts": {
-    "total": 102,
-    "peer": 102,
+    "total": 107,
+    "peer": 107,
     "SX": 0,
-    "ready": 102
+    "ready": 107
   }
 }
