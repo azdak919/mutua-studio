@@ -546,6 +546,7 @@
     "the co-operative": "die Genossenschaft",
     "Part 1 — Statutes and bylaws": "Teil 1 — Satzung und Geschäftsordnung",
     "Part 2 — Founders’ guide": "Teil 2 — Leitfaden für die Gründer",
-    "article {n}, “{t}”": "Artikel {n}, „{t}“"
+    "article {n}, “{t}”": "Artikel {n}, „{t}“",
+    "Generated version": "Generierte Fassung"
   });
 })(typeof window !== 'undefined' ? window : globalThis);

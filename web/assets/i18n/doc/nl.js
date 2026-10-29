@@ -547,6 +547,7 @@
     "the co-operative": "de coöperatie",
     "Part 1 — Statutes and bylaws": "Deel 1 — Statuten en huishoudelijk reglement",
     "Part 2 — Founders’ guide": "Deel 2 — Gids voor de oprichters",
-    "article {n}, “{t}”": "artikel {n}, ‘{t}’"
+    "article {n}, “{t}”": "artikel {n}, ‘{t}’",
+    "Generated version": "Gegenereerde versie"
   });
 })(typeof window !== 'undefined' ? window : globalThis);
