@@ -5,6 +5,10 @@
   var I = window.MutuaI18n = window.MutuaI18n || {};
   var R = window.MutuaI18nRules = window.MutuaI18nRules || {};
   var D = I.it = {
+    "workers": "lavoratori",
+    "users": "utenti",
+    "support": "sostenitori",
+    "{n} seats": "{n} seggi",
     "— Choose closest sector —": "— Scegliete il settore più vicino —",
     "Agriculture, forestry, fishing": "Agricoltura, silvicoltura e pesca",
     "Food & beverage manufacturing": "Produzione di alimenti e bevande",
