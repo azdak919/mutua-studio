@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "generated_at": "2026-10-29T08:01:03Z",
+  "generated_at": "2026-10-29T08:16:38Z",
   "jurisdictions": [
     {
       "id": "ar",
@@ -597,6 +597,42 @@
       }
     },
     {
+      "id": "dk",
+      "key": "dk",
+      "name": "Denmark",
+      "name_en": "Denmark",
+      "country": "DK",
+      "law": "Lov om visse erhvervsdrivende virksomheder (erhvervsvirksomhedsloven)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=dk",
+      "path": "DK",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "ee",
+      "key": "ee",
+      "name": "Estonia",
+      "name_en": "Estonia",
+      "country": "EE",
+      "law": "Tulundusühistuseadus (Commercial Associations Act)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=ee",
+      "path": "EE",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
       "id": "es",
       "key": "es",
       "name": "Spain (national scope)",
@@ -705,6 +741,24 @@
       }
     },
     {
+      "id": "gr",
+      "key": "gr",
+      "name": "Greece",
+      "name_en": "Greece",
+      "country": "GR",
+      "law": "Νόμος 1667/1986 — Αστικοί συνεταιρισμοί (Law 1667/1986 on civil co-operatives)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=gr",
+      "path": "GR",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
       "id": "hr",
       "key": "hr",
       "name": "Croatia",
@@ -734,6 +788,24 @@
       "last_verified": null,
       "generatorUrl": "web/generate.html?jur=id",
       "path": "ID",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "ie",
+      "key": "ie",
+      "name": "Ireland",
+      "name_en": "Ireland",
+      "country": "IE",
+      "law": "Industrial and Provident Societies Act 1893",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=ie",
+      "path": "IE",
       "usable_in_studio": true,
       "runtime_readiness": {
         "status": "ready",
@@ -2543,6 +2615,42 @@
       }
     },
     {
+      "id": "dk",
+      "key": "dk",
+      "name": "Denmark",
+      "name_en": "Denmark",
+      "country": "DK",
+      "law": "Lov om visse erhvervsdrivende virksomheder (erhvervsvirksomhedsloven)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=dk",
+      "path": "DK",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "ee",
+      "key": "ee",
+      "name": "Estonia",
+      "name_en": "Estonia",
+      "country": "EE",
+      "law": "Tulundusühistuseadus (Commercial Associations Act)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=ee",
+      "path": "EE",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
       "id": "es",
       "key": "es",
       "name": "Spain (national scope)",
@@ -2651,6 +2759,24 @@
       }
     },
     {
+      "id": "gr",
+      "key": "gr",
+      "name": "Greece",
+      "name_en": "Greece",
+      "country": "GR",
+      "law": "Νόμος 1667/1986 — Αστικοί συνεταιρισμοί (Law 1667/1986 on civil co-operatives)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=gr",
+      "path": "GR",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
       "id": "hr",
       "key": "hr",
       "name": "Croatia",
@@ -2680,6 +2806,24 @@
       "last_verified": null,
       "generatorUrl": "web/generate.html?jur=id",
       "path": "ID",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "ie",
+      "key": "ie",
+      "name": "Ireland",
+      "name_en": "Ireland",
+      "country": "IE",
+      "law": "Industrial and Provident Societies Act 1893",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=ie",
+      "path": "IE",
       "usable_in_studio": true,
       "runtime_readiness": {
         "status": "ready",
@@ -3895,9 +4039,9 @@
   ],
   "draft": [],
   "counts": {
-    "total": 108,
-    "peer": 108,
+    "total": 112,
+    "peer": 112,
     "SX": 0,
-    "ready": 108
+    "ready": 112
   }
 }
