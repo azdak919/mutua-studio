@@ -104,6 +104,31 @@
     return raw.split('-')[0] || 'en';
   }
 
+  /** Questionnaire d'orientation : recommande un type permis et pré-remplit coop-type. */
+  function pickCoopType(host, id) {
+    const r = host && host.querySelector('input[value="' + String(id).replace(/"/g, '') + '"]');
+    if (r && !r.checked) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); }
+  }
+  function mountOrientation(jurKey, lang, host) {
+    const box = document.getElementById('orientation-host');
+    if (!box || !global.MutuaOrient) return;
+    const typeSel = document.getElementById('coop-type');
+    global.MutuaOrient.mount(box, {
+      jur: jurKey,
+      lang: lang,
+      labelOf: function (id) {
+        const o = typeSel && Array.from(typeSel.options).find(function (x) { return x.value === id; });
+        const raw = o ? o.textContent : id;
+        const dict = (global.MutuaI18n || {})[lang];
+        return (dict && dict[raw]) || raw;
+      },
+      onPick: function (id) { pickCoopType(host, id); },
+    });
+    let want = '';
+    try { want = new URLSearchParams(location.search).get('type') || ''; } catch (_) {}
+    if (want && typeSel && !typeSel.value) pickCoopType(host, want);
+  }
+
   function fillCoopTypeSelect(jurKey) {
     const meta = getJurMeta(jurKey);
     const typeSel = document.getElementById('coop-type');
@@ -177,6 +202,7 @@
     }
 
     const hintEl = document.getElementById('coop-type-hint');
+    mountOrientation(jurKey, lang, host);
     if (hintEl) {
       const lawBit = meta.law ? String(meta.law).split('(')[0].trim() : '';
       const place = meta.name || jurKey;
