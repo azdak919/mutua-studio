@@ -1,0 +1,143 @@
+/*
+ * Clauses de survie par défaut (revue « survie des coopératives », docs/SOURCES-SURVIE.md).
+ * La loi locale l'emporte : on retient toujours la règle la plus exigeante.
+ */
+(function (root, factory) {
+  var api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.MutuaSurvival = api;
+})(typeof self !== 'undefined' ? self : this, function () {
+  'use strict';
+
+  var DEFAULTS = {
+    reservePct: 10,            // % de l'excédent annuel
+    reserveCapPctOfCapital: 50, // jusqu'à 50 % du capital social
+    redemptionYears: 3,        // délai maximal de remboursement
+    redemptionCapPct: 10,      // % du capital racheté par exercice, au plus
+    conversionMajority: '3/4',
+    boardTrainingMonths: 6,
+    agmMonths: 4,
+  };
+
+  // Minimums légaux relevés dans le texte officiel (voir CONCORDANCE.md de chaque leaf).
+  // capToCapital : la loi exige de doter jusqu'à ce que la réserve égale le capital.
+  // noCap : la dotation est due quel que soit le montant de la réserve.
+  var LAW = {
+    'ca-qc': { pct: 10, capByLaw: true, ref: { fr: 'Loi sur les coopératives (RLRQ, c. C-67.2)', en: 'Cooperatives Act (CQLR, c. C-67.2)' } },
+    fr: { pct: 15, capToCapital: true, ref: { fr: 'Loi n° 47-1775, art. 16', en: 'Law No. 47-1775, art. 16' } },
+    it: { pct: 30, noCap: true, ref: { fr: 'Codice civile, art. 2545-quater', en: 'Civil Code, art. 2545-quater' } },
+    es: { pct: 20, noCap: true, ref: { fr: 'Ley 27/1999, art. 58.1', en: 'Law 27/1999, art. 58.1' } },
+    'eu-sce': { pct: 15, capToCapital: true, ref: { fr: 'Règlement (CE) n° 1435/2003, art. 65', en: 'Regulation (EC) No 1435/2003, art. 65' } },
+  };
+
+  var ICA = { name: 'Alliance coopérative internationale (ICA)', nameEn: 'International Cooperative Alliance (ICA)', url: 'https://ica.coop/', level: 'ica' };
+  var CMC = { name: 'Coopératives et mutuelles Canada', nameEn: 'Co-operatives and Mutuals Canada', url: 'https://canada.coop/', level: 'national' };
+  var NCBA = { name: 'NCBA CLUSA', url: 'https://us.coop/', level: 'national' };
+  var BCCM = { name: 'Business Council of Co-operatives and Mutuals', url: 'https://bccm.coop/', level: 'national' };
+  var UK = { name: 'Co-operatives UK', url: 'https://www.uk.coop/', level: 'national' };
+
+  var SUPPORT = {
+    'ca-qc': { name: 'Conseil québécois de la coopération et de la mutualité (CQCM)', url: 'https://cqcm.coop/', level: 'local' },
+    'ca-bc': { name: 'BC Co-operative Association', url: 'https://bcca.coop/', level: 'local' },
+    'ca-ab': { name: 'Alberta Community and Co-operative Association', url: 'https://www.acca.coop/', level: 'local' },
+    'ca-on': { name: 'Ontario Co-operative Association', url: 'https://www.ontario.coop/', level: 'local' },
+    'ca-nl': { name: 'Newfoundland-Labrador Federation of Co-operatives', url: 'https://nlfc.coop/', level: 'local' },
+    'us-ca': { name: 'California Center for Cooperative Development', url: 'https://cccd.coop/', level: 'local' },
+    'us-wi': { name: 'UW Center for Cooperatives', url: 'https://uwcc.wisc.edu/', level: 'local' },
+    'us-mn': { name: 'Cooperative Network', url: 'https://cooperativenetwork.coop/', level: 'local' },
+    'gb-ews': UK, 'gb-sct': UK,
+    fr: { name: 'Confédération générale des Scop et des Scic', url: 'https://www.les-scop.coop/', level: 'national' },
+    es: { name: 'CEPES', url: 'https://www.cepes.es/', level: 'national' },
+    it: { name: 'Legacoop', url: 'https://www.legacoop.coop/', level: 'national' },
+    de: { name: 'DGRV', url: 'https://www.dgrv.de/', level: 'national' },
+    pt: { name: 'CASES', url: 'https://cases.pt/', level: 'national' },
+    fi: { name: 'Pellervo', url: 'https://pellervo.fi/', level: 'national' },
+    ch: { name: 'Idée Coopérative', url: 'https://www.ideecooperative.ch/', level: 'national' },
+    'eu-sce': { name: 'Cooperatives Europe', url: 'https://coopseurope.coop/', level: 'national' },
+    nz: { name: 'Cooperative Business New Zealand', url: 'https://nz.coop/', level: 'national' },
+    ar: { name: 'COOPERAR', url: 'https://cooperar.coop/', level: 'national' },
+    jp: { name: 'Japan Co-operative Alliance', url: 'https://www.japan.coop/', level: 'national' },
+    'in-mh': { name: 'National Cooperative Union of India', url: 'https://ncui.coop/', level: 'national' },
+    'in-multi': { name: 'National Cooperative Union of India', url: 'https://ncui.coop/', level: 'national' },
+    ph: { name: 'Cooperative Development Authority', url: 'https://cda.gov.ph/', level: 'national' },
+    sg: { name: 'Singapore National Co-operative Federation', url: 'https://www.sncf.coop/', level: 'national' },
+  };
+
+  function support(id) {
+    id = String(id || '').toLowerCase();
+    if (SUPPORT[id]) return SUPPORT[id];
+    if (/^ca-/.test(id)) return CMC;
+    if (/^us-/.test(id)) return NCBA;
+    if (/^au(-|$)/.test(id)) return BCCM;
+    return ICA;
+  }
+
+  function resolve(id, overrides) {
+    id = String(id || '').toLowerCase();
+    var o = overrides || {};
+    var law = LAW[id] || null;
+    var lawPct = law ? law.pct : 0;
+    var wanted = Number(o.reservePct);
+    if (!isFinite(wanted) || wanted <= 0) wanted = DEFAULTS.reservePct;
+    var pct = Math.max(wanted, lawPct, DEFAULTS.reservePct);
+    var years = Number(o.redemptionYears);
+    if (!isFinite(years) || years < 1) years = DEFAULTS.redemptionYears;
+    years = Math.min(Math.round(years), DEFAULTS.redemptionYears);
+    var cap = law && law.noCap ? 'none' : law && law.capByLaw ? 'law' : (law && law.capToCapital ? 'capital' : 'half');
+    return {
+      jurisdiction: id,
+      reservePct: pct,
+      reserveMinPct: Math.max(lawPct, DEFAULTS.reservePct),
+      reserveCap: cap,
+      lawRef: law ? law.ref : null,
+      lawRaisesReserve: lawPct > DEFAULTS.reservePct,
+      redemptionYears: years,
+      redemptionCapPct: DEFAULTS.redemptionCapPct,
+      conversionMajority: DEFAULTS.conversionMajority,
+      boardTrainingMonths: DEFAULTS.boardTrainingMonths,
+      agmMonths: DEFAULTS.agmMonths,
+      support: support(id),
+    };
+  }
+
+  function reserveSentence(s, fr) {
+    var base = fr
+      ? 'Chaque année, au moins ' + s.reservePct + ' % de l’excédent est versé à une réserve impartageable'
+      : 'Each year, at least ' + s.reservePct + '% of the surplus goes to an indivisible reserve';
+    var cap = s.reserveCap === 'none'
+      ? (fr ? ', quel que soit son montant' : ', whatever its amount')
+      : s.reserveCap === 'law'
+        ? (fr ? ', selon les seuils fixés par la loi' : ', following the thresholds set by law')
+      : s.reserveCap === 'capital'
+        ? (fr ? ', jusqu’à ce qu’elle égale le capital social' : ', until it equals the share capital')
+        : (fr ? ', jusqu’à ce qu’elle atteigne 50 % du capital social' : ', until it reaches 50% of the share capital');
+    var tail = fr ? '. Elle n’est jamais partagée entre les membres.' : '. It is never shared among members.';
+    var law = s.lawRef ? (fr ? ' (minimum légal : ' + s.lawRef.fr + ')' : ' (legal minimum: ' + s.lawRef.en + ')') : '';
+    return base + cap + law + tail;
+  }
+
+  function redemptionSentence(s, fr) {
+    return fr
+      ? 'Les parts sont remboursées à leur valeur nominale, dans un délai d’au plus ' + s.redemptionYears + ' an' + (s.redemptionYears > 1 ? 's' : '') + '. Au plus ' + s.redemptionCapPct + ' % du capital social est racheté par exercice. Le conseil suspend les rachats si la solvabilité de la coopérative est menacée.'
+      : 'Shares are repaid at par value within at most ' + s.redemptionYears + ' year' + (s.redemptionYears > 1 ? 's' : '') + '. At most ' + s.redemptionCapPct + '% of the share capital is redeemed per financial year. The board suspends redemptions if the co-operative’s solvency is at risk.';
+  }
+
+  function assetLockSentence(s, fr) {
+    return fr
+      ? 'À la dissolution ou à la conversion, l’actif net restant après le paiement des dettes et le remboursement des parts va à une autre coopérative, à une fédération ou à un organisme sans but lucratif de même mission, jamais aux membres. La conversion en une autre forme de société exige les ' + s.conversionMajority + ' des voix exprimées, comme la dissolution.'
+      : 'On dissolution or conversion, the net assets left after paying debts and repaying shares go to another co-operative, a federation or a non-profit with the same mission, never to members. Conversion into another type of company requires ' + (s.conversionMajority === '3/4' ? 'three quarters' : s.conversionMajority) + ' of votes cast, like dissolution.';
+  }
+
+  function summaryLine(s, fr) {
+    return fr
+      ? 'Réserve : ' + s.reservePct + ' % · Rachat des parts étalé sur ' + s.redemptionYears + ' an' + (s.redemptionYears > 1 ? 's' : '')
+      : 'Reserve: ' + s.reservePct + '% · Share redemption over ' + s.redemptionYears + ' year' + (s.redemptionYears > 1 ? 's' : '');
+  }
+
+  return {
+    DEFAULTS: DEFAULTS, LAW: LAW, SUPPORT: SUPPORT,
+    resolve: resolve, support: support,
+    reserveSentence: reserveSentence, redemptionSentence: redemptionSentence,
+    assetLockSentence: assetLockSentence, summaryLine: summaryLine,
+  };
+});
