@@ -292,7 +292,9 @@
     "Articles of incorporation": "Estatuts socials",
     "Member handbook#2": "Guia per als socis",
     "Section required by the jurisdiction profile — content to complete.": "Secció exigida pel perfil de la jurisdicció — contingut per completar.",
-    "This document is a draft produced automatically by Mutua from your answers and the public laws of the chosen territory.": "Aquest document és un esborrany generat automàticament per Mutua a partir de les vostres respostes i de les lleis públiques del territori escollit.",
+    "Made with ❤ in Québec": "Fet amb ❤ al Quebec",
+    "Mutua — designed by {name} · {email}": "Mutua — dissenyat per {name} · {email}",
+    "Mutua prepared this document automatically from your answers and the public laws of the chosen territory.": "Mutua ha preparat aquest document automàticament a partir de les vostres respostes i de les lleis públiques del territori escollit.",
     "It is not legal advice and does not replace advice from a professional. Have it reviewed before any official filing.": "No constitueix assessorament jurídic ni substitueix el consell d’un professional. Feu-lo revisar abans de qualsevol presentació oficial.",
     "Applicable law always prevails over this document. No compliance is certified automatically.": "El dret aplicable sempre preval sobre aquest document. No es certifica automàticament cap conformitat.",
     "Official filings use the legal term. Internal labels do not hide responsibility.": "Les presentacions oficials fan servir el terme legal. Les denominacions internes no amaguen les responsabilitats.",
@@ -458,7 +460,7 @@
     "Founding members": "Socis fundadors",
     "Shares subscribed: {n}": "Aportacions subscrites: {n}",
     "Signature: ____________": "Signatura: ____________",
-    "Statutes and bylaws — draft for the founding assembly": "Estatuts i reglament — projecte per a l’assemblea constituent",
+    "Statutes and bylaws — to adopt at the founding assembly": "Estatuts i reglament — per aprovar a l’assemblea constituent",
     "Your co-op at a glance": "La vostra cooperativa en breu",
     "Name": "Nom",
     "Place": "Lloc",
@@ -549,6 +551,13 @@
     "Part 1 — Statutes and bylaws": "Part 1 — Estatuts i reglament",
     "Part 2 — Founders’ guide": "Part 2 — Guia per als fundadors",
     "article {n}, “{t}”": "l’article {n}, «{t}»",
-    "Generated version": "Versió generada"
+    "Generated version": "Versió generada",
+    "Provide fair work to worker-members by running an enterprise whose purpose is {act} (sector: {s}).": "Oferir una feina digna a les persones sòcies treballadores mitjançant una empresa que té per objecte {act} (sector: {s}).",
+    "Provide fair work to worker-members. Co-operative purpose: {act} (sector: {s}).": "Oferir una feina digna a les persones sòcies treballadores. Objecte de la cooperativa: {act} (sector: {s}).",
+    "Provide fair work to worker-members by producing and selling {act} (sector: {s}).": "Oferir una feina digna a les persones sòcies treballadores produint i venent {act} (sector: {s}).",
+    "Provide members with quality goods or services. Co-operative purpose: {act} (sector: {s}).": "Proporcionar a les persones sòcies béns o serveis de qualitat. Objecte de la cooperativa: {act} (sector: {s}).",
+    "Provide members with quality goods or services related to {act} (sector: {s}).": "Proporcionar a les persones sòcies béns o serveis de qualitat relacionats amb {act} (sector: {s}).",
+    "Advance the co-operative mission: {act} (sector: {s}).": "Dur a terme la missió cooperativa: {act} (sector: {s}).",
+    "Advance a co-operative mission focused on {act} (sector: {s}).": "Dur a terme una missió cooperativa centrada en {act} (sector: {s})."
   });
 })(typeof window !== 'undefined' ? window : globalThis);

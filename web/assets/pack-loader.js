@@ -16,6 +16,15 @@
     qc: 'ca-qc', on: 'ca-on', mb: 'ca-mb', bc: 'ca-bc',
     ab: 'ca-ab', fed: 'ca-fed',
     // « sk » n'est plus un alias : c'est la Slovaquie (ISO 3166). Saskatchewan = ca-sk.
+    // Australie : au-<état> → aus-<état> (« au » seul = Union africaine).
+    'au-act': 'aus-act',
+    'au-nsw': 'aus-nsw',
+    'au-nt': 'aus-nt',
+    'au-qld': 'aus-qld',
+    'au-sa': 'aus-sa',
+    'au-tas': 'aus-tas',
+    'au-vic': 'aus-vic',
+    'au-wa': 'aus-wa',
   };
   function resolveLeafId(leafId) {
     const id = String(leafId || '').toLowerCase();
