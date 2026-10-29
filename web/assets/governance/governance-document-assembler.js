@@ -10,11 +10,12 @@
   'use strict';
   // Marque du document : une seule source pour le pied (PDF et HTML/impression) et les métadonnées PDF.
   // « Mutua » est un nom : il ne se traduit pas.
-  // Licence des modèles et des documents produits : CC0 1.0 (LICENSE.md, OUTPUTS.md du hub).
+  // Licence des modèles et des documents produits : CC BY-SA 4.0, copyleft (LICENSE.md, LICENSING.md et OUTPUTS.md du hub).
   var DOC_BRAND = {
     name: 'Mutua',
     symbol: '\u{1F12F}', // 🄯 copyleft ; dessiné à part (aucune police embarquée ne l'a)
-    license: { short: 'CC0 1.0', spdx: 'CC0-1.0', url: 'https://creativecommons.org/publicdomain/zero/1.0/' },
+    license: { short: 'CC BY-SA 4.0', spdx: 'CC-BY-SA-4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+    heartColor: [220, 38, 38], // #dc2626, même rouge en HTML et en PDF
     // Année de création : premier commit des dépôts Mutua (mutua-studio, 14 juin 2026).
     createdYear: 2026,
     // Origine : projet lancé au Québec (premier territoire, ca-qc). ❤ = caractère U+2764 (police Symbols 2 dans le PDF).
@@ -22,7 +23,7 @@
     heart: '❤',
     // Crédit : page 2 seulement, une seule fois, dans la langue du document.
     credit: { name: 'Charles Tison', email: 'charles@tison.pro', key: 'Mutua — designed by {name} · {email}' },
-    // « <création>–<année> Mutua · Projet né au Québec · CC0 1.0 » ; chaque rendu ajoute 🄯 devant et le numéro de page.
+    // « <création>–<année> Mutua · Conçu avec ❤ au Québec · CC BY-SA 4.0 » ; chaque rendu ajoute 🄯 devant et le numéro de page.
     footer: function (when, lang) {
       var y = (when instanceof Date ? when : new Date()).getFullYear();
       var years = y > DOC_BRAND.createdYear ? DOC_BRAND.createdYear + '–' + y : String(y);
@@ -1215,7 +1216,7 @@
           if (i === 0) {
             // Ligne de marque : symbole copyleft (© en miroir, rendu partout) et licence cliquable.
             var lic = DOC_BRAND.license;
-            var h = tx(ln).replace(DOC_BRAND.heart, '<span class="heart" aria-label="love" style="color:#dc2626">' + DOC_BRAND.heart + '</span>').replace(lic.short, '<a href="' + lic.url + '" rel="license">' + lic.short + '</a>');
+            var h = tx(ln).replace(DOC_BRAND.heart, '<span class="heart" aria-label="love" style="color:rgb(' + DOC_BRAND.heartColor.join(',') + ')">' + DOC_BRAND.heart + '</span>').replace(lic.short, '<a href="' + lic.url + '" rel="license">' + lic.short + '</a>');
             parts.push('<div class="master-brand"><span class="copyleft" aria-label="copyleft" style="display:inline-block;transform:scaleX(-1)">©</span> ' + h + '</div>');
           } else parts.push('<div>' + tx(ln) + '</div>');
         });
@@ -1281,6 +1282,8 @@
       '.master-facts th{width:28%;font-weight:600;color:var(--ink-soft);}',
       '.master-sign td{height:2.2rem;}.master-sign td:last-child{width:40%;}',
       /* Pied */
+      '.master-credit{margin-top:2.5rem;font-size:0.85rem;color:var(--muted);}',
+      '@media print{.master-legal-notice{display:flex;flex-direction:column;min-height:228mm;}.master-credit{margin-top:auto;margin-bottom:0;}}',
       '.master-footer{margin-top:3rem;padding-top:0.8rem;border-top:1px solid var(--line);font-size:0.8rem;color:var(--muted);}',
       '@media screen{body{background:#f4f4f5;padding:1.5rem 0.75rem;}.mutua-master{border:1px solid var(--line);border-radius:12px;padding-top:1rem;}}',
       '@media print{.mutua-master{max-width:none;padding:0;}.master-cover{min-height:auto;padding-top:30vh;border:0;}}',
@@ -1515,6 +1518,7 @@
     function p(style, text, opts) {
       var x = { style: style, text: String(text == null ? '' : text), lang: curL, breakBefore: breakNext || !!(opts && opts.breakBefore) };
       if (opts && opts.link) x.link = opts.link;
+      if (opts && opts.credit) x.credit = true;
       if (opts && opts.cells) { x.cells = opts.cells.map(function (c) { return String(c == null ? '' : c); }); x.head = !!opts.head; x.facts = !!opts.facts; x.signatures = !!opts.signatures; }
       out.push(x);
       breakNext = false;
@@ -1531,7 +1535,7 @@
       } else if (b.type === 'legalNotice') {
         p('NoticeTitle', b.title || '', { breakBefore: true });
         (b.paragraphs || []).forEach(function (pt) { p('Body', pt); });
-        if (b.credit) p('Note', b.credit, { link: 'mailto:' + DOC_BRAND.credit.email });
+        if (b.credit) p('Note', b.credit, { link: 'mailto:' + DOC_BRAND.credit.email, credit: true });
         breakNext = true;
       } else if (b.type === 'toc') {
         p('FrontTitle', b.title || '', { breakBefore: true });
@@ -2037,7 +2041,7 @@
     var M = 64; var TOP = 64; var BOTTOM = H - 70; var TW = W - 2 * M;
     var y = TOP; var first = true; var onCover = true;
     var INK = [24, 24, 27]; var LINE = [212, 212, 216];
-    var footLine = '';
+    var footLine = '', creditX = null, creditPage = 0;
     var lastHead = null;
     var uw = safe ? null : unicodeWriter(pdf, fonts);
     function font(st, bold) {
@@ -2089,6 +2093,8 @@
     }
     paras.forEach(function (x, i) {
       if (x.style === 'Footer') { footLine = footLine || x.text; return; }
+      // Crédit : posé en bas de sa page (page 2), juste au-dessus du pied, au moment du pied.
+      if (x.credit) { creditX = x; creditPage = pdf.getNumberOfPages(); return; }
       var st = PDF_STYLES[x.style] || PDF_STYLES.Body;
       if (x.breakBefore && !first) { newPage(); onCover = false; }
       if (onCover && x.style === 'Series') y = H * 0.3;
@@ -2156,8 +2162,18 @@
         }
         var tx0 = M + 2 * r + fs * 0.3;
         var wOf = function (t) { return uw && uw.width ? uw.width(t) : pdf.getTextWidth(t); };
-        // ❤ en texte (U+2764, police Noto Sans Symbols 2 embarquée).
-        textAt(footLine, tx0, W - M - 60, H - 34);
+        // ❤ en texte (U+2764, police Noto Sans Symbols 2 embarquée), en rouge comme en HTML.
+        var hAt = footLine.indexOf(DOC_BRAND.heart);
+        if (hAt < 0) textAt(footLine, tx0, W - M - 60, H - 34);
+        else {
+          var pre = footLine.slice(0, hAt), post = footLine.slice(hAt + DOC_BRAND.heart.length);
+          var xH = tx0 + wOf(pre);
+          textAt(pre, tx0, W - M - 60, H - 34);
+          font(Object.assign({}, PDF_STYLES.Footer, { color: DOC_BRAND.heartColor }));
+          textAt(DOC_BRAND.heart, xH, W - M - 60, H - 34);
+          font(PDF_STYLES.Footer);
+          textAt(post, xH + wOf(DOC_BRAND.heart), W - M - 60, H - 34);
+        }
         var lic = DOC_BRAND.license, at = footLine.indexOf(lic.short);
         if (at >= 0 && typeof pdf.link === 'function') {
           var wPre = wOf(footLine.slice(0, at));
@@ -2166,6 +2182,13 @@
         }
       }
       textAt(pg + ' / ' + n, M, W - M, H - 34, 'right');
+      if (creditX && pg === creditPage) {
+        var cst = PDF_STYLES.Note;
+        font(cst);
+        var cl = splitT(creditX.text, TW), cy0 = H - 60 - (cl.length - 1) * lineH(cst);
+        cl.forEach(function (ln, k) { textAt(ln, M, W - M, cy0 + k * lineH(cst)); });
+        if (creditX.link && typeof pdf.link === 'function') pdf.link(M, cy0 - cst.size, TW, cl.length * lineH(cst), { url: creditX.link });
+      }
     }
     return pdf;
   }
