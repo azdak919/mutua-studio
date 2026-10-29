@@ -282,6 +282,9 @@
       const groups = {};
       stepEl.querySelectorAll('input[type="radio"]').forEach(function (r) {
         if (r.disabled || r.hidden) return;
+        // Questionnaire d'orientation (« Je ne sais pas quel type choisir ») : aide facultative, jamais
+        // exigée ; et une question repliée dans un <details> fermé n'est pas visible.
+        if (r.closest && (r.closest('#orientation, .orientation') || r.closest('details:not([open])'))) return;
         if (!groups[r.name]) groups[r.name] = [];
         groups[r.name].push(r);
       });
