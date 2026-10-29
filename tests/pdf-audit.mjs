@@ -7,6 +7,11 @@
  *         MUTUA_PDF_OUT=/workspace/mutua-shots/pdf-audit node tests/pdf-audit.mjs [id ...]
  * Rapport : <out>/report.json. Requiert pdftotext (poppler-utils).
  * Les constats « avertissement » (langue du document, avis trilingue) ne font pas échouer le script.
+ *
+ * MUTUA_PDF_MATRIX=1 : matrice de variantes par juridiction. Couverture par paires (pairwise) de
+ * type × conseil × annexes × langue de navigation × langue du document ; chaque valeur de secteur,
+ * de taille et de catégories de membres est prise au moins une fois. Rapport : report-matrix.json ;
+ * seuls les PDF en erreur (et la première variante de chaque juridiction) sont conservés.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -26,6 +31,7 @@ const FX = JSON.parse(fs.readFileSync(path.join(here, 'pdf-audit/fixtures.json')
 const wanted = process.argv.slice(2);
 const targets = registry.jurisdictions.filter(j => j.status === 'active' && j.publication?.visible_in_studio !== false
   && (!wanted.length || wanted.includes(j.id)));
+const MATRIX = !!process.env.MUTUA_PDF_MATRIX;
 const CONCURRENCY = Number(process.env.MUTUA_E2E_CONCURRENCY || 4);
 
 const ACT = [
@@ -38,6 +44,42 @@ const ACT = [
 const JARGON_RE = /\b(pack|leaf|scaffold|runtime|fallback|schema|slug|JSON|00_CORE|RFC|Maintainer|design_draft)\b|\b[a-z]+_[a-z_]+\b/;
 const ANNEX_RE = /Annexe? — (?:French|English|version)/;
 const NOTICE_MARK = { fr: /Avis juridique/i, en: /Legal notice/i };
+const LEFTOVER_RE = /\b(TODO|TBD|FIXME|XXX|lorem ipsum)\b|\bundefined\b|\bNaN\b|\[object Object\]|\{\{|\}\}/;
+// Mots-outils anglais : un document dans une autre langue ne devrait presque pas en contenir.
+const EN_WORDS = /\b(the|and|shall|which|members|meeting|board|must|with|within|their)\b/g;
+const CATS = [['travailleurs'], ['utilisateurs'], ['utilisateurs', 'soutien'], ['travailleurs', 'utilisateurs'], ['travailleurs', 'utilisateurs', 'soutien']];
+
+/** Couverture par paires, gloutonne : chaque paire de valeurs de deux dimensions apparaît au moins une fois. */
+function pairwise(dims) {
+  const keys = Object.keys(dims).filter(k => dims[k].length);
+  const todo = new Set();
+  for (let a = 0; a < keys.length; a++) for (let b = a + 1; b < keys.length; b++)
+    for (let i = 0; i < dims[keys[a]].length; i++) for (let k = 0; k < dims[keys[b]].length; k++) todo.add(`${a}:${i}|${b}:${k}`);
+  const rows = [];
+  const gain = (r) => { let g = 0; for (let a = 0; a < keys.length; a++) for (let b = a + 1; b < keys.length; b++) if (r[a] != null && r[b] != null && todo.has(`${a}:${r[a]}|${b}:${r[b]}`)) g++; return g; };
+  while (todo.size) {
+    const [first] = todo; const m = first.match(/(\d+):(\d+)\|(\d+):(\d+)/).slice(1).map(Number);
+    const r = new Array(keys.length).fill(null); r[m[0]] = m[1]; r[m[2]] = m[3];
+    for (let a = 0; a < keys.length; a++) if (r[a] == null) {
+      let best = 0, bg = -1;
+      for (let i = 0; i < dims[keys[a]].length; i++) { r[a] = i; const g = gain(r); if (g > bg) { bg = g; best = i; } }
+      r[a] = best;
+    }
+    for (let a = 0; a < keys.length; a++) for (let b = a + 1; b < keys.length; b++) todo.delete(`${a}:${r[a]}|${b}:${r[b]}`);
+    rows.push(Object.fromEntries(keys.map((k, a) => [k, dims[k][r[a]]])));
+  }
+  return rows;
+}
+/** Variantes d'une juridiction (plan = réponses par type, env = langues, secteurs, tailles). */
+function variants(plan, env) {
+  const types = Object.entries(plan || { '': null }).map(([t, ans]) => ({ t: t || null, ans }));
+  const docLangs = env.official.length > 1 ? env.official : [null];
+  const rows = pairwise({ type: types, board: env.boards && env.boards.length ? env.boards : ['3', '5', '7'], annex: [[], ['fr'], ['en'], ['fr', 'en']], nav: env.options, doc: docLangs });
+  const each = { sector: env.sectors, size: env.sizes, cats: CATS };
+  const n = Math.max(rows.length, ...Object.values(each).map(v => v.length));
+  while (rows.length < n) rows.push({ ...rows[rows.length % Math.max(1, rows.length)] });
+  return rows.map((r, i) => ({ ...r, sector: env.sectors[i % env.sectors.length] || '', size: env.sizes[i % env.sizes.length] || '', cats: CATS[i % CATS.length], i }));
+}
 
 function hash(s) { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; }
 function fixtureFor(j) {
@@ -70,10 +112,20 @@ async function planTypes(browser, j) {
     await page.locator('body.pack-ready').waitFor({ timeout: 20_000 });
     return await page.evaluate((jur) => {
       const O = window.MutuaOrient; const leaf = O && O.leafOf(jur);
-      if (!leaf) return null;
+      if (!leaf) { const T = window.CoopTranslate; const tab = (T && T.getJurLanguages && T.getJurLanguages()) || { official: [] };
+        return { plan: null, env: { official: tab.official || [], options: (window.MutuaLangStatus || {}).options || ['fr', 'en'],
+          sectors: Array.from(document.querySelectorAll('#secteur-scian option')).filter(o => o.value && !o.disabled).map(o => o.value),
+          sizes: Array.from(document.querySelectorAll('#taille-prevue option')).map(o => o.value),
+          boards: Array.from(document.querySelectorAll('#nb-admin option')).map(o => o.value).filter(Boolean) } }; }
       const opts = {};
       leaf.questions.forEach(q => { opts[q] = Array.from(document.querySelectorAll(`input[name="orient-${q}"]`)).map(i => i.value); });
       const plan = {};
+      const T = window.CoopTranslate; const tab = (T && T.getJurLanguages && T.getJurLanguages()) || { official: [] };
+      const env = { official: tab.official || [], options: (window.MutuaLangStatus || {}).options || ['fr', 'en'],
+        sectors: Array.from(document.querySelectorAll('#secteur-scian option')).filter(o => o.value && !o.disabled).map(o => o.value),
+        sizes: Array.from(document.querySelectorAll('#taille-prevue option')).map(o => o.value),
+        boards: Array.from(document.querySelectorAll('#nb-admin option')).map(o => o.value).filter(Boolean) };
+      if (!leaf.types.length) return { plan: null, env };
       for (const t of leaf.types) {
         const ans = {};
         for (const q of leaf.questions) {
@@ -85,7 +137,7 @@ async function planTypes(browser, j) {
           for (const q of leaf.questions) for (const o of opts[q]) { const a2 = { ...ans, [q]: o }; if (O.score(jur, a2)[0].id === t.id) { Object.assign(ans, a2); break; } }
         plan[t.id] = O.score(jur, ans)[0].id === t.id ? ans : null;
       }
-      return plan;
+      return { plan, env };
     }, j.id);
   } catch { return null; } finally { await ctx.close(); }
 }
@@ -102,17 +154,44 @@ async function answerOrientation(page, answers) {
   return page.evaluate(() => ({ recommended: document.getElementById('orientation-host').dataset.recommended, value: document.getElementById('coop-type').value }));
 }
 
-async function auditOne(browser, j, typeId = null, answers = null) {
+/** Applique la variante aux champs visibles de l'étape courante. */
+async function applyVariant(page, v) {
+  await page.evaluate((v) => {
+    const step = document.querySelector('.wizard-step.is-active-step'); if (!step) return;
+    const vis = (e) => e && step.contains(e) && e.offsetParent !== null;
+    const fire = (e) => e.dispatchEvent(new Event('change', { bubbles: true }));
+    const size = document.getElementById('taille-prevue');
+    if (vis(size) && v.size && size.value !== v.size) { size.value = v.size; fire(size); }
+    const sec = document.getElementById('secteur-scian');
+    if (vis(sec) && v.sector && sec.value !== v.sector) { sec.value = v.sector; fire(sec); }
+    const b = document.getElementById('nb-admin-' + v.board);
+    if (vis(b) && !b.checked) { b.click(); }
+    const cats = ['travailleurs', 'utilisateurs', 'soutien'].map(id => document.getElementById('membres-' + id));
+    if (cats.some(vis)) for (const e of cats) if (vis(e) && !e.disabled) { const want = v.cats.includes(e.id.slice(8)); if (e.checked !== want) e.click(); }
+    const dl = document.getElementById('doc-primary-lang');
+    if (vis(dl) && v.doc && dl.value !== v.doc) { dl.value = v.doc; fire(dl); }
+    for (const l of ['fr', 'en']) { const c = document.getElementById('doc-annex-' + l); if (vis(c) && c.checked !== v.annex.includes(l)) c.click(); }
+  }, v);
+}
+
+async function auditOne(browser, j, typeId = null, answers = null, v = null) {
   const fx = fixtureFor(j);
+  if (v) {
+    // Conseil de b sièges : au moins b + 2 fondateurs (deux membres hors conseil).
+    const names = FX.names[fx.lang] || FX.names.en; const nF = Math.max(names.length, Number(v.board) + 2);
+    fx.nFounders = nF;
+    fx.founders = Array.from({ length: nF }, (_, i) => `${names[i % names.length]}${i >= names.length ? ' ' + 'BCDEFGH'[Math.floor(i / names.length) - 1] + '.' : ''}; ${i ? 1 : 2}`).join('\n');
+  }
   const errs = []; const warns = [];
   const E = (c, m) => errs.push(`${c} : ${m}`); const W = (c, m) => warns.push(`${c} : ${m}`);
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  if (v && v.nav) await ctx.addInitScript(([k, l]) => { try { localStorage.setItem(k, l); } catch (_) {} }, [`mutua-ui-lang:${j.id}`, v.nav]);
   const page = await ctx.newPage();
   const jsErr = []; page.on('pageerror', e => jsErr.push(e.message));
-  const file = path.join(out, typeId ? `${j.id}__${typeId}.pdf` : `${j.id}.pdf`);
+  const file = path.join(out, (typeId ? `${j.id}__${typeId}` : j.id) + (v ? `__v${v.i}` : '') + '.pdf');
   let info = {};
   try {
-    await page.goto(`${base}/web/generate.html?jur=${encodeURIComponent(j.id)}&annex=fr,en`, { waitUntil: 'networkidle', timeout: 30_000 });
+    await page.goto(`${base}/web/generate.html?jur=${encodeURIComponent(j.id)}${v ? '' : '&annex=fr,en'}`, { waitUntil: 'networkidle', timeout: 30_000 });
     await page.locator('body.pack-ready').waitFor({ timeout: 20_000 });
     const n = await stepCount(page);
     let orient = null;
@@ -126,9 +205,10 @@ async function auditOne(browser, j, typeId = null, answers = null) {
         }
         else if (orient && typeId && (orient.recommended !== typeId || orient.value !== typeId)) E('orientation', `réponses prévues pour ${typeId}, recommandé ${orient.recommended}, pré-rempli ${orient.value}`);
       }
+      if (v) await applyVariant(page, v);
       // Secteur : choisi selon l'activité, pas la première option venue.
       const sec = page.locator('.wizard-step.is-active-step #secteur-scian:visible');
-      if (await sec.count() && !(await sec.inputValue())) {
+      if (!v && await sec.count() && !(await sec.inputValue())) {
         const v = await sec.evaluate((s, re) => { const r = new RegExp(re, 'i'); const o = Array.from(s.options).filter(o => o.value && !o.disabled); return (o.find(x => r.test(x.value + ' ' + x.textContent)) || {}).value || ''; }, fx.act[2].source);
         if (v) await sec.selectOption(v);
       }
@@ -138,6 +218,7 @@ async function auditOne(browser, j, typeId = null, answers = null) {
       await page.waitForTimeout(50);
       if ((await stepIndex(page)) <= before) { E('parcours', `bloqué à l'étape ${before + 1}`); break; }
     }
+    if (v) await applyVariant(page, v);
     if (!orient) W('orientation', 'questionnaire non trouvé');
     info = await page.evaluate(async () => {
       const m = window.buildMasterNow();
@@ -154,6 +235,10 @@ async function auditOne(browser, j, typeId = null, answers = null) {
         law: (pack.law && pack.law.name) || '', min: (pack.formOptions && pack.formOptions.legal_minimums) || {},
         notice: ga.noticeDays, floor: ga.quorumFloorMembers, seats: board.sizeTarget,
         founders: (g.identity.founders || []).length, ratification: (g.emergency || {}).ratificationBody || '',
+        uiLang: window.MutuaUiLang || '', seatsChoice: (document.querySelector('input[name="nb-admin-choice"]:checked') || {}).value || '',
+        size: document.getElementById('taille-prevue')?.value || '', classes: (g.memberClasses || []).map(c => c.id),
+        catsAvail: ['travailleurs', 'utilisateurs', 'soutien'].filter(id => { const e = document.getElementById('membres-' + id); return e && !e.disabled && !e.closest('label')?.hidden; }),
+        catsOn: ['travailleurs', 'utilisateurs', 'soutien'].filter(id => document.getElementById('membres-' + id)?.checked),
         sector: secEl ? (secEl.selectedOptions[0] || {}).textContent || '' : '', sectorKey: secEl ? secEl.value : '', type: document.getElementById('coop-type')?.value || '',
       };
       let pdf = A.renderPdf(m, window.jspdf);
@@ -192,7 +277,7 @@ async function auditOne(browser, j, typeId = null, answers = null) {
         const bad = new Set();
         for (const m of main.matchAll(/\b(?:art(?:icle|ículo|icolo|ikel)?s?\.?|§|section|sec\.)\s*([0-9]+[A-Za-z]?(?:[.:\-][0-9]+[a-z]?)*)/gi)) {
           // Renvoi interne aux statuts (« voir l’article 10, « Qui décide quoi » ») : pas un article de loi.
-          if (/^,\s*[«“"„‘‚‹']/.test(main.slice(m.index + m[0].length, m.index + m[0].length + 4))) continue;
+          if (/^\s*,\s*[«“"„‘‚‹']/.test(main.slice(m.index + m[0].length, m.index + m[0].length + 6))) continue;
           const c = m[1].toLowerCase();
           // « 58.1 » = art. 58, al. 1 ; « 2:23b » (Boek 2, art. 23b) ; « 811-3 » tel quel.
           const alts = [c, c.split('.')[0], c.split(':').pop(), c.split('(')[0]];
@@ -224,6 +309,24 @@ async function auditOne(browser, j, typeId = null, answers = null) {
     const iFr = p2.search(NOTICE_MARK.fr), iEn = p2.search(NOTICE_MARK.en), loc = fx.lang;
     const tri = iFr >= 0 && iEn >= 0 && iFr < iEn && (['fr', 'en'].includes(loc) || p2.slice(0, Math.min(iFr, iEn)).replace(/\s+/g, ' ').length > 120);
     if (!tri) W('avis-trilingue', `page 2 sans l’avis ${loc === 'fr' || loc === 'en' ? 'fr + en' : loc + ' → fr → en'} (attendu après le travail i18n)`);
+    // 3b. Avis sans doublon : chaque langue une seule fois en page 2
+    const cnt = (re) => (p2.match(new RegExp(re.source, 'gi')) || []).length;
+    if (cnt(COPY) > 1) E('avis', `ligne de droits répétée ${cnt(COPY)} fois en page 2`);
+    const HEAD = { fr: /^\s*Avis juridique\s*$/gim, en: /^\s*Legal notice\s*$/gim };
+    for (const l of ['fr', 'en']) if ((p2.match(HEAD[l]) || []).length > 1) E('avis', `avis ${l} en double en page 2`);
+    // 3c. Restes : TODO, undefined, gabarits non remplis
+    const left = text.replace(/https?:\/\/\S+/g, '').match(LEFTOVER_RE);
+    if (left) E('restes', `« ${left[0]} »`);
+    // 3d. Anglais résiduel dans un document qui n'est pas en anglais (hors annexes, page 2, noms de loi)
+    if (info.lang && info.lang !== 'en') {
+      const body = pages.slice(2).join('\n').slice(0, annexAt > 0 ? Math.max(0, annexAt - (pages[0].length + p2.length)) : undefined)
+        .replace(new RegExp(String(info.law || '#').replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g'), '').replace(/https?:\/\/\S+/g, '');
+      const hits = body.match(EN_WORDS) || [];
+      if (hits.length > 12) {
+        const ln = body.split('\n').filter(l => (l.match(EN_WORDS) || []).length >= 2).slice(0, 2).map(l => l.trim().slice(0, 90));
+        E('anglais', `${hits.length} mots anglais dans un document ${info.lang} : ${ln.join(' | ')}`);
+      }
+    }
     // 4. Jargon (document principal)
     // Une URL coupée en fin de ligne continue sur la suivante (« …_asso\nciations_act.pdf ») : on retire aussi ce bout.
     const jar = main.replace(/https?:\/\/\S+(?:\n[ \t]*[^\s/]*\.(?:pdf|html?|aspx?|php)\b\S*)?/g, '').replace(/\S*[\/][\S]*/g, '').replace(/^\S*-\S*_\S*$/gm, '').replace(/sha256:[0-9a-f]+/g, '').replace(/\S+@\S+/g, '').match(JARGON_RE);
@@ -236,18 +339,31 @@ async function auditOne(browser, j, typeId = null, answers = null) {
     if (info.founders !== fx.nFounders) E('fondateurs', `${info.founders} fondateurs lus sur ${fx.nFounders}`);
     const missingF = FX.names[fx.lang in FX.names ? fx.lang : 'en'].filter(nm => !main.includes(nm));
     if (missingF.length) E('fondateurs', `absents du document : ${missingF.join(', ')}`);
-    // 7. Annexes fr + en cohérentes
-    const want = ['fr', 'en'].filter(l => l !== info.lang);
+    // 6b. Variante appliquée : langue, conseil, taille, catégories
+    if (v) {
+      if (v.doc && info.lang !== v.doc && !info.docFallback) E('langue', `langue du document ${info.lang}, choisie ${v.doc}`);
+      if (info.seatsChoice !== v.board) E('conseil', `choix ${v.board} sièges non retenu (${info.seatsChoice})`);
+      else if (Number(info.seats) !== Number(v.board)) E('conseil', `${v.board} sièges choisis, ${info.seats} dans le document`);
+      if (v.size && info.size !== v.size) E('taille', `taille ${v.size} non retenue (${info.size})`);
+      const map = { travailleurs: 'workers', utilisateurs: 'users', soutien: 'support' };
+      const exp = info.catsOn.map(c => map[c]);
+      if (info.catsAvail.length > 1 && exp.length && exp.some(c => !info.classes.includes(c))) E('membres', `catégories cochées ${exp.join('+')}, document ${info.classes.join('+')}`);
+    }
+    // 7. Annexes cohérentes (toutes demandées : fr + en ; matrice : celles de la variante)
+    const want = (v ? v.annex : ['fr', 'en']).filter(l => l !== info.lang);
+    if (v) for (const l of info.annexLangs) if (!want.includes(l)) E('annexes', `annexe ${l} non demandée`);
     for (const l of want) if (!info.annexLangs.includes(l)) E('annexes', `annexe ${l} absente`);
-    if (!info.annexes.fr && !info.annexes.en) E('annexes', 'option ?annex=fr,en ignorée');
+    if (!v && !info.annexes.fr && !info.annexes.en) E('annexes', 'option ?annex=fr,en ignorée');
     const nA = (text.match(new RegExp(ANNEX_RE.source, 'g')) || []).length;
+    if (v && nA > want.length) E('annexes', `${nA} annexes dans le PDF, ${want.length} demandée(s)`);
     if (nA < want.length) E('annexes', `${nA} annexe(s) trouvée(s) dans le PDF, ${want.length} attendue(s)`);
     if (annexAt > 0 && !text.slice(annexAt).includes(fx.name)) W('annexes', 'nom de la coop absent des annexes');
     if (jsErr.length) E('js', jsErr.slice(0, 2).join(' | '));
     info.pages = pages.length - 1;
   } catch (e) { E('exception', e.message.split('\n')[0]); }
   finally { await ctx.close(); }
-  return { id: j.id, typeId, name: j.names.fr || j.names.en, city: fx.city, coop: fx.name, pdf: fs.existsSync(file) ? file : '', lang: info.lang, law: info.law, type: info.type, sector: info.sector, pages: info.pages, errs, warns };
+  if (v && !errs.length && v.i > 0 && fs.existsSync(file)) fs.unlinkSync(file);
+  return { id: j.id, typeId, variant: v && { ...v, type: undefined, ans: undefined }, ui: info.uiLang, name: j.names.fr || j.names.en, city: fx.city, coop: fx.name, pdf: fs.existsSync(file) ? file : '', lang: info.lang, law: info.law, type: info.type, sector: info.sector, pages: info.pages, errs, warns };
 }
 
 const browser = await chromium.launch({ headless: true });
@@ -255,7 +371,17 @@ const results = []; const queue = targets.slice();
 await Promise.all(Array.from({ length: CONCURRENCY }, async () => {
   while (queue.length) {
     const j = queue.shift();
-    const plan = await planTypes(browser, j);
+    const pt = await planTypes(browser, j);
+    const plan = pt && pt.plan;
+    if (MATRIX) {
+      for (const v of variants(plan, (pt && pt.env) || { official: [], options: ['fr', 'en'], sectors: [], sizes: [] })) {
+        const r = await auditOne(browser, j, v.type.t, v.type.ans || null, v);
+        if (v.type.t && !v.type.ans) r.warns.unshift(`orientation : type ${v.type.t} jamais recommandé (choisi à la main)`);
+        results.push(r);
+        console.log(`${r.errs.length ? '✗' : '✓'} ${j.id} · ${v.type.t || '-'} · v${v.i} [nav ${v.nav} doc ${v.doc || '-'} annexes ${v.annex.join('+') || '0'} conseil ${v.board}]${r.errs.length ? '\n    ' + r.errs.join('\n    ') : ''}`);
+      }
+      continue;
+    }
     const runs = plan ? Object.entries(plan) : [[null, null]];
     for (const [t, ans] of runs) {
       let r;
@@ -275,6 +401,6 @@ results.sort((a, b) => a.id.localeCompare(b.id) || String(a.typeId).localeCompar
 const ok = results.filter(r => !r.errs.length).length;
 const jurs = [...new Set(results.map(r => r.id))]; const jOk = jurs.filter(id => results.filter(r => r.id === id).every(r => !r.errs.length)).length;
 
-fs.writeFileSync(path.join(out, 'report.json'), JSON.stringify({ base, total: results.length, ok, jurisdictions: jurs.length, jurisdictionsOk: jOk, results }, null, 2));
+fs.writeFileSync(path.join(out, MATRIX ? 'report-matrix.json' : 'report.json'), JSON.stringify({ base, total: results.length, ok, jurisdictions: jurs.length, jurisdictionsOk: jOk, results }, null, 2));
 console.log(`\n${ok}/${results.length} PDF conformes ; ${jOk}/${jurs.length} juridictions conformes pour tous leurs types.`);
 process.exit(process.env.MUTUA_PDF_AUDIT_STRICT ? (ok === results.length ? 0 : 1) : 0);
