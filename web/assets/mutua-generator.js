@@ -610,6 +610,19 @@
     return 'general';
   }
 
+  function survivalFor() {
+    var SV = (typeof window !== 'undefined' && window.MutuaSurvival) || null;
+    if (!SV) return null;
+    var jur = '';
+    try { jur = (new URLSearchParams(location.search)).get('jur') || 'ca-qc'; } catch (e) {}
+    var pct = document.getElementById('reserve-pct');
+    var yrs = document.getElementById('rachat-annees');
+    return SV.resolve(jur, {
+      reservePct: pct ? Number(pct.value) : undefined,
+      redemptionYears: yrs ? Number(yrs.value) : undefined,
+    });
+  }
+
   function buildMission(data, lang) {
     const raw = normalizeActivityPhrase(data.domaine);
     const s = data.scianLabel;
@@ -724,6 +737,7 @@
       membresUtilisateurs: false,
       membresTravailleurs: false,
       membresSoutien: false,
+      survie: survivalFor(),
       partsSociales: val('parts-sociales', '1'),
       valeurPart: val('valeur-part', '10'),
       essaiMois: val('essai-mois', ''),
@@ -911,11 +925,12 @@
     B('h2', { n: '3.7', title: 'Conseil d’administration' });
     B('p', { text: 'Le conseil compte ' + data.nbAdmin + ' administrateurs, élus pour un mandat de ' + mandat + '. Ils gèrent la coopérative dans le respect de la loi et des décisions de l’assemblée. Les administrateurs issus des membres de soutien, le cas échéant, ne forment pas plus du tiers du conseil.' });
     B('h2', { n: '3.8', title: 'Parts sociales' });
-    B('p', { text: 'Chaque membre détient au minimum les parts prévues à l’article 3.6. Les modalités de paiement et de remboursement sont précisées dans le règlement interne.' });
+    B('p', { text: 'Chaque membre détient au minimum les parts prévues à l’article 3.6.' + (data.survie && window.MutuaSurvival ? ' ' + MutuaSurvival.redemptionSentence(data.survie, true) : ' Les modalités de paiement et de remboursement sont précisées dans le règlement interne.') });
     B('h2', { n: '3.9', title: 'Réserve générale' });
     B('p', { text: 'La coopérative constitue une réserve générale impartageable conformément à la loi, notamment :' });
+    if (data.survie && window.MutuaSurvival) B('p', { text: MutuaSurvival.reserveSentence(data.survie, true) });
     B('ol', { items: [
-      'au moins 10 % des trop-perçus de chaque exercice y sont affectés ;',
+      'au moins ' + ((data.survie && data.survie.reservePct) || 10) + ' % des trop-perçus de chaque exercice y sont affectés ;',
       'des règles additionnelles s’appliquent tant que l’avoir n’atteint pas le seuil légal ;',
       'les excédents provenant d’opérations avec des non-membres y sont versés ;',
       'la réserve n’est pas distribuable aux membres.',
@@ -925,7 +940,7 @@
     B('h2', { n: '3.11', title: 'Exercice financier' });
     B('p', { text: 'L’exercice financier se termine le ' + data.exerciceFin + '.' });
     B('h2', { n: '3.12', title: 'Liquidation' });
-    B('p', { text: 'En cas de liquidation, après le paiement des dettes et le remboursement des parts, le solde de la réserve est dévolu selon la loi — jamais partagé entre les membres à titre personnel.' });
+    B('p', { text: data.survie && window.MutuaSurvival ? MutuaSurvival.assetLockSentence(data.survie, true) : 'En cas de liquidation, après le paiement des dettes et le remboursement des parts, le solde de la réserve est dévolu selon la loi — jamais partagé entre les membres à titre personnel.' });
     B('h2', { n: '3.13', title: 'Règlement interne' });
     B('p', { text: 'L’assemblée générale adopte un règlement de régie interne pour les règles détaillées de fonctionnement.' });
     B('h2', { n: '3.14', title: 'Langue' });
@@ -1065,11 +1080,11 @@
     if (essai) B('p', { text: essai });
     B('h2', { n: '3.7', title: 'Board' });
     B('p', { text: 'The board has ' + data.nbAdmin + ' directors, elected for ' + mandat + '.' });
-    B('h2', { n: '3.8', title: 'Shares' }); B('p', { text: 'Each member holds at least the shares in 3.6. Details go in the bylaws.' });
-    B('h2', { n: '3.9', title: 'Reserve' }); B('p', { text: 'Indivisible reserve as required by law — not distributed to members personally.' });
+    B('h2', { n: '3.8', title: 'Shares' }); B('p', { text: 'Each member holds at least the shares in 3.6.' + (data.survie && window.MutuaSurvival ? ' ' + MutuaSurvival.redemptionSentence(data.survie, false) : ' Details go in the bylaws.') });
+    B('h2', { n: '3.9', title: 'Reserve' }); B('p', { text: data.survie && window.MutuaSurvival ? MutuaSurvival.reserveSentence(data.survie, false) : 'Indivisible reserve as required by law — not distributed to members personally.' });
     B('h2', { n: '3.10', title: 'Patronage returns' }); B('p', { text: 'After the reserve, surplus may return to user and worker members. Supporting members typically have no patronage return.' });
     B('h2', { n: '3.11', title: 'Fiscal year' }); B('p', { text: 'Ends on ' + data.exerciceFin + '.' });
-    B('h2', { n: '3.12', title: 'Wind-up' }); B('p', { text: 'Remaining reserve follows the law — not a private split among members.' });
+    B('h2', { n: '3.12', title: 'Wind-up' }); B('p', { text: data.survie && window.MutuaSurvival ? MutuaSurvival.assetLockSentence(data.survie, false) : 'Remaining reserve follows the law — not a private split among members.' });
     B('h2', { n: '3.13', title: 'Bylaws' }); B('p', { text: 'Adopted by the members’ meeting for detailed operations.' });
     B('h2', { n: '3.14', title: 'Language' }); B('p', { text: 'Working language: ' + data.langue + '.' });
     B('h2', { n: '3.15', title: 'Amendments' }); B('p', { text: 'Follow the law. Major object changes: recommended 30-day deliberation.' });
