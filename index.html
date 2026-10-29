@@ -5,17 +5,18 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cdn.jsdelivr.net https://flagcdn.com https://upload.wikimedia.org; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="description" content="Mutua Studio — rédigez les statuts et le règlement de votre coopérative en cinq étapes.">
-  <title>Mutua Studio — Choisir un territoire</title>
+  <title data-fr="Mutua Studio — Choisir un territoire" data-en="Mutua Studio — Choose a place">Mutua Studio — Choisir un territoire</title>
   <link rel="stylesheet" href="web/assets/studio.css">
+  <script src="web/assets/i18n/hub.js" defer></script>
   <script src="web/assets/design-system/mutua.js" defer></script>
   <script src="web/assets/studio-home.js" defer></script>
 </head>
 <body class="bg-background">
-<a class="m-skip-link" href="#main">Aller au contenu</a>
+<a class="m-skip-link" href="#main" data-fr="Aller au contenu" data-en="Skip to content">Aller au contenu</a>
 <header class="topnav">
   <a class="topnav__brand" href="https://azdak919.github.io/mutua/"><span class="brand-mark" aria-hidden="true">M</span><span class="brand-text"><strong>Mutua</strong><span>Studio</span></span></a>
   <div class="topnav__actions">
-    <button class="btn btn--ghost btn--sm" type="button" data-locale-toggle>English</button>
+    <button class="btn btn--ghost btn--sm" type="button" data-locale-toggle>Langue</button>
     <button class="btn btn--ghost btn--icon" type="button" data-theme-toggle aria-label="Thème">☾</button>
   </div>
 </header>
@@ -29,14 +30,14 @@
     <label class="sr-only" for="place-filter" data-fr="Chercher un territoire" data-en="Search a place">Chercher un territoire</label>
     <input id="place-filter" class="input h-11 w-full max-w-md bg-background" type="search" autocomplete="off" placeholder="Chercher : Québec, Ontario, New York, France…" data-fr-placeholder="Chercher : Québec, Ontario, New York, France…" data-en-placeholder="Search: Québec, Ontario, New York, France…">
     <div id="studio-ready-list" class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-live="polite">
-      <p class="text-sm text-muted-foreground">Chargement…</p>
+      <p class="text-sm text-muted-foreground" data-fr="Chargement…" data-en="Loading…">Chargement…</p>
     </div>
   </section>
 </main>
 <footer class="border-t">
   <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-6 text-sm text-muted-foreground md:px-6">
     <span>Mutua · AGPL-3.0</span>
-    <nav class="flex gap-4"><a class="hover:text-foreground" href="https://azdak919.github.io/mutua/">Accueil</a><a class="hover:text-foreground" href="https://azdak919.github.io/mutua/docs.html">Aide</a><a class="hover:text-foreground" href="https://github.com/azdak919/mutua-studio">Code source</a></nav>
+    <nav class="flex gap-4"><a class="hover:text-foreground" href="https://azdak919.github.io/mutua/" data-fr="Accueil" data-en="Home">Accueil</a><a class="hover:text-foreground" href="https://azdak919.github.io/mutua/docs.html" data-fr="Aide" data-en="Help">Aide</a><a class="hover:text-foreground" href="https://github.com/azdak919/mutua-studio" data-fr="Code source" data-en="Source code">Code source</a></nav>
   </div>
 </footer>
 </body>
