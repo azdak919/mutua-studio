@@ -548,6 +548,7 @@
     "the co-operative": "la cooperativa",
     "Part 1 — Statutes and bylaws": "Parte 1 — Statuto e regolamento",
     "Part 2 — Founders’ guide": "Parte 2 — Guida per i fondatori",
-    "article {n}, “{t}”": "l’articolo {n}, «{t}»"
+    "article {n}, “{t}”": "l’articolo {n}, «{t}»",
+    "Generated version": "Versione generata"
   });
 })(typeof window !== 'undefined' ? window : globalThis);

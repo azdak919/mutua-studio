@@ -32,8 +32,8 @@
   var READY_UI = ['fr', 'en', 'es', 'de', 'it', 'nl', 'pt'].concat(['ar',  'bg',  'cs',  'da',  'el',  'et',  'fi',  'ga',  'he',  'hi',  'hr',  'hu',  'id',  'is',  'ja',  'ko',  'lt',  'lv',  'mt',  'nb',  'nn',  'pl',  'ro',  'ru',  'sk',  'sl',  'sv',  'th',  'tr',  'vi',  'zh']);
   var RTL = ['ar', 'he', 'fa', 'ur'];
   /** Langues des documents : gabarits natifs fr/en, tables assets/i18n/doc/<l>.js pour les autres. */
-  var READY_DOC = ['fr', 'en', 'es', 'de', 'it', 'nl', 'pt'];
-  var NAMES = { fr: 'Français', en: 'English', es: 'Español', de: 'Deutsch', it: 'Italiano', nl: 'Nederlands', pt: 'Português',
+  var READY_DOC = ['fr', 'en', 'es', 'de', 'it', 'nl', 'pt', 'ca'];
+  var NAMES = { fr: 'Français', en: 'English', es: 'Español', de: 'Deutsch', it: 'Italiano', nl: 'Nederlands', pt: 'Português', ca: 'Català',
     ga: 'Gaeilge', mt: 'Malti', lb: 'Lëtzebuergesch', sv: 'Svenska', fi: 'Suomi', nb: 'Norsk bokmål', nn: 'Norsk nynorsk',
     el: 'Ελληνικά', tr: 'Türkçe', ar: 'العربية', zgh: 'ⵜⴰⵎⴰⵣⵉⵖⵜ', hi: 'हिन्दी', mr: 'मराठी', fil: 'Filipino', tl: 'Filipino',
     gd: 'Gàidhlig', cy: 'Cymraeg', haw: 'ʻŌlelo Hawaiʻi', af: 'Afrikaans', zu: 'isiZulu', xh: 'isiXhosa', st: 'Sesotho', tn: 'Setswana',
