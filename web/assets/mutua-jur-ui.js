@@ -896,7 +896,8 @@
   }
 
   function applyUiStrings(lang) {
-    document.documentElement.lang = lang;
+    // Langue affichée (translate.js) : les libellés sans table ici passent par son dictionnaire.
+    document.documentElement.lang = global.MutuaUiLang || lang;
 
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       const key = el.getAttribute('data-i18n');

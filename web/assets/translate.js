@@ -29,7 +29,8 @@
     try { return String(new URLSearchParams(location.search).get('jur') || '').toLowerCase(); } catch (_) { return ''; }
   }
 
-  var READY_UI = ['fr', 'en', 'es', 'de', 'it', 'nl', 'pt'];
+  var READY_UI = ['fr', 'en', 'es', 'de', 'it', 'nl', 'pt'].concat(['ar',  'bg',  'cs',  'da',  'el',  'et',  'fi',  'ga',  'he',  'hi',  'hr',  'hu',  'id',  'is',  'ja',  'ko',  'lt',  'lv',  'mt',  'nb',  'nn',  'pl',  'ro',  'ru',  'sk',  'sl',  'sv',  'th',  'tr',  'vi',  'zh']);
+  var RTL = ['ar', 'he', 'fa', 'ur'];
   var READY_DOC = ['fr', 'en'];
   var NAMES = { fr: 'Français', en: 'English', es: 'Español', de: 'Deutsch', it: 'Italiano', nl: 'Nederlands', pt: 'Português',
     ga: 'Gaeilge', mt: 'Malti', lb: 'Lëtzebuergesch', sv: 'Svenska', fi: 'Suomi', nb: 'Norsk bokmål', nn: 'Norsk nynorsk',
@@ -75,6 +76,7 @@
   window.MutuaUiLang = lang;
   window.MutuaLangStatus = { wanted: wanted, ui: lang, uiFallback: lang !== wanted, official: (jurTable() || {}).official || [], options: options() };
   document.documentElement.lang = lang;
+  document.documentElement.dir = RTL.indexOf(lang) >= 0 ? 'rtl' : 'ltr';
   if (lang !== wanted) document.documentElement.setAttribute('data-lang-fallback', wanted);
 
   function dict() {
