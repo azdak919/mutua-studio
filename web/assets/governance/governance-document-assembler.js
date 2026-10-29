@@ -364,6 +364,12 @@
       var st = id.slice(3).toUpperCase();
       return lang === 'fr' ? (st + ' (États-Unis)') : DI.t(lang, '{st} (United States)', { st: st });
     }
+    // Nom publié de la feuille (registre) plutôt que son code.
+    var rp = (typeof window !== 'undefined' && window.MutuaRuntimePacks) ? window.MutuaRuntimePacks[id] : null;
+    if (rp) {
+      var nm = (lang === 'fr' && rp.name_fr) || (lang === 'en' && rp.name_en) || rp.name || rp.name_en;
+      if (nm) return nm;
+    }
     return id.toUpperCase();
   }
 
