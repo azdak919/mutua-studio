@@ -404,6 +404,14 @@
       var st = (rpu && (rpu.name_en || rpu.name)) || id.slice(3).toUpperCase();
       return lang === 'fr' ? (st + ' (États-Unis)') : DI.t(lang, '{st} (United States)', { st: st });
     }
+    // Pays (feuille à code ISO 3166-1 alpha-2) : nom dans la langue du document via Intl.DisplayNames.
+    var iso = id === 'uk' ? 'GB' : (/^[a-z]{2}$/.test(id) ? id.toUpperCase() : '');
+    if (iso && typeof Intl !== 'undefined' && Intl.DisplayNames) {
+      try {
+        var dn = new Intl.DisplayNames([lang || 'en'], { type: 'region', fallback: 'none' }).of(iso);
+        if (dn) return dn;
+      } catch (e) { /* langue non prise en charge : nom publié ci-dessous */ }
+    }
     // Nom publié de la feuille (registre) plutôt que son code.
     var rp = (typeof window !== 'undefined' && window.MutuaRuntimePacks) ? window.MutuaRuntimePacks[id] : null;
     if (rp) {
