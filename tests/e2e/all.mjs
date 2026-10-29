@@ -68,12 +68,13 @@ async function checkOne(browser, j) {
     // Langue : défaut de la table des langues de la juridiction (anglais si dictionnaire absent)
     const L = await page.evaluate(() => {
       const t = (window.MutuaJurLanguages || {})[new URLSearchParams(location.search).get('jur')];
-      return { t, html: document.documentElement.lang, fb: document.documentElement.dataset.langFallback || '', ready: window.CoopTranslate?.READY_UI || [] };
+      return { t, html: document.documentElement.lang, dir: document.documentElement.dir, fb: document.documentElement.dataset.langFallback || '', ready: window.CoopTranslate?.READY_UI || [] };
     });
     if (!L.t) fail('langue', 'juridiction absente de la table des langues');
     else {
       const expUi = L.ready.includes(L.t.default) ? L.t.default : 'en';
       if (L.html !== expUi) fail('langue', `interface en ${L.html} au lieu de ${expUi}`);
+      if ((['ar', 'he'].includes(L.html) ? 'rtl' : 'ltr') !== (L.dir || 'ltr')) fail('langue', `sens d’écriture ${L.dir} pour ${L.html}`);
       if ((expUi !== L.t.default) !== !!L.fb) fail('langue', `signal de repli incohérent (${L.fb})`);
     }
     const ui = await page.locator('body').innerText();
