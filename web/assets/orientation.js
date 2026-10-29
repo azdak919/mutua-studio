@@ -11,7 +11,9 @@
     var d = data(), leaf = leafOf(jur);
     if (!d || !leaf) return null;
     var pick = function (l) { return (leaf.text && leaf.text[l]) || (leaf.langs.indexOf(l) >= 0 && d.text[l]) || null; };
-    return pick(lang) || pick('en') || pick('fr');
+    // Langue de l'interface sans texte dans la feuille : dictionnaire intégré du Studio (assets/i18n/<l>.js).
+    var studio = (global.MutuaOrientationI18n || {})[lang] || null;
+    return pick(lang) || studio || pick('en') || pick('fr');
   }
   function rulesFor(jur) {
     var d = data(), leaf = leafOf(jur);
