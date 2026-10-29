@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "generated_at": "2026-10-29T08:23:04Z",
+  "generated_at": "2026-10-29T08:34:00Z",
   "jurisdictions": [
     {
       "id": "ar",
@@ -777,6 +777,24 @@
       }
     },
     {
+      "id": "hu",
+      "key": "hu",
+      "name": "Hongrie",
+      "name_en": "Hungary",
+      "country": "HU",
+      "law": "Polgári Törvénykönyv (Civil Code), Book Three, Part Four — Szövetkezet",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=hu",
+      "path": "HU",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
       "id": "id",
       "key": "id",
       "name": "Indonésie (national)",
@@ -921,6 +939,42 @@
       }
     },
     {
+      "id": "lu",
+      "key": "lu",
+      "name": "Luxembourg",
+      "name_en": "Luxembourg",
+      "country": "LU",
+      "law": "Loi du 10 août 1915 concernant les sociétés commerciales — Titre VIII, Des sociétés coopératives",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=lu",
+      "path": "LU",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "mt",
+      "key": "mt",
+      "name": "Malte",
+      "name_en": "Malta",
+      "country": "MT",
+      "law": "Co-operative Societies Act",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=mt",
+      "path": "MT",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
       "id": "mx",
       "key": "mx",
       "name": "Mexique (national)",
@@ -932,6 +986,24 @@
       "last_verified": null,
       "generatorUrl": "web/generate.html?jur=mx",
       "path": "MX",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "nl",
+      "key": "nl",
+      "name": "Pays-Bas",
+      "name_en": "Netherlands",
+      "country": "NL",
+      "law": "Burgerlijk Wetboek Boek 2, Titel 3 — De coöperatie en de onderlinge waarborgmaatschappij",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=nl",
+      "path": "NL",
       "usable_in_studio": true,
       "runtime_readiness": {
         "status": "ready",
@@ -2795,6 +2867,24 @@
       }
     },
     {
+      "id": "hu",
+      "key": "hu",
+      "name": "Hongrie",
+      "name_en": "Hungary",
+      "country": "HU",
+      "law": "Polgári Törvénykönyv (Civil Code), Book Three, Part Four — Szövetkezet",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=hu",
+      "path": "HU",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
       "id": "id",
       "key": "id",
       "name": "Indonésie (national)",
@@ -2939,6 +3029,42 @@
       }
     },
     {
+      "id": "lu",
+      "key": "lu",
+      "name": "Luxembourg",
+      "name_en": "Luxembourg",
+      "country": "LU",
+      "law": "Loi du 10 août 1915 concernant les sociétés commerciales — Titre VIII, Des sociétés coopératives",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=lu",
+      "path": "LU",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "mt",
+      "key": "mt",
+      "name": "Malte",
+      "name_en": "Malta",
+      "country": "MT",
+      "law": "Co-operative Societies Act",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=mt",
+      "path": "MT",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
       "id": "mx",
       "key": "mx",
       "name": "Mexique (national)",
@@ -2950,6 +3076,24 @@
       "last_verified": null,
       "generatorUrl": "web/generate.html?jur=mx",
       "path": "MX",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      }
+    },
+    {
+      "id": "nl",
+      "key": "nl",
+      "name": "Pays-Bas",
+      "name_en": "Netherlands",
+      "country": "NL",
+      "law": "Burgerlijk Wetboek Boek 2, Titel 3 — De coöperatie en de onderlinge waarborgmaatschappij",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=nl",
+      "path": "NL",
       "usable_in_studio": true,
       "runtime_readiness": {
         "status": "ready",
@@ -4039,9 +4183,9 @@
   ],
   "draft": [],
   "counts": {
-    "total": 112,
-    "peer": 112,
+    "total": 116,
+    "peer": 116,
     "SX": 0,
-    "ready": 112
+    "ready": 116
   }
 }
