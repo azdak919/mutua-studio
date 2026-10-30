@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "13cbbd3fb549b0bddc27db0d3d387543aa2587a6",
-  "generatedAt": "2026-10-29T17:47:49Z",
+  "sourceCommit": "25bf147b581a924ff18d27720ea31412ecd0af19",
+  "generatedAt": "2026-10-30T22:57:36Z",
   "lastVerified": null,
   "status": "live",
   "path": "CA/BC",
@@ -216,6 +216,20 @@
     },
     "ui": {
       "language": "en"
+    },
+    "board_roles": {
+      "confirmed": true,
+      "source": "Cooperative Association Act (SBC 1999, c. 28)",
+      "required": [],
+      "incompatible": [],
+      "proxy": {
+        "allowed": false,
+        "ref": "s. 43(1)"
+      },
+      "casting_vote": {
+        "mode": "optional",
+        "ref": "s. 40(3)"
+      }
     }
   },
   "types": [
@@ -358,5 +372,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:3ada116cabfc7281b76c2172f08697416ffd3d6ee30582536a5090f426d97806"
+  "contentHash": "sha256:175a0e4aeeb45e0f5685bfb1c8685861294fc867344aadfd6562bc12e6e24af7"
 }

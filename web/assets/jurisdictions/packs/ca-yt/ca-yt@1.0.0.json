@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "13cbbd3fb549b0bddc27db0d3d387543aa2587a6",
-  "generatedAt": "2026-10-29T17:47:49Z",
+  "sourceCommit": "25bf147b581a924ff18d27720ea31412ecd0af19",
+  "generatedAt": "2026-10-30T22:57:36Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "CA/YT",
@@ -231,6 +231,10 @@
       "proxy": {
         "allowed": false,
         "ref": "s. 20(3)(b)"
+      },
+      "casting_vote": {
+        "mode": "unknown",
+        "ref": ""
       }
     }
   },
@@ -374,5 +378,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:d636d76a79885ff1c4902649783b4bb6b58d6212ba5bc2f9d4e8080acd3c1f41"
+  "contentHash": "sha256:1e2753f0575d05925ca70b8a6cceac350c6d20da34a90ee020854a8b75497909"
 }
