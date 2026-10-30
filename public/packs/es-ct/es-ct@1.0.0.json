@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "986df7d7d22efb6fcfc7ad4fb614aa3dd8f0c028",
-  "generatedAt": "2026-10-29T18:13:40Z",
+  "sourceCommit": "25bf147b581a924ff18d27720ea31412ecd0af19",
+  "generatedAt": "2026-10-30T22:57:36Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "ES/CT",
@@ -277,6 +277,26 @@
           "label": "Organismes extraterritorials"
         }
       ]
+    },
+    "board_roles": {
+      "confirmed": true,
+      "source": "Llei 12/2015, de cooperatives (Catalunya)",
+      "required": [
+        {
+          "role": "chair",
+          "ref": "Art. 55.2.e"
+        },
+        {
+          "role": "secretary",
+          "ref": "Art. 55.2.e"
+        }
+      ],
+      "incompatible": [],
+      "proxy": {
+        "allowed": true,
+        "max_per_person": 2,
+        "ref": "Art. 49"
+      }
     }
   },
   "types": [
@@ -420,5 +440,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:802677a13dd3c1f6104b7bb36c46b19c0c99e5c77e74f7884c58bc37d0a9c92a"
+  "contentHash": "sha256:b82711b2ddde8aab7847f0a4de84d15050684c87a044ef606ce2c363f5f12831"
 }

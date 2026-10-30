@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "13cbbd3fb549b0bddc27db0d3d387543aa2587a6",
-  "generatedAt": "2026-10-29T17:47:49Z",
+  "sourceCommit": "25bf147b581a924ff18d27720ea31412ecd0af19",
+  "generatedAt": "2026-10-30T22:57:36Z",
   "lastVerified": null,
   "status": "live",
   "path": "CA/QC",
@@ -432,6 +432,10 @@
       "proxy": {
         "allowed": false,
         "ref": "Art. 4 (2°)"
+      },
+      "casting_vote": {
+        "mode": "required",
+        "ref": "Art. 72 et 93"
       }
     }
   },
@@ -568,5 +572,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:30a0a95850a4dcb64873a4626a2109493b0f4d78e40b3bd0166dbceb4dcd112b"
+  "contentHash": "sha256:c757ed9ca41609f281cca078a18d5cee58bca8243d174bee31b5b1a6c7608f53"
 }

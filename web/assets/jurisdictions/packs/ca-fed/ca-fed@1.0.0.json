@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "13cbbd3fb549b0bddc27db0d3d387543aa2587a6",
-  "generatedAt": "2026-10-29T17:47:49Z",
+  "sourceCommit": "25bf147b581a924ff18d27720ea31412ecd0af19",
+  "generatedAt": "2026-10-30T22:57:36Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "CA/FED",
@@ -150,6 +150,20 @@
     },
     "ui": {
       "language": "en"
+    },
+    "board_roles": {
+      "confirmed": true,
+      "source": "Canada Cooperatives Act (SC 1998, c. 1)",
+      "required": [],
+      "incompatible": [],
+      "proxy": {
+        "allowed": false,
+        "ref": "s. 7(1)(c)"
+      },
+      "casting_vote": {
+        "mode": "unknown",
+        "ref": ""
+      }
     }
   },
   "types": [
@@ -288,5 +302,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:d0bff4fc3410e98d1cec934b6c18060cf5f17157ecfef24b598199ea6077eecd"
+  "contentHash": "sha256:31b940cc4168d35461777e7e42e1201a66ff28e601a7b072479b44671595dae9"
 }

@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "13cbbd3fb549b0bddc27db0d3d387543aa2587a6",
-  "generatedAt": "2026-10-29T17:47:49Z",
+  "sourceCommit": "25bf147b581a924ff18d27720ea31412ecd0af19",
+  "generatedAt": "2026-10-30T22:57:36Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "CA/YT",
@@ -222,7 +222,21 @@
     "ui": {
       "language": "en"
     },
-    "registry_label": "Registrar of Cooperative Associations (Corporate Affairs, Yukon)"
+    "registry_label": "Registrar of Cooperative Associations (Corporate Affairs, Yukon)",
+    "board_roles": {
+      "confirmed": false,
+      "source": "Cooperative Associations Act (RSY 2002, c. 43)",
+      "required": [],
+      "incompatible": [],
+      "proxy": {
+        "allowed": false,
+        "ref": "s. 20(3)(b)"
+      },
+      "casting_vote": {
+        "mode": "unknown",
+        "ref": ""
+      }
+    }
   },
   "types": [
     {
@@ -364,5 +378,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:d19eb523f6b9c4f5ed6922159390786a7ef4acb830e38d35c3d72378d6a5fb0b"
+  "contentHash": "sha256:1e2753f0575d05925ca70b8a6cceac350c6d20da34a90ee020854a8b75497909"
 }
