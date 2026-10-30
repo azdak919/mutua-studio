@@ -161,9 +161,9 @@
         { id: 'del-limited', fromBody: 'ga', toBody: 'board', scope: 'limited', excludedPowerIds: ['amend.mission', 'amend.constitution', 'approve.accounts', 'remove.director', 'dissolve'], normative_level: 'charter', source: 'organization_choice' },
       ],
       meetingRules: [
-        { id: 'm-ga', bodyId: 'ga', noticeDays: notice.days, legalNoticeArticle: notice.article, quorumFraction: 0.1, quorumMinMembers: 10, quorumFloorMembers: quorumFloor, quorumProtectedFraction: 0.2, reconveneDays: 7, presentDecideAtMeeting: 3, proxy: proxyOn ? { maxPerPerson: 1, lawRef: (rolesLaw.proxy && rolesLaw.proxy.ref) || null } : null, tieMeansRejection: true, chairCastingVote: false, convocationAuthorityRole: 'board.chair', alternateConvocationRole: 'board.secretary', normative_level: 'charter', source: 'organization_choice' },
+        { id: 'm-ga', bodyId: 'ga', noticeDays: notice.days, legalNoticeArticle: notice.article, quorumFraction: 0.1, quorumMinMembers: 10, quorumFloorMembers: quorumFloor, quorumProtectedFraction: 0.2, reconveneDays: 7, presentDecideAtMeeting: 3, proxy: proxyOn ? { maxPerPerson: 1, lawRef: (rolesLaw.proxy && rolesLaw.proxy.ref) || null } : null, tieMeansRejection: jurId !== 'ca-qc', chairCastingVote: jurId === 'ca-qc', convocationAuthorityRole: 'board.chair', alternateConvocationRole: 'board.secretary', normative_level: 'charter', source: 'organization_choice' },
       ].concat(single ? [] : [
-        { id: 'm-board', bodyId: 'board', noticeDays: 3, quorumFraction: 0.5, quorumOfSeats: true, tieMeansRejection: true, chairCastingVote: false, normative_level: 'bylaw', source: 'organization_choice' },
+        { id: 'm-board', bodyId: 'board', noticeDays: 3, quorumFraction: 0.5, quorumOfSeats: true, tieMeansRejection: jurId !== 'ca-qc', chairCastingVote: jurId === 'ca-qc', normative_level: 'bylaw', source: 'organization_choice' },
       ]),
       continuity: {
         termYears: term,

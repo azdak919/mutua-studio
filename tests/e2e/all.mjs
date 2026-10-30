@@ -160,7 +160,7 @@ async function checkOne(browser, j) {
         glance: t('Your co-op at a glance'),
         quorum: t('Quorum: {pct}% of members or {n} members, whichever is fewer', { pct: 10, n: 10 }),
         ac: [t('Protections against capture'), t('One member, one vote, regardless of the number of shares held.'), t('Any special powers of the founders end at the first annual meeting.'),
-          t('The assembly elects every director. No seat is reserved, founders included.'), t('A tied vote means the motion is rejected. The person in the role of {c} has no casting vote.', { c: A.humanId('board.chair', l) }),
+          t('The assembly elects every director. No seat is reserved, founders included.'), ((id === 'qc' || id === 'ca-qc') ? t('In case of a tie, the person chairing the meeting has a casting vote, as the law requires ({ref}).', { ref: l === 'fr' ? 'Loi sur les coopératives, RLRQ, c. C-67.2, art. 72 et 93' : 'Cooperatives Act, CQLR, c. C-67.2, ss. 72 and 93' }) : t('A tied vote means the motion is rejected. The person in the role of {c} has no casting vote.', { c: A.humanId('board.chair', l) })),
           t('The person in the role of {c} cannot force a vote. An item requested by the board or by 10% of members goes on the agenda.', { c: A.humanId('board.chair', l) })],
       };
       for (const nl of out.exp.noticeLangs) out.exp.noticeFirst[nl] = DI.t(nl, 'Mutua prepared this document automatically from your answers and the public laws of the chosen territory.');

@@ -515,6 +515,7 @@
     "Secretary-treasurer": "أمانة السر والخزينة",
     "Director": "عضو مجلس الإدارة",
     "Other board seats ({n}): {t}.": "مقاعد أخرى في المجلس ({n}): {t}.",
+    "In case of a tie, the person chairing the meeting has a casting vote, as the law requires ({ref}).": "عند تعادل الأصوات، يكون لرئيس الاجتماع صوت مرجّح، كما يقتضي القانون ({ref}).",
     "The co-operative may have a general manager who is not a director. The general meeting hires the general manager on the board’s recommendation, after a selection committee. The general manager attends board meetings without being a member and without a vote, and reports to the board.": "يجوز أن يكون للتعاونية مدير عام من خارج المجلس. تعيّنه الجمعية العامة بناءً على توصية المجلس، بعد عمل لجنة اختيار. يحضر المدير العام اجتماعات المجلس دون أن يكون عضوًا فيه ودون حق التصويت، ويرفع تقاريره إليه.",
     "If the role of {c} becomes vacant, the board appoints a replacement until the next assembly.": "إذا شغر دور {c}، يعيّن مجلس الإدارة شخصًا لشغله حتى الجمعية التالية.",
     "If more than half of the board seats become vacant, a members’ assembly is called within {n} days to fill them.": "إذا شغر أكثر من نصف مقاعد مجلس الإدارة، تُدعى جمعية الأعضاء خلال {n} يومًا لملئها.",
