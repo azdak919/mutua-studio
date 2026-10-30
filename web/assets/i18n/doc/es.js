@@ -515,6 +515,7 @@
     "Secretary-treasurer": "Secretaría-tesorería",
     "Director": "Vocal",
     "Other board seats ({n}): {t}.": "Otros puestos del consejo ({n}): {t}.",
+    "In case of a tie, the person chairing the meeting has a casting vote, as the law requires ({ref}).": "En caso de empate, la persona que preside la reunión tiene voto de calidad, como exige la ley ({ref}).",
     "The co-operative may have a general manager who is not a director. The general meeting hires the general manager on the board’s recommendation, after a selection committee. The general manager attends board meetings without being a member and without a vote, and reports to the board.": "La cooperativa puede tener una dirección general que no forme parte del consejo. La asamblea general la contrata por recomendación del consejo, tras un comité de selección. La persona a cargo asiste a las reuniones del consejo sin ser miembro y sin voto, y le rinde cuentas.",
     "If the role of {c} becomes vacant, the board appoints a replacement until the next assembly.": "Si el cargo de {c} queda vacante, el consejo designa a una persona para ocuparlo hasta la próxima asamblea.",
     "If more than half of the board seats become vacant, a members’ assembly is called within {n} days to fill them.": "Si quedan vacantes más de la mitad de los puestos del consejo, se convoca una asamblea de miembros en un plazo de {n} días para cubrirlos.",

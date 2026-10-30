@@ -444,6 +444,7 @@
     "Name, office and mission": "Nom, siège et mission",
     "The co-operative is called {name}. Its registered office is in {city}, {territory}.": "La coopérative s’appelle {name}. Son siège est à {city}, {territory}.",
     "Its activity: {a}.": "Son activité : {a}.",
+    "In case of a tie, the person chairing the meeting has a casting vote, as the law requires ({ref}).": "En cas de partage des voix, la personne qui préside la réunion a voix prépondérante, comme l’exige la loi ({ref}).",
     "Only the members’ assembly can change the mission (see {{ref:amendments}}).": "Seule l’assemblée des membres peut modifier la mission (voir {{ref:amendments}}).",
     "The founding assembly writes the mission.": "L’assemblée de fondation rédige la mission.",
     "Applicable law: {law}.": "Loi applicable : {law}.",

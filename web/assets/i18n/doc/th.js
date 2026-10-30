@@ -467,6 +467,7 @@
     "Secretary-treasurer": "เลขานุการและเหรัญญิก",
     "Director": "กรรมการ",
     "Other board seats ({n}): {t}.": "ที่นั่งอื่นในคณะกรรมการ ({n}): {t}",
+    "In case of a tie, the person chairing the meeting has a casting vote, as the law requires ({ref}).": "หากคะแนนเสียงเท่ากัน ผู้เป็นประธานในที่ประชุมมีเสียงชี้ขาด ตามที่กฎหมายกำหนด ({ref})",
     "The co-operative may have a general manager who is not a director. The general meeting hires the general manager on the board’s recommendation, after a selection committee. The general manager attends board meetings without being a member and without a vote, and reports to the board.": "สหกรณ์อาจมีผู้จัดการทั่วไปที่ไม่ใช่กรรมการ ที่ประชุมใหญ่เป็นผู้ว่าจ้างตามข้อเสนอของคณะกรรมการ หลังจากคณะกรรมการสรรหา ผู้จัดการทั่วไปเข้าร่วมประชุมคณะกรรมการโดยไม่เป็นกรรมการและไม่มีสิทธิออกเสียง และรายงานต่อคณะกรรมการ",
     "If the role of {c} becomes vacant, the board appoints a replacement until the next assembly.": "หากตำแหน่ง{c}ว่างลง คณะกรรมการจะแต่งตั้งผู้ดำรงตำแหน่งแทนจนถึงการประชุมใหญ่ครั้งถัดไป",
     "If more than half of the board seats become vacant, a members’ assembly is called within {n} days to fill them.": "หากที่นั่งในคณะกรรมการว่างเกินครึ่ง จะเรียกประชุมใหญ่ของสมาชิกภายใน {n} วันเพื่อเลือกผู้ดำรงตำแหน่งแทน",
