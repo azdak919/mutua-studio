@@ -24,7 +24,7 @@ jobs:
           node-version: "22"
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install chromium  # dépendances déjà sur le runner (comme verification.yml) ; apt du runner renvoie 500
       - run: sudo apt-get install -y poppler-utils
       - name: Port libre (runner partagé)
         run: echo "CI_PORT=$(python3 -c 'import socket;s=socket.socket();s.bind(("127.0.0.1",0));print(s.getsockname()[1])')" >> "$GITHUB_ENV"
