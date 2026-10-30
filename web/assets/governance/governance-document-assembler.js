@@ -1031,6 +1031,11 @@
       ]).filter(Boolean),
     };
 
+    // Voix prépondérante imposée par la loi : la charte suit la loi au lieu de l'écarter.
+    var CASTING_BY_LAW = {
+      'ca-qc': { fr: 'Loi sur les coopératives, RLRQ, c. C-67.2, art. 72 et 93', en: 'Cooperatives Act, CQLR, c. C-67.2, ss. 72 and 93' },
+    };
+    var jurLeaf = (packMeta && (packMeta.leafId || packMeta.jurisdiction)) || model.jurisdictionLeafId || '';
     out.anti_capture = {
       title: DI.pick(fr, 'Protections against capture'),
       blocks: [
@@ -1042,7 +1047,9 @@
           DI.pickF(fr, Number(term0) > 1
             ? '{n}-year terms; at most {max} consecutive terms, then a break of at least one year.'
             : '{n}-year term; at most {max} consecutive terms, then a break of at least one year.', { n: term0, max: maxCons }),
-          DI.pickF(fr, 'A tied vote means the motion is rejected. The person in the role of {c} has no casting vote.', { c: humanId('board.chair', lang) }),
+          (CASTING_BY_LAW[jurLeaf]
+            ? DI.pickF(fr, 'In case of a tie, the person chairing the meeting has a casting vote, as the law requires ({ref}).', { ref: CASTING_BY_LAW[jurLeaf][fr ? 'fr' : 'en'] })
+            : DI.pickF(fr, 'A tied vote means the motion is rejected. The person in the role of {c} has no casting vote.', { c: humanId('board.chair', lang) })),
           DI.pickF(fr, 'The person in the role of {c} cannot force a vote. An item requested by the board or by 10% of members goes on the agenda.', { c: humanId('board.chair', lang) }),
           DI.pick(fr, 'Amending the mission or the bylaws requires two thirds of votes cast at the assembly; dissolution or conversion into another type of company requires three quarters.'),
         ]),
@@ -1241,11 +1248,26 @@
     var tl = ANNEX_TITLE[mainL] ? ANNEX_TITLE[mainL][annexLang] : DI.t(mainL, ANNEX_TITLE.en[annexLang] || ('Annex — ' + annexLang));
     var add = [];
     var started = false;
+    // Renvois internes de l'annexe : « article 10 » devient « article A10 ».
+    var refMap = [];
+    (other.blocks || []).forEach(function (b) {
+      if (b.type === 'h1' && b.n != null && b.n !== '' && b.title) {
+        refMap.push([DI.t(annexLang, 'article {n}, “{t}”', { n: b.n, t: b.title }), DI.t(annexLang, 'article {n}, “{t}”', { n: 'A' + b.n, t: b.title })]);
+      }
+    });
+    function annexRefs(text) {
+      if (typeof text !== 'string') return text;
+      refMap.forEach(function (p) { text = text.split(p[0]).join(p[1]); });
+      return text;
+    }
     (other.blocks || []).forEach(function (b) {
       if (b.type === 'h1') started = true;
       if (!started) return;
       if (b.type === 'docHeader' || b.type === 'toc' || b.type === 'legalNotice' || b.type === 'docFooter') return;
       var c = Object.assign({}, b, { lang: annexLang });
+      if (c.text) c.text = annexRefs(c.text);
+      if (c.items) c.items = c.items.map(annexRefs);
+      if (c.rows) c.rows = c.rows.map(function (row) { return Array.isArray(row) ? row.map(annexRefs) : row; });
       if (c.type === 'h1' && c.n != null && c.n !== '') c.n = 'A' + c.n;
       if (c.type === 'h2' && /^\d+\./.test(String(c.n || ''))) c.n = 'A' + c.n;
       add.push(c);

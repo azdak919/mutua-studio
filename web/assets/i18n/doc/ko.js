@@ -508,6 +508,7 @@
     "Secretary-treasurer": "서기 겸 회계",
     "Director": "이사",
     "Other board seats ({n}): {t}.": "이사회의 기타 자리({n}): {t}.",
+    "In case of a tie, the person chairing the meeting has a casting vote, as the law requires ({ref}).": "가부동수인 경우 법률이 정한 바에 따라 회의를 주재하는 사람이 결정권을 가집니다({ref}).",
     "The co-operative may have a general manager who is not a director. The general meeting hires the general manager on the board’s recommendation, after a selection committee. The general manager attends board meetings without being a member and without a vote, and reports to the board.": "협동조합은 이사가 아닌 총괄 관리자를 둘 수 있습니다. 총회는 선발위원회를 거쳐 이사회의 추천에 따라 총괄 관리자를 채용합니다. 총괄 관리자는 이사회 구성원이 아니며 의결권 없이 회의에 참석하고 이사회에 보고합니다.",
     "If the role of {c} becomes vacant, the board appoints a replacement until the next assembly.": "{c} 직책이 공석이 되면 이사회가 다음 총회까지 그 직책을 맡을 사람을 지정합니다.",
     "If more than half of the board seats become vacant, a members’ assembly is called within {n} days to fill them.": "이사회 자리의 절반 이상이 공석이 되면 {n}일 이내에 조합원 총회를 소집하여 충원합니다.",
