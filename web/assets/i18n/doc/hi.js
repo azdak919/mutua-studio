@@ -467,7 +467,7 @@
     "Secretary-treasurer": "सचिव-कोषाध्यक्ष",
     "Director": "निदेशक",
     "Other board seats ({n}): {t}.": "बोर्ड की अन्य सीटें ({n}): {t}।",
-    "The board may appoint a general manager who is not a director. The general manager has no vote on the board, attends its meetings when invited and reports to it.": "बोर्ड एक महाप्रबंधक नियुक्त कर सकता है जो निदेशक नहीं है। महाप्रबंधक को बोर्ड में मत का अधिकार नहीं है, वह बुलाए जाने पर बैठकों में आता है और बोर्ड को जवाबदेह है।",
+    "The co-operative may have a general manager who is not a director. The general meeting hires the general manager on the board’s recommendation, after a selection committee. The general manager attends board meetings without being a member and without a vote, and reports to the board.": "सहकारी समिति में एक महाप्रबंधक हो सकता है जो निदेशक नहीं है। आम सभा चयन समिति के बाद बोर्ड की सिफ़ारिश पर महाप्रबंधक की नियुक्ति करती है। महाप्रबंधक सदस्य बने बिना और मत के अधिकार के बिना बोर्ड की बैठकों में आता है और बोर्ड को जवाबदेह है।",
     "If the role of {c} becomes vacant, the board appoints a replacement until the next assembly.": "यदि {c} की भूमिका रिक्त हो जाए, तो बोर्ड अगली सभा तक उसे निभाने के लिए एक व्यक्ति नियुक्त करता है।",
     "If more than half of the board seats become vacant, a members’ assembly is called within {n} days to fill them.": "यदि बोर्ड की आधी से अधिक सीटें रिक्त हो जाएँ, तो उन्हें भरने के लिए {n} दिनों के भीतर सदस्यों की सभा बुलाई जाती है।",
     "The board chooses among its directors: {list}.": "बोर्ड अपने सदस्यों में से चुनता है: {list}।",

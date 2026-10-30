@@ -119,7 +119,7 @@ try {
   ok(/The board chooses among its directors: Chair, Vice-chair, Secretary-treasurer\./.test(cmbOn.txt), 'YT : le poste combiné doit remplacer Secrétariat et Trésorerie');
   ok(/Chair and Secretary-treasurer/.test(cmbOn.txt), 'YT : le cumul interdit doit viser le poste combiné');
   ok(new RegExp('Other board seats \\(' + (big - 3) + '\\): Steward\\.').test(cmbOn.txt), 'YT : le titre renommé des autres sièges doit apparaître');
-  ok(/may appoint a general manager who is not a director\. The general manager has no vote on the board/.test(cmbOn.txt), 'YT : clause de direction générale absente alors que cochée');
+  ok(/may have a general manager who is not a director\. The general meeting hires the general manager on the board’s recommendation, after a selection committee\. The general manager attends board meetings without being a member and without a vote/.test(cmbOn.txt), 'YT : clause de direction générale absente alors que cochée');
   ok(cmbOn.covered === cmbOn.total, `YT (poste combiné) : résilience ${cmbOn.covered}/${cmbOn.total}, lacunes ${cmbOn.gaps.join(', ')}`);
   await setForm(page, { 'role-combine-st': false, 'gov-general-manager': false, 'role-other-title': '', 'nb-admin': '3', fondateurs: '' });
 
