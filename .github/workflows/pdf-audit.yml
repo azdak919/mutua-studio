@@ -24,8 +24,22 @@ jobs:
           node-version: "22"
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      - run: sudo apt-get install -y poppler-utils
+      - run: npx playwright install chromium
+      # Les dépendances système ne s'installent via apt que si elles manquent :
+      # le runner auto-hébergé les a déjà, et un miroir apt en panne (erreur 500)
+      # ne doit plus faire échouer l'audit.
+      - name: Dépendances système (si absentes)
+        run: |
+          if [ "$RUNNER_ENVIRONMENT" = "github-hosted" ]; then
+            npx playwright install-deps chromium
+          fi
+          if ! command -v pdftotext >/dev/null; then
+            for i in 1 2 3; do
+              sudo apt-get update && sudo apt-get install -y poppler-utils && break
+              sleep 15
+            done
+            command -v pdftotext >/dev/null
+          fi
       - name: Port libre (runner partagé)
         run: echo "CI_PORT=$(python3 -c 'import socket;s=socket.socket();s.bind(("127.0.0.1",0));print(s.getsockname()[1])')" >> "$GITHUB_ENV"
 
