@@ -508,6 +508,7 @@
     "Secretary-treasurer": "秘书兼财务",
     "Director": "理事",
     "Other board seats ({n}): {t}.": "理事会其他席位（{n}）：{t}。",
+    "In case of a tie, the person chairing the meeting has a casting vote, as the law requires ({ref}).": "票数相等时，会议主持人有决定票，这是法律的要求（{ref}）。",
     "The co-operative may have a general manager who is not a director. The general meeting hires the general manager on the board’s recommendation, after a selection committee. The general manager attends board meetings without being a member and without a vote, and reports to the board.": "合作社可以设一名非理事的总经理。总经理由社员大会根据理事会的推荐，经遴选委员会程序后聘用。总经理列席理事会会议，但不是理事，也没有表决权，并向理事会负责。",
     "If the role of {c} becomes vacant, the board appoints a replacement until the next assembly.": "如{c}职务出缺，理事会指定一人担任，直至下一次大会。",
     "If more than half of the board seats become vacant, a members’ assembly is called within {n} days to fill them.": "如理事会过半席位出缺，应在{n}天内召集成员大会进行补选。",

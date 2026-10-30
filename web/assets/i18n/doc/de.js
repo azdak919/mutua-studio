@@ -513,6 +513,7 @@
     "Secretary-treasurer": "Schriftführung und Kasse",
     "Director": "Vorstandsmitglied",
     "Other board seats ({n}): {t}.": "Weitere Sitze im Vorstand ({n}): {t}.",
+    "In case of a tie, the person chairing the meeting has a casting vote, as the law requires ({ref}).": "Bei Stimmengleichheit entscheidet die Stimme der Sitzungsleitung, wie es das Gesetz verlangt ({ref}).",
     "The co-operative may have a general manager who is not a director. The general meeting hires the general manager on the board’s recommendation, after a selection committee. The general manager attends board meetings without being a member and without a vote, and reports to the board.": "Die Genossenschaft kann eine Geschäftsführung haben, die nicht dem Vorstand angehört. Die Generalversammlung stellt sie auf Empfehlung des Vorstands nach einem Auswahlausschuss ein. Sie nimmt an den Vorstandssitzungen ohne Mitgliedschaft und ohne Stimmrecht teil und berichtet dem Vorstand.",
     "If the role of {c} becomes vacant, the board appoints a replacement until the next assembly.": "Wird die Funktion {c} frei, bestimmt der Vorstand bis zur nächsten Versammlung eine Person dafür.",
     "If more than half of the board seats become vacant, a members’ assembly is called within {n} days to fill them.": "Wird mehr als die Hälfte der Vorstandssitze frei, wird innerhalb von {n} Tagen eine Mitgliederversammlung einberufen, um sie zu besetzen.",
