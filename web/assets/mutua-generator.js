@@ -1974,6 +1974,43 @@
     main.appendChild(shell);
   }
 
+  // Index local des villes (GeoNames, CC BY 4.0) : capitale puis plus grandes villes.
+  let CITY_INDEX = null;
+  function loadCityIndex() {
+    if (!CITY_INDEX) {
+      CITY_INDEX = fetch(new URL('assets/jurisdictions/cities.json', document.baseURI || location.href).href)
+        .then((r) => (r.ok ? r.json() : {}))
+        .catch(() => ({}));
+    }
+    return CITY_INDEX;
+  }
+  function uiLangNow(jurKey) {
+    return (document.documentElement.lang || getJurMeta(jurKey).uiLang || 'en').split('-')[0];
+  }
+  function countryName(cc, lang) {
+    try { return new Intl.DisplayNames([lang, 'en'], { type: 'region' }).of(cc) || cc; } catch (_) { return cc; }
+  }
+  /** Début de mot : « mont » trouve « Montréal » et « Saint-Mont », pas « Lamont ». */
+  function cityStartsWith(name, q) {
+    const n = normKey(name), k = normKey(q);
+    if (!k) return true;
+    return n.indexOf(k) === 0 || n.split(/[\s\-'’.]+/).some((w) => w.indexOf(k) === 0);
+  }
+  function localCities(idx, jurKey, q, max) {
+    const list = (idx && idx[jurKey]) || [];
+    const cc = (idx && idx._cc && idx._cc[jurKey]) || '';
+    const lang = uiLangNow(jurKey);
+    const country = cc ? countryName(cc, lang) : '';
+    return list.filter((c) => cityStartsWith(c[0], q)).slice(0, max || 8).map((c) => ({
+      city: c[0],
+      regionName: c[1] || '',
+      meta: [c[1], country].filter(Boolean).join(', '),
+      capital: c[2] === 1,
+    }));
+  }
+  if (typeof module !== 'undefined' && module.exports) module.exports.__cityHelpers = { cityStartsWith: cityStartsWith };
+  global.MutuaCityIndex = { load: loadCityIndex, local: localCities, startsWith: cityStartsWith };
+
   function enhanceCityField(jurKey) {
     const cityInput = document.getElementById('siege-ville');
     if (!cityInput || cityInput.dataset.geoReady === '1') return;
@@ -2030,11 +2067,64 @@
       list.innerHTML = '';
     }
 
-    function showResults(results) {
+    function pickLocal(item) {
+      cityInput.value = item.city;
+      const region = matchRegionFromText(item.regionName, jurKey);
+      const regionEl = document.getElementById('region-admin');
+      if (region) setRegionField(region);
+      else if (regionEl && regionEl.tagName !== 'SELECT' && !(regionEl.value || '').trim() && item.regionName) regionEl.value = item.regionName;
+      hideList();
+      cityInput.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+
+    function renderLocal(items, keep) {
+      if (!keep) list.innerHTML = '';
+      items.forEach((it) => {
+        const li = document.createElement('li');
+        li.className = 'city-suggestions__local';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('role', 'option');
+        const cityEl = document.createElement('span');
+        cityEl.className = 'city-suggestions__name';
+        cityEl.dir = 'auto';
+        cityEl.textContent = it.city;
+        const metaEl = document.createElement('span');
+        metaEl.className = 'city-suggestions__meta';
+        metaEl.dir = 'auto';
+        metaEl.textContent = it.meta;
+        btn.appendChild(cityEl);
+        btn.appendChild(metaEl);
+        btn.addEventListener('mousedown', (e) => e.preventDefault());
+        btn.addEventListener('click', () => pickLocal(it));
+        li.appendChild(btn);
+        list.appendChild(li);
+      });
+      list.hidden = !list.children.length;
+    }
+
+    async function showDefaults() {
+      const idx = await loadCityIndex();
+      if (document.activeElement !== cityInput) return;
+      const q = cityInput.value.trim();
+      const items = localCities(idx, jurKey, q, 8);
+      if (items.length) renderLocal(items);
+      else if (!q) hideList();
+    }
+
+    cityInput.addEventListener('focus', () => { if (!cityInput.value.trim()) showDefaults(); });
+
+    function showResults(results, localItems) {
       lastResults = results || [];
       list.innerHTML = '';
+      const seen = {};
+      if (localItems && localItems.length) {
+        renderLocal(localItems, true);
+        localItems.forEach((it) => { seen[normKey(it.city)] = 1; });
+        lastResults = lastResults.filter((r) => !seen[normKey(cityLabelFromResult(r))]);
+      }
       if (!lastResults.length) {
-        hideList();
+        if (!list.children.length) hideList();
         return;
       }
       lastResults.forEach((r, i) => {
@@ -2050,9 +2140,13 @@
         const metaEl = document.createElement('span');
         metaEl.className = 'city-suggestions__meta';
         // Région seule (sans répéter le nom de la ville).
+        const ad = r.address || {};
         const parts = String(r.display_name || '').split(',').map((x) => x.trim()).filter(Boolean);
-        if (parts.length && normKey(parts[0]) === normKey(city)) parts.shift();
-        metaEl.textContent = parts.join(', ');
+        const regionTxt = ad.state || ad.province || ad.region || ad.state_district || (parts.length > 2 ? parts[parts.length - 2] : '');
+        const countryTxt = ad.country || (parts.length > 1 ? parts[parts.length - 1] : '');
+        metaEl.textContent = [regionTxt, countryTxt].filter((x, k, arr) => x && arr.indexOf(x) === k && normKey(x) !== normKey(city)).join(', ');
+        cityEl.dir = 'auto';
+        metaEl.dir = 'auto';
         btn.appendChild(cityEl);
         btn.appendChild(metaEl);
         btn.addEventListener('click', () => {
@@ -2083,16 +2177,20 @@
     }
 
     async function search(q) {
+      const idx = await loadCityIndex();
+      const local = localCities(idx, jurKey, q, 8);
       if (!q || q.length < 2) {
-        hideList();
+        if (document.activeElement === cityInput && local.length) renderLocal(local);
+        else hideList();
         return;
       }
+      if (stillTyping(q)) renderLocal(local);
       try {
         const results = await nominatimSearch(q + ', ' + (getJurMeta(jurKey).province || ''), jurKey);
         if (!stillTyping(q)) return;
-        showResults(rankCityResults(results, q, jurKey));
+        showResults(rankCityResults(results, q, jurKey), localCities(idx, jurKey, q, 8));
       } catch (_) {
-        if (stillTyping(q)) showResults(rankCityResults([], q, jurKey));
+        if (stillTyping(q)) showResults(rankCityResults([], q, jurKey), local);
         else hideList();
       }
     }
@@ -2100,6 +2198,7 @@
     cityInput.addEventListener('input', () => {
       clearTimeout(timer);
       const q = cityInput.value.trim();
+      if (CITY_INDEX) CITY_INDEX.then((idx) => { if (stillTyping(q)) { const l = localCities(idx, jurKey, q, 8); if (l.length) renderLocal(l); else if (!q) hideList(); } });
       timer = setTimeout(() => search(q), 380);
     });
 
