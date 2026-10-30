@@ -508,7 +508,7 @@
     "Secretary-treasurer": "Sekretarz-skarbnik",
     "Director": "Członek zarządu",
     "Other board seats ({n}): {t}.": "Pozostałe miejsca w zarządzie ({n}): {t}.",
-    "The board may appoint a general manager who is not a director. The general manager has no vote on the board, attends its meetings when invited and reports to it.": "Zarząd może powołać dyrektora generalnego spoza zarządu. Dyrektor generalny nie ma głosu w zarządzie, uczestniczy w posiedzeniach na zaproszenie i odpowiada przed zarządem.",
+    "The co-operative may have a general manager who is not a director. The general meeting hires the general manager on the board’s recommendation, after a selection committee. The general manager attends board meetings without being a member and without a vote, and reports to the board.": "Spółdzielnia może mieć dyrektora generalnego spoza zarządu. Walne zgromadzenie zatrudnia go na wniosek zarządu, po pracach komisji rekrutacyjnej. Dyrektor generalny uczestniczy w posiedzeniach zarządu, nie będąc jego członkiem i nie mając głosu, oraz odpowiada przed zarządem.",
     "If the role of {c} becomes vacant, the board appoints a replacement until the next assembly.": "Jeśli funkcja {c} zostanie zwolniona, zarząd wyznacza osobę, która ją pełni do następnego zgromadzenia.",
     "If more than half of the board seats become vacant, a members’ assembly is called within {n} days to fill them.": "Jeśli zwolni się ponad połowa miejsc w zarządzie, w ciągu {n} dni zwołuje się zgromadzenie członków w celu ich obsadzenia.",
     "The board chooses among its directors: {list}.": "Zarząd wybiera spośród swoich członków: {list}.",

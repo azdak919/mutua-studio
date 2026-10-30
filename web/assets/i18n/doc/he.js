@@ -508,7 +508,7 @@
     "Secretary-treasurer": "מזכירות וגזברות",
     "Director": "חבר/ת הנהלה",
     "Other board seats ({n}): {t}.": "מושבים נוספים בהנהלה ({n}): {t}.",
-    "The board may appoint a general manager who is not a director. The general manager has no vote on the board, attends its meetings when invited and reports to it.": "ההנהלה רשאית למנות מנהל/ת כללי/ת שאינו/ה חבר/ת הנהלה. למנהל/ת הכללי/ת אין זכות הצבעה בהנהלה, הוא/היא משתתף/ת בישיבות לפי הזמנה ומדווח/ת להנהלה.",
+    "The co-operative may have a general manager who is not a director. The general meeting hires the general manager on the board’s recommendation, after a selection committee. The general manager attends board meetings without being a member and without a vote, and reports to the board.": "לקואופרטיב יכול להיות מנהל/ת כללי/ת שאינו/ה חבר/ת הנהלה. האסיפה הכללית מעסיקה אותו/ה לפי המלצת ההנהלה, לאחר ועדת בחירה. המנהל/ת הכללי/ת משתתף/ת בישיבות ההנהלה בלי להיות חבר/ה ובלי זכות הצבעה, ומדווח/ת להנהלה.",
     "If the role of {c} becomes vacant, the board appoints a replacement until the next assembly.": "אם תפקיד {c} מתפנה, ההנהלה ממנה אדם למלא אותו עד האסיפה הבאה.",
     "If more than half of the board seats become vacant, a members’ assembly is called within {n} days to fill them.": "אם יותר ממחצית המושבים בהנהלה מתפנים, אסיפת חברים מכונסת בתוך {n} ימים כדי לאייש אותם.",
     "The board chooses among its directors: {list}.": "ההנהלה בוחרת מבין חבריה: {list}.",

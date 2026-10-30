@@ -506,7 +506,7 @@
     "Secretary-treasurer": "Γραμματεία-ταμείο",
     "Director": "Μέλος του συμβουλίου",
     "Other board seats ({n}): {t}.": "Άλλες θέσεις στο συμβούλιο ({n}): {t}.",
-    "The board may appoint a general manager who is not a director. The general manager has no vote on the board, attends its meetings when invited and reports to it.": "Το συμβούλιο μπορεί να διορίσει γενική διεύθυνση εκτός συμβουλίου. Η γενική διεύθυνση δεν έχει ψήφο στο συμβούλιο, παρίσταται στις συνεδριάσεις όταν καλείται και λογοδοτεί σε αυτό.",
+    "The co-operative may have a general manager who is not a director. The general meeting hires the general manager on the board’s recommendation, after a selection committee. The general manager attends board meetings without being a member and without a vote, and reports to the board.": "Ο συνεταιρισμός μπορεί να έχει γενική διεύθυνση εκτός συμβουλίου. Η γενική συνέλευση την προσλαμβάνει με σύσταση του συμβουλίου, ύστερα από επιτροπή επιλογής. Η γενική διεύθυνση παρίσταται στις συνεδριάσεις του συμβουλίου χωρίς να είναι μέλος και χωρίς ψήφο, και λογοδοτεί σε αυτό.",
     "If the role of {c} becomes vacant, the board appoints a replacement until the next assembly.": "Αν ο ρόλος {c} κενωθεί, το συμβούλιο ορίζει πρόσωπο να τον ασκεί έως την επόμενη συνέλευση.",
     "If more than half of the board seats become vacant, a members’ assembly is called within {n} days to fill them.": "Αν κενωθούν περισσότερες από τις μισές θέσεις του συμβουλίου, συγκαλείται συνέλευση των μελών εντός {n} ημερών για την πλήρωσή τους.",
     "The board chooses among its directors: {list}.": "Το συμβούλιο επιλέγει μεταξύ των μελών του: {list}.",
