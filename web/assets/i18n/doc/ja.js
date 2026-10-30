@@ -515,7 +515,7 @@
     "Secretary-treasurer": "書記兼会計",
     "Director": "理事",
     "Other board seats ({n}): {t}.": "その他の理事会の席（{n}）：{t}。",
-    "The board may appoint a general manager who is not a director. The general manager has no vote on the board, attends its meetings when invited and reports to it.": "理事会は、理事ではない総支配人を任命できます。総支配人は理事会で議決権を持たず、招かれたときに会議に出席し、理事会に報告します。",
+    "The co-operative may have a general manager who is not a director. The general meeting hires the general manager on the board’s recommendation, after a selection committee. The general manager attends board meetings without being a member and without a vote, and reports to the board.": "協同組合は、理事ではない総支配人を置くことができます。総会は、選考委員会を経て、理事会の推薦に基づき総支配人を雇用します。総支配人は理事会の構成員ではなく議決権も持たずに会議に出席し、理事会に報告します。",
     "If the role of {c} becomes vacant, the board appoints a replacement until the next assembly.": "{c}の役職が空席になった場合、理事会は次の総会まで代わりの者を選任します。",
     "If more than half of the board seats become vacant, a members’ assembly is called within {n} days to fill them.": "理事会の席の半数を超えて空席になった場合、{n}日以内に組合員総会を招集して補充します。",
     "The board chooses among its directors: {list}.": "理事会は理事の中から次の役職を選びます：{list}。",

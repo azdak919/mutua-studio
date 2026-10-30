@@ -530,7 +530,7 @@
     "Secretary-treasurer": "Secretaria-tresoreria",
     "Director": "Vocal",
     "Other board seats ({n}): {t}.": "Altres llocs del consell ({n}): {t}.",
-    "The board may appoint a general manager who is not a director. The general manager has no vote on the board, attends its meetings when invited and reports to it.": "El consell pot nomenar una direcció general que no en formi part. La persona a càrrec de la direcció general no hi té vot, assisteix a les reunions quan se la convida i li ret comptes.",
+    "The co-operative may have a general manager who is not a director. The general meeting hires the general manager on the board’s recommendation, after a selection committee. The general manager attends board meetings without being a member and without a vote, and reports to the board.": "La cooperativa pot tenir una direcció general que no formi part del consell. L’assemblea general la contracta per recomanació del consell, després d’un comitè de selecció. La persona a càrrec assisteix a les reunions del consell sense ser-ne membre i sense vot, i li ret comptes.",
     "If the role of {c} becomes vacant, the board appoints a replacement until the next assembly.": "Si el càrrec de {c} queda vacant, el consell designa una persona per ocupar-lo fins a la propera assemblea.",
     "If more than half of the board seats become vacant, a members’ assembly is called within {n} days to fill them.": "Si queden vacants més de la meitat dels llocs del consell, es convoca una assemblea de membres en un termini de {n} dies per cobrir-los.",
     "The board chooses among its directors: {list}.": "El consell tria entre els seus membres: {list}.",

@@ -513,7 +513,7 @@
     "Secretary-treasurer": "Secretaria-tesouraria",
     "Director": "Vogal",
     "Other board seats ({n}): {t}.": "Outros lugares do conselho ({n}): {t}.",
-    "The board may appoint a general manager who is not a director. The general manager has no vote on the board, attends its meetings when invited and reports to it.": "O conselho pode nomear uma direção-geral que não faça parte do conselho. Quem a exerce não tem voto no conselho, assiste às reuniões quando convidado e presta-lhe contas.",
+    "The co-operative may have a general manager who is not a director. The general meeting hires the general manager on the board’s recommendation, after a selection committee. The general manager attends board meetings without being a member and without a vote, and reports to the board.": "A cooperativa pode ter uma direção-geral que não faça parte do conselho. A assembleia geral contrata-a por recomendação do conselho, após um comité de seleção. Quem a exerce assiste às reuniões do conselho sem ser membro e sem voto, e presta-lhe contas.",
     "If the role of {c} becomes vacant, the board appoints a replacement until the next assembly.": "Se o cargo de {c} ficar vago, o conselho designa uma pessoa para o ocupar até à próxima assembleia.",
     "If more than half of the board seats become vacant, a members’ assembly is called within {n} days to fill them.": "Se mais de metade dos lugares do conselho ficarem vagos, é convocada uma assembleia de membros no prazo de {n} dias para os preencher.",
     "The board chooses among its directors: {list}.": "O conselho escolhe entre os seus membros: {list}.",
