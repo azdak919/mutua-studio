@@ -508,7 +508,7 @@
     "Secretary-treasurer": "Секретарь-казначей",
     "Director": "Член правления",
     "Other board seats ({n}): {t}.": "Другие места в правлении ({n}): {t}.",
-    "The board may appoint a general manager who is not a director. The general manager has no vote on the board, attends its meetings when invited and reports to it.": "Правление может назначить генерального директора, не входящего в правление. Генеральный директор не голосует в правлении, участвует в заседаниях по приглашению и подотчётен правлению.",
+    "The co-operative may have a general manager who is not a director. The general meeting hires the general manager on the board’s recommendation, after a selection committee. The general manager attends board meetings without being a member and without a vote, and reports to the board.": "Кооператив может иметь генерального директора, не входящего в правление. Общее собрание нанимает его по рекомендации правления после работы отборочной комиссии. Генеральный директор участвует в заседаниях правления, не являясь его членом и без права голоса, и подотчётен правлению.",
     "If the role of {c} becomes vacant, the board appoints a replacement until the next assembly.": "Если должность «{c}» становится вакантной, правление назначает человека на неё до следующего собрания.",
     "If more than half of the board seats become vacant, a members’ assembly is called within {n} days to fill them.": "Если вакантными становятся более половины мест в правлении, в течение {n} дней созывается общее собрание для их заполнения.",
     "The board chooses among its directors: {list}.": "Правление избирает из своего состава: {list}.",

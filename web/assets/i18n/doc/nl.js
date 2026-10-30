@@ -514,7 +514,7 @@
     "Secretary-treasurer": "Secretaris-penningmeester",
     "Director": "Bestuurslid",
     "Other board seats ({n}): {t}.": "Overige bestuurszetels ({n}): {t}.",
-    "The board may appoint a general manager who is not a director. The general manager has no vote on the board, attends its meetings when invited and reports to it.": "Het bestuur kan een algemeen directeur benoemen die geen bestuurslid is. Deze heeft geen stem in het bestuur, woont vergaderingen bij op uitnodiging en legt verantwoording af aan het bestuur.",
+    "The co-operative may have a general manager who is not a director. The general meeting hires the general manager on the board’s recommendation, after a selection committee. The general manager attends board meetings without being a member and without a vote, and reports to the board.": "De coöperatie kan een algemeen directeur hebben die geen bestuurslid is. De algemene vergadering neemt deze aan op aanbeveling van het bestuur, na een selectiecommissie. De directeur woont bestuursvergaderingen bij zonder lid te zijn en zonder stem, en legt verantwoording af aan het bestuur.",
     "If the role of {c} becomes vacant, the board appoints a replacement until the next assembly.": "Als de functie {c} vrijkomt, wijst het bestuur tot de volgende vergadering iemand aan.",
     "If more than half of the board seats become vacant, a members’ assembly is called within {n} days to fill them.": "Als meer dan de helft van de bestuurszetels vrijkomt, wordt binnen {n} dagen een ledenvergadering bijeengeroepen om ze te vullen.",
     "The board chooses among its directors: {list}.": "Het bestuur kiest uit zijn leden: {list}.",

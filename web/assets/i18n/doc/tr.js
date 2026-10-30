@@ -467,7 +467,7 @@
     "Secretary-treasurer": "Sekreter-sayman",
     "Director": "Yönetim kurulu üyesi",
     "Other board seats ({n}): {t}.": "Yönetim kurulundaki diğer koltuklar ({n}): {t}.",
-    "The board may appoint a general manager who is not a director. The general manager has no vote on the board, attends its meetings when invited and reports to it.": "Yönetim kurulu, kurul üyesi olmayan bir genel müdür atayabilir. Genel müdürün kurulda oy hakkı yoktur, davet edildiğinde toplantılara katılır ve kurula hesap verir.",
+    "The co-operative may have a general manager who is not a director. The general meeting hires the general manager on the board’s recommendation, after a selection committee. The general manager attends board meetings without being a member and without a vote, and reports to the board.": "Kooperatifin, yönetim kurulu üyesi olmayan bir genel müdürü olabilir. Genel kurul, bir seçim komitesinin ardından yönetim kurulunun önerisiyle genel müdürü işe alır. Genel müdür kurul toplantılarına üye olmadan ve oy hakkı olmadan katılır ve kurula hesap verir.",
     "If the role of {c} becomes vacant, the board appoints a replacement until the next assembly.": "{c} görevi boşalırsa, yönetim kurulu bir sonraki genel kurula kadar bu görevi üstlenecek bir kişi belirler.",
     "If more than half of the board seats become vacant, a members’ assembly is called within {n} days to fill them.": "Yönetim kurulu koltuklarının yarısından fazlası boşalırsa, bunları doldurmak için {n} gün içinde üyeler genel kurulu toplanır.",
     "The board chooses among its directors: {list}.": "Yönetim kurulu kendi üyeleri arasından seçer: {list}.",

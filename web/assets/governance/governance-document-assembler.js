@@ -1012,7 +1012,7 @@
       officerBlocks.push(P(DI.pickF(fr, 'Other board seats ({n}): {t}.', { n: otherSeats, t: model.otherSeatsTitle || DI.pick(fr, 'Director') })));
     }
     if (model.generalManager) {
-      officerBlocks.push(P(DI.pick(fr, 'The board may appoint a general manager who is not a director. The general manager has no vote on the board, attends its meetings when invited and reports to it.')));
+      officerBlocks.push(P(DI.pick(fr, 'The co-operative may have a general manager who is not a director. The general meeting hires the general manager on the board’s recommendation, after a selection committee. The general manager attends board meetings without being a member and without a vote, and reports to the board.')));
     }
     out.governance = {
       title: DI.pick(fr, 'Board of directors'),
