@@ -24,8 +24,14 @@ jobs:
           node-version: "22"
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      - run: sudo apt-get install -y poppler-utils
+      # Runner auto-hébergé : dépendances système déjà présentes et miroir apt
+      # parfois indisponible, donc pas d'apt-get là-bas.
+      - if: runner.environment == 'github-hosted'
+        run: npx playwright install --with-deps chromium
+      - if: runner.environment != 'github-hosted'
+        run: npx playwright install chromium
+      - name: poppler-utils
+        run: command -v pdftotext >/dev/null || sudo apt-get install -y poppler-utils
       - name: Port libre (runner partagé)
         run: echo "CI_PORT=$(python3 -c 'import socket;s=socket.socket();s.bind(("127.0.0.1",0));print(s.getsockname()[1])')" >> "$GITHUB_ENV"
 
