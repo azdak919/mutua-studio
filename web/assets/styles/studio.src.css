@@ -55,7 +55,7 @@
   .doc-langs [hidden] { display: none; }
   .orientation-host[hidden], .orientation [hidden] { display: none; }
   .orientation { @apply mb-4 rounded-lg border bg-muted/30 p-3; }
-  .orientation__summary { @apply cursor-pointer text-sm font-medium; }
+  .orientation__summary { @apply cursor-pointer select-none text-sm font-medium py-2; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
   .orientation__form { @apply mt-3 grid gap-4; }
   .orientation__intro { @apply text-sm text-muted-foreground; }
   .orientation__q { @apply grid gap-1.5 border-0 p-0 m-0; }
