@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "13cbbd3fb549b0bddc27db0d3d387543aa2587a6",
-  "generatedAt": "2026-10-29T17:47:49Z",
+  "sourceCommit": "0b0e4aad148b7ffd1664c4001f586507712a785c",
+  "generatedAt": "2026-10-31T07:16:27Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "GR",
@@ -77,50 +77,13 @@
     ],
     "cooperative_types": [
       {
-        "id": "worker",
-        "label": "Worker co-operative",
-        "label_fr": "Coopérative de travailleurs",
-        "ir": "worker",
-        "hint": "Members work in the co-operative.",
-        "defaultMembers": {
-          "user": false,
-          "worker": true,
-          "support": false
-        },
-        "memberMode": "worker_only"
-      },
-      {
-        "id": "consumer",
-        "label": "Consumer / user co-operative",
-        "label_fr": "Coopérative de consommateurs",
-        "ir": "consumer",
-        "hint": "Members use the co-operative's goods or services.",
-        "defaultMembers": {
-          "user": true,
-          "worker": false,
-          "support": false
-        },
-        "memberMode": "user_only"
-      },
-      {
-        "id": "multi",
-        "label": "Multi-stakeholder co-operative",
-        "label_fr": "Coopérative multi-parties",
-        "ir": "multi_stakeholder",
-        "hint": "Several member classes share governance.",
-        "defaultMembers": {
-          "user": true,
-          "worker": true,
-          "support": false
-        },
-        "memberMode": "multi"
-      },
-      {
-        "id": "producer",
-        "label": "Producer co-operative",
-        "label_fr": "Coopérative de producteurs",
+        "id": "paragogikos",
+        "label": "Producers’ co-operative",
+        "label_fr": "Coopérative de production",
+        "label_el": "Παραγωγικός συνεταιρισμός",
         "ir": "producer",
-        "hint": "Members are independent producers using shared services.",
+        "hint": "Members organise production together.",
+        "legal_reference": "Νόμος 1667/1986, άρθρο 1 παρ. 2",
         "defaultMembers": {
           "user": true,
           "worker": false,
@@ -129,11 +92,73 @@
         "memberMode": "user_only"
       },
       {
-        "id": "other",
-        "label": "Other co-operative form",
-        "label_fr": "Autre forme coopérative",
+        "id": "katanalotikos",
+        "label": "Consumer co-operative",
+        "label_fr": "Coopérative de consommation",
+        "label_el": "Καταναλωτικός συνεταιρισμός",
+        "ir": "consumer",
+        "hint": "Members obtain goods for their own needs.",
+        "legal_reference": "Νόμος 1667/1986, άρθρο 1 παρ. 2",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "user_only"
+      },
+      {
+        "id": "promitheftikos",
+        "label": "Supply co-operative",
+        "label_fr": "Coopérative d’approvisionnement",
+        "label_el": "Προμηθευτικός συνεταιρισμός",
         "ir": "other",
-        "hint": "Local statute may define additional forms.",
+        "hint": "Supplies members’ professional needs.",
+        "legal_reference": "Νόμος 1667/1986, άρθρο 1 παρ. 2",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "pistotikos",
+        "label": "Credit co-operative",
+        "label_fr": "Coopérative de crédit",
+        "label_el": "Πιστωτικός συνεταιρισμός",
+        "ir": "other",
+        "hint": "Savings and credit for members.",
+        "legal_reference": "Νόμος 1667/1986, άρθρο 1 παρ. 2",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "metaforikos",
+        "label": "Transport co-operative",
+        "label_fr": "Coopérative de transport",
+        "label_el": "Μεταφορικός συνεταιρισμός",
+        "ir": "other",
+        "hint": "Members pool transport activity.",
+        "legal_reference": "Νόμος 1667/1986, άρθρο 1 παρ. 2",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "touristikos",
+        "label": "Tourism co-operative",
+        "label_fr": "Coopérative touristique",
+        "label_el": "Τουριστικός συνεταιρισμός",
+        "ir": "other",
+        "hint": "Members pool tourism activity.",
+        "legal_reference": "Νόμος 1667/1986, άρθρο 1 παρ. 2",
         "defaultMembers": {
           "user": true,
           "worker": false,
@@ -154,50 +179,13 @@
   },
   "types": [
     {
-      "id": "worker",
-      "label": "Worker co-operative",
-      "label_fr": "Coopérative de travailleurs",
-      "ir": "worker",
-      "hint": "Members work in the co-operative.",
-      "defaultMembers": {
-        "user": false,
-        "worker": true,
-        "support": false
-      },
-      "memberMode": "worker_only"
-    },
-    {
-      "id": "consumer",
-      "label": "Consumer / user co-operative",
-      "label_fr": "Coopérative de consommateurs",
-      "ir": "consumer",
-      "hint": "Members use the co-operative's goods or services.",
-      "defaultMembers": {
-        "user": true,
-        "worker": false,
-        "support": false
-      },
-      "memberMode": "user_only"
-    },
-    {
-      "id": "multi",
-      "label": "Multi-stakeholder co-operative",
-      "label_fr": "Coopérative multi-parties",
-      "ir": "multi_stakeholder",
-      "hint": "Several member classes share governance.",
-      "defaultMembers": {
-        "user": true,
-        "worker": true,
-        "support": false
-      },
-      "memberMode": "multi"
-    },
-    {
-      "id": "producer",
-      "label": "Producer co-operative",
-      "label_fr": "Coopérative de producteurs",
+      "id": "paragogikos",
+      "label": "Producers’ co-operative",
+      "label_fr": "Coopérative de production",
+      "label_el": "Παραγωγικός συνεταιρισμός",
       "ir": "producer",
-      "hint": "Members are independent producers using shared services.",
+      "hint": "Members organise production together.",
+      "legal_reference": "Νόμος 1667/1986, άρθρο 1 παρ. 2",
       "defaultMembers": {
         "user": true,
         "worker": false,
@@ -206,11 +194,73 @@
       "memberMode": "user_only"
     },
     {
-      "id": "other",
-      "label": "Other co-operative form",
-      "label_fr": "Autre forme coopérative",
+      "id": "katanalotikos",
+      "label": "Consumer co-operative",
+      "label_fr": "Coopérative de consommation",
+      "label_el": "Καταναλωτικός συνεταιρισμός",
+      "ir": "consumer",
+      "hint": "Members obtain goods for their own needs.",
+      "legal_reference": "Νόμος 1667/1986, άρθρο 1 παρ. 2",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "user_only"
+    },
+    {
+      "id": "promitheftikos",
+      "label": "Supply co-operative",
+      "label_fr": "Coopérative d’approvisionnement",
+      "label_el": "Προμηθευτικός συνεταιρισμός",
       "ir": "other",
-      "hint": "Local statute may define additional forms.",
+      "hint": "Supplies members’ professional needs.",
+      "legal_reference": "Νόμος 1667/1986, άρθρο 1 παρ. 2",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "pistotikos",
+      "label": "Credit co-operative",
+      "label_fr": "Coopérative de crédit",
+      "label_el": "Πιστωτικός συνεταιρισμός",
+      "ir": "other",
+      "hint": "Savings and credit for members.",
+      "legal_reference": "Νόμος 1667/1986, άρθρο 1 παρ. 2",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "metaforikos",
+      "label": "Transport co-operative",
+      "label_fr": "Coopérative de transport",
+      "label_el": "Μεταφορικός συνεταιρισμός",
+      "ir": "other",
+      "hint": "Members pool transport activity.",
+      "legal_reference": "Νόμος 1667/1986, άρθρο 1 παρ. 2",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "touristikos",
+      "label": "Tourism co-operative",
+      "label_fr": "Coopérative touristique",
+      "label_el": "Τουριστικός συνεταιρισμός",
+      "ir": "other",
+      "hint": "Members pool tourism activity.",
+      "legal_reference": "Νόμος 1667/1986, άρθρο 1 παρ. 2",
       "defaultMembers": {
         "user": true,
         "worker": false,
@@ -228,7 +278,7 @@
     "agricultural": "Agricultural",
     "purchasing": "Purchasing",
     "general": "Co-operative",
-    "other": "Other co-operative form"
+    "other": "Supply co-operative"
   },
   "missionLegalNote": "",
   "examples": {
@@ -290,5 +340,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:e2d5568ec808063633f6d6313db61e7232bebee4809cd741a56a0ced6fd1a81b"
+  "contentHash": "sha256:7e6ba3011eb82f21b9e7a449785a1dd4baa139e7806ac50eb08dc37e41d3ccf1"
 }

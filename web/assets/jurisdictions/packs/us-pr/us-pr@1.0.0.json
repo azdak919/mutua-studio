@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "13cbbd3fb549b0bddc27db0d3d387543aa2587a6",
-  "generatedAt": "2026-10-29T17:47:49Z",
+  "sourceCommit": "0b0e4aad148b7ffd1664c4001f586507712a785c",
+  "generatedAt": "2026-10-31T07:16:27Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "US/PR",
@@ -76,11 +76,28 @@
     ],
     "cooperative_types": [
       {
-        "id": "worker",
-        "label": "Worker co-operative",
-        "label_fr": "Coopérative de travailleurs",
+        "id": "cooperativa",
+        "label": "Cooperative",
+        "label_fr": "Coopérative",
+        "label_es": "Cooperativa",
+        "ir": "other",
+        "hint": "Single legal form: members pursue a common economic or social purpose; any member category fits.",
+        "legal_reference": "Ley 239-2004 (Ley General de Sociedades Cooperativas de Puerto Rico), art. 3.0",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "trabajo_asociado",
+        "label": "Worker cooperative",
+        "label_fr": "Coopérative de travail associé",
+        "label_es": "Cooperativa de trabajo asociado",
         "ir": "worker",
-        "hint": "Members work in the co-operative.",
+        "hint": "Members carry out productive or professional work together.",
+        "legal_reference": "Ley 239-2004 (Ley General de Sociedades Cooperativas de Puerto Rico), art. 34.0",
         "defaultMembers": {
           "user": false,
           "worker": true,
@@ -89,56 +106,34 @@
         "memberMode": "worker_only"
       },
       {
-        "id": "consumer",
-        "label": "Consumer / user co-operative",
-        "label_fr": "Coopérative de consommateurs",
-        "ir": "consumer",
-        "hint": "Members use the co-operative's goods or services.",
-        "defaultMembers": {
-          "user": true,
-          "worker": false,
-          "support": false
-        },
-        "memberMode": "user_only"
-      },
-      {
-        "id": "multi",
-        "label": "Multi-stakeholder co-operative",
-        "label_fr": "Coopérative multi-parties",
-        "ir": "multi_stakeholder",
-        "hint": "Several member classes share governance.",
-        "defaultMembers": {
-          "user": true,
-          "worker": true,
-          "support": true
-        },
-        "memberMode": "multi"
-      },
-      {
-        "id": "producer",
-        "label": "Producer co-operative",
-        "label_fr": "Coopérative de producteurs",
-        "ir": "producer",
-        "hint": "Members are independent producers using shared services.",
-        "defaultMembers": {
-          "user": true,
-          "worker": false,
-          "support": false
-        },
-        "memberMode": "user_only"
-      },
-      {
-        "id": "other",
-        "label": "Other co-operative form",
-        "label_fr": "Autre forme coopérative",
+        "id": "vivienda",
+        "label": "Housing cooperative",
+        "label_fr": "Coopérative d'habitation",
+        "label_es": "Cooperativa de vivienda",
         "ir": "other",
-        "hint": "Local statute may define additional forms.",
+        "hint": "Housing administration, purchase, construction or rental.",
+        "legal_reference": "Ley 239-2004 (Ley General de Sociedades Cooperativas de Puerto Rico), art. 35.0",
         "defaultMembers": {
           "user": true,
           "worker": false,
           "support": false
         },
         "memberMode": "free"
+      },
+      {
+        "id": "energia",
+        "label": "Electric or energy cooperative",
+        "label_fr": "Coopérative d'électricité ou d'énergie",
+        "label_es": "Cooperativa eléctrica o de energía",
+        "ir": "consumer",
+        "hint": "Meets members' energy needs.",
+        "legal_reference": "Ley 239-2004 (Ley General de Sociedades Cooperativas de Puerto Rico), art. 36.1",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "user_only"
       }
     ],
     "mission_legal_note": "",
@@ -171,11 +166,28 @@
   },
   "types": [
     {
-      "id": "worker",
-      "label": "Worker co-operative",
-      "label_fr": "Coopérative de travailleurs",
+      "id": "cooperativa",
+      "label": "Cooperative",
+      "label_fr": "Coopérative",
+      "label_es": "Cooperativa",
+      "ir": "other",
+      "hint": "Single legal form: members pursue a common economic or social purpose; any member category fits.",
+      "legal_reference": "Ley 239-2004 (Ley General de Sociedades Cooperativas de Puerto Rico), art. 3.0",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "trabajo_asociado",
+      "label": "Worker cooperative",
+      "label_fr": "Coopérative de travail associé",
+      "label_es": "Cooperativa de trabajo asociado",
       "ir": "worker",
-      "hint": "Members work in the co-operative.",
+      "hint": "Members carry out productive or professional work together.",
+      "legal_reference": "Ley 239-2004 (Ley General de Sociedades Cooperativas de Puerto Rico), art. 34.0",
       "defaultMembers": {
         "user": false,
         "worker": true,
@@ -184,56 +196,34 @@
       "memberMode": "worker_only"
     },
     {
-      "id": "consumer",
-      "label": "Consumer / user co-operative",
-      "label_fr": "Coopérative de consommateurs",
-      "ir": "consumer",
-      "hint": "Members use the co-operative's goods or services.",
-      "defaultMembers": {
-        "user": true,
-        "worker": false,
-        "support": false
-      },
-      "memberMode": "user_only"
-    },
-    {
-      "id": "multi",
-      "label": "Multi-stakeholder co-operative",
-      "label_fr": "Coopérative multi-parties",
-      "ir": "multi_stakeholder",
-      "hint": "Several member classes share governance.",
-      "defaultMembers": {
-        "user": true,
-        "worker": true,
-        "support": true
-      },
-      "memberMode": "multi"
-    },
-    {
-      "id": "producer",
-      "label": "Producer co-operative",
-      "label_fr": "Coopérative de producteurs",
-      "ir": "producer",
-      "hint": "Members are independent producers using shared services.",
-      "defaultMembers": {
-        "user": true,
-        "worker": false,
-        "support": false
-      },
-      "memberMode": "user_only"
-    },
-    {
-      "id": "other",
-      "label": "Other co-operative form",
-      "label_fr": "Autre forme coopérative",
+      "id": "vivienda",
+      "label": "Housing cooperative",
+      "label_fr": "Coopérative d'habitation",
+      "label_es": "Cooperativa de vivienda",
       "ir": "other",
-      "hint": "Local statute may define additional forms.",
+      "hint": "Housing administration, purchase, construction or rental.",
+      "legal_reference": "Ley 239-2004 (Ley General de Sociedades Cooperativas de Puerto Rico), art. 35.0",
       "defaultMembers": {
         "user": true,
         "worker": false,
         "support": false
       },
       "memberMode": "free"
+    },
+    {
+      "id": "energia",
+      "label": "Electric or energy cooperative",
+      "label_fr": "Coopérative d'électricité ou d'énergie",
+      "label_es": "Cooperativa eléctrica o de energía",
+      "ir": "consumer",
+      "hint": "Meets members' energy needs.",
+      "legal_reference": "Ley 239-2004 (Ley General de Sociedades Cooperativas de Puerto Rico), art. 36.1",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "user_only"
     }
   ],
   "typeLabels": {
@@ -245,7 +235,7 @@
     "agricultural": "agropecuaria",
     "purchasing": "de aprovisionamiento",
     "general": "",
-    "other": "Other co-operative form"
+    "other": "Cooperative"
   },
   "missionLegalNote": "",
   "examples": {
@@ -310,5 +300,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:456276e89bcc7968ea9ede18f9d9b2ba0ada563782c88ae1c0d0bded0bae6625"
+  "contentHash": "sha256:688f1abcc8e6792c6a8599e9d704cb4cf3c21c0e0d33d59c36463e5832d6ca3e"
 }

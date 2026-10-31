@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "25bf147b581a924ff18d27720ea31412ecd0af19",
-  "generatedAt": "2026-10-30T22:57:36Z",
+  "sourceCommit": "0b0e4aad148b7ffd1664c4001f586507712a785c",
+  "generatedAt": "2026-10-31T07:16:27Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "ES/CT",
@@ -77,11 +77,148 @@
     ],
     "cooperative_types": [
       {
+        "id": "agrifood",
+        "label": "Agricultural / agri-food co-operative",
+        "label_fr": "Coopérative agricole / agroalimentaire",
+        "label_ca": "Cooperatives agràries",
+        "ir": "producer",
+        "hint": "Clase prevista por la ley: Cooperatives agràries.",
+        "legal_reference": "Llei 12/2015, del 9 de juliol, de cooperatives, art. 109.1 a)",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "user_only"
+      },
+      {
+        "id": "sea",
+        "label": "Sea co-operative",
+        "label_fr": "Coopérative de la mer",
+        "label_ca": "Cooperatives marítimes, fluvials i lacustres",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperatives marítimes, fluvials i lacustres.",
+        "legal_reference": "Llei 12/2015, del 9 de juliol, de cooperatives, art. 109.1 b)",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "insurance",
+        "label": "Insurance co-operative",
+        "label_fr": "Coopérative d’assurance",
+        "label_ca": "Cooperatives d'assegurances",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperatives d'assegurances.",
+        "legal_reference": "Llei 12/2015, del 9 de juliol, de cooperatives, art. 109.1 c)",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "consumer",
+        "label": "Consumer and user co-operative",
+        "label_fr": "Coopérative de consommateurs et d’usagers",
+        "label_ca": "Cooperatives de consumidors i usuaris",
+        "ir": "consumer",
+        "hint": "Clase prevista por la ley: Cooperatives de consumidors i usuaris.",
+        "legal_reference": "Llei 12/2015, del 9 de juliol, de cooperatives, art. 109.1 d)",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "user_only"
+      },
+      {
+        "id": "credit",
+        "label": "Credit co-operative",
+        "label_fr": "Coopérative de crédit",
+        "label_ca": "Cooperatives de crèdit",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperatives de crèdit.",
+        "legal_reference": "Llei 12/2015, del 9 de juliol, de cooperatives, art. 109.1 e)",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "education",
+        "label": "Education co-operative",
+        "label_fr": "Coopérative d’enseignement",
+        "label_ca": "Cooperatives d'ensenyament",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperatives d'ensenyament.",
+        "legal_reference": "Llei 12/2015, del 9 de juliol, de cooperatives, art. 109.1 f)",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "housing",
+        "label": "Housing co-operative",
+        "label_fr": "Coopérative d’habitation",
+        "label_ca": "Cooperatives d'habitatges",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperatives d'habitatges.",
+        "legal_reference": "Llei 12/2015, del 9 de juliol, de cooperatives, art. 109.1 g)",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "health",
+        "label": "Health-care co-operative",
+        "label_fr": "Coopérative sanitaire",
+        "label_ca": "Cooperatives sanitàries",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperatives sanitàries.",
+        "legal_reference": "Llei 12/2015, del 9 de juliol, de cooperatives, art. 109.1 h)",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "services",
+        "label": "Services co-operative",
+        "label_fr": "Coopérative de services",
+        "label_ca": "Cooperatives de serveis",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperatives de serveis.",
+        "legal_reference": "Llei 12/2015, del 9 de juliol, de cooperatives, art. 109.1 i)",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
         "id": "worker",
         "label": "Worker co-operative",
-        "label_fr": "Coopérative de travailleurs",
+        "label_fr": "Coopérative de travail associé",
+        "label_ca": "Cooperatives de treball associat",
         "ir": "worker",
-        "hint": "Members work in the co-operative.",
+        "hint": "Clase prevista por la ley: Cooperatives de treball associat.",
+        "legal_reference": "Llei 12/2015, del 9 de juliol, de cooperatives, art. 109.1 j)",
         "defaultMembers": {
           "user": false,
           "worker": true,
@@ -90,56 +227,19 @@
         "memberMode": "worker_only"
       },
       {
-        "id": "consumer",
-        "label": "Consumer / user co-operative",
-        "label_fr": "Coopérative de consommateurs",
-        "ir": "consumer",
-        "hint": "Members use the co-operative's goods or services.",
-        "defaultMembers": {
-          "user": true,
-          "worker": false,
-          "support": false
-        },
-        "memberMode": "user_only"
-      },
-      {
-        "id": "multi",
-        "label": "Multi-stakeholder co-operative",
-        "label_fr": "Coopérative multi-parties",
+        "id": "integral",
+        "label": "Integral co-operative",
+        "label_fr": "Coopérative intégrale",
+        "label_ca": "Cooperatives integrals",
         "ir": "multi_stakeholder",
-        "hint": "Several member classes share governance.",
+        "hint": "Clase prevista por la ley: Cooperatives integrals.",
+        "legal_reference": "Llei 12/2015, del 9 de juliol, de cooperatives, art. 109.1 k)",
         "defaultMembers": {
           "user": true,
           "worker": true,
-          "support": false
+          "support": true
         },
         "memberMode": "multi"
-      },
-      {
-        "id": "producer",
-        "label": "Producer co-operative",
-        "label_fr": "Coopérative de producteurs",
-        "ir": "producer",
-        "hint": "Members are independent producers using shared services.",
-        "defaultMembers": {
-          "user": true,
-          "worker": false,
-          "support": false
-        },
-        "memberMode": "user_only"
-      },
-      {
-        "id": "other",
-        "label": "Other co-operative form",
-        "label_fr": "Autre forme coopérative",
-        "ir": "other",
-        "hint": "Local statute may define additional forms.",
-        "defaultMembers": {
-          "user": true,
-          "worker": false,
-          "support": false
-        },
-        "memberMode": "free"
       }
     ],
     "mission_legal_note": "",
@@ -301,11 +401,148 @@
   },
   "types": [
     {
+      "id": "agrifood",
+      "label": "Agricultural / agri-food co-operative",
+      "label_fr": "Coopérative agricole / agroalimentaire",
+      "label_ca": "Cooperatives agràries",
+      "ir": "producer",
+      "hint": "Clase prevista por la ley: Cooperatives agràries.",
+      "legal_reference": "Llei 12/2015, del 9 de juliol, de cooperatives, art. 109.1 a)",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "user_only"
+    },
+    {
+      "id": "sea",
+      "label": "Sea co-operative",
+      "label_fr": "Coopérative de la mer",
+      "label_ca": "Cooperatives marítimes, fluvials i lacustres",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperatives marítimes, fluvials i lacustres.",
+      "legal_reference": "Llei 12/2015, del 9 de juliol, de cooperatives, art. 109.1 b)",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "insurance",
+      "label": "Insurance co-operative",
+      "label_fr": "Coopérative d’assurance",
+      "label_ca": "Cooperatives d'assegurances",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperatives d'assegurances.",
+      "legal_reference": "Llei 12/2015, del 9 de juliol, de cooperatives, art. 109.1 c)",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "consumer",
+      "label": "Consumer and user co-operative",
+      "label_fr": "Coopérative de consommateurs et d’usagers",
+      "label_ca": "Cooperatives de consumidors i usuaris",
+      "ir": "consumer",
+      "hint": "Clase prevista por la ley: Cooperatives de consumidors i usuaris.",
+      "legal_reference": "Llei 12/2015, del 9 de juliol, de cooperatives, art. 109.1 d)",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "user_only"
+    },
+    {
+      "id": "credit",
+      "label": "Credit co-operative",
+      "label_fr": "Coopérative de crédit",
+      "label_ca": "Cooperatives de crèdit",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperatives de crèdit.",
+      "legal_reference": "Llei 12/2015, del 9 de juliol, de cooperatives, art. 109.1 e)",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "education",
+      "label": "Education co-operative",
+      "label_fr": "Coopérative d’enseignement",
+      "label_ca": "Cooperatives d'ensenyament",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperatives d'ensenyament.",
+      "legal_reference": "Llei 12/2015, del 9 de juliol, de cooperatives, art. 109.1 f)",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "housing",
+      "label": "Housing co-operative",
+      "label_fr": "Coopérative d’habitation",
+      "label_ca": "Cooperatives d'habitatges",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperatives d'habitatges.",
+      "legal_reference": "Llei 12/2015, del 9 de juliol, de cooperatives, art. 109.1 g)",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "health",
+      "label": "Health-care co-operative",
+      "label_fr": "Coopérative sanitaire",
+      "label_ca": "Cooperatives sanitàries",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperatives sanitàries.",
+      "legal_reference": "Llei 12/2015, del 9 de juliol, de cooperatives, art. 109.1 h)",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "services",
+      "label": "Services co-operative",
+      "label_fr": "Coopérative de services",
+      "label_ca": "Cooperatives de serveis",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperatives de serveis.",
+      "legal_reference": "Llei 12/2015, del 9 de juliol, de cooperatives, art. 109.1 i)",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
       "id": "worker",
       "label": "Worker co-operative",
-      "label_fr": "Coopérative de travailleurs",
+      "label_fr": "Coopérative de travail associé",
+      "label_ca": "Cooperatives de treball associat",
       "ir": "worker",
-      "hint": "Members work in the co-operative.",
+      "hint": "Clase prevista por la ley: Cooperatives de treball associat.",
+      "legal_reference": "Llei 12/2015, del 9 de juliol, de cooperatives, art. 109.1 j)",
       "defaultMembers": {
         "user": false,
         "worker": true,
@@ -314,56 +551,19 @@
       "memberMode": "worker_only"
     },
     {
-      "id": "consumer",
-      "label": "Consumer / user co-operative",
-      "label_fr": "Coopérative de consommateurs",
-      "ir": "consumer",
-      "hint": "Members use the co-operative's goods or services.",
-      "defaultMembers": {
-        "user": true,
-        "worker": false,
-        "support": false
-      },
-      "memberMode": "user_only"
-    },
-    {
-      "id": "multi",
-      "label": "Multi-stakeholder co-operative",
-      "label_fr": "Coopérative multi-parties",
+      "id": "integral",
+      "label": "Integral co-operative",
+      "label_fr": "Coopérative intégrale",
+      "label_ca": "Cooperatives integrals",
       "ir": "multi_stakeholder",
-      "hint": "Several member classes share governance.",
+      "hint": "Clase prevista por la ley: Cooperatives integrals.",
+      "legal_reference": "Llei 12/2015, del 9 de juliol, de cooperatives, art. 109.1 k)",
       "defaultMembers": {
         "user": true,
         "worker": true,
-        "support": false
+        "support": true
       },
       "memberMode": "multi"
-    },
-    {
-      "id": "producer",
-      "label": "Producer co-operative",
-      "label_fr": "Coopérative de producteurs",
-      "ir": "producer",
-      "hint": "Members are independent producers using shared services.",
-      "defaultMembers": {
-        "user": true,
-        "worker": false,
-        "support": false
-      },
-      "memberMode": "user_only"
-    },
-    {
-      "id": "other",
-      "label": "Other co-operative form",
-      "label_fr": "Autre forme coopérative",
-      "ir": "other",
-      "hint": "Local statute may define additional forms.",
-      "defaultMembers": {
-        "user": true,
-        "worker": false,
-        "support": false
-      },
-      "memberMode": "free"
     }
   ],
   "typeLabels": {
@@ -375,7 +575,7 @@
     "agricultural": "Agricultural",
     "purchasing": "Purchasing",
     "general": "Co-operative",
-    "other": "Other co-operative form"
+    "other": "Sea co-operative"
   },
   "missionLegalNote": "",
   "examples": {
@@ -440,5 +640,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:b82711b2ddde8aab7847f0a4de84d15050684c87a044ef606ce2c363f5f12831"
+  "contentHash": "sha256:e219e2164af82bf46d0b87f99b36dee43d6c885b7d7a7ce9945d09eb6602fce8"
 }
