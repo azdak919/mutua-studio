@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "13cbbd3fb549b0bddc27db0d3d387543aa2587a6",
-  "generatedAt": "2026-10-29T17:47:49Z",
+  "sourceCommit": "ea4005e5d0844db11bbe9d6a586c272c0f39335f",
+  "generatedAt": "2026-10-31T07:07:25Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "VN",
@@ -77,63 +77,43 @@
     ],
     "cooperative_types": [
       {
-        "id": "worker",
-        "label": "Worker co-operative",
-        "label_fr": "Coopérative de travailleurs",
-        "ir": "worker",
-        "hint": "Members work in the co-operative.",
-        "defaultMembers": {
-          "user": false,
-          "worker": true,
-          "support": false
-        },
-        "memberMode": "worker_only"
-      },
-      {
-        "id": "consumer",
-        "label": "Consumer / user co-operative",
-        "label_fr": "Coopérative de consommateurs",
-        "ir": "consumer",
-        "hint": "Members use the co-operative's goods or services.",
-        "defaultMembers": {
-          "user": true,
-          "worker": false,
-          "support": false
-        },
-        "memberMode": "user_only"
-      },
-      {
-        "id": "multi",
-        "label": "Multi-stakeholder co-operative",
-        "label_fr": "Coopérative multi-parties",
-        "ir": "multi_stakeholder",
-        "hint": "Several member classes share governance.",
-        "defaultMembers": {
-          "user": true,
-          "worker": true,
-          "support": false
-        },
-        "memberMode": "multi"
-      },
-      {
-        "id": "producer",
-        "label": "Producer co-operative",
-        "label_fr": "Coopérative de producteurs",
-        "ir": "producer",
-        "hint": "Members are independent producers using shared services.",
-        "defaultMembers": {
-          "user": true,
-          "worker": false,
-          "support": false
-        },
-        "memberMode": "user_only"
-      },
-      {
-        "id": "other",
-        "label": "Other co-operative form",
-        "label_fr": "Autre forme coopérative",
+        "id": "hop_tac_xa",
+        "label": "Co-operative (hợp tác xã)",
+        "label_fr": "Coopérative (hợp tác xã)",
+        "label_vi": "Hợp tác xã",
         "ir": "other",
-        "hint": "Local statute may define additional forms.",
+        "hint": "Legal entity founded by at least 5 official members.",
+        "legal_reference": "Luật Hợp tác xã số 17/2023/QH15, Điều 4 khoản 7",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "lien_hiep",
+        "label": "Union of co-operatives",
+        "label_fr": "Union de coopératives",
+        "label_vi": "Liên hiệp hợp tác xã",
+        "ir": "other",
+        "hint": "Legal entity founded by at least 3 member co-operatives.",
+        "legal_reference": "Luật Hợp tác xã số 17/2023/QH15, Điều 4 khoản 8",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "to_hop_tac",
+        "label": "Co-operative group (no legal personality)",
+        "label_fr": "Groupement coopératif (sans personnalité morale)",
+        "label_vi": "Tổ hợp tác",
+        "ir": "other",
+        "hint": "Contract-based group of at least 2 members.",
+        "legal_reference": "Luật Hợp tác xã số 17/2023/QH15, Điều 4 khoản 21",
         "defaultMembers": {
           "user": true,
           "worker": false,
@@ -154,63 +134,43 @@
   },
   "types": [
     {
-      "id": "worker",
-      "label": "Worker co-operative",
-      "label_fr": "Coopérative de travailleurs",
-      "ir": "worker",
-      "hint": "Members work in the co-operative.",
-      "defaultMembers": {
-        "user": false,
-        "worker": true,
-        "support": false
-      },
-      "memberMode": "worker_only"
-    },
-    {
-      "id": "consumer",
-      "label": "Consumer / user co-operative",
-      "label_fr": "Coopérative de consommateurs",
-      "ir": "consumer",
-      "hint": "Members use the co-operative's goods or services.",
-      "defaultMembers": {
-        "user": true,
-        "worker": false,
-        "support": false
-      },
-      "memberMode": "user_only"
-    },
-    {
-      "id": "multi",
-      "label": "Multi-stakeholder co-operative",
-      "label_fr": "Coopérative multi-parties",
-      "ir": "multi_stakeholder",
-      "hint": "Several member classes share governance.",
-      "defaultMembers": {
-        "user": true,
-        "worker": true,
-        "support": false
-      },
-      "memberMode": "multi"
-    },
-    {
-      "id": "producer",
-      "label": "Producer co-operative",
-      "label_fr": "Coopérative de producteurs",
-      "ir": "producer",
-      "hint": "Members are independent producers using shared services.",
-      "defaultMembers": {
-        "user": true,
-        "worker": false,
-        "support": false
-      },
-      "memberMode": "user_only"
-    },
-    {
-      "id": "other",
-      "label": "Other co-operative form",
-      "label_fr": "Autre forme coopérative",
+      "id": "hop_tac_xa",
+      "label": "Co-operative (hợp tác xã)",
+      "label_fr": "Coopérative (hợp tác xã)",
+      "label_vi": "Hợp tác xã",
       "ir": "other",
-      "hint": "Local statute may define additional forms.",
+      "hint": "Legal entity founded by at least 5 official members.",
+      "legal_reference": "Luật Hợp tác xã số 17/2023/QH15, Điều 4 khoản 7",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "lien_hiep",
+      "label": "Union of co-operatives",
+      "label_fr": "Union de coopératives",
+      "label_vi": "Liên hiệp hợp tác xã",
+      "ir": "other",
+      "hint": "Legal entity founded by at least 3 member co-operatives.",
+      "legal_reference": "Luật Hợp tác xã số 17/2023/QH15, Điều 4 khoản 8",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "to_hop_tac",
+      "label": "Co-operative group (no legal personality)",
+      "label_fr": "Groupement coopératif (sans personnalité morale)",
+      "label_vi": "Tổ hợp tác",
+      "ir": "other",
+      "hint": "Contract-based group of at least 2 members.",
+      "legal_reference": "Luật Hợp tác xã số 17/2023/QH15, Điều 4 khoản 21",
       "defaultMembers": {
         "user": true,
         "worker": false,
@@ -228,7 +188,7 @@
     "agricultural": "Agricultural",
     "purchasing": "Purchasing",
     "general": "Co-operative",
-    "other": "Other co-operative form"
+    "other": "Co-operative (hợp tác xã)"
   },
   "missionLegalNote": "",
   "examples": {
@@ -290,5 +250,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:634f02755906805d80ff9d405888dd644a03144ec492a3eb45c712ab93d286a1"
+  "contentHash": "sha256:c7818302878c3af322121c78f30b5ad08655a52cca3979a7febb58dc85986593"
 }

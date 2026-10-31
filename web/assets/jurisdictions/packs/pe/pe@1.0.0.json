@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "13cbbd3fb549b0bddc27db0d3d387543aa2587a6",
-  "generatedAt": "2026-10-29T17:47:49Z",
+  "sourceCommit": "ea4005e5d0844db11bbe9d6a586c272c0f39335f",
+  "generatedAt": "2026-10-31T07:07:25Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "PE",
@@ -77,11 +77,13 @@
     ],
     "cooperative_types": [
       {
-        "id": "worker",
-        "label": "Worker co-operative",
+        "id": "trabajadores",
+        "label": "Workers’ co-operative",
         "label_fr": "Coopérative de travailleurs",
+        "label_es": "Cooperativa de trabajadores",
         "ir": "worker",
-        "hint": "Members work in the co-operative.",
+        "hint": "Source of work for members who are also its workers (structure).",
+        "legal_reference": "TUO de la Ley General de Cooperativas (D.S. N° 001-2026-PRODUCE), art. 7, inc. 1.1",
         "defaultMembers": {
           "user": false,
           "worker": true,
@@ -90,56 +92,19 @@
         "memberMode": "worker_only"
       },
       {
-        "id": "consumer",
-        "label": "Consumer / user co-operative",
-        "label_fr": "Coopérative de consommateurs",
+        "id": "usuarios",
+        "label": "Users’ co-operative",
+        "label_fr": "Coopérative d’usagers",
+        "label_es": "Cooperativa de usuarios",
         "ir": "consumer",
-        "hint": "Members use the co-operative's goods or services.",
+        "hint": "Source of service for its member users (structure). The law then requires an activity type (inc. 2: agraria, pesquera, ahorro y crédito, vivienda, etc.).",
+        "legal_reference": "TUO de la Ley General de Cooperativas (D.S. N° 001-2026-PRODUCE), art. 7, inc. 1.2 y 2",
         "defaultMembers": {
           "user": true,
           "worker": false,
           "support": false
         },
         "memberMode": "user_only"
-      },
-      {
-        "id": "multi",
-        "label": "Multi-stakeholder co-operative",
-        "label_fr": "Coopérative multi-parties",
-        "ir": "multi_stakeholder",
-        "hint": "Several member classes share governance.",
-        "defaultMembers": {
-          "user": true,
-          "worker": true,
-          "support": false
-        },
-        "memberMode": "multi"
-      },
-      {
-        "id": "producer",
-        "label": "Producer co-operative",
-        "label_fr": "Coopérative de producteurs",
-        "ir": "producer",
-        "hint": "Members are independent producers using shared services.",
-        "defaultMembers": {
-          "user": true,
-          "worker": false,
-          "support": false
-        },
-        "memberMode": "user_only"
-      },
-      {
-        "id": "other",
-        "label": "Other co-operative form",
-        "label_fr": "Autre forme coopérative",
-        "ir": "other",
-        "hint": "Local statute may define additional forms.",
-        "defaultMembers": {
-          "user": true,
-          "worker": false,
-          "support": false
-        },
-        "memberMode": "free"
       }
     ],
     "mission_legal_note": "",
@@ -154,11 +119,13 @@
   },
   "types": [
     {
-      "id": "worker",
-      "label": "Worker co-operative",
+      "id": "trabajadores",
+      "label": "Workers’ co-operative",
       "label_fr": "Coopérative de travailleurs",
+      "label_es": "Cooperativa de trabajadores",
       "ir": "worker",
-      "hint": "Members work in the co-operative.",
+      "hint": "Source of work for members who are also its workers (structure).",
+      "legal_reference": "TUO de la Ley General de Cooperativas (D.S. N° 001-2026-PRODUCE), art. 7, inc. 1.1",
       "defaultMembers": {
         "user": false,
         "worker": true,
@@ -167,56 +134,19 @@
       "memberMode": "worker_only"
     },
     {
-      "id": "consumer",
-      "label": "Consumer / user co-operative",
-      "label_fr": "Coopérative de consommateurs",
+      "id": "usuarios",
+      "label": "Users’ co-operative",
+      "label_fr": "Coopérative d’usagers",
+      "label_es": "Cooperativa de usuarios",
       "ir": "consumer",
-      "hint": "Members use the co-operative's goods or services.",
+      "hint": "Source of service for its member users (structure). The law then requires an activity type (inc. 2: agraria, pesquera, ahorro y crédito, vivienda, etc.).",
+      "legal_reference": "TUO de la Ley General de Cooperativas (D.S. N° 001-2026-PRODUCE), art. 7, inc. 1.2 y 2",
       "defaultMembers": {
         "user": true,
         "worker": false,
         "support": false
       },
       "memberMode": "user_only"
-    },
-    {
-      "id": "multi",
-      "label": "Multi-stakeholder co-operative",
-      "label_fr": "Coopérative multi-parties",
-      "ir": "multi_stakeholder",
-      "hint": "Several member classes share governance.",
-      "defaultMembers": {
-        "user": true,
-        "worker": true,
-        "support": false
-      },
-      "memberMode": "multi"
-    },
-    {
-      "id": "producer",
-      "label": "Producer co-operative",
-      "label_fr": "Coopérative de producteurs",
-      "ir": "producer",
-      "hint": "Members are independent producers using shared services.",
-      "defaultMembers": {
-        "user": true,
-        "worker": false,
-        "support": false
-      },
-      "memberMode": "user_only"
-    },
-    {
-      "id": "other",
-      "label": "Other co-operative form",
-      "label_fr": "Autre forme coopérative",
-      "ir": "other",
-      "hint": "Local statute may define additional forms.",
-      "defaultMembers": {
-        "user": true,
-        "worker": false,
-        "support": false
-      },
-      "memberMode": "free"
     }
   ],
   "typeLabels": {
@@ -227,8 +157,7 @@
     "housing": "de vivienda",
     "agricultural": "agropecuaria",
     "purchasing": "de aprovisionamiento",
-    "general": "",
-    "other": "Other co-operative form"
+    "general": ""
   },
   "missionLegalNote": "",
   "examples": {
@@ -290,5 +219,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:c60cbdcaae9d3d9b101f682f41309aab54b19967bf73955a833222d4198ffc40"
+  "contentHash": "sha256:a91419cc79bfd61013ef2f53cf73aeeccfa4626cc9aff2d43c46c01550531fef"
 }

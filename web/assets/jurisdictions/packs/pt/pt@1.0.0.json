@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "13cbbd3fb549b0bddc27db0d3d387543aa2587a6",
-  "generatedAt": "2026-10-29T17:47:49Z",
+  "sourceCommit": "ea4005e5d0844db11bbe9d6a586c272c0f39335f",
+  "generatedAt": "2026-10-31T07:07:25Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "PT",
@@ -77,11 +77,148 @@
     ],
     "cooperative_types": [
       {
-        "id": "worker",
-        "label": "Worker co-operative",
-        "label_fr": "Coopérative de travailleurs",
+        "id": "agricola",
+        "label": "Agricultural co-operative",
+        "label_fr": "Coopérative agricole",
+        "label_pt": "Agrícola",
+        "ir": "producer",
+        "hint": "Ramo previsto na lei: Agrícola.",
+        "legal_reference": "Código Cooperativo (Lei n.º 119/2015), art. 4.º, n.º 1, al. a)",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "user_only"
+      },
+      {
+        "id": "artesanato",
+        "label": "Crafts co-operative",
+        "label_fr": "Coopérative d’artisanat",
+        "label_pt": "Artesanato",
+        "ir": "other",
+        "hint": "Ramo previsto na lei: Artesanato.",
+        "legal_reference": "Código Cooperativo (Lei n.º 119/2015), art. 4.º, n.º 1, al. b)",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "comercializacao",
+        "label": "Trading co-operative",
+        "label_fr": "Coopérative de commercialisation",
+        "label_pt": "Comercialização",
+        "ir": "other",
+        "hint": "Ramo previsto na lei: Comercialização.",
+        "legal_reference": "Código Cooperativo (Lei n.º 119/2015), art. 4.º, n.º 1, al. c)",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "consumidores",
+        "label": "Consumer co-operative",
+        "label_fr": "Coopérative de consommateurs",
+        "label_pt": "Consumidores",
+        "ir": "consumer",
+        "hint": "Ramo previsto na lei: Consumidores.",
+        "legal_reference": "Código Cooperativo (Lei n.º 119/2015), art. 4.º, n.º 1, al. d)",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "user_only"
+      },
+      {
+        "id": "credito",
+        "label": "Credit co-operative",
+        "label_fr": "Coopérative de crédit",
+        "label_pt": "Crédito",
+        "ir": "other",
+        "hint": "Ramo previsto na lei: Crédito.",
+        "legal_reference": "Código Cooperativo (Lei n.º 119/2015), art. 4.º, n.º 1, al. e)",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "cultura",
+        "label": "Culture co-operative",
+        "label_fr": "Coopérative culturelle",
+        "label_pt": "Cultura",
+        "ir": "other",
+        "hint": "Ramo previsto na lei: Cultura.",
+        "legal_reference": "Código Cooperativo (Lei n.º 119/2015), art. 4.º, n.º 1, al. f)",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "ensino",
+        "label": "Education co-operative",
+        "label_fr": "Coopérative d’enseignement",
+        "label_pt": "Ensino",
+        "ir": "other",
+        "hint": "Ramo previsto na lei: Ensino.",
+        "legal_reference": "Código Cooperativo (Lei n.º 119/2015), art. 4.º, n.º 1, al. g)",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "habitacao",
+        "label": "Housing and building co-operative",
+        "label_fr": "Coopérative d’habitation et de construction",
+        "label_pt": "Habitação e construção",
+        "ir": "other",
+        "hint": "Ramo previsto na lei: Habitação e construção.",
+        "legal_reference": "Código Cooperativo (Lei n.º 119/2015), art. 4.º, n.º 1, al. h)",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "pescas",
+        "label": "Fisheries co-operative",
+        "label_fr": "Coopérative de pêche",
+        "label_pt": "Pescas",
+        "ir": "other",
+        "hint": "Ramo previsto na lei: Pescas.",
+        "legal_reference": "Código Cooperativo (Lei n.º 119/2015), art. 4.º, n.º 1, al. i)",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "producao_operaria",
+        "label": "Workers’ production co-operative",
+        "label_fr": "Coopérative de production ouvrière",
+        "label_pt": "Produção operária",
         "ir": "worker",
-        "hint": "Members work in the co-operative.",
+        "hint": "Ramo previsto na lei: Produção operária.",
+        "legal_reference": "Código Cooperativo (Lei n.º 119/2015), art. 4.º, n.º 1, al. j)",
         "defaultMembers": {
           "user": false,
           "worker": true,
@@ -90,56 +227,49 @@
         "memberMode": "worker_only"
       },
       {
-        "id": "consumer",
-        "label": "Consumer / user co-operative",
-        "label_fr": "Coopérative de consommateurs",
-        "ir": "consumer",
-        "hint": "Members use the co-operative's goods or services.",
-        "defaultMembers": {
-          "user": true,
-          "worker": false,
-          "support": false
-        },
-        "memberMode": "user_only"
-      },
-      {
-        "id": "multi",
-        "label": "Multi-stakeholder co-operative",
-        "label_fr": "Coopérative multi-parties",
-        "ir": "multi_stakeholder",
-        "hint": "Several member classes share governance.",
-        "defaultMembers": {
-          "user": true,
-          "worker": true,
-          "support": false
-        },
-        "memberMode": "multi"
-      },
-      {
-        "id": "producer",
-        "label": "Producer co-operative",
-        "label_fr": "Coopérative de producteurs",
-        "ir": "producer",
-        "hint": "Members are independent producers using shared services.",
-        "defaultMembers": {
-          "user": true,
-          "worker": false,
-          "support": false
-        },
-        "memberMode": "user_only"
-      },
-      {
-        "id": "other",
-        "label": "Other co-operative form",
-        "label_fr": "Autre forme coopérative",
+        "id": "servicos",
+        "label": "Services co-operative",
+        "label_fr": "Coopérative de services",
+        "label_pt": "Serviços",
         "ir": "other",
-        "hint": "Local statute may define additional forms.",
+        "hint": "Ramo previsto na lei: Serviços.",
+        "legal_reference": "Código Cooperativo (Lei n.º 119/2015), art. 4.º, n.º 1, al. k)",
         "defaultMembers": {
           "user": true,
           "worker": false,
           "support": false
         },
         "memberMode": "free"
+      },
+      {
+        "id": "solidariedade_social",
+        "label": "Social solidarity co-operative",
+        "label_fr": "Coopérative de solidarité sociale",
+        "label_pt": "Solidariedade social",
+        "ir": "other",
+        "hint": "Ramo previsto na lei: Solidariedade social.",
+        "legal_reference": "Código Cooperativo (Lei n.º 119/2015), art. 4.º, n.º 1, al. l)",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "multissetorial",
+        "label": "Multi-sector co-operative",
+        "label_fr": "Coopérative multisectorielle",
+        "label_pt": "Multissetorial",
+        "ir": "multi_stakeholder",
+        "hint": "Pode desenvolver atividades de vários ramos; indica o ramo de referência.",
+        "legal_reference": "Código Cooperativo (Lei n.º 119/2015), art. 4.º, n.º 2",
+        "defaultMembers": {
+          "user": true,
+          "worker": true,
+          "support": true
+        },
+        "memberMode": "multi"
       }
     ],
     "mission_legal_note": "",
@@ -154,11 +284,148 @@
   },
   "types": [
     {
-      "id": "worker",
-      "label": "Worker co-operative",
-      "label_fr": "Coopérative de travailleurs",
+      "id": "agricola",
+      "label": "Agricultural co-operative",
+      "label_fr": "Coopérative agricole",
+      "label_pt": "Agrícola",
+      "ir": "producer",
+      "hint": "Ramo previsto na lei: Agrícola.",
+      "legal_reference": "Código Cooperativo (Lei n.º 119/2015), art. 4.º, n.º 1, al. a)",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "user_only"
+    },
+    {
+      "id": "artesanato",
+      "label": "Crafts co-operative",
+      "label_fr": "Coopérative d’artisanat",
+      "label_pt": "Artesanato",
+      "ir": "other",
+      "hint": "Ramo previsto na lei: Artesanato.",
+      "legal_reference": "Código Cooperativo (Lei n.º 119/2015), art. 4.º, n.º 1, al. b)",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "comercializacao",
+      "label": "Trading co-operative",
+      "label_fr": "Coopérative de commercialisation",
+      "label_pt": "Comercialização",
+      "ir": "other",
+      "hint": "Ramo previsto na lei: Comercialização.",
+      "legal_reference": "Código Cooperativo (Lei n.º 119/2015), art. 4.º, n.º 1, al. c)",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "consumidores",
+      "label": "Consumer co-operative",
+      "label_fr": "Coopérative de consommateurs",
+      "label_pt": "Consumidores",
+      "ir": "consumer",
+      "hint": "Ramo previsto na lei: Consumidores.",
+      "legal_reference": "Código Cooperativo (Lei n.º 119/2015), art. 4.º, n.º 1, al. d)",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "user_only"
+    },
+    {
+      "id": "credito",
+      "label": "Credit co-operative",
+      "label_fr": "Coopérative de crédit",
+      "label_pt": "Crédito",
+      "ir": "other",
+      "hint": "Ramo previsto na lei: Crédito.",
+      "legal_reference": "Código Cooperativo (Lei n.º 119/2015), art. 4.º, n.º 1, al. e)",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "cultura",
+      "label": "Culture co-operative",
+      "label_fr": "Coopérative culturelle",
+      "label_pt": "Cultura",
+      "ir": "other",
+      "hint": "Ramo previsto na lei: Cultura.",
+      "legal_reference": "Código Cooperativo (Lei n.º 119/2015), art. 4.º, n.º 1, al. f)",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "ensino",
+      "label": "Education co-operative",
+      "label_fr": "Coopérative d’enseignement",
+      "label_pt": "Ensino",
+      "ir": "other",
+      "hint": "Ramo previsto na lei: Ensino.",
+      "legal_reference": "Código Cooperativo (Lei n.º 119/2015), art. 4.º, n.º 1, al. g)",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "habitacao",
+      "label": "Housing and building co-operative",
+      "label_fr": "Coopérative d’habitation et de construction",
+      "label_pt": "Habitação e construção",
+      "ir": "other",
+      "hint": "Ramo previsto na lei: Habitação e construção.",
+      "legal_reference": "Código Cooperativo (Lei n.º 119/2015), art. 4.º, n.º 1, al. h)",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "pescas",
+      "label": "Fisheries co-operative",
+      "label_fr": "Coopérative de pêche",
+      "label_pt": "Pescas",
+      "ir": "other",
+      "hint": "Ramo previsto na lei: Pescas.",
+      "legal_reference": "Código Cooperativo (Lei n.º 119/2015), art. 4.º, n.º 1, al. i)",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "producao_operaria",
+      "label": "Workers’ production co-operative",
+      "label_fr": "Coopérative de production ouvrière",
+      "label_pt": "Produção operária",
       "ir": "worker",
-      "hint": "Members work in the co-operative.",
+      "hint": "Ramo previsto na lei: Produção operária.",
+      "legal_reference": "Código Cooperativo (Lei n.º 119/2015), art. 4.º, n.º 1, al. j)",
       "defaultMembers": {
         "user": false,
         "worker": true,
@@ -167,56 +434,49 @@
       "memberMode": "worker_only"
     },
     {
-      "id": "consumer",
-      "label": "Consumer / user co-operative",
-      "label_fr": "Coopérative de consommateurs",
-      "ir": "consumer",
-      "hint": "Members use the co-operative's goods or services.",
-      "defaultMembers": {
-        "user": true,
-        "worker": false,
-        "support": false
-      },
-      "memberMode": "user_only"
-    },
-    {
-      "id": "multi",
-      "label": "Multi-stakeholder co-operative",
-      "label_fr": "Coopérative multi-parties",
-      "ir": "multi_stakeholder",
-      "hint": "Several member classes share governance.",
-      "defaultMembers": {
-        "user": true,
-        "worker": true,
-        "support": false
-      },
-      "memberMode": "multi"
-    },
-    {
-      "id": "producer",
-      "label": "Producer co-operative",
-      "label_fr": "Coopérative de producteurs",
-      "ir": "producer",
-      "hint": "Members are independent producers using shared services.",
-      "defaultMembers": {
-        "user": true,
-        "worker": false,
-        "support": false
-      },
-      "memberMode": "user_only"
-    },
-    {
-      "id": "other",
-      "label": "Other co-operative form",
-      "label_fr": "Autre forme coopérative",
+      "id": "servicos",
+      "label": "Services co-operative",
+      "label_fr": "Coopérative de services",
+      "label_pt": "Serviços",
       "ir": "other",
-      "hint": "Local statute may define additional forms.",
+      "hint": "Ramo previsto na lei: Serviços.",
+      "legal_reference": "Código Cooperativo (Lei n.º 119/2015), art. 4.º, n.º 1, al. k)",
       "defaultMembers": {
         "user": true,
         "worker": false,
         "support": false
       },
       "memberMode": "free"
+    },
+    {
+      "id": "solidariedade_social",
+      "label": "Social solidarity co-operative",
+      "label_fr": "Coopérative de solidarité sociale",
+      "label_pt": "Solidariedade social",
+      "ir": "other",
+      "hint": "Ramo previsto na lei: Solidariedade social.",
+      "legal_reference": "Código Cooperativo (Lei n.º 119/2015), art. 4.º, n.º 1, al. l)",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "multissetorial",
+      "label": "Multi-sector co-operative",
+      "label_fr": "Coopérative multisectorielle",
+      "label_pt": "Multissetorial",
+      "ir": "multi_stakeholder",
+      "hint": "Pode desenvolver atividades de vários ramos; indica o ramo de referência.",
+      "legal_reference": "Código Cooperativo (Lei n.º 119/2015), art. 4.º, n.º 2",
+      "defaultMembers": {
+        "user": true,
+        "worker": true,
+        "support": true
+      },
+      "memberMode": "multi"
     }
   ],
   "typeLabels": {
@@ -228,7 +488,7 @@
     "agricultural": "agropecuária",
     "purchasing": "de compras",
     "general": "",
-    "other": "Other co-operative form"
+    "other": "Crafts co-operative"
   },
   "missionLegalNote": "",
   "examples": {
@@ -290,5 +550,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:a0b8aed638f419a368e0d3d247f4b296f5b240b09adc3c0665374d7a45772984"
+  "contentHash": "sha256:dfa778eb903f165066a9767adb07b2777493c4aad754a133500eff0be1820e48"
 }
