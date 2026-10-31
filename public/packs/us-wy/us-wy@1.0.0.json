@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "b8cab834ca9a28dea6b5cd86d392cb4e2accdbc3",
-  "generatedAt": "2026-10-29T17:57:34Z",
+  "sourceCommit": "eb35bf153701364a633ffa206a3576374ba1afc8",
+  "generatedAt": "2026-10-31T07:26:49Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "US/WY",
@@ -76,50 +76,12 @@
     ],
     "cooperative_types": [
       {
-        "id": "worker",
-        "label": "Worker co-operative",
-        "label_fr": "Coopérative de travailleurs",
-        "ir": "worker",
-        "hint": "Members work in the co-operative.",
-        "defaultMembers": {
-          "user": false,
-          "worker": true,
-          "support": false
-        },
-        "memberMode": "worker_only"
-      },
-      {
-        "id": "consumer",
-        "label": "Consumer / user co-operative",
-        "label_fr": "Coopérative de consommateurs",
-        "ir": "consumer",
-        "hint": "Members use the co-operative's goods or services.",
-        "defaultMembers": {
-          "user": true,
-          "worker": false,
-          "support": false
-        },
-        "memberMode": "user_only"
-      },
-      {
-        "id": "multi",
-        "label": "Multi-stakeholder co-operative",
-        "label_fr": "Coopérative multi-parties",
-        "ir": "multi_stakeholder",
-        "hint": "Several member classes share governance.",
-        "defaultMembers": {
-          "user": true,
-          "worker": true,
-          "support": true
-        },
-        "memberMode": "multi"
-      },
-      {
-        "id": "producer",
-        "label": "Producer co-operative",
-        "label_fr": "Coopérative de producteurs",
+        "id": "marketing",
+        "label": "Cooperative marketing association",
+        "label_fr": "Association coopérative de commercialisation",
         "ir": "producer",
-        "hint": "Members are independent producers using shared services.",
+        "hint": "Producers marketing their products.",
+        "legal_reference": "W.S. § 17-10-104",
         "defaultMembers": {
           "user": true,
           "worker": false,
@@ -128,11 +90,12 @@
         "memberMode": "user_only"
       },
       {
-        "id": "other",
-        "label": "Other co-operative form",
-        "label_fr": "Autre forme coopérative",
+        "id": "processing",
+        "label": "Processing cooperative",
+        "label_fr": "Coopérative de transformation",
         "ir": "other",
-        "hint": "Local statute may define additional forms.",
+        "hint": "Single legal form: members pursue a common economic or social purpose; any member category fits.",
+        "legal_reference": "W.S. § 17-10-253",
         "defaultMembers": {
           "user": true,
           "worker": false,
@@ -154,50 +117,12 @@
   },
   "types": [
     {
-      "id": "worker",
-      "label": "Worker co-operative",
-      "label_fr": "Coopérative de travailleurs",
-      "ir": "worker",
-      "hint": "Members work in the co-operative.",
-      "defaultMembers": {
-        "user": false,
-        "worker": true,
-        "support": false
-      },
-      "memberMode": "worker_only"
-    },
-    {
-      "id": "consumer",
-      "label": "Consumer / user co-operative",
-      "label_fr": "Coopérative de consommateurs",
-      "ir": "consumer",
-      "hint": "Members use the co-operative's goods or services.",
-      "defaultMembers": {
-        "user": true,
-        "worker": false,
-        "support": false
-      },
-      "memberMode": "user_only"
-    },
-    {
-      "id": "multi",
-      "label": "Multi-stakeholder co-operative",
-      "label_fr": "Coopérative multi-parties",
-      "ir": "multi_stakeholder",
-      "hint": "Several member classes share governance.",
-      "defaultMembers": {
-        "user": true,
-        "worker": true,
-        "support": true
-      },
-      "memberMode": "multi"
-    },
-    {
-      "id": "producer",
-      "label": "Producer co-operative",
-      "label_fr": "Coopérative de producteurs",
+      "id": "marketing",
+      "label": "Cooperative marketing association",
+      "label_fr": "Association coopérative de commercialisation",
       "ir": "producer",
-      "hint": "Members are independent producers using shared services.",
+      "hint": "Producers marketing their products.",
+      "legal_reference": "W.S. § 17-10-104",
       "defaultMembers": {
         "user": true,
         "worker": false,
@@ -206,11 +131,12 @@
       "memberMode": "user_only"
     },
     {
-      "id": "other",
-      "label": "Other co-operative form",
-      "label_fr": "Autre forme coopérative",
+      "id": "processing",
+      "label": "Processing cooperative",
+      "label_fr": "Coopérative de transformation",
       "ir": "other",
-      "hint": "Local statute may define additional forms.",
+      "hint": "Single legal form: members pursue a common economic or social purpose; any member category fits.",
+      "legal_reference": "W.S. § 17-10-253",
       "defaultMembers": {
         "user": true,
         "worker": false,
@@ -228,7 +154,7 @@
     "agricultural": "Agricultural",
     "purchasing": "Purchasing",
     "general": "Co-operative",
-    "other": "Other co-operative form"
+    "other": "Processing cooperative"
   },
   "missionLegalNote": "",
   "examples": {
@@ -293,5 +219,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:01e3e651faf854e0670a4396f4370aa325624f0ad4dff04fb6cb65646fcd7d8b"
+  "contentHash": "sha256:dd27811307bd85a17e59fb819c382dc774ca71d44cb8cc96cf796a8c59f3c71a"
 }

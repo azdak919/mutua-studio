@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "986df7d7d22efb6fcfc7ad4fb614aa3dd8f0c028",
-  "generatedAt": "2026-10-29T18:13:40Z",
+  "sourceCommit": "eb35bf153701364a633ffa206a3576374ba1afc8",
+  "generatedAt": "2026-10-31T07:26:49Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "US/NC",
@@ -76,69 +76,32 @@
     ],
     "cooperative_types": [
       {
-        "id": "worker",
-        "label": "Worker co-operative",
-        "label_fr": "Coopérative de travailleurs",
-        "ir": "worker",
-        "hint": "Members work in the co-operative.",
-        "defaultMembers": {
-          "user": false,
-          "worker": true,
-          "support": false
-        },
-        "memberMode": "worker_only"
-      },
-      {
-        "id": "consumer",
-        "label": "Consumer / user co-operative",
-        "label_fr": "Coopérative de consommateurs",
-        "ir": "consumer",
-        "hint": "Members use the co-operative's goods or services.",
-        "defaultMembers": {
-          "user": true,
-          "worker": false,
-          "support": false
-        },
-        "memberMode": "user_only"
-      },
-      {
-        "id": "multi",
-        "label": "Multi-stakeholder co-operative",
-        "label_fr": "Coopérative multi-parties",
-        "ir": "multi_stakeholder",
-        "hint": "Several member classes share governance.",
-        "defaultMembers": {
-          "user": true,
-          "worker": true,
-          "support": true
-        },
-        "memberMode": "multi"
-      },
-      {
-        "id": "producer",
-        "label": "Producer co-operative",
-        "label_fr": "Coopérative de producteurs",
-        "ir": "producer",
-        "hint": "Members are independent producers using shared services.",
-        "defaultMembers": {
-          "user": true,
-          "worker": false,
-          "support": false
-        },
-        "memberMode": "user_only"
-      },
-      {
-        "id": "other",
-        "label": "Other co-operative form",
-        "label_fr": "Autre forme coopérative",
+        "id": "mutual",
+        "label": "Mutual association",
+        "label_fr": "Association mutuelle",
         "ir": "other",
-        "hint": "Local statute may define additional forms.",
+        "hint": "Any lawful mutual business, at least five persons.",
+        "legal_reference": "N.C. Gen. Stat. § 54-111",
         "defaultMembers": {
           "user": true,
           "worker": false,
           "support": false
         },
         "memberMode": "free"
+      },
+      {
+        "id": "marketing",
+        "label": "Agricultural marketing association",
+        "label_fr": "Association de commercialisation agricole",
+        "ir": "producer",
+        "hint": "Producers of agricultural products.",
+        "legal_reference": "N.C. Gen. Stat. §§ 54-131–54-132",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "user_only"
       }
     ],
     "mission_legal_note": "",
@@ -154,69 +117,32 @@
   },
   "types": [
     {
-      "id": "worker",
-      "label": "Worker co-operative",
-      "label_fr": "Coopérative de travailleurs",
-      "ir": "worker",
-      "hint": "Members work in the co-operative.",
-      "defaultMembers": {
-        "user": false,
-        "worker": true,
-        "support": false
-      },
-      "memberMode": "worker_only"
-    },
-    {
-      "id": "consumer",
-      "label": "Consumer / user co-operative",
-      "label_fr": "Coopérative de consommateurs",
-      "ir": "consumer",
-      "hint": "Members use the co-operative's goods or services.",
-      "defaultMembers": {
-        "user": true,
-        "worker": false,
-        "support": false
-      },
-      "memberMode": "user_only"
-    },
-    {
-      "id": "multi",
-      "label": "Multi-stakeholder co-operative",
-      "label_fr": "Coopérative multi-parties",
-      "ir": "multi_stakeholder",
-      "hint": "Several member classes share governance.",
-      "defaultMembers": {
-        "user": true,
-        "worker": true,
-        "support": true
-      },
-      "memberMode": "multi"
-    },
-    {
-      "id": "producer",
-      "label": "Producer co-operative",
-      "label_fr": "Coopérative de producteurs",
-      "ir": "producer",
-      "hint": "Members are independent producers using shared services.",
-      "defaultMembers": {
-        "user": true,
-        "worker": false,
-        "support": false
-      },
-      "memberMode": "user_only"
-    },
-    {
-      "id": "other",
-      "label": "Other co-operative form",
-      "label_fr": "Autre forme coopérative",
+      "id": "mutual",
+      "label": "Mutual association",
+      "label_fr": "Association mutuelle",
       "ir": "other",
-      "hint": "Local statute may define additional forms.",
+      "hint": "Any lawful mutual business, at least five persons.",
+      "legal_reference": "N.C. Gen. Stat. § 54-111",
       "defaultMembers": {
         "user": true,
         "worker": false,
         "support": false
       },
       "memberMode": "free"
+    },
+    {
+      "id": "marketing",
+      "label": "Agricultural marketing association",
+      "label_fr": "Association de commercialisation agricole",
+      "ir": "producer",
+      "hint": "Producers of agricultural products.",
+      "legal_reference": "N.C. Gen. Stat. §§ 54-131–54-132",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "user_only"
     }
   ],
   "typeLabels": {
@@ -228,7 +154,7 @@
     "agricultural": "Agricultural",
     "purchasing": "Purchasing",
     "general": "Co-operative",
-    "other": "Other co-operative form"
+    "other": "Mutual association"
   },
   "missionLegalNote": "",
   "examples": {
@@ -293,5 +219,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:8a5c67cd000f9a82ed50e49ccf5c819e62bfcc87cc0b8c0fee55c31185385856"
+  "contentHash": "sha256:44fae093edfbdbbfc630e43a7f0bc65c44a1e63eb42d1e7083618af6e489190f"
 }

@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "b8cab834ca9a28dea6b5cd86d392cb4e2accdbc3",
-  "generatedAt": "2026-10-29T17:57:34Z",
+  "sourceCommit": "eb35bf153701364a633ffa206a3576374ba1afc8",
+  "generatedAt": "2026-10-31T07:26:49Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "US/DE",
@@ -77,68 +77,17 @@
     "cooperative_types": [
       {
         "id": "worker",
-        "label": "Worker co-operative",
-        "label_fr": "Coopérative de travailleurs",
+        "label": "Workers cooperative",
+        "label_fr": "Coopérative de travail",
         "ir": "worker",
-        "hint": "Members work in the co-operative.",
+        "hint": "Members are the workers or consumers the statute names.",
+        "legal_reference": "6 Del. C. § 1401",
         "defaultMembers": {
           "user": false,
           "worker": true,
           "support": false
         },
         "memberMode": "worker_only"
-      },
-      {
-        "id": "consumer",
-        "label": "Consumer / user co-operative",
-        "label_fr": "Coopérative de consommateurs",
-        "ir": "consumer",
-        "hint": "Members use the co-operative's goods or services.",
-        "defaultMembers": {
-          "user": true,
-          "worker": false,
-          "support": false
-        },
-        "memberMode": "user_only"
-      },
-      {
-        "id": "multi",
-        "label": "Multi-stakeholder co-operative",
-        "label_fr": "Coopérative multi-parties",
-        "ir": "multi_stakeholder",
-        "hint": "Several member classes share governance.",
-        "defaultMembers": {
-          "user": true,
-          "worker": true,
-          "support": true
-        },
-        "memberMode": "multi"
-      },
-      {
-        "id": "producer",
-        "label": "Producer co-operative",
-        "label_fr": "Coopérative de producteurs",
-        "ir": "producer",
-        "hint": "Members are independent producers using shared services.",
-        "defaultMembers": {
-          "user": true,
-          "worker": false,
-          "support": false
-        },
-        "memberMode": "user_only"
-      },
-      {
-        "id": "other",
-        "label": "Other co-operative form",
-        "label_fr": "Autre forme coopérative",
-        "ir": "other",
-        "hint": "Local statute may define additional forms.",
-        "defaultMembers": {
-          "user": true,
-          "worker": false,
-          "support": false
-        },
-        "memberMode": "free"
       }
     ],
     "mission_legal_note": "",
@@ -155,68 +104,17 @@
   "types": [
     {
       "id": "worker",
-      "label": "Worker co-operative",
-      "label_fr": "Coopérative de travailleurs",
+      "label": "Workers cooperative",
+      "label_fr": "Coopérative de travail",
       "ir": "worker",
-      "hint": "Members work in the co-operative.",
+      "hint": "Members are the workers or consumers the statute names.",
+      "legal_reference": "6 Del. C. § 1401",
       "defaultMembers": {
         "user": false,
         "worker": true,
         "support": false
       },
       "memberMode": "worker_only"
-    },
-    {
-      "id": "consumer",
-      "label": "Consumer / user co-operative",
-      "label_fr": "Coopérative de consommateurs",
-      "ir": "consumer",
-      "hint": "Members use the co-operative's goods or services.",
-      "defaultMembers": {
-        "user": true,
-        "worker": false,
-        "support": false
-      },
-      "memberMode": "user_only"
-    },
-    {
-      "id": "multi",
-      "label": "Multi-stakeholder co-operative",
-      "label_fr": "Coopérative multi-parties",
-      "ir": "multi_stakeholder",
-      "hint": "Several member classes share governance.",
-      "defaultMembers": {
-        "user": true,
-        "worker": true,
-        "support": true
-      },
-      "memberMode": "multi"
-    },
-    {
-      "id": "producer",
-      "label": "Producer co-operative",
-      "label_fr": "Coopérative de producteurs",
-      "ir": "producer",
-      "hint": "Members are independent producers using shared services.",
-      "defaultMembers": {
-        "user": true,
-        "worker": false,
-        "support": false
-      },
-      "memberMode": "user_only"
-    },
-    {
-      "id": "other",
-      "label": "Other co-operative form",
-      "label_fr": "Autre forme coopérative",
-      "ir": "other",
-      "hint": "Local statute may define additional forms.",
-      "defaultMembers": {
-        "user": true,
-        "worker": false,
-        "support": false
-      },
-      "memberMode": "free"
     }
   ],
   "typeLabels": {
@@ -227,8 +125,7 @@
     "housing": "Housing",
     "agricultural": "Agricultural",
     "purchasing": "Purchasing",
-    "general": "Co-operative",
-    "other": "Other co-operative form"
+    "general": "Co-operative"
   },
   "missionLegalNote": "",
   "examples": {
@@ -293,5 +190,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:621347b0a12277df3a8485d0eb37bf6775f7ecd5e316895d53275b50d07b1c05"
+  "contentHash": "sha256:4ae85db106c15418e2266d4dabe6c6ea94618160b151406be95aa5132609fbf2"
 }
