@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "13cbbd3fb549b0bddc27db0d3d387543aa2587a6",
-  "generatedAt": "2026-10-29T17:47:49Z",
+  "sourceCommit": "4fcba68681be23448781ad9cbbbd8cda27c55622",
+  "generatedAt": "2026-10-31T06:59:44Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "ES/RI",
@@ -74,10 +74,12 @@
     "cooperative_types": [
       {
         "id": "worker",
-        "label": "Worker co-operative",
-        "label_fr": "Coopérative de travailleurs",
+        "label": "Worker co-operative (trabajo asociado)",
+        "label_fr": "Coopérative de travail associé",
+        "label_es": "Cooperativas de trabajo asociado",
         "ir": "worker",
-        "hint": "Members work in the co-operative.",
+        "hint": "Clase prevista por la ley: Cooperativas de trabajo asociado.",
+        "legal_reference": "Ley 4/2001, de 2 de julio, de Cooperativas de La Rioja, Art. 8",
         "defaultMembers": {
           "user": false,
           "worker": true,
@@ -86,11 +88,13 @@
         "memberMode": "worker_only"
       },
       {
-        "id": "consumer",
-        "label": "Consumer / user co-operative",
-        "label_fr": "Coopérative de consommateurs",
-        "ir": "consumer",
-        "hint": "Members use the co-operative's goods or services.",
+        "id": "agrifood",
+        "label": "Agri-food co-operative",
+        "label_fr": "Coopérative agroalimentaire",
+        "label_es": "Cooperativas agrarias",
+        "ir": "producer",
+        "hint": "Clase prevista por la ley: Cooperativas agrarias.",
+        "legal_reference": "Ley 4/2001, de 2 de julio, de Cooperativas de La Rioja, Art. 8",
         "defaultMembers": {
           "user": true,
           "worker": false,
@@ -99,24 +103,28 @@
         "memberMode": "user_only"
       },
       {
-        "id": "multi",
-        "label": "Multi-stakeholder co-operative",
-        "label_fr": "Coopérative multi-parties",
-        "ir": "multi_stakeholder",
-        "hint": "Several member classes share governance.",
+        "id": "community_land",
+        "label": "Community land (and livestock) co-operative",
+        "label_fr": "Coopérative d’exploitation commune de la terre",
+        "label_es": "Cooperativas de explotación comunitaria de la tierra",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas de explotación comunitaria de la tierra.",
+        "legal_reference": "Ley 4/2001, de 2 de julio, de Cooperativas de La Rioja, Art. 8",
         "defaultMembers": {
           "user": true,
           "worker": true,
-          "support": false
+          "support": true
         },
-        "memberMode": "multi"
+        "memberMode": "free"
       },
       {
-        "id": "producer",
-        "label": "Producer co-operative",
-        "label_fr": "Coopérative de producteurs",
-        "ir": "producer",
-        "hint": "Members are independent producers using shared services.",
+        "id": "consumer",
+        "label": "Consumer and user co-operative",
+        "label_fr": "Coopérative de consommateurs et d’usagers",
+        "label_es": "Cooperativas de consumo",
+        "ir": "consumer",
+        "hint": "Clase prevista por la ley: Cooperativas de consumo.",
+        "legal_reference": "Ley 4/2001, de 2 de julio, de Cooperativas de La Rioja, Art. 8",
         "defaultMembers": {
           "user": true,
           "worker": false,
@@ -125,11 +133,133 @@
         "memberMode": "user_only"
       },
       {
-        "id": "other",
-        "label": "Other co-operative form",
-        "label_fr": "Autre forme coopérative",
+        "id": "housing",
+        "label": "Housing co-operative",
+        "label_fr": "Coopérative d’habitation",
+        "label_es": "Cooperativas de viviendas",
         "ir": "other",
-        "hint": "Local statute may define additional forms.",
+        "hint": "Clase prevista por la ley: Cooperativas de viviendas.",
+        "legal_reference": "Ley 4/2001, de 2 de julio, de Cooperativas de La Rioja, Art. 8",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "services",
+        "label": "Services co-operative",
+        "label_fr": "Coopérative de services",
+        "label_es": "Cooperativas de servicios",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas de servicios.",
+        "legal_reference": "Ley 4/2001, de 2 de julio, de Cooperativas de La Rioja, Art. 8",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "insurance",
+        "label": "Insurance co-operative",
+        "label_fr": "Coopérative d’assurance",
+        "label_es": "Cooperativas de seguros",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas de seguros.",
+        "legal_reference": "Ley 4/2001, de 2 de julio, de Cooperativas de La Rioja, Art. 8",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "health",
+        "label": "Health-care co-operative",
+        "label_fr": "Coopérative sanitaire",
+        "label_es": "Cooperativas sanitarias",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas sanitarias.",
+        "legal_reference": "Ley 4/2001, de 2 de julio, de Cooperativas de La Rioja, Art. 8",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "education",
+        "label": "Education co-operative",
+        "label_fr": "Coopérative d’enseignement",
+        "label_es": "Cooperativas de enseñanza",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas de enseñanza.",
+        "legal_reference": "Ley 4/2001, de 2 de julio, de Cooperativas de La Rioja, Art. 8",
+        "defaultMembers": {
+          "user": true,
+          "worker": true,
+          "support": true
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "credit",
+        "label": "Credit co-operative",
+        "label_fr": "Coopérative de crédit",
+        "label_es": "Cooperativas de crédito",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas de crédito.",
+        "legal_reference": "Ley 4/2001, de 2 de julio, de Cooperativas de La Rioja, Art. 8",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "social_integration",
+        "label": "Social integration co-operative",
+        "label_fr": "Coopérative d’intégration sociale",
+        "label_es": "Cooperativas de integración social",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas de integración social.",
+        "legal_reference": "Ley 4/2001, de 2 de julio, de Cooperativas de La Rioja, Art. 8",
+        "defaultMembers": {
+          "user": true,
+          "worker": true,
+          "support": true
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "consumer_services",
+        "label": "Consumer and services co-operative",
+        "label_fr": "Coopérative de consommation et de services",
+        "label_es": "Cooperativas de consumo y servicios",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas de consumo y servicios.",
+        "legal_reference": "Ley 4/2001, de 2 de julio, de Cooperativas de La Rioja, Art. 8",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "transport",
+        "label": "Transport operators co-operative",
+        "label_fr": "Coopérative de transporteurs",
+        "label_es": "Cooperativas de transporte",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas de transporte.",
+        "legal_reference": "Ley 4/2001, de 2 de julio, de Cooperativas de La Rioja, Art. 8",
         "defaultMembers": {
           "user": true,
           "worker": false,
@@ -276,10 +406,12 @@
   "types": [
     {
       "id": "worker",
-      "label": "Worker co-operative",
-      "label_fr": "Coopérative de travailleurs",
+      "label": "Worker co-operative (trabajo asociado)",
+      "label_fr": "Coopérative de travail associé",
+      "label_es": "Cooperativas de trabajo asociado",
       "ir": "worker",
-      "hint": "Members work in the co-operative.",
+      "hint": "Clase prevista por la ley: Cooperativas de trabajo asociado.",
+      "legal_reference": "Ley 4/2001, de 2 de julio, de Cooperativas de La Rioja, Art. 8",
       "defaultMembers": {
         "user": false,
         "worker": true,
@@ -288,11 +420,13 @@
       "memberMode": "worker_only"
     },
     {
-      "id": "consumer",
-      "label": "Consumer / user co-operative",
-      "label_fr": "Coopérative de consommateurs",
-      "ir": "consumer",
-      "hint": "Members use the co-operative's goods or services.",
+      "id": "agrifood",
+      "label": "Agri-food co-operative",
+      "label_fr": "Coopérative agroalimentaire",
+      "label_es": "Cooperativas agrarias",
+      "ir": "producer",
+      "hint": "Clase prevista por la ley: Cooperativas agrarias.",
+      "legal_reference": "Ley 4/2001, de 2 de julio, de Cooperativas de La Rioja, Art. 8",
       "defaultMembers": {
         "user": true,
         "worker": false,
@@ -301,24 +435,28 @@
       "memberMode": "user_only"
     },
     {
-      "id": "multi",
-      "label": "Multi-stakeholder co-operative",
-      "label_fr": "Coopérative multi-parties",
-      "ir": "multi_stakeholder",
-      "hint": "Several member classes share governance.",
+      "id": "community_land",
+      "label": "Community land (and livestock) co-operative",
+      "label_fr": "Coopérative d’exploitation commune de la terre",
+      "label_es": "Cooperativas de explotación comunitaria de la tierra",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas de explotación comunitaria de la tierra.",
+      "legal_reference": "Ley 4/2001, de 2 de julio, de Cooperativas de La Rioja, Art. 8",
       "defaultMembers": {
         "user": true,
         "worker": true,
-        "support": false
+        "support": true
       },
-      "memberMode": "multi"
+      "memberMode": "free"
     },
     {
-      "id": "producer",
-      "label": "Producer co-operative",
-      "label_fr": "Coopérative de producteurs",
-      "ir": "producer",
-      "hint": "Members are independent producers using shared services.",
+      "id": "consumer",
+      "label": "Consumer and user co-operative",
+      "label_fr": "Coopérative de consommateurs et d’usagers",
+      "label_es": "Cooperativas de consumo",
+      "ir": "consumer",
+      "hint": "Clase prevista por la ley: Cooperativas de consumo.",
+      "legal_reference": "Ley 4/2001, de 2 de julio, de Cooperativas de La Rioja, Art. 8",
       "defaultMembers": {
         "user": true,
         "worker": false,
@@ -327,11 +465,133 @@
       "memberMode": "user_only"
     },
     {
-      "id": "other",
-      "label": "Other co-operative form",
-      "label_fr": "Autre forme coopérative",
+      "id": "housing",
+      "label": "Housing co-operative",
+      "label_fr": "Coopérative d’habitation",
+      "label_es": "Cooperativas de viviendas",
       "ir": "other",
-      "hint": "Local statute may define additional forms.",
+      "hint": "Clase prevista por la ley: Cooperativas de viviendas.",
+      "legal_reference": "Ley 4/2001, de 2 de julio, de Cooperativas de La Rioja, Art. 8",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "services",
+      "label": "Services co-operative",
+      "label_fr": "Coopérative de services",
+      "label_es": "Cooperativas de servicios",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas de servicios.",
+      "legal_reference": "Ley 4/2001, de 2 de julio, de Cooperativas de La Rioja, Art. 8",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "insurance",
+      "label": "Insurance co-operative",
+      "label_fr": "Coopérative d’assurance",
+      "label_es": "Cooperativas de seguros",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas de seguros.",
+      "legal_reference": "Ley 4/2001, de 2 de julio, de Cooperativas de La Rioja, Art. 8",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "health",
+      "label": "Health-care co-operative",
+      "label_fr": "Coopérative sanitaire",
+      "label_es": "Cooperativas sanitarias",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas sanitarias.",
+      "legal_reference": "Ley 4/2001, de 2 de julio, de Cooperativas de La Rioja, Art. 8",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "education",
+      "label": "Education co-operative",
+      "label_fr": "Coopérative d’enseignement",
+      "label_es": "Cooperativas de enseñanza",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas de enseñanza.",
+      "legal_reference": "Ley 4/2001, de 2 de julio, de Cooperativas de La Rioja, Art. 8",
+      "defaultMembers": {
+        "user": true,
+        "worker": true,
+        "support": true
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "credit",
+      "label": "Credit co-operative",
+      "label_fr": "Coopérative de crédit",
+      "label_es": "Cooperativas de crédito",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas de crédito.",
+      "legal_reference": "Ley 4/2001, de 2 de julio, de Cooperativas de La Rioja, Art. 8",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "social_integration",
+      "label": "Social integration co-operative",
+      "label_fr": "Coopérative d’intégration sociale",
+      "label_es": "Cooperativas de integración social",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas de integración social.",
+      "legal_reference": "Ley 4/2001, de 2 de julio, de Cooperativas de La Rioja, Art. 8",
+      "defaultMembers": {
+        "user": true,
+        "worker": true,
+        "support": true
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "consumer_services",
+      "label": "Consumer and services co-operative",
+      "label_fr": "Coopérative de consommation et de services",
+      "label_es": "Cooperativas de consumo y servicios",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas de consumo y servicios.",
+      "legal_reference": "Ley 4/2001, de 2 de julio, de Cooperativas de La Rioja, Art. 8",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "transport",
+      "label": "Transport operators co-operative",
+      "label_fr": "Coopérative de transporteurs",
+      "label_es": "Cooperativas de transporte",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas de transporte.",
+      "legal_reference": "Ley 4/2001, de 2 de julio, de Cooperativas de La Rioja, Art. 8",
       "defaultMembers": {
         "user": true,
         "worker": false,
@@ -349,7 +609,7 @@
     "agricultural": "agropecuaria",
     "purchasing": "de aprovisionamiento",
     "general": "",
-    "other": "Other co-operative form"
+    "other": "Community land (and livestock) co-operative"
   },
   "missionLegalNote": "",
   "examples": {
@@ -414,5 +674,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:8e9a8a1d3d72b867f5e0f5b9a15ac1cd07abd6b8f6bd534bb61043a5b172e77e"
+  "contentHash": "sha256:4ed5482c22b1f2143da36d5e42b37493e0987dc7bdf93b84dc7e3de516d8ffab"
 }

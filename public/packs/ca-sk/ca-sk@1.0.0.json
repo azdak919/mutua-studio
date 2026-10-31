@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "84629423f8894e19f9b9f87274863da0fd09e53a",
-  "generatedAt": "2026-10-29T19:27:30Z",
+  "sourceCommit": "4fcba68681be23448781ad9cbbbd8cda27c55622",
+  "generatedAt": "2026-10-31T06:59:44Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "CA/SK",
@@ -76,24 +76,12 @@
     ],
     "cooperative_types": [
       {
-        "id": "worker",
-        "label": "Worker co-operative",
-        "label_fr": "Coopérative de travailleurs",
-        "ir": "worker",
-        "hint": "Members work in the co-operative.",
-        "defaultMembers": {
-          "user": false,
-          "worker": true,
-          "support": false
-        },
-        "memberMode": "worker_only"
-      },
-      {
-        "id": "consumer",
-        "label": "Consumer / user co-operative",
-        "label_fr": "Coopérative de consommateurs",
+        "id": "cooperative_consumer",
+        "label": "Co-operative — members use its services",
+        "label_fr": "Coopérative — les membres utilisent ses services",
         "ir": "consumer",
-        "hint": "Members use the co-operative's goods or services.",
+        "hint": "Members buy goods or use services together, one member one vote.",
+        "legal_reference": "The Co-operatives Act, 1996 (SS 1996, c. C-37.3), s. 3",
         "defaultMembers": {
           "user": true,
           "worker": false,
@@ -102,24 +90,12 @@
         "memberMode": "user_only"
       },
       {
-        "id": "multi",
-        "label": "Multi-stakeholder co-operative",
-        "label_fr": "Coopérative multi-parties",
-        "ir": "multi_stakeholder",
-        "hint": "Several member classes share governance.",
-        "defaultMembers": {
-          "user": true,
-          "worker": true,
-          "support": true
-        },
-        "memberMode": "multi"
-      },
-      {
-        "id": "producer",
-        "label": "Producer co-operative",
-        "label_fr": "Coopérative de producteurs",
+        "id": "cooperative_producer",
+        "label": "Co-operative — producers",
+        "label_fr": "Coopérative — producteurs",
         "ir": "producer",
-        "hint": "Members are independent producers using shared services.",
+        "hint": "Members pool the processing or marketing of what they produce.",
+        "legal_reference": "The Co-operatives Act, 1996 (SS 1996, c. C-37.3), s. 3",
         "defaultMembers": {
           "user": true,
           "worker": false,
@@ -128,11 +104,26 @@
         "memberMode": "user_only"
       },
       {
-        "id": "other",
-        "label": "Other co-operative form",
-        "label_fr": "Autre forme coopérative",
+        "id": "community_service",
+        "label": "Community service co-operative",
+        "label_fr": "Coopérative de services communautaires",
         "ir": "other",
-        "hint": "Local statute may define additional forms.",
+        "hint": "Non-profit co-operative serving a social or community purpose; no dividends to members.",
+        "legal_reference": "The Co-operatives Act, 1996 (SS 1996, c. C-37.3), s. 242",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "housing",
+        "label": "Housing co-operative",
+        "label_fr": "Coopérative d’habitation",
+        "ir": "other",
+        "hint": "Members occupy housing provided by the co-operative.",
+        "legal_reference": "The Co-operatives Act, 1996 (SS 1996, c. C-37.3), s. 247 (“continuing housing co-operative”)",
         "defaultMembers": {
           "user": true,
           "worker": false,
@@ -150,28 +141,39 @@
     },
     "ui": {
       "language": "en"
+    },
+    "board_roles": {
+      "confirmed": true,
+      "source": "The Co-operatives Act, 1996 (SS 1996, c. C-37.3)",
+      "required": [
+        {
+          "role": "chair",
+          "ref": "s. 94(1)"
+        },
+        {
+          "role": "secretary",
+          "ref": "s. 94(1)"
+        }
+      ],
+      "incompatible": [],
+      "proxy": {
+        "allowed": false,
+        "ref": "s. 3(b)"
+      },
+      "casting_vote": {
+        "mode": "prohibited",
+        "ref": "s. 116(3)"
+      }
     }
   },
   "types": [
     {
-      "id": "worker",
-      "label": "Worker co-operative",
-      "label_fr": "Coopérative de travailleurs",
-      "ir": "worker",
-      "hint": "Members work in the co-operative.",
-      "defaultMembers": {
-        "user": false,
-        "worker": true,
-        "support": false
-      },
-      "memberMode": "worker_only"
-    },
-    {
-      "id": "consumer",
-      "label": "Consumer / user co-operative",
-      "label_fr": "Coopérative de consommateurs",
+      "id": "cooperative_consumer",
+      "label": "Co-operative — members use its services",
+      "label_fr": "Coopérative — les membres utilisent ses services",
       "ir": "consumer",
-      "hint": "Members use the co-operative's goods or services.",
+      "hint": "Members buy goods or use services together, one member one vote.",
+      "legal_reference": "The Co-operatives Act, 1996 (SS 1996, c. C-37.3), s. 3",
       "defaultMembers": {
         "user": true,
         "worker": false,
@@ -180,24 +182,12 @@
       "memberMode": "user_only"
     },
     {
-      "id": "multi",
-      "label": "Multi-stakeholder co-operative",
-      "label_fr": "Coopérative multi-parties",
-      "ir": "multi_stakeholder",
-      "hint": "Several member classes share governance.",
-      "defaultMembers": {
-        "user": true,
-        "worker": true,
-        "support": true
-      },
-      "memberMode": "multi"
-    },
-    {
-      "id": "producer",
-      "label": "Producer co-operative",
-      "label_fr": "Coopérative de producteurs",
+      "id": "cooperative_producer",
+      "label": "Co-operative — producers",
+      "label_fr": "Coopérative — producteurs",
       "ir": "producer",
-      "hint": "Members are independent producers using shared services.",
+      "hint": "Members pool the processing or marketing of what they produce.",
+      "legal_reference": "The Co-operatives Act, 1996 (SS 1996, c. C-37.3), s. 3",
       "defaultMembers": {
         "user": true,
         "worker": false,
@@ -206,11 +196,26 @@
       "memberMode": "user_only"
     },
     {
-      "id": "other",
-      "label": "Other co-operative form",
-      "label_fr": "Autre forme coopérative",
+      "id": "community_service",
+      "label": "Community service co-operative",
+      "label_fr": "Coopérative de services communautaires",
       "ir": "other",
-      "hint": "Local statute may define additional forms.",
+      "hint": "Non-profit co-operative serving a social or community purpose; no dividends to members.",
+      "legal_reference": "The Co-operatives Act, 1996 (SS 1996, c. C-37.3), s. 242",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "housing",
+      "label": "Housing co-operative",
+      "label_fr": "Coopérative d’habitation",
+      "ir": "other",
+      "hint": "Members occupy housing provided by the co-operative.",
+      "legal_reference": "The Co-operatives Act, 1996 (SS 1996, c. C-37.3), s. 247 (“continuing housing co-operative”)",
       "defaultMembers": {
         "user": true,
         "worker": false,
@@ -228,7 +233,7 @@
     "agricultural": "Agricultural",
     "purchasing": "Purchasing",
     "general": "Co-operative",
-    "other": "Other co-operative form"
+    "other": "Community service co-operative"
   },
   "missionLegalNote": "",
   "examples": {
@@ -292,5 +297,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:96f37063feb59c9d67c58364fe9b227ea0a6857c76fe6fb7284777a286f5c8a5"
+  "contentHash": "sha256:1e71b1aa257d4fd30a94c9a3458c002280165fd61f4935b90146ffcd88bd671f"
 }
