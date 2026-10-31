@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "13cbbd3fb549b0bddc27db0d3d387543aa2587a6",
-  "generatedAt": "2026-10-29T17:47:49Z",
+  "sourceCommit": "4fcba68681be23448781ad9cbbbd8cda27c55622",
+  "generatedAt": "2026-10-31T06:59:44Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "ES/EX",
@@ -73,11 +73,73 @@
     ],
     "cooperative_types": [
       {
+        "id": "agrifood",
+        "label": "Agri-food co-operative",
+        "label_fr": "Coopérative agroalimentaire",
+        "label_es": "Sociedades cooperativas agroalimentarias",
+        "ir": "producer",
+        "hint": "Clase prevista por la ley: Sociedades cooperativas agroalimentarias.",
+        "legal_reference": "Ley 9/2018, de 30 de octubre, de sociedades cooperativas de Extremadura, Art. 140",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "user_only"
+      },
+      {
+        "id": "business_services",
+        "label": "Business services co-operative",
+        "label_fr": "Coopérative de services aux entreprises",
+        "label_es": "Sociedades cooperativas de servicios empresariales",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Sociedades cooperativas de servicios empresariales.",
+        "legal_reference": "Ley 9/2018, de 30 de octubre, de sociedades cooperativas de Extremadura, Art. 140",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "transport",
+        "label": "Transport operators co-operative",
+        "label_fr": "Coopérative de transporteurs",
+        "label_es": "Sociedades cooperativas de transportistas",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Sociedades cooperativas de transportistas.",
+        "legal_reference": "Ley 9/2018, de 30 de octubre, de sociedades cooperativas de Extremadura, Art. 140",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "professionals",
+        "label": "Professionals co-operative",
+        "label_fr": "Coopérative de professionnels",
+        "label_es": "Sociedades cooperativas de profesionales",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Sociedades cooperativas de profesionales.",
+        "legal_reference": "Ley 9/2018, de 30 de octubre, de sociedades cooperativas de Extremadura, Art. 140",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
         "id": "worker",
-        "label": "Worker co-operative",
-        "label_fr": "Coopérative de travailleurs",
+        "label": "Worker co-operative (trabajo asociado)",
+        "label_fr": "Coopérative de travail associé",
+        "label_es": "Sociedades cooperativas de trabajo asociado",
         "ir": "worker",
-        "hint": "Members work in the co-operative.",
+        "hint": "Clase prevista por la ley: Sociedades cooperativas de trabajo asociado.",
+        "legal_reference": "Ley 9/2018, de 30 de octubre, de sociedades cooperativas de Extremadura, Art. 140",
         "defaultMembers": {
           "user": false,
           "worker": true,
@@ -86,11 +148,28 @@
         "memberMode": "worker_only"
       },
       {
+        "id": "community_land",
+        "label": "Community land (and livestock) co-operative",
+        "label_fr": "Coopérative d’exploitation commune de la terre",
+        "label_es": "Sociedades cooperativas de explotación comunitaria de la tierra",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Sociedades cooperativas de explotación comunitaria de la tierra.",
+        "legal_reference": "Ley 9/2018, de 30 de octubre, de sociedades cooperativas de Extremadura, Art. 140",
+        "defaultMembers": {
+          "user": true,
+          "worker": true,
+          "support": true
+        },
+        "memberMode": "free"
+      },
+      {
         "id": "consumer",
-        "label": "Consumer / user co-operative",
-        "label_fr": "Coopérative de consommateurs",
+        "label": "Consumer and user co-operative",
+        "label_fr": "Coopérative de consommateurs et d’usagers",
+        "label_es": "Sociedades cooperativas de consumidores y usuarios",
         "ir": "consumer",
-        "hint": "Members use the co-operative's goods or services.",
+        "hint": "Clase prevista por la ley: Sociedades cooperativas de consumidores y usuarios.",
+        "legal_reference": "Ley 9/2018, de 30 de octubre, de sociedades cooperativas de Extremadura, Art. 140",
         "defaultMembers": {
           "user": true,
           "worker": false,
@@ -99,41 +178,137 @@
         "memberMode": "user_only"
       },
       {
-        "id": "multi",
-        "label": "Multi-stakeholder co-operative",
-        "label_fr": "Coopérative multi-parties",
-        "ir": "multi_stakeholder",
-        "hint": "Several member classes share governance.",
+        "id": "housing",
+        "label": "Housing co-operative",
+        "label_fr": "Coopérative d’habitation",
+        "label_es": "Sociedades cooperativas de viviendas",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Sociedades cooperativas de viviendas.",
+        "legal_reference": "Ley 9/2018, de 30 de octubre, de sociedades cooperativas de Extremadura, Art. 140",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "health",
+        "label": "Health-care co-operative",
+        "label_fr": "Coopérative sanitaire",
+        "label_es": "Sociedades cooperativas sanitarias",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Sociedades cooperativas sanitarias.",
+        "legal_reference": "Ley 9/2018, de 30 de octubre, de sociedades cooperativas de Extremadura, Art. 140",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "education",
+        "label": "Education co-operative",
+        "label_fr": "Coopérative d’enseignement",
+        "label_es": "Sociedades cooperativas de enseñanza",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Sociedades cooperativas de enseñanza.",
+        "legal_reference": "Ley 9/2018, de 30 de octubre, de sociedades cooperativas de Extremadura, Art. 140",
         "defaultMembers": {
           "user": true,
           "worker": true,
+          "support": true
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "social_initiative",
+        "label": "Social initiative and social integration co-operative",
+        "label_fr": "Coopérative d’initiative et d’intégration sociales",
+        "label_es": "Sociedades cooperativas de iniciativa social e integración social",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Sociedades cooperativas de iniciativa social e integración social.",
+        "legal_reference": "Ley 9/2018, de 30 de octubre, de sociedades cooperativas de Extremadura, Art. 140",
+        "defaultMembers": {
+          "user": true,
+          "worker": true,
+          "support": true
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "insurance",
+        "label": "Insurance co-operative",
+        "label_fr": "Coopérative d’assurance",
+        "label_es": "Sociedades cooperativas de seguros",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Sociedades cooperativas de seguros.",
+        "legal_reference": "Ley 9/2018, de 30 de octubre, de sociedades cooperativas de Extremadura, Art. 140",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
           "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "enterprise_incubator",
+        "label": "Business incubator co-operative",
+        "label_fr": "Coopérative d’impulsion entrepreneuriale",
+        "label_es": "Sociedades cooperativas de impulso empresarial",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Sociedades cooperativas de impulso empresarial.",
+        "legal_reference": "Ley 9/2018, de 30 de octubre, de sociedades cooperativas de Extremadura, Art. 140",
+        "defaultMembers": {
+          "user": true,
+          "worker": true,
+          "support": true
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "integral",
+        "label": "Integral co-operative",
+        "label_fr": "Coopérative intégrale",
+        "label_es": "Sociedades cooperativas integrales",
+        "ir": "multi_stakeholder",
+        "hint": "Clase prevista por la ley: Sociedades cooperativas integrales.",
+        "legal_reference": "Ley 9/2018, de 30 de octubre, de sociedades cooperativas de Extremadura, Art. 140",
+        "defaultMembers": {
+          "user": true,
+          "worker": true,
+          "support": true
         },
         "memberMode": "multi"
       },
       {
-        "id": "producer",
-        "label": "Producer co-operative",
-        "label_fr": "Coopérative de producteurs",
-        "ir": "producer",
-        "hint": "Members are independent producers using shared services.",
+        "id": "youth",
+        "label": "Youth co-operative",
+        "label_fr": "Coopérative de jeunes",
+        "label_es": "Sociedades cooperativas juveniles",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Sociedades cooperativas juveniles.",
+        "legal_reference": "Ley 9/2018, de 30 de octubre, de sociedades cooperativas de Extremadura, Art. 140",
         "defaultMembers": {
           "user": true,
           "worker": false,
           "support": false
         },
-        "memberMode": "user_only"
+        "memberMode": "free"
       },
       {
-        "id": "other",
-        "label": "Other co-operative form",
-        "label_fr": "Autre forme coopérative",
+        "id": "mixed",
+        "label": "Mixed co-operative",
+        "label_fr": "Coopérative mixte",
+        "label_es": "Sociedades cooperativas mixtas",
         "ir": "other",
-        "hint": "Local statute may define additional forms.",
+        "hint": "Clase prevista por la ley: Sociedades cooperativas mixtas.",
+        "legal_reference": "Ley 9/2018, de 30 de octubre, de sociedades cooperativas de Extremadura, Art. 140",
         "defaultMembers": {
           "user": true,
-          "worker": false,
-          "support": false
+          "worker": true,
+          "support": true
         },
         "memberMode": "free"
       }
@@ -270,11 +445,73 @@
   },
   "types": [
     {
+      "id": "agrifood",
+      "label": "Agri-food co-operative",
+      "label_fr": "Coopérative agroalimentaire",
+      "label_es": "Sociedades cooperativas agroalimentarias",
+      "ir": "producer",
+      "hint": "Clase prevista por la ley: Sociedades cooperativas agroalimentarias.",
+      "legal_reference": "Ley 9/2018, de 30 de octubre, de sociedades cooperativas de Extremadura, Art. 140",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "user_only"
+    },
+    {
+      "id": "business_services",
+      "label": "Business services co-operative",
+      "label_fr": "Coopérative de services aux entreprises",
+      "label_es": "Sociedades cooperativas de servicios empresariales",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Sociedades cooperativas de servicios empresariales.",
+      "legal_reference": "Ley 9/2018, de 30 de octubre, de sociedades cooperativas de Extremadura, Art. 140",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "transport",
+      "label": "Transport operators co-operative",
+      "label_fr": "Coopérative de transporteurs",
+      "label_es": "Sociedades cooperativas de transportistas",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Sociedades cooperativas de transportistas.",
+      "legal_reference": "Ley 9/2018, de 30 de octubre, de sociedades cooperativas de Extremadura, Art. 140",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "professionals",
+      "label": "Professionals co-operative",
+      "label_fr": "Coopérative de professionnels",
+      "label_es": "Sociedades cooperativas de profesionales",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Sociedades cooperativas de profesionales.",
+      "legal_reference": "Ley 9/2018, de 30 de octubre, de sociedades cooperativas de Extremadura, Art. 140",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
       "id": "worker",
-      "label": "Worker co-operative",
-      "label_fr": "Coopérative de travailleurs",
+      "label": "Worker co-operative (trabajo asociado)",
+      "label_fr": "Coopérative de travail associé",
+      "label_es": "Sociedades cooperativas de trabajo asociado",
       "ir": "worker",
-      "hint": "Members work in the co-operative.",
+      "hint": "Clase prevista por la ley: Sociedades cooperativas de trabajo asociado.",
+      "legal_reference": "Ley 9/2018, de 30 de octubre, de sociedades cooperativas de Extremadura, Art. 140",
       "defaultMembers": {
         "user": false,
         "worker": true,
@@ -283,11 +520,28 @@
       "memberMode": "worker_only"
     },
     {
+      "id": "community_land",
+      "label": "Community land (and livestock) co-operative",
+      "label_fr": "Coopérative d’exploitation commune de la terre",
+      "label_es": "Sociedades cooperativas de explotación comunitaria de la tierra",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Sociedades cooperativas de explotación comunitaria de la tierra.",
+      "legal_reference": "Ley 9/2018, de 30 de octubre, de sociedades cooperativas de Extremadura, Art. 140",
+      "defaultMembers": {
+        "user": true,
+        "worker": true,
+        "support": true
+      },
+      "memberMode": "free"
+    },
+    {
       "id": "consumer",
-      "label": "Consumer / user co-operative",
-      "label_fr": "Coopérative de consommateurs",
+      "label": "Consumer and user co-operative",
+      "label_fr": "Coopérative de consommateurs et d’usagers",
+      "label_es": "Sociedades cooperativas de consumidores y usuarios",
       "ir": "consumer",
-      "hint": "Members use the co-operative's goods or services.",
+      "hint": "Clase prevista por la ley: Sociedades cooperativas de consumidores y usuarios.",
+      "legal_reference": "Ley 9/2018, de 30 de octubre, de sociedades cooperativas de Extremadura, Art. 140",
       "defaultMembers": {
         "user": true,
         "worker": false,
@@ -296,41 +550,137 @@
       "memberMode": "user_only"
     },
     {
-      "id": "multi",
-      "label": "Multi-stakeholder co-operative",
-      "label_fr": "Coopérative multi-parties",
-      "ir": "multi_stakeholder",
-      "hint": "Several member classes share governance.",
+      "id": "housing",
+      "label": "Housing co-operative",
+      "label_fr": "Coopérative d’habitation",
+      "label_es": "Sociedades cooperativas de viviendas",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Sociedades cooperativas de viviendas.",
+      "legal_reference": "Ley 9/2018, de 30 de octubre, de sociedades cooperativas de Extremadura, Art. 140",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "health",
+      "label": "Health-care co-operative",
+      "label_fr": "Coopérative sanitaire",
+      "label_es": "Sociedades cooperativas sanitarias",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Sociedades cooperativas sanitarias.",
+      "legal_reference": "Ley 9/2018, de 30 de octubre, de sociedades cooperativas de Extremadura, Art. 140",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "education",
+      "label": "Education co-operative",
+      "label_fr": "Coopérative d’enseignement",
+      "label_es": "Sociedades cooperativas de enseñanza",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Sociedades cooperativas de enseñanza.",
+      "legal_reference": "Ley 9/2018, de 30 de octubre, de sociedades cooperativas de Extremadura, Art. 140",
       "defaultMembers": {
         "user": true,
         "worker": true,
+        "support": true
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "social_initiative",
+      "label": "Social initiative and social integration co-operative",
+      "label_fr": "Coopérative d’initiative et d’intégration sociales",
+      "label_es": "Sociedades cooperativas de iniciativa social e integración social",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Sociedades cooperativas de iniciativa social e integración social.",
+      "legal_reference": "Ley 9/2018, de 30 de octubre, de sociedades cooperativas de Extremadura, Art. 140",
+      "defaultMembers": {
+        "user": true,
+        "worker": true,
+        "support": true
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "insurance",
+      "label": "Insurance co-operative",
+      "label_fr": "Coopérative d’assurance",
+      "label_es": "Sociedades cooperativas de seguros",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Sociedades cooperativas de seguros.",
+      "legal_reference": "Ley 9/2018, de 30 de octubre, de sociedades cooperativas de Extremadura, Art. 140",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
         "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "enterprise_incubator",
+      "label": "Business incubator co-operative",
+      "label_fr": "Coopérative d’impulsion entrepreneuriale",
+      "label_es": "Sociedades cooperativas de impulso empresarial",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Sociedades cooperativas de impulso empresarial.",
+      "legal_reference": "Ley 9/2018, de 30 de octubre, de sociedades cooperativas de Extremadura, Art. 140",
+      "defaultMembers": {
+        "user": true,
+        "worker": true,
+        "support": true
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "integral",
+      "label": "Integral co-operative",
+      "label_fr": "Coopérative intégrale",
+      "label_es": "Sociedades cooperativas integrales",
+      "ir": "multi_stakeholder",
+      "hint": "Clase prevista por la ley: Sociedades cooperativas integrales.",
+      "legal_reference": "Ley 9/2018, de 30 de octubre, de sociedades cooperativas de Extremadura, Art. 140",
+      "defaultMembers": {
+        "user": true,
+        "worker": true,
+        "support": true
       },
       "memberMode": "multi"
     },
     {
-      "id": "producer",
-      "label": "Producer co-operative",
-      "label_fr": "Coopérative de producteurs",
-      "ir": "producer",
-      "hint": "Members are independent producers using shared services.",
+      "id": "youth",
+      "label": "Youth co-operative",
+      "label_fr": "Coopérative de jeunes",
+      "label_es": "Sociedades cooperativas juveniles",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Sociedades cooperativas juveniles.",
+      "legal_reference": "Ley 9/2018, de 30 de octubre, de sociedades cooperativas de Extremadura, Art. 140",
       "defaultMembers": {
         "user": true,
         "worker": false,
         "support": false
       },
-      "memberMode": "user_only"
+      "memberMode": "free"
     },
     {
-      "id": "other",
-      "label": "Other co-operative form",
-      "label_fr": "Autre forme coopérative",
+      "id": "mixed",
+      "label": "Mixed co-operative",
+      "label_fr": "Coopérative mixte",
+      "label_es": "Sociedades cooperativas mixtas",
       "ir": "other",
-      "hint": "Local statute may define additional forms.",
+      "hint": "Clase prevista por la ley: Sociedades cooperativas mixtas.",
+      "legal_reference": "Ley 9/2018, de 30 de octubre, de sociedades cooperativas de Extremadura, Art. 140",
       "defaultMembers": {
         "user": true,
-        "worker": false,
-        "support": false
+        "worker": true,
+        "support": true
       },
       "memberMode": "free"
     }
@@ -344,7 +694,7 @@
     "agricultural": "agropecuaria",
     "purchasing": "de aprovisionamiento",
     "general": "",
-    "other": "Other co-operative form"
+    "other": "Business services co-operative"
   },
   "missionLegalNote": "",
   "examples": {
@@ -409,5 +759,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:1c9e41476d6788ade69e99a9408a89e518f4e5ea7a7ff530256054c9d3285e2b"
+  "contentHash": "sha256:f7f70f36506204b833e886fe0bf2586da4f70dec8a1de04e05e0a206a4962f77"
 }

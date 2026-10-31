@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "13cbbd3fb549b0bddc27db0d3d387543aa2587a6",
-  "generatedAt": "2026-10-29T17:47:49Z",
+  "sourceCommit": "4fcba68681be23448781ad9cbbbd8cda27c55622",
+  "generatedAt": "2026-10-31T06:59:44Z",
   "lastVerified": null,
   "status": "live",
   "path": "CA/MB",
@@ -148,11 +148,40 @@
     },
     "cooperative_types": [
       {
+        "id": "cooperative_consumer",
+        "label": "Co-operative — members use its services",
+        "label_fr": "Coopérative — les membres utilisent ses services",
+        "ir": "consumer",
+        "hint": "Members buy goods or use services together, one member one vote.",
+        "legal_reference": "The Cooperatives Act (CCSM c. C223), s. 4",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "user_only"
+      },
+      {
+        "id": "cooperative_producer",
+        "label": "Co-operative — producers",
+        "label_fr": "Coopérative — producteurs",
+        "ir": "producer",
+        "hint": "Members pool the processing or marketing of what they produce.",
+        "legal_reference": "The Cooperatives Act (CCSM c. C223), s. 4",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "user_only"
+      },
+      {
         "id": "worker",
         "label": "Worker co-operative",
         "label_fr": "Coopérative de travailleurs",
         "ir": "worker",
         "hint": "Members work in the co-operative.",
+        "legal_reference": "The Cooperatives Act (CCSM c. C223), s. 1 (“worker cooperative”) and s. 290",
         "defaultMembers": {
           "user": false,
           "worker": true,
@@ -161,24 +190,26 @@
         "memberMode": "worker_only"
       },
       {
-        "id": "consumer",
-        "label": "Consumer / user co-operative",
-        "label_fr": "Coopérative de consommateurs",
-        "ir": "consumer",
-        "hint": "Members use the co-operative's goods or services.",
+        "id": "housing",
+        "label": "Housing co-operative",
+        "label_fr": "Coopérative d’habitation",
+        "ir": "other",
+        "hint": "Members occupy housing provided by the co-operative.",
+        "legal_reference": "The Cooperatives Act (CCSM c. C223), s. 1 (“housing cooperative”)",
         "defaultMembers": {
           "user": true,
           "worker": false,
           "support": false
         },
-        "memberMode": "user_only"
+        "memberMode": "free"
       },
       {
-        "id": "multi",
+        "id": "multi_stakeholder",
         "label": "Multi-stakeholder co-operative",
-        "label_fr": "Coopérative multi-parties",
+        "label_fr": "Coopérative multipartite",
         "ir": "multi_stakeholder",
-        "hint": "Several member classes share governance.",
+        "hint": "Several stakeholder groups (users, workers, supporters) each elect directors.",
+        "legal_reference": "The Cooperatives Act (CCSM c. C223), s. 1 and s. 295.2",
         "defaultMembers": {
           "user": true,
           "worker": true,
@@ -187,24 +218,12 @@
         "memberMode": "multi"
       },
       {
-        "id": "producer",
-        "label": "Producer co-operative",
-        "label_fr": "Coopérative de producteurs",
-        "ir": "producer",
-        "hint": "Members are independent producers using shared services.",
-        "defaultMembers": {
-          "user": true,
-          "worker": false,
-          "support": false
-        },
-        "memberMode": "user_only"
-      },
-      {
-        "id": "other",
-        "label": "Other co-operative form",
-        "label_fr": "Autre forme coopérative",
+        "id": "community_service",
+        "label": "Community service co-operative",
+        "label_fr": "Coopérative de services communautaires",
         "ir": "other",
-        "hint": "Local statute may define additional forms.",
+        "hint": "Non-profit co-operative serving a social or community purpose; no dividends to members.",
+        "legal_reference": "The Cooperatives Act (CCSM c. C223), s. 62",
         "defaultMembers": {
           "user": true,
           "worker": false,
@@ -221,15 +240,59 @@
     },
     "ui": {
       "language": "en"
+    },
+    "board_roles": {
+      "confirmed": true,
+      "source": "The Cooperatives Act (CCSM c. C223)",
+      "required": [],
+      "incompatible": [],
+      "proxy": {
+        "allowed": false,
+        "by_bylaw": true,
+        "ref": "s. 234(1)"
+      },
+      "casting_vote": {
+        "mode": "unknown",
+        "ref": ""
+      }
     }
   },
   "types": [
+    {
+      "id": "cooperative_consumer",
+      "label": "Co-operative — members use its services",
+      "label_fr": "Coopérative — les membres utilisent ses services",
+      "ir": "consumer",
+      "hint": "Members buy goods or use services together, one member one vote.",
+      "legal_reference": "The Cooperatives Act (CCSM c. C223), s. 4",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "user_only"
+    },
+    {
+      "id": "cooperative_producer",
+      "label": "Co-operative — producers",
+      "label_fr": "Coopérative — producteurs",
+      "ir": "producer",
+      "hint": "Members pool the processing or marketing of what they produce.",
+      "legal_reference": "The Cooperatives Act (CCSM c. C223), s. 4",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "user_only"
+    },
     {
       "id": "worker",
       "label": "Worker co-operative",
       "label_fr": "Coopérative de travailleurs",
       "ir": "worker",
       "hint": "Members work in the co-operative.",
+      "legal_reference": "The Cooperatives Act (CCSM c. C223), s. 1 (“worker cooperative”) and s. 290",
       "defaultMembers": {
         "user": false,
         "worker": true,
@@ -238,24 +301,26 @@
       "memberMode": "worker_only"
     },
     {
-      "id": "consumer",
-      "label": "Consumer / user co-operative",
-      "label_fr": "Coopérative de consommateurs",
-      "ir": "consumer",
-      "hint": "Members use the co-operative's goods or services.",
+      "id": "housing",
+      "label": "Housing co-operative",
+      "label_fr": "Coopérative d’habitation",
+      "ir": "other",
+      "hint": "Members occupy housing provided by the co-operative.",
+      "legal_reference": "The Cooperatives Act (CCSM c. C223), s. 1 (“housing cooperative”)",
       "defaultMembers": {
         "user": true,
         "worker": false,
         "support": false
       },
-      "memberMode": "user_only"
+      "memberMode": "free"
     },
     {
-      "id": "multi",
+      "id": "multi_stakeholder",
       "label": "Multi-stakeholder co-operative",
-      "label_fr": "Coopérative multi-parties",
+      "label_fr": "Coopérative multipartite",
       "ir": "multi_stakeholder",
-      "hint": "Several member classes share governance.",
+      "hint": "Several stakeholder groups (users, workers, supporters) each elect directors.",
+      "legal_reference": "The Cooperatives Act (CCSM c. C223), s. 1 and s. 295.2",
       "defaultMembers": {
         "user": true,
         "worker": true,
@@ -264,24 +329,12 @@
       "memberMode": "multi"
     },
     {
-      "id": "producer",
-      "label": "Producer co-operative",
-      "label_fr": "Coopérative de producteurs",
-      "ir": "producer",
-      "hint": "Members are independent producers using shared services.",
-      "defaultMembers": {
-        "user": true,
-        "worker": false,
-        "support": false
-      },
-      "memberMode": "user_only"
-    },
-    {
-      "id": "other",
-      "label": "Other co-operative form",
-      "label_fr": "Autre forme coopérative",
+      "id": "community_service",
+      "label": "Community service co-operative",
+      "label_fr": "Coopérative de services communautaires",
       "ir": "other",
-      "hint": "Local statute may define additional forms.",
+      "hint": "Non-profit co-operative serving a social or community purpose; no dividends to members.",
+      "legal_reference": "The Cooperatives Act (CCSM c. C223), s. 62",
       "defaultMembers": {
         "user": true,
         "worker": false,
@@ -362,5 +415,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:a09e1971c48c7e7f6a263f38da18fc1ba7cb1ecbd9adcaeb3d051fd688a470aa"
+  "contentHash": "sha256:64c529b5364418f4a50437a22d57ffd56d88b4a69ac49431e246fd887011ae7c"
 }

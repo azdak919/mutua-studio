@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "13cbbd3fb549b0bddc27db0d3d387543aa2587a6",
-  "generatedAt": "2026-10-29T17:47:49Z",
+  "sourceCommit": "4fcba68681be23448781ad9cbbbd8cda27c55622",
+  "generatedAt": "2026-10-31T06:59:44Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "CA/NU",
@@ -148,24 +148,12 @@
     },
     "cooperative_types": [
       {
-        "id": "worker",
-        "label": "Worker co-operative",
-        "label_fr": "Coopérative de travailleurs",
-        "ir": "worker",
-        "hint": "Members work in the co-operative.",
-        "defaultMembers": {
-          "user": false,
-          "worker": true,
-          "support": false
-        },
-        "memberMode": "worker_only"
-      },
-      {
-        "id": "consumer",
-        "label": "Consumer / user co-operative",
-        "label_fr": "Coopérative de consommateurs",
+        "id": "cooperative_consumer",
+        "label": "Co-operative — members use its services",
+        "label_fr": "Coopérative — les membres utilisent ses services",
         "ir": "consumer",
-        "hint": "Members use the co-operative's goods or services.",
+        "hint": "Members buy goods or use services together, one member one vote.",
+        "legal_reference": "Co-operative Associations Act (RSNWT (Nu) 1988, c. C-19), s. 3",
         "defaultMembers": {
           "user": true,
           "worker": false,
@@ -174,43 +162,18 @@
         "memberMode": "user_only"
       },
       {
-        "id": "multi",
-        "label": "Multi-stakeholder co-operative",
-        "label_fr": "Coopérative multi-parties",
-        "ir": "multi_stakeholder",
-        "hint": "Several member classes share governance.",
-        "defaultMembers": {
-          "user": true,
-          "worker": true,
-          "support": true
-        },
-        "memberMode": "multi"
-      },
-      {
-        "id": "producer",
-        "label": "Producer co-operative",
-        "label_fr": "Coopérative de producteurs",
+        "id": "cooperative_producer",
+        "label": "Co-operative — producers",
+        "label_fr": "Coopérative — producteurs",
         "ir": "producer",
-        "hint": "Members are independent producers using shared services.",
+        "hint": "Members pool the processing or marketing of what they produce.",
+        "legal_reference": "Co-operative Associations Act (RSNWT (Nu) 1988, c. C-19), s. 3",
         "defaultMembers": {
           "user": true,
           "worker": false,
           "support": false
         },
         "memberMode": "user_only"
-      },
-      {
-        "id": "other",
-        "label": "Other co-operative form",
-        "label_fr": "Autre forme coopérative",
-        "ir": "other",
-        "hint": "Local statute may define additional forms.",
-        "defaultMembers": {
-          "user": true,
-          "worker": false,
-          "support": false
-        },
-        "memberMode": "free"
       }
     ],
     "mission_legal_note": "",
@@ -222,28 +185,31 @@
     "ui": {
       "language": "en"
     },
-    "registry_label": "Registrar of Co-operative Associations (Government of Nunavut)"
+    "registry_label": "Registrar of Co-operative Associations (Government of Nunavut)",
+    "board_roles": {
+      "confirmed": false,
+      "source": "Co-operative Associations Act (RSNWT (Nu) 1988, c. C-19)",
+      "required": [],
+      "incompatible": [],
+      "proxy": {
+        "allowed": false,
+        "by_bylaw": true,
+        "ref": "s. 20(3)(b)"
+      },
+      "casting_vote": {
+        "mode": "unknown",
+        "ref": ""
+      }
+    }
   },
   "types": [
     {
-      "id": "worker",
-      "label": "Worker co-operative",
-      "label_fr": "Coopérative de travailleurs",
-      "ir": "worker",
-      "hint": "Members work in the co-operative.",
-      "defaultMembers": {
-        "user": false,
-        "worker": true,
-        "support": false
-      },
-      "memberMode": "worker_only"
-    },
-    {
-      "id": "consumer",
-      "label": "Consumer / user co-operative",
-      "label_fr": "Coopérative de consommateurs",
+      "id": "cooperative_consumer",
+      "label": "Co-operative — members use its services",
+      "label_fr": "Coopérative — les membres utilisent ses services",
       "ir": "consumer",
-      "hint": "Members use the co-operative's goods or services.",
+      "hint": "Members buy goods or use services together, one member one vote.",
+      "legal_reference": "Co-operative Associations Act (RSNWT (Nu) 1988, c. C-19), s. 3",
       "defaultMembers": {
         "user": true,
         "worker": false,
@@ -252,43 +218,18 @@
       "memberMode": "user_only"
     },
     {
-      "id": "multi",
-      "label": "Multi-stakeholder co-operative",
-      "label_fr": "Coopérative multi-parties",
-      "ir": "multi_stakeholder",
-      "hint": "Several member classes share governance.",
-      "defaultMembers": {
-        "user": true,
-        "worker": true,
-        "support": true
-      },
-      "memberMode": "multi"
-    },
-    {
-      "id": "producer",
-      "label": "Producer co-operative",
-      "label_fr": "Coopérative de producteurs",
+      "id": "cooperative_producer",
+      "label": "Co-operative — producers",
+      "label_fr": "Coopérative — producteurs",
       "ir": "producer",
-      "hint": "Members are independent producers using shared services.",
+      "hint": "Members pool the processing or marketing of what they produce.",
+      "legal_reference": "Co-operative Associations Act (RSNWT (Nu) 1988, c. C-19), s. 3",
       "defaultMembers": {
         "user": true,
         "worker": false,
         "support": false
       },
       "memberMode": "user_only"
-    },
-    {
-      "id": "other",
-      "label": "Other co-operative form",
-      "label_fr": "Autre forme coopérative",
-      "ir": "other",
-      "hint": "Local statute may define additional forms.",
-      "defaultMembers": {
-        "user": true,
-        "worker": false,
-        "support": false
-      },
-      "memberMode": "free"
     }
   ],
   "typeLabels": {
@@ -299,8 +240,7 @@
     "housing": "Housing",
     "agricultural": "Agricultural",
     "purchasing": "Purchasing",
-    "general": "Co-operative",
-    "other": "Other co-operative form"
+    "general": "Co-operative"
   },
   "missionLegalNote": "",
   "examples": {
@@ -364,5 +304,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:d8b04fda14e3c20d081a632293cb25001903f4650e2dbb8ad2e8e73590c15635"
+  "contentHash": "sha256:e7e86c790d836b84676235f157530ed4c42ec6a086e7a38b1d6edac7d09a14c8"
 }
