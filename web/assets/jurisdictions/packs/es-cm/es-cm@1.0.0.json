@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "13cbbd3fb549b0bddc27db0d3d387543aa2587a6",
-  "generatedAt": "2026-10-29T17:47:49Z",
+  "sourceCommit": "4fcba68681be23448781ad9cbbbd8cda27c55622",
+  "generatedAt": "2026-10-31T06:59:44Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "ES/CM",
@@ -74,10 +74,12 @@
     "cooperative_types": [
       {
         "id": "worker",
-        "label": "Worker co-operative",
-        "label_fr": "Coopérative de travailleurs",
+        "label": "Worker co-operative (trabajo asociado)",
+        "label_fr": "Coopérative de travail associé",
+        "label_es": "Cooperativas de trabajo asociado",
         "ir": "worker",
-        "hint": "Members work in the co-operative.",
+        "hint": "Clase prevista por la ley: Cooperativas de trabajo asociado.",
+        "legal_reference": "Ley 11/2010, de 4 de noviembre, de Cooperativas de Castilla-La Mancha, Art. 121.1",
         "defaultMembers": {
           "user": false,
           "worker": true,
@@ -86,11 +88,43 @@
         "memberMode": "worker_only"
       },
       {
-        "id": "consumer",
-        "label": "Consumer / user co-operative",
-        "label_fr": "Coopérative de consommateurs",
-        "ir": "consumer",
-        "hint": "Members use the co-operative's goods or services.",
+        "id": "services",
+        "label": "Services co-operative",
+        "label_fr": "Coopérative de services",
+        "label_es": "Cooperativas de servicios",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas de servicios.",
+        "legal_reference": "Ley 11/2010, de 4 de noviembre, de Cooperativas de Castilla-La Mancha, Art. 121.1",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "transport",
+        "label": "Transport operators co-operative",
+        "label_fr": "Coopérative de transporteurs",
+        "label_es": "Cooperativas de transportes",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas de transportes.",
+        "legal_reference": "Ley 11/2010, de 4 de noviembre, de Cooperativas de Castilla-La Mancha, Art. 121.1",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "agrifood",
+        "label": "Agri-food co-operative",
+        "label_fr": "Coopérative agroalimentaire",
+        "label_es": "Cooperativas agroalimentarias",
+        "ir": "producer",
+        "hint": "Clase prevista por la ley: Cooperativas agroalimentarias.",
+        "legal_reference": "Ley 11/2010, de 4 de noviembre, de Cooperativas de Castilla-La Mancha, Art. 121.1",
         "defaultMembers": {
           "user": true,
           "worker": false,
@@ -99,41 +133,182 @@
         "memberMode": "user_only"
       },
       {
-        "id": "multi",
-        "label": "Multi-stakeholder co-operative",
-        "label_fr": "Coopérative multi-parties",
-        "ir": "multi_stakeholder",
-        "hint": "Several member classes share governance.",
+        "id": "community_land",
+        "label": "Community land (and livestock) co-operative",
+        "label_fr": "Coopérative d’exploitation commune de la terre",
+        "label_es": "Cooperativas de explotación comunitaria de la tierra",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas de explotación comunitaria de la tierra.",
+        "legal_reference": "Ley 11/2010, de 4 de noviembre, de Cooperativas de Castilla-La Mancha, Art. 121.1",
         "defaultMembers": {
           "user": true,
           "worker": true,
+          "support": true
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "housing",
+        "label": "Housing co-operative",
+        "label_fr": "Coopérative d’habitation",
+        "label_es": "Cooperativas de viviendas",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas de viviendas.",
+        "legal_reference": "Ley 11/2010, de 4 de noviembre, de Cooperativas de Castilla-La Mancha, Art. 121.1",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
           "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "consumer",
+        "label": "Consumer and user co-operative",
+        "label_fr": "Coopérative de consommateurs et d’usagers",
+        "label_es": "Cooperativas de consumidores y usuarios",
+        "ir": "consumer",
+        "hint": "Clase prevista por la ley: Cooperativas de consumidores y usuarios.",
+        "legal_reference": "Ley 11/2010, de 4 de noviembre, de Cooperativas de Castilla-La Mancha, Art. 121.1",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "user_only"
+      },
+      {
+        "id": "insurance",
+        "label": "Insurance co-operative",
+        "label_fr": "Coopérative d’assurance",
+        "label_es": "Cooperativas de seguros",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas de seguros.",
+        "legal_reference": "Ley 11/2010, de 4 de noviembre, de Cooperativas de Castilla-La Mancha, Art. 121.1",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "health",
+        "label": "Health-care co-operative",
+        "label_fr": "Coopérative sanitaire",
+        "label_es": "Cooperativas sanitarias",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas sanitarias.",
+        "legal_reference": "Ley 11/2010, de 4 de noviembre, de Cooperativas de Castilla-La Mancha, Art. 121.1",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "education",
+        "label": "Education co-operative",
+        "label_fr": "Coopérative d’enseignement",
+        "label_es": "Cooperativas de enseñanza",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas de enseñanza.",
+        "legal_reference": "Ley 11/2010, de 4 de noviembre, de Cooperativas de Castilla-La Mancha, Art. 121.1",
+        "defaultMembers": {
+          "user": true,
+          "worker": true,
+          "support": true
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "social_initiative",
+        "label": "Social initiative co-operative",
+        "label_fr": "Coopérative d’initiative sociale",
+        "label_es": "Cooperativas de iniciativa social",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas de iniciativa social.",
+        "legal_reference": "Ley 11/2010, de 4 de noviembre, de Cooperativas de Castilla-La Mancha, Art. 121.1",
+        "defaultMembers": {
+          "user": true,
+          "worker": true,
+          "support": true
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "social_integration",
+        "label": "Social integration co-operative",
+        "label_fr": "Coopérative d’intégration sociale",
+        "label_es": "Cooperativas de integración social",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas de integración social.",
+        "legal_reference": "Ley 11/2010, de 4 de noviembre, de Cooperativas de Castilla-La Mancha, Art. 121.1",
+        "defaultMembers": {
+          "user": true,
+          "worker": true,
+          "support": true
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "credit",
+        "label": "Credit co-operative",
+        "label_fr": "Coopérative de crédit",
+        "label_es": "Cooperativas de crédito",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas de crédito.",
+        "legal_reference": "Ley 11/2010, de 4 de noviembre, de Cooperativas de Castilla-La Mancha, Art. 121.1",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "mixed",
+        "label": "Mixed co-operative",
+        "label_fr": "Coopérative mixte",
+        "label_es": "Cooperativas mixtas",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas mixtas.",
+        "legal_reference": "Ley 11/2010, de 4 de noviembre, de Cooperativas de Castilla-La Mancha, Art. 121.1",
+        "defaultMembers": {
+          "user": true,
+          "worker": true,
+          "support": true
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "integral",
+        "label": "Integral co-operative",
+        "label_fr": "Coopérative intégrale",
+        "label_es": "Cooperativas integrales",
+        "ir": "multi_stakeholder",
+        "hint": "Clase prevista por la ley: Cooperativas integrales.",
+        "legal_reference": "Ley 11/2010, de 4 de noviembre, de Cooperativas de Castilla-La Mancha, Art. 121.1",
+        "defaultMembers": {
+          "user": true,
+          "worker": true,
+          "support": true
         },
         "memberMode": "multi"
       },
       {
-        "id": "producer",
-        "label": "Producer co-operative",
-        "label_fr": "Coopérative de producteurs",
-        "ir": "producer",
-        "hint": "Members are independent producers using shared services.",
-        "defaultMembers": {
-          "user": true,
-          "worker": false,
-          "support": false
-        },
-        "memberMode": "user_only"
-      },
-      {
-        "id": "other",
-        "label": "Other co-operative form",
-        "label_fr": "Autre forme coopérative",
+        "id": "rural",
+        "label": "Rural co-operative",
+        "label_fr": "Coopérative rurale",
+        "label_es": "Cooperativas rurales",
         "ir": "other",
-        "hint": "Local statute may define additional forms.",
+        "hint": "Clase prevista por la ley: Cooperativas rurales.",
+        "legal_reference": "Ley 11/2010, de 4 de noviembre, de Cooperativas de Castilla-La Mancha, Art. 121.1",
         "defaultMembers": {
           "user": true,
-          "worker": false,
-          "support": false
+          "worker": true,
+          "support": true
         },
         "memberMode": "free"
       }
@@ -267,10 +442,12 @@
   "types": [
     {
       "id": "worker",
-      "label": "Worker co-operative",
-      "label_fr": "Coopérative de travailleurs",
+      "label": "Worker co-operative (trabajo asociado)",
+      "label_fr": "Coopérative de travail associé",
+      "label_es": "Cooperativas de trabajo asociado",
       "ir": "worker",
-      "hint": "Members work in the co-operative.",
+      "hint": "Clase prevista por la ley: Cooperativas de trabajo asociado.",
+      "legal_reference": "Ley 11/2010, de 4 de noviembre, de Cooperativas de Castilla-La Mancha, Art. 121.1",
       "defaultMembers": {
         "user": false,
         "worker": true,
@@ -279,11 +456,43 @@
       "memberMode": "worker_only"
     },
     {
-      "id": "consumer",
-      "label": "Consumer / user co-operative",
-      "label_fr": "Coopérative de consommateurs",
-      "ir": "consumer",
-      "hint": "Members use the co-operative's goods or services.",
+      "id": "services",
+      "label": "Services co-operative",
+      "label_fr": "Coopérative de services",
+      "label_es": "Cooperativas de servicios",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas de servicios.",
+      "legal_reference": "Ley 11/2010, de 4 de noviembre, de Cooperativas de Castilla-La Mancha, Art. 121.1",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "transport",
+      "label": "Transport operators co-operative",
+      "label_fr": "Coopérative de transporteurs",
+      "label_es": "Cooperativas de transportes",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas de transportes.",
+      "legal_reference": "Ley 11/2010, de 4 de noviembre, de Cooperativas de Castilla-La Mancha, Art. 121.1",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "agrifood",
+      "label": "Agri-food co-operative",
+      "label_fr": "Coopérative agroalimentaire",
+      "label_es": "Cooperativas agroalimentarias",
+      "ir": "producer",
+      "hint": "Clase prevista por la ley: Cooperativas agroalimentarias.",
+      "legal_reference": "Ley 11/2010, de 4 de noviembre, de Cooperativas de Castilla-La Mancha, Art. 121.1",
       "defaultMembers": {
         "user": true,
         "worker": false,
@@ -292,41 +501,182 @@
       "memberMode": "user_only"
     },
     {
-      "id": "multi",
-      "label": "Multi-stakeholder co-operative",
-      "label_fr": "Coopérative multi-parties",
-      "ir": "multi_stakeholder",
-      "hint": "Several member classes share governance.",
+      "id": "community_land",
+      "label": "Community land (and livestock) co-operative",
+      "label_fr": "Coopérative d’exploitation commune de la terre",
+      "label_es": "Cooperativas de explotación comunitaria de la tierra",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas de explotación comunitaria de la tierra.",
+      "legal_reference": "Ley 11/2010, de 4 de noviembre, de Cooperativas de Castilla-La Mancha, Art. 121.1",
       "defaultMembers": {
         "user": true,
         "worker": true,
+        "support": true
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "housing",
+      "label": "Housing co-operative",
+      "label_fr": "Coopérative d’habitation",
+      "label_es": "Cooperativas de viviendas",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas de viviendas.",
+      "legal_reference": "Ley 11/2010, de 4 de noviembre, de Cooperativas de Castilla-La Mancha, Art. 121.1",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
         "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "consumer",
+      "label": "Consumer and user co-operative",
+      "label_fr": "Coopérative de consommateurs et d’usagers",
+      "label_es": "Cooperativas de consumidores y usuarios",
+      "ir": "consumer",
+      "hint": "Clase prevista por la ley: Cooperativas de consumidores y usuarios.",
+      "legal_reference": "Ley 11/2010, de 4 de noviembre, de Cooperativas de Castilla-La Mancha, Art. 121.1",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "user_only"
+    },
+    {
+      "id": "insurance",
+      "label": "Insurance co-operative",
+      "label_fr": "Coopérative d’assurance",
+      "label_es": "Cooperativas de seguros",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas de seguros.",
+      "legal_reference": "Ley 11/2010, de 4 de noviembre, de Cooperativas de Castilla-La Mancha, Art. 121.1",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "health",
+      "label": "Health-care co-operative",
+      "label_fr": "Coopérative sanitaire",
+      "label_es": "Cooperativas sanitarias",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas sanitarias.",
+      "legal_reference": "Ley 11/2010, de 4 de noviembre, de Cooperativas de Castilla-La Mancha, Art. 121.1",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "education",
+      "label": "Education co-operative",
+      "label_fr": "Coopérative d’enseignement",
+      "label_es": "Cooperativas de enseñanza",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas de enseñanza.",
+      "legal_reference": "Ley 11/2010, de 4 de noviembre, de Cooperativas de Castilla-La Mancha, Art. 121.1",
+      "defaultMembers": {
+        "user": true,
+        "worker": true,
+        "support": true
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "social_initiative",
+      "label": "Social initiative co-operative",
+      "label_fr": "Coopérative d’initiative sociale",
+      "label_es": "Cooperativas de iniciativa social",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas de iniciativa social.",
+      "legal_reference": "Ley 11/2010, de 4 de noviembre, de Cooperativas de Castilla-La Mancha, Art. 121.1",
+      "defaultMembers": {
+        "user": true,
+        "worker": true,
+        "support": true
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "social_integration",
+      "label": "Social integration co-operative",
+      "label_fr": "Coopérative d’intégration sociale",
+      "label_es": "Cooperativas de integración social",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas de integración social.",
+      "legal_reference": "Ley 11/2010, de 4 de noviembre, de Cooperativas de Castilla-La Mancha, Art. 121.1",
+      "defaultMembers": {
+        "user": true,
+        "worker": true,
+        "support": true
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "credit",
+      "label": "Credit co-operative",
+      "label_fr": "Coopérative de crédit",
+      "label_es": "Cooperativas de crédito",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas de crédito.",
+      "legal_reference": "Ley 11/2010, de 4 de noviembre, de Cooperativas de Castilla-La Mancha, Art. 121.1",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "mixed",
+      "label": "Mixed co-operative",
+      "label_fr": "Coopérative mixte",
+      "label_es": "Cooperativas mixtas",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas mixtas.",
+      "legal_reference": "Ley 11/2010, de 4 de noviembre, de Cooperativas de Castilla-La Mancha, Art. 121.1",
+      "defaultMembers": {
+        "user": true,
+        "worker": true,
+        "support": true
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "integral",
+      "label": "Integral co-operative",
+      "label_fr": "Coopérative intégrale",
+      "label_es": "Cooperativas integrales",
+      "ir": "multi_stakeholder",
+      "hint": "Clase prevista por la ley: Cooperativas integrales.",
+      "legal_reference": "Ley 11/2010, de 4 de noviembre, de Cooperativas de Castilla-La Mancha, Art. 121.1",
+      "defaultMembers": {
+        "user": true,
+        "worker": true,
+        "support": true
       },
       "memberMode": "multi"
     },
     {
-      "id": "producer",
-      "label": "Producer co-operative",
-      "label_fr": "Coopérative de producteurs",
-      "ir": "producer",
-      "hint": "Members are independent producers using shared services.",
-      "defaultMembers": {
-        "user": true,
-        "worker": false,
-        "support": false
-      },
-      "memberMode": "user_only"
-    },
-    {
-      "id": "other",
-      "label": "Other co-operative form",
-      "label_fr": "Autre forme coopérative",
+      "id": "rural",
+      "label": "Rural co-operative",
+      "label_fr": "Coopérative rurale",
+      "label_es": "Cooperativas rurales",
       "ir": "other",
-      "hint": "Local statute may define additional forms.",
+      "hint": "Clase prevista por la ley: Cooperativas rurales.",
+      "legal_reference": "Ley 11/2010, de 4 de noviembre, de Cooperativas de Castilla-La Mancha, Art. 121.1",
       "defaultMembers": {
         "user": true,
-        "worker": false,
-        "support": false
+        "worker": true,
+        "support": true
       },
       "memberMode": "free"
     }
@@ -340,7 +690,7 @@
     "agricultural": "agropecuaria",
     "purchasing": "de aprovisionamiento",
     "general": "",
-    "other": "Other co-operative form"
+    "other": "Services co-operative"
   },
   "missionLegalNote": "",
   "examples": {
@@ -405,5 +755,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:c6366f4237880793abf51582a42442237322efb4a2f3a317d9f7e88efb14461a"
+  "contentHash": "sha256:eb2759d9d51c671f0bd7fb01797a36f383354c6ec63eb9a4567876c357647796"
 }

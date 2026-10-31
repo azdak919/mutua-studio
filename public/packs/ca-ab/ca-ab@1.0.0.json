@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "13cbbd3fb549b0bddc27db0d3d387543aa2587a6",
-  "generatedAt": "2026-10-29T17:47:49Z",
+  "sourceCommit": "4fcba68681be23448781ad9cbbbd8cda27c55622",
+  "generatedAt": "2026-10-31T06:59:44Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "CA/AB",
@@ -76,24 +76,12 @@
     ],
     "cooperative_types": [
       {
-        "id": "worker",
-        "label": "Worker co-operative",
-        "label_fr": "Coopérative de travailleurs",
-        "ir": "worker",
-        "hint": "Members work in the co-operative.",
-        "defaultMembers": {
-          "user": false,
-          "worker": true,
-          "support": false
-        },
-        "memberMode": "worker_only"
-      },
-      {
-        "id": "consumer",
-        "label": "Consumer / user co-operative",
-        "label_fr": "Coopérative de consommateurs",
+        "id": "cooperative_consumer",
+        "label": "Co-operative — members use its services",
+        "label_fr": "Coopérative — les membres utilisent ses services",
         "ir": "consumer",
-        "hint": "Members use the co-operative's goods or services.",
+        "hint": "Members buy goods or use services together, one member one vote.",
+        "legal_reference": "Cooperatives Act (SA 2001, c. C-28.1), ss. 1(1)(j) and 2",
         "defaultMembers": {
           "user": true,
           "worker": false,
@@ -102,11 +90,40 @@
         "memberMode": "user_only"
       },
       {
-        "id": "multi",
+        "id": "cooperative_producer",
+        "label": "Co-operative — producers",
+        "label_fr": "Coopérative — producteurs",
+        "ir": "producer",
+        "hint": "Members pool the processing or marketing of what they produce.",
+        "legal_reference": "Cooperatives Act (SA 2001, c. C-28.1), ss. 1(1)(j) and 2",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "user_only"
+      },
+      {
+        "id": "housing",
+        "label": "Non-profit housing co-operative",
+        "label_fr": "Coopérative d’habitation sans but lucratif",
+        "ir": "other",
+        "hint": "Members occupy housing provided by the co-operative.",
+        "legal_reference": "Cooperatives Act (SA 2001, c. C-28.1), s. 385 (“non-profit housing cooperative”)",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "multi_stakeholder",
         "label": "Multi-stakeholder co-operative",
-        "label_fr": "Coopérative multi-parties",
+        "label_fr": "Coopérative multipartite",
         "ir": "multi_stakeholder",
-        "hint": "Several member classes share governance.",
+        "hint": "Several stakeholder groups (users, workers, supporters) each elect directors.",
+        "legal_reference": "Cooperatives Act (SA 2001, c. C-28.1), ss. 417–419",
         "defaultMembers": {
           "user": true,
           "worker": true,
@@ -115,24 +132,12 @@
         "memberMode": "multi"
       },
       {
-        "id": "producer",
-        "label": "Producer co-operative",
-        "label_fr": "Coopérative de producteurs",
-        "ir": "producer",
-        "hint": "Members are independent producers using shared services.",
-        "defaultMembers": {
-          "user": true,
-          "worker": false,
-          "support": false
-        },
-        "memberMode": "user_only"
-      },
-      {
-        "id": "other",
-        "label": "Other co-operative form",
-        "label_fr": "Autre forme coopérative",
+        "id": "new_generation",
+        "label": "New generation co-operative",
+        "label_fr": "Coopérative de nouvelle génération",
         "ir": "other",
-        "hint": "Local statute may define additional forms.",
+        "hint": "Members buy delivery rights and supply the co-operative's processing business.",
+        "legal_reference": "Cooperatives Act (SA 2001, c. C-28.1), s. 422",
         "defaultMembers": {
           "user": true,
           "worker": false,
@@ -150,28 +155,30 @@
     },
     "ui": {
       "language": "en"
+    },
+    "board_roles": {
+      "confirmed": true,
+      "source": "Cooperatives Act (SA 2001, c. C-28.1)",
+      "required": [],
+      "incompatible": [],
+      "proxy": {
+        "allowed": false,
+        "ref": "s. 2(1)(c)"
+      },
+      "casting_vote": {
+        "mode": "unknown",
+        "ref": ""
+      }
     }
   },
   "types": [
     {
-      "id": "worker",
-      "label": "Worker co-operative",
-      "label_fr": "Coopérative de travailleurs",
-      "ir": "worker",
-      "hint": "Members work in the co-operative.",
-      "defaultMembers": {
-        "user": false,
-        "worker": true,
-        "support": false
-      },
-      "memberMode": "worker_only"
-    },
-    {
-      "id": "consumer",
-      "label": "Consumer / user co-operative",
-      "label_fr": "Coopérative de consommateurs",
+      "id": "cooperative_consumer",
+      "label": "Co-operative — members use its services",
+      "label_fr": "Coopérative — les membres utilisent ses services",
       "ir": "consumer",
-      "hint": "Members use the co-operative's goods or services.",
+      "hint": "Members buy goods or use services together, one member one vote.",
+      "legal_reference": "Cooperatives Act (SA 2001, c. C-28.1), ss. 1(1)(j) and 2",
       "defaultMembers": {
         "user": true,
         "worker": false,
@@ -180,11 +187,40 @@
       "memberMode": "user_only"
     },
     {
-      "id": "multi",
+      "id": "cooperative_producer",
+      "label": "Co-operative — producers",
+      "label_fr": "Coopérative — producteurs",
+      "ir": "producer",
+      "hint": "Members pool the processing or marketing of what they produce.",
+      "legal_reference": "Cooperatives Act (SA 2001, c. C-28.1), ss. 1(1)(j) and 2",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "user_only"
+    },
+    {
+      "id": "housing",
+      "label": "Non-profit housing co-operative",
+      "label_fr": "Coopérative d’habitation sans but lucratif",
+      "ir": "other",
+      "hint": "Members occupy housing provided by the co-operative.",
+      "legal_reference": "Cooperatives Act (SA 2001, c. C-28.1), s. 385 (“non-profit housing cooperative”)",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "multi_stakeholder",
       "label": "Multi-stakeholder co-operative",
-      "label_fr": "Coopérative multi-parties",
+      "label_fr": "Coopérative multipartite",
       "ir": "multi_stakeholder",
-      "hint": "Several member classes share governance.",
+      "hint": "Several stakeholder groups (users, workers, supporters) each elect directors.",
+      "legal_reference": "Cooperatives Act (SA 2001, c. C-28.1), ss. 417–419",
       "defaultMembers": {
         "user": true,
         "worker": true,
@@ -193,24 +229,12 @@
       "memberMode": "multi"
     },
     {
-      "id": "producer",
-      "label": "Producer co-operative",
-      "label_fr": "Coopérative de producteurs",
-      "ir": "producer",
-      "hint": "Members are independent producers using shared services.",
-      "defaultMembers": {
-        "user": true,
-        "worker": false,
-        "support": false
-      },
-      "memberMode": "user_only"
-    },
-    {
-      "id": "other",
-      "label": "Other co-operative form",
-      "label_fr": "Autre forme coopérative",
+      "id": "new_generation",
+      "label": "New generation co-operative",
+      "label_fr": "Coopérative de nouvelle génération",
       "ir": "other",
-      "hint": "Local statute may define additional forms.",
+      "hint": "Members buy delivery rights and supply the co-operative's processing business.",
+      "legal_reference": "Cooperatives Act (SA 2001, c. C-28.1), s. 422",
       "defaultMembers": {
         "user": true,
         "worker": false,
@@ -228,7 +252,7 @@
     "agricultural": "Agricultural",
     "purchasing": "Purchasing",
     "general": "Co-operative",
-    "other": "Other co-operative form"
+    "other": "Non-profit housing co-operative"
   },
   "missionLegalNote": "",
   "examples": {
@@ -292,5 +316,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:3428a6b92a486364a629c55051924073bb99574ab672770c632950cf63bd8016"
+  "contentHash": "sha256:01d94057ad908c48160db71d1c544baeeffcddea14375eae2f8ae5921a1894a6"
 }

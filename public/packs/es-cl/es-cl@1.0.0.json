@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "13cbbd3fb549b0bddc27db0d3d387543aa2587a6",
-  "generatedAt": "2026-10-29T17:47:49Z",
+  "sourceCommit": "4fcba68681be23448781ad9cbbbd8cda27c55622",
+  "generatedAt": "2026-10-31T06:59:44Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "ES/CL",
@@ -74,10 +74,12 @@
     "cooperative_types": [
       {
         "id": "worker",
-        "label": "Worker co-operative",
-        "label_fr": "Coopérative de travailleurs",
+        "label": "Worker co-operative (trabajo asociado)",
+        "label_fr": "Coopérative de travail associé",
+        "label_es": "Cooperativas de trabajo",
         "ir": "worker",
-        "hint": "Members work in the co-operative.",
+        "hint": "Clase prevista por la ley: Cooperativas de trabajo.",
+        "legal_reference": "Ley 4/2002, de 11 de abril, de Cooperativas de la Comunidad de Castilla y León, Art. 98.1",
         "defaultMembers": {
           "user": false,
           "worker": true,
@@ -86,37 +88,43 @@
         "memberMode": "worker_only"
       },
       {
-        "id": "consumer",
-        "label": "Consumer / user co-operative",
-        "label_fr": "Coopérative de consommateurs",
-        "ir": "consumer",
-        "hint": "Members use the co-operative's goods or services.",
-        "defaultMembers": {
-          "user": true,
-          "worker": false,
-          "support": false
-        },
-        "memberMode": "user_only"
-      },
-      {
-        "id": "multi",
-        "label": "Multi-stakeholder co-operative",
-        "label_fr": "Coopérative multi-parties",
-        "ir": "multi_stakeholder",
-        "hint": "Several member classes share governance.",
+        "id": "community_land",
+        "label": "Community land (and livestock) co-operative",
+        "label_fr": "Coopérative d’exploitation commune de la terre",
+        "label_es": "Cooperativas de explotación comunitaria de la tierra y/o del ganado",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas de explotación comunitaria de la tierra y/o del ganado.",
+        "legal_reference": "Ley 4/2002, de 11 de abril, de Cooperativas de la Comunidad de Castilla y León, Art. 98.1",
         "defaultMembers": {
           "user": true,
           "worker": true,
-          "support": false
+          "support": true
         },
-        "memberMode": "multi"
+        "memberMode": "free"
       },
       {
-        "id": "producer",
-        "label": "Producer co-operative",
-        "label_fr": "Coopérative de producteurs",
+        "id": "education",
+        "label": "Education co-operative",
+        "label_fr": "Coopérative d’enseignement",
+        "label_es": "Cooperativas de enseñanza",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas de enseñanza.",
+        "legal_reference": "Ley 4/2002, de 11 de abril, de Cooperativas de la Comunidad de Castilla y León, Art. 98.1",
+        "defaultMembers": {
+          "user": true,
+          "worker": true,
+          "support": true
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "agrifood",
+        "label": "Agri-food co-operative",
+        "label_fr": "Coopérative agroalimentaire",
+        "label_es": "Cooperativas agroalimentarias",
         "ir": "producer",
-        "hint": "Members are independent producers using shared services.",
+        "hint": "Clase prevista por la ley: Cooperativas agroalimentarias.",
+        "legal_reference": "Ley 4/2002, de 11 de abril, de Cooperativas de la Comunidad de Castilla y León, Art. 98.1",
         "defaultMembers": {
           "user": true,
           "worker": false,
@@ -125,17 +133,109 @@
         "memberMode": "user_only"
       },
       {
-        "id": "other",
-        "label": "Other co-operative form",
-        "label_fr": "Autre forme coopérative",
+        "id": "transport",
+        "label": "Transport operators co-operative",
+        "label_fr": "Coopérative de transporteurs",
+        "label_es": "Cooperativas de transportistas",
         "ir": "other",
-        "hint": "Local statute may define additional forms.",
+        "hint": "Clase prevista por la ley: Cooperativas de transportistas.",
+        "legal_reference": "Ley 4/2002, de 11 de abril, de Cooperativas de la Comunidad de Castilla y León, Art. 98.1",
         "defaultMembers": {
           "user": true,
           "worker": false,
           "support": false
         },
         "memberMode": "free"
+      },
+      {
+        "id": "professionals",
+        "label": "Industrial or professional co-operative",
+        "label_fr": "Coopérative d’industriels ou de professionnels",
+        "label_es": "Cooperativas de industriales o de profesionales",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas de industriales o de profesionales.",
+        "legal_reference": "Ley 4/2002, de 11 de abril, de Cooperativas de la Comunidad de Castilla y León, Art. 98.1",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "housing",
+        "label": "Housing co-operative",
+        "label_fr": "Coopérative d’habitation",
+        "label_es": "Cooperativas de viviendas",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas de viviendas.",
+        "legal_reference": "Ley 4/2002, de 11 de abril, de Cooperativas de la Comunidad de Castilla y León, Art. 98.1",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "credit",
+        "label": "Credit co-operative",
+        "label_fr": "Coopérative de crédit",
+        "label_es": "Cooperativas de crédito",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas de crédito.",
+        "legal_reference": "Ley 4/2002, de 11 de abril, de Cooperativas de la Comunidad de Castilla y León, Art. 98.1",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "insurance",
+        "label": "Insurance co-operative",
+        "label_fr": "Coopérative d’assurance",
+        "label_es": "Cooperativas de seguros",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas de seguros.",
+        "legal_reference": "Ley 4/2002, de 11 de abril, de Cooperativas de la Comunidad de Castilla y León, Art. 98.1",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "consumer",
+        "label": "Consumer and user co-operative",
+        "label_fr": "Coopérative de consommateurs et d’usagers",
+        "label_es": "Cooperativas de consumidores y usuarios",
+        "ir": "consumer",
+        "hint": "Clase prevista por la ley: Cooperativas de consumidores y usuarios.",
+        "legal_reference": "Ley 4/2002, de 11 de abril, de Cooperativas de la Comunidad de Castilla y León, Art. 98.1",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "user_only"
+      },
+      {
+        "id": "integral",
+        "label": "Integral co-operative",
+        "label_fr": "Coopérative intégrale",
+        "label_es": "Cooperativas integrales",
+        "ir": "multi_stakeholder",
+        "hint": "Clase prevista por la ley: Cooperativas integrales.",
+        "legal_reference": "Ley 4/2002, de 11 de abril, de Cooperativas de la Comunidad de Castilla y León, Art. 98.1",
+        "defaultMembers": {
+          "user": true,
+          "worker": true,
+          "support": true
+        },
+        "memberMode": "multi"
       }
     ],
     "mission_legal_note": "",
@@ -276,10 +376,12 @@
   "types": [
     {
       "id": "worker",
-      "label": "Worker co-operative",
-      "label_fr": "Coopérative de travailleurs",
+      "label": "Worker co-operative (trabajo asociado)",
+      "label_fr": "Coopérative de travail associé",
+      "label_es": "Cooperativas de trabajo",
       "ir": "worker",
-      "hint": "Members work in the co-operative.",
+      "hint": "Clase prevista por la ley: Cooperativas de trabajo.",
+      "legal_reference": "Ley 4/2002, de 11 de abril, de Cooperativas de la Comunidad de Castilla y León, Art. 98.1",
       "defaultMembers": {
         "user": false,
         "worker": true,
@@ -288,37 +390,43 @@
       "memberMode": "worker_only"
     },
     {
-      "id": "consumer",
-      "label": "Consumer / user co-operative",
-      "label_fr": "Coopérative de consommateurs",
-      "ir": "consumer",
-      "hint": "Members use the co-operative's goods or services.",
-      "defaultMembers": {
-        "user": true,
-        "worker": false,
-        "support": false
-      },
-      "memberMode": "user_only"
-    },
-    {
-      "id": "multi",
-      "label": "Multi-stakeholder co-operative",
-      "label_fr": "Coopérative multi-parties",
-      "ir": "multi_stakeholder",
-      "hint": "Several member classes share governance.",
+      "id": "community_land",
+      "label": "Community land (and livestock) co-operative",
+      "label_fr": "Coopérative d’exploitation commune de la terre",
+      "label_es": "Cooperativas de explotación comunitaria de la tierra y/o del ganado",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas de explotación comunitaria de la tierra y/o del ganado.",
+      "legal_reference": "Ley 4/2002, de 11 de abril, de Cooperativas de la Comunidad de Castilla y León, Art. 98.1",
       "defaultMembers": {
         "user": true,
         "worker": true,
-        "support": false
+        "support": true
       },
-      "memberMode": "multi"
+      "memberMode": "free"
     },
     {
-      "id": "producer",
-      "label": "Producer co-operative",
-      "label_fr": "Coopérative de producteurs",
+      "id": "education",
+      "label": "Education co-operative",
+      "label_fr": "Coopérative d’enseignement",
+      "label_es": "Cooperativas de enseñanza",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas de enseñanza.",
+      "legal_reference": "Ley 4/2002, de 11 de abril, de Cooperativas de la Comunidad de Castilla y León, Art. 98.1",
+      "defaultMembers": {
+        "user": true,
+        "worker": true,
+        "support": true
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "agrifood",
+      "label": "Agri-food co-operative",
+      "label_fr": "Coopérative agroalimentaire",
+      "label_es": "Cooperativas agroalimentarias",
       "ir": "producer",
-      "hint": "Members are independent producers using shared services.",
+      "hint": "Clase prevista por la ley: Cooperativas agroalimentarias.",
+      "legal_reference": "Ley 4/2002, de 11 de abril, de Cooperativas de la Comunidad de Castilla y León, Art. 98.1",
       "defaultMembers": {
         "user": true,
         "worker": false,
@@ -327,17 +435,109 @@
       "memberMode": "user_only"
     },
     {
-      "id": "other",
-      "label": "Other co-operative form",
-      "label_fr": "Autre forme coopérative",
+      "id": "transport",
+      "label": "Transport operators co-operative",
+      "label_fr": "Coopérative de transporteurs",
+      "label_es": "Cooperativas de transportistas",
       "ir": "other",
-      "hint": "Local statute may define additional forms.",
+      "hint": "Clase prevista por la ley: Cooperativas de transportistas.",
+      "legal_reference": "Ley 4/2002, de 11 de abril, de Cooperativas de la Comunidad de Castilla y León, Art. 98.1",
       "defaultMembers": {
         "user": true,
         "worker": false,
         "support": false
       },
       "memberMode": "free"
+    },
+    {
+      "id": "professionals",
+      "label": "Industrial or professional co-operative",
+      "label_fr": "Coopérative d’industriels ou de professionnels",
+      "label_es": "Cooperativas de industriales o de profesionales",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas de industriales o de profesionales.",
+      "legal_reference": "Ley 4/2002, de 11 de abril, de Cooperativas de la Comunidad de Castilla y León, Art. 98.1",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "housing",
+      "label": "Housing co-operative",
+      "label_fr": "Coopérative d’habitation",
+      "label_es": "Cooperativas de viviendas",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas de viviendas.",
+      "legal_reference": "Ley 4/2002, de 11 de abril, de Cooperativas de la Comunidad de Castilla y León, Art. 98.1",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "credit",
+      "label": "Credit co-operative",
+      "label_fr": "Coopérative de crédit",
+      "label_es": "Cooperativas de crédito",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas de crédito.",
+      "legal_reference": "Ley 4/2002, de 11 de abril, de Cooperativas de la Comunidad de Castilla y León, Art. 98.1",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "insurance",
+      "label": "Insurance co-operative",
+      "label_fr": "Coopérative d’assurance",
+      "label_es": "Cooperativas de seguros",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas de seguros.",
+      "legal_reference": "Ley 4/2002, de 11 de abril, de Cooperativas de la Comunidad de Castilla y León, Art. 98.1",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "consumer",
+      "label": "Consumer and user co-operative",
+      "label_fr": "Coopérative de consommateurs et d’usagers",
+      "label_es": "Cooperativas de consumidores y usuarios",
+      "ir": "consumer",
+      "hint": "Clase prevista por la ley: Cooperativas de consumidores y usuarios.",
+      "legal_reference": "Ley 4/2002, de 11 de abril, de Cooperativas de la Comunidad de Castilla y León, Art. 98.1",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "user_only"
+    },
+    {
+      "id": "integral",
+      "label": "Integral co-operative",
+      "label_fr": "Coopérative intégrale",
+      "label_es": "Cooperativas integrales",
+      "ir": "multi_stakeholder",
+      "hint": "Clase prevista por la ley: Cooperativas integrales.",
+      "legal_reference": "Ley 4/2002, de 11 de abril, de Cooperativas de la Comunidad de Castilla y León, Art. 98.1",
+      "defaultMembers": {
+        "user": true,
+        "worker": true,
+        "support": true
+      },
+      "memberMode": "multi"
     }
   ],
   "typeLabels": {
@@ -349,7 +549,7 @@
     "agricultural": "agropecuaria",
     "purchasing": "de aprovisionamiento",
     "general": "",
-    "other": "Other co-operative form"
+    "other": "Community land (and livestock) co-operative"
   },
   "missionLegalNote": "",
   "examples": {
@@ -414,5 +614,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:d3a1403b248cffcb0d912d33ab20b5a2247b8e917749af300202e92ef203a400"
+  "contentHash": "sha256:b6d28df7bddb911abce44895bbb83f90dd1853dab0a9e72331b472ed4a44bc42"
 }

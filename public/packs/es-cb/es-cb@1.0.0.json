@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "13cbbd3fb549b0bddc27db0d3d387543aa2587a6",
-  "generatedAt": "2026-10-29T17:47:49Z",
+  "sourceCommit": "4fcba68681be23448781ad9cbbbd8cda27c55622",
+  "generatedAt": "2026-10-31T06:59:44Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "ES/CB",
@@ -74,10 +74,12 @@
     "cooperative_types": [
       {
         "id": "worker",
-        "label": "Worker co-operative",
-        "label_fr": "Coopérative de travailleurs",
+        "label": "Worker co-operative (trabajo asociado)",
+        "label_fr": "Coopérative de travail associé",
+        "label_es": "Cooperativas de trabajo",
         "ir": "worker",
-        "hint": "Members work in the co-operative.",
+        "hint": "Clase prevista por la ley: Cooperativas de trabajo.",
+        "legal_reference": "Ley 6/2013, de 6 de noviembre, de Cooperativas de Cantabria, Art. 99.1",
         "defaultMembers": {
           "user": false,
           "worker": true,
@@ -86,11 +88,73 @@
         "memberMode": "worker_only"
       },
       {
+        "id": "community_land",
+        "label": "Community land (and livestock) co-operative",
+        "label_fr": "Coopérative d’exploitation commune de la terre",
+        "label_es": "Cooperativas de explotación comunitaria de la tierra y ganado",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas de explotación comunitaria de la tierra y ganado.",
+        "legal_reference": "Ley 6/2013, de 6 de noviembre, de Cooperativas de Cantabria, Art. 99.1",
+        "defaultMembers": {
+          "user": true,
+          "worker": true,
+          "support": true
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "education",
+        "label": "Education co-operative",
+        "label_fr": "Coopérative d’enseignement",
+        "label_es": "Cooperativas de enseñanza",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas de enseñanza.",
+        "legal_reference": "Ley 6/2013, de 6 de noviembre, de Cooperativas de Cantabria, Art. 99.1",
+        "defaultMembers": {
+          "user": true,
+          "worker": true,
+          "support": true
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "housing",
+        "label": "Housing co-operative",
+        "label_fr": "Coopérative d’habitation",
+        "label_es": "Cooperativas de viviendas",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas de viviendas.",
+        "legal_reference": "Ley 6/2013, de 6 de noviembre, de Cooperativas de Cantabria, Art. 99.1",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "insurance",
+        "label": "Insurance co-operative",
+        "label_fr": "Coopérative d’assurance",
+        "label_es": "Cooperativas de crédito y seguros",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas de crédito y seguros.",
+        "legal_reference": "Ley 6/2013, de 6 de noviembre, de Cooperativas de Cantabria, Art. 99.1",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
         "id": "consumer",
-        "label": "Consumer / user co-operative",
-        "label_fr": "Coopérative de consommateurs",
+        "label": "Consumer and user co-operative",
+        "label_fr": "Coopérative de consommateurs et d’usagers",
+        "label_es": "Cooperativas de consumidores y usuarios",
         "ir": "consumer",
-        "hint": "Members use the co-operative's goods or services.",
+        "hint": "Clase prevista por la ley: Cooperativas de consumidores y usuarios.",
+        "legal_reference": "Ley 6/2013, de 6 de noviembre, de Cooperativas de Cantabria, Art. 99.1",
         "defaultMembers": {
           "user": true,
           "worker": false,
@@ -99,41 +163,137 @@
         "memberMode": "user_only"
       },
       {
-        "id": "multi",
-        "label": "Multi-stakeholder co-operative",
-        "label_fr": "Coopérative multi-parties",
-        "ir": "multi_stakeholder",
-        "hint": "Several member classes share governance.",
+        "id": "agrifood",
+        "label": "Agri-food co-operative",
+        "label_fr": "Coopérative agroalimentaire",
+        "label_es": "Cooperativas agrarias",
+        "ir": "producer",
+        "hint": "Clase prevista por la ley: Cooperativas agrarias.",
+        "legal_reference": "Ley 6/2013, de 6 de noviembre, de Cooperativas de Cantabria, Art. 99.1",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "user_only"
+      },
+      {
+        "id": "transport",
+        "label": "Transport operators co-operative",
+        "label_fr": "Coopérative de transporteurs",
+        "label_es": "Cooperativas de transportistas",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas de transportistas.",
+        "legal_reference": "Ley 6/2013, de 6 de noviembre, de Cooperativas de Cantabria, Art. 99.1",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "professionals",
+        "label": "Industrial or professional co-operative",
+        "label_fr": "Coopérative d’industriels ou de professionnels",
+        "label_es": "Cooperativas de industriales o de profesionales",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas de industriales o de profesionales.",
+        "legal_reference": "Ley 6/2013, de 6 de noviembre, de Cooperativas de Cantabria, Art. 99.1",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "sea",
+        "label": "Sea and fisheries co-operative",
+        "label_fr": "Coopérative de la mer",
+        "label_es": "Cooperativas marítimas",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas marítimas.",
+        "legal_reference": "Ley 6/2013, de 6 de noviembre, de Cooperativas de Cantabria, Art. 99.1",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "social_initiative",
+        "label": "Social initiative co-operative",
+        "label_fr": "Coopérative d’initiative sociale",
+        "label_es": "Cooperativas de iniciativa social",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas de iniciativa social.",
+        "legal_reference": "Ley 6/2013, de 6 de noviembre, de Cooperativas de Cantabria, Art. 99.1",
         "defaultMembers": {
           "user": true,
           "worker": true,
-          "support": false
+          "support": true
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "social_integration",
+        "label": "Social integration co-operative",
+        "label_fr": "Coopérative d’intégration sociale",
+        "label_es": "Cooperativas de integración social",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas de integración social.",
+        "legal_reference": "Ley 6/2013, de 6 de noviembre, de Cooperativas de Cantabria, Art. 99.1",
+        "defaultMembers": {
+          "user": true,
+          "worker": true,
+          "support": true
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "integral",
+        "label": "Integral co-operative",
+        "label_fr": "Coopérative intégrale",
+        "label_es": "Cooperativas integrales",
+        "ir": "multi_stakeholder",
+        "hint": "Clase prevista por la ley: Cooperativas integrales.",
+        "legal_reference": "Ley 6/2013, de 6 de noviembre, de Cooperativas de Cantabria, Art. 99.1",
+        "defaultMembers": {
+          "user": true,
+          "worker": true,
+          "support": true
         },
         "memberMode": "multi"
       },
       {
-        "id": "producer",
-        "label": "Producer co-operative",
-        "label_fr": "Coopérative de producteurs",
-        "ir": "producer",
-        "hint": "Members are independent producers using shared services.",
+        "id": "mixed",
+        "label": "Mixed co-operative",
+        "label_fr": "Coopérative mixte",
+        "label_es": "Cooperativas mixtas",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas mixtas.",
+        "legal_reference": "Ley 6/2013, de 6 de noviembre, de Cooperativas de Cantabria, Art. 99.1",
         "defaultMembers": {
           "user": true,
-          "worker": false,
-          "support": false
+          "worker": true,
+          "support": true
         },
-        "memberMode": "user_only"
+        "memberMode": "free"
       },
       {
-        "id": "other",
-        "label": "Other co-operative form",
-        "label_fr": "Autre forme coopérative",
+        "id": "enterprise_incubator",
+        "label": "Business incubator co-operative",
+        "label_fr": "Coopérative d’impulsion entrepreneuriale",
+        "label_es": "Cooperativas de impulso empresarial",
         "ir": "other",
-        "hint": "Local statute may define additional forms.",
+        "hint": "Clase prevista por la ley: Cooperativas de impulso empresarial.",
+        "legal_reference": "Ley 6/2013, de 6 de noviembre, de Cooperativas de Cantabria, Art. 99.1",
         "defaultMembers": {
           "user": true,
-          "worker": false,
-          "support": false
+          "worker": true,
+          "support": true
         },
         "memberMode": "free"
       }
@@ -267,10 +427,12 @@
   "types": [
     {
       "id": "worker",
-      "label": "Worker co-operative",
-      "label_fr": "Coopérative de travailleurs",
+      "label": "Worker co-operative (trabajo asociado)",
+      "label_fr": "Coopérative de travail associé",
+      "label_es": "Cooperativas de trabajo",
       "ir": "worker",
-      "hint": "Members work in the co-operative.",
+      "hint": "Clase prevista por la ley: Cooperativas de trabajo.",
+      "legal_reference": "Ley 6/2013, de 6 de noviembre, de Cooperativas de Cantabria, Art. 99.1",
       "defaultMembers": {
         "user": false,
         "worker": true,
@@ -279,11 +441,73 @@
       "memberMode": "worker_only"
     },
     {
+      "id": "community_land",
+      "label": "Community land (and livestock) co-operative",
+      "label_fr": "Coopérative d’exploitation commune de la terre",
+      "label_es": "Cooperativas de explotación comunitaria de la tierra y ganado",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas de explotación comunitaria de la tierra y ganado.",
+      "legal_reference": "Ley 6/2013, de 6 de noviembre, de Cooperativas de Cantabria, Art. 99.1",
+      "defaultMembers": {
+        "user": true,
+        "worker": true,
+        "support": true
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "education",
+      "label": "Education co-operative",
+      "label_fr": "Coopérative d’enseignement",
+      "label_es": "Cooperativas de enseñanza",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas de enseñanza.",
+      "legal_reference": "Ley 6/2013, de 6 de noviembre, de Cooperativas de Cantabria, Art. 99.1",
+      "defaultMembers": {
+        "user": true,
+        "worker": true,
+        "support": true
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "housing",
+      "label": "Housing co-operative",
+      "label_fr": "Coopérative d’habitation",
+      "label_es": "Cooperativas de viviendas",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas de viviendas.",
+      "legal_reference": "Ley 6/2013, de 6 de noviembre, de Cooperativas de Cantabria, Art. 99.1",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "insurance",
+      "label": "Insurance co-operative",
+      "label_fr": "Coopérative d’assurance",
+      "label_es": "Cooperativas de crédito y seguros",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas de crédito y seguros.",
+      "legal_reference": "Ley 6/2013, de 6 de noviembre, de Cooperativas de Cantabria, Art. 99.1",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
       "id": "consumer",
-      "label": "Consumer / user co-operative",
-      "label_fr": "Coopérative de consommateurs",
+      "label": "Consumer and user co-operative",
+      "label_fr": "Coopérative de consommateurs et d’usagers",
+      "label_es": "Cooperativas de consumidores y usuarios",
       "ir": "consumer",
-      "hint": "Members use the co-operative's goods or services.",
+      "hint": "Clase prevista por la ley: Cooperativas de consumidores y usuarios.",
+      "legal_reference": "Ley 6/2013, de 6 de noviembre, de Cooperativas de Cantabria, Art. 99.1",
       "defaultMembers": {
         "user": true,
         "worker": false,
@@ -292,41 +516,137 @@
       "memberMode": "user_only"
     },
     {
-      "id": "multi",
-      "label": "Multi-stakeholder co-operative",
-      "label_fr": "Coopérative multi-parties",
-      "ir": "multi_stakeholder",
-      "hint": "Several member classes share governance.",
+      "id": "agrifood",
+      "label": "Agri-food co-operative",
+      "label_fr": "Coopérative agroalimentaire",
+      "label_es": "Cooperativas agrarias",
+      "ir": "producer",
+      "hint": "Clase prevista por la ley: Cooperativas agrarias.",
+      "legal_reference": "Ley 6/2013, de 6 de noviembre, de Cooperativas de Cantabria, Art. 99.1",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "user_only"
+    },
+    {
+      "id": "transport",
+      "label": "Transport operators co-operative",
+      "label_fr": "Coopérative de transporteurs",
+      "label_es": "Cooperativas de transportistas",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas de transportistas.",
+      "legal_reference": "Ley 6/2013, de 6 de noviembre, de Cooperativas de Cantabria, Art. 99.1",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "professionals",
+      "label": "Industrial or professional co-operative",
+      "label_fr": "Coopérative d’industriels ou de professionnels",
+      "label_es": "Cooperativas de industriales o de profesionales",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas de industriales o de profesionales.",
+      "legal_reference": "Ley 6/2013, de 6 de noviembre, de Cooperativas de Cantabria, Art. 99.1",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "sea",
+      "label": "Sea and fisheries co-operative",
+      "label_fr": "Coopérative de la mer",
+      "label_es": "Cooperativas marítimas",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas marítimas.",
+      "legal_reference": "Ley 6/2013, de 6 de noviembre, de Cooperativas de Cantabria, Art. 99.1",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "social_initiative",
+      "label": "Social initiative co-operative",
+      "label_fr": "Coopérative d’initiative sociale",
+      "label_es": "Cooperativas de iniciativa social",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas de iniciativa social.",
+      "legal_reference": "Ley 6/2013, de 6 de noviembre, de Cooperativas de Cantabria, Art. 99.1",
       "defaultMembers": {
         "user": true,
         "worker": true,
-        "support": false
+        "support": true
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "social_integration",
+      "label": "Social integration co-operative",
+      "label_fr": "Coopérative d’intégration sociale",
+      "label_es": "Cooperativas de integración social",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas de integración social.",
+      "legal_reference": "Ley 6/2013, de 6 de noviembre, de Cooperativas de Cantabria, Art. 99.1",
+      "defaultMembers": {
+        "user": true,
+        "worker": true,
+        "support": true
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "integral",
+      "label": "Integral co-operative",
+      "label_fr": "Coopérative intégrale",
+      "label_es": "Cooperativas integrales",
+      "ir": "multi_stakeholder",
+      "hint": "Clase prevista por la ley: Cooperativas integrales.",
+      "legal_reference": "Ley 6/2013, de 6 de noviembre, de Cooperativas de Cantabria, Art. 99.1",
+      "defaultMembers": {
+        "user": true,
+        "worker": true,
+        "support": true
       },
       "memberMode": "multi"
     },
     {
-      "id": "producer",
-      "label": "Producer co-operative",
-      "label_fr": "Coopérative de producteurs",
-      "ir": "producer",
-      "hint": "Members are independent producers using shared services.",
+      "id": "mixed",
+      "label": "Mixed co-operative",
+      "label_fr": "Coopérative mixte",
+      "label_es": "Cooperativas mixtas",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas mixtas.",
+      "legal_reference": "Ley 6/2013, de 6 de noviembre, de Cooperativas de Cantabria, Art. 99.1",
       "defaultMembers": {
         "user": true,
-        "worker": false,
-        "support": false
+        "worker": true,
+        "support": true
       },
-      "memberMode": "user_only"
+      "memberMode": "free"
     },
     {
-      "id": "other",
-      "label": "Other co-operative form",
-      "label_fr": "Autre forme coopérative",
+      "id": "enterprise_incubator",
+      "label": "Business incubator co-operative",
+      "label_fr": "Coopérative d’impulsion entrepreneuriale",
+      "label_es": "Cooperativas de impulso empresarial",
       "ir": "other",
-      "hint": "Local statute may define additional forms.",
+      "hint": "Clase prevista por la ley: Cooperativas de impulso empresarial.",
+      "legal_reference": "Ley 6/2013, de 6 de noviembre, de Cooperativas de Cantabria, Art. 99.1",
       "defaultMembers": {
         "user": true,
-        "worker": false,
-        "support": false
+        "worker": true,
+        "support": true
       },
       "memberMode": "free"
     }
@@ -340,7 +660,7 @@
     "agricultural": "agropecuaria",
     "purchasing": "de aprovisionamiento",
     "general": "",
-    "other": "Other co-operative form"
+    "other": "Community land (and livestock) co-operative"
   },
   "missionLegalNote": "",
   "examples": {
@@ -405,5 +725,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:094eb1346327de5aa407985da12420a599b1cba1bbc97c4b481b940cebbb5801"
+  "contentHash": "sha256:0b5fd320fad337974d453fe55f554b020db9d5ae9e628d857f73ddcf48b4a4f8"
 }
