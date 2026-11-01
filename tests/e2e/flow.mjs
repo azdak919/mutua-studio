@@ -55,6 +55,25 @@ export async function openStudio(page, base, jur) {
 
 /** Questionnaire d'orientation : répond (première option partout) et renvoie le résultat. */
 export async function runOrientation(page) {
+  // Forme juridique unique : pas de questionnaire (rien à choisir).
+  const single = await page.evaluate(() => {
+    const host = document.getElementById('orientation-host');
+    if (host?.dataset.single === '1') return true;
+    const l = window.MutuaOrient.leafOf(new URLSearchParams(location.search).get('jur'));
+    // Portée avec forme unique : la question de portée reste, aucun type à départager.
+    return !!(l && l.scope && Array.isArray(l.scope.stay) && l.scope.stay.length && (l.types || []).length < 2);
+  });
+  if (single) {
+    return page.evaluate(() => {
+      const leaf = window.MutuaOrient.leafOf(new URLSearchParams(location.search).get('jur'));
+      const sel = document.getElementById('coop-type');
+      const opts = sel ? Array.from(sel.options).filter(o => o.value).map(o => o.value) : [];
+      return { single: true, leafTypes: (leaf.types || []).length, packTypes: opts, value: sel ? sel.value : '',
+        scope: !!(leaf.scope && leaf.scope.stay && leaf.scope.stay.length),
+        visible: !!document.querySelector('#orientation'),
+        scopeShown: !!document.querySelector('#orientation fieldset.orientation__scope') };
+    });
+  }
   const box = page.locator('#orientation');
   if (!(await box.isVisible().catch(() => false))) return null;
   await box.locator('summary').click();

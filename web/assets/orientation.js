@@ -163,6 +163,7 @@
       err.hidden = !missing;
       if (missing) return;
       var ranked = score(opts.jur, answers);
+      if (!ranked.length) return; // aucun type comparable (forme unique) : seule la portée compte
       // Profil travail : une coop de producteurs n'est pas une alternative pertinente.
       var WORK = { worker: 1, worker_shareholder: 1 };
       if (ranked[0] && WORK[ranked[0].ir]) {
