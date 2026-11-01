@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "13cbbd3fb549b0bddc27db0d3d387543aa2587a6",
-  "generatedAt": "2026-10-29T17:47:49Z",
+  "sourceCommit": "f5b99b7c5e3214050b2a5738844298bfb639aaa5",
+  "generatedAt": "2026-11-01T00:38:30Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "ID",
@@ -76,63 +76,28 @@
     ],
     "cooperative_types": [
       {
-        "id": "worker",
-        "label": "Worker co-operative",
-        "label_fr": "Coopérative de travailleurs",
-        "ir": "worker",
-        "hint": "Members work in the co-operative.",
-        "defaultMembers": {
-          "user": false,
-          "worker": true,
-          "support": false
-        },
-        "memberMode": "worker_only"
-      },
-      {
-        "id": "consumer",
-        "label": "Consumer / user co-operative",
-        "label_fr": "Coopérative de consommateurs",
-        "ir": "consumer",
-        "hint": "Members use the co-operative's goods or services.",
-        "defaultMembers": {
-          "user": true,
-          "worker": false,
-          "support": false
-        },
-        "memberMode": "user_only"
-      },
-      {
-        "id": "multi",
-        "label": "Multi-stakeholder co-operative",
-        "label_fr": "Coopérative multi-parties",
-        "ir": "multi_stakeholder",
-        "hint": "Several member classes share governance.",
-        "defaultMembers": {
-          "user": true,
-          "worker": true,
-          "support": true
-        },
-        "memberMode": "multi"
-      },
-      {
-        "id": "producer",
-        "label": "Producer co-operative",
-        "label_fr": "Coopérative de producteurs",
-        "ir": "producer",
-        "hint": "Members are independent producers using shared services.",
-        "defaultMembers": {
-          "user": true,
-          "worker": false,
-          "support": false
-        },
-        "memberMode": "user_only"
-      },
-      {
-        "id": "other",
-        "label": "Other co-operative form",
-        "label_fr": "Autre forme coopérative",
+        "id": "primer",
+        "label": "Primary cooperative",
+        "label_fr": "Coopérative primaire",
+        "label_id": "Koperasi Primer",
         "ir": "other",
-        "hint": "Local statute may define additional forms.",
+        "hint": "Founded by and made up of individuals.",
+        "legal_reference": "UU No. 25/1992, Pasal 15 jo. Pasal 1 angka 3",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "sekunder",
+        "label": "Secondary cooperative",
+        "label_fr": "Coopérative secondaire",
+        "label_id": "Koperasi Sekunder",
+        "ir": "other",
+        "hint": "Founded by and made up of cooperatives.",
+        "legal_reference": "UU No. 25/1992, Pasal 15 jo. Pasal 1 angka 4",
         "defaultMembers": {
           "user": true,
           "worker": false,
@@ -154,63 +119,28 @@
   },
   "types": [
     {
-      "id": "worker",
-      "label": "Worker co-operative",
-      "label_fr": "Coopérative de travailleurs",
-      "ir": "worker",
-      "hint": "Members work in the co-operative.",
-      "defaultMembers": {
-        "user": false,
-        "worker": true,
-        "support": false
-      },
-      "memberMode": "worker_only"
-    },
-    {
-      "id": "consumer",
-      "label": "Consumer / user co-operative",
-      "label_fr": "Coopérative de consommateurs",
-      "ir": "consumer",
-      "hint": "Members use the co-operative's goods or services.",
-      "defaultMembers": {
-        "user": true,
-        "worker": false,
-        "support": false
-      },
-      "memberMode": "user_only"
-    },
-    {
-      "id": "multi",
-      "label": "Multi-stakeholder co-operative",
-      "label_fr": "Coopérative multi-parties",
-      "ir": "multi_stakeholder",
-      "hint": "Several member classes share governance.",
-      "defaultMembers": {
-        "user": true,
-        "worker": true,
-        "support": true
-      },
-      "memberMode": "multi"
-    },
-    {
-      "id": "producer",
-      "label": "Producer co-operative",
-      "label_fr": "Coopérative de producteurs",
-      "ir": "producer",
-      "hint": "Members are independent producers using shared services.",
-      "defaultMembers": {
-        "user": true,
-        "worker": false,
-        "support": false
-      },
-      "memberMode": "user_only"
-    },
-    {
-      "id": "other",
-      "label": "Other co-operative form",
-      "label_fr": "Autre forme coopérative",
+      "id": "primer",
+      "label": "Primary cooperative",
+      "label_fr": "Coopérative primaire",
+      "label_id": "Koperasi Primer",
       "ir": "other",
-      "hint": "Local statute may define additional forms.",
+      "hint": "Founded by and made up of individuals.",
+      "legal_reference": "UU No. 25/1992, Pasal 15 jo. Pasal 1 angka 3",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "sekunder",
+      "label": "Secondary cooperative",
+      "label_fr": "Coopérative secondaire",
+      "label_id": "Koperasi Sekunder",
+      "ir": "other",
+      "hint": "Founded by and made up of cooperatives.",
+      "legal_reference": "UU No. 25/1992, Pasal 15 jo. Pasal 1 angka 4",
       "defaultMembers": {
         "user": true,
         "worker": false,
@@ -228,7 +158,7 @@
     "agricultural": "Agricultural",
     "purchasing": "Purchasing",
     "general": "Co-operative",
-    "other": "Other co-operative form"
+    "other": "Primary cooperative"
   },
   "missionLegalNote": "",
   "examples": {
@@ -293,5 +223,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:b752ed2ba643e4f0964e3e83b466230ec9bba60876c8f9cdb0bda2c073aa11f3"
+  "contentHash": "sha256:3411b6b1269e85259aebe24a760350b77dd240f5b10992746e8da6abbbd1afe8"
 }

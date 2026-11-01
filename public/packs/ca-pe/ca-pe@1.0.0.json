@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "4fcba68681be23448781ad9cbbbd8cda27c55622",
-  "generatedAt": "2026-10-31T06:59:44Z",
+  "sourceCommit": "f5b99b7c5e3214050b2a5738844298bfb639aaa5",
+  "generatedAt": "2026-11-01T00:38:30Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "CA/PE",
@@ -201,9 +201,22 @@
     },
     "registry_label": "Inspector of Co-operatives (Prince Edward Island)",
     "board_roles": {
-      "confirmed": false,
-      "source": "Co-operative Associations Act (RSPEI 1988, c. C-23)",
-      "required": [],
+      "confirmed": true,
+      "source": "Co-operative Associations Act (RSPEI 1988, c. C-23), s. 31; Co-operative Associations Act Regulations (EC883/76), s. 28(2)",
+      "required": [
+        {
+          "role": "chair",
+          "ref": "EC883/76, s. 28(2)"
+        },
+        {
+          "role": "vice_chair",
+          "ref": "EC883/76, s. 28(2)"
+        },
+        {
+          "role": "secretary",
+          "ref": "EC883/76, s. 28(2)"
+        }
+      ],
       "incompatible": [],
       "proxy": {
         "allowed": false,
@@ -332,5 +345,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:39091d0a1b30d615ac33dad9e257db5e90be978d4ff4472bb953bcd30352a664"
+  "contentHash": "sha256:a7bb080bcb26a39cea95b25a533cbc25e5daa6fe970839ae2d008b1c92692e9f"
 }
