@@ -104,6 +104,10 @@ jobs:
         env:
           MUTUA_TEST_BASE: http://127.0.0.1:${{ env.CI_PORT }}
         run: node tests/e2e/board-options.mjs
+      - name: E2E voix prépondérante selon la loi (QC imposée, NL interdite, défaut prudent)
+        env:
+          MUTUA_TEST_BASE: http://127.0.0.1:${{ env.CI_PORT }}
+        run: node tests/e2e/casting-vote.mjs
       - name: E2E option « I don't know which type to choose » cliquable (ordinateur et mobile)
         env:
           MUTUA_TEST_BASE: http://127.0.0.1:${{ env.CI_PORT }}

@@ -26,6 +26,7 @@
     required: [{ role: 'chair', ref: null }, { role: 'secretary', ref: null }, { role: 'treasurer', ref: null }],
     incompatible: [['chair', 'treasurer']],
     proxy: { allowed: true, max_per_person: 1, ref: null, confirmed: false },
+    casting_vote: { mode: 'unknown', ref: null },
   };
   function boardRolesFor(jur) {
     var packs = global.MutuaRuntimePacks || {};
@@ -39,6 +40,7 @@
       required: (br.required || []).slice(),
       incompatible: (br.incompatible || []).slice(),
       proxy: br.proxy ? Object.assign({ confirmed: true }, br.proxy) : PRUDENT_ROLES.proxy,
+      casting_vote: br.casting_vote && br.casting_vote.mode && br.casting_vote.ref ? Object.assign({}, br.casting_vote) : PRUDENT_ROLES.casting_vote,
     };
     if (!out.confirmed) {
       // Loi non confirmée sur les postes : on garde le défaut prudent pour les postes et les cumuls.
