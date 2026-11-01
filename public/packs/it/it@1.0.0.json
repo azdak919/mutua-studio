@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "13cbbd3fb549b0bddc27db0d3d387543aa2587a6",
-  "generatedAt": "2026-10-29T17:47:49Z",
+  "sourceCommit": "f5b99b7c5e3214050b2a5738844298bfb639aaa5",
+  "generatedAt": "2026-11-01T00:38:30Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "IT",
@@ -76,11 +76,28 @@
     ],
     "cooperative_types": [
       {
-        "id": "worker",
-        "label": "Worker co-operative",
-        "label_fr": "Coopérative de travailleurs",
+        "id": "mutualita_consumatori",
+        "label": "Prevalently mutual co-operative — consumers or users",
+        "label_fr": "Coopérative à mutualité prépondérante — consommateurs ou usagers",
+        "label_it": "Cooperativa a mutualità prevalente — consumatori o utenti",
+        "ir": "consumer",
+        "hint": "Works mainly for member consumers or users.",
+        "legal_reference": "Codice civile, artt. 2511 e 2512, n. 1",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "user_only"
+      },
+      {
+        "id": "mutualita_lavoro",
+        "label": "Prevalently mutual co-operative — members’ work",
+        "label_fr": "Coopérative à mutualité prépondérante — travail des membres",
+        "label_it": "Cooperativa a mutualità prevalente — lavoro dei soci",
         "ir": "worker",
-        "hint": "Members work in the co-operative.",
+        "hint": "Relies mainly on the work of its members.",
+        "legal_reference": "Codice civile, artt. 2511 e 2512, n. 2",
         "defaultMembers": {
           "user": false,
           "worker": true,
@@ -89,37 +106,13 @@
         "memberMode": "worker_only"
       },
       {
-        "id": "consumer",
-        "label": "Consumer / user co-operative",
-        "label_fr": "Coopérative de consommateurs",
-        "ir": "consumer",
-        "hint": "Members use the co-operative's goods or services.",
-        "defaultMembers": {
-          "user": true,
-          "worker": false,
-          "support": false
-        },
-        "memberMode": "user_only"
-      },
-      {
-        "id": "multi",
-        "label": "Multi-stakeholder co-operative",
-        "label_fr": "Coopérative multi-parties",
-        "ir": "multi_stakeholder",
-        "hint": "Several member classes share governance.",
-        "defaultMembers": {
-          "user": true,
-          "worker": true,
-          "support": true
-        },
-        "memberMode": "multi"
-      },
-      {
-        "id": "producer",
-        "label": "Producer co-operative",
-        "label_fr": "Coopérative de producteurs",
+        "id": "mutualita_conferimento",
+        "label": "Prevalently mutual co-operative — members’ goods or services",
+        "label_fr": "Coopérative à mutualité prépondérante — apports des membres",
+        "label_it": "Cooperativa a mutualità prevalente — apporti dei soci",
         "ir": "producer",
-        "hint": "Members are independent producers using shared services.",
+        "hint": "Relies mainly on goods or services supplied by its members.",
+        "legal_reference": "Codice civile, artt. 2511 e 2512, n. 3",
         "defaultMembers": {
           "user": true,
           "worker": false,
@@ -128,11 +121,13 @@
         "memberMode": "user_only"
       },
       {
-        "id": "other",
-        "label": "Other co-operative form",
-        "label_fr": "Autre forme coopérative",
+        "id": "cooperativa",
+        "label": "Co-operative (other mutuality)",
+        "label_fr": "Coopérative (autre mutualité)",
+        "label_it": "Società cooperativa",
         "ir": "other",
-        "hint": "Local statute may define additional forms.",
+        "hint": "A co-operative not registered as prevalently mutual.",
+        "legal_reference": "Codice civile, art. 2511",
         "defaultMembers": {
           "user": true,
           "worker": false,
@@ -154,11 +149,28 @@
   },
   "types": [
     {
-      "id": "worker",
-      "label": "Worker co-operative",
-      "label_fr": "Coopérative de travailleurs",
+      "id": "mutualita_consumatori",
+      "label": "Prevalently mutual co-operative — consumers or users",
+      "label_fr": "Coopérative à mutualité prépondérante — consommateurs ou usagers",
+      "label_it": "Cooperativa a mutualità prevalente — consumatori o utenti",
+      "ir": "consumer",
+      "hint": "Works mainly for member consumers or users.",
+      "legal_reference": "Codice civile, artt. 2511 e 2512, n. 1",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "user_only"
+    },
+    {
+      "id": "mutualita_lavoro",
+      "label": "Prevalently mutual co-operative — members’ work",
+      "label_fr": "Coopérative à mutualité prépondérante — travail des membres",
+      "label_it": "Cooperativa a mutualità prevalente — lavoro dei soci",
       "ir": "worker",
-      "hint": "Members work in the co-operative.",
+      "hint": "Relies mainly on the work of its members.",
+      "legal_reference": "Codice civile, artt. 2511 e 2512, n. 2",
       "defaultMembers": {
         "user": false,
         "worker": true,
@@ -167,37 +179,13 @@
       "memberMode": "worker_only"
     },
     {
-      "id": "consumer",
-      "label": "Consumer / user co-operative",
-      "label_fr": "Coopérative de consommateurs",
-      "ir": "consumer",
-      "hint": "Members use the co-operative's goods or services.",
-      "defaultMembers": {
-        "user": true,
-        "worker": false,
-        "support": false
-      },
-      "memberMode": "user_only"
-    },
-    {
-      "id": "multi",
-      "label": "Multi-stakeholder co-operative",
-      "label_fr": "Coopérative multi-parties",
-      "ir": "multi_stakeholder",
-      "hint": "Several member classes share governance.",
-      "defaultMembers": {
-        "user": true,
-        "worker": true,
-        "support": true
-      },
-      "memberMode": "multi"
-    },
-    {
-      "id": "producer",
-      "label": "Producer co-operative",
-      "label_fr": "Coopérative de producteurs",
+      "id": "mutualita_conferimento",
+      "label": "Prevalently mutual co-operative — members’ goods or services",
+      "label_fr": "Coopérative à mutualité prépondérante — apports des membres",
+      "label_it": "Cooperativa a mutualità prevalente — apporti dei soci",
       "ir": "producer",
-      "hint": "Members are independent producers using shared services.",
+      "hint": "Relies mainly on goods or services supplied by its members.",
+      "legal_reference": "Codice civile, artt. 2511 e 2512, n. 3",
       "defaultMembers": {
         "user": true,
         "worker": false,
@@ -206,11 +194,13 @@
       "memberMode": "user_only"
     },
     {
-      "id": "other",
-      "label": "Other co-operative form",
-      "label_fr": "Autre forme coopérative",
+      "id": "cooperativa",
+      "label": "Co-operative (other mutuality)",
+      "label_fr": "Coopérative (autre mutualité)",
+      "label_it": "Società cooperativa",
       "ir": "other",
-      "hint": "Local statute may define additional forms.",
+      "hint": "A co-operative not registered as prevalently mutual.",
+      "legal_reference": "Codice civile, art. 2511",
       "defaultMembers": {
         "user": true,
         "worker": false,
@@ -228,7 +218,7 @@
     "agricultural": "Agricultural",
     "purchasing": "Purchasing",
     "general": "Co-operative",
-    "other": "Other co-operative form"
+    "other": "Co-operative (other mutuality)"
   },
   "missionLegalNote": "",
   "examples": {
@@ -293,5 +283,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:a83752613daebd3d7349bdcc7895f087f5eab168c12bb18530d0b0b5ea03c6f7"
+  "contentHash": "sha256:6437d7314b991f80896e20aab26d4cac36c30f7e5c6a4a4ef6c49db771903a8f"
 }

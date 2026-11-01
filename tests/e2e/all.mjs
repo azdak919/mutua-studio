@@ -105,13 +105,21 @@ async function checkOne(browser, j) {
           }
           return { id: j.id, fails, errors };
         }
-        if (orient) {
+        if (orient && orient.single) {
+          const o = orient;
+          if (o.leafTypes >= 2) fail('orientation', 'questionnaire masqué alors que plusieurs types sont comparables');
+          if (o.scope ? !o.scopeShown : o.visible) fail('orientation', o.scope ? 'question de portée absente' : 'questionnaire visible pour une forme unique');
+          if (o.packTypes.length === 1 && o.value !== o.packTypes[0]) fail('orientation', `forme unique non pré-sélectionnée (${o.value})`);
+        } else if (orient) {
           const o = orient;
           if (o.questions < 6 || o.questions > 10) fail('orientation', `${o.questions} questions`);
           if (!o.allowed.includes(o.recommended)) fail('orientation', `type recommandé non permis : ${o.recommended}`);
           // Profil travail : coop de travail, ou de travailleurs actionnaire quand la feuille le prévoit (QC, entreprise existante).
           if (!['worker', 'worker_shareholder'].includes(o.irOf[o.recommended]) && o.allowed.some(t => o.irOf[t] === 'worker')) fail('orientation', `profil travail → ${o.recommended}`);
-          if (!o.alternative || o.alternative === o.recommended) fail('orientation', 'pas d’autre possibilité');
+          // Alternative attendue s'il existe un autre type pertinent (profil travail : pas les producteurs).
+          const WORK = { worker: 1, worker_shareholder: 1 };
+          const others = o.allowed.filter(t => t !== o.recommended && !(WORK[o.irOf[o.recommended]] && o.irOf[t] === 'producer'));
+          if (others.length && (!o.alternative || o.alternative === o.recommended)) fail('orientation', 'pas d’autre possibilité');
           if (o.value !== o.recommended) fail('orientation', `coop-type non pré-rempli (${o.value})`);
           if (o.why.length < 40 || o.why.includes('{type}')) fail('orientation', 'explication manquante');
         }

@@ -63,6 +63,9 @@ jobs:
       - name: Install Playwright Chromium
         if: steps.playwright-cache.outputs.cache-hit != 'true'
         run: npx playwright install chromium
+      - name: pdftotext (poppler-utils)
+        # Déjà présent sur les runners auto-hébergés ; à installer sur ubuntu-24.04 hébergé.
+        run: command -v pdftotext || (sudo apt-get update -q && sudo apt-get install -y -q poppler-utils)
       - name: Port libre (runner partagé)
         run: echo "CI_PORT=$(python3 -c 'import socket;s=socket.socket();s.bind(("127.0.0.1",0));print(s.getsockname()[1])')" >> "$GITHUB_ENV"
 

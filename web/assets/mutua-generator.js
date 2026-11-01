@@ -120,6 +120,23 @@
     const box = document.getElementById('orientation-host');
     if (!box || !global.MutuaOrient) return;
     const typeSel = document.getElementById('coop-type');
+    // Forme juridique unique (ou un seul type comparable) : rien à orienter.
+    // On masque le questionnaire et on pré-sélectionne le type s'il est seul.
+    const leaf = global.MutuaOrient.leafOf && global.MutuaOrient.leafOf(jurKey);
+    if (leaf && !leaf.scope && (leaf.types || []).length < 2) {
+      box.innerHTML = '';
+      box.hidden = true;
+      box.dataset.single = '1';
+      const meta = getJurMeta(jurKey) || {};
+      const only = (meta.types || []).length === 1 ? meta.types[0].id : '';
+      if (only) {
+        pickCoopType(host, only);
+        if (typeSel && typeSel.value !== only) { typeSel.value = only; typeSel.dispatchEvent(new Event('change', { bubbles: true })); }
+      }
+      return;
+    }
+    box.hidden = false;
+    delete box.dataset.single;
     global.MutuaOrient.mount(box, {
       jur: jurKey,
       lang: lang,
@@ -131,6 +148,14 @@
       },
       onPick: function (id) { pickCoopType(host, id); },
     });
+    if (leaf && (leaf.types || []).length < 2) {
+      const meta = getJurMeta(jurKey) || {};
+      if ((meta.types || []).length === 1) {
+        const only = meta.types[0].id;
+        pickCoopType(host, only);
+        if (typeSel && typeSel.value !== only) { typeSel.value = only; typeSel.dispatchEvent(new Event('change', { bubbles: true })); }
+      }
+    }
     let want = '';
     try { want = new URLSearchParams(location.search).get('type') || ''; } catch (_) {}
     if (want && typeSel && !typeSel.value) pickCoopType(host, want);
