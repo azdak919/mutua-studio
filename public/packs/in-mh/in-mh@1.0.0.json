@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "13cbbd3fb549b0bddc27db0d3d387543aa2587a6",
-  "generatedAt": "2026-10-29T17:47:49Z",
+  "sourceCommit": "f5b99b7c5e3214050b2a5738844298bfb639aaa5",
+  "generatedAt": "2026-11-01T00:38:30Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "IN/MH",
@@ -76,24 +76,40 @@
     ],
     "cooperative_types": [
       {
-        "id": "worker",
-        "label": "Worker co-operative",
-        "label_fr": "Coopérative de travailleurs",
-        "ir": "worker",
-        "hint": "Members work in the co-operative.",
+        "id": "agricultural_marketing",
+        "label": "Agricultural marketing society",
+        "label_fr": "Société de commercialisation agricole",
+        "ir": "other",
+        "hint": "Co-operative form provided by the law.",
+        "legal_reference": "Maharashtra Co-operative Societies Act, 1960, s. 2(1) and s. 12",
         "defaultMembers": {
-          "user": false,
-          "worker": true,
+          "user": true,
+          "worker": false,
           "support": false
         },
-        "memberMode": "worker_only"
+        "memberMode": "free"
       },
       {
-        "id": "consumer",
-        "label": "Consumer / user co-operative",
-        "label_fr": "Coopérative de consommateurs",
+        "id": "cooperative_bank",
+        "label": "Co-operative bank",
+        "label_fr": "Banque coopérative",
+        "ir": "other",
+        "hint": "Co-operative form provided by the law.",
+        "legal_reference": "Maharashtra Co-operative Societies Act, 1960, s. 2(10) and s. 12",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "consumers",
+        "label": "Consumers' society",
+        "label_fr": "Société de consommateurs",
         "ir": "consumer",
         "hint": "Members use the co-operative's goods or services.",
+        "legal_reference": "Maharashtra Co-operative Societies Act, 1960, s. 2(9) and s. 12",
         "defaultMembers": {
           "user": true,
           "worker": false,
@@ -102,37 +118,96 @@
         "memberMode": "user_only"
       },
       {
-        "id": "multi",
-        "label": "Multi-stakeholder co-operative",
-        "label_fr": "Coopérative multi-parties",
-        "ir": "multi_stakeholder",
-        "hint": "Several member classes share governance.",
-        "defaultMembers": {
-          "user": true,
-          "worker": true,
-          "support": true
-        },
-        "memberMode": "multi"
-      },
-      {
-        "id": "producer",
-        "label": "Producer co-operative",
-        "label_fr": "Coopérative de producteurs",
-        "ir": "producer",
-        "hint": "Members are independent producers using shared services.",
-        "defaultMembers": {
-          "user": true,
-          "worker": false,
-          "support": false
-        },
-        "memberMode": "user_only"
-      },
-      {
-        "id": "other",
-        "label": "Other co-operative form",
-        "label_fr": "Autre forme coopérative",
+        "id": "farming",
+        "label": "Farming society",
+        "label_fr": "Société d'exploitation agricole en commun",
         "ir": "other",
-        "hint": "Local statute may define additional forms.",
+        "hint": "Co-operative form provided by the law.",
+        "legal_reference": "Maharashtra Co-operative Societies Act, 1960, s. 2(12) and s. 12",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "general",
+        "label": "General society",
+        "label_fr": "Société générale",
+        "ir": "other",
+        "hint": "Co-operative form provided by the law.",
+        "legal_reference": "Maharashtra Co-operative Societies Act, 1960, s. 2(15) and s. 12",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "housing",
+        "label": "Housing society",
+        "label_fr": "Société d'habitation",
+        "ir": "other",
+        "hint": "Co-operative form provided by the law.",
+        "legal_reference": "Maharashtra Co-operative Societies Act, 1960, s. 2(16) and s. 12",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "lift_irrigation",
+        "label": "Lift irrigation society",
+        "label_fr": "Société d'irrigation par pompage",
+        "ir": "other",
+        "hint": "Co-operative form provided by the law.",
+        "legal_reference": "Maharashtra Co-operative Societies Act, 1960, s. 2(16-A) and s. 12",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "processing",
+        "label": "Processing society",
+        "label_fr": "Société de transformation",
+        "ir": "other",
+        "hint": "Co-operative form provided by the law.",
+        "legal_reference": "Maharashtra Co-operative Societies Act, 1960, s. 2(22) and s. 12",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "producers",
+        "label": "Producers' society",
+        "label_fr": "Société de producteurs",
+        "ir": "producer",
+        "hint": "Members are producers who pool production or marketing.",
+        "legal_reference": "Maharashtra Co-operative Societies Act, 1960, s. 2(23) and s. 12",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "user_only"
+      },
+      {
+        "id": "resource",
+        "label": "Resource society",
+        "label_fr": "Société d'approvisionnement (resource society)",
+        "ir": "other",
+        "hint": "Co-operative form provided by the law.",
+        "legal_reference": "Maharashtra Co-operative Societies Act, 1960, s. 2(25) and s. 12",
         "defaultMembers": {
           "user": true,
           "worker": false,
@@ -154,24 +229,40 @@
   },
   "types": [
     {
-      "id": "worker",
-      "label": "Worker co-operative",
-      "label_fr": "Coopérative de travailleurs",
-      "ir": "worker",
-      "hint": "Members work in the co-operative.",
+      "id": "agricultural_marketing",
+      "label": "Agricultural marketing society",
+      "label_fr": "Société de commercialisation agricole",
+      "ir": "other",
+      "hint": "Co-operative form provided by the law.",
+      "legal_reference": "Maharashtra Co-operative Societies Act, 1960, s. 2(1) and s. 12",
       "defaultMembers": {
-        "user": false,
-        "worker": true,
+        "user": true,
+        "worker": false,
         "support": false
       },
-      "memberMode": "worker_only"
+      "memberMode": "free"
     },
     {
-      "id": "consumer",
-      "label": "Consumer / user co-operative",
-      "label_fr": "Coopérative de consommateurs",
+      "id": "cooperative_bank",
+      "label": "Co-operative bank",
+      "label_fr": "Banque coopérative",
+      "ir": "other",
+      "hint": "Co-operative form provided by the law.",
+      "legal_reference": "Maharashtra Co-operative Societies Act, 1960, s. 2(10) and s. 12",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "consumers",
+      "label": "Consumers' society",
+      "label_fr": "Société de consommateurs",
       "ir": "consumer",
       "hint": "Members use the co-operative's goods or services.",
+      "legal_reference": "Maharashtra Co-operative Societies Act, 1960, s. 2(9) and s. 12",
       "defaultMembers": {
         "user": true,
         "worker": false,
@@ -180,37 +271,96 @@
       "memberMode": "user_only"
     },
     {
-      "id": "multi",
-      "label": "Multi-stakeholder co-operative",
-      "label_fr": "Coopérative multi-parties",
-      "ir": "multi_stakeholder",
-      "hint": "Several member classes share governance.",
-      "defaultMembers": {
-        "user": true,
-        "worker": true,
-        "support": true
-      },
-      "memberMode": "multi"
-    },
-    {
-      "id": "producer",
-      "label": "Producer co-operative",
-      "label_fr": "Coopérative de producteurs",
-      "ir": "producer",
-      "hint": "Members are independent producers using shared services.",
-      "defaultMembers": {
-        "user": true,
-        "worker": false,
-        "support": false
-      },
-      "memberMode": "user_only"
-    },
-    {
-      "id": "other",
-      "label": "Other co-operative form",
-      "label_fr": "Autre forme coopérative",
+      "id": "farming",
+      "label": "Farming society",
+      "label_fr": "Société d'exploitation agricole en commun",
       "ir": "other",
-      "hint": "Local statute may define additional forms.",
+      "hint": "Co-operative form provided by the law.",
+      "legal_reference": "Maharashtra Co-operative Societies Act, 1960, s. 2(12) and s. 12",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "general",
+      "label": "General society",
+      "label_fr": "Société générale",
+      "ir": "other",
+      "hint": "Co-operative form provided by the law.",
+      "legal_reference": "Maharashtra Co-operative Societies Act, 1960, s. 2(15) and s. 12",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "housing",
+      "label": "Housing society",
+      "label_fr": "Société d'habitation",
+      "ir": "other",
+      "hint": "Co-operative form provided by the law.",
+      "legal_reference": "Maharashtra Co-operative Societies Act, 1960, s. 2(16) and s. 12",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "lift_irrigation",
+      "label": "Lift irrigation society",
+      "label_fr": "Société d'irrigation par pompage",
+      "ir": "other",
+      "hint": "Co-operative form provided by the law.",
+      "legal_reference": "Maharashtra Co-operative Societies Act, 1960, s. 2(16-A) and s. 12",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "processing",
+      "label": "Processing society",
+      "label_fr": "Société de transformation",
+      "ir": "other",
+      "hint": "Co-operative form provided by the law.",
+      "legal_reference": "Maharashtra Co-operative Societies Act, 1960, s. 2(22) and s. 12",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "producers",
+      "label": "Producers' society",
+      "label_fr": "Société de producteurs",
+      "ir": "producer",
+      "hint": "Members are producers who pool production or marketing.",
+      "legal_reference": "Maharashtra Co-operative Societies Act, 1960, s. 2(23) and s. 12",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "user_only"
+    },
+    {
+      "id": "resource",
+      "label": "Resource society",
+      "label_fr": "Société d'approvisionnement (resource society)",
+      "ir": "other",
+      "hint": "Co-operative form provided by the law.",
+      "legal_reference": "Maharashtra Co-operative Societies Act, 1960, s. 2(25) and s. 12",
       "defaultMembers": {
         "user": true,
         "worker": false,
@@ -228,7 +378,7 @@
     "agricultural": "Agricultural",
     "purchasing": "Purchasing",
     "general": "Co-operative",
-    "other": "Other co-operative form"
+    "other": "Agricultural marketing society"
   },
   "missionLegalNote": "",
   "examples": {
@@ -293,5 +443,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:bf6e4be31e35aa4878521d7580ae9169af046b2a7f951e014a61aa882a33837f"
+  "contentHash": "sha256:654d5c717f3c91b642cd70a2a361253b5de5b2196cf2770e90bd99f79ff7af17"
 }

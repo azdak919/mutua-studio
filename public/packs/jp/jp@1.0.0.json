@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "13cbbd3fb549b0bddc27db0d3d387543aa2587a6",
-  "generatedAt": "2026-10-29T17:47:49Z",
+  "sourceCommit": "f5b99b7c5e3214050b2a5738844298bfb639aaa5",
+  "generatedAt": "2026-11-01T00:38:30Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "JP",
@@ -76,11 +76,13 @@
     ],
     "cooperative_types": [
       {
-        "id": "worker",
+        "id": "worker_coop",
         "label": "Worker co-operative",
         "label_fr": "Coopérative de travailleurs",
+        "label_ja": "労働者協同組合",
         "ir": "worker",
-        "hint": "Members work in the co-operative.",
+        "hint": "Members contribute capital, run the business and work in it.",
+        "legal_reference": "労働者協同組合法 (Worker Cooperatives Act), arts. 1 and 3",
         "defaultMembers": {
           "user": false,
           "worker": true,
@@ -89,11 +91,13 @@
         "memberMode": "worker_only"
       },
       {
-        "id": "consumer",
-        "label": "Consumer / user co-operative",
+        "id": "consumer_coop",
+        "label": "Consumer co-operative",
         "label_fr": "Coopérative de consommateurs",
+        "label_ja": "消費生活協同組合",
         "ir": "consumer",
-        "hint": "Members use the co-operative's goods or services.",
+        "hint": "Consumer co-operative under its own Act.",
+        "legal_reference": "消費生活協同組合法 (Consumer Co-operative Act), arts. 2 and 10",
         "defaultMembers": {
           "user": true,
           "worker": false,
@@ -102,24 +106,13 @@
         "memberMode": "user_only"
       },
       {
-        "id": "multi",
-        "label": "Multi-stakeholder co-operative",
-        "label_fr": "Coopérative multi-parties",
-        "ir": "multi_stakeholder",
-        "hint": "Several member classes share governance.",
-        "defaultMembers": {
-          "user": true,
-          "worker": true,
-          "support": true
-        },
-        "memberMode": "multi"
-      },
-      {
-        "id": "producer",
-        "label": "Producer co-operative",
-        "label_fr": "Coopérative de producteurs",
+        "id": "business_coop",
+        "label": "Business co-operative (SME)",
+        "label_fr": "Coopérative d’entreprises (PME)",
+        "label_ja": "事業協同組合",
         "ir": "producer",
-        "hint": "Members are independent producers using shared services.",
+        "hint": "Small businesses pool joint services.",
+        "legal_reference": "中小企業等協同組合法, art. 3 (i)",
         "defaultMembers": {
           "user": true,
           "worker": false,
@@ -128,11 +121,58 @@
         "memberMode": "user_only"
       },
       {
-        "id": "other",
-        "label": "Other co-operative form",
-        "label_fr": "Autre forme coopérative",
+        "id": "business_small_coop",
+        "label": "Small business co-operative",
+        "label_fr": "Petite coopérative d’entreprises",
+        "label_ja": "事業協同小組合",
         "ir": "other",
-        "hint": "Local statute may define additional forms.",
+        "hint": "For very small businesses.",
+        "legal_reference": "中小企業等協同組合法, art. 3 (i-2)",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "credit_coop",
+        "label": "Credit co-operative",
+        "label_fr": "Coopérative de crédit",
+        "label_ja": "信用協同組合",
+        "ir": "other",
+        "hint": "Credit for member businesses.",
+        "legal_reference": "中小企業等協同組合法, art. 3 (ii)",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "federation",
+        "label": "Federation of co-operatives",
+        "label_fr": "Fédération de coopératives",
+        "label_ja": "協同組合連合会",
+        "ir": "other",
+        "hint": "Members are co-operatives.",
+        "legal_reference": "中小企業等協同組合法, art. 3 (iii)",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "enterprise_union",
+        "label": "Enterprise union (kigyō kumiai)",
+        "label_fr": "Union d’entreprise (kigyō kumiai)",
+        "label_ja": "企業組合",
+        "ir": "other",
+        "hint": "Members pool their business and work in it together.",
+        "legal_reference": "中小企業等協同組合法, art. 3 (iv)",
         "defaultMembers": {
           "user": true,
           "worker": false,
@@ -154,11 +194,13 @@
   },
   "types": [
     {
-      "id": "worker",
+      "id": "worker_coop",
       "label": "Worker co-operative",
       "label_fr": "Coopérative de travailleurs",
+      "label_ja": "労働者協同組合",
       "ir": "worker",
-      "hint": "Members work in the co-operative.",
+      "hint": "Members contribute capital, run the business and work in it.",
+      "legal_reference": "労働者協同組合法 (Worker Cooperatives Act), arts. 1 and 3",
       "defaultMembers": {
         "user": false,
         "worker": true,
@@ -167,11 +209,13 @@
       "memberMode": "worker_only"
     },
     {
-      "id": "consumer",
-      "label": "Consumer / user co-operative",
+      "id": "consumer_coop",
+      "label": "Consumer co-operative",
       "label_fr": "Coopérative de consommateurs",
+      "label_ja": "消費生活協同組合",
       "ir": "consumer",
-      "hint": "Members use the co-operative's goods or services.",
+      "hint": "Consumer co-operative under its own Act.",
+      "legal_reference": "消費生活協同組合法 (Consumer Co-operative Act), arts. 2 and 10",
       "defaultMembers": {
         "user": true,
         "worker": false,
@@ -180,24 +224,13 @@
       "memberMode": "user_only"
     },
     {
-      "id": "multi",
-      "label": "Multi-stakeholder co-operative",
-      "label_fr": "Coopérative multi-parties",
-      "ir": "multi_stakeholder",
-      "hint": "Several member classes share governance.",
-      "defaultMembers": {
-        "user": true,
-        "worker": true,
-        "support": true
-      },
-      "memberMode": "multi"
-    },
-    {
-      "id": "producer",
-      "label": "Producer co-operative",
-      "label_fr": "Coopérative de producteurs",
+      "id": "business_coop",
+      "label": "Business co-operative (SME)",
+      "label_fr": "Coopérative d’entreprises (PME)",
+      "label_ja": "事業協同組合",
       "ir": "producer",
-      "hint": "Members are independent producers using shared services.",
+      "hint": "Small businesses pool joint services.",
+      "legal_reference": "中小企業等協同組合法, art. 3 (i)",
       "defaultMembers": {
         "user": true,
         "worker": false,
@@ -206,11 +239,58 @@
       "memberMode": "user_only"
     },
     {
-      "id": "other",
-      "label": "Other co-operative form",
-      "label_fr": "Autre forme coopérative",
+      "id": "business_small_coop",
+      "label": "Small business co-operative",
+      "label_fr": "Petite coopérative d’entreprises",
+      "label_ja": "事業協同小組合",
       "ir": "other",
-      "hint": "Local statute may define additional forms.",
+      "hint": "For very small businesses.",
+      "legal_reference": "中小企業等協同組合法, art. 3 (i-2)",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "credit_coop",
+      "label": "Credit co-operative",
+      "label_fr": "Coopérative de crédit",
+      "label_ja": "信用協同組合",
+      "ir": "other",
+      "hint": "Credit for member businesses.",
+      "legal_reference": "中小企業等協同組合法, art. 3 (ii)",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "federation",
+      "label": "Federation of co-operatives",
+      "label_fr": "Fédération de coopératives",
+      "label_ja": "協同組合連合会",
+      "ir": "other",
+      "hint": "Members are co-operatives.",
+      "legal_reference": "中小企業等協同組合法, art. 3 (iii)",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "enterprise_union",
+      "label": "Enterprise union (kigyō kumiai)",
+      "label_fr": "Union d’entreprise (kigyō kumiai)",
+      "label_ja": "企業組合",
+      "ir": "other",
+      "hint": "Members pool their business and work in it together.",
+      "legal_reference": "中小企業等協同組合法, art. 3 (iv)",
       "defaultMembers": {
         "user": true,
         "worker": false,
@@ -228,7 +308,7 @@
     "agricultural": "Agricultural",
     "purchasing": "Purchasing",
     "general": "Co-operative",
-    "other": "Other co-operative form"
+    "other": "Small business co-operative"
   },
   "missionLegalNote": "",
   "examples": {
@@ -293,5 +373,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:ee2590532848aee7327e62f8549f64fc25e193935195d6b28af4e4c5d9d47818"
+  "contentHash": "sha256:e8a27e555052fadc1120993db0218ed65db19ae7fc42d4f61f6193f0f47dee0a"
 }

@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "13cbbd3fb549b0bddc27db0d3d387543aa2587a6",
-  "generatedAt": "2026-10-29T17:47:49Z",
+  "sourceCommit": "f5b99b7c5e3214050b2a5738844298bfb639aaa5",
+  "generatedAt": "2026-11-01T00:38:30Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "ES/IB",
@@ -79,9 +79,11 @@
       {
         "id": "worker",
         "label": "Worker co-operative",
-        "label_fr": "Coopérative de travailleurs",
+        "label_fr": "Coopérative de travail associé",
+        "label_es": "Cooperativas de trabajo asociado",
         "ir": "worker",
-        "hint": "Members work in the co-operative.",
+        "hint": "Clase prevista por la ley: Cooperativas de trabajo asociado.",
+        "legal_reference": "Ley 5/2023, de 8 de marzo, de sociedades cooperativas de las Illes Balears, Art. 116",
         "defaultMembers": {
           "user": false,
           "worker": true,
@@ -91,10 +93,12 @@
       },
       {
         "id": "consumer",
-        "label": "Consumer / user co-operative",
-        "label_fr": "Coopérative de consommateurs",
+        "label": "Consumer and user co-operative",
+        "label_fr": "Coopérative de consommateurs et d’usagers",
+        "label_es": "Cooperativas de personas consumidoras y usuarias",
         "ir": "consumer",
-        "hint": "Members use the co-operative's goods or services.",
+        "hint": "Clase prevista por la ley: Cooperativas de personas consumidoras y usuarias.",
+        "legal_reference": "Ley 5/2023, de 8 de marzo, de sociedades cooperativas de las Illes Balears, Art. 124",
         "defaultMembers": {
           "user": true,
           "worker": false,
@@ -103,37 +107,193 @@
         "memberMode": "user_only"
       },
       {
-        "id": "multi",
-        "label": "Multi-stakeholder co-operative",
-        "label_fr": "Coopérative multi-parties",
-        "ir": "multi_stakeholder",
-        "hint": "Several member classes share governance.",
-        "defaultMembers": {
-          "user": true,
-          "worker": true,
-          "support": false
-        },
-        "memberMode": "multi"
-      },
-      {
-        "id": "producer",
-        "label": "Producer co-operative",
-        "label_fr": "Coopérative de producteurs",
-        "ir": "producer",
-        "hint": "Members are independent producers using shared services.",
-        "defaultMembers": {
-          "user": true,
-          "worker": false,
-          "support": false
-        },
-        "memberMode": "user_only"
-      },
-      {
-        "id": "other",
-        "label": "Other co-operative form",
-        "label_fr": "Autre forme coopérative",
+        "id": "housing",
+        "label": "Housing co-operative",
+        "label_fr": "Coopérative d’habitation",
+        "label_es": "Cooperativas de viviendas",
         "ir": "other",
-        "hint": "Local statute may define additional forms.",
+        "hint": "Clase prevista por la ley: Cooperativas de viviendas.",
+        "legal_reference": "Ley 5/2023, de 8 de marzo, de sociedades cooperativas de las Illes Balears, Art. 128",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "cohousing",
+        "label": "Right-of-use housing co-operative",
+        "label_fr": "Coopérative d’habitation en cession d’usage",
+        "label_es": "Cooperativas de cesión de uso de viviendas",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas de cesión de uso de viviendas.",
+        "legal_reference": "Ley 5/2023, de 8 de marzo, de sociedades cooperativas de las Illes Balears, Art. 130",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "agrifood",
+        "label": "Agricultural / agri-food co-operative",
+        "label_fr": "Coopérative agricole / agroalimentaire",
+        "label_es": "Cooperativas agrarias",
+        "ir": "producer",
+        "hint": "Clase prevista por la ley: Cooperativas agrarias.",
+        "legal_reference": "Ley 5/2023, de 8 de marzo, de sociedades cooperativas de las Illes Balears, Art. 134",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "user_only"
+      },
+      {
+        "id": "community_land",
+        "label": "Community land co-operative",
+        "label_fr": "Coopérative d’exploitation commune de la terre",
+        "label_es": "Cooperativas de explotación comunitaria de la tierra",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas de explotación comunitaria de la tierra.",
+        "legal_reference": "Ley 5/2023, de 8 de marzo, de sociedades cooperativas de las Illes Balears, Art. 135",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "services",
+        "label": "Services co-operative",
+        "label_fr": "Coopérative de services",
+        "label_es": "Cooperativas de servicios",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas de servicios.",
+        "legal_reference": "Ley 5/2023, de 8 de marzo, de sociedades cooperativas de las Illes Balears, Art. 139",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "sea",
+        "label": "Sea co-operative",
+        "label_fr": "Coopérative de la mer",
+        "label_es": "Cooperativas del mar",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas del mar.",
+        "legal_reference": "Ley 5/2023, de 8 de marzo, de sociedades cooperativas de las Illes Balears, Art. 140",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "transport",
+        "label": "Transport co-operative",
+        "label_fr": "Coopérative de transport",
+        "label_es": "Cooperativas de transporte",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas de transporte.",
+        "legal_reference": "Ley 5/2023, de 8 de marzo, de sociedades cooperativas de las Illes Balears, Art. 141",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "insurance",
+        "label": "Insurance co-operative",
+        "label_fr": "Coopérative d’assurance",
+        "label_es": "Cooperativas de seguros",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas de seguros.",
+        "legal_reference": "Ley 5/2023, de 8 de marzo, de sociedades cooperativas de las Illes Balears, Art. 142",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "health",
+        "label": "Health-care co-operative",
+        "label_fr": "Coopérative sanitaire",
+        "label_es": "Cooperativas sanitarias",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas sanitarias.",
+        "legal_reference": "Ley 5/2023, de 8 de marzo, de sociedades cooperativas de las Illes Balears, Art. 143",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "education",
+        "label": "Education co-operative",
+        "label_fr": "Coopérative d’enseignement",
+        "label_es": "Cooperativas de enseñanza",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas de enseñanza.",
+        "legal_reference": "Ley 5/2023, de 8 de marzo, de sociedades cooperativas de las Illes Balears, Art. 144",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "credit",
+        "label": "Credit co-operative",
+        "label_fr": "Coopérative de crédit",
+        "label_es": "Cooperativas de crédito",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas de crédito.",
+        "legal_reference": "Ley 5/2023, de 8 de marzo, de sociedades cooperativas de las Illes Balears, Art. 145",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "social_initiative",
+        "label": "Social initiative co-operative",
+        "label_fr": "Coopérative d’initiative sociale",
+        "label_es": "Cooperativas de iniciativa social",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas de iniciativa social.",
+        "legal_reference": "Ley 5/2023, de 8 de marzo, de sociedades cooperativas de las Illes Balears, Art. 149",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "social_insertion",
+        "label": "Social insertion co-operative",
+        "label_fr": "Coopérative d’insertion sociale",
+        "label_es": "Cooperativas de inserción social",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas de inserción social.",
+        "legal_reference": "Ley 5/2023, de 8 de marzo, de sociedades cooperativas de las Illes Balears, Art. 150",
         "defaultMembers": {
           "user": true,
           "worker": false,
@@ -272,9 +432,11 @@
     {
       "id": "worker",
       "label": "Worker co-operative",
-      "label_fr": "Coopérative de travailleurs",
+      "label_fr": "Coopérative de travail associé",
+      "label_es": "Cooperativas de trabajo asociado",
       "ir": "worker",
-      "hint": "Members work in the co-operative.",
+      "hint": "Clase prevista por la ley: Cooperativas de trabajo asociado.",
+      "legal_reference": "Ley 5/2023, de 8 de marzo, de sociedades cooperativas de las Illes Balears, Art. 116",
       "defaultMembers": {
         "user": false,
         "worker": true,
@@ -284,10 +446,12 @@
     },
     {
       "id": "consumer",
-      "label": "Consumer / user co-operative",
-      "label_fr": "Coopérative de consommateurs",
+      "label": "Consumer and user co-operative",
+      "label_fr": "Coopérative de consommateurs et d’usagers",
+      "label_es": "Cooperativas de personas consumidoras y usuarias",
       "ir": "consumer",
-      "hint": "Members use the co-operative's goods or services.",
+      "hint": "Clase prevista por la ley: Cooperativas de personas consumidoras y usuarias.",
+      "legal_reference": "Ley 5/2023, de 8 de marzo, de sociedades cooperativas de las Illes Balears, Art. 124",
       "defaultMembers": {
         "user": true,
         "worker": false,
@@ -296,37 +460,193 @@
       "memberMode": "user_only"
     },
     {
-      "id": "multi",
-      "label": "Multi-stakeholder co-operative",
-      "label_fr": "Coopérative multi-parties",
-      "ir": "multi_stakeholder",
-      "hint": "Several member classes share governance.",
-      "defaultMembers": {
-        "user": true,
-        "worker": true,
-        "support": false
-      },
-      "memberMode": "multi"
-    },
-    {
-      "id": "producer",
-      "label": "Producer co-operative",
-      "label_fr": "Coopérative de producteurs",
-      "ir": "producer",
-      "hint": "Members are independent producers using shared services.",
-      "defaultMembers": {
-        "user": true,
-        "worker": false,
-        "support": false
-      },
-      "memberMode": "user_only"
-    },
-    {
-      "id": "other",
-      "label": "Other co-operative form",
-      "label_fr": "Autre forme coopérative",
+      "id": "housing",
+      "label": "Housing co-operative",
+      "label_fr": "Coopérative d’habitation",
+      "label_es": "Cooperativas de viviendas",
       "ir": "other",
-      "hint": "Local statute may define additional forms.",
+      "hint": "Clase prevista por la ley: Cooperativas de viviendas.",
+      "legal_reference": "Ley 5/2023, de 8 de marzo, de sociedades cooperativas de las Illes Balears, Art. 128",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "cohousing",
+      "label": "Right-of-use housing co-operative",
+      "label_fr": "Coopérative d’habitation en cession d’usage",
+      "label_es": "Cooperativas de cesión de uso de viviendas",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas de cesión de uso de viviendas.",
+      "legal_reference": "Ley 5/2023, de 8 de marzo, de sociedades cooperativas de las Illes Balears, Art. 130",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "agrifood",
+      "label": "Agricultural / agri-food co-operative",
+      "label_fr": "Coopérative agricole / agroalimentaire",
+      "label_es": "Cooperativas agrarias",
+      "ir": "producer",
+      "hint": "Clase prevista por la ley: Cooperativas agrarias.",
+      "legal_reference": "Ley 5/2023, de 8 de marzo, de sociedades cooperativas de las Illes Balears, Art. 134",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "user_only"
+    },
+    {
+      "id": "community_land",
+      "label": "Community land co-operative",
+      "label_fr": "Coopérative d’exploitation commune de la terre",
+      "label_es": "Cooperativas de explotación comunitaria de la tierra",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas de explotación comunitaria de la tierra.",
+      "legal_reference": "Ley 5/2023, de 8 de marzo, de sociedades cooperativas de las Illes Balears, Art. 135",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "services",
+      "label": "Services co-operative",
+      "label_fr": "Coopérative de services",
+      "label_es": "Cooperativas de servicios",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas de servicios.",
+      "legal_reference": "Ley 5/2023, de 8 de marzo, de sociedades cooperativas de las Illes Balears, Art. 139",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "sea",
+      "label": "Sea co-operative",
+      "label_fr": "Coopérative de la mer",
+      "label_es": "Cooperativas del mar",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas del mar.",
+      "legal_reference": "Ley 5/2023, de 8 de marzo, de sociedades cooperativas de las Illes Balears, Art. 140",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "transport",
+      "label": "Transport co-operative",
+      "label_fr": "Coopérative de transport",
+      "label_es": "Cooperativas de transporte",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas de transporte.",
+      "legal_reference": "Ley 5/2023, de 8 de marzo, de sociedades cooperativas de las Illes Balears, Art. 141",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "insurance",
+      "label": "Insurance co-operative",
+      "label_fr": "Coopérative d’assurance",
+      "label_es": "Cooperativas de seguros",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas de seguros.",
+      "legal_reference": "Ley 5/2023, de 8 de marzo, de sociedades cooperativas de las Illes Balears, Art. 142",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "health",
+      "label": "Health-care co-operative",
+      "label_fr": "Coopérative sanitaire",
+      "label_es": "Cooperativas sanitarias",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas sanitarias.",
+      "legal_reference": "Ley 5/2023, de 8 de marzo, de sociedades cooperativas de las Illes Balears, Art. 143",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "education",
+      "label": "Education co-operative",
+      "label_fr": "Coopérative d’enseignement",
+      "label_es": "Cooperativas de enseñanza",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas de enseñanza.",
+      "legal_reference": "Ley 5/2023, de 8 de marzo, de sociedades cooperativas de las Illes Balears, Art. 144",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "credit",
+      "label": "Credit co-operative",
+      "label_fr": "Coopérative de crédit",
+      "label_es": "Cooperativas de crédito",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas de crédito.",
+      "legal_reference": "Ley 5/2023, de 8 de marzo, de sociedades cooperativas de las Illes Balears, Art. 145",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "social_initiative",
+      "label": "Social initiative co-operative",
+      "label_fr": "Coopérative d’initiative sociale",
+      "label_es": "Cooperativas de iniciativa social",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas de iniciativa social.",
+      "legal_reference": "Ley 5/2023, de 8 de marzo, de sociedades cooperativas de las Illes Balears, Art. 149",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "social_insertion",
+      "label": "Social insertion co-operative",
+      "label_fr": "Coopérative d’insertion sociale",
+      "label_es": "Cooperativas de inserción social",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas de inserción social.",
+      "legal_reference": "Ley 5/2023, de 8 de marzo, de sociedades cooperativas de las Illes Balears, Art. 150",
       "defaultMembers": {
         "user": true,
         "worker": false,
@@ -344,7 +664,7 @@
     "agricultural": "agropecuaria",
     "purchasing": "de aprovisionamiento",
     "general": "",
-    "other": "Other co-operative form"
+    "other": "Housing co-operative"
   },
   "missionLegalNote": "",
   "examples": {
@@ -409,5 +729,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:78207839da216a7268074cef4dedc142a5a9a6c856575fd84f135f8363d78d5f"
+  "contentHash": "sha256:5673089c40cdeb5fba45faa1f2e2d380dcba87f12fc0a2285d4b952d026617b6"
 }

@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "13cbbd3fb549b0bddc27db0d3d387543aa2587a6",
-  "generatedAt": "2026-10-29T17:47:49Z",
+  "sourceCommit": "f5b99b7c5e3214050b2a5738844298bfb639aaa5",
+  "generatedAt": "2026-11-01T00:38:30Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "ZA",
@@ -78,9 +78,10 @@
       {
         "id": "worker",
         "label": "Worker co-operative",
-        "label_fr": "Coopérative de travailleurs",
+        "label_fr": "Coopérative de travail",
         "ir": "worker",
-        "hint": "Members work in the co-operative.",
+        "hint": "Members are the workers of the enterprise.",
+        "legal_reference": "Co-operatives Act 14 of 2005, s. 4(2)(b)",
         "defaultMembers": {
           "user": false,
           "worker": true,
@@ -90,10 +91,11 @@
       },
       {
         "id": "consumer",
-        "label": "Consumer / user co-operative",
-        "label_fr": "Coopérative de consommateurs",
+        "label": "Consumer co-operative",
+        "label_fr": "Coopérative de consommation",
         "ir": "consumer",
-        "hint": "Members use the co-operative's goods or services.",
+        "hint": "Members buy goods or services from the co-operative.",
+        "legal_reference": "Co-operatives Act 14 of 2005, s. 4(2)(g)",
         "defaultMembers": {
           "user": true,
           "worker": false,
@@ -102,24 +104,12 @@
         "memberMode": "user_only"
       },
       {
-        "id": "multi",
-        "label": "Multi-stakeholder co-operative",
-        "label_fr": "Coopérative multi-parties",
-        "ir": "multi_stakeholder",
-        "hint": "Several member classes share governance.",
-        "defaultMembers": {
-          "user": true,
-          "worker": true,
-          "support": true
-        },
-        "memberMode": "multi"
-      },
-      {
-        "id": "producer",
-        "label": "Producer co-operative",
-        "label_fr": "Coopérative de producteurs",
+        "id": "agricultural",
+        "label": "Agricultural co-operative",
+        "label_fr": "Coopérative agricole",
         "ir": "producer",
-        "hint": "Members are independent producers using shared services.",
+        "hint": "Members are farmers or producers.",
+        "legal_reference": "Co-operatives Act 14 of 2005, s. 4(2)(d)",
         "defaultMembers": {
           "user": true,
           "worker": false,
@@ -128,11 +118,68 @@
         "memberMode": "user_only"
       },
       {
-        "id": "other",
-        "label": "Other co-operative form",
-        "label_fr": "Autre forme coopérative",
+        "id": "housing",
+        "label": "Housing co-operative",
+        "label_fr": "Coopérative d'habitation",
         "ir": "other",
-        "hint": "Local statute may define additional forms.",
+        "hint": "Provides housing to its members.",
+        "legal_reference": "Co-operatives Act 14 of 2005, s. 4(2)(a)",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "social",
+        "label": "Social co-operative",
+        "label_fr": "Coopérative sociale",
+        "ir": "other",
+        "hint": "Serves social purposes for its members.",
+        "legal_reference": "Co-operatives Act 14 of 2005, s. 4(2)(c)",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "financial",
+        "label": "Financial services co-operative",
+        "label_fr": "Coopérative de services financiers",
+        "ir": "other",
+        "hint": "Provides financial services to members.",
+        "legal_reference": "Co-operatives Act 14 of 2005, s. 4(2)(f)",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "marketing_supply",
+        "label": "Marketing and supply co-operative",
+        "label_fr": "Coopérative de commercialisation et d'approvisionnement",
+        "ir": "other",
+        "hint": "Markets members' products or supplies their inputs.",
+        "legal_reference": "Co-operatives Act 14 of 2005, s. 4(2)(h)",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "service",
+        "label": "Service co-operative",
+        "label_fr": "Coopérative de services",
+        "ir": "other",
+        "hint": "Provides services to its members.",
+        "legal_reference": "Co-operatives Act 14 of 2005, s. 4(2)(i)",
         "defaultMembers": {
           "user": true,
           "worker": false,
@@ -156,9 +203,10 @@
     {
       "id": "worker",
       "label": "Worker co-operative",
-      "label_fr": "Coopérative de travailleurs",
+      "label_fr": "Coopérative de travail",
       "ir": "worker",
-      "hint": "Members work in the co-operative.",
+      "hint": "Members are the workers of the enterprise.",
+      "legal_reference": "Co-operatives Act 14 of 2005, s. 4(2)(b)",
       "defaultMembers": {
         "user": false,
         "worker": true,
@@ -168,10 +216,11 @@
     },
     {
       "id": "consumer",
-      "label": "Consumer / user co-operative",
-      "label_fr": "Coopérative de consommateurs",
+      "label": "Consumer co-operative",
+      "label_fr": "Coopérative de consommation",
       "ir": "consumer",
-      "hint": "Members use the co-operative's goods or services.",
+      "hint": "Members buy goods or services from the co-operative.",
+      "legal_reference": "Co-operatives Act 14 of 2005, s. 4(2)(g)",
       "defaultMembers": {
         "user": true,
         "worker": false,
@@ -180,24 +229,12 @@
       "memberMode": "user_only"
     },
     {
-      "id": "multi",
-      "label": "Multi-stakeholder co-operative",
-      "label_fr": "Coopérative multi-parties",
-      "ir": "multi_stakeholder",
-      "hint": "Several member classes share governance.",
-      "defaultMembers": {
-        "user": true,
-        "worker": true,
-        "support": true
-      },
-      "memberMode": "multi"
-    },
-    {
-      "id": "producer",
-      "label": "Producer co-operative",
-      "label_fr": "Coopérative de producteurs",
+      "id": "agricultural",
+      "label": "Agricultural co-operative",
+      "label_fr": "Coopérative agricole",
       "ir": "producer",
-      "hint": "Members are independent producers using shared services.",
+      "hint": "Members are farmers or producers.",
+      "legal_reference": "Co-operatives Act 14 of 2005, s. 4(2)(d)",
       "defaultMembers": {
         "user": true,
         "worker": false,
@@ -206,11 +243,68 @@
       "memberMode": "user_only"
     },
     {
-      "id": "other",
-      "label": "Other co-operative form",
-      "label_fr": "Autre forme coopérative",
+      "id": "housing",
+      "label": "Housing co-operative",
+      "label_fr": "Coopérative d'habitation",
       "ir": "other",
-      "hint": "Local statute may define additional forms.",
+      "hint": "Provides housing to its members.",
+      "legal_reference": "Co-operatives Act 14 of 2005, s. 4(2)(a)",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "social",
+      "label": "Social co-operative",
+      "label_fr": "Coopérative sociale",
+      "ir": "other",
+      "hint": "Serves social purposes for its members.",
+      "legal_reference": "Co-operatives Act 14 of 2005, s. 4(2)(c)",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "financial",
+      "label": "Financial services co-operative",
+      "label_fr": "Coopérative de services financiers",
+      "ir": "other",
+      "hint": "Provides financial services to members.",
+      "legal_reference": "Co-operatives Act 14 of 2005, s. 4(2)(f)",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "marketing_supply",
+      "label": "Marketing and supply co-operative",
+      "label_fr": "Coopérative de commercialisation et d'approvisionnement",
+      "ir": "other",
+      "hint": "Markets members' products or supplies their inputs.",
+      "legal_reference": "Co-operatives Act 14 of 2005, s. 4(2)(h)",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "service",
+      "label": "Service co-operative",
+      "label_fr": "Coopérative de services",
+      "ir": "other",
+      "hint": "Provides services to its members.",
+      "legal_reference": "Co-operatives Act 14 of 2005, s. 4(2)(i)",
       "defaultMembers": {
         "user": true,
         "worker": false,
@@ -228,7 +322,7 @@
     "agricultural": "Agricultural",
     "purchasing": "Purchasing",
     "general": "Co-operative",
-    "other": "Other co-operative form"
+    "other": "Housing co-operative"
   },
   "missionLegalNote": "",
   "examples": {
@@ -293,5 +387,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:313efca6bb252e68f2746aba0c75c422c224a251807969f7cc361a3914cc5a57"
+  "contentHash": "sha256:ffa47c380a80124b571b20fd8e66b7a873db70dc493ced71f98b3c1a1a4e19d4"
 }
