@@ -155,8 +155,8 @@
     types.forEach(function (t) {
       const o = document.createElement('option');
       o.value = t.id;
-      o.textContent = t.label;
-      o.title = t.hint || t.label;
+      o.textContent = localTypeLabel(t, lang);
+      o.title = t.hint || o.textContent;
       o.dataset.ir = t.ir || t.id;
       if (t.hint) o.dataset.hint = t.hint;
       typeSel.appendChild(o);
@@ -589,6 +589,12 @@
     return (el.value || '').trim() || (fallback ?? '');
   }
 
+  /** Libellé du type dans la langue du document : label_<langue> du pack, sinon label. */
+  function localTypeLabel(t, lang) {
+    const l = String(lang || '').toLowerCase().split('-')[0];
+    return (l && t['label_' + l]) || t.label;
+  }
+
   function typeLabel(type, lang, jurKey) {
     const meta = getJurMeta(jurKey || resolveJurKey(''));
     const def = (meta.types || []).find(function (t) { return t.id === type; });
@@ -596,8 +602,7 @@
       if (lang === 'fr' && def.ir === 'worker') return 'de travailleurs';
       if (lang === 'fr' && def.ir === 'consumer') return 'de consommateurs';
       if (lang === 'fr' && def.ir === 'multi_stakeholder' && meta.id === 'CA-QC') return 'de solidarité';
-      if (lang === 'fr') return def.label;
-      return def.label;
+      return localTypeLabel(def, lang);
     }
     // Neutral fallbacks — no QC-only wording
     if (lang === 'fr') {
