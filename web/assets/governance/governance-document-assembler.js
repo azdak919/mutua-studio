@@ -396,6 +396,41 @@
     Object.keys(src).forEach(function (cid) { var x = src[cid] || {}; o[cid] = x.custom || roleTitleIn(x.key, lang); });
     return o;
   }
+  // Voix prépondérante de la présidence selon le pack (form_options.board_roles.casting_vote) :
+  // required / default : clause qui la donne, avec l'article ; optional : la coopérative n'en prend pas, choix permis ;
+  // prohibited : ni second vote ni voix prépondérante ; unknown ou absent : défaut prudent (égalité = rejet).
+  var CASTING_CITATION = {
+    'ca-qc': { fr: 'Loi sur les coopératives, RLRQ, c. C-67.2, art. 72 et 93', en: 'Cooperatives Act, CQLR, c. C-67.2, ss. 72 and 93' },
+  };
+  var CASTING_TEXT = {
+    required: 'In case of a tie, the person chairing the meeting has a casting vote, as the law requires ({ref}).',
+    'default': 'In case of a tie, the person chairing the meeting has a casting vote, as the law provides ({ref}).',
+    optional: 'A tied vote means the motion is rejected. The person chairing the meeting has no casting vote; the law leaves this choice to the co-operative ({ref}).',
+    prohibited: 'A tied vote means the motion is rejected. As the law requires ({ref}), the person chairing the meeting has no second or casting vote.',
+  };
+  function castingVoteRule(leaf, pack) {
+    var k = String(leaf || '').toLowerCase();
+    if (k === 'qc') k = 'ca-qc';
+    if (!pack) {
+      var packs = global.MutuaRuntimePacks || {};
+      pack = packs[k] || packs[k.toUpperCase()] || null;
+    }
+    var br = pack && pack.formOptions && pack.formOptions.board_roles;
+    var cv = br && br.casting_vote;
+    if (!cv || !CASTING_TEXT[cv.mode] || !cv.ref || br.confirmed === false) return { mode: 'unknown', ref: null, source: null };
+    return { mode: cv.mode, ref: cv.ref, source: br.source || null };
+  }
+  function castingVoteClause(leaf, fr, lang, pack) {
+    var r = castingVoteRule(leaf, pack);
+    if (r.mode === 'unknown') {
+      return DI.pickF(fr, 'A tied vote means the motion is rejected. The person in the role of {c} has no casting vote.', { c: humanId('board.chair', lang) });
+    }
+    var k = String(leaf || '').toLowerCase();
+    if (k === 'qc') k = 'ca-qc';
+    var cite = CASTING_CITATION[k] ? CASTING_CITATION[k][fr || lang === 'fr' ? 'fr' : 'en'] : (r.source ? r.source + ', ' + r.ref : r.ref);
+    return DI.pickF(fr, CASTING_TEXT[r.mode], { ref: cite });
+  }
+
   function humanId(id, lang) {
     if (id == null || id === '') return '—';
     var s = String(id).trim();
@@ -1031,10 +1066,6 @@
       ]).filter(Boolean),
     };
 
-    // Voix prépondérante imposée par la loi : la charte suit la loi au lieu de l'écarter.
-    var CASTING_BY_LAW = {
-      'ca-qc': { fr: 'Loi sur les coopératives, RLRQ, c. C-67.2, art. 72 et 93', en: 'Cooperatives Act, CQLR, c. C-67.2, ss. 72 and 93' },
-    };
     var jurLeaf = (packMeta && (packMeta.leafId || packMeta.jurisdiction)) || model.jurisdictionLeafId || '';
     out.anti_capture = {
       title: DI.pick(fr, 'Protections against capture'),
@@ -1047,9 +1078,7 @@
           DI.pickF(fr, Number(term0) > 1
             ? '{n}-year terms; at most {max} consecutive terms, then a break of at least one year.'
             : '{n}-year term; at most {max} consecutive terms, then a break of at least one year.', { n: term0, max: maxCons }),
-          (CASTING_BY_LAW[jurLeaf]
-            ? DI.pickF(fr, 'In case of a tie, the person chairing the meeting has a casting vote, as the law requires ({ref}).', { ref: CASTING_BY_LAW[jurLeaf][fr ? 'fr' : 'en'] })
-            : DI.pickF(fr, 'A tied vote means the motion is rejected. The person in the role of {c} has no casting vote.', { c: humanId('board.chair', lang) })),
+          castingVoteClause(jurLeaf, fr, lang),
           DI.pickF(fr, 'The person in the role of {c} cannot force a vote. An item requested by the board or by 10% of members goes on the agenda.', { c: humanId('board.chair', lang) }),
           DI.pick(fr, 'Amending the mission or the bylaws requires two thirds of votes cast at the assembly; dissolution or conversion into another type of company requires three quarters.'),
         ]),
@@ -2480,6 +2509,8 @@
     polishDisplay: polishDisplay,
     territoryLabel: territoryLabel,
     humanId: humanId,
+    castingVoteRule: castingVoteRule,
+    castingVoteClause: function (leaf, lang, pack) { return DI.withLang(lang || 'en', function () { return castingVoteClause(leaf, lang === 'fr', lang, pack); }); },
     renderOdt: renderOdt,
     downloadOdt: downloadOdt,
     downloadMasterOdt: function (doc, JSZip) { return downloadOdt(doc, JSZip); },
