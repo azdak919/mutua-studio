@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "13cbbd3fb549b0bddc27db0d3d387543aa2587a6",
-  "generatedAt": "2026-10-29T17:47:49Z",
+  "sourceCommit": "bdab57a2ca171c932b31b2652b9f71be5b02c8d6",
+  "generatedAt": "2026-11-01T00:29:08Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "US/FL",
@@ -76,50 +76,12 @@
     ],
     "cooperative_types": [
       {
-        "id": "worker",
-        "label": "Worker co-operative",
-        "label_fr": "Coopérative de travailleurs",
-        "ir": "worker",
-        "hint": "Members work in the co-operative.",
-        "defaultMembers": {
-          "user": false,
-          "worker": true,
-          "support": false
-        },
-        "memberMode": "worker_only"
-      },
-      {
-        "id": "consumer",
-        "label": "Consumer / user co-operative",
-        "label_fr": "Coopérative de consommateurs",
-        "ir": "consumer",
-        "hint": "Members use the co-operative's goods or services.",
-        "defaultMembers": {
-          "user": true,
-          "worker": false,
-          "support": false
-        },
-        "memberMode": "user_only"
-      },
-      {
-        "id": "multi",
-        "label": "Multi-stakeholder co-operative",
-        "label_fr": "Coopérative multi-parties",
-        "ir": "multi_stakeholder",
-        "hint": "Several member classes share governance.",
-        "defaultMembers": {
-          "user": true,
-          "worker": true,
-          "support": true
-        },
-        "memberMode": "multi"
-      },
-      {
-        "id": "producer",
-        "label": "Producer co-operative",
-        "label_fr": "Coopérative de producteurs",
+        "id": "agricultural",
+        "label": "Agricultural cooperative marketing association",
+        "label_fr": "Association coopérative agricole de commercialisation",
         "ir": "producer",
-        "hint": "Members are independent producers using shared services.",
+        "hint": "Three or more producers of agricultural products.",
+        "legal_reference": "Fla. Stat. § 618.02",
         "defaultMembers": {
           "user": true,
           "worker": false,
@@ -128,11 +90,12 @@
         "memberMode": "user_only"
       },
       {
-        "id": "other",
-        "label": "Other co-operative form",
-        "label_fr": "Autre forme coopérative",
+        "id": "nonprofit",
+        "label": "Nonprofit cooperative association",
+        "label_fr": "Association coopérative sans but lucratif",
         "ir": "other",
-        "hint": "Local statute may define additional forms.",
+        "hint": "Persons producing, processing or marketing agricultural or aquatic products.",
+        "legal_reference": "Fla. Stat. § 619.01",
         "defaultMembers": {
           "user": true,
           "worker": false,
@@ -154,50 +117,12 @@
   },
   "types": [
     {
-      "id": "worker",
-      "label": "Worker co-operative",
-      "label_fr": "Coopérative de travailleurs",
-      "ir": "worker",
-      "hint": "Members work in the co-operative.",
-      "defaultMembers": {
-        "user": false,
-        "worker": true,
-        "support": false
-      },
-      "memberMode": "worker_only"
-    },
-    {
-      "id": "consumer",
-      "label": "Consumer / user co-operative",
-      "label_fr": "Coopérative de consommateurs",
-      "ir": "consumer",
-      "hint": "Members use the co-operative's goods or services.",
-      "defaultMembers": {
-        "user": true,
-        "worker": false,
-        "support": false
-      },
-      "memberMode": "user_only"
-    },
-    {
-      "id": "multi",
-      "label": "Multi-stakeholder co-operative",
-      "label_fr": "Coopérative multi-parties",
-      "ir": "multi_stakeholder",
-      "hint": "Several member classes share governance.",
-      "defaultMembers": {
-        "user": true,
-        "worker": true,
-        "support": true
-      },
-      "memberMode": "multi"
-    },
-    {
-      "id": "producer",
-      "label": "Producer co-operative",
-      "label_fr": "Coopérative de producteurs",
+      "id": "agricultural",
+      "label": "Agricultural cooperative marketing association",
+      "label_fr": "Association coopérative agricole de commercialisation",
       "ir": "producer",
-      "hint": "Members are independent producers using shared services.",
+      "hint": "Three or more producers of agricultural products.",
+      "legal_reference": "Fla. Stat. § 618.02",
       "defaultMembers": {
         "user": true,
         "worker": false,
@@ -206,11 +131,12 @@
       "memberMode": "user_only"
     },
     {
-      "id": "other",
-      "label": "Other co-operative form",
-      "label_fr": "Autre forme coopérative",
+      "id": "nonprofit",
+      "label": "Nonprofit cooperative association",
+      "label_fr": "Association coopérative sans but lucratif",
       "ir": "other",
-      "hint": "Local statute may define additional forms.",
+      "hint": "Persons producing, processing or marketing agricultural or aquatic products.",
+      "legal_reference": "Fla. Stat. § 619.01",
       "defaultMembers": {
         "user": true,
         "worker": false,
@@ -228,7 +154,7 @@
     "agricultural": "Agricultural",
     "purchasing": "Purchasing",
     "general": "Co-operative",
-    "other": "Other co-operative form"
+    "other": "Nonprofit cooperative association"
   },
   "missionLegalNote": "",
   "examples": {
@@ -293,5 +219,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:7a85e343754f788c750656cf0b126f002db761b1133196fba160cb8d222cef93"
+  "contentHash": "sha256:956061d57a18854cf9e43ac04b9f51b65d2532205d8008a664e8bedb18b2908a"
 }

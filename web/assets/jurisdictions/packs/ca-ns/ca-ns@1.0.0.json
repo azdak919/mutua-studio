@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "4fcba68681be23448781ad9cbbbd8cda27c55622",
-  "generatedAt": "2026-10-31T06:59:44Z",
+  "sourceCommit": "bdab57a2ca171c932b31b2652b9f71be5b02c8d6",
+  "generatedAt": "2026-11-01T00:29:08Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "CA/NS",
@@ -187,9 +187,18 @@
     },
     "registry_label": "Registry of Joint Stock Companies; Inspector of Co-operatives",
     "board_roles": {
-      "confirmed": false,
-      "source": "Co-operative Associations Act (RSNS 1989, c. 98)",
-      "required": [],
+      "confirmed": true,
+      "source": "Co-operative Associations Act (RSNS 1989, c. 98), s. 33; Co-operative Associations Regulations (N.S. Reg. 155/78), s. 21, 25",
+      "required": [
+        {
+          "role": "chair",
+          "ref": "N.S. Reg. 155/78, s. 21"
+        },
+        {
+          "role": "vice_chair",
+          "ref": "N.S. Reg. 155/78, s. 21"
+        }
+      ],
       "incompatible": [],
       "proxy": {
         "allowed": false,
@@ -303,5 +312,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:bd411c929b3977b16ecb4d4d19eaf2bd69f4d7113c91cb2453f4590e01f182aa"
+  "contentHash": "sha256:bed93be301b7c4397752fc710ff7768895a23654c9bc1b3abadedcdb6d6821ab"
 }

@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "13cbbd3fb549b0bddc27db0d3d387543aa2587a6",
-  "generatedAt": "2026-10-29T17:47:49Z",
+  "sourceCommit": "bdab57a2ca171c932b31b2652b9f71be5b02c8d6",
+  "generatedAt": "2026-11-01T00:29:08Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "US/LA",
@@ -76,24 +76,12 @@
     ],
     "cooperative_types": [
       {
-        "id": "worker",
-        "label": "Worker co-operative",
-        "label_fr": "Coopérative de travailleurs",
-        "ir": "worker",
-        "hint": "Members work in the co-operative.",
-        "defaultMembers": {
-          "user": false,
-          "worker": true,
-          "support": false
-        },
-        "memberMode": "worker_only"
-      },
-      {
-        "id": "consumer",
-        "label": "Consumer / user co-operative",
-        "label_fr": "Coopérative de consommateurs",
+        "id": "electric",
+        "label": "Electric cooperative",
+        "label_fr": "Coopérative d'électricité",
         "ir": "consumer",
-        "hint": "Members use the co-operative's goods or services.",
+        "hint": "Membership corporation supplying electrical energy.",
+        "legal_reference": "La. R.S. 12:401",
         "defaultMembers": {
           "user": true,
           "worker": false,
@@ -102,43 +90,18 @@
         "memberMode": "user_only"
       },
       {
-        "id": "multi",
-        "label": "Multi-stakeholder co-operative",
-        "label_fr": "Coopérative multi-parties",
-        "ir": "multi_stakeholder",
-        "hint": "Several member classes share governance.",
-        "defaultMembers": {
-          "user": true,
-          "worker": true,
-          "support": true
-        },
-        "memberMode": "multi"
-      },
-      {
-        "id": "producer",
-        "label": "Producer co-operative",
-        "label_fr": "Coopérative de producteurs",
+        "id": "seafood",
+        "label": "Sea food marketing association",
+        "label_fr": "Association coopérative de commercialisation des produits de la mer",
         "ir": "producer",
-        "hint": "Members are independent producers using shared services.",
+        "hint": "Ten or more persons producing seafood, skins and furs.",
+        "legal_reference": "La. R.S. 12:441, 12:444",
         "defaultMembers": {
           "user": true,
           "worker": false,
           "support": false
         },
         "memberMode": "user_only"
-      },
-      {
-        "id": "other",
-        "label": "Other co-operative form",
-        "label_fr": "Autre forme coopérative",
-        "ir": "other",
-        "hint": "Local statute may define additional forms.",
-        "defaultMembers": {
-          "user": true,
-          "worker": false,
-          "support": false
-        },
-        "memberMode": "free"
       }
     ],
     "mission_legal_note": "",
@@ -154,24 +117,12 @@
   },
   "types": [
     {
-      "id": "worker",
-      "label": "Worker co-operative",
-      "label_fr": "Coopérative de travailleurs",
-      "ir": "worker",
-      "hint": "Members work in the co-operative.",
-      "defaultMembers": {
-        "user": false,
-        "worker": true,
-        "support": false
-      },
-      "memberMode": "worker_only"
-    },
-    {
-      "id": "consumer",
-      "label": "Consumer / user co-operative",
-      "label_fr": "Coopérative de consommateurs",
+      "id": "electric",
+      "label": "Electric cooperative",
+      "label_fr": "Coopérative d'électricité",
       "ir": "consumer",
-      "hint": "Members use the co-operative's goods or services.",
+      "hint": "Membership corporation supplying electrical energy.",
+      "legal_reference": "La. R.S. 12:401",
       "defaultMembers": {
         "user": true,
         "worker": false,
@@ -180,43 +131,18 @@
       "memberMode": "user_only"
     },
     {
-      "id": "multi",
-      "label": "Multi-stakeholder co-operative",
-      "label_fr": "Coopérative multi-parties",
-      "ir": "multi_stakeholder",
-      "hint": "Several member classes share governance.",
-      "defaultMembers": {
-        "user": true,
-        "worker": true,
-        "support": true
-      },
-      "memberMode": "multi"
-    },
-    {
-      "id": "producer",
-      "label": "Producer co-operative",
-      "label_fr": "Coopérative de producteurs",
+      "id": "seafood",
+      "label": "Sea food marketing association",
+      "label_fr": "Association coopérative de commercialisation des produits de la mer",
       "ir": "producer",
-      "hint": "Members are independent producers using shared services.",
+      "hint": "Ten or more persons producing seafood, skins and furs.",
+      "legal_reference": "La. R.S. 12:441, 12:444",
       "defaultMembers": {
         "user": true,
         "worker": false,
         "support": false
       },
       "memberMode": "user_only"
-    },
-    {
-      "id": "other",
-      "label": "Other co-operative form",
-      "label_fr": "Autre forme coopérative",
-      "ir": "other",
-      "hint": "Local statute may define additional forms.",
-      "defaultMembers": {
-        "user": true,
-        "worker": false,
-        "support": false
-      },
-      "memberMode": "free"
     }
   ],
   "typeLabels": {
@@ -227,8 +153,7 @@
     "housing": "Housing",
     "agricultural": "Agricultural",
     "purchasing": "Purchasing",
-    "general": "Co-operative",
-    "other": "Other co-operative form"
+    "general": "Co-operative"
   },
   "missionLegalNote": "",
   "examples": {
@@ -293,5 +218,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:7521cc9067dcd99d4863dd786128a978663d348b40fc305fb42f6f78b3dd6cc3"
+  "contentHash": "sha256:a32cb8f19cc9cf796bf3bf3e311a3937e2cd30882d04d5e9d2ee4175a3d43f7e"
 }

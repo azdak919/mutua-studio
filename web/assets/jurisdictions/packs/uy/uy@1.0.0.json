@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "13cbbd3fb549b0bddc27db0d3d387543aa2587a6",
-  "generatedAt": "2026-10-29T17:47:49Z",
+  "sourceCommit": "bdab57a2ca171c932b31b2652b9f71be5b02c8d6",
+  "generatedAt": "2026-11-01T00:29:08Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "UY",
@@ -77,11 +77,13 @@
     ],
     "cooperative_types": [
       {
-        "id": "worker",
-        "label": "Worker co-operative",
+        "id": "trabajadores",
+        "label": "Workers’ co-operative",
         "label_fr": "Coopérative de travailleurs",
+        "label_es": "Cooperativa de trabajadores",
         "ir": "worker",
-        "hint": "Members work in the co-operative.",
+        "hint": "Co-operative act based on members’ work.",
+        "legal_reference": "Ley N° 18.407, art. 10",
         "defaultMembers": {
           "user": false,
           "worker": true,
@@ -90,11 +92,13 @@
         "memberMode": "worker_only"
       },
       {
-        "id": "consumer",
-        "label": "Consumer / user co-operative",
-        "label_fr": "Coopérative de consommateurs",
+        "id": "consumidores",
+        "label": "Consumers’ or users’ co-operative",
+        "label_fr": "Coopérative de consommateurs ou d’usagers",
+        "label_es": "Cooperativa de consumidores o usuarios",
         "ir": "consumer",
-        "hint": "Members use the co-operative's goods or services.",
+        "hint": "Co-operative act based on members’ consumption or use.",
+        "legal_reference": "Ley N° 18.407, art. 10",
         "defaultMembers": {
           "user": true,
           "worker": false,
@@ -103,43 +107,19 @@
         "memberMode": "user_only"
       },
       {
-        "id": "multi",
-        "label": "Multi-stakeholder co-operative",
-        "label_fr": "Coopérative multi-parties",
+        "id": "mixta",
+        "label": "Workers’ and consumers’ co-operative",
+        "label_fr": "Coopérative de travailleurs et de consommateurs",
+        "label_es": "Cooperativa de trabajadores y consumidores",
         "ir": "multi_stakeholder",
-        "hint": "Several member classes share governance.",
+        "hint": "Members are both workers and consumers.",
+        "legal_reference": "Ley N° 18.407, art. 10",
         "defaultMembers": {
           "user": true,
           "worker": true,
-          "support": false
+          "support": true
         },
         "memberMode": "multi"
-      },
-      {
-        "id": "producer",
-        "label": "Producer co-operative",
-        "label_fr": "Coopérative de producteurs",
-        "ir": "producer",
-        "hint": "Members are independent producers using shared services.",
-        "defaultMembers": {
-          "user": true,
-          "worker": false,
-          "support": false
-        },
-        "memberMode": "user_only"
-      },
-      {
-        "id": "other",
-        "label": "Other co-operative form",
-        "label_fr": "Autre forme coopérative",
-        "ir": "other",
-        "hint": "Local statute may define additional forms.",
-        "defaultMembers": {
-          "user": true,
-          "worker": false,
-          "support": false
-        },
-        "memberMode": "free"
       }
     ],
     "mission_legal_note": "",
@@ -154,11 +134,13 @@
   },
   "types": [
     {
-      "id": "worker",
-      "label": "Worker co-operative",
+      "id": "trabajadores",
+      "label": "Workers’ co-operative",
       "label_fr": "Coopérative de travailleurs",
+      "label_es": "Cooperativa de trabajadores",
       "ir": "worker",
-      "hint": "Members work in the co-operative.",
+      "hint": "Co-operative act based on members’ work.",
+      "legal_reference": "Ley N° 18.407, art. 10",
       "defaultMembers": {
         "user": false,
         "worker": true,
@@ -167,11 +149,13 @@
       "memberMode": "worker_only"
     },
     {
-      "id": "consumer",
-      "label": "Consumer / user co-operative",
-      "label_fr": "Coopérative de consommateurs",
+      "id": "consumidores",
+      "label": "Consumers’ or users’ co-operative",
+      "label_fr": "Coopérative de consommateurs ou d’usagers",
+      "label_es": "Cooperativa de consumidores o usuarios",
       "ir": "consumer",
-      "hint": "Members use the co-operative's goods or services.",
+      "hint": "Co-operative act based on members’ consumption or use.",
+      "legal_reference": "Ley N° 18.407, art. 10",
       "defaultMembers": {
         "user": true,
         "worker": false,
@@ -180,43 +164,19 @@
       "memberMode": "user_only"
     },
     {
-      "id": "multi",
-      "label": "Multi-stakeholder co-operative",
-      "label_fr": "Coopérative multi-parties",
+      "id": "mixta",
+      "label": "Workers’ and consumers’ co-operative",
+      "label_fr": "Coopérative de travailleurs et de consommateurs",
+      "label_es": "Cooperativa de trabajadores y consumidores",
       "ir": "multi_stakeholder",
-      "hint": "Several member classes share governance.",
+      "hint": "Members are both workers and consumers.",
+      "legal_reference": "Ley N° 18.407, art. 10",
       "defaultMembers": {
         "user": true,
         "worker": true,
-        "support": false
+        "support": true
       },
       "memberMode": "multi"
-    },
-    {
-      "id": "producer",
-      "label": "Producer co-operative",
-      "label_fr": "Coopérative de producteurs",
-      "ir": "producer",
-      "hint": "Members are independent producers using shared services.",
-      "defaultMembers": {
-        "user": true,
-        "worker": false,
-        "support": false
-      },
-      "memberMode": "user_only"
-    },
-    {
-      "id": "other",
-      "label": "Other co-operative form",
-      "label_fr": "Autre forme coopérative",
-      "ir": "other",
-      "hint": "Local statute may define additional forms.",
-      "defaultMembers": {
-        "user": true,
-        "worker": false,
-        "support": false
-      },
-      "memberMode": "free"
     }
   ],
   "typeLabels": {
@@ -227,8 +187,7 @@
     "housing": "de vivienda",
     "agricultural": "agropecuaria",
     "purchasing": "de aprovisionamiento",
-    "general": "",
-    "other": "Other co-operative form"
+    "general": ""
   },
   "missionLegalNote": "",
   "examples": {
@@ -290,5 +249,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:2885b73081b57b4b8f6c4ba7b94686532aeb00bfe73db0ed148d0beb8cdadc87"
+  "contentHash": "sha256:dc84c61cf41255ca0b702ef16fd8308775eea3212b2fe7b078d078eac1462f67"
 }

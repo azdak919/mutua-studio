@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "13cbbd3fb549b0bddc27db0d3d387543aa2587a6",
-  "generatedAt": "2026-10-29T17:47:49Z",
+  "sourceCommit": "bdab57a2ca171c932b31b2652b9f71be5b02c8d6",
+  "generatedAt": "2026-11-01T00:29:08Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "ES/PV",
@@ -79,9 +79,11 @@
       {
         "id": "worker",
         "label": "Worker co-operative",
-        "label_fr": "Coopérative de travailleurs",
+        "label_fr": "Coopérative de travail associé",
+        "label_es": "Cooperativas de trabajo asociado",
         "ir": "worker",
-        "hint": "Members work in the co-operative.",
+        "hint": "Clase prevista por la ley: Cooperativas de trabajo asociado.",
+        "legal_reference": "Ley 11/2019, de 20 de diciembre, de Cooperativas de Euskadi, Art. 103",
         "defaultMembers": {
           "user": false,
           "worker": true,
@@ -91,10 +93,12 @@
       },
       {
         "id": "consumer",
-        "label": "Consumer / user co-operative",
-        "label_fr": "Coopérative de consommateurs",
+        "label": "Consumer and user co-operative",
+        "label_fr": "Coopérative de consommateurs et d’usagers",
+        "label_es": "Cooperativas de consumo",
         "ir": "consumer",
-        "hint": "Members use the co-operative's goods or services.",
+        "hint": "Clase prevista por la ley: Cooperativas de consumo.",
+        "legal_reference": "Ley 11/2019, de 20 de diciembre, de Cooperativas de Euskadi, Art. 108",
         "defaultMembers": {
           "user": true,
           "worker": false,
@@ -103,37 +107,208 @@
         "memberMode": "user_only"
       },
       {
-        "id": "multi",
-        "label": "Multi-stakeholder co-operative",
-        "label_fr": "Coopérative multi-parties",
-        "ir": "multi_stakeholder",
-        "hint": "Several member classes share governance.",
-        "defaultMembers": {
-          "user": true,
-          "worker": true,
-          "support": false
-        },
-        "memberMode": "multi"
-      },
-      {
-        "id": "producer",
-        "label": "Producer co-operative",
-        "label_fr": "Coopérative de producteurs",
-        "ir": "producer",
-        "hint": "Members are independent producers using shared services.",
-        "defaultMembers": {
-          "user": true,
-          "worker": false,
-          "support": false
-        },
-        "memberMode": "user_only"
-      },
-      {
-        "id": "other",
-        "label": "Other co-operative form",
-        "label_fr": "Autre forme coopérative",
+        "id": "education",
+        "label": "Education co-operative",
+        "label_fr": "Coopérative d’enseignement",
+        "label_es": "Cooperativas de enseñanza",
         "ir": "other",
-        "hint": "Local statute may define additional forms.",
+        "hint": "Clase prevista por la ley: Cooperativas de enseñanza.",
+        "legal_reference": "Ley 11/2019, de 20 de diciembre, de Cooperativas de Euskadi, Art. 109",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "agrifood",
+        "label": "Agricultural / agri-food co-operative",
+        "label_fr": "Coopérative agricole / agroalimentaire",
+        "label_es": "Cooperativas agrarias y alimentarias",
+        "ir": "producer",
+        "hint": "Clase prevista por la ley: Cooperativas agrarias y alimentarias.",
+        "legal_reference": "Ley 11/2019, de 20 de diciembre, de Cooperativas de Euskadi, Art. 112",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "user_only"
+      },
+      {
+        "id": "community_land",
+        "label": "Community land co-operative",
+        "label_fr": "Coopérative d’exploitation commune de la terre",
+        "label_es": "Cooperativas de explotación comunitaria",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas de explotación comunitaria.",
+        "legal_reference": "Ley 11/2019, de 20 de diciembre, de Cooperativas de Euskadi, Art. 114",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "housing",
+        "label": "Housing co-operative",
+        "label_fr": "Coopérative d’habitation",
+        "label_es": "Cooperativas de viviendas",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas de viviendas.",
+        "legal_reference": "Ley 11/2019, de 20 de diciembre, de Cooperativas de Euskadi, Art. 117",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "credit",
+        "label": "Credit co-operative",
+        "label_fr": "Coopérative de crédit",
+        "label_es": "Cooperativas de crédito",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas de crédito.",
+        "legal_reference": "Ley 11/2019, de 20 de diciembre, de Cooperativas de Euskadi, Art. 123",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "insurance",
+        "label": "Insurance co-operative",
+        "label_fr": "Coopérative d’assurance",
+        "label_es": "Cooperativas de seguros",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas de seguros.",
+        "legal_reference": "Ley 11/2019, de 20 de diciembre, de Cooperativas de Euskadi, Art. 124",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "health",
+        "label": "Health-care co-operative",
+        "label_fr": "Coopérative sanitaire",
+        "label_es": "Cooperativas sanitarias",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas sanitarias.",
+        "legal_reference": "Ley 11/2019, de 20 de diciembre, de Cooperativas de Euskadi, Art. 126",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "professionals",
+        "label": "Professional services co-operative",
+        "label_fr": "Coopérative de services professionnels",
+        "label_es": "Cooperativas de servicios profesionales",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas de servicios profesionales.",
+        "legal_reference": "Ley 11/2019, de 20 de diciembre, de Cooperativas de Euskadi, Art. 127",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "services",
+        "label": "Services co-operative",
+        "label_fr": "Coopérative de services",
+        "label_es": "Cooperativas de servicios empresariales",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas de servicios empresariales.",
+        "legal_reference": "Ley 11/2019, de 20 de diciembre, de Cooperativas de Euskadi, Art. 128",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "transport",
+        "label": "Transport co-operative",
+        "label_fr": "Coopérative de transport",
+        "label_es": "Cooperativas de transportes",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas de transportes.",
+        "legal_reference": "Ley 11/2019, de 20 de diciembre, de Cooperativas de Euskadi, Art. 129",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "youth",
+        "label": "Junior co-operative",
+        "label_fr": "Coopérative junior",
+        "label_es": "Junior cooperativas",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Junior cooperativas.",
+        "legal_reference": "Ley 11/2019, de 20 de diciembre, de Cooperativas de Euskadi, Art. 132",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "social_integration",
+        "label": "Social integration co-operative",
+        "label_fr": "Coopérative d’intégration sociale",
+        "label_es": "Cooperativas de integración social",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas de integración social.",
+        "legal_reference": "Ley 11/2019, de 20 de diciembre, de Cooperativas de Euskadi, Art. 133",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "enterprise_incubator",
+        "label": "Business promotion co-operative",
+        "label_fr": "Coopérative d’impulsion entrepreneuriale",
+        "label_es": "Cooperativas de fomento empresarial",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas de fomento empresarial.",
+        "legal_reference": "Ley 11/2019, de 20 de diciembre, de Cooperativas de Euskadi, Art. 135",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      },
+      {
+        "id": "mixed",
+        "label": "Mixed co-operative",
+        "label_fr": "Coopérative mixte",
+        "label_es": "Cooperativas mixtas",
+        "ir": "other",
+        "hint": "Clase prevista por la ley: Cooperativas mixtas.",
+        "legal_reference": "Ley 11/2019, de 20 de diciembre, de Cooperativas de Euskadi, Art. 155",
         "defaultMembers": {
           "user": true,
           "worker": false,
@@ -276,9 +451,11 @@
     {
       "id": "worker",
       "label": "Worker co-operative",
-      "label_fr": "Coopérative de travailleurs",
+      "label_fr": "Coopérative de travail associé",
+      "label_es": "Cooperativas de trabajo asociado",
       "ir": "worker",
-      "hint": "Members work in the co-operative.",
+      "hint": "Clase prevista por la ley: Cooperativas de trabajo asociado.",
+      "legal_reference": "Ley 11/2019, de 20 de diciembre, de Cooperativas de Euskadi, Art. 103",
       "defaultMembers": {
         "user": false,
         "worker": true,
@@ -288,10 +465,12 @@
     },
     {
       "id": "consumer",
-      "label": "Consumer / user co-operative",
-      "label_fr": "Coopérative de consommateurs",
+      "label": "Consumer and user co-operative",
+      "label_fr": "Coopérative de consommateurs et d’usagers",
+      "label_es": "Cooperativas de consumo",
       "ir": "consumer",
-      "hint": "Members use the co-operative's goods or services.",
+      "hint": "Clase prevista por la ley: Cooperativas de consumo.",
+      "legal_reference": "Ley 11/2019, de 20 de diciembre, de Cooperativas de Euskadi, Art. 108",
       "defaultMembers": {
         "user": true,
         "worker": false,
@@ -300,37 +479,208 @@
       "memberMode": "user_only"
     },
     {
-      "id": "multi",
-      "label": "Multi-stakeholder co-operative",
-      "label_fr": "Coopérative multi-parties",
-      "ir": "multi_stakeholder",
-      "hint": "Several member classes share governance.",
-      "defaultMembers": {
-        "user": true,
-        "worker": true,
-        "support": false
-      },
-      "memberMode": "multi"
-    },
-    {
-      "id": "producer",
-      "label": "Producer co-operative",
-      "label_fr": "Coopérative de producteurs",
-      "ir": "producer",
-      "hint": "Members are independent producers using shared services.",
-      "defaultMembers": {
-        "user": true,
-        "worker": false,
-        "support": false
-      },
-      "memberMode": "user_only"
-    },
-    {
-      "id": "other",
-      "label": "Other co-operative form",
-      "label_fr": "Autre forme coopérative",
+      "id": "education",
+      "label": "Education co-operative",
+      "label_fr": "Coopérative d’enseignement",
+      "label_es": "Cooperativas de enseñanza",
       "ir": "other",
-      "hint": "Local statute may define additional forms.",
+      "hint": "Clase prevista por la ley: Cooperativas de enseñanza.",
+      "legal_reference": "Ley 11/2019, de 20 de diciembre, de Cooperativas de Euskadi, Art. 109",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "agrifood",
+      "label": "Agricultural / agri-food co-operative",
+      "label_fr": "Coopérative agricole / agroalimentaire",
+      "label_es": "Cooperativas agrarias y alimentarias",
+      "ir": "producer",
+      "hint": "Clase prevista por la ley: Cooperativas agrarias y alimentarias.",
+      "legal_reference": "Ley 11/2019, de 20 de diciembre, de Cooperativas de Euskadi, Art. 112",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "user_only"
+    },
+    {
+      "id": "community_land",
+      "label": "Community land co-operative",
+      "label_fr": "Coopérative d’exploitation commune de la terre",
+      "label_es": "Cooperativas de explotación comunitaria",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas de explotación comunitaria.",
+      "legal_reference": "Ley 11/2019, de 20 de diciembre, de Cooperativas de Euskadi, Art. 114",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "housing",
+      "label": "Housing co-operative",
+      "label_fr": "Coopérative d’habitation",
+      "label_es": "Cooperativas de viviendas",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas de viviendas.",
+      "legal_reference": "Ley 11/2019, de 20 de diciembre, de Cooperativas de Euskadi, Art. 117",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "credit",
+      "label": "Credit co-operative",
+      "label_fr": "Coopérative de crédit",
+      "label_es": "Cooperativas de crédito",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas de crédito.",
+      "legal_reference": "Ley 11/2019, de 20 de diciembre, de Cooperativas de Euskadi, Art. 123",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "insurance",
+      "label": "Insurance co-operative",
+      "label_fr": "Coopérative d’assurance",
+      "label_es": "Cooperativas de seguros",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas de seguros.",
+      "legal_reference": "Ley 11/2019, de 20 de diciembre, de Cooperativas de Euskadi, Art. 124",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "health",
+      "label": "Health-care co-operative",
+      "label_fr": "Coopérative sanitaire",
+      "label_es": "Cooperativas sanitarias",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas sanitarias.",
+      "legal_reference": "Ley 11/2019, de 20 de diciembre, de Cooperativas de Euskadi, Art. 126",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "professionals",
+      "label": "Professional services co-operative",
+      "label_fr": "Coopérative de services professionnels",
+      "label_es": "Cooperativas de servicios profesionales",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas de servicios profesionales.",
+      "legal_reference": "Ley 11/2019, de 20 de diciembre, de Cooperativas de Euskadi, Art. 127",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "services",
+      "label": "Services co-operative",
+      "label_fr": "Coopérative de services",
+      "label_es": "Cooperativas de servicios empresariales",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas de servicios empresariales.",
+      "legal_reference": "Ley 11/2019, de 20 de diciembre, de Cooperativas de Euskadi, Art. 128",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "transport",
+      "label": "Transport co-operative",
+      "label_fr": "Coopérative de transport",
+      "label_es": "Cooperativas de transportes",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas de transportes.",
+      "legal_reference": "Ley 11/2019, de 20 de diciembre, de Cooperativas de Euskadi, Art. 129",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "youth",
+      "label": "Junior co-operative",
+      "label_fr": "Coopérative junior",
+      "label_es": "Junior cooperativas",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Junior cooperativas.",
+      "legal_reference": "Ley 11/2019, de 20 de diciembre, de Cooperativas de Euskadi, Art. 132",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "social_integration",
+      "label": "Social integration co-operative",
+      "label_fr": "Coopérative d’intégration sociale",
+      "label_es": "Cooperativas de integración social",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas de integración social.",
+      "legal_reference": "Ley 11/2019, de 20 de diciembre, de Cooperativas de Euskadi, Art. 133",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "enterprise_incubator",
+      "label": "Business promotion co-operative",
+      "label_fr": "Coopérative d’impulsion entrepreneuriale",
+      "label_es": "Cooperativas de fomento empresarial",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas de fomento empresarial.",
+      "legal_reference": "Ley 11/2019, de 20 de diciembre, de Cooperativas de Euskadi, Art. 135",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    },
+    {
+      "id": "mixed",
+      "label": "Mixed co-operative",
+      "label_fr": "Coopérative mixte",
+      "label_es": "Cooperativas mixtas",
+      "ir": "other",
+      "hint": "Clase prevista por la ley: Cooperativas mixtas.",
+      "legal_reference": "Ley 11/2019, de 20 de diciembre, de Cooperativas de Euskadi, Art. 155",
       "defaultMembers": {
         "user": true,
         "worker": false,
@@ -348,7 +698,7 @@
     "agricultural": "agropecuaria",
     "purchasing": "de aprovisionamiento",
     "general": "",
-    "other": "Other co-operative form"
+    "other": "Education co-operative"
   },
   "missionLegalNote": "",
   "examples": {
@@ -413,5 +763,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:b9a689b82e344c8bf882aa9c22834c39754e501543d7aa3d97d089ae530d9d4a"
+  "contentHash": "sha256:51a34d90579c105db2d2779a9f10fc73d71ea5ef147c85de57186c6996df68cc"
 }
