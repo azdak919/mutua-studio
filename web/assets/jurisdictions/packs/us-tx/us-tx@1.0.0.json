@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "f5b99b7c5e3214050b2a5738844298bfb639aaa5",
-  "generatedAt": "2026-11-01T00:38:30Z",
+  "sourceCommit": "058c5fdf5ce48e5507cf0b764bc4f523659802e4",
+  "generatedAt": "2026-11-02T03:48:20Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "US/TX",
@@ -18,14 +18,14 @@
   "countryName_en": "United States",
   "law": {
     "name": "Texas Business Organizations Code — Cooperative Associations",
-    "source_url": "https://capitol.texas.gov/",
+    "source_url": "https://statutes.capitol.texas.gov/Docs/BO/htm/BO.251.htm",
     "registry": "Local co-operative registry (verify)",
-    "citation": "[TODO official citation]"
+    "citation": "Tex. Bus. Orgs. Code §§ 251.001–251.452"
   },
   "legalSources": [
     {
       "name": "Texas Business Organizations Code — Cooperative Associations",
-      "url": "https://capitol.texas.gov/"
+      "url": "https://statutes.capitol.texas.gov/Docs/BO/htm/BO.251.htm"
     }
   ],
   "lexicon": {
@@ -99,6 +99,52 @@
     },
     "ui": {
       "language": "en"
+    },
+    "legal_minimums": {
+      "_source": {
+        "title": "Tex. Bus. Orgs. Code ch. 251",
+        "url": "https://statutes.capitol.texas.gov/Docs/BO/htm/BO.251.htm"
+      },
+      "board_min_seats": {
+        "value": 5,
+        "article": "§ 251.101(b)"
+      }
+    },
+    "board_roles": {
+      "confirmed": true,
+      "source": "Tex. Bus. Orgs. Code § 251.102",
+      "required": [
+        {
+          "role": "chair",
+          "ref": "§ 251.102(a)(1)"
+        },
+        {
+          "role": "vice_chair",
+          "ref": "§ 251.102(a)(2)"
+        },
+        {
+          "role": "secretary",
+          "ref": "§ 251.102(a)(3)"
+        },
+        {
+          "role": "treasurer",
+          "ref": "§ 251.102(a)(3)"
+        }
+      ],
+      "incompatible": [
+        [
+          "chair",
+          "secretary"
+        ]
+      ],
+      "proxy": {
+        "allowed": false,
+        "ref": "§ 251.255"
+      },
+      "casting_vote": {
+        "mode": "unknown",
+        "ref": ""
+      }
     }
   },
   "types": [
@@ -141,8 +187,8 @@
     "activity": "urban farming and local sales"
   },
   "coverage": {
-    "has_concordance": false,
-    "has_statuts": false,
+    "has_concordance": true,
+    "has_statuts": true,
     "has_intent_map": false,
     "has_form_options": true
   },
@@ -181,15 +227,15 @@
     "missing": []
   },
   "depthSignal": {
-    "label": "base",
-    "label_fr": "structure de base",
-    "label_en": "base structure",
+    "label": "enriched",
+    "label_fr": "données locales enrichies",
+    "label_en": "locally enriched data",
     "signals": {
-      "concordance": false,
-      "statuts": false,
+      "concordance": true,
+      "statuts": true,
       "intent_map": false,
       "form_options": true
     }
   },
-  "contentHash": "sha256:330481ef777d565235a339ad9899638839e4039eeb88d0961ff5dcdfc79b2b1e"
+  "contentHash": "sha256:749ceb64dcd8186f32f7a4befe116a49aa13fa75035f979f924fd3fe51edfccd"
 }
