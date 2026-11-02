@@ -1,0 +1,260 @@
+{
+  "schemaVersion": 1,
+  "leafId": "ec",
+  "leafVersion": "1.0.0",
+  "packVersion": "1.0.0",
+  "specVersion": "1.0.0",
+  "grade": "peer",
+  "sourceCommit": "2f7b14f445242d823c687751e7c303ff12a95bb1",
+  "generatedAt": "2026-11-02T04:04:10Z",
+  "lastVerified": null,
+  "status": "scaffold",
+  "path": "EC",
+  "id": "EC",
+  "key": "ec",
+  "name": "Ecuador",
+  "name_en": "Ecuador",
+  "countryName": "Ecuador",
+  "countryName_en": "Ecuador",
+  "law": {
+    "name": "Ley Orgánica de Economía Popular y Solidaria (LOEPS)",
+    "source_url": "https://www.seps.gob.ec/wp-content/uploads/LEY-ORGANICA-DE-ECONOMIA-POPULAR-Y-SOLIDARIA-1.pdf",
+    "registry": "Local co-operative registry (verify)",
+    "citation": "LOEPS, Registro Oficial Suplemento 444, 10-V-2011 (texto con reformas al 25-III-2024)"
+  },
+  "legalSources": [
+    {
+      "name": "Ley Orgánica de Economía Popular y Solidaria (LOEPS)",
+      "url": "https://www.seps.gob.ec/wp-content/uploads/LEY-ORGANICA-DE-ECONOMIA-POPULAR-Y-SOLIDARIA-1.pdf"
+    }
+  ],
+  "lexicon": {
+    "mission": "mission",
+    "missionLegal": "objects",
+    "articles": "articles / constitution",
+    "bylaws": "bylaws / internal rules",
+    "board": "board / directors",
+    "shares": "shares / capital",
+    "patronage": "patronage / surplus allocation",
+    "reserve": "reserve",
+    "office": "registered office",
+    "meeting": "general meeting"
+  },
+  "constraints": {
+    "solidarityMinClasses": 0,
+    "supportBoardMaxThird": false,
+    "reserveMinPercent": null,
+    "languageCharter": false
+  },
+  "formOptions": {
+    "schema_version": "1.0",
+    "jurisdiction": "EC",
+    "lexicon": {
+      "mission": "mission",
+      "missionLegal": "objects",
+      "articles": "articles / constitution",
+      "bylaws": "bylaws / internal rules",
+      "board": "board / directors",
+      "shares": "shares / capital",
+      "patronage": "patronage / surplus allocation",
+      "reserve": "reserve",
+      "office": "registered office",
+      "meeting": "general meeting"
+    },
+    "language_options": [
+      {
+        "value": "en",
+        "label": "English"
+      },
+      {
+        "value": "fr",
+        "label": "Français"
+      },
+      {
+        "value": "local",
+        "label": "Local official language"
+      }
+    ],
+    "cooperative_types": [
+      {
+        "id": "produccion",
+        "label": "Production co-operative",
+        "label_fr": "Coopérative de production",
+        "label_es": "Cooperativa de producción",
+        "ir": "worker",
+        "hint": "Members personally carry out the productive activity, in a jointly owned enterprise (art. 24). At least 75% of business is done with members.",
+        "legal_reference": "LOEPS, art. 23–24",
+        "defaultMembers": {
+          "user": false,
+          "worker": true,
+          "support": false
+        },
+        "memberMode": "worker_only"
+      },
+      {
+        "id": "consumo",
+        "label": "Consumer co-operative",
+        "label_fr": "Coopérative de consommation",
+        "label_es": "Cooperativa de consumo",
+        "ir": "consumer",
+        "hint": "Supplies its members with goods (art. 25).",
+        "legal_reference": "LOEPS, art. 23 y 25",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "user_only"
+      }
+    ],
+    "mission_legal_note": "",
+    "journey": {
+      "style": "question_choices",
+      "document_role": "founding_assembly_dossier",
+      "notes": "Types and membership come from cooperative_types; UI is single-choice questions with explanations."
+    },
+    "ui": {
+      "language": "es"
+    },
+    "legal_minimums": {
+      "_source": {
+        "title": "LOEPS",
+        "url": "https://www.seps.gob.ec/wp-content/uploads/LEY-ORGANICA-DE-ECONOMIA-POPULAR-Y-SOLIDARIA-1.pdf"
+      },
+      "board_min_seats": {
+        "value": 3,
+        "article": "art. 38"
+      },
+      "founding_members_min": {
+        "value": 10,
+        "article": "SEPS — requisito de constitución (mínimo de 10 socios, capital inicial de un SBU)"
+      }
+    },
+    "board_roles": {
+      "confirmed": true,
+      "source": "LOEPS, art. 39; Reglamento General, art. 2 (presidentes y secretarios de los consejos)",
+      "required": [
+        {
+          "role": "chair",
+          "ref": "art. 39"
+        },
+        {
+          "role": "secretary",
+          "ref": "Reglamento General, art. 2"
+        }
+      ],
+      "incompatible": [],
+      "proxy": {
+        "allowed": true,
+        "ref": "art. 33 (delegación a otro socio)"
+      },
+      "casting_vote": {
+        "mode": "required",
+        "ref": "art. 39"
+      }
+    }
+  },
+  "types": [
+    {
+      "id": "produccion",
+      "label": "Production co-operative",
+      "label_fr": "Coopérative de production",
+      "label_es": "Cooperativa de producción",
+      "ir": "worker",
+      "hint": "Members personally carry out the productive activity, in a jointly owned enterprise (art. 24). At least 75% of business is done with members.",
+      "legal_reference": "LOEPS, art. 23–24",
+      "defaultMembers": {
+        "user": false,
+        "worker": true,
+        "support": false
+      },
+      "memberMode": "worker_only"
+    },
+    {
+      "id": "consumo",
+      "label": "Consumer co-operative",
+      "label_fr": "Coopérative de consommation",
+      "label_es": "Cooperativa de consumo",
+      "ir": "consumer",
+      "hint": "Supplies its members with goods (art. 25).",
+      "legal_reference": "LOEPS, art. 23 y 25",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "user_only"
+    }
+  ],
+  "typeLabels": {
+    "worker": "de trabajo",
+    "consumer": "de consumidores",
+    "multi_stakeholder": "integral / mixta",
+    "producer": "de productores",
+    "housing": "de vivienda",
+    "agricultural": "agropecuaria",
+    "purchasing": "de aprovisionamiento",
+    "general": ""
+  },
+  "missionLegalNote": "",
+  "examples": {
+    "cities": "Ecuador…",
+    "regions": [
+      "Ecuador"
+    ],
+    "name": "Ecuador Co-op",
+    "activity": "local services"
+  },
+  "coverage": {
+    "has_concordance": true,
+    "has_statuts": true,
+    "has_intent_map": true,
+    "has_form_options": true
+  },
+  "templates": {},
+  "lang": "es",
+  "langDefault": "es",
+  "uiLang": "es",
+  "province": "Ecuador",
+  "countryCodes": "ec",
+  "stateNames": [
+    "ecuador"
+  ],
+  "regionMode": "text",
+  "regionLabelFr": "Région",
+  "regionLabelEn": "Region",
+  "fieldReady": true,
+  "disclaimerLevel": "standard",
+  "hierarchy": "local_law_first_then_core",
+  "licenses": {
+    "jurisdictionKnowledge": "CC-BY-SA-4.0",
+    "templates": "CC-BY-4.0",
+    "schemas": "Apache-2.0",
+    "software": "MPL-2.0",
+    "thirdPartyMaterials": "SEE-THIRD-PARTY-NOTICES"
+  },
+  "attribution": "Based on Mutua — see https://github.com/azdak919/mutua/blob/main/LICENSING.md",
+  "matrix_url": "https://github.com/azdak919/mutua/blob/main/LICENSING.md",
+  "publication": {
+    "visible_in_atlas": true,
+    "visible_in_studio": true
+  },
+  "generatorUrl": "web/generate.html?jur=ec",
+  "usableInStudio": true,
+  "runtimeReadiness": {
+    "status": "ready",
+    "missing": []
+  },
+  "depthSignal": {
+    "label": "enriched",
+    "label_fr": "données locales enrichies",
+    "label_en": "locally enriched data",
+    "signals": {
+      "concordance": true,
+      "statuts": true,
+      "intent_map": true,
+      "form_options": true
+    }
+  },
+  "contentHash": "sha256:424788afd73a69c94fe853fea6bd4dcb49b25691aacc66c15751cef2ccf0b2e0"
+}

@@ -99,6 +99,12 @@ jobs:
         env:
           MUTUA_TEST_BASE: http://127.0.0.1:${{ env.CI_PORT }}
         run: node tests/e2e/texas.mjs
+      - name: E2E Équateur (statuts en espagnol, LOEPS)
+        env:
+          MUTUA_TEST_BASE: http://127.0.0.1:${{ env.CI_PORT }}
+        run: node tests/e2e/ecuador.mjs
+      - name: doc_ready par territoire (seul ec en espagnol)
+        run: node tests/doc-ready-par-territoire.mjs
       - name: E2E villes par défaut (champ vide, début de mot, he/ar)
         env:
           MUTUA_TEST_BASE: http://127.0.0.1:${{ env.CI_PORT }}
