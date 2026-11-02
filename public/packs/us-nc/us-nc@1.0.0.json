@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "f5b99b7c5e3214050b2a5738844298bfb639aaa5",
-  "generatedAt": "2026-11-01T00:38:30Z",
+  "sourceCommit": "29421c9958ec93b2f9736fcb9c6b48ae61483db4",
+  "generatedAt": "2026-11-02T19:47:00Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "US/NC",
@@ -18,14 +18,14 @@
   "countryName_en": "United States",
   "law": {
     "name": "North Carolina — Mutual and Marketing Associations (N.C. Gen. Stat. ch. 54, subch. III-IV)",
-    "source_url": "https://www.ncleg.gov/",
+    "source_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/ByChapter/Chapter_54.html",
     "registry": "Local co-operative registry (verify)",
-    "citation": "[TODO official citation]"
+    "citation": "N.C.G.S. §§ 54-111 to 54-166"
   },
   "legalSources": [
     {
       "name": "North Carolina — Mutual and Marketing Associations (N.C. Gen. Stat. ch. 54, subch. III-IV)",
-      "url": "https://www.ncleg.gov/"
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/ByChapter/Chapter_54.html"
     }
   ],
   "lexicon": {
@@ -113,6 +113,54 @@
     },
     "ui": {
       "language": "en"
+    },
+    "national_law": {
+      "_source": {
+        "title": "North Carolina — Mutual and Marketing Associations (N.C. Gen. Stat. ch. 54, subch. III-IV)",
+        "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/ByChapter/Chapter_54.html"
+      },
+      "registration": {
+        "en": "Mutual associations (subchapter III) file articles of agreement and obtain a certificate of incorporation (G.S. 54-113, 54-114); marketing associations (subchapter IV) are formed by three or more producers (G.S. 54-131).",
+        "fr": "Les associations mutuelles (sous-chapitre III) déposent leurs statuts et obtiennent un certificat de constitution (G.S. 54-113, 54-114) ; les associations de mise en marché (sous-chapitre IV) sont formées par trois producteurs ou plus (G.S. 54-131)."
+      },
+      "rules": [
+        {
+          "ref": "N.C.G.S. § 54-111",
+          "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/ByChapter/Chapter_54.html",
+          "en": "Mutual associations: any number of persons, not less than five, may associate themselves as a mutual association.",
+          "fr": "Associations mutuelles : cinq personnes ou plus peuvent s’associer en association mutuelle."
+        },
+        {
+          "ref": "N.C.G.S. § 54-120",
+          "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/ByChapter/Chapter_54.html",
+          "en": "Mutual associations: no shareholder shall own shares of a greater aggregate par value than twenty percent (20%) of the paid-in capital stock, or be entitled to more than one vote.",
+          "fr": "Associations mutuelles : aucun associé ne détient plus de vingt pour cent (20 %) du capital libéré ni plus d’une voix."
+        },
+        {
+          "ref": "N.C.G.S. § 54-123",
+          "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/ByChapter/Chapter_54.html",
+          "en": "Mutual associations: every such association shall be managed by a board of not less than five directors.",
+          "fr": "Associations mutuelles : chaque association est administrée par un conseil d’au moins cinq administrateurs."
+        },
+        {
+          "ref": "N.C.G.S. § 54-131",
+          "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/ByChapter/Chapter_54.html",
+          "en": "Marketing associations: three or more persons engaged in the production of agricultural products may form a nonprofit, cooperative association, with or without capital stock.",
+          "fr": "Associations de mise en marché : trois producteurs agricoles ou plus peuvent former une association coopérative sans but lucratif, avec ou sans capital-actions."
+        },
+        {
+          "ref": "N.C.G.S. § 54-146",
+          "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/ByChapter/Chapter_54.html",
+          "en": "Marketing associations: the affairs of the association shall be managed by a board of not less than three directors, elected by the members or stockholders from their own number.",
+          "fr": "Associations de mise en marché : l’association est administrée par un conseil d’au moins trois administrateurs, élus par et parmi les membres ou actionnaires."
+        },
+        {
+          "ref": "N.C.G.S. § 54-148",
+          "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/ByChapter/Chapter_54.html",
+          "en": "Marketing associations: no member or stockholder shall be entitled to more than one vote.",
+          "fr": "Associations de mise en marché : aucun membre ou actionnaire n’a droit à plus d’une voix."
+        }
+      ]
     }
   },
   "types": [
@@ -209,9 +257,9 @@
     "missing": []
   },
   "depthSignal": {
-    "label": "base",
-    "label_fr": "structure de base",
-    "label_en": "base structure",
+    "label": "enriched",
+    "label_fr": "données locales enrichies",
+    "label_en": "locally enriched data",
     "signals": {
       "concordance": false,
       "statuts": false,
@@ -219,5 +267,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:440f4b881774f84239aaaf2366dcbffa17daa58064d734c28347ced9f983d9c0"
+  "contentHash": "sha256:28fbbc56b53415e29679c5485bcd3d0d7befcd64c1c52385fc522450e04033c2"
 }

@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "f5b99b7c5e3214050b2a5738844298bfb639aaa5",
-  "generatedAt": "2026-11-01T00:38:30Z",
+  "sourceCommit": "29421c9958ec93b2f9736fcb9c6b48ae61483db4",
+  "generatedAt": "2026-11-02T19:47:00Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "US/MD",
@@ -18,14 +18,14 @@
   "countryName_en": "United States",
   "law": {
     "name": "Md. Code, Corps. & Ass’ns tit. 5 subtit. 5 — Cooperatives",
-    "source_url": "https://mgaleg.maryland.gov/",
+    "source_url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gca&section=5-503",
     "registry": "Local co-operative registry (verify)",
-    "citation": "[TODO official citation]"
+    "citation": "Md. Code, Corps. & Ass’ns §§ 5-501 et seq."
   },
   "legalSources": [
     {
       "name": "Md. Code, Corps. & Ass’ns tit. 5 subtit. 5 — Cooperatives",
-      "url": "https://mgaleg.maryland.gov/"
+      "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gca&section=5-503"
     }
   ],
   "lexicon": {
@@ -99,6 +99,46 @@
     },
     "ui": {
       "language": "en"
+    },
+    "national_law": {
+      "_source": {
+        "title": "Md. Code, Corps. & Ass’ns tit. 5 subtit. 5 — Cooperatives",
+        "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gca&section=5-503"
+      },
+      "registration": {
+        "en": "The incorporators sign, acknowledge and file the articles of incorporation with the Department (Md. Code, Corps. & Ass’ns § 5-505).",
+        "fr": "Les fondateurs signent, reconnaissent et déposent les statuts constitutifs auprès du Department (Md. Code, Corps. & Ass’ns § 5-505)."
+      },
+      "rules": [
+        {
+          "ref": "Md. Code, Corps. & Ass’ns § 5-503",
+          "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gca&section=5-503",
+          "en": "Five or more adult individuals acting as incorporators, at least two of whom are residents of the State, or two or more cooperatives, may form a cooperative.",
+          "fr": "Cinq adultes ou plus agissant comme fondateurs, dont au moins deux résident dans l’État, ou deux coopératives ou plus, peuvent constituer une coopérative."
+        },
+        {
+          "ref": "Md. Code, Corps. & Ass’ns § 5-512",
+          "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gca&section=5-512",
+          "en": "Every cooperative shall have at least five directors, at least two of whom are residents of the State and each of whom is a member of the cooperative or of a member cooperative.",
+          "fr": "Toute coopérative a au moins cinq administrateurs, dont au moins deux résident dans l’État, chacun membre de la coopérative ou d’une coopérative membre."
+        },
+        {
+          "ref": "Md. Code, Corps. & Ass’ns § 5-521",
+          "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gca&section=5-521",
+          "en": "A member of a cooperative organized without capital stock and a holder of stock, whether common or preferred, is entitled to only one vote.",
+          "fr": "Le membre d’une coopérative sans capital-actions et le détenteur d’actions, ordinaires ou privilégiées, n’ont droit qu’à une voix."
+        }
+      ]
+    },
+    "legal_minimums": {
+      "_source": {
+        "title": "Md. Code, Corps. & Ass’ns tit. 5 subtit. 5 — Cooperatives",
+        "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gca&section=5-503"
+      },
+      "board_min_seats": {
+        "value": 5,
+        "article": "Md. Code, Corps. & Ass’ns § 5-512"
+      }
     }
   },
   "types": [
@@ -181,9 +221,9 @@
     "missing": []
   },
   "depthSignal": {
-    "label": "base",
-    "label_fr": "structure de base",
-    "label_en": "base structure",
+    "label": "enriched",
+    "label_fr": "données locales enrichies",
+    "label_en": "locally enriched data",
     "signals": {
       "concordance": false,
       "statuts": false,
@@ -191,5 +231,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:ae607806a7217c7177aaf09e2f9224b81ed40c9d976b0d27f2f4247fbd6cd3e0"
+  "contentHash": "sha256:298e865506ce5f699b3690c604746d9f96c996e178d41a554fa1102acb860491"
 }

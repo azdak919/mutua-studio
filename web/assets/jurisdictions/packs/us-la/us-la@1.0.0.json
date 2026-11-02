@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "c0dffebf7ae7bbb1a31addd067dd91e5bbdfea8a",
-  "generatedAt": "2026-11-02T04:53:41Z",
+  "sourceCommit": "29421c9958ec93b2f9736fcb9c6b48ae61483db4",
+  "generatedAt": "2026-11-02T19:47:00Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "US/LA",
@@ -18,14 +18,14 @@
   "countryName_en": "United States",
   "law": {
     "name": "La. R.S. Title 12, Chapter 4",
-    "source_url": "https://www.legis.la.gov/",
+    "source_url": "https://legis.la.gov/Legis/Law.aspx?d=76505",
     "registry": "Local co-operative registry (verify)",
-    "citation": "[TODO official citation]"
+    "citation": "La. R.S. 12:401-12:431, 12:441-12:465"
   },
   "legalSources": [
     {
       "name": "La. R.S. Title 12, Chapter 4",
-      "url": "https://www.legis.la.gov/"
+      "url": "https://legis.la.gov/Legis/Law.aspx?d=76505"
     }
   ],
   "lexicon": {
@@ -113,6 +113,54 @@
     },
     "ui": {
       "language": "en"
+    },
+    "national_law": {
+      "_source": {
+        "title": "La. R.S. Title 12, Chapter 4",
+        "url": "https://legis.la.gov/Legis/Law.aspx?d=76505"
+      },
+      "registration": {
+        "en": "Electric cooperatives are organized by five or more natural persons under Part I (La. R.S. 12:405); seafood marketing associations by ten or more persons under Part II (La. R.S. 12:444).",
+        "fr": "Les coopératives d’électricité sont constituées par cinq personnes physiques ou plus selon la partie I (La. R.S. 12:405) ; les associations de mise en marché des produits de la mer par dix personnes ou plus selon la partie II (La. R.S. 12:444)."
+      },
+      "rules": [
+        {
+          "ref": "La. R.S. 12:405",
+          "url": "https://legis.la.gov/Legis/Law.aspx?d=76505",
+          "en": "Electric cooperatives: five or more natural persons, or two or more cooperatives, may organize a cooperative.",
+          "fr": "Coopératives d’électricité : cinq personnes physiques ou plus, ou deux coopératives ou plus, peuvent constituer une coopérative."
+        },
+        {
+          "ref": "La. R.S. 12:408",
+          "url": "https://legis.la.gov/Legis/Law.aspx?d=76508",
+          "en": "Electric cooperatives: each member shall be entitled to one vote on each matter submitted to a vote at a meeting.",
+          "fr": "Coopératives d’électricité : chaque membre dispose d’une voix sur chaque question soumise au vote en assemblée."
+        },
+        {
+          "ref": "La. R.S. 12:409",
+          "url": "https://legis.la.gov/Legis/Law.aspx?d=76509",
+          "en": "Electric cooperatives: the business and affairs of a cooperative shall be managed by a board of not less than five directors, each of whom shall be a member.",
+          "fr": "Coopératives d’électricité : la coopérative est administrée par un conseil d’au moins cinq administrateurs, tous membres."
+        },
+        {
+          "ref": "La. R.S. 12:444",
+          "url": "https://legis.la.gov/Legis/Law.aspx?d=76539",
+          "en": "Seafood associations: ten or more persons, a majority of whom are residents of this state, engaged in the production of seafood products may form an association, with or without capital stock.",
+          "fr": "Associations de produits de la mer : dix personnes ou plus, majoritairement résidentes de l’État, actives dans la production de produits de la mer peuvent former une association, avec ou sans capital-actions."
+        },
+        {
+          "ref": "La. R.S. 12:452",
+          "url": "https://legis.la.gov/Legis/Law.aspx?d=76547",
+          "en": "Seafood associations: the affairs of the association shall be managed by a board of not less than five directors, elected by the members from their own members.",
+          "fr": "Associations de produits de la mer : l’association est administrée par un conseil d’au moins cinq administrateurs élus par et parmi les membres."
+        },
+        {
+          "ref": "La. R.S. 12:454",
+          "url": "https://legis.la.gov/Legis/Law.aspx?d=76549",
+          "en": "Seafood associations: no member or stockholder shall be entitled to more than one vote.",
+          "fr": "Associations de produits de la mer : aucun membre ou actionnaire n’a droit à plus d’une voix."
+        }
+      ]
     }
   },
   "types": [
@@ -208,9 +256,9 @@
     "missing": []
   },
   "depthSignal": {
-    "label": "base",
-    "label_fr": "structure de base",
-    "label_en": "base structure",
+    "label": "enriched",
+    "label_fr": "données locales enrichies",
+    "label_en": "locally enriched data",
     "signals": {
       "concordance": false,
       "statuts": false,
@@ -218,5 +266,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:7a5dfb426c894e6406aff8d917144f30ba4fe34a5ae060ead6f9d6578aad3ab8"
+  "contentHash": "sha256:803ca4e34095a78db9559bae00d297f22bbc23e9fc19f8a69383eca41b3b4f24"
 }
