@@ -30,6 +30,7 @@ try {
   const doc = await page.evaluate(() => ({ lang: window.__mutuaMasterDoc.lang, docLang: window.__mutuaMasterDoc.documentLanguage, html: window.GovernanceDocumentAssembler.treeToHtml(window.__mutuaMasterDoc) }));
   const t = doc.html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
   if (!/Econom[ií]a Popular y Solidaria/.test(t)) fails.push('LOEPS non citée');
+  if (/Organic Law|Popular and Solidarity Economy/i.test(t)) fails.push('glose anglaise dans le document espagnol');
   if (!/seps\.gob\.ec/.test(t)) fails.push('source officielle SEPS absente');
   if (!/\bEstatuto|\bestatuto|Asamblea|cooperativa/i.test(t)) fails.push('document pas en espagnol');
   if (/\{\{|\bundefined\b|\bNaN\b|\bTODO\b/.test(t)) fails.push('trou de modèle');
