@@ -145,6 +145,61 @@
     },
     "ui": {
       "language": "it"
+    },
+    "legal_minimums": {
+      "_source": {
+        "title": "Codice civile, artt. 2511–2548",
+        "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262"
+      },
+      "founding_members_min": {
+        "value": 9,
+        "article": "art. 2522 c.c."
+      },
+      "board_min_seats": {
+        "value": 3,
+        "article": "art. 2542 c.c."
+      }
+    },
+    "national_law": {
+      "_source": {
+        "title": "Codice civile, Libro V, Titolo VI",
+        "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262"
+      },
+      "registration": {
+        "it": "Costituite la società per atto pubblico (art. 2521 c.c.) e, se a mutualità prevalente, iscrivetela nell’apposito albo, presso il quale depositerete annualmente i bilanci (art. 2512 c.c.).",
+        "fr": "Constituez la société par acte public (art. 2521 c.c.) et, si elle est à mutualité prépondérante, inscrivez-la à l’albo prévu, où les comptes sont déposés chaque année (art. 2512 c.c.).",
+        "en": "Incorporate the company by public deed (art. 2521 c.c.) and, if predominantly mutual, enter it in the dedicated register where annual accounts are filed (art. 2512 c.c.)."
+      },
+      "rules": [
+        {
+          "ref": "art. 2522 c.c.",
+          "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262",
+          "it": "Per costituire la cooperativa i soci devono essere almeno nove (almeno tre se persone fisiche e la società adotta le norme della società a responsabilità limitata).",
+          "fr": "Il faut au moins neuf associés (trois s’il s’agit de personnes physiques et que la société adopte les règles de la SRL).",
+          "en": "At least nine members are needed (three if natural persons and the company adopts limited-liability company rules)."
+        },
+        {
+          "ref": "art. 2542 c.c.",
+          "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262",
+          "it": "L’amministrazione è affidata a un organo collegiale di almeno tre soggetti, nominati dall’assemblea; la maggioranza degli amministratori è scelta tra i soci cooperatori.",
+          "fr": "L’administration est confiée à un organe collégial d’au moins trois personnes nommées par l’assemblée, en majorité parmi les associés coopérateurs.",
+          "en": "Management is entrusted to a board of at least three, appointed by the meeting, with a majority chosen among co-operator members."
+        },
+        {
+          "ref": "art. 2545-quater c.c.",
+          "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262",
+          "it": "Almeno il trenta per cento degli utili netti annuali è destinato al fondo di riserva legale; una quota è corrisposta ai fondi mutualistici per la promozione e lo sviluppo della cooperazione.",
+          "fr": "Au moins 30 % des bénéfices nets annuels vont à la réserve légale ; une part va aux fonds mutualistes de promotion de la coopération.",
+          "en": "At least thirty per cent of annual net profits goes to the legal reserve; a share goes to the mutual funds for promoting co-operation."
+        },
+        {
+          "ref": "art. 2514 c.c.",
+          "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262",
+          "it": "La cooperativa a mutualità prevalente vieta la distribuzione delle riserve fra i soci cooperatori e, in caso di scioglimento, devolve il patrimonio, dedotti capitale e dividendi maturati, ai fondi mutualistici.",
+          "fr": "La coopérative à mutualité prépondérante interdit de partager les réserves et dévolue son patrimoine aux fonds mutualistes à la dissolution.",
+          "en": "A predominantly mutual co-operative bars distributing reserves among members and, on dissolution, devolves its assets to the mutual funds."
+        }
+      ]
     }
   },
   "types": [
@@ -283,5 +338,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:6437d7314b991f80896e20aab26d4cac36c30f7e5c6a4a4ef6c49db771903a8f"
+  "contentHash": "sha256:96bb13a14a5d8275d8e72d5b27f8c84bcf9bc7b7397d3f7e5e87903a676dfed1"
 }

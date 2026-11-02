@@ -100,6 +100,79 @@
     },
     "ui": {
       "language": "de"
+    },
+    "legal_minimums": {
+      "_source": {
+        "title": "Genossenschaftsgesetz (GenG)",
+        "url": "https://www.gesetze-im-internet.de/geng/"
+      },
+      "general_meeting_notice_days": {
+        "value": 14,
+        "article": "§ 46 Abs. 1 GenG"
+      },
+      "founding_members_min": {
+        "value": 3,
+        "article": "§ 4 GenG"
+      },
+      "board_min_seats": {
+        "value": 2,
+        "article": "§ 24 Abs. 2 GenG"
+      }
+    },
+    "national_law": {
+      "_source": {
+        "title": "Genossenschaftsgesetz (GenG)",
+        "url": "https://www.gesetze-im-internet.de/geng/"
+      },
+      "registration": {
+        "de": "Melden Sie die Genossenschaft zur Eintragung in das Genossenschaftsregister beim Registergericht an (§ 10 GenG) und treten Sie vorher einem Prüfungsverband bei (§§ 11, 54 GenG).",
+        "fr": "Faites inscrire la coopérative au registre des coopératives du tribunal (§ 10 GenG), après adhésion à une fédération de révision (§§ 11, 54 GenG).",
+        "en": "Register the co-operative in the co-operative register at the registry court (§ 10 GenG), after joining an auditing federation (§§ 11, 54 GenG)."
+      },
+      "rules": [
+        {
+          "ref": "§ 4 GenG",
+          "url": "https://www.gesetze-im-internet.de/geng/__4.html",
+          "de": "Die Genossenschaft hat mindestens drei Mitglieder.",
+          "fr": "La coopérative compte au moins trois membres.",
+          "en": "The co-operative has at least three members."
+        },
+        {
+          "ref": "§ 9 Abs. 1, §§ 24, 36 GenG",
+          "url": "https://www.gesetze-im-internet.de/geng/__9.html",
+          "de": "Die Genossenschaft hat einen Vorstand aus mindestens zwei Personen und einen Aufsichtsrat aus mindestens drei von der Generalversammlung gewählten Personen. Hat sie nicht mehr als 20 Mitglieder, kann die Satzung auf den Aufsichtsrat verzichten; dann nimmt die Generalversammlung dessen Rechte und Pflichten wahr.",
+          "fr": "La coopérative a un directoire d’au moins deux personnes et un conseil de surveillance d’au moins trois personnes élues par l’assemblée générale ; à 20 membres ou moins, les statuts peuvent renoncer au conseil de surveillance, dont l’assemblée exerce alors les droits.",
+          "en": "The co-operative has a management board of at least two persons and a supervisory board of at least three persons elected by the general meeting; with 20 members or fewer the statutes may waive the supervisory board, whose rights then pass to the general meeting."
+        },
+        {
+          "ref": "§ 9 Abs. 2 GenG",
+          "url": "https://www.gesetze-im-internet.de/geng/__9.html",
+          "de": "Vorstand und Aufsichtsrat bestehen aus Mitgliedern der Genossenschaft, die natürliche Personen sind.",
+          "fr": "Le directoire et le conseil de surveillance sont formés de membres de la coopérative, personnes physiques.",
+          "en": "Management and supervisory board members are members of the co-operative and natural persons."
+        },
+        {
+          "ref": "§ 46 Abs. 1 GenG",
+          "url": "https://www.gesetze-im-internet.de/geng/__46.html",
+          "de": "Die Generalversammlung wird mit einer Frist von mindestens zwei Wochen einberufen.",
+          "fr": "L’assemblée générale est convoquée au moins deux semaines à l’avance.",
+          "en": "The general meeting is convened at least two weeks in advance."
+        },
+        {
+          "ref": "§ 7 Nr. 2 GenG",
+          "url": "https://www.gesetze-im-internet.de/geng/__7.html",
+          "de": "Die gesetzliche Rücklage dient zur Deckung von Bilanzverlusten; die Satzung bestimmt den einzustellenden Teil des Jahresüberschusses und ihren Mindestbetrag (siehe Artikel „Geld und Rücklagen“).",
+          "fr": "La réserve légale couvre les pertes du bilan ; les statuts fixent la part de l’excédent annuel qui y est affectée et son montant minimal.",
+          "en": "The statutory reserve covers balance-sheet losses; the statutes set the share of annual surplus allocated to it and its minimum amount."
+        },
+        {
+          "ref": "§ 54 GenG",
+          "url": "https://www.gesetze-im-internet.de/geng/__54.html",
+          "de": "Die Genossenschaft gehört einem Prüfungsverband an und gibt dessen Namen und Sitz auf ihrer Internetseite oder ihren Geschäftsbriefen an.",
+          "fr": "La coopérative adhère à une fédération de révision et indique son nom et son siège sur son site ou ses lettres.",
+          "en": "The co-operative belongs to an auditing federation and states its name and seat on its website or business letters."
+        }
+      ]
     }
   },
   "types": [
@@ -194,5 +267,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:f7f7fecf72f520b90da0697ba5cd502b49e6df4e8ea97ecc81051ba2478423ed"
+  "contentHash": "sha256:313a256f674e47326070fc2afc75bd1694e010723a2c675e4d54a21b04130e44"
 }
