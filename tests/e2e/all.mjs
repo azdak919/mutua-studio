@@ -283,7 +283,9 @@ async function checkOne(browser, j) {
     // 9. Langue du document et seconde langue (désactivée par défaut)
     if (L.t) {
       const base = String(L.t.default || '').toLowerCase().split('-')[0];
-      const expDoc = res.ready.includes(L.t.default) ? L.t.default : res.ready.includes(base) ? base : 'en';
+      // Repli déclaré au registre (ex. Catalogne : statuts en espagnol tant que le catalan n'est pas prêt).
+      const docFb = j.languages && !Array.isArray(j.languages) && j.languages.fallback;
+      const expDoc = docFb || (res.ready.includes(L.t.default) ? L.t.default : res.ready.includes(base) ? base : 'en');
       if (res.lang !== expDoc) fail('langue', `document en ${res.lang} au lieu de ${expDoc}`);
     }
     const sec = await page.evaluate(() => {

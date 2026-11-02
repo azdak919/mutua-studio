@@ -270,6 +270,10 @@
       "single_administrator_max_members": {
         "value": 10,
         "article": "Art. 41.2"
+      },
+      "founding_members_min": {
+        "value": 5,
+        "article": "Art. 9"
       }
     },
     "sector_classification": {
@@ -364,6 +368,53 @@
         {
           "code": "V",
           "label": "Organismos extraterritoriales"
+        }
+      ]
+    },
+    "national_law": {
+      "_source": {
+        "title": "Decreto Legislativo 2/2015, de 15 de mayo, texto refundido de la Ley de Cooperativas de la Comunitat Valenciana",
+        "url": "https://www.boe.es/buscar/act.php?id=DOGV-r-2015-90416"
+      },
+      "registration": {
+        "es": "Otorguen la escritura pública de constitución e inscríbanla en el Registro de Cooperativas de Comunitat Valenciana; con la inscripción la cooperativa adquiere personalidad jurídica.",
+        "fr": "Passez l’acte public de constitution et inscrivez-le au Registre des coopératives de la communauté (Communauté valencienne) ; l’inscription donne la personnalité juridique.",
+        "en": "Execute the public deed of incorporation and register it in the Valencian Community Registry of Co-operatives; registration confers legal personality."
+      },
+      "rules": [
+        {
+          "url": "https://www.boe.es/buscar/act.php?id=DOGV-r-2015-90416",
+          "es": "Esta cooperativa se rige por la Decreto Legislativo 2/2015, de 15 de mayo, texto refundido de la Ley de Cooperativas de la Comunitat Valenciana, aplicable a las cooperativas cuya actividad cooperativizada se desarrolla principalmente en Comunitat Valenciana.",
+          "fr": "Cette coopérative est régie par la Decreto Legislativo 2/2015, de 15 de mayo, texto refundido de la Ley de Cooperativas de la Comunitat Valenciana, qui s’applique aux coopératives dont l’activité coopérative se déroule principalement en Communauté valencienne.",
+          "en": "This co-operative is governed by Decreto Legislativo 2/2015, de 15 de mayo, texto refundido de la Ley de Cooperativas de la Comunitat Valenciana, which applies to co-operatives whose co-operative activity takes place mainly in Valencian Community."
+        },
+        {
+          "ref": "art. 9",
+          "url": "https://www.boe.es/buscar/act.php?id=DOGV-r-2015-90416",
+          "es": "La cooperativa de primer grado está integrada, al menos, por 5 personas socias.",
+          "fr": "La coopérative de premier degré compte au moins 5 associés.",
+          "en": "A first-tier co-operative has at least 5 members."
+        },
+        {
+          "ref": "art. 42",
+          "url": "https://www.boe.es/buscar/act.php?id=DOGV-r-2015-90416",
+          "es": "El consejo rector tiene, como mínimo, 3 miembros.",
+          "fr": "Le conseil d’administration (consejo rector) compte au moins 3 membres.",
+          "en": "The governing board (consejo rector) has at least 3 members."
+        },
+        {
+          "ref": "art. 41.2",
+          "url": "https://www.boe.es/buscar/act.php?id=DOGV-r-2015-90416",
+          "es": "Con 10 personas socias o menos, los estatutos pueden prever un administrador único.",
+          "fr": "Avec 10 associés ou moins, les statuts peuvent prévoir un administrateur unique.",
+          "en": "With 10 members or fewer, the articles may provide for a sole administrator."
+        },
+        {
+          "ref": "art. 34",
+          "url": "https://www.boe.es/buscar/act.php?id=DOGV-r-2015-90416",
+          "es": "La asamblea general se convoca con una antelación mínima de 15 días.",
+          "fr": "L’assemblée générale est convoquée au moins 15 jours à l’avance.",
+          "en": "The general assembly is called at least 15 days in advance."
         }
       ]
     }
@@ -609,5 +660,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:7c6674ae0619e99b3a914d526bc7a9dda2c33e7230b8efb22e8297c309e82123"
+  "contentHash": "sha256:f74b233d2058e766107a47aa1444a84892fae5e499781332a2fc492d0640fde1"
 }
