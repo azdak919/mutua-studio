@@ -3,7 +3,7 @@
 Fichier de passation entre IA (Claude Code, Codex, Cursor, OpenCode…). Détails dans les issues étiquetées `chantier`.
 
 ## Index
-- [Nouvelle-Angleterre : lois coopératives propres (MA fait)](https://github.com/azdak919/mutua-jurisdictions/issues/924)
+- [Nouvelle-Angleterre : lois coopératives propres (MA, ME, CT, VT, NH, RI faits ; CH et PT enrichis)](https://github.com/azdak919/mutua-jurisdictions/issues/924)
 - Suisse (CO art. 828 ss., statuts de/fr/it) et Portugal (Código Cooperativo) : règles de la loi propre, e2e national-eu — https://github.com/azdak919/mutua-jurisdictions/issues/921
 - [Espagne : 17 communautés autonomes, statuts selon la loi propre (catalan pas encore prêt)](https://github.com/azdak919/mutua-jurisdictions/issues/919)
 - [SCE selon l'État du siège (`seat`) : DE, ES, NL faits ; IT non sourcée](https://github.com/azdak919/mutua-studio/issues/240)

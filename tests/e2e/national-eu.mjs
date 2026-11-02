@@ -38,6 +38,21 @@ const CASES = {
   'us-ma': { city: 'Boston', name: 'Boston Food Co-operative', lang: 'en', keep: true, law: /M\.G\.L\. chapter 157/, src: /malegislature\.gov\/Laws\/GeneralLaws\/PartI\/TitleXXII\/Chapter157/,
     rules: [/Seven or more persons/, /one tenth of the total par value/, /not less than ten per cent of its net profits|not less than ten per cent of net profits/, /chapter 156B/, /state secretary/],
     native: /By-?laws|Articles/i, gloss: /co-operative registry \(verify\)|Local co-operative statute|\(verify\)|TODO official/ },
+  'us-me': { city: 'Portland', name: 'Casco Bay Food Cooperative', lang: 'en', keep: true, law: /Cooperatives, 13 M\.R\.S\. chapter 85 \(subc/, src: /legislature\.maine\.gov/,
+    rules: [/Any 3 or more natural persons/, /Each member of an association shall/, /Regular meetings shall be held as/, /Not less than 10% of net/],
+    native: /By-?laws|Articles/i, gloss: /\(verify\)|Local co-operative statute|TODO official/ },
+  'us-ct': { city: 'Hartford', name: 'Hartford Cooperative Association', lang: 'en', keep: true, law: /Connecticut — Cooperative Associations \(/, src: /www\.cga\.ct\.gov/,
+    rules: [/Three or more persons of lawful/, /The business of the association shall/, /No member shall be entitled to/, /The board of directors may appropriate/],
+    native: /By-?laws|Articles/i, gloss: /\(verify\)|Local co-operative statute|TODO official/ },
+  'us-vt': { city: 'Burlington', name: 'Champlain Cooperative', lang: 'en', keep: true, law: /11 V\.S\.A\. chapters 7 and 8/, src: /legislature\.vermont\.gov/,
+    rules: [/Each shareholder shall have only one/, /There shall be set aside annually/, /Not more than ten percent of/, /No person may be accepted as/, /Nonmembers may serve as directors of/],
+    native: /By-?laws|Articles/i, gloss: /\(verify\)|Local co-operative statute|TODO official/ },
+  'us-nh': { city: 'Concord', name: 'Granite Consumers Cooperative', lang: 'en', keep: true, law: /N\.H\. RSA ch\. 301 and 301\-A — Cooperative/, src: /gc\.nh\.gov/,
+    rules: [/Five or more persons, a majority/, /Each member of an association shall/, /At least 10 percent shall be/, /Five or more persons, a majority/, /The business of a cooperative marketing/, /Unless otherwise provided in the certificate/],
+    native: /By-?laws|Articles/i, gloss: /\(verify\)|Local co-operative statute|TODO official/ },
+  'us-ri': { city: 'Providence', name: 'Narragansett Cooperative', lang: 'en', keep: true, law: /R\.I\. Gen\. Laws chs\. 7\-6\.2 and 7\-8 — Work/, src: /webserver\.rilegislature\.gov/,
+    rules: [/Each member of a workers[’'] cooperative/, /Each member of an association shall/, /The return upon capital shall not/, /Not less than ten percent \(10%\)/],
+    native: /By-?laws|Articles/i, gloss: /\(verify\)|Local co-operative statute|TODO official/ },
 };
 const only = process.env.JUR ? process.env.JUR.split(',') : Object.keys(CASES);
 const browser = await chromium.launch();

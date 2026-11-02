@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "f5b99b7c5e3214050b2a5738844298bfb639aaa5",
-  "generatedAt": "2026-11-01T00:38:30Z",
+  "sourceCommit": "5e030bf8bb46785b6103cdc53bc0248c2181f246",
+  "generatedAt": "2026-11-02T19:08:58Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "CH",
@@ -100,6 +100,24 @@
     "ui": {
       "language": "de"
     },
+    "legal_minimums": {
+      "_source": {
+        "title": "Code des obligations (CO), titre vingt-neuvième : de la société coopérative",
+        "url": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/fr#art_828"
+      },
+      "founding_members_min": {
+        "value": 7,
+        "article": "Art. 831 CO"
+      },
+      "board_min_seats": {
+        "value": 3,
+        "article": "Art. 894 CO"
+      },
+      "general_meeting_notice_days": {
+        "value": 5,
+        "article": "Art. 882 CO"
+      }
+    },
     "national_law": {
       "_source": {
         "title": "Code des obligations (CO), titre vingt-neuvième : de la société coopérative",
@@ -145,24 +163,6 @@
           "en": "Where annual profit is not used to increase the co-operative’s assets, at least one twentieth must be allocated each year to a reserve fund."
         }
       ]
-    },
-    "legal_minimums": {
-      "_source": {
-        "title": "Code des obligations (CO), titre vingt-neuvième : de la société coopérative",
-        "url": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/fr#art_828"
-      },
-      "founding_members_min": {
-        "value": 7,
-        "article": "Art. 831 CO"
-      },
-      "board_min_seats": {
-        "value": 3,
-        "article": "Art. 894 CO"
-      },
-      "general_meeting_notice_days": {
-        "value": 5,
-        "article": "Art. 882 CO"
-      }
     }
   },
   "types": [
@@ -242,9 +242,9 @@
     "missing": []
   },
   "depthSignal": {
-    "label": "base",
-    "label_fr": "structure de base",
-    "label_en": "base structure",
+    "label": "enriched",
+    "label_fr": "données locales enrichies",
+    "label_en": "locally enriched data",
     "signals": {
       "concordance": false,
       "statuts": false,
@@ -252,5 +252,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:853a64056d2c0f3e38286ef4a986373400f91b025a1d2dc4607889ab936e73e2"
+  "contentHash": "sha256:8f08c474a35a884649a55d75156f4877ce0f4a7c92baa184acf7a63f36a13a5f"
 }
