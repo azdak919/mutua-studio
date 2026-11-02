@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "c0dffebf7ae7bbb1a31addd067dd91e5bbdfea8a",
-  "generatedAt": "2026-11-02T04:53:41Z",
+  "sourceCommit": "29421c9958ec93b2f9736fcb9c6b48ae61483db4",
+  "generatedAt": "2026-11-02T19:47:00Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "US/DC",
@@ -18,14 +18,14 @@
   "countryName_en": "United States",
   "law": {
     "name": "General Cooperative Association Act of 2010",
-    "source_url": "https://code.dccouncil.gov/",
+    "source_url": "https://code.dccouncil.gov/us/dc/council/code/sections/29-903",
     "registry": "Local co-operative registry (verify)",
-    "citation": "[TODO official citation]"
+    "citation": "D.C. Code §§ 29-901 et seq."
   },
   "legalSources": [
     {
       "name": "General Cooperative Association Act of 2010",
-      "url": "https://code.dccouncil.gov/"
+      "url": "https://code.dccouncil.gov/us/dc/council/code/sections/29-903"
     }
   ],
   "lexicon": {
@@ -99,6 +99,62 @@
     },
     "ui": {
       "language": "en"
+    },
+    "national_law": {
+      "_source": {
+        "title": "General Cooperative Association Act of 2010",
+        "url": "https://code.dccouncil.gov/us/dc/council/code/sections/29-903"
+      },
+      "registration": {
+        "en": "Five or more natural persons or two or more associations incorporate under the chapter by filing articles of incorporation (D.C. Code §§ 29-903, 29-905).",
+        "fr": "Cinq personnes physiques ou plus, ou deux associations ou plus, se constituent selon ce chapitre en déposant des statuts constitutifs (D.C. Code §§ 29-903, 29-905)."
+      },
+      "rules": [
+        {
+          "ref": "D.C. Code § 29-903",
+          "url": "https://code.dccouncil.gov/us/dc/council/code/sections/29-903",
+          "en": "Any 5 or more natural persons or 2 or more associations may incorporate in the District under this chapter.",
+          "fr": "Cinq personnes physiques ou plus, ou deux associations ou plus, peuvent se constituer dans le District selon ce chapitre."
+        },
+        {
+          "ref": "D.C. Code § 29-910",
+          "url": "https://code.dccouncil.gov/us/dc/council/code/sections/29-910",
+          "en": "Regular meetings of members shall be held as prescribed in the bylaws, but shall be held at least once a year.",
+          "fr": "Les assemblées ordinaires des membres se tiennent selon les règlements, au moins une fois par an."
+        },
+        {
+          "ref": "D.C. Code § 29-913",
+          "url": "https://code.dccouncil.gov/us/dc/council/code/sections/29-913",
+          "en": "Each member of an association shall have only one vote, except as may be altered in the articles or bylaws for voting by member organizations or in a cooperative housing association.",
+          "fr": "Chaque membre n’a qu’une voix, sauf aménagement dans les statuts ou règlements pour les organisations membres ou les coopératives d’habitation."
+        },
+        {
+          "ref": "D.C. Code § 29-918",
+          "url": "https://code.dccouncil.gov/us/dc/council/code/sections/29-918",
+          "en": "An association shall be managed by a board of not less than 5 directors, elected by and from the members.",
+          "fr": "L’association est administrée par un conseil d’au moins 5 administrateurs élus par et parmi les membres."
+        },
+        {
+          "ref": "D.C. Code § 29-931",
+          "url": "https://code.dccouncil.gov/us/dc/council/code/sections/29-931",
+          "en": "Not less than 10% of net savings shall be placed in a reserve fund until such time as the fund equals at least 50% of the paid-up capital.",
+          "fr": "Au moins 10 % des excédents nets sont versés à un fonds de réserve jusqu’à ce qu’il atteigne au moins 50 % du capital libéré."
+        }
+      ]
+    },
+    "legal_minimums": {
+      "_source": {
+        "title": "General Cooperative Association Act of 2010",
+        "url": "https://code.dccouncil.gov/us/dc/council/code/sections/29-903"
+      },
+      "founding_members_min": {
+        "value": 5,
+        "article": "D.C. Code § 29-903"
+      },
+      "board_min_seats": {
+        "value": 5,
+        "article": "D.C. Code § 29-918"
+      }
     }
   },
   "types": [
@@ -181,9 +237,9 @@
     "missing": []
   },
   "depthSignal": {
-    "label": "base",
-    "label_fr": "structure de base",
-    "label_en": "base structure",
+    "label": "enriched",
+    "label_fr": "données locales enrichies",
+    "label_en": "locally enriched data",
     "signals": {
       "concordance": false,
       "statuts": false,
@@ -191,5 +247,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:5cd6364e6b10d5ab75eeb80539660ce4a13e837acc447bd9131f6f576f6b0910"
+  "contentHash": "sha256:de53f37ea8ab032104575799178e3828037f4e020a81fc9bd12f32172ad8abee"
 }

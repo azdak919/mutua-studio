@@ -4,6 +4,7 @@ Fichier de passation entre IA (Claude Code, Codex, Cursor, OpenCode…). Détail
 
 ## Index
 - [Nouvelle-Angleterre : lois coopératives propres (MA, ME, CT, VT, NH, RI faits ; CH et PT enrichis)](https://github.com/azdak919/mutua-jurisdictions/issues/924)
+- [Sud des États-Unis : 11 territoires enrichis (DE, MD, VA, WV, NC, SC, OK, FL, KY, LA, DC) ; TN, GA, AL, MS, AR sans source lisible](https://github.com/azdak919/mutua-jurisdictions/issues/927)
 - Suisse (CO art. 828 ss., statuts de/fr/it) et Portugal (Código Cooperativo) : règles de la loi propre, e2e national-eu — https://github.com/azdak919/mutua-jurisdictions/issues/921
 - [Espagne : 17 communautés autonomes, statuts selon la loi propre (catalan pas encore prêt)](https://github.com/azdak919/mutua-jurisdictions/issues/919)
 - [SCE selon l'État du siège (`seat`) : DE, ES, NL faits ; IT non sourcée](https://github.com/azdak919/mutua-studio/issues/240)

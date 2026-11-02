@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "c0dffebf7ae7bbb1a31addd067dd91e5bbdfea8a",
-  "generatedAt": "2026-11-02T04:53:41Z",
+  "sourceCommit": "29421c9958ec93b2f9736fcb9c6b48ae61483db4",
+  "generatedAt": "2026-11-02T19:47:00Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "US/KY",
@@ -18,14 +18,14 @@
   "countryName_en": "United States",
   "law": {
     "name": "KRS chapter 272",
-    "source_url": "https://legislature.ky.gov/",
+    "source_url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=13499",
     "registry": "Local co-operative registry (verify)",
-    "citation": "[TODO official citation]"
+    "citation": "KRS 272.010-272.044, 272.101-272.341"
   },
   "legalSources": [
     {
       "name": "KRS chapter 272",
-      "url": "https://legislature.ky.gov/"
+      "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=13499"
     }
   ],
   "lexicon": {
@@ -127,6 +127,36 @@
     },
     "ui": {
       "language": "en"
+    },
+    "national_law": {
+      "_source": {
+        "title": "KRS chapter 272",
+        "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=13499"
+      },
+      "registration": {
+        "en": "A cooperative corporation is organized by three or more residents of the state (KRS 272.020); an agricultural association by five or more producers, with or without capital stock (KRS 272.121).",
+        "fr": "Une société coopérative est constituée par trois résidents de l’État ou plus (KRS 272.020) ; une association agricole par cinq producteurs ou plus, avec ou sans capital-actions (KRS 272.121)."
+      },
+      "rules": [
+        {
+          "ref": "KRS 272.020",
+          "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=13499",
+          "en": "Cooperative corporations: any three (3) or more persons who are residents of this state may organize a cooperative corporation; no stockholder or member, regardless of the number of shares he may own, shall have more than one (1) vote upon any proposition.",
+          "fr": "Sociétés coopératives : trois résidents de l’État ou plus peuvent constituer une société coopérative ; aucun associé ou membre n’a plus d’une voix, quel que soit le nombre de parts détenues."
+        },
+        {
+          "ref": "KRS 272.030",
+          "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=13500",
+          "en": "Cooperative corporations: by a vote of at least two-thirds (2/3) of the stockholders or members, a cooperative corporation may create a reserve fund by setting aside each year ten percent (10%) to twenty-five percent (25%) of the remainder of the net profits.",
+          "fr": "Sociétés coopératives : par un vote des deux tiers des associés ou membres, la société peut créer un fonds de réserve en y versant chaque année de dix à vingt-cinq pour cent (10 % à 25 %) du reste des bénéfices nets."
+        },
+        {
+          "ref": "KRS 272.121",
+          "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=13512",
+          "en": "Agricultural associations: five (5) or more persons engaged in the production of agricultural products may form an association, with or without capital stock.",
+          "fr": "Associations agricoles : cinq producteurs agricoles ou plus peuvent former une association, avec ou sans capital-actions."
+        }
+      ]
     }
   },
   "types": [
@@ -237,9 +267,9 @@
     "missing": []
   },
   "depthSignal": {
-    "label": "base",
-    "label_fr": "structure de base",
-    "label_en": "base structure",
+    "label": "enriched",
+    "label_fr": "données locales enrichies",
+    "label_en": "locally enriched data",
     "signals": {
       "concordance": false,
       "statuts": false,
@@ -247,5 +277,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:220f1ada2b7c20dad06e45d0fe4957448b2c12be1e1720bcd638930f724afd07"
+  "contentHash": "sha256:31f3e83ab5b333d156ae64e8bcbbdbd9d292ef49589d176d76a970e5df63e1bb"
 }
