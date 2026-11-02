@@ -426,6 +426,46 @@
           "label": "Organismos extraterritoriales"
         }
       ]
+    },
+    "national_law": {
+      "_source": {
+        "title": "Ley 5/2023, de 8 de marzo, de sociedades cooperativas de las Illes Balears",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2023-13762"
+      },
+      "registration": {
+        "es": "Otorguen la escritura pública de constitución e inscríbanla en el Registro de Cooperativas de Illes Balears; con la inscripción la cooperativa adquiere personalidad jurídica.",
+        "fr": "Passez l’acte public de constitution et inscrivez-le au Registre des coopératives de la communauté (Îles Baléares) ; l’inscription donne la personnalité juridique.",
+        "en": "Execute the public deed of incorporation and register it in the Balearic Islands Registry of Co-operatives; registration confers legal personality."
+      },
+      "rules": [
+        {
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2023-13762",
+          "es": "Esta cooperativa se rige por la Ley 5/2023, de 8 de marzo, de sociedades cooperativas de las Illes Balears, aplicable a las cooperativas cuya actividad cooperativizada se desarrolla principalmente en Illes Balears.",
+          "fr": "Cette coopérative est régie par la Ley 5/2023, de 8 de marzo, de sociedades cooperativas de las Illes Balears, qui s’applique aux coopératives dont l’activité coopérative se déroule principalement en Îles Baléares.",
+          "en": "This co-operative is governed by Ley 5/2023, de 8 de marzo, de sociedades cooperativas de las Illes Balears, which applies to co-operatives whose co-operative activity takes place mainly in Balearic Islands."
+        },
+        {
+          "ref": "art. 13",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2023-13762",
+          "es": "La cooperativa de primer grado está integrada, al menos, por 3 personas socias.",
+          "fr": "La coopérative de premier degré compte au moins 3 associés.",
+          "en": "A first-tier co-operative has at least 3 members."
+        },
+        {
+          "ref": "art. 62",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2023-13762",
+          "es": "El consejo rector tiene, como mínimo, 3 miembros.",
+          "fr": "Le conseil d’administration (consejo rector) compte au moins 3 membres.",
+          "en": "The governing board (consejo rector) has at least 3 members."
+        },
+        {
+          "ref": "art. 53.3",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2023-13762",
+          "es": "La asamblea general se convoca con una antelación mínima de 15 días.",
+          "fr": "L’assemblée générale est convoquée au moins 15 jours à l’avance.",
+          "en": "The general assembly is called at least 15 days in advance."
+        }
+      ]
     }
   },
   "types": [
@@ -729,5 +769,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:5673089c40cdeb5fba45faa1f2e2d380dcba87f12fc0a2285d4b952d026617b6"
+  "contentHash": "sha256:88969083044cfc9246f6fa997b26acaa22aa1566390a9913f64b76c96299ad21"
 }

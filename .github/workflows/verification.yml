@@ -111,6 +111,10 @@ jobs:
         env:
           MUTUA_TEST_BASE: http://127.0.0.1:${{ env.CI_PORT }}
         run: node tests/e2e/national-eu.mjs
+      - name: E2E Espagne, communautés autonomes (choix et statuts selon la loi propre)
+        env:
+          MUTUA_TEST_BASE: http://127.0.0.1:${{ env.CI_PORT }}
+        run: node tests/e2e/es-ccaa.mjs
       - name: doc_ready par territoire (exceptions déclarées seulement)
         run: node tests/doc-ready-par-territoire.mjs
       - name: E2E villes par défaut (champ vide, début de mot, he/ar)

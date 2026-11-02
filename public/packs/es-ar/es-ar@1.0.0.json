@@ -287,6 +287,46 @@
           "label": "Organismos extraterritoriales"
         }
       ]
+    },
+    "national_law": {
+      "_source": {
+        "title": "Decreto Legislativo 2/2014, de 29 de agosto, texto refundido de la Ley de Cooperativas de Aragón",
+        "url": "https://www.boe.es/buscar/act.php?id=BOA-d-2014-90375"
+      },
+      "registration": {
+        "es": "Otorguen la escritura pública de constitución e inscríbanla en el Registro de Cooperativas de Aragón; con la inscripción la cooperativa adquiere personalidad jurídica.",
+        "fr": "Passez l’acte public de constitution et inscrivez-le au Registre des coopératives de la communauté (Aragon) ; l’inscription donne la personnalité juridique.",
+        "en": "Execute the public deed of incorporation and register it in the Aragon Registry of Co-operatives; registration confers legal personality."
+      },
+      "rules": [
+        {
+          "url": "https://www.boe.es/buscar/act.php?id=BOA-d-2014-90375",
+          "es": "Esta cooperativa se rige por la Decreto Legislativo 2/2014, de 29 de agosto, texto refundido de la Ley de Cooperativas de Aragón, aplicable a las cooperativas cuya actividad cooperativizada se desarrolla principalmente en Aragón.",
+          "fr": "Cette coopérative est régie par la Decreto Legislativo 2/2014, de 29 de agosto, texto refundido de la Ley de Cooperativas de Aragón, qui s’applique aux coopératives dont l’activité coopérative se déroule principalement en Aragon.",
+          "en": "This co-operative is governed by Decreto Legislativo 2/2014, de 29 de agosto, texto refundido de la Ley de Cooperativas de Aragón, which applies to co-operatives whose co-operative activity takes place mainly in Aragon."
+        },
+        {
+          "ref": "art. 16",
+          "url": "https://www.boe.es/buscar/act.php?id=BOA-d-2014-90375",
+          "es": "La cooperativa de primer grado está integrada, al menos, por 3 personas socias.",
+          "fr": "La coopérative de premier degré compte au moins 3 associés.",
+          "en": "A first-tier co-operative has at least 3 members."
+        },
+        {
+          "ref": "art. 38",
+          "url": "https://www.boe.es/buscar/act.php?id=BOA-d-2014-90375",
+          "es": "El consejo rector tiene, como mínimo, 3 miembros.",
+          "fr": "Le conseil d’administration (consejo rector) compte au moins 3 membres.",
+          "en": "The governing board (consejo rector) has at least 3 members."
+        },
+        {
+          "ref": "art. 30",
+          "url": "https://www.boe.es/buscar/act.php?id=BOA-d-2014-90375",
+          "es": "La asamblea general se convoca con una antelación mínima de 10 días.",
+          "fr": "L’assemblée générale est convoquée au moins 10 jours à l’avance.",
+          "en": "The general assembly is called at least 10 days in advance."
+        }
+      ]
     }
   },
   "types": [
@@ -455,5 +495,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:506c83d5ff0bbe9dbc5e4fb412a09432713b5a04284baa53ac57a54edca7ee0a"
+  "contentHash": "sha256:158f209357e42c06723d6b3a32f850538c5f728245f7d867923dfa7a6eea1cb9"
 }
