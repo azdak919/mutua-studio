@@ -11,7 +11,7 @@
     "Global coverage — no grade ladder, no regional-club filter."
   ],
   "counts": {
-    "total": 165,
+    "total": 166,
     "peer": 165,
     "SX": 0,
     "ready": 165
@@ -2571,6 +2571,74 @@
         "path": "packs/dk/dk@1.0.0.json",
         "content_hash": "sha256:5cef577d4c398172496e86f2d2abd93dc697b2ec9201f76c12bac1101c1d178a",
         "source_commit": "f5b99b7c5e3214050b2a5738844298bfb639aaa5",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "ec",
+      "country": "EC",
+      "subdivision": null,
+      "names": {
+        "en": "Ecuador",
+        "es": "Ecuador",
+        "fr": "Équateur"
+      },
+      "deposit_languages": [
+        "es"
+      ],
+      "languages": {
+        "official": [
+          "es"
+        ],
+        "default": "es",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Ley Orgánica de Economía Popular y Solidaria (LOEPS) — Organic Law on the Popular and Solidarity Economy",
+          "url": "https://www.seps.gob.ec/wp-content/uploads/LEY-ORGANICA-DE-ECONOMIA-POPULAR-Y-SOLIDARIA-1.pdf"
+        },
+        "ui_ready": true,
+        "doc_ready": false,
+        "fallback": ""
+      },
+      "ui_languages": [
+        "es",
+        "en",
+        "fr"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "EC",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": null,
+      "maintainer_status": "maintained",
+      "law_name": "Ley Orgánica de Economía Popular y Solidaria (LOEPS) — Organic Law on the Popular and Solidarity Economy",
+      "source_url": "https://www.seps.gob.ec/wp-content/uploads/LEY-ORGANICA-DE-ECONOMIA-POPULAR-Y-SOLIDARIA-1.pdf",
+      "legal_system": "civil_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/ec/ec@1.0.0.json",
+        "content_hash": "sha256:1b4e00c08a7170414057d85b2488ba7facf65f4607c07fdcf56776c5d2b29126",
+        "source_commit": "2f7b14f445242d823c687751e7c303ff12a95bb1",
         "readiness": {
           "status": "ready",
           "missing": []
