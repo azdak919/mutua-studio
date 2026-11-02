@@ -430,6 +430,53 @@
           "label": "Organismos extraterritoriales"
         }
       ]
+    },
+    "national_law": {
+      "_source": {
+        "title": "Ley 5/1998, de 18 de diciembre, de Cooperativas de Galicia",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-6940"
+      },
+      "registration": {
+        "es": "Otorguen la escritura pública de constitución e inscríbanla en el Registro de Cooperativas de Galicia; con la inscripción la cooperativa adquiere personalidad jurídica.",
+        "fr": "Passez l’acte public de constitution et inscrivez-le au Registre des coopératives de la communauté (Galice) ; l’inscription donne la personnalité juridique.",
+        "en": "Execute the public deed of incorporation and register it in the Galicia Registry of Co-operatives; registration confers legal personality."
+      },
+      "rules": [
+        {
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-6940",
+          "es": "Esta cooperativa se rige por la Ley 5/1998, de 18 de diciembre, de Cooperativas de Galicia, aplicable a las cooperativas cuya actividad cooperativizada se desarrolla principalmente en Galicia.",
+          "fr": "Cette coopérative est régie par la Ley 5/1998, de 18 de diciembre, de Cooperativas de Galicia, qui s’applique aux coopératives dont l’activité coopérative se déroule principalement en Galice.",
+          "en": "This co-operative is governed by Ley 5/1998, de 18 de diciembre, de Cooperativas de Galicia, which applies to co-operatives whose co-operative activity takes place mainly in Galicia."
+        },
+        {
+          "ref": "art. 7",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-6940",
+          "es": "La cooperativa de primer grado está integrada, al menos, por 2 personas socias.",
+          "fr": "La coopérative de premier degré compte au moins 2 associés.",
+          "en": "A first-tier co-operative has at least 2 members."
+        },
+        {
+          "ref": "art. 43",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-6940",
+          "es": "El consejo rector tiene, como mínimo, 3 miembros.",
+          "fr": "Le conseil d’administration (consejo rector) compte au moins 3 membres.",
+          "en": "The governing board (consejo rector) has at least 3 members."
+        },
+        {
+          "ref": "art. 41",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-6940",
+          "es": "Con 9 personas socias o menos, los estatutos pueden prever un administrador único.",
+          "fr": "Avec 9 associés ou moins, les statuts peuvent prévoir un administrateur unique.",
+          "en": "With 9 members or fewer, the articles may provide for a sole administrator."
+        },
+        {
+          "ref": "art. 34",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-6940",
+          "es": "La asamblea general se convoca con una antelación mínima de 15 días.",
+          "fr": "L’assemblée générale est convoquée au moins 15 jours à l’avance.",
+          "en": "The general assembly is called at least 15 days in advance."
+        }
+      ]
     }
   },
   "types": [
@@ -733,5 +780,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:4799ad2ba345b16c04a0a4baa922baa5ee33547111ce32178d60d0577e696f56"
+  "contentHash": "sha256:4c1ba2733fdcdbd9b89996ba8be94b274e5b972d5a96c02895cc396c8ba244a1"
 }
