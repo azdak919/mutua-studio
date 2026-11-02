@@ -8959,7 +8959,7 @@
       "last_verified": null,
       "maintainer_status": "maintained",
       "law_name": "M.G.L. chapter 157",
-      "source_url": "https://malegislature.gov/",
+      "source_url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter157/Section1",
       "legal_system": "common_law",
       "publication": {
         "visible_in_atlas": true,
@@ -8967,16 +8967,16 @@
       },
       "pack": {
         "path": "packs/us-ma/us-ma@1.0.0.json",
-        "content_hash": "sha256:b22aadf7ed33c60bfca3c11220a88b0568e49f525a2e3f5cc7cb18942866c3a1",
-        "source_commit": "c0dffebf7ae7bbb1a31addd067dd91e5bbdfea8a",
+        "content_hash": "sha256:89cb3713fe5da2a94be921572b614d213c0cce08f5446e90cb5dd8e14027a852",
+        "source_commit": "c54786d7d7f3715b25e47210609f38bcd5bb4c34",
         "readiness": {
           "status": "ready",
           "missing": []
         },
         "depth_signal": {
-          "label": "base",
-          "label_fr": "structure de base",
-          "label_en": "base structure",
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
           "signals": {
             "concordance": false,
             "statuts": false,

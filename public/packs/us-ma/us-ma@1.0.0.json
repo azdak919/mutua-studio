@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "c0dffebf7ae7bbb1a31addd067dd91e5bbdfea8a",
-  "generatedAt": "2026-11-02T04:53:41Z",
+  "sourceCommit": "c54786d7d7f3715b25e47210609f38bcd5bb4c34",
+  "generatedAt": "2026-11-02T18:28:13Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "US/MA",
@@ -18,14 +18,14 @@
   "countryName_en": "United States",
   "law": {
     "name": "M.G.L. chapter 157",
-    "source_url": "https://malegislature.gov/",
-    "registry": "Local co-operative registry (verify)",
-    "citation": "[TODO official citation]"
+    "source_url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter157/Section1",
+    "registry": "State secretary (Secretary of the Commonwealth)",
+    "citation": "Mass. Gen. Laws c. 157"
   },
   "legalSources": [
     {
       "name": "M.G.L. chapter 157",
-      "url": "https://malegislature.gov/"
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter157/Section1"
     }
   ],
   "lexicon": {
@@ -99,7 +99,48 @@
     },
     "ui": {
       "language": "en"
-    }
+    },
+    "legal_minimums": {
+      "_source": {
+        "title": "Massachusetts General Laws, chapter 157 (co-operative corporations)",
+        "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter157/Section3"
+      },
+      "founding_members_min": {
+        "value": 7,
+        "article": "M.G.L. c. 157, § 3"
+      }
+    },
+    "national_law": {
+      "_source": {
+        "title": "Massachusetts General Laws, chapter 157 (co-operative corporations)",
+        "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter157/Section3"
+      },
+      "registration": {
+        "en": "The corporation is formed as provided in chapter 156B, with shares having par value (c. 157, § 3); its articles of organization are filed with the state secretary, who issues the certificate of incorporation (c. 157, § 9).",
+        "fr": "La société est constituée selon le chapitre 156B, avec des parts à valeur nominale (c. 157, § 3) ; ses statuts constitutifs (articles of organization) sont déposés auprès du secrétaire d’État, qui délivre le certificat de constitution (c. 157, § 9)."
+      },
+      "rules": [
+        {
+          "ref": "c. 157, § 3",
+          "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter157/Section3",
+          "en": "Seven or more persons, residents of the commonwealth, may associate themselves as a corporation to conduct any agricultural, dairy or mercantile business on the co-operative plan; the word “co-operative” shall form a part of the name.",
+          "fr": "Sept personnes ou plus, résidant dans le Commonwealth, peuvent s’associer en société pour exercer une activité agricole, laitière ou commerciale selon le principe coopératif ; le mot « co-operative » doit figurer dans la dénomination."
+        },
+        {
+          "ref": "c. 157, § 4",
+          "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter157/Section4",
+          "en": "No stockholder shall own shares of a greater par value than one tenth of the total par value of the capital stock issued and outstanding, nor shall any member be entitled to more than one vote on any subject.",
+          "fr": "Aucun associé ne peut détenir des parts d’une valeur nominale supérieure au dixième du capital émis, et aucun membre n’a droit à plus d’une voix sur une question."
+        },
+        {
+          "ref": "c. 157, § 6",
+          "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXII/Chapter157/Section6",
+          "en": "The directors shall set aside annually not less than ten per cent of net profits for a reserve fund until it equals not less than thirty per cent of the paid-up capital stock; the remainder may be distributed by a uniform dividend upon purchases.",
+          "fr": "Les administrateurs affectent chaque année au moins dix pour cent des bénéfices nets à un fonds de réserve, jusqu’à ce qu’il atteigne au moins trente pour cent du capital libéré ; le solde peut être réparti par une ristourne uniforme sur les achats."
+        }
+      ]
+    },
+    "registry_label": "State secretary (Secretary of the Commonwealth)"
   },
   "types": [
     {
@@ -181,9 +222,9 @@
     "missing": []
   },
   "depthSignal": {
-    "label": "base",
-    "label_fr": "structure de base",
-    "label_en": "base structure",
+    "label": "enriched",
+    "label_fr": "données locales enrichies",
+    "label_en": "locally enriched data",
     "signals": {
       "concordance": false,
       "statuts": false,
@@ -191,5 +232,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:b22aadf7ed33c60bfca3c11220a88b0568e49f525a2e3f5cc7cb18942866c3a1"
+  "contentHash": "sha256:89cb3713fe5da2a94be921572b614d213c0cce08f5446e90cb5dd8e14027a852"
 }
