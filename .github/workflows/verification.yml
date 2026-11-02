@@ -99,6 +99,10 @@ jobs:
         env:
           MUTUA_TEST_BASE: http://127.0.0.1:${{ env.CI_PORT }}
         run: node tests/e2e/texas.mjs
+      - name: E2E SCE siège Allemagne (règlement 1435/2003 + SCEAG)
+        env:
+          MUTUA_TEST_BASE: http://127.0.0.1:${{ env.CI_PORT }}
+        run: node tests/e2e/sce-seat.mjs
       - name: E2E Équateur (statuts en espagnol, LOEPS)
         env:
           MUTUA_TEST_BASE: http://127.0.0.1:${{ env.CI_PORT }}

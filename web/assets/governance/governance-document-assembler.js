@@ -962,6 +962,21 @@
         : []),
     };
 
+    // SCE : loi de l'État du siège (règlement (CE) no 1435/2003, art. 8), règles sourcées de la feuille.
+    function seatBlocks(seat) {
+      if (!seat || !seat.law) return [];
+      var L = function (r) { return (fr && r.fr) || r.en || ''; };
+      var name = (fr && seat.name_fr) || seat.name_en || seat.code;
+      var out2 = [P((fr ? 'Siège : ' : 'Registered office: ') + name + '. ' +
+        (fr ? 'En complément du règlement, la loi de l’État du siège s’applique (art. 8) : ' : 'In addition to the Regulation, the law of the seat state applies (art. 8): ') +
+        seat.law + (seat.citation ? ' (' + seat.citation + ')' : '') + '.')];
+      if (seat.url) out2.push(P((fr ? 'Texte officiel de la loi du siège : ' : 'Official text of the seat-state law: ') + seat.url));
+      (seat.eu_rules || []).concat(seat.rules || []).forEach(function (r) {
+        var s = L(r); if (s) out2.push(P(s + (r.ref ? ' (' + r.ref + ')' : '')));
+      });
+      return out2;
+    }
+
     out.legal_framework = {
       title: DI.pick(fr, 'Applicable law'),
       blocks: [
@@ -970,7 +985,7 @@
           ? P(DI.pick(fr, 'Official text: ') + (packMeta.officialSource || packMeta.sourceUrl))
           : null,
         P(DI.pickF(fr, 'Text consulted on {d}.', { d: localizedDate(ctx.generatedAt, lang) })),
-      ].filter(Boolean).concat((ctx.profile.mandatory_notices || []).map(function (n) {
+      ].filter(Boolean).concat(seatBlocks(packMeta.seat)).concat((ctx.profile.mandatory_notices || []).map(function (n) {
         return CO('local_law', n);
       })),
     };

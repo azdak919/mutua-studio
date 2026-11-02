@@ -1,0 +1,49 @@
+/** SPDX-License-Identifier: AGPL-3.0-only
+ * Bout en bout — SCE (eu-sce) avec siège en Allemagne (?seat=DE) : le questionnaire porte le siège,
+ * le document cite le règlement (CE) no 1435/2003 ET la loi du siège (SCEAG, art. 8), avec les
+ * règles sourcées : cinq fondateurs dans deux États (art. 2(1)), capital ≥ 30 000 € (art. 3(2)),
+ * registre des coopératives et fédération de révision (§ 3 SCEAG).
+ * Usage : MUTUA_TEST_BASE=http://127.0.0.1:4390 node tests/e2e/sce-seat.mjs [capture.png]
+ */
+import { chromium } from 'playwright';
+import { nextStep, stepCount, runOrientation } from './flow.mjs';
+
+const base = process.env.MUTUA_TEST_BASE || 'http://127.0.0.1:4181';
+const shot = process.argv[2];
+const browser = await chromium.launch();
+const page = await (await browser.newContext({ viewport: { width: 1280, height: 900 } })).newPage();
+const errors = [];
+page.on('pageerror', e => errors.push(e.message));
+const fails = [];
+const FOUNDERS = ['Anna Weber', 'Ben Koch', 'Clara Rossi', 'Dario Bianchi', 'Eva Jansen', 'Finn Wolf'].map(x => x + '; 1').join('\n');
+try {
+  await page.goto(base + '/web/generate.html?jur=eu-sce&seat=DE', { waitUntil: 'networkidle', timeout: 30_000 });
+  await page.locator('body.pack-ready').waitFor({ timeout: 20_000 });
+  await page.locator('#sce-seat').waitFor({ state: 'attached', timeout: 10_000 });
+  if (await page.locator('#sce-seat').inputValue() !== 'DE') fails.push('siège DE non présélectionné');
+  const n = await stepCount(page);
+  let orient = null;
+  for (let i = 0; i < n - 1; i += 1) {
+    if (!orient) orient = await runOrientation(page);
+    const ok = await nextStep(page, { 'siege-ville': 'Berlin', 'coop-name': 'Europa Genossenschaft SCE', domaine: 'production locale', fondateurs: FOUNDERS });
+    if (!ok) { fails.push(`bloqué à l'étape ${i + 1}`); break; }
+  }
+  await page.waitForFunction(() => !!window.__mutuaMasterDoc, null, { timeout: 10_000 });
+  const t = await page.evaluate(() => window.GovernanceDocumentAssembler.treeToHtml(window.__mutuaMasterDoc).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '));
+  if (!/1435\/2003/.test(t)) fails.push('règlement 1435/2003 non cité');
+  if (!/SCEAG/.test(t)) fails.push('loi du siège (SCEAG) non citée');
+  if (!/art\. 8/.test(t)) fails.push('art. 8 (loi du siège) absent');
+  if (!/gesetze-im-internet\.de\/sceag/.test(t)) fails.push('source officielle SCEAG absente');
+  if (!/30[  ,.]?000/.test(t) || !/art\. 3\(2\)/.test(t)) fails.push('capital minimum 30 000 € (art. 3(2)) absent');
+  if (!/art\. 2\(1\)/.test(t)) fails.push('cinq fondateurs dans deux États (art. 2(1)) absent');
+  if (!/Genossenschaftsregister/.test(t) || !/Prüfungsverband/.test(t)) fails.push('§ 3 SCEAG (registre, fédération de révision) absent');
+  if (/\{\{|\bundefined\b|\bNaN\b|\bTODO\b/.test(t)) fails.push('trou de modèle');
+  if (shot) {
+    const prev = page.locator('#preview, .preview, [data-preview], #document-preview').first();
+    await (await prev.count() ? prev : page).screenshot({ path: shot });
+  }
+} catch (e) { fails.push(e.message); }
+if (errors.length) fails.push(...errors.map(e => 'erreur JS : ' + e));
+await browser.close();
+if (fails.length) { console.error('✗ eu-sce · DE\n  ' + fails.join('\n  ')); process.exit(1); }
+console.log('✓ eu-sce · DE — règlement 1435/2003 + SCEAG (art. 8), règles sourcées');
