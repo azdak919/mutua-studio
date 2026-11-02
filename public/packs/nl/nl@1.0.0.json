@@ -100,6 +100,50 @@
     },
     "ui": {
       "language": "nl"
+    },
+    "legal_minimums": {
+      "_source": {
+        "title": "Burgerlijk Wetboek Boek 2",
+        "url": "https://wetten.overheid.nl/BWBR0003045/"
+      },
+      "founding_members_min": {
+        "value": 2,
+        "article": "art. 2:54 lid 1 BW (meerzijdige rechtshandeling)"
+      }
+    },
+    "national_law": {
+      "_source": {
+        "title": "Burgerlijk Wetboek Boek 2, Titel 3",
+        "url": "https://wetten.overheid.nl/BWBR0003045/"
+      },
+      "registration": {
+        "nl": "Laat de coöperatie bij notariële akte oprichten (art. 2:53 en 2:54 BW) en leg bij de inschrijving in het handelsregister een door het bestuur gewaarmerkt afschrift van de ledenlijst neer (art. 2:61 BW).",
+        "fr": "Faites constituer la coopérative par acte notarié (art. 2:53 et 2:54 BW) et déposez la liste des membres au registre du commerce lors de l’inscription (art. 2:61 BW).",
+        "en": "Have the co-operative incorporated by notarial deed (art. 2:53 and 2:54 BW) and file a board-certified copy of the member list with the trade register on registration (art. 2:61 BW)."
+      },
+      "rules": [
+        {
+          "ref": "art. 2:53 lid 1 BW",
+          "url": "https://wetten.overheid.nl/jci1.3:c:BWBR0003045&boek=2&titeldeel=3&artikel=53&z=2026-07-01&g=2026-07-01",
+          "nl": "De coöperatie is een bij notariële akte opgerichte vereniging die ten doel heeft in bepaalde stoffelijke behoeften van haar leden te voorzien krachtens overeenkomsten met hen.",
+          "fr": "La coopérative est une association constituée par acte notarié, qui pourvoit à des besoins matériels de ses membres par des contrats conclus avec eux.",
+          "en": "The co-operative is an association incorporated by notarial deed to meet material needs of its members under contracts with them."
+        },
+        {
+          "ref": "art. 2:54 lid 2 en 2:56 BW",
+          "url": "https://wetten.overheid.nl/jci1.3:c:BWBR0003045&boek=2&titeldeel=3&artikel=56&z=2026-07-01&g=2026-07-01",
+          "nl": "De naam van de coöperatie bevat het woord „coöperatief” en draagt aan het slot de letters W.A., B.A. of U.A.; deze statuten sluiten iedere verplichting van leden of oud-leden om in een tekort bij te dragen uit (U.A.).",
+          "fr": "Le nom contient le mot « coöperatief » et se termine par W.A., B.A. ou U.A. ; ces statuts excluent toute contribution des membres au déficit (U.A.).",
+          "en": "The name contains the word “coöperatief” and ends with W.A., B.A. or U.A.; these statutes exclude any member contribution to a deficit (U.A.)."
+        },
+        {
+          "ref": "art. 2:23b lid 1 BW",
+          "url": "https://wetten.overheid.nl/jci1.3:c:BWBR0003045&boek=2&titeldeel=1&artikel=23b&z=2026-07-01&g=2026-07-01",
+          "nl": "Het batig saldo na vereffening gaat naar degenen die de statuten aanwijzen; deze statuten wijzen het toe aan het doel van de coöperatie en niet aan de leden.",
+          "fr": "Le boni de liquidation va à ceux que désignent les statuts ; ces statuts l’affectent au but de la coopérative, pas aux membres.",
+          "en": "The liquidation surplus goes to those named in the statutes; these statutes assign it to the purpose of the co-operative, not to members."
+        }
+      ]
     }
   },
   "types": [
@@ -190,5 +234,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:c3dadac7a27ea9fe03fdfe1ab8dad616c0ab451906ef20cc8e62f3e75f7bc34d"
+  "contentHash": "sha256:511539f0f7a938c3944ed01a938c38bd6dba05e024b4249b9057cc823b590205"
 }

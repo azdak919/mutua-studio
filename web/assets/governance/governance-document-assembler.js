@@ -927,7 +927,7 @@
           'Read this document together and adjust it if needed.',
           'Hold the founding assembly: adopt the statutes, elect the board, sign (article on adoption).',
           'File the statutes with the co-operative registry and open the bank account.',
-        ])),
+        ]).map(function (x, i) { return i === 2 ? nationalText(packMeta.nationalLaw && packMeta.nationalLaw.registration) || x : x; })),
       ],
     };
 
@@ -963,6 +963,16 @@
     };
 
     // SCE : loi de l'État du siège (règlement (CE) no 1435/2003, art. 8), règles sourcées de la feuille.
+    /** Texte d'une règle de la loi nationale (form_options.national_law), dans la langue du document. */
+    function nationalText(r) {
+      if (!r) return '';
+      return r[lang] || (fr && r.fr) || (lang === 'en' ? r.en : '') || '';
+    }
+    function nationalBlocks(nl) {
+      if (!nl || !nl.rules) return [];
+      return nl.rules.map(function (r) { var s = nationalText(r); return s ? P(r.ref ? s.replace(/\.$/, '') + ' (' + r.ref + ').' : s) : null; }).filter(Boolean);
+    }
+
     function seatBlocks(seat) {
       if (!seat || !seat.law) return [];
       var L = function (r) { return (fr && r.fr) || r.en || ''; };
@@ -985,7 +995,7 @@
           ? P(DI.pick(fr, 'Official text: ') + (packMeta.officialSource || packMeta.sourceUrl))
           : null,
         P(DI.pickF(fr, 'Text consulted on {d}.', { d: localizedDate(ctx.generatedAt, lang) })),
-      ].filter(Boolean).concat(seatBlocks(packMeta.seat)).concat((ctx.profile.mandatory_notices || []).map(function (n) {
+      ].filter(Boolean).concat(seatBlocks(packMeta.seat)).concat(nationalBlocks(packMeta.nationalLaw)).concat((ctx.profile.mandatory_notices || []).map(function (n) {
         return CO('local_law', n);
       })),
     };

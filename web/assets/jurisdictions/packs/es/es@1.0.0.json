@@ -387,6 +387,40 @@
           "label": "Organismos extraterritoriales"
         }
       ]
+    },
+    "national_law": {
+      "_source": {
+        "title": "Ley 27/1999, de 16 de julio, de Cooperativas",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-15681"
+      },
+      "registration": {
+        "es": "Otorguen la escritura pública de constitución e inscríbanla en el Registro de Sociedades Cooperativas; con la inscripción la cooperativa adquiere personalidad jurídica (art. 7).",
+        "fr": "Passez l’acte public de constitution et inscrivez-le au Registre des sociétés coopératives ; l’inscription donne la personnalité juridique (art. 7).",
+        "en": "Execute the public deed of incorporation and register it in the Registry of Co-operative Societies; registration confers legal personality (art. 7)."
+      },
+      "rules": [
+        {
+          "ref": "art. 2",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-15681",
+          "es": "Esta ley estatal se aplica a las cooperativas que desarrollan su actividad cooperativizada en varias comunidades autónomas sin carácter principal en ninguna de ellas, o principalmente en Ceuta y Melilla; en los demás casos rige la ley de la comunidad autónoma.",
+          "fr": "Cette loi de l’État s’applique aux coopératives actives dans plusieurs communautés autonomes sans activité principale dans l’une d’elles, ou principalement à Ceuta et Melilla ; sinon, la loi de la communauté autonome s’applique.",
+          "en": "This State law applies to co-operatives active in several autonomous communities without a principal one, or mainly in Ceuta and Melilla; otherwise the autonomous community law applies."
+        },
+        {
+          "ref": "art. 8",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-15681",
+          "es": "La cooperativa de primer grado está integrada, al menos, por tres socios.",
+          "fr": "La coopérative de premier degré compte au moins trois associés.",
+          "en": "A first-tier co-operative has at least three members."
+        },
+        {
+          "ref": "art. 58.1",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1999-15681",
+          "es": "De los excedentes se destina, al menos, el 20 por 100 al fondo de reserva obligatorio y el 5 por 100 al fondo de educación y promoción.",
+          "fr": "Au moins 20 % des excédents vont au fonds de réserve obligatoire et 5 % au fonds d’éducation et de promotion.",
+          "en": "At least 20% of surplus goes to the mandatory reserve fund and 5% to the education and promotion fund."
+        }
+      ]
     }
   },
   "types": [
@@ -645,5 +679,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:c27d609bdff5f7652c639ae4383b2675caf2f3b4528cfc8a602c3812413076f0"
+  "contentHash": "sha256:ebb548c1e2ff30f9b739fbe6a4154aa8512d946d20d0019e36b826f7e04873ab"
 }

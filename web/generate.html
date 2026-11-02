@@ -757,6 +757,7 @@ window.addEventListener('DOMContentLoaded', function () {
           (pack.legalSources && pack.legalSources[0] && pack.legalSources[0].url) || '',
         sourceUrl: (pack.law && pack.law.source_url) || '',
         seat: (window.MutuaSceSeat && MutuaSceSeat.current(pack)) || null,
+        nationalLaw: (pack.formOptions && pack.formOptions.national_law) || null,
         survival: window.MutuaSurvival ? MutuaSurvival.resolve(jur, {
           reservePct: Number((document.getElementById('reserve-pct') || {}).value),
           redemptionYears: Number((document.getElementById('rachat-annees') || {}).value),
