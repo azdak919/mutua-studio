@@ -10526,7 +10526,7 @@
         "basis": "language_of_the_law",
         "source": {
           "title": "Texas Business Organizations Code — Cooperative Associations",
-          "url": "https://capitol.texas.gov/"
+          "url": "https://statutes.capitol.texas.gov/Docs/BO/htm/BO.251.htm"
         },
         "ui_ready": true,
         "doc_ready": true,
@@ -10545,7 +10545,7 @@
       "last_verified": null,
       "maintainer_status": "maintained",
       "law_name": "Texas Business Organizations Code — Cooperative Associations",
-      "source_url": "https://capitol.texas.gov/",
+      "source_url": "https://statutes.capitol.texas.gov/Docs/BO/htm/BO.251.htm",
       "legal_system": "common_law",
       "publication": {
         "visible_in_atlas": true,
@@ -10553,19 +10553,19 @@
       },
       "pack": {
         "path": "packs/us-tx/us-tx@1.0.0.json",
-        "content_hash": "sha256:330481ef777d565235a339ad9899638839e4039eeb88d0961ff5dcdfc79b2b1e",
-        "source_commit": "f5b99b7c5e3214050b2a5738844298bfb639aaa5",
+        "content_hash": "sha256:749ceb64dcd8186f32f7a4befe116a49aa13fa75035f979f924fd3fe51edfccd",
+        "source_commit": "058c5fdf5ce48e5507cf0b764bc4f523659802e4",
         "readiness": {
           "status": "ready",
           "missing": []
         },
         "depth_signal": {
-          "label": "base",
-          "label_fr": "structure de base",
-          "label_en": "base structure",
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
           "signals": {
-            "concordance": false,
-            "statuts": false,
+            "concordance": true,
+            "statuts": true,
             "intent_map": false,
             "form_options": true
           }
