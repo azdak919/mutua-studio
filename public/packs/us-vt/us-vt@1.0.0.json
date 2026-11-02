@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "c0dffebf7ae7bbb1a31addd067dd91e5bbdfea8a",
-  "generatedAt": "2026-11-02T04:53:41Z",
+  "sourceCommit": "5e030bf8bb46785b6103cdc53bc0248c2181f246",
+  "generatedAt": "2026-11-02T19:08:58Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "US/VT",
@@ -18,14 +18,14 @@
   "countryName_en": "United States",
   "law": {
     "name": "11 V.S.A. chapters 7 and 8",
-    "source_url": "https://legislature.vermont.gov/",
+    "source_url": "https://legislature.vermont.gov/statutes/section/11/007/00981",
     "registry": "Local co-operative registry (verify)",
-    "citation": "[TODO official citation]"
+    "citation": "11 V.S.A. § 981; 11 V.S.A. ch. 8"
   },
   "legalSources": [
     {
       "name": "11 V.S.A. chapters 7 and 8",
-      "url": "https://legislature.vermont.gov/"
+      "url": "https://legislature.vermont.gov/statutes/section/11/007/00981"
     }
   ],
   "lexicon": {
@@ -127,6 +127,48 @@
     },
     "ui": {
       "language": "en"
+    },
+    "national_law": {
+      "_source": {
+        "title": "11 V.S.A. chapters 7 and 8",
+        "url": "https://legislature.vermont.gov/statutes/section/11/007/00981"
+      },
+      "registration": {
+        "en": "The corporation is formed under Title 11A; a general cooperative must include the provisions of 11 V.S.A. § 981 in its articles of incorporation, and a worker cooperative so elects in its articles (11 V.S.A. § 1083).",
+        "fr": "La société est constituée selon le titre 11A ; une coopérative générale doit inscrire dans ses statuts les clauses de 11 V.S.A. § 981, et une coopérative de travailleurs l’indique dans ses statuts (11 V.S.A. § 1083)."
+      },
+      "rules": [
+        {
+          "ref": "11 V.S.A. § 981",
+          "url": "https://legislature.vermont.gov/statutes/section/11/007/00981",
+          "en": "Each shareholder shall have only one vote in all matters pertaining to the management of the corporation.",
+          "fr": "Chaque associé n’a qu’une voix pour toute question relative à la gestion de la société."
+        },
+        {
+          "ref": "11 V.S.A. § 981",
+          "url": "https://legislature.vermont.gov/statutes/section/11/007/00981",
+          "en": "There shall be set aside annually not less than ten percent of the net profits for a reserve fund until it equals not less than 50 percent of the paid up capital stock.",
+          "fr": "Au moins dix pour cent des bénéfices nets sont mis en réserve chaque année jusqu’à atteindre au moins 50 pour cent du capital libéré."
+        },
+        {
+          "ref": "11 V.S.A. § 981",
+          "url": "https://legislature.vermont.gov/statutes/section/11/007/00981",
+          "en": "Not more than ten percent of the capital stock shall be owned by any one member.",
+          "fr": "Aucun membre ne peut détenir plus de dix pour cent du capital."
+        },
+        {
+          "ref": "11 V.S.A. § 1086",
+          "url": "https://legislature.vermont.gov/statutes/section/11/008/01086",
+          "en": "No person may be accepted as a member of a worker cooperative unless employed by it on a regular full-time or part-time basis.",
+          "fr": "Nul ne peut devenir membre d’une coopérative de travailleurs sans y être employé à temps plein ou partiel régulier."
+        },
+        {
+          "ref": "11 V.S.A. § 1089",
+          "url": "https://legislature.vermont.gov/statutes/section/11/008/01089",
+          "en": "Nonmembers may serve as directors of a worker cooperative, but at no time shall there be a majority of nonmember directors.",
+          "fr": "Des non-membres peuvent siéger au conseil d’une coopérative de travailleurs, sans jamais y être majoritaires."
+        }
+      ]
     }
   },
   "types": [
@@ -237,9 +279,9 @@
     "missing": []
   },
   "depthSignal": {
-    "label": "base",
-    "label_fr": "structure de base",
-    "label_en": "base structure",
+    "label": "enriched",
+    "label_fr": "données locales enrichies",
+    "label_en": "locally enriched data",
     "signals": {
       "concordance": false,
       "statuts": false,
@@ -247,5 +289,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:146d94f67210a070f34ea130e9581e7e3ed4c744a463a9f18f0a5af9be410c96"
+  "contentHash": "sha256:e7da470b739173f03da6b9727e4930d0a479315df7d14c7d438132d91fe64825"
 }
