@@ -1,0 +1,23 @@
+# Chantiers ouverts — mutua-studio
+
+Fichier de passation entre IA (Claude Code, Codex, Cursor, OpenCode…). Détails dans les issues étiquetées `chantier`.
+
+## Index
+- [SCE selon l'État du siège (paramètre `seat`)](https://github.com/azdak919/mutua-studio/issues/240)
+- [Texas : conseil sous le minimum légal de 5](https://github.com/azdak919/mutua-studio/issues/241)
+- [Équateur : statuts en espagnol (en cours)](https://github.com/azdak919/mutua-studio/issues/242)
+
+## Règles de travail (obligatoires pour toute IA)
+- Commits signés `Azdak <azdak-qc@proton.me>` avec `git commit -s`.
+- Ajouter les fichiers un par un ; jamais `git add -A` ni `git add .`.
+- Aucun force-push, aucune réécriture d'historique.
+- Ne jamais fusionner si la CI est rouge.
+- Ne jamais désactiver un workflow.
+- Captures d'aperçu avant de fusionner une refonte visuelle.
+- Contenu juridique : sources officielles uniquement, jamais inventé.
+- Secrets uniquement dans les secrets GitHub, jamais dans le code.
+- Aucun dépôt rendu public sans l'accord du propriétaire.
+- Ne pas toucher aux branches ou PR d'un autre agent en cours de travail.
+
+## Tenir à jour
+Quand un chantier avance ou se termine : cocher la liste de l'issue, fermer l'issue, et mettre à jour cet index dans le même PR.
