@@ -35,6 +35,9 @@ const CASES = {
   pt: { city: 'Lisboa', name: 'Cooperativa Tejo, CRL', law: /Lei n\.º 119\/2015/, src: /diariodarepublica\.pt\/dr\/detalhe\/lei\/119-2015-70139955/,
     rules: [/não pode ser inferior a três/, /presidente e dois vogais/, /15 dias de antecedência/, /cinco por cento/, /personalidade jurídica com o registo/],
     native: /Estatutos/, gloss: /co-operative registry|Applicable law|\(verify\)/ },
+  'us-ma': { city: 'Boston', name: 'Boston Food Co-operative', lang: 'en', keep: true, law: /M\.G\.L\. chapter 157/, src: /malegislature\.gov\/Laws\/GeneralLaws\/PartI\/TitleXXII\/Chapter157/,
+    rules: [/Seven or more persons/, /one tenth of the total par value/, /not less than ten per cent of its net profits|not less than ten per cent of net profits/, /chapter 156B/, /state secretary/],
+    native: /By-?laws|Articles/i, gloss: /co-operative registry \(verify\)|Local co-operative statute|\(verify\)|TODO official/ },
 };
 const only = process.env.JUR ? process.env.JUR.split(',') : Object.keys(CASES);
 const browser = await chromium.launch();
@@ -52,7 +55,7 @@ for (const key of only) {
       if (!orient) orient = await runOrientation(page);
       if (!(await nextStep(page, { 'siege-ville': c.city, 'coop-name': c.name, domaine: 'produzione locale', fondateurs: FOUNDERS }))) { fails.push(`${key} : bloqué à l'étape ${i + 1}`); break; }
     }
-    if (want !== jur) {
+    if (want !== jur && !c.keep) {
       await page.locator('#doc-primary-lang').selectOption(want, { force: true });
       await page.waitForFunction((l) => window.__mutuaMasterDoc && window.__mutuaMasterDoc.lang === l, want, { timeout: 10_000 }).catch(() => {});
     }
