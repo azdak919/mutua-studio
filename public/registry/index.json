@@ -2017,16 +2017,16 @@
       },
       "pack": {
         "path": "packs/ch/ch@1.0.0.json",
-        "content_hash": "sha256:853a64056d2c0f3e38286ef4a986373400f91b025a1d2dc4607889ab936e73e2",
-        "source_commit": "c0dffebf7ae7bbb1a31addd067dd91e5bbdfea8a",
+        "content_hash": "sha256:8f08c474a35a884649a55d75156f4877ce0f4a7c92baa184acf7a63f36a13a5f",
+        "source_commit": "5e030bf8bb46785b6103cdc53bc0248c2181f246",
         "readiness": {
           "status": "ready",
           "missing": []
         },
         "depth_signal": {
-          "label": "base",
-          "label_fr": "structure de base",
-          "label_en": "base structure",
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
           "signals": {
             "concordance": false,
             "statuts": false,
@@ -6822,16 +6822,16 @@
       },
       "pack": {
         "path": "packs/pt/pt@1.0.0.json",
-        "content_hash": "sha256:00cd7d9d2e2e9a951bd07c99046ce5aea5ee5429562930c3c7a71f331fcfc203",
-        "source_commit": "c0dffebf7ae7bbb1a31addd067dd91e5bbdfea8a",
+        "content_hash": "sha256:7bf3e0140cecc2651a6b40e3fb39453a3737eadc04a94fd1dae0b1ffa2e82f01",
+        "source_commit": "5e030bf8bb46785b6103cdc53bc0248c2181f246",
         "readiness": {
           "status": "ready",
           "missing": []
         },
         "depth_signal": {
-          "label": "base",
-          "label_fr": "structure de base",
-          "label_en": "base structure",
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
           "signals": {
             "concordance": false,
             "statuts": false,
@@ -8032,7 +8032,7 @@
       "last_verified": null,
       "maintainer_status": "maintained",
       "law_name": "Connecticut — Cooperative Associations (Conn. Gen. Stat. ch. 595)",
-      "source_url": "https://www.cga.ct.gov/",
+      "source_url": "https://www.cga.ct.gov/current/pub/chap_595.htm#sec_33-183",
       "legal_system": "common_law",
       "publication": {
         "visible_in_atlas": true,
@@ -8040,16 +8040,16 @@
       },
       "pack": {
         "path": "packs/us-ct/us-ct@1.0.0.json",
-        "content_hash": "sha256:d1780c673efc81511bafcb3c1aa9986fa2269ce82f1f0431eea745a9644cc607",
-        "source_commit": "c0dffebf7ae7bbb1a31addd067dd91e5bbdfea8a",
+        "content_hash": "sha256:2b9e7335731447de0f1b8691a8035352d0a1c614ca17ffb07abd0a4551d6f397",
+        "source_commit": "5e030bf8bb46785b6103cdc53bc0248c2181f246",
         "readiness": {
           "status": "ready",
           "missing": []
         },
         "depth_signal": {
-          "label": "base",
-          "label_fr": "structure de base",
-          "label_en": "base structure",
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
           "signals": {
             "concordance": false,
             "statuts": false,
@@ -9091,7 +9091,7 @@
       "last_verified": null,
       "maintainer_status": "maintained",
       "law_name": "Cooperatives, 13 M.R.S. chapter 85 (subchapter 1, Consumer Cooperatives)",
-      "source_url": "https://legislature.maine.gov/",
+      "source_url": "https://legislature.maine.gov/statutes/13/title13sec1552.html",
       "legal_system": "common_law",
       "publication": {
         "visible_in_atlas": true,
@@ -9099,16 +9099,16 @@
       },
       "pack": {
         "path": "packs/us-me/us-me@1.0.0.json",
-        "content_hash": "sha256:311f8856e0c9d863541507520cc7723c6b4299af32ccb79d32557053b79f5a79",
-        "source_commit": "c0dffebf7ae7bbb1a31addd067dd91e5bbdfea8a",
+        "content_hash": "sha256:bc3653456cea091cadaaef10de0c2ff3c805884c89b193f4a51cddc6bdbcaaef",
+        "source_commit": "5e030bf8bb46785b6103cdc53bc0248c2181f246",
         "readiness": {
           "status": "ready",
           "missing": []
         },
         "depth_signal": {
-          "label": "base",
-          "label_fr": "structure de base",
-          "label_en": "base structure",
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
           "signals": {
             "concordance": false,
             "statuts": false,
@@ -9684,8 +9684,8 @@
       "current_pack_version": "1.0.0",
       "last_verified": null,
       "maintainer_status": "maintained",
-      "law_name": "N.H. RSA ch. 301-A — Consumers' Cooperative Associations",
-      "source_url": "https://www.gencourt.state.nh.us/",
+      "law_name": "N.H. RSA ch. 301 and 301-A — Cooperative Marketing and Consumers' Cooperative Associations",
+      "source_url": "https://gc.nh.gov/rsa/html/XXVII/301-A/301-A-2.htm",
       "legal_system": "common_law",
       "publication": {
         "visible_in_atlas": true,
@@ -9693,16 +9693,16 @@
       },
       "pack": {
         "path": "packs/us-nh/us-nh@1.0.0.json",
-        "content_hash": "sha256:3208739543e938e828ebd4c5b5c6b4b68833f77829d04f8dfde8ee2b3686a329",
-        "source_commit": "c0dffebf7ae7bbb1a31addd067dd91e5bbdfea8a",
+        "content_hash": "sha256:e5fbed3288a6537648dc0b9e0672e26c9ee749208c18af1857d2f591f7b0fc46",
+        "source_commit": "5e030bf8bb46785b6103cdc53bc0248c2181f246",
         "readiness": {
           "status": "ready",
           "missing": []
         },
         "depth_signal": {
-          "label": "base",
-          "label_fr": "structure de base",
-          "label_en": "base structure",
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
           "signals": {
             "concordance": false,
             "statuts": false,
@@ -10349,7 +10349,7 @@
       "last_verified": null,
       "maintainer_status": "maintained",
       "law_name": "R.I. Gen. Laws chs. 7-6.2 and 7-8 — Workers’ and Consumers’ Cooperatives",
-      "source_url": "https://www.rilegislature.gov/",
+      "source_url": "https://webserver.rilegislature.gov/Statutes/TITLE7/7-6.2/7-6.2-3.htm",
       "legal_system": "common_law",
       "publication": {
         "visible_in_atlas": true,
@@ -10357,16 +10357,16 @@
       },
       "pack": {
         "path": "packs/us-ri/us-ri@1.0.0.json",
-        "content_hash": "sha256:668974f129a2d83cbe4a3b247949b9644d6295a3eeae7702532b2617b50713f9",
-        "source_commit": "c0dffebf7ae7bbb1a31addd067dd91e5bbdfea8a",
+        "content_hash": "sha256:9551f8b6d4eb79693ffdedea90caa5f7bcf0eb02b4ceb5dfdc2ff38409d40726",
+        "source_commit": "5e030bf8bb46785b6103cdc53bc0248c2181f246",
         "readiness": {
           "status": "ready",
           "missing": []
         },
         "depth_signal": {
-          "label": "base",
-          "label_fr": "structure de base",
-          "label_en": "base structure",
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
           "signals": {
             "concordance": false,
             "statuts": false,
@@ -10811,7 +10811,7 @@
       "last_verified": null,
       "maintainer_status": "maintained",
       "law_name": "11 V.S.A. chapters 7 and 8",
-      "source_url": "https://legislature.vermont.gov/",
+      "source_url": "https://legislature.vermont.gov/statutes/section/11/007/00981",
       "legal_system": "common_law",
       "publication": {
         "visible_in_atlas": true,
@@ -10819,16 +10819,16 @@
       },
       "pack": {
         "path": "packs/us-vt/us-vt@1.0.0.json",
-        "content_hash": "sha256:146d94f67210a070f34ea130e9581e7e3ed4c744a463a9f18f0a5af9be410c96",
-        "source_commit": "c0dffebf7ae7bbb1a31addd067dd91e5bbdfea8a",
+        "content_hash": "sha256:e7da470b739173f03da6b9727e4930d0a479315df7d14c7d438132d91fe64825",
+        "source_commit": "5e030bf8bb46785b6103cdc53bc0248c2181f246",
         "readiness": {
           "status": "ready",
           "missing": []
         },
         "depth_signal": {
-          "label": "base",
-          "label_fr": "structure de base",
-          "label_en": "base structure",
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
           "signals": {
             "concordance": false,
             "statuts": false,

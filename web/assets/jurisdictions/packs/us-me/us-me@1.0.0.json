@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "c0dffebf7ae7bbb1a31addd067dd91e5bbdfea8a",
-  "generatedAt": "2026-11-02T04:53:41Z",
+  "sourceCommit": "5e030bf8bb46785b6103cdc53bc0248c2181f246",
+  "generatedAt": "2026-11-02T19:08:58Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "US/ME",
@@ -18,14 +18,14 @@
   "countryName_en": "United States",
   "law": {
     "name": "Cooperatives, 13 M.R.S. chapter 85 (subchapter 1, Consumer Cooperatives)",
-    "source_url": "https://legislature.maine.gov/",
+    "source_url": "https://legislature.maine.gov/statutes/13/title13sec1552.html",
     "registry": "Local co-operative registry (verify)",
-    "citation": "[TODO official citation]"
+    "citation": "13 M.R.S. §§ 1501-1735"
   },
   "legalSources": [
     {
       "name": "Cooperatives, 13 M.R.S. chapter 85 (subchapter 1, Consumer Cooperatives)",
-      "url": "https://legislature.maine.gov/"
+      "url": "https://legislature.maine.gov/statutes/13/title13sec1552.html"
     }
   ],
   "lexicon": {
@@ -99,6 +99,52 @@
     },
     "ui": {
       "language": "en"
+    },
+    "legal_minimums": {
+      "_source": {
+        "title": "Cooperatives, 13 M.R.S. chapter 85 (subchapter 1, Consumer Cooperatives)",
+        "url": "https://legislature.maine.gov/statutes/13/title13sec1552.html"
+      },
+      "founding_members_min": {
+        "value": 3,
+        "article": "13 M.R.S. § 1552"
+      }
+    },
+    "national_law": {
+      "_source": {
+        "title": "Cooperatives, 13 M.R.S. chapter 85 (subchapter 1, Consumer Cooperatives)",
+        "url": "https://legislature.maine.gov/statutes/13/title13sec1552.html"
+      },
+      "registration": {
+        "en": "Articles of incorporation are drawn up and filed as for business corporations under Title 13-C, with fees payable to the Secretary of State (13 M.R.S. § 1551).",
+        "fr": "Les statuts constitutifs sont rédigés et déposés comme pour une société par actions selon le titre 13-C, les droits étant payés au secrétaire d’État (13 M.R.S. § 1551)."
+      },
+      "rules": [
+        {
+          "ref": "13 M.R.S. § 1552",
+          "url": "https://legislature.maine.gov/statutes/13/title13sec1552.html",
+          "en": "Any 3 or more natural persons or 2 or more associations may incorporate under this subchapter.",
+          "fr": "Trois personnes physiques ou plus, ou deux associations ou plus, peuvent se constituer en société selon ce sous-chapitre."
+        },
+        {
+          "ref": "13 M.R.S. § 1601",
+          "url": "https://legislature.maine.gov/statutes/13/title13sec1601.html",
+          "en": "Each member of an association shall have one and only one vote.",
+          "fr": "Chaque membre de l’association dispose d’une voix et d’une seule."
+        },
+        {
+          "ref": "13 M.R.S. § 1556",
+          "url": "https://legislature.maine.gov/statutes/13/title13sec1556.html",
+          "en": "Regular meetings shall be held as prescribed in the bylaws, but at least once a year.",
+          "fr": "Les assemblées ordinaires se tiennent selon les règlements, au moins une fois par an."
+        },
+        {
+          "ref": "13 M.R.S. § 1645",
+          "url": "https://legislature.maine.gov/statutes/13/title13sec1645.html",
+          "en": "Not less than 10% of net savings shall be placed in a reserve fund until the fund equals at least 50% of the paid-up capital.",
+          "fr": "Au moins 10 % des excédents nets sont versés à un fonds de réserve jusqu’à ce qu’il atteigne au moins 50 % du capital libéré."
+        }
+      ]
     }
   },
   "types": [
@@ -180,9 +226,9 @@
     "missing": []
   },
   "depthSignal": {
-    "label": "base",
-    "label_fr": "structure de base",
-    "label_en": "base structure",
+    "label": "enriched",
+    "label_fr": "données locales enrichies",
+    "label_en": "locally enriched data",
     "signals": {
       "concordance": false,
       "statuts": false,
@@ -190,5 +236,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:311f8856e0c9d863541507520cc7723c6b4299af32ccb79d32557053b79f5a79"
+  "contentHash": "sha256:bc3653456cea091cadaaef10de0c2ff3c805884c89b193f4a51cddc6bdbcaaef"
 }

@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "f5b99b7c5e3214050b2a5738844298bfb639aaa5",
-  "generatedAt": "2026-11-01T00:38:30Z",
+  "sourceCommit": "5e030bf8bb46785b6103cdc53bc0248c2181f246",
+  "generatedAt": "2026-11-02T19:08:58Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "US/CT",
@@ -18,14 +18,14 @@
   "countryName_en": "United States",
   "law": {
     "name": "Connecticut — Cooperative Associations (Conn. Gen. Stat. ch. 595)",
-    "source_url": "https://www.cga.ct.gov/",
+    "source_url": "https://www.cga.ct.gov/current/pub/chap_595.htm#sec_33-183",
     "registry": "Local co-operative registry (verify)",
-    "citation": "[TODO official citation]"
+    "citation": "Conn. Gen. Stat. §§ 33-183 to 33-193"
   },
   "legalSources": [
     {
       "name": "Connecticut — Cooperative Associations (Conn. Gen. Stat. ch. 595)",
-      "url": "https://www.cga.ct.gov/"
+      "url": "https://www.cga.ct.gov/current/pub/chap_595.htm#sec_33-183"
     }
   ],
   "lexicon": {
@@ -99,6 +99,56 @@
     },
     "ui": {
       "language": "en"
+    },
+    "legal_minimums": {
+      "_source": {
+        "title": "Connecticut — Cooperative Associations (Conn. Gen. Stat. ch. 595)",
+        "url": "https://www.cga.ct.gov/current/pub/chap_595.htm#sec_33-183"
+      },
+      "founding_members_min": {
+        "value": 3,
+        "article": "Conn. Gen. Stat. § 33-183"
+      },
+      "board_min_seats": {
+        "value": 3,
+        "article": "Conn. Gen. Stat. § 33-185"
+      }
+    },
+    "national_law": {
+      "_source": {
+        "title": "Connecticut — Cooperative Associations (Conn. Gen. Stat. ch. 595)",
+        "url": "https://www.cga.ct.gov/current/pub/chap_595.htm#sec_33-183"
+      },
+      "registration": {
+        "en": "The written articles of association are filed in the office of the Secretary of the State, which approves them once the franchise tax is paid (Conn. Gen. Stat. § 33-183).",
+        "fr": "Les statuts (articles of association) écrits sont déposés au bureau du secrétaire de l’État, qui les approuve une fois la taxe de franchise payée (Conn. Gen. Stat. § 33-183)."
+      },
+      "rules": [
+        {
+          "ref": "Conn. Gen. Stat. § 33-183",
+          "url": "https://www.cga.ct.gov/current/pub/chap_595.htm#sec_33-183",
+          "en": "Three or more persons of lawful age and inhabitants of this state may, by written articles of association, associate themselves together.",
+          "fr": "Trois personnes majeures ou plus, résidant dans l’État, peuvent s’associer par des statuts écrits."
+        },
+        {
+          "ref": "Conn. Gen. Stat. § 33-185",
+          "url": "https://www.cga.ct.gov/current/pub/chap_595.htm#sec_33-185",
+          "en": "The business of the association shall be managed by a board of directors consisting of not fewer than three members of the association, elected annually.",
+          "fr": "L’association est administrée par un conseil d’au moins trois membres de l’association, élu chaque année."
+        },
+        {
+          "ref": "Conn. Gen. Stat. § 33-190",
+          "url": "https://www.cga.ct.gov/current/pub/chap_595.htm#sec_33-190",
+          "en": "No member shall be entitled to more than one vote upon any subject.",
+          "fr": "Aucun membre n’a droit à plus d’une voix sur une question."
+        },
+        {
+          "ref": "Conn. Gen. Stat. § 33-193",
+          "url": "https://www.cga.ct.gov/current/pub/chap_595.htm#sec_33-193",
+          "en": "The board of directors may appropriate not more than forty per cent of the net profits or surplus to a contingent or sinking fund, an unallocated reserve fund or a collective account.",
+          "fr": "Le conseil peut affecter au plus quarante pour cent des bénéfices nets à un fonds de prévoyance, une réserve non répartie ou un compte collectif."
+        }
+      ]
     }
   },
   "types": [
@@ -181,9 +231,9 @@
     "missing": []
   },
   "depthSignal": {
-    "label": "base",
-    "label_fr": "structure de base",
-    "label_en": "base structure",
+    "label": "enriched",
+    "label_fr": "données locales enrichies",
+    "label_en": "locally enriched data",
     "signals": {
       "concordance": false,
       "statuts": false,
@@ -191,5 +241,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:d1780c673efc81511bafcb3c1aa9986fa2269ce82f1f0431eea745a9644cc607"
+  "contentHash": "sha256:2b9e7335731447de0f1b8691a8035352d0a1c614ca17ffb07abd0a4551d6f397"
 }
