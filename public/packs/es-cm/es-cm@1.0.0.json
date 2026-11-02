@@ -437,6 +437,46 @@
           "label": "Organismos extraterritoriales"
         }
       ]
+    },
+    "national_law": {
+      "_source": {
+        "title": "Ley 11/2010, de 4 de noviembre, de Cooperativas de Castilla-La Mancha",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2011-2707"
+      },
+      "registration": {
+        "es": "Otorguen la escritura pública de constitución e inscríbanla en el Registro de Cooperativas de Castilla-La Mancha; con la inscripción la cooperativa adquiere personalidad jurídica.",
+        "fr": "Passez l’acte public de constitution et inscrivez-le au Registre des coopératives de la communauté (Castille-La Manche) ; l’inscription donne la personnalité juridique.",
+        "en": "Execute the public deed of incorporation and register it in the Castile-La Mancha Registry of Co-operatives; registration confers legal personality."
+      },
+      "rules": [
+        {
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2011-2707",
+          "es": "Esta cooperativa se rige por la Ley 11/2010, de 4 de noviembre, de Cooperativas de Castilla-La Mancha, aplicable a las cooperativas cuya actividad cooperativizada se desarrolla principalmente en Castilla-La Mancha.",
+          "fr": "Cette coopérative est régie par la Ley 11/2010, de 4 de noviembre, de Cooperativas de Castilla-La Mancha, qui s’applique aux coopératives dont l’activité coopérative se déroule principalement en Castille-La Manche.",
+          "en": "This co-operative is governed by Ley 11/2010, de 4 de noviembre, de Cooperativas de Castilla-La Mancha, which applies to co-operatives whose co-operative activity takes place mainly in Castile-La Mancha."
+        },
+        {
+          "ref": "art. 11",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2011-2707",
+          "es": "La cooperativa de primer grado está integrada, al menos, por 3 personas socias.",
+          "fr": "La coopérative de premier degré compte au moins 3 associés.",
+          "en": "A first-tier co-operative has at least 3 members."
+        },
+        {
+          "ref": "art. 66",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2011-2707",
+          "es": "El consejo rector tiene, como mínimo, 3 miembros.",
+          "fr": "Le conseil d’administration (consejo rector) compte au moins 3 membres.",
+          "en": "The governing board (consejo rector) has at least 3 members."
+        },
+        {
+          "ref": "art. 46",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2011-2707",
+          "es": "La asamblea general se convoca con una antelación mínima de 10 días.",
+          "fr": "L’assemblée générale est convoquée au moins 10 jours à l’avance.",
+          "en": "The general assembly is called at least 10 days in advance."
+        }
+      ]
     }
   },
   "types": [
@@ -755,5 +795,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:eb2759d9d51c671f0bd7fb01797a36f383354c6ec63eb9a4567876c357647796"
+  "contentHash": "sha256:ab966dbac73b22f3ba1c5b4d0a17cf39ff5b367e2f755afdbf54d50f70d2cdc3"
 }

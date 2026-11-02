@@ -501,6 +501,53 @@
           "label": "Organismos extraterritoriales"
         }
       ]
+    },
+    "national_law": {
+      "_source": {
+        "title": "Ley 2/2023, de 24 de febrero, de Cooperativas de la Comunidad de Madrid",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2023-13672"
+      },
+      "registration": {
+        "es": "Otorguen la escritura pública de constitución e inscríbanla en el Registro de Cooperativas de Comunidad de Madrid; con la inscripción la cooperativa adquiere personalidad jurídica.",
+        "fr": "Passez l’acte public de constitution et inscrivez-le au Registre des coopératives de la communauté (Communauté de Madrid) ; l’inscription donne la personnalité juridique.",
+        "en": "Execute the public deed of incorporation and register it in the Community of Madrid Registry of Co-operatives; registration confers legal personality."
+      },
+      "rules": [
+        {
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2023-13672",
+          "es": "Esta cooperativa se rige por la Ley 2/2023, de 24 de febrero, de Cooperativas de la Comunidad de Madrid, aplicable a las cooperativas cuya actividad cooperativizada se desarrolla principalmente en Comunidad de Madrid.",
+          "fr": "Cette coopérative est régie par la Ley 2/2023, de 24 de febrero, de Cooperativas de la Comunidad de Madrid, qui s’applique aux coopératives dont l’activité coopérative se déroule principalement en Communauté de Madrid.",
+          "en": "This co-operative is governed by Ley 2/2023, de 24 de febrero, de Cooperativas de la Comunidad de Madrid, which applies to co-operatives whose co-operative activity takes place mainly in Community of Madrid."
+        },
+        {
+          "ref": "art. 8",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2023-13672",
+          "es": "La cooperativa de primer grado está integrada, al menos, por 3 personas socias.",
+          "fr": "La coopérative de premier degré compte au moins 3 associés.",
+          "en": "A first-tier co-operative has at least 3 members."
+        },
+        {
+          "ref": "art. 39",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2023-13672",
+          "es": "El consejo rector tiene, como mínimo, 3 miembros.",
+          "fr": "Le conseil d’administration (consejo rector) compte au moins 3 membres.",
+          "en": "The governing board (consejo rector) has at least 3 members."
+        },
+        {
+          "ref": "art. 37",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2023-13672",
+          "es": "Con 10 personas socias o menos, los estatutos pueden prever un administrador único.",
+          "fr": "Avec 10 associés ou moins, les statuts peuvent prévoir un administrateur unique.",
+          "en": "With 10 members or fewer, the articles may provide for a sole administrator."
+        },
+        {
+          "ref": "art. 30",
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2023-13672",
+          "es": "La asamblea general se convoca con una antelación mínima de 15 días.",
+          "fr": "L’assemblée générale est convoquée au moins 15 jours à l’avance.",
+          "en": "The general assembly is called at least 15 days in advance."
+        }
+      ]
     }
   },
   "types": [
@@ -879,5 +926,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:224a1f23c2ef38d965ead7bcdc5747e8949c7573f45084267e934937e191e656"
+  "contentHash": "sha256:89662c32b0967871ca20d5440c422769c899a1d6033cbc541dea22f3dd6f2f14"
 }
