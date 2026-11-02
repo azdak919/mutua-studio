@@ -69,6 +69,7 @@
   <script src="assets/mutua-generator.js" defer></script>
   <script src="assets/i18n/doc/core.js" defer></script>
   <script src="assets/governance/mutua-legal-minimums.js" defer></script>
+  <script src="assets/sce-seat.js" defer></script>
   <script src="assets/i18n/doc/fr.js" defer></script>
   <script src="assets/i18n/doc/es.js" defer></script>
   <script src="assets/i18n/doc/de.js" defer></script>
@@ -755,6 +756,7 @@ window.addEventListener('DOMContentLoaded', function () {
         officialSource: (pack.law && pack.law.source_url) ||
           (pack.legalSources && pack.legalSources[0] && pack.legalSources[0].url) || '',
         sourceUrl: (pack.law && pack.law.source_url) || '',
+        seat: (window.MutuaSceSeat && MutuaSceSeat.current(pack)) || null,
         survival: window.MutuaSurvival ? MutuaSurvival.resolve(jur, {
           reservePct: Number((document.getElementById('reserve-pct') || {}).value),
           redemptionYears: Number((document.getElementById('rachat-annees') || {}).value),

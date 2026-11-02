@@ -99,6 +99,59 @@
     },
     "ui": {
       "language": "en"
+    },
+    "seat_states": {
+      "_source": {
+        "title": "Council Regulation (EC) No 1435/2003, art. 8",
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32003R1435"
+      },
+      "eu_rules": [
+        {
+          "ref": "art. 2(1)",
+          "en": "At least five natural persons resident in at least two Member States found the SCE.",
+          "fr": "Au moins cinq personnes physiques résidant dans au moins deux États membres fondent la SCE."
+        },
+        {
+          "ref": "art. 3(2)",
+          "en": "The subscribed capital is at least EUR 30,000.",
+          "fr": "Le capital souscrit est d’au moins 30 000 euros."
+        },
+        {
+          "ref": "art. 8(1)",
+          "en": "Matters not covered by the Regulation or the statutes are governed by the law of the Member State where the SCE has its registered office.",
+          "fr": "Ce que le règlement et les statuts ne règlent pas relève de la loi de l’État membre du siège de la SCE."
+        }
+      ],
+      "states": {
+        "DE": {
+          "name_en": "Germany",
+          "name_fr": "Allemagne",
+          "ready": true,
+          "law": "SCE-Ausführungsgesetz (SCEAG)",
+          "citation": "SCEAG §§ 1, 3, 4",
+          "url": "https://www.gesetze-im-internet.de/sceag/",
+          "rules": [
+            {
+              "ref": "§ 1 SCEAG",
+              "url": "https://www.gesetze-im-internet.de/sceag/__1.html",
+              "en": "The SCEAG applies to European Cooperative Societies with their registered office in Germany; otherwise Regulation (EC) No 1435/2003 applies.",
+              "fr": "La SCEAG s’applique aux SCE ayant leur siège en Allemagne ; pour le reste, le règlement (CE) no 1435/2003 s’applique."
+            },
+            {
+              "ref": "§ 3 SCEAG",
+              "url": "https://www.gesetze-im-internet.de/sceag/__3.html",
+              "en": "The SCE is entered in the cooperative register (Genossenschaftsregister); the application must include the auditing federation’s (Prüfungsverband) certificate that the SCE is admitted as a member.",
+              "fr": "La SCE est inscrite au registre des coopératives (Genossenschaftsregister) ; la demande comprend l’attestation de la fédération de révision (Prüfungsverband) admettant la SCE comme membre."
+            },
+            {
+              "ref": "§ 4 SCEAG",
+              "url": "https://www.gesetze-im-internet.de/sceag/__4.html",
+              "en": "The statutes may admit investing members who will not use or produce the SCE’s goods or services.",
+              "fr": "Les statuts peuvent admettre des membres investisseurs qui n’utilisent ni ne produisent les biens ou services de la SCE."
+            }
+          ]
+        }
+      }
     }
   },
   "types": [
@@ -188,5 +241,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:d456bd49aca3a18fbc283785763f546105c0d6a6321ed69ccff18bc416cb986a"
+  "contentHash": "sha256:958f708d17d3c12bcb63e90d4368093876d72219b58bb71a8ecc59681b395a0f"
 }
