@@ -16,6 +16,28 @@ const errors = [];
 page.on('pageerror', e => errors.push(e.message));
 const fails = [];
 const FOUNDERS = ['Anna Weber', 'Ben Koch', 'Clara Rossi', 'Dario Bianchi', 'Eva Jansen', 'Finn Wolf'].map(x => x + '; 1').join('\n');
+const CASES = {
+  DE: [/SCEAG/, /gesetze-im-internet\.de\/sceag/, /Genossenschaftsregister/, /Prüfungsverband/],
+  ES: [/Ley 3\/2011/, /boe\.es\/buscar\/act\.php\?id=BOE-A-2011-4288/, /Registro Mercantil/],
+  NL: [/Uitvoeringswet/, /wetten\.overheid\.nl\/BWBR0020302/, /handelsregister/],
+};
+for (const seat of ['ES', 'NL']) {
+  try {
+    await page.goto(base + '/web/generate.html?jur=eu-sce&seat=' + seat, { waitUntil: 'networkidle', timeout: 30_000 });
+    await page.locator('body.pack-ready').waitFor({ timeout: 20_000 });
+    await page.locator('#sce-seat').waitFor({ state: 'attached', timeout: 10_000 });
+    if (await page.locator('#sce-seat').inputValue() !== seat) fails.push(`siège ${seat} non présélectionné`);
+    const n = await stepCount(page);
+    let orient = null;
+    for (let i = 0; i < n - 1; i += 1) {
+      if (!orient) orient = await runOrientation(page);
+      if (!await nextStep(page, { 'siege-ville': seat === 'ES' ? 'Madrid' : 'Utrecht', 'coop-name': 'Europa SCE', domaine: 'production locale', fondateurs: FOUNDERS })) { fails.push(`${seat} : bloqué à l'étape ${i + 1}`); break; }
+    }
+    await page.waitForFunction(() => !!window.__mutuaMasterDoc, null, { timeout: 10_000 });
+    const t = await page.evaluate(() => window.GovernanceDocumentAssembler.treeToHtml(window.__mutuaMasterDoc).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '));
+    for (const re of [/1435\/2003/, /art\. 8/, ...CASES[seat]]) if (!re.test(t)) fails.push(`${seat} : ${re} absent`);
+  } catch (e) { fails.push(seat + ' : ' + e.message); }
+}
 try {
   await page.goto(base + '/web/generate.html?jur=eu-sce&seat=DE', { waitUntil: 'networkidle', timeout: 30_000 });
   await page.locator('body.pack-ready').waitFor({ timeout: 20_000 });
@@ -45,5 +67,5 @@ try {
 } catch (e) { fails.push(e.message); }
 if (errors.length) fails.push(...errors.map(e => 'erreur JS : ' + e));
 await browser.close();
-if (fails.length) { console.error('✗ eu-sce · DE\n  ' + fails.join('\n  ')); process.exit(1); }
-console.log('✓ eu-sce · DE — règlement 1435/2003 + SCEAG (art. 8), règles sourcées');
+if (fails.length) { console.error('✗ eu-sce\n  ' + fails.join('\n  ')); process.exit(1); }
+console.log('✓ eu-sce · DE — règlement 1435/2003 + SCEAG (art. 8), ES Ley 3/2011, NL Uitvoeringswet — règles sourcées');
