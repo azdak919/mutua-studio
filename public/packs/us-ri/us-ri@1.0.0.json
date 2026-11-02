@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "f5b99b7c5e3214050b2a5738844298bfb639aaa5",
-  "generatedAt": "2026-11-01T00:38:30Z",
+  "sourceCommit": "5e030bf8bb46785b6103cdc53bc0248c2181f246",
+  "generatedAt": "2026-11-02T19:08:58Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "US/RI",
@@ -18,14 +18,14 @@
   "countryName_en": "United States",
   "law": {
     "name": "R.I. Gen. Laws chs. 7-6.2 and 7-8 — Workers’ and Consumers’ Cooperatives",
-    "source_url": "https://www.rilegislature.gov/",
+    "source_url": "https://webserver.rilegislature.gov/Statutes/TITLE7/7-6.2/7-6.2-3.htm",
     "registry": "Local co-operative registry (verify)",
-    "citation": "[TODO official citation]"
+    "citation": "R.I. Gen. Laws §§ 7-6.2-1 et seq., 7-8-1 et seq."
   },
   "legalSources": [
     {
       "name": "R.I. Gen. Laws chs. 7-6.2 and 7-8 — Workers’ and Consumers’ Cooperatives",
-      "url": "https://www.rilegislature.gov/"
+      "url": "https://webserver.rilegislature.gov/Statutes/TITLE7/7-6.2/7-6.2-3.htm"
     }
   ],
   "lexicon": {
@@ -113,6 +113,42 @@
     },
     "ui": {
       "language": "en"
+    },
+    "national_law": {
+      "_source": {
+        "title": "R.I. Gen. Laws chs. 7-6.2 and 7-8 — Workers’ and Consumers’ Cooperatives",
+        "url": "https://webserver.rilegislature.gov/Statutes/TITLE7/7-6.2/7-6.2-3.htm"
+      },
+      "registration": {
+        "en": "A workers’ cooperative is a corporation under chapter 1.2 of title 7 that so elects in its certificate of incorporation (§ 7-6.2-3); a consumers’ cooperative is incorporated under chapter 7-8, chapter 1.2 applying where consistent (§ 7-8-4).",
+        "fr": "Une coopérative de travailleurs est une société régie par le chapitre 1.2 du titre 7 qui le déclare dans son certificat de constitution (§ 7-6.2-3) ; une coopérative de consommateurs est constituée selon le chapitre 7-8, le chapitre 1.2 s’appliquant s’il est compatible (§ 7-8-4)."
+      },
+      "rules": [
+        {
+          "ref": "R.I. Gen. Laws § 7-6.2-6",
+          "url": "https://webserver.rilegislature.gov/Statutes/TITLE7/7-6.2/7-6.2-6.htm",
+          "en": "Each member of a workers’ cooperative shall own only one membership share, and only members may own membership shares.",
+          "fr": "Chaque membre d’une coopérative de travailleurs ne détient qu’une part de membre, et seuls les membres peuvent en détenir."
+        },
+        {
+          "ref": "R.I. Gen. Laws § 7-8-12",
+          "url": "https://webserver.rilegislature.gov/Statutes/TITLE7/7-8/7-8-12.htm",
+          "en": "Each member of an association shall have only one vote.",
+          "fr": "Chaque membre de l’association n’a qu’une voix."
+        },
+        {
+          "ref": "R.I. Gen. Laws § 7-8-16",
+          "url": "https://webserver.rilegislature.gov/Statutes/TITLE7/7-8/7-8-16.htm",
+          "en": "The return upon capital shall not exceed six percent (6%) per year upon the paid up capital.",
+          "fr": "L’intérêt sur le capital ne peut dépasser six pour cent (6 %) par an du capital libéré."
+        },
+        {
+          "ref": "R.I. Gen. Laws § 7-8-26",
+          "url": "https://webserver.rilegislature.gov/Statutes/TITLE7/7-8/7-8-26.htm",
+          "en": "Not less than ten percent (10%) shall be placed in a reserve fund until the fund equals at least fifty percent (50%) of the paid-up capital.",
+          "fr": "Au moins dix pour cent (10 %) sont versés à un fonds de réserve jusqu’à ce qu’il atteigne au moins cinquante pour cent (50 %) du capital libéré."
+        }
+      ]
     }
   },
   "types": [
@@ -208,9 +244,9 @@
     "missing": []
   },
   "depthSignal": {
-    "label": "base",
-    "label_fr": "structure de base",
-    "label_en": "base structure",
+    "label": "enriched",
+    "label_fr": "données locales enrichies",
+    "label_en": "locally enriched data",
     "signals": {
       "concordance": false,
       "statuts": false,
@@ -218,5 +254,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:668974f129a2d83cbe4a3b247949b9644d6295a3eeae7702532b2617b50713f9"
+  "contentHash": "sha256:9551f8b6d4eb79693ffdedea90caa5f7bcf0eb02b4ceb5dfdc2ff38409d40726"
 }
