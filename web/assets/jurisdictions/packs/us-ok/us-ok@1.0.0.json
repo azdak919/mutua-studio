@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "f5b99b7c5e3214050b2a5738844298bfb639aaa5",
-  "generatedAt": "2026-11-01T00:38:30Z",
+  "sourceCommit": "29421c9958ec93b2f9736fcb9c6b48ae61483db4",
+  "generatedAt": "2026-11-02T19:47:00Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "US/OK",
@@ -18,14 +18,14 @@
   "countryName_en": "United States",
   "law": {
     "name": "18 O.S. ch. 10 (§§ 421-437) — Cooperative Corporations",
-    "source_url": "http://www.oklegislature.gov/",
+    "source_url": "https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=66818",
     "registry": "Local co-operative registry (verify)",
-    "citation": "[TODO official citation]"
+    "citation": "18 O.S. §§ 421-437"
   },
   "legalSources": [
     {
       "name": "18 O.S. ch. 10 (§§ 421-437) — Cooperative Corporations",
-      "url": "http://www.oklegislature.gov/"
+      "url": "https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=66818"
     }
   ],
   "lexicon": {
@@ -99,6 +99,56 @@
     },
     "ui": {
       "language": "en"
+    },
+    "national_law": {
+      "_source": {
+        "title": "18 O.S. ch. 10 (§§ 421-437) — Cooperative Corporations",
+        "url": "https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=66818"
+      },
+      "registration": {
+        "en": "Ten or more persons form the corporation by complying with this act; the articles state the number of directors, not less than five (18 O.S. §§ 421, 422).",
+        "fr": "Dix personnes ou plus constituent la société en respectant cette loi ; les statuts indiquent le nombre d’administrateurs, au moins cinq (18 O.S. §§ 421, 422)."
+      },
+      "rules": [
+        {
+          "ref": "18 O.S. § 421",
+          "url": "https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=66818",
+          "en": "Ten or more persons may form a corporation for the purpose of conducting a business upon a co-operative plan.",
+          "fr": "Dix personnes ou plus peuvent constituer une société pour exercer une activité selon le mode coopératif."
+        },
+        {
+          "ref": "18 O.S. § 422",
+          "url": "https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=66819",
+          "en": "The articles state the number of directors, not less than five.",
+          "fr": "Les statuts indiquent le nombre d’administrateurs, au moins cinq."
+        },
+        {
+          "ref": "18 O.S. § 427",
+          "url": "https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=66824",
+          "en": "Each shareholder or subscriber shall be entitled to one vote, and no more, irrespective of the number of shares owned, at any meeting of the stockholders.",
+          "fr": "Chaque associé ou souscripteur dispose d’une voix et d’une seule à toute assemblée, quel que soit le nombre d’actions détenues."
+        },
+        {
+          "ref": "18 O.S. § 432",
+          "url": "https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=66829",
+          "en": "Not less than ten percent (10%) shall be set aside in a surplus or reserve fund until such fund shall equal at least fifty percent (50%) of the paid up capital stock.",
+          "fr": "Au moins dix pour cent (10 %) sont versés à un fonds de réserve jusqu’à ce qu’il atteigne au moins cinquante pour cent (50 %) du capital libéré."
+        }
+      ]
+    },
+    "legal_minimums": {
+      "_source": {
+        "title": "18 O.S. ch. 10 (§§ 421-437) — Cooperative Corporations",
+        "url": "https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=66818"
+      },
+      "founding_members_min": {
+        "value": 10,
+        "article": "18 O.S. § 421"
+      },
+      "board_min_seats": {
+        "value": 5,
+        "article": "18 O.S. § 422"
+      }
     }
   },
   "types": [
@@ -181,9 +231,9 @@
     "missing": []
   },
   "depthSignal": {
-    "label": "base",
-    "label_fr": "structure de base",
-    "label_en": "base structure",
+    "label": "enriched",
+    "label_fr": "données locales enrichies",
+    "label_en": "locally enriched data",
     "signals": {
       "concordance": false,
       "statuts": false,
@@ -191,5 +241,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:bb249ebb451dce5b7aa73e048301feda908a1554ca0bb23fabc86ebdae1591b6"
+  "contentHash": "sha256:c75d4d1c418ad475b19abab3c9b5c4c9414553fca24ded9a8c785180a5677903"
 }

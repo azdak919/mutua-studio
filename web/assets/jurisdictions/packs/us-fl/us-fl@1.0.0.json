@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "c0dffebf7ae7bbb1a31addd067dd91e5bbdfea8a",
-  "generatedAt": "2026-11-02T04:53:41Z",
+  "sourceCommit": "29421c9958ec93b2f9736fcb9c6b48ae61483db4",
+  "generatedAt": "2026-11-02T19:47:00Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "US/FL",
@@ -18,14 +18,14 @@
   "countryName_en": "United States",
   "law": {
     "name": "Florida Statutes chapters 618 and 619",
-    "source_url": "http://www.leg.state.fl.us/",
+    "source_url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0618/0618.html",
     "registry": "Local co-operative registry (verify)",
-    "citation": "[TODO official citation]"
+    "citation": "Fla. Stat. §§ 618.01-618.29, 619.01-619.17"
   },
   "legalSources": [
     {
       "name": "Florida Statutes chapters 618 and 619",
-      "url": "http://www.leg.state.fl.us/"
+      "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0618/0618.html"
     }
   ],
   "lexicon": {
@@ -113,6 +113,52 @@
     },
     "ui": {
       "language": "en"
+    },
+    "national_law": {
+      "_source": {
+        "title": "Florida Statutes chapters 618 and 619",
+        "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0618/0618.html"
+      },
+      "registration": {
+        "en": "Three or more producers (or three or more associations) form a nonprofit cooperative association under chapter 618 or 619 (Fla. Stat. §§ 618.02, 619.01).",
+        "fr": "Trois producteurs ou plus (ou trois associations ou plus) forment une association coopérative sans but lucratif selon le chapitre 618 ou 619 (Fla. Stat. §§ 618.02, 619.01)."
+      },
+      "rules": [
+        {
+          "ref": "Fla. Stat. § 618.02",
+          "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0618/0618.html",
+          "en": "Three or more persons engaged in the production of any agricultural products, or three or more associations, may form a nonprofit cooperative association under chapter 618.",
+          "fr": "Trois producteurs agricoles ou plus, ou trois associations ou plus, peuvent former une association coopérative sans but lucratif selon le chapitre 618."
+        },
+        {
+          "ref": "Fla. Stat. § 618.12",
+          "url": "https://www.flsenate.gov/Laws/Statutes/2025/618.12",
+          "en": "The affairs of the association shall be managed by a board of not less than three directors, to be elected by the members or stockholders.",
+          "fr": "L’association est administrée par un conseil d’au moins trois administrateurs élus par les membres ou actionnaires."
+        },
+        {
+          "ref": "Fla. Stat. § 618.15",
+          "url": "https://www.flsenate.gov/Laws/Statutes/2025/618.15",
+          "en": "No member in any association without capital stock shall be entitled to more than one vote.",
+          "fr": "Dans une association sans capital-actions, aucun membre n’a droit à plus d’une voix."
+        },
+        {
+          "ref": "Fla. Stat. § 619.01",
+          "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0619/0619.html",
+          "en": "Three or more persons engaged in the production, packing or marketing of agricultural products, or of aquatic products and sponges, may form a nonprofit cooperative association under chapter 619.",
+          "fr": "Trois personnes ou plus actives dans la production, l’emballage ou la mise en marché de produits agricoles, ou de produits aquatiques et d’éponges, peuvent former une association coopérative sans but lucratif selon le chapitre 619."
+        }
+      ]
+    },
+    "legal_minimums": {
+      "_source": {
+        "title": "Florida Statutes chapters 618 and 619",
+        "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0600-0699/0618/0618.html"
+      },
+      "founding_members_min": {
+        "value": 3,
+        "article": "Fla. Stat. §§ 618.02, 619.01"
+      }
     }
   },
   "types": [
@@ -209,9 +255,9 @@
     "missing": []
   },
   "depthSignal": {
-    "label": "base",
-    "label_fr": "structure de base",
-    "label_en": "base structure",
+    "label": "enriched",
+    "label_fr": "données locales enrichies",
+    "label_en": "locally enriched data",
     "signals": {
       "concordance": false,
       "statuts": false,
@@ -219,5 +265,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:05224cdfba21e2d5f86370db57cbf14f189b17db5f68e72c76de71f8314c2392"
+  "contentHash": "sha256:23ebe4458ec710cfac5f10a890bb8c2e83746d85bc764e79e807450941b088c1"
 }

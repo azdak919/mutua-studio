@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "f5b99b7c5e3214050b2a5738844298bfb639aaa5",
-  "generatedAt": "2026-11-01T00:38:30Z",
+  "sourceCommit": "29421c9958ec93b2f9736fcb9c6b48ae61483db4",
+  "generatedAt": "2026-11-02T19:47:00Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "US/WV",
@@ -18,14 +18,14 @@
   "countryName_en": "United States",
   "law": {
     "name": "W. Va. Code ch. 19 art. 4 — Cooperative Associations",
-    "source_url": "https://www.wvlegislature.gov/",
+    "source_url": "https://code.wvlegislature.gov/19-4-6/",
     "registry": "Local co-operative registry (verify)",
-    "citation": "[TODO official citation]"
+    "citation": "W. Va. Code §§ 19-4-1 et seq."
   },
   "legalSources": [
     {
       "name": "W. Va. Code ch. 19 art. 4 — Cooperative Associations",
-      "url": "https://www.wvlegislature.gov/"
+      "url": "https://code.wvlegislature.gov/19-4-6/"
     }
   ],
   "lexicon": {
@@ -99,6 +99,56 @@
     },
     "ui": {
       "language": "en"
+    },
+    "national_law": {
+      "_source": {
+        "title": "W. Va. Code ch. 19 art. 4 — Cooperative Associations",
+        "url": "https://code.wvlegislature.gov/19-4-6/"
+      },
+      "registration": {
+        "en": "The articles of incorporation state the number of incorporators, not less than three, and of directors, not less than three (W. Va. Code § 19-4-6).",
+        "fr": "Les statuts constitutifs indiquent le nombre de fondateurs, au moins trois, et d’administrateurs, au moins trois (W. Va. Code § 19-4-6)."
+      },
+      "rules": [
+        {
+          "ref": "W. Va. Code § 19-4-6",
+          "url": "https://code.wvlegislature.gov/19-4-6/",
+          "en": "The articles state the number of incorporators which is not less than three, and the number of directors which is not less than three.",
+          "fr": "Les statuts indiquent le nombre de fondateurs, au moins trois, et le nombre d’administrateurs, au moins trois."
+        },
+        {
+          "ref": "W. Va. Code § 19-4-9",
+          "url": "https://code.wvlegislature.gov/19-4-9/",
+          "en": "In its bylaws, each association shall provide for one or more regular meetings annually.",
+          "fr": "Chaque association prévoit dans ses règlements une ou plusieurs assemblées ordinaires par an."
+        },
+        {
+          "ref": "W. Va. Code § 19-4-10",
+          "url": "https://code.wvlegislature.gov/19-4-10/",
+          "en": "The affairs of the association shall be managed by a board of not less than three directors, elected by the members or stockholders.",
+          "fr": "L’association est administrée par un conseil d’au moins trois administrateurs, élus par les membres ou actionnaires."
+        },
+        {
+          "ref": "W. Va. Code § 19-4-13",
+          "url": "https://code.wvlegislature.gov/19-4-13/",
+          "en": "No member or stockholder shall be entitled to more than one vote, regardless of the number of shares of common stock owned by him or her.",
+          "fr": "Aucun membre ou actionnaire n’a droit à plus d’une voix, quel que soit le nombre d’actions ordinaires détenues."
+        }
+      ]
+    },
+    "legal_minimums": {
+      "_source": {
+        "title": "W. Va. Code ch. 19 art. 4 — Cooperative Associations",
+        "url": "https://code.wvlegislature.gov/19-4-6/"
+      },
+      "founding_members_min": {
+        "value": 3,
+        "article": "W. Va. Code § 19-4-6"
+      },
+      "board_min_seats": {
+        "value": 3,
+        "article": "W. Va. Code § 19-4-10"
+      }
     }
   },
   "types": [
@@ -181,9 +231,9 @@
     "missing": []
   },
   "depthSignal": {
-    "label": "base",
-    "label_fr": "structure de base",
-    "label_en": "base structure",
+    "label": "enriched",
+    "label_fr": "données locales enrichies",
+    "label_en": "locally enriched data",
     "signals": {
       "concordance": false,
       "statuts": false,
@@ -191,5 +241,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:f707875c68bb159128f7c723a466d881d234d8ec5d5bdf1fd32acd1abf366620"
+  "contentHash": "sha256:40e5fae3924ca237e68e6acb7bf1b3fdd88af9c6013fcca1428c4e550ae999bd"
 }
