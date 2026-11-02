@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "f5b99b7c5e3214050b2a5738844298bfb639aaa5",
-  "generatedAt": "2026-11-01T00:38:30Z",
+  "sourceCommit": "29421c9958ec93b2f9736fcb9c6b48ae61483db4",
+  "generatedAt": "2026-11-02T19:47:00Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "US/DE",
@@ -18,14 +18,14 @@
   "countryName_en": "United States",
   "law": {
     "name": "6 Del. C. ch. 14 — Delaware Workers Cooperative Act",
-    "source_url": "https://legis.delaware.gov/",
+    "source_url": "https://delcode.delaware.gov/title6/c014/index.html",
     "registry": "Local co-operative registry (verify)",
-    "citation": "[TODO official citation]"
+    "citation": "6 Del. C. §§ 1401-1414"
   },
   "legalSources": [
     {
       "name": "6 Del. C. ch. 14 — Delaware Workers Cooperative Act",
-      "url": "https://legis.delaware.gov/"
+      "url": "https://delcode.delaware.gov/title6/c014/index.html"
     }
   ],
   "lexicon": {
@@ -99,6 +99,42 @@
     },
     "ui": {
       "language": "en"
+    },
+    "national_law": {
+      "_source": {
+        "title": "6 Del. C. ch. 14 — Delaware Workers Cooperative Act",
+        "url": "https://delcode.delaware.gov/title6/c014/index.html"
+      },
+      "registration": {
+        "en": "A corporation becomes a workers cooperative by filing a certificate of acceptance with the Secretary of State (6 Del. C. §§ 1401, 1407, 1409).",
+        "fr": "Une société devient coopérative de travailleurs en déposant un certificat d’acceptation auprès du secrétaire d’État (6 Del. C. §§ 1401, 1407, 1409)."
+      },
+      "rules": [
+        {
+          "ref": "6 Del. C. § 1402",
+          "url": "https://delcode.delaware.gov/title6/c014/index.html",
+          "en": "The organizational documents shall provide that the workers cooperative intends to operate on a cooperative basis and to comply with the requirements of this chapter.",
+          "fr": "Les documents constitutifs prévoient que la coopérative de travailleurs fonctionne sur une base coopérative et respecte ce chapitre."
+        },
+        {
+          "ref": "6 Del. C. § 1403",
+          "url": "https://delcode.delaware.gov/title6/c014/index.html",
+          "en": "At least a majority of the members of a workers cooperative shall be employees of the workers cooperative.",
+          "fr": "Au moins une majorité des membres de la coopérative de travailleurs en sont des employés."
+        },
+        {
+          "ref": "6 Del. C. § 1405",
+          "url": "https://delcode.delaware.gov/title6/c014/index.html",
+          "en": "At least a majority of the board of directors shall be elected by the members on the basis of 1 member, 1 vote.",
+          "fr": "Au moins une majorité du conseil d’administration est élue par les membres selon le principe un membre, une voix."
+        },
+        {
+          "ref": "6 Del. C. § 1406",
+          "url": "https://delcode.delaware.gov/title6/c014/index.html",
+          "en": "The net earnings of a workers cooperative shall be allocated and distributed by the board of directors in accordance with the organizational documents.",
+          "fr": "Les excédents nets de la coopérative de travailleurs sont répartis et distribués par le conseil selon les documents constitutifs."
+        }
+      ]
     }
   },
   "types": [
@@ -180,9 +216,9 @@
     "missing": []
   },
   "depthSignal": {
-    "label": "base",
-    "label_fr": "structure de base",
-    "label_en": "base structure",
+    "label": "enriched",
+    "label_fr": "données locales enrichies",
+    "label_en": "locally enriched data",
     "signals": {
       "concordance": false,
       "statuts": false,
@@ -190,5 +226,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:39bfde0c2a5038f448f608ad1a03c16e0b0335b2c68ee734975265e43f1b3df0"
+  "contentHash": "sha256:594b4435a98a68dda2a24650efa50f03a2b01131f3851f108041ebfc47bb2413"
 }

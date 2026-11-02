@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "f5b99b7c5e3214050b2a5738844298bfb639aaa5",
-  "generatedAt": "2026-11-01T00:38:30Z",
+  "sourceCommit": "29421c9958ec93b2f9736fcb9c6b48ae61483db4",
+  "generatedAt": "2026-11-02T19:47:00Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "US/SC",
@@ -18,14 +18,14 @@
   "countryName_en": "United States",
   "law": {
     "name": "S.C. Code tit. 33 ch. 45 — Cooperative Associations Generally",
-    "source_url": "https://www.scstatehouse.gov/",
+    "source_url": "https://www.scstatehouse.gov/code/t33c045.php",
     "registry": "Local co-operative registry (verify)",
-    "citation": "[TODO official citation]"
+    "citation": "S.C. Code Ann. §§ 33-45-10 et seq."
   },
   "legalSources": [
     {
       "name": "S.C. Code tit. 33 ch. 45 — Cooperative Associations Generally",
-      "url": "https://www.scstatehouse.gov/"
+      "url": "https://www.scstatehouse.gov/code/t33c045.php"
     }
   ],
   "lexicon": {
@@ -99,6 +99,56 @@
     },
     "ui": {
       "language": "en"
+    },
+    "national_law": {
+      "_source": {
+        "title": "S.C. Code tit. 33 ch. 45 — Cooperative Associations Generally",
+        "url": "https://www.scstatehouse.gov/code/t33c045.php"
+      },
+      "registration": {
+        "en": "Five or more residents of the State associate as a cooperative association; the subscribers elect a board of five to nine directors (S.C. Code Ann. §§ 33-45-30, 33-45-100).",
+        "fr": "Cinq résidents de l’État ou plus s’associent en coopérative ; les souscripteurs élisent un conseil de cinq à neuf administrateurs (S.C. Code Ann. §§ 33-45-30, 33-45-100)."
+      },
+      "rules": [
+        {
+          "ref": "S.C. Code Ann. § 33-45-30",
+          "url": "https://www.scstatehouse.gov/code/t33c045.php",
+          "en": "Five or more persons, residents of this State, may associate themselves as a cooperative association for the purpose of conducting any agricultural, dairy, mercantile, mining, mechanical, or manufacturing business on the cooperative plan.",
+          "fr": "Cinq résidents de l’État ou plus peuvent s’associer en coopérative pour exercer, selon le mode coopératif, une activité agricole, laitière, commerciale, minière, mécanique ou manufacturière."
+        },
+        {
+          "ref": "S.C. Code Ann. § 33-45-90",
+          "url": "https://www.scstatehouse.gov/code/t33c045.php",
+          "en": "No stockholder shall own shares of a greater par value than one fifth of the capital stock of the association or be entitled to more than one vote on any subject arising in the management of the association.",
+          "fr": "Aucun actionnaire ne détient plus d’un cinquième du capital ni plus d’une voix sur les questions de gestion de l’association."
+        },
+        {
+          "ref": "S.C. Code Ann. § 33-45-100",
+          "url": "https://www.scstatehouse.gov/code/t33c045.php",
+          "en": "The subscribers shall elect from themselves a board of directors not less than five nor more than nine in number, each subscriber having one vote and no more.",
+          "fr": "Les souscripteurs élisent parmi eux un conseil de cinq à neuf administrateurs, chacun ne disposant que d’une voix."
+        },
+        {
+          "ref": "S.C. Code Ann. § 33-45-180",
+          "url": "https://www.scstatehouse.gov/code/t33c045.php",
+          "en": "They shall set aside annually not less than ten per cent of the net profits of the association for a reserve fund until there is accumulated in said reserve fund an amount not less than thirty per cent of the paid-up capital stock.",
+          "fr": "Au moins dix pour cent des bénéfices nets sont versés chaque année à un fonds de réserve jusqu’à ce qu’il atteigne au moins trente pour cent du capital libéré."
+        }
+      ]
+    },
+    "legal_minimums": {
+      "_source": {
+        "title": "S.C. Code tit. 33 ch. 45 — Cooperative Associations Generally",
+        "url": "https://www.scstatehouse.gov/code/t33c045.php"
+      },
+      "founding_members_min": {
+        "value": 5,
+        "article": "S.C. Code Ann. § 33-45-30"
+      },
+      "board_min_seats": {
+        "value": 5,
+        "article": "S.C. Code Ann. § 33-45-100"
+      }
     }
   },
   "types": [
@@ -181,9 +231,9 @@
     "missing": []
   },
   "depthSignal": {
-    "label": "base",
-    "label_fr": "structure de base",
-    "label_en": "base structure",
+    "label": "enriched",
+    "label_fr": "données locales enrichies",
+    "label_en": "locally enriched data",
     "signals": {
       "concordance": false,
       "statuts": false,
@@ -191,5 +241,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:96c1ec77c02d01649123f757f8e77e89a140bdab5535a673c9e605810fa244db"
+  "contentHash": "sha256:027cf16b4470b980a34126dc613a45534523841ab2956ae748cf8bc8d282b3e4"
 }
