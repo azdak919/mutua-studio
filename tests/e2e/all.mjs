@@ -245,7 +245,7 @@ async function checkOne(browser, j) {
       const n = (text.match(/Charles Tison/g) || []).length;
       if (n !== 1 || !/Charles Tison · <a href="mailto:charles@tison\.pro">/.test(notice)) fail('structure', `crédit attendu une fois, dans l'avis de la page 2 (trouvé ${n} fois)`);
     }
-    if (!seats || +seats[1] < (legal.min.single_administrator_max_members ? 1 : Math.min(3, legal.founders)) || +seats[1] > 15) fail('chiffres', `taille du conseil invalide (${seats && seats[1]})`);
+    if (!seats || +seats[1] < (legal.min.single_administrator_max_members ? 1 : legal.min.board_min_seats ? Math.min(legal.min.board_min_seats.value, legal.founders) : Math.min(3, legal.founders)) || +seats[1] > 15) fail('chiffres', `taille du conseil invalide (${seats && seats[1]})`);
     if (!res.currency) fail('chiffres', `devise inconnue pour la part sociale (${res.shareLabel})`);
     // 5. Jargon
     const body = text.replace(/https?:\/\/\S+/g, '').replace(/sha256:[0-9a-f]+/g, '').replace(j.law_name, '').replace(LAW_NAMES.lawName(j.id, (j.ui_languages || j.languages || [])[0] || '', ''), '');
