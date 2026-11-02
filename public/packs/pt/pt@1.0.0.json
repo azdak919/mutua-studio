@@ -280,6 +280,69 @@
     },
     "ui": {
       "language": "pt"
+    },
+    "national_law": {
+      "_source": {
+        "title": "Código Cooperativo — Lei n.º 119/2015, de 31 de agosto",
+        "url": "https://diariodarepublica.pt/dr/detalhe/lei/119-2015-70139955"
+      },
+      "registration": {
+        "pt": "A constituição das cooperativas deve ser reduzida a escrito (artigo 10.º); a cooperativa adquire personalidade jurídica com o registo da sua constituição (artigo 17.º).",
+        "fr": "La constitution de la coopérative doit être faite par écrit (art. 10) ; la coopérative acquiert la personnalité juridique par l’enregistrement de sa constitution (art. 17).",
+        "en": "The co-operative must be constituted in writing (art. 10); it acquires legal personality on registration of its constitution (art. 17)."
+      },
+      "rules": [
+        {
+          "ref": "artigo 11.º, n.º 1",
+          "url": "https://diariodarepublica.pt/dr/detalhe/lei/119-2015-70139955",
+          "pt": "O número de membros de uma cooperativa é variável e ilimitado, mas não pode ser inferior a três nas cooperativas de primeiro grau.",
+          "fr": "Le nombre de membres est variable et illimité, mais ne peut être inférieur à trois dans les coopératives de premier degré.",
+          "en": "Membership is variable and unlimited, but cannot be fewer than three in first-tier co-operatives."
+        },
+        {
+          "ref": "artigo 45.º, n.os 1 e 2",
+          "url": "https://diariodarepublica.pt/dr/detalhe/lei/119-2015-70139955",
+          "pt": "Nas cooperativas com mais de vinte membros, o conselho de administração é composto por um presidente e dois vogais; nas que tenham até vinte membros, os estatutos podem prever um único administrador.",
+          "fr": "Dans les coopératives de plus de vingt membres, le conseil d’administration compte un président et deux membres ; jusqu’à vingt membres, les statuts peuvent prévoir un administrateur unique.",
+          "en": "In co-operatives with more than twenty members, the board has a chair and two members; with up to twenty members, the articles may provide for a sole administrator."
+        },
+        {
+          "ref": "artigo 36.º, n.º 1",
+          "url": "https://diariodarepublica.pt/dr/detalhe/lei/119-2015-70139955",
+          "pt": "A assembleia geral é convocada pelo presidente da mesa com, pelo menos, 15 dias de antecedência.",
+          "fr": "L’assemblée générale est convoquée par le président du bureau au moins 15 jours à l’avance.",
+          "en": "The general assembly is called by the chair of the bureau at least 15 days in advance."
+        },
+        {
+          "ref": "artigos 96.º e 97.º",
+          "url": "https://diariodarepublica.pt/dr/detalhe/lei/119-2015-70139955",
+          "pt": "Revertem para a reserva legal pelo menos cinco por cento das joias e dos excedentes anuais líquidos, e para a reserva para educação e formação cooperativas pelo menos um por cento dos excedentes provenientes das operações com os cooperadores.",
+          "fr": "Au moins 5 % des droits d’entrée et des excédents nets annuels vont à la réserve légale, et au moins 1 % des excédents issus des opérations avec les coopérateurs à la réserve d’éducation et de formation coopératives.",
+          "en": "At least 5% of entry fees and net annual surplus goes to the legal reserve, and at least 1% of surplus from operations with members to the co-operative education and training reserve."
+        }
+      ]
+    },
+    "legal_minimums": {
+      "_source": {
+        "title": "Código Cooperativo — Lei n.º 119/2015, de 31 de agosto",
+        "url": "https://diariodarepublica.pt/dr/detalhe/lei/119-2015-70139955"
+      },
+      "founding_members_min": {
+        "value": 3,
+        "article": "Art. 11.º, n.º 1"
+      },
+      "board_min_seats": {
+        "value": 3,
+        "article": "Art. 45.º, n.º 1"
+      },
+      "single_administrator_max_members": {
+        "value": 20,
+        "article": "Art. 45.º, n.º 2"
+      },
+      "general_meeting_notice_days": {
+        "value": 15,
+        "article": "Art. 36.º, n.º 1"
+      }
     }
   },
   "types": [
@@ -550,5 +613,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:926803f69dd924839e5c1e63d7ef0347e13106144d84792979429ee4638c75db"
+  "contentHash": "sha256:00cd7d9d2e2e9a951bd07c99046ce5aea5ee5429562930c3c7a71f331fcfc203"
 }
