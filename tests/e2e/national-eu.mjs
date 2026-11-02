@@ -23,12 +23,24 @@ const CASES = {
   it: { city: 'Bologna', name: 'Cooperativa Emilia Soc. Coop.', law: /Codice civile/, src: /normattiva\.it/,
     rules: [/almeno nove/, /almeno tre soggetti/, /trenta per cento/, /atto pubblico/, /\balbo\b/],
     native: /Statuto/, gloss: /Civil Code|co-operative registry|Applicable law/ },
+  ch: { city: 'Bern', name: 'Wohnbaugenossenschaft Aare', lang: 'de', law: /Obligationenrecht \(OR\), Art\. 828/, src: /fedlex\.admin\.ch\/eli\/cc\/27\/317_321_377/,
+    rules: [/mindestens sieben Mitglieder/, /mindestens drei Personen/, /mindestens fünf Tage/, /ein Zwanzigstel einem Reservefonds/, /Handelsregister/, /öffentlicher Urkunde/],
+    native: /Statuten/, gloss: /co-operative registry|Applicable law|\(verify\)/ },
+  'ch-fr': { id: 'ch', lang: 'fr', city: 'Lausanne', name: 'Coopérative du Léman', law: /Code des obligations/, src: /fedlex\.admin\.ch\/eli\/cc\/27\/317_321_377/,
+    rules: [/Sept membres au moins/, /trois personnes au moins/, /cinq jours au moins/, /un vingtième au moins/, /registre du commerce/, /forme authentique/],
+    native: /Statuts/, gloss: /co-operative registry|Applicable law|\(verify\)/ },
+  'ch-it': { id: 'ch', lang: 'it', city: 'Lugano', name: 'Cooperativa Ticino', law: /Codice delle obbligazioni|Diritto delle obbligazioni/, src: /fedlex\.admin\.ch\/eli\/cc\/27\/317_321_377/,
+    rules: [/almeno sette membri/, /almeno tre membri/, /cinque giorni almeno/, /un ventesimo/, /registro di commercio/, /atto pubblico/],
+    native: /Statuto/, gloss: /co-operative registry|Applicable law|\(verify\)/ },
+  pt: { city: 'Lisboa', name: 'Cooperativa Tejo, CRL', law: /Lei n\.º 119\/2015/, src: /diariodarepublica\.pt\/dr\/detalhe\/lei\/119-2015-70139955/,
+    rules: [/não pode ser inferior a três/, /presidente e dois vogais/, /15 dias de antecedência/, /cinco por cento/, /personalidade jurídica com o registo/],
+    native: /Estatutos/, gloss: /co-operative registry|Applicable law|\(verify\)/ },
 };
 const only = process.env.JUR ? process.env.JUR.split(',') : Object.keys(CASES);
 const browser = await chromium.launch();
 const fails = [];
-for (const jur of only) {
-  const c = CASES[jur];
+for (const key of only) {
+  const c = CASES[key]; const jur = c.id || key; const want = c.lang || jur;
   const page = await (await browser.newContext({ viewport: { width: 1280, height: 900 } })).newPage();
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
@@ -38,23 +50,27 @@ for (const jur of only) {
     let orient = null;
     for (let i = 0; i < n - 1; i += 1) {
       if (!orient) orient = await runOrientation(page);
-      if (!(await nextStep(page, { 'siege-ville': c.city, 'coop-name': c.name, domaine: 'produzione locale', fondateurs: FOUNDERS }))) { fails.push(`${jur} : bloqué à l'étape ${i + 1}`); break; }
+      if (!(await nextStep(page, { 'siege-ville': c.city, 'coop-name': c.name, domaine: 'produzione locale', fondateurs: FOUNDERS }))) { fails.push(`${key} : bloqué à l'étape ${i + 1}`); break; }
+    }
+    if (want !== jur) {
+      await page.locator('#doc-primary-lang').selectOption(want, { force: true });
+      await page.waitForFunction((l) => window.__mutuaMasterDoc && window.__mutuaMasterDoc.lang === l, want, { timeout: 10_000 }).catch(() => {});
     }
     await page.waitForFunction(() => !!window.__mutuaMasterDoc, null, { timeout: 10_000 });
     const doc = await page.evaluate(() => ({ lang: window.__mutuaMasterDoc.lang, html: window.GovernanceDocumentAssembler.treeToHtml(window.__mutuaMasterDoc) }));
     const t = doc.html.replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
     // Le bloc « avis juridique » trilingue de la couverture est volontaire ; on le retire avant de chercher des gloses.
     const body = t.replace(/Legal notice Mutua prepared[^]*?No compliance is certified automatically\./, ' ');
-    if (doc.lang !== jur) fails.push(`${jur} : document en « ${doc.lang} »`);
-    if (!c.native.test(t)) fails.push(`${jur} : document pas dans la langue nationale`);
-    if (!c.law.test(t)) fails.push(`${jur} : loi nationale non citée`);
-    if (!c.src.test(t)) fails.push(`${jur} : source officielle absente`);
-    for (const re of c.rules) if (!re.test(t)) fails.push(`${jur} : règle ${re} absente`);
-    if (c.gloss.test(body)) fails.push(`${jur} : glose anglaise ${body.match(c.gloss)[0]}`);
-    if (/\{\{|\bundefined\b|\bNaN\b|\bTODO\b/.test(t)) fails.push(`${jur} : trou de modèle`);
-    if (shots) { await page.setContent(doc.html); await page.screenshot({ path: `${shots}/statuts-${jur}.png` }); }
-  } catch (e) { fails.push(`${jur} : ${e.message}`); }
-  if (errors.length) fails.push(...errors.map(e => `${jur} : erreur JS : ${e}`));
+    if (doc.lang !== want) fails.push(`${key} : document en « ${doc.lang} »`);
+    if (!c.native.test(t)) fails.push(`${key} : document pas dans la langue nationale`);
+    if (!c.law.test(t)) fails.push(`${key} : loi nationale non citée`);
+    if (!c.src.test(t)) fails.push(`${key} : source officielle absente`);
+    for (const re of c.rules) if (!re.test(t)) fails.push(`${key} : règle ${re} absente`);
+    if (c.gloss.test(body)) fails.push(`${key} : glose anglaise ${body.match(c.gloss)[0]}`);
+    if (/\{\{|\bundefined\b|\bNaN\b|\bTODO\b/.test(t)) fails.push(`${key} : trou de modèle`);
+    if (shots) { await page.setContent(doc.html); await page.screenshot({ path: `${shots}/statuts-${key}.png` }); }
+  } catch (e) { fails.push(`${key} : ${e.message}`); }
+  if (errors.length) fails.push(...errors.map(e => `${key} : erreur JS : ${e}`));
   await page.close();
 }
 await browser.close();

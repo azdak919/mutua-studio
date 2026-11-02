@@ -99,6 +99,70 @@
     },
     "ui": {
       "language": "de"
+    },
+    "national_law": {
+      "_source": {
+        "title": "Code des obligations (CO), titre vingt-neuvième : de la société coopérative",
+        "url": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/fr#art_828"
+      },
+      "registration": {
+        "fr": "La société coopérative est constituée par un acte passé en la forme authentique (art. 830 CO) et doit être inscrite au registre du commerce du lieu où elle a son siège (art. 835 CO).",
+        "de": "Die Genossenschaft wird in öffentlicher Urkunde errichtet (Art. 830 OR) und ist ins Handelsregister des Ortes einzutragen, an dem sie ihren Sitz hat (Art. 835 OR).",
+        "it": "La società cooperativa è costituita con un atto pubblico (art. 830 CO) e dev’essere iscritta nel registro di commercio del luogo in cui ha sede (art. 835 CO).",
+        "en": "The co-operative is formed by a notarised public deed (art. 830 CO) and must be entered in the commercial register of the place of its registered office (art. 835 CO)."
+      },
+      "rules": [
+        {
+          "ref": "art. 831 CO",
+          "url": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/fr#art_831",
+          "fr": "Sept membres au moins doivent prendre part à la constitution d’une société coopérative.",
+          "de": "Bei der Gründung einer Genossenschaft müssen mindestens sieben Mitglieder beteiligt sein.",
+          "it": "Alla costituzione di una società cooperativa devono partecipare almeno sette membri.",
+          "en": "At least seven members must take part in forming a co-operative."
+        },
+        {
+          "ref": "art. 894 CO",
+          "url": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/fr#art_894",
+          "fr": "L’administration de la société se compose de trois personnes au moins, qui doivent être en majorité des associés.",
+          "de": "Die Verwaltung der Genossenschaft besteht aus mindestens drei Personen; die Mehrheit muss aus Genossenschaftern bestehen.",
+          "it": "L’amministrazione della società cooperativa si compone di almeno tre membri; gli amministratori devono essere in maggioranza soci.",
+          "en": "The board consists of at least three persons, the majority of whom must be members."
+        },
+        {
+          "ref": "art. 882 CO",
+          "url": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/fr#art_882",
+          "fr": "L’assemblée générale est convoquée suivant le mode établi par les statuts, mais cinq jours au moins avant la date de sa réunion.",
+          "de": "Die Generalversammlung ist in der durch die Statuten vorgesehenen Form, jedoch mindestens fünf Tage vor dem Versammlungstag einzuberufen.",
+          "it": "La convocazione dell’assemblea generale deve farsi nella forma prescritta dallo statuto, ma cinque giorni almeno prima di quello fissato per l’adunanza.",
+          "en": "The general meeting is called as the articles provide, but at least five days before it is held."
+        },
+        {
+          "ref": "art. 860 CO",
+          "url": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/fr#art_860",
+          "fr": "Lorsque le bénéfice de l’exercice est employé à une autre destination qu’à l’augmentation de la fortune sociale, un vingtième au moins doit être affecté annuellement à la constitution d’une réserve.",
+          "de": "Soweit der Jahresgewinn in anderer Weise als zur Äufnung des Genossenschaftsvermögens verwendet wird, ist davon jährlich ein Zwanzigstel einem Reservefonds zuzuweisen.",
+          "it": "Qualora l’utile dell’esercizio non vada ad aumentare il patrimonio sociale, sopra di esso dev’essere annualmente prelevato un ventesimo per formare un fondo di riserva.",
+          "en": "Where annual profit is not used to increase the co-operative’s assets, at least one twentieth must be allocated each year to a reserve fund."
+        }
+      ]
+    },
+    "legal_minimums": {
+      "_source": {
+        "title": "Code des obligations (CO), titre vingt-neuvième : de la société coopérative",
+        "url": "https://www.fedlex.admin.ch/eli/cc/27/317_321_377/fr#art_828"
+      },
+      "founding_members_min": {
+        "value": 7,
+        "article": "Art. 831 CO"
+      },
+      "board_min_seats": {
+        "value": 3,
+        "article": "Art. 894 CO"
+      },
+      "general_meeting_notice_days": {
+        "value": 5,
+        "article": "Art. 882 CO"
+      }
     }
   },
   "types": [
@@ -188,5 +252,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:efc3e9efc3065de2fece7285fc2f3efc8a564bad91f98ef9cb34d117b3f01f6f"
+  "contentHash": "sha256:853a64056d2c0f3e38286ef4a986373400f91b025a1d2dc4607889ab936e73e2"
 }
