@@ -3,7 +3,7 @@
 Fichier de passation entre IA (Claude Code, Codex, Cursor, OpenCode…). Détails dans les issues étiquetées `chantier`.
 
 ## Index
-- [SCE selon l'État du siège (paramètre `seat`)](https://github.com/azdak919/mutua-studio/issues/240)
+- [SCE selon l'État du siège (`seat`) : DE, ES, NL faits ; IT non sourcée](https://github.com/azdak919/mutua-studio/issues/240)
 - [Texas : conseil sous le minimum légal de 5](https://github.com/azdak919/mutua-studio/issues/241)
 - [Équateur : statuts en espagnol (en cours)](https://github.com/azdak919/mutua-studio/issues/242)
 
