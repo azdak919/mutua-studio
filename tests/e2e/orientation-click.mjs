@@ -9,7 +9,7 @@ const base = process.env.MUTUA_TEST_BASE || 'http://127.0.0.1:4181';
 const fail = (m) => { console.error('✗ ' + m); process.exit(1); };
 const b = await chromium.launch();
 try {
-  for (const [name, vp, touch] of [['ordinateur', { width: 1280, height: 900 }, false], ['mobile', { width: 390, height: 844 }, true]]) {
+  for (const [name, vp, touch] of [['ordinateur 1440', { width: 1440, height: 900 }, false], ['tablette 1024', { width: 1024, height: 768 }, false], ['mobile 390', { width: 390, height: 844 }, true]]) {
     for (const jur of ['ke', 'ca-qc']) {
       const ctx = await b.newContext({ viewport: vp, hasTouch: touch, isMobile: touch });
       const p = await ctx.newPage();
@@ -28,6 +28,7 @@ try {
       if (touch) await s.tap(); else await s.click();
       const open = await s.evaluate((e) => e.closest('details').open);
       if (!open) fail(name + ' ' + jur + ' : l’option ne s’ouvre pas');
+      if (process.env.MUTUA_SHOTS && jur === 'ca-qc') await p.screenshot({ path: process.env.MUTUA_SHOTS + '/orientation-' + vp.width + '.png' });
       await ctx.close();
     }
   }
