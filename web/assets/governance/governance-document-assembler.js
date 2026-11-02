@@ -826,6 +826,12 @@
     var model = ctx.model;
     ROLE_TITLES = localRoleTitles(model, lang);
     var packMeta = ctx.packMeta;
+    // Loi à plusieurs versions officielles (ex. CH : OR / CO / CO) : nom dans la langue du document.
+    var LNg = (typeof window !== 'undefined' && window.MutuaLawNames) || null;
+    var lnId = packMeta && String(packMeta.jurisdiction || packMeta.leafId || '').toLowerCase();
+    if (LNg && lnId && LNg.names[lnId] && typeof LNg.names[lnId] === 'object' && LNg.names[lnId][String(lang || '').split('-')[0]]) {
+      packMeta = Object.assign({}, packMeta, { lawName: LNg.lawName(lnId, lang, packMeta.lawName) });
+    }
     var identity = ctx.identity;
     var mission = ctx.mission;
     var out = {};

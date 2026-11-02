@@ -9,7 +9,7 @@ const read = (p) => JSON.parse(readFileSync(new URL('../' + p, import.meta.url),
 const cov = read('web/assets/i18n/coverage.json');
 assert.ok(!cov.doc_ready.includes('es'), '« es » ne doit pas être prêt globalement');
 const ES_CCAA = ['an', 'ar', 'as', 'cb', 'cl', 'cm', 'cn', 'ct', 'ex', 'ga', 'ib', 'mc', 'md', 'nc', 'pv', 'ri', 'vc'].map((c) => 'es-' + c);
-assert.deepEqual(cov.doc_ready_by_jurisdiction, { ec: ['es'], de: ['de'], nl: ['nl'], es: ['es'], it: ['it'], ...Object.fromEntries(ES_CCAA.map((id) => [id, ['es']])) });
+assert.deepEqual(cov.doc_ready_by_jurisdiction, { ec: ['es'], de: ['de'], nl: ['nl'], es: ['es'], it: ['it'], ...Object.fromEntries(ES_CCAA.map((id) => [id, ['es']])), ch: ['de', 'fr', 'it'], pt: ['pt'] });
 for (const l of ['de', 'nl', 'it']) assert.ok(!cov.doc_ready.includes(l), `« ${l} » ne doit pas être prêt globalement`);
 
 for (const file of ['web/assets/jurisdictions/registry.json', 'public/registry/index.json']) {
