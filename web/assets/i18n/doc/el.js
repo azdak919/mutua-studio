@@ -179,6 +179,8 @@
     ", following the thresholds set by law": ", σύμφωνα με τα όρια του νόμου",
     ", until it equals the share capital": ", μέχρι να εξισωθεί με το συνεταιριστικό κεφάλαιο",
     ", until it reaches 50% of the share capital": ", μέχρι να φτάσει το 50% του συνεταιριστικού κεφαλαίου",
+    ". It is not shared among members while the co-operative operates.": ". Δεν διανέμεται στα μέλη όσο λειτουργεί ο συνεταιρισμός.",
+    "The reserve is not shared among members while the co-op operates; on dissolution, the law decides.": "Το αποθεματικό δεν διανέμεται στα μέλη όσο λειτουργεί ο συνεταιρισμός· κατά τη διάλυση αποφασίζει ο νόμος.",
     ". It is never shared among members.": ". Δεν διανέμεται ποτέ στα μέλη.",
     "The chair resigns suddenly.": "Ο πρόεδρος παραιτείται αιφνιδίως.",
     "More than half the board seats become vacant.": "Κενώνονται περισσότερες από τις μισές θέσεις του ΔΣ.",

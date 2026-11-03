@@ -201,6 +201,8 @@
     ", following the thresholds set by law": ", segons els llindars fixats per la llei",
     ", until it equals the share capital": ", fins a igualar el capital social",
     ", until it reaches 50% of the share capital": ", fins a arribar al 50 % del capital social",
+    ". It is not shared among members while the co-operative operates.": ". No es reparteix entre els socis mentre la cooperativa funcioni.",
+    "The reserve is not shared among members while the co-op operates; on dissolution, the law decides.": "La reserva no es reparteix entre els socis mentre la cooperativa funcioni; en la dissolució, decideix la llei.",
     ". It is never shared among members.": ". Mai no es reparteix entre els socis.",
     "The chair resigns suddenly.": "La presidència dimiteix de manera sobtada.",
     "More than half the board seats become vacant.": "Queden vacants més de la meitat dels llocs del consell rector.",

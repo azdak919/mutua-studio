@@ -186,6 +186,8 @@
     ", following the thresholds set by law": ", volgens de wettelijke drempels",
     ", until it equals the share capital": ", tot zij gelijk is aan het maatschappelijk kapitaal",
     ", until it reaches 50% of the share capital": ", tot zij 50 % van het maatschappelijk kapitaal bereikt",
+    ". It is not shared among members while the co-operative operates.": ". Zij wordt niet onder de leden verdeeld zolang de coöperatie actief is.",
+    "The reserve is not shared among members while the co-op operates; on dissolution, the law decides.": "De reserve wordt niet onder de leden verdeeld zolang de coöperatie actief is; bij ontbinding beslist de wet.",
     ". It is never shared among members.": ". Zij wordt nooit onder de leden verdeeld.",
     "The chair resigns suddenly.": "De voorzitter treedt plotseling af.",
     "More than half the board seats become vacant.": "Meer dan de helft van de bestuurszetels komt vrij.",

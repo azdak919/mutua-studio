@@ -190,6 +190,8 @@
     ", following the thresholds set by law": "ตามเกณฑ์ที่กฎหมายกำหนด",
     ", until it equals the share capital": "จนกว่าจะเท่ากับทุนเรือนหุ้น",
     ", until it reaches 50% of the share capital": "จนกว่าจะถึงร้อยละ 50 ของทุนเรือนหุ้น",
+    ". It is not shared among members while the co-operative operates.": "และจะไม่แบ่งให้แก่สมาชิกตราบที่สหกรณ์ยังดำเนินงาน",
+    "The reserve is not shared among members while the co-op operates; on dissolution, the law decides.": "ทุนสำรองจะไม่แบ่งให้แก่สมาชิกตราบที่สหกรณ์ยังดำเนินงาน เมื่อเลิกสหกรณ์ให้เป็นไปตามกฎหมาย",
     ". It is never shared among members.": "และจะไม่แบ่งให้แก่สมาชิกในทุกกรณี",
     "The chair resigns suddenly.": "ประธานลาออกกะทันหัน",
     "More than half the board seats become vacant.": "ที่นั่งในคณะกรรมการว่างลงเกินครึ่งหนึ่ง",
