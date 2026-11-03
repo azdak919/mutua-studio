@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "b54efb8d76411116732ded321ccbe02f90a9ebd1",
-  "generatedAt": "2026-11-03T06:23:23Z",
+  "sourceCommit": "e800e19cca8ed68e9ce7b96985b90cc8772da063",
+  "generatedAt": "2026-11-03T06:32:00Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "SM",
@@ -80,7 +80,7 @@
         "label": "Co-operative society",
         "label_fr": "Société coopérative",
         "label_it": "Società cooperativa",
-        "ir": "other",
+        "ir": "multi_stakeholder",
         "hint": "A co-operative not registered as prevalently mutual.",
         "legal_reference": "Legge 29 novembre 1991 n. 149 — Società cooperative, Art. 1",
         "defaultMembers": {
@@ -88,7 +88,7 @@
           "worker": false,
           "support": false
         },
-        "memberMode": "free"
+        "memberMode": "multi"
       }
     ],
     "mission_legal_note": "",
@@ -166,7 +166,7 @@
       "label": "Co-operative society",
       "label_fr": "Société coopérative",
       "label_it": "Società cooperativa",
-      "ir": "other",
+      "ir": "multi_stakeholder",
       "hint": "A co-operative not registered as prevalently mutual.",
       "legal_reference": "Legge 29 novembre 1991 n. 149 — Società cooperative, Art. 1",
       "defaultMembers": {
@@ -174,7 +174,7 @@
         "worker": false,
         "support": false
       },
-      "memberMode": "free"
+      "memberMode": "multi"
     }
   ],
   "typeLabels": {
@@ -185,8 +185,7 @@
     "housing": "Housing",
     "agricultural": "Agricultural",
     "purchasing": "Purchasing",
-    "general": "Co-operative",
-    "other": "Co-operative society"
+    "general": "Co-operative"
   },
   "missionLegalNote": "",
   "examples": {
@@ -248,5 +247,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:b89663610a9b247ef6d43db85b8d5e26ae745180d71d036491757c63409a015c"
+  "contentHash": "sha256:57ccf3787e163ea415b566a19cb3dcadd6f1a26c406ebaad43c7d359bc8b2429"
 }

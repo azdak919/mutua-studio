@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "b54efb8d76411116732ded321ccbe02f90a9ebd1",
-  "generatedAt": "2026-11-03T06:23:23Z",
+  "sourceCommit": "e800e19cca8ed68e9ce7b96985b90cc8772da063",
+  "generatedAt": "2026-11-03T06:32:00Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "LI",
@@ -81,7 +81,7 @@
         "label": "Registered co-operative (Genossenschaft)",
         "label_fr": "Coopérative inscrite (Genossenschaft)",
         "label_de": "Eingetragene Genossenschaft",
-        "ir": "other",
+        "ir": "multi_stakeholder",
         "hint": "Single legal form: members pursue a common economic or social purpose; any member category fits.",
         "legal_reference": "Personen- und Gesellschaftsrecht (PGR), Art. 428–495, Art. 428",
         "defaultMembers": {
@@ -89,7 +89,7 @@
           "worker": false,
           "support": false
         },
-        "memberMode": "free"
+        "memberMode": "multi"
       }
     ],
     "mission_legal_note": "",
@@ -149,7 +149,7 @@
       "label": "Registered co-operative (Genossenschaft)",
       "label_fr": "Coopérative inscrite (Genossenschaft)",
       "label_de": "Eingetragene Genossenschaft",
-      "ir": "other",
+      "ir": "multi_stakeholder",
       "hint": "Single legal form: members pursue a common economic or social purpose; any member category fits.",
       "legal_reference": "Personen- und Gesellschaftsrecht (PGR), Art. 428–495, Art. 428",
       "defaultMembers": {
@@ -157,7 +157,7 @@
         "worker": false,
         "support": false
       },
-      "memberMode": "free"
+      "memberMode": "multi"
     }
   ],
   "typeLabels": {
@@ -168,8 +168,7 @@
     "housing": "Wohnungs",
     "agricultural": "landwirtschaftliche",
     "purchasing": "Einkaufs",
-    "general": "",
-    "other": "Registered co-operative (Genossenschaft)"
+    "general": ""
   },
   "missionLegalNote": "",
   "examples": {
@@ -231,5 +230,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:8ff6fc309efd2f86b9c85b4059221472a73f6b9ad4467d12bbeffaba7d090a5d"
+  "contentHash": "sha256:a999e91502ea9bc9da89b32e1d96f799d9381aa002d5d29c232c83116fadb738"
 }
