@@ -186,6 +186,8 @@
     ", following the thresholds set by law": ", nach den gesetzlichen Schwellenwerten",
     ", until it equals the share capital": ", bis sie dem Grundkapital entspricht",
     ", until it reaches 50% of the share capital": ", bis sie 50 % des Grundkapitals erreicht",
+    ". It is not shared among members while the co-operative operates.": ". Sie wird nicht unter den Mitgliedern verteilt, solange die Genossenschaft tätig ist.",
+    "The reserve is not shared among members while the co-op operates; on dissolution, the law decides.": "Die Rücklage wird nicht unter den Mitgliedern verteilt, solange die Genossenschaft tätig ist; bei der Auflösung entscheidet das Gesetz.",
     ". It is never shared among members.": ". Sie wird nie unter den Mitgliedern verteilt.",
     "The chair resigns suddenly.": "Der Vorsitz tritt plötzlich zurück.",
     "More than half the board seats become vacant.": "Mehr als die Hälfte der Vorstandssitze wird frei.",

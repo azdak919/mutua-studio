@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "leafId": "ug",
+  "leafVersion": "1.0.0",
+  "packVersion": "1.0.0",
+  "specVersion": "1.0.0",
+  "grade": "peer",
+  "sourceCommit": "5e13ac58dde86bb2de83710dfbdf6c37c9c2b9db",
+  "generatedAt": "2026-11-03T08:12:53Z",
+  "lastVerified": null,
+  "status": "scaffold",
+  "path": "UG",
+  "id": "UG",
+  "key": "ug",
+  "name": "Uganda",
+  "name_en": "Uganda",
+  "countryName": "Uganda",
+  "countryName_en": "Uganda",
+  "law": {
+    "name": "Cooperative Societies Act (Chapter 107)",
+    "source_url": "https://media.ulii.org/media/legislation/116425/source_file/c4b52c0b5b19c9da/1991-8.pdf",
+    "registry": "Local co-operative registry (verify)",
+    "citation": "Statute 8/1991; Cap. 112 (Revised Edition, 2000), as amended by Act 5/2020 and Act 17/2023; revised as Chapter 107 (2023)"
+  },
+  "legalSources": [
+    {
+      "name": "Cooperative Societies Act (Chapter 107)",
+      "url": "https://media.ulii.org/media/legislation/116425/source_file/c4b52c0b5b19c9da/1991-8.pdf"
+    }
+  ],
+  "lexicon": {
+    "mission": "mission",
+    "missionLegal": "objects",
+    "articles": "articles / constitution",
+    "bylaws": "bylaws / internal rules",
+    "board": "board / directors",
+    "shares": "shares / capital",
+    "patronage": "patronage / surplus allocation",
+    "reserve": "reserve",
+    "office": "registered office",
+    "meeting": "general meeting"
+  },
+  "constraints": {
+    "solidarityMinClasses": 0,
+    "supportBoardMaxThird": false,
+    "reserveMinPercent": null,
+    "languageCharter": false
+  },
+  "formOptions": {
+    "schema_version": "1.0",
+    "jurisdiction": "UG",
+    "lexicon": {
+      "mission": "mission",
+      "missionLegal": "objects",
+      "articles": "articles / constitution",
+      "bylaws": "bylaws / internal rules",
+      "board": "board / directors",
+      "shares": "shares / capital",
+      "patronage": "patronage / surplus allocation",
+      "reserve": "reserve",
+      "office": "registered office",
+      "meeting": "general meeting"
+    },
+    "language_options": [
+      {
+        "value": "en",
+        "label": "English"
+      },
+      {
+        "value": "fr",
+        "label": "Français"
+      },
+      {
+        "value": "local",
+        "label": "Local official language"
+      }
+    ],
+    "cooperative_types": [
+      {
+        "id": "coop",
+        "label": "Co-operative society",
+        "label_fr": "Société coopérative",
+        "ir": "other",
+        "hint": "Single legal form: members pursue a common economic or social purpose; any member category fits.",
+        "legal_reference": "Cooperative Societies Act (Chapter 107), s. 4(4), Schedule 2",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      }
+    ],
+    "mission_legal_note": "",
+    "journey": {
+      "style": "question_choices",
+      "document_role": "founding_assembly_dossier",
+      "notes": "Types and membership come from cooperative_types; UI is single-choice questions with explanations."
+    },
+    "ui": {
+      "language": "en"
+    }
+  },
+  "types": [
+    {
+      "id": "coop",
+      "label": "Co-operative society",
+      "label_fr": "Société coopérative",
+      "ir": "other",
+      "hint": "Single legal form: members pursue a common economic or social purpose; any member category fits.",
+      "legal_reference": "Cooperative Societies Act (Chapter 107), s. 4(4), Schedule 2",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    }
+  ],
+  "typeLabels": {
+    "worker": "Worker",
+    "consumer": "Consumer",
+    "multi_stakeholder": "Multi-stakeholder",
+    "producer": "Producer",
+    "housing": "Housing",
+    "agricultural": "Agricultural",
+    "purchasing": "Purchasing",
+    "general": "Co-operative",
+    "other": "Co-operative society"
+  },
+  "missionLegalNote": "",
+  "examples": {
+    "cities": "Uganda…",
+    "regions": [
+      "Uganda"
+    ],
+    "name": "Uganda Co-op",
+    "activity": "local services"
+  },
+  "coverage": {
+    "has_concordance": true,
+    "has_statuts": true,
+    "has_intent_map": true,
+    "has_form_options": true
+  },
+  "templates": {},
+  "lang": "en",
+  "langDefault": "en",
+  "uiLang": "en",
+  "province": "Uganda",
+  "countryCodes": "ug",
+  "stateNames": [
+    "uganda"
+  ],
+  "regionMode": "text",
+  "regionLabelFr": "Région",
+  "regionLabelEn": "Region",
+  "fieldReady": true,
+  "disclaimerLevel": "standard",
+  "hierarchy": "local_law_first_then_core",
+  "licenses": {
+    "jurisdictionKnowledge": "CC-BY-SA-4.0",
+    "templates": "CC-BY-4.0",
+    "schemas": "Apache-2.0",
+    "software": "MPL-2.0",
+    "thirdPartyMaterials": "SEE-THIRD-PARTY-NOTICES"
+  },
+  "attribution": "Based on Mutua — see https://github.com/azdak919/mutua/blob/main/LICENSING.md",
+  "matrix_url": "https://github.com/azdak919/mutua/blob/main/LICENSING.md",
+  "publication": {
+    "visible_in_atlas": true,
+    "visible_in_studio": true
+  },
+  "generatorUrl": "web/generate.html?jur=ug",
+  "usableInStudio": true,
+  "runtimeReadiness": {
+    "status": "ready",
+    "missing": []
+  },
+  "depthSignal": {
+    "label": "enriched",
+    "label_fr": "données locales enrichies",
+    "label_en": "locally enriched data",
+    "signals": {
+      "concordance": true,
+      "statuts": true,
+      "intent_map": true,
+      "form_options": true
+    }
+  },
+  "contentHash": "sha256:0e862de1488172f0bc16ab4c5407576245f8bb46a7ebc15cc44d05ab5d545be4"
+}

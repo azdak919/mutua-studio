@@ -181,6 +181,8 @@
     ", following the thresholds set by law": "，按照法律规定的比例",
     ", until it equals the share capital": "，直至等于股本",
     ", until it reaches 50% of the share capital": "，直至达到股本的 50%",
+    ". It is not shared among members while the co-operative operates.": "。合作社存续期间，不在社员之间分配。",
+    "The reserve is not shared among members while the co-op operates; on dissolution, the law decides.": "合作社存续期间，公积金不在社员之间分配；解散时依法处理。",
     ". It is never shared among members.": "。公积金绝不在社员之间分配。",
     "The chair resigns suddenly.": "理事长突然辞职。",
     "More than half the board seats become vacant.": "理事会过半数席位出缺。",

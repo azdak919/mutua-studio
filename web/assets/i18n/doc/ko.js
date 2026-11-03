@@ -181,6 +181,8 @@
     ", following the thresholds set by law": ", 법률이 정한 비율에 따라",
     ", until it equals the share capital": ", 출자금 총액과 같아질 때까지",
     ", until it reaches 50% of the share capital": ", 출자금 총액의 50%에 이를 때까지",
+    ". It is not shared among members while the co-operative operates.": ". 조합이 운영되는 동안에는 조합원에게 분배되지 않습니다.",
+    "The reserve is not shared among members while the co-op operates; on dissolution, the law decides.": "적립금은 조합이 운영되는 동안 조합원에게 분배되지 않으며, 해산 시에는 법률이 정합니다.",
     ". It is never shared among members.": ". 적립금은 결코 조합원에게 분배되지 않습니다.",
     "The chair resigns suddenly.": "이사장이 갑자기 사임합니다.",
     "More than half the board seats become vacant.": "이사회 의석의 과반수가 공석이 됩니다.",
