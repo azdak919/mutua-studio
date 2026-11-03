@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "generated_at": "2026-11-03T01:56:16Z",
+  "generated_at": "2026-11-03T06:23:23Z",
   "jurisdictions": [
     {
       "id": "ar",
@@ -1962,6 +1962,28 @@
       ]
     },
     {
+      "id": "li",
+      "key": "li",
+      "name": "Liechtenstein",
+      "name_en": "Liechtenstein",
+      "country": "LI",
+      "law": "Personen- und Gesellschaftsrecht (PGR), Art. 428–495",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=li",
+      "path": "LI",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "de",
+      "lang_official": [
+        "de"
+      ]
+    },
+    {
       "id": "lt",
       "key": "lt",
       "name": "Lituanie",
@@ -2515,6 +2537,28 @@
       "lang_default": "sk",
       "lang_official": [
         "sk"
+      ]
+    },
+    {
+      "id": "sm",
+      "key": "sm",
+      "name": "Saint-Marin",
+      "name_en": "San Marino",
+      "country": "SM",
+      "law": "Legge 29 novembre 1991 n. 149 — Società cooperative",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=sm",
+      "path": "SM",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "it",
+      "lang_official": [
+        "it"
       ]
     },
     {
@@ -5833,6 +5877,28 @@
       ]
     },
     {
+      "id": "li",
+      "key": "li",
+      "name": "Liechtenstein",
+      "name_en": "Liechtenstein",
+      "country": "LI",
+      "law": "Personen- und Gesellschaftsrecht (PGR), Art. 428–495",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=li",
+      "path": "LI",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "de",
+      "lang_official": [
+        "de"
+      ]
+    },
+    {
       "id": "lt",
       "key": "lt",
       "name": "Lituanie",
@@ -6386,6 +6452,28 @@
       "lang_default": "sk",
       "lang_official": [
         "sk"
+      ]
+    },
+    {
+      "id": "sm",
+      "key": "sm",
+      "name": "Saint-Marin",
+      "name_en": "San Marino",
+      "country": "SM",
+      "law": "Legge 29 novembre 1991 n. 149 — Società cooperative",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=sm",
+      "path": "SM",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "it",
+      "lang_official": [
+        "it"
       ]
     },
     {
@@ -7745,9 +7833,9 @@
   ],
   "in_test": [],
   "counts": {
-    "total": 173,
-    "peer": 173,
+    "total": 175,
+    "peer": 175,
     "SX": 0,
-    "ready": 173
+    "ready": 175
   }
 }

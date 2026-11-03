@@ -10,7 +10,7 @@ const cov = read('web/assets/i18n/coverage.json');
 assert.ok(!cov.doc_ready.includes('es'), '« es » ne doit pas être prêt globalement');
 const LATAM_ES = ['gt', 'sv', 'pa', 'do', 'bo', 'py', 'cu', 'ar', 'mx', 'cl', 'co', 'pe', 'uy', 'us-pr'];
 const ES_CCAA = ['an', 'ar', 'as', 'cb', 'cl', 'cm', 'cn', 'ct', 'ex', 'ga', 'ib', 'mc', 'md', 'nc', 'pv', 'ri', 'vc'].map((c) => 'es-' + c);
-assert.deepEqual(cov.doc_ready_by_jurisdiction, { ec: ['es'], de: ['de'], nl: ['nl'], es: ['es'], it: ['it'], ...Object.fromEntries(ES_CCAA.map((id) => [id, ['es']])), ch: ['de', 'fr', 'it'], pt: ['pt'], ...Object.fromEntries(LATAM_ES.map((id) => [id, ['es']])), br: ['pt'] });
+assert.deepEqual(cov.doc_ready_by_jurisdiction, { ec: ['es'], de: ['de'], nl: ['nl'], es: ['es'], it: ['it'], ...Object.fromEntries(ES_CCAA.map((id) => [id, ['es']])), ch: ['de', 'fr', 'it'], pt: ['pt'], ...Object.fromEntries(LATAM_ES.map((id) => [id, ['es']])), br: ['pt'], at: ['de'], pl: ['pl'], li: ['de'], sm: ['it'] });
 for (const l of ['de', 'nl', 'it']) assert.ok(!cov.doc_ready.includes(l), `« ${l} » ne doit pas être prêt globalement`);
 
 for (const file of ['web/assets/jurisdictions/registry.json', 'public/registry/index.json']) {
