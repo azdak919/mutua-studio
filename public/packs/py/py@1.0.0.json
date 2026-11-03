@@ -1,0 +1,285 @@
+{
+  "schemaVersion": 1,
+  "leafId": "py",
+  "leafVersion": "1.0.0",
+  "packVersion": "1.0.0",
+  "specVersion": "1.0.0",
+  "grade": "peer",
+  "sourceCommit": "d319d95e8ccda1b15b661d5188b29da1fe23ec90",
+  "generatedAt": "2026-11-03T01:56:16Z",
+  "lastVerified": null,
+  "status": "scaffold",
+  "path": "PY",
+  "id": "PY",
+  "key": "py",
+  "name": "Paraguay",
+  "name_en": "Paraguay",
+  "countryName": "Paraguay",
+  "countryName_en": "Paraguay",
+  "law": {
+    "name": "Ley N.º 438/94 de Cooperativas",
+    "source_url": "https://www.bacn.gov.py/leyes-paraguayas/2373/ley-n-438-cooperativas",
+    "registry": "Local co-operative registry (verify)",
+    "citation": "Ley N.º 438 de 1994, modificada por las Leyes N.º 5501/15 y 6608/20"
+  },
+  "legalSources": [
+    {
+      "name": "Ley N.º 438/94 de Cooperativas",
+      "url": "https://www.bacn.gov.py/leyes-paraguayas/2373/ley-n-438-cooperativas"
+    }
+  ],
+  "lexicon": {
+    "mission": "mission",
+    "missionLegal": "objects",
+    "articles": "articles / constitution",
+    "bylaws": "bylaws / internal rules",
+    "board": "board / directors",
+    "shares": "shares / capital",
+    "patronage": "patronage / surplus allocation",
+    "reserve": "reserve",
+    "office": "registered office",
+    "meeting": "general meeting"
+  },
+  "constraints": {
+    "solidarityMinClasses": 0,
+    "supportBoardMaxThird": false,
+    "reserveMinPercent": null,
+    "languageCharter": false
+  },
+  "formOptions": {
+    "schema_version": "1.0",
+    "jurisdiction": "PY",
+    "lexicon": {
+      "mission": "mission",
+      "missionLegal": "objects",
+      "articles": "articles / constitution",
+      "bylaws": "bylaws / internal rules",
+      "board": "board / directors",
+      "shares": "shares / capital",
+      "patronage": "patronage / surplus allocation",
+      "reserve": "reserve",
+      "office": "registered office",
+      "meeting": "general meeting"
+    },
+    "language_options": [
+      {
+        "value": "en",
+        "label": "English"
+      },
+      {
+        "value": "fr",
+        "label": "Français"
+      },
+      {
+        "value": "local",
+        "label": "Local official language"
+      }
+    ],
+    "cooperative_types": [
+      {
+        "id": "trabajo",
+        "label": "Worker co-operative",
+        "label_fr": "Coopérative de travail",
+        "label_es": "Cooperativa de trabajo",
+        "ir": "worker",
+        "hint": "Members work together in a jointly owned enterprise.",
+        "legal_reference": "Ley N.º 438/94 de Cooperativas, art. 5",
+        "defaultMembers": {
+          "user": false,
+          "worker": true,
+          "support": false
+        },
+        "memberMode": "worker_only"
+      },
+      {
+        "id": "consumo",
+        "label": "Consumer co-operative",
+        "label_fr": "Coopérative de consommation",
+        "label_es": "Cooperativa de consumo",
+        "ir": "consumer",
+        "hint": "Supplies its members with goods and services.",
+        "legal_reference": "Ley N.º 438/94 de Cooperativas, art. 5",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "user_only"
+      }
+    ],
+    "mission_legal_note": "",
+    "journey": {
+      "style": "question_choices",
+      "document_role": "founding_assembly_dossier",
+      "notes": "Types and membership come from cooperative_types; UI is single-choice questions with explanations."
+    },
+    "ui": {
+      "language": "es"
+    },
+    "legal_minimums": {
+      "_source": {
+        "title": "Ley N.º 438/94 de Cooperativas",
+        "url": "https://www.bacn.gov.py/leyes-paraguayas/2373/ley-n-438-cooperativas"
+      },
+      "founding_members_min": {
+        "value": 20,
+        "article": "art. 5 (Ley 5501/15)"
+      },
+      "board_min_seats": {
+        "value": 3,
+        "article": "art. 64"
+      }
+    },
+    "national_law": {
+      "_source": {
+        "title": "Ley N.º 438/94 de Cooperativas",
+        "url": "https://www.bacn.gov.py/leyes-paraguayas/2373/ley-n-438-cooperativas"
+      },
+      "registration": {
+        "en": "Formed by private instrument notified to INCOOP (art. 15); INCOOP recognises legal personality and enters it in the Registro de Cooperativas (art. 18).",
+        "fr": "Constituée par acte privé notifié à l’INCOOP (art. 15) ; l’INCOOP reconnaît la personnalité juridique et l’inscrit au Registro de Cooperativas (art. 18).",
+        "es": "Se constituye por instrumento privado notificado al INCOOP (art. 15); la Autoridad de Aplicación reconoce la personería jurídica y la inscribe en el Registro de Cooperativas (art. 18)."
+      },
+      "rules": [
+        {
+          "ref": "art. 5",
+          "url": "https://www.bacn.gov.py/leyes-paraguayas/2373/ley-n-438-cooperativas",
+          "en": "At least 20 members (6 for worker, 10 for housing co-operatives); one vote per member; reserves never shared.",
+          "fr": "Au moins 20 membres (6 pour le travail, 10 pour le logement) ; une voix par membre ; réserves non partageables.",
+          "es": "No menos de veinte socios (seis en las de Trabajo, diez en las de Vivienda); un voto por socio; reservas irrepartibles."
+        },
+        {
+          "ref": "art. 42",
+          "url": "https://www.bacn.gov.py/leyes-paraguayas/2373/ley-n-438-cooperativas",
+          "en": "At least 10% of surplus to the legal reserve and 10% to the education fund.",
+          "fr": "Au moins 10 % des excédents à la réserve légale et 10 % au fonds d’éducation.",
+          "es": "Diez por ciento como mínimo para reserva legal y diez para educación cooperativa."
+        },
+        {
+          "ref": "art. 44",
+          "url": "https://www.bacn.gov.py/leyes-paraguayas/2373/ley-n-438-cooperativas",
+          "en": "Reserves and funds do not belong to members.",
+          "fr": "Les réserves et fonds n’appartiennent pas aux membres.",
+          "es": "La reserva legal y los fondos no pertenecen a los socios."
+        },
+        {
+          "ref": "art. 64",
+          "url": "https://www.bacn.gov.py/leyes-paraguayas/2373/ley-n-438-cooperativas",
+          "en": "Board of Administration: odd number, at least 3.",
+          "fr": "Conseil d’administration : nombre impair, au moins 3.",
+          "es": "Consejo de Administración: número impar, no inferior a tres."
+        },
+        {
+          "ref": "art. 99",
+          "url": "https://www.bacn.gov.py/leyes-paraguayas/2373/ley-n-438-cooperativas",
+          "en": "After repaying shares at par, the balance goes where the statutes say.",
+          "fr": "Après remboursement des parts au nominal, le solde va où les statuts le prévoient.",
+          "es": "Reintegrado el valor nominal de los certificados, el saldo tiene el destino que fije el Estatuto."
+        }
+      ]
+    }
+  },
+  "types": [
+    {
+      "id": "trabajo",
+      "label": "Worker co-operative",
+      "label_fr": "Coopérative de travail",
+      "label_es": "Cooperativa de trabajo",
+      "ir": "worker",
+      "hint": "Members work together in a jointly owned enterprise.",
+      "legal_reference": "Ley N.º 438/94 de Cooperativas, art. 5",
+      "defaultMembers": {
+        "user": false,
+        "worker": true,
+        "support": false
+      },
+      "memberMode": "worker_only"
+    },
+    {
+      "id": "consumo",
+      "label": "Consumer co-operative",
+      "label_fr": "Coopérative de consommation",
+      "label_es": "Cooperativa de consumo",
+      "ir": "consumer",
+      "hint": "Supplies its members with goods and services.",
+      "legal_reference": "Ley N.º 438/94 de Cooperativas, art. 5",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "user_only"
+    }
+  ],
+  "typeLabels": {
+    "worker": "de trabajo",
+    "consumer": "de consumidores",
+    "multi_stakeholder": "integral / mixta",
+    "producer": "de productores",
+    "housing": "de vivienda",
+    "agricultural": "agropecuaria",
+    "purchasing": "de aprovisionamiento",
+    "general": ""
+  },
+  "missionLegalNote": "",
+  "examples": {
+    "cities": "Paraguay…",
+    "regions": [
+      "Paraguay"
+    ],
+    "name": "Paraguay Co-op",
+    "activity": "local services"
+  },
+  "coverage": {
+    "has_concordance": true,
+    "has_statuts": true,
+    "has_intent_map": true,
+    "has_form_options": true
+  },
+  "templates": {},
+  "lang": "es",
+  "langDefault": "es",
+  "uiLang": "es",
+  "province": "Paraguay",
+  "countryCodes": "py",
+  "stateNames": [
+    "paraguay"
+  ],
+  "regionMode": "text",
+  "regionLabelFr": "Région",
+  "regionLabelEn": "Region",
+  "fieldReady": true,
+  "disclaimerLevel": "standard",
+  "hierarchy": "local_law_first_then_core",
+  "licenses": {
+    "jurisdictionKnowledge": "CC-BY-SA-4.0",
+    "templates": "CC-BY-4.0",
+    "schemas": "Apache-2.0",
+    "software": "MPL-2.0",
+    "thirdPartyMaterials": "SEE-THIRD-PARTY-NOTICES"
+  },
+  "attribution": "Based on Mutua — see https://github.com/azdak919/mutua/blob/main/LICENSING.md",
+  "matrix_url": "https://github.com/azdak919/mutua/blob/main/LICENSING.md",
+  "publication": {
+    "visible_in_atlas": true,
+    "visible_in_studio": true
+  },
+  "generatorUrl": "web/generate.html?jur=py",
+  "usableInStudio": true,
+  "runtimeReadiness": {
+    "status": "ready",
+    "missing": []
+  },
+  "depthSignal": {
+    "label": "enriched",
+    "label_fr": "données locales enrichies",
+    "label_en": "locally enriched data",
+    "signals": {
+      "concordance": true,
+      "statuts": true,
+      "intent_map": true,
+      "form_options": true
+    }
+  },
+  "contentHash": "sha256:4785a2b1df6ed322d0f1905283dfb01f38d4aada207154e197cf2b72e7471c2e"
+}

@@ -1146,7 +1146,7 @@
       mx: 'MXN', nz: 'NZD', ph: 'PHP', pt: 'EUR', ru: 'RUB', sa: 'SAR', sg: 'SGD', tr: 'TRY', us: 'USD', za: 'ZAR',
       at: 'EUR', be: 'EUR', bg: 'EUR', hr: 'EUR', cy: 'EUR', ee: 'EUR', gr: 'EUR', ie: 'EUR', lv: 'EUR', lt: 'EUR',
       lu: 'EUR', mt: 'EUR', nl: 'EUR', sk: 'EUR', si: 'EUR', cz: 'CZK', dk: 'DKK', hu: 'HUF', pl: 'PLN', ro: 'RON',
-      se: 'SEK', no: 'NOK', is: 'ISK', cl: 'CLP', co: 'COP', pe: 'PEN', ec: 'USD', uy: 'UYU', ng: 'NGN', gh: 'GHS', ma: 'MAD',
+      se: 'SEK', no: 'NOK', is: 'ISK', cl: 'CLP', co: 'COP', pe: 'PEN', ec: 'USD', gt: 'GTQ', sv: 'USD', pa: 'USD', do: 'DOP', bo: 'BOB', py: 'PYG', cu: 'CUP', uy: 'UYU', ng: 'NGN', gh: 'GHS', ma: 'MAD',
       eg: 'EGP', tn: 'TND', sn: 'XOF', il: 'ILS', vn: 'VND', th: 'THB', pk: 'PKR',
     })[cc] || '';
   }

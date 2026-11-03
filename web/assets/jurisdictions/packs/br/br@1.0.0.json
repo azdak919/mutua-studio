@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "f5b99b7c5e3214050b2a5738844298bfb639aaa5",
-  "generatedAt": "2026-11-01T00:38:30Z",
+  "sourceCommit": "d319d95e8ccda1b15b661d5188b29da1fe23ec90",
+  "generatedAt": "2026-11-03T01:58:59Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "BR",
@@ -100,6 +100,50 @@
     },
     "ui": {
       "language": "pt"
+    },
+    "national_law": {
+      "_source": {
+        "title": "Lei nº 5.764/1971 (Política Nacional de Cooperativismo) e alterações",
+        "url": "https://www2.camara.leg.br/legin/fed/lei/1970-1979/lei-5764-16-dezembro-1971-357788-normaatualizada-pl.html"
+      },
+      "registration": {
+        "en": "Filed with the competent body, which checks the documents within 60 days (art. 18); then registered with the Junta Comercial.",
+        "fr": "Dossier déposé auprès de l’organe compétent, qui vérifie les pièces en 60 jours (art. 18) ; puis inscription à la Junta Comercial.",
+        "pt": "Verificada a documentação pelo órgão competente em até 60 dias (art. 18), a cooperativa é arquivada na Junta Comercial."
+      },
+      "rules": [
+        {
+          "ref": "art. 6",
+          "url": "https://www2.camara.leg.br/legin/fed/lei/1970-1979/lei-5764-16-dezembro-1971-357788-normaatualizada-pl.html",
+          "en": "A first-level co-operative has at least 20 natural persons.",
+          "fr": "Une coopérative singulière compte au moins 20 personnes physiques.",
+          "pt": "constituídas pelo número mínimo de 20 (vinte) pessoas físicas"
+        },
+        {
+          "ref": "art. 28",
+          "url": "https://www2.camara.leg.br/legin/fed/lei/1970-1979/lei-5764-16-dezembro-1971-357788-normaatualizada-pl.html",
+          "en": "At least 10% of net surplus to the Reserve Fund.",
+          "fr": "Au moins 10 % des excédents nets au fonds de réserve.",
+          "pt": "Fundo de Reserva destinado a reparar perdas"
+        },
+        {
+          "ref": "art. 47",
+          "url": "https://www2.camara.leg.br/legin/fed/lei/1970-1979/lei-5764-16-dezembro-1971-357788-normaatualizada-pl.html",
+          "en": "Board made only of members elected by the General Assembly, terms of at most 4 years, renewing at least one third.",
+          "fr": "Conseil composé uniquement de membres élus par l’assemblée, mandats de 4 ans au plus, renouvelé d’un tiers au moins.",
+          "pt": "composto exclusivamente de associados eleitos pela Assembléia Geral"
+        }
+      ]
+    },
+    "legal_minimums": {
+      "_source": {
+        "title": "Lei nº 5.764/1971 (Política Nacional de Cooperativismo) e alterações",
+        "url": "https://www2.camara.leg.br/legin/fed/lei/1970-1979/lei-5764-16-dezembro-1971-357788-normaatualizada-pl.html"
+      },
+      "founding_members_min": {
+        "value": 20,
+        "article": "art. 6, I"
+      }
     }
   },
   "types": [
@@ -195,5 +239,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:9bd4367313f67f4b802c6cdb179030d821429504c2a3f00d67ed37abd64f81f2"
+  "contentHash": "sha256:474b7a3962fccf39a6b1e8c6215aa2a54606dcb60e1c16575f1462c4b74d035a"
 }
