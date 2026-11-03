@@ -200,7 +200,7 @@ const CASES = {
   ug: { city: 'Kampala', name: 'Kampala Co-operative Society', lang: 'en', keep: true, law: /Cooperative Societies Act \(Chapter 107\)/, src: /media\.ulii\.org/,
     rules: [/136\(3\)/, /not shared among members while the co-operative operates/],
     native: /Articles|By-?laws/i, gloss: /co-operative registry \(verify\)|TODO official/ },
-  mw: { city: 'Lilongwe', name: 'Lilongwe Co-operative Society', lang: 'en', keep: true, law: /Co-operative Societies Act|Cooperative Societies Act \(Chapter 47:02\)/, src: /media\.malawilii\.org/,
+  mw: { city: 'Lilongwe', name: 'Lilongwe Co-operative Society', lang: 'en', keep: true, law: /Cooperative Societies Act \(Chapter 47:02\)/, src: /media\.malawilii\.org/,
     rules: [/82\(3\)/, /not shared among members while the co-operative operates/],
     native: /Articles|By-?laws/i, gloss: /co-operative registry \(verify\)|TODO official/ },
   mu: { city: 'Port Louis', name: 'Port Louis Co-operative Society', lang: 'en', keep: true, law: /Co-operatives Act 2016/, src: /cooperatives\.govmu\.org/,
