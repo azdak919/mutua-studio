@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 1,
+  "leafId": "gt",
+  "leafVersion": "1.0.0",
+  "packVersion": "1.0.0",
+  "specVersion": "1.0.0",
+  "grade": "peer",
+  "sourceCommit": "d319d95e8ccda1b15b661d5188b29da1fe23ec90",
+  "generatedAt": "2026-11-03T01:56:16Z",
+  "lastVerified": null,
+  "status": "scaffold",
+  "path": "GT",
+  "id": "GT",
+  "key": "gt",
+  "name": "Guatemala",
+  "name_en": "Guatemala",
+  "countryName": "Guatemala",
+  "countryName_en": "Guatemala",
+  "law": {
+    "name": "Ley General de Cooperativas (Decreto 82-78)",
+    "source_url": "https://www.inacop.gob.gt/wp-content/uploads/2023/06/Ley-General-de-Cooperativas-y-su-Reglamento.pdf",
+    "registry": "Local co-operative registry (verify)",
+    "citation": "Decreto 82-78 del Congreso de la República, con sus reformas"
+  },
+  "legalSources": [
+    {
+      "name": "Ley General de Cooperativas (Decreto 82-78)",
+      "url": "https://www.inacop.gob.gt/wp-content/uploads/2023/06/Ley-General-de-Cooperativas-y-su-Reglamento.pdf"
+    }
+  ],
+  "lexicon": {
+    "mission": "mission",
+    "missionLegal": "objects",
+    "articles": "articles / constitution",
+    "bylaws": "bylaws / internal rules",
+    "board": "board / directors",
+    "shares": "shares / capital",
+    "patronage": "patronage / surplus allocation",
+    "reserve": "reserve",
+    "office": "registered office",
+    "meeting": "general meeting"
+  },
+  "constraints": {
+    "solidarityMinClasses": 0,
+    "supportBoardMaxThird": false,
+    "reserveMinPercent": null,
+    "languageCharter": false
+  },
+  "formOptions": {
+    "schema_version": "1.0",
+    "jurisdiction": "GT",
+    "lexicon": {
+      "mission": "mission",
+      "missionLegal": "objects",
+      "articles": "articles / constitution",
+      "bylaws": "bylaws / internal rules",
+      "board": "board / directors",
+      "shares": "shares / capital",
+      "patronage": "patronage / surplus allocation",
+      "reserve": "reserve",
+      "office": "registered office",
+      "meeting": "general meeting"
+    },
+    "language_options": [
+      {
+        "value": "en",
+        "label": "English"
+      },
+      {
+        "value": "fr",
+        "label": "Français"
+      },
+      {
+        "value": "local",
+        "label": "Local official language"
+      }
+    ],
+    "cooperative_types": [
+      {
+        "id": "trabajo",
+        "label": "Worker co-operative",
+        "label_fr": "Coopérative de travail",
+        "label_es": "Cooperativa de trabajo",
+        "ir": "worker",
+        "hint": "Members work together in a jointly owned enterprise.",
+        "legal_reference": "Ley General de Cooperativas (Decreto 82-78), art. 5",
+        "defaultMembers": {
+          "user": false,
+          "worker": true,
+          "support": false
+        },
+        "memberMode": "worker_only"
+      },
+      {
+        "id": "consumo",
+        "label": "Consumer co-operative",
+        "label_fr": "Coopérative de consommation",
+        "label_es": "Cooperativa de consumo",
+        "ir": "consumer",
+        "hint": "Supplies its members with goods and services.",
+        "legal_reference": "Ley General de Cooperativas (Decreto 82-78), art. 5",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "user_only"
+      }
+    ],
+    "mission_legal_note": "",
+    "journey": {
+      "style": "question_choices",
+      "document_role": "founding_assembly_dossier",
+      "notes": "Types and membership come from cooperative_types; UI is single-choice questions with explanations."
+    },
+    "ui": {
+      "language": "es"
+    },
+    "legal_minimums": {
+      "_source": {
+        "title": "Ley General de Cooperativas (Decreto 82-78)",
+        "url": "https://www.inacop.gob.gt/wp-content/uploads/2023/06/Ley-General-de-Cooperativas-y-su-Reglamento.pdf"
+      },
+      "founding_members_min": {
+        "value": 20,
+        "article": "art. 3"
+      }
+    },
+    "national_law": {
+      "_source": {
+        "title": "Ley General de Cooperativas (Decreto 82-78)",
+        "url": "https://www.inacop.gob.gt/wp-content/uploads/2023/06/Ley-General-de-Cooperativas-y-su-Reglamento.pdf"
+      },
+      "registration": {
+        "en": "Formed by public deed or a founding act authorised by the mayor (art. 19); legal personality on entry in the Registro de Cooperativas (art. 22).",
+        "fr": "Constituée par acte public ou acte constitutif autorisé par le maire (art. 19) ; personnalité juridique à l’inscription au Registro de Cooperativas (art. 22).",
+        "es": "Se constituye por escritura pública o acta constitutiva autorizada por el alcalde (art. 19); adquiere personalidad jurídica al inscribirse en el Registro de Cooperativas (art. 22)."
+      },
+      "rules": [
+        {
+          "ref": "art. 3",
+          "url": "https://www.inacop.gob.gt/wp-content/uploads/2023/06/Ley-General-de-Cooperativas-y-su-Reglamento.pdf",
+          "en": "At least 20 members.",
+          "fr": "Au moins 20 membres.",
+          "es": "Por lo menos veinte asociados."
+        },
+        {
+          "ref": "art. 4",
+          "url": "https://www.inacop.gob.gt/wp-content/uploads/2023/06/Ley-General-de-Cooperativas-y-su-Reglamento.pdf",
+          "en": "Not for profit; variable capital; one member, one vote.",
+          "fr": "Sans but lucratif ; capital variable ; un membre, une voix.",
+          "es": "Sin fines de lucro; capital variable; un voto por asociado."
+        },
+        {
+          "ref": "art. 13",
+          "url": "https://www.inacop.gob.gt/wp-content/uploads/2023/06/Ley-General-de-Cooperativas-y-su-Reglamento.pdf",
+          "en": "Dissolution by two thirds of members, or if members fall below 20.",
+          "fr": "Dissolution par les deux tiers des membres, ou si les membres sont moins de 20.",
+          "es": "Disolución por dos tercios de los asociados o por bajar de veinte asociados."
+        },
+        {
+          "ref": "art. 14",
+          "url": "https://www.inacop.gob.gt/wp-content/uploads/2023/06/Ley-General-de-Cooperativas-y-su-Reglamento.pdf",
+          "en": "On liquidation, any final balance goes to the federation or confederation.",
+          "fr": "À la liquidation, le solde final va à la fédération ou à la confédération.",
+          "es": "En la liquidación, el saldo final se entrega a la federación o a la confederación."
+        }
+      ]
+    }
+  },
+  "types": [
+    {
+      "id": "trabajo",
+      "label": "Worker co-operative",
+      "label_fr": "Coopérative de travail",
+      "label_es": "Cooperativa de trabajo",
+      "ir": "worker",
+      "hint": "Members work together in a jointly owned enterprise.",
+      "legal_reference": "Ley General de Cooperativas (Decreto 82-78), art. 5",
+      "defaultMembers": {
+        "user": false,
+        "worker": true,
+        "support": false
+      },
+      "memberMode": "worker_only"
+    },
+    {
+      "id": "consumo",
+      "label": "Consumer co-operative",
+      "label_fr": "Coopérative de consommation",
+      "label_es": "Cooperativa de consumo",
+      "ir": "consumer",
+      "hint": "Supplies its members with goods and services.",
+      "legal_reference": "Ley General de Cooperativas (Decreto 82-78), art. 5",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "user_only"
+    }
+  ],
+  "typeLabels": {
+    "worker": "de trabajo",
+    "consumer": "de consumidores",
+    "multi_stakeholder": "integral / mixta",
+    "producer": "de productores",
+    "housing": "de vivienda",
+    "agricultural": "agropecuaria",
+    "purchasing": "de aprovisionamiento",
+    "general": ""
+  },
+  "missionLegalNote": "",
+  "examples": {
+    "cities": "Guatemala…",
+    "regions": [
+      "Guatemala"
+    ],
+    "name": "Guatemala Co-op",
+    "activity": "local services"
+  },
+  "coverage": {
+    "has_concordance": true,
+    "has_statuts": true,
+    "has_intent_map": true,
+    "has_form_options": true
+  },
+  "templates": {},
+  "lang": "es",
+  "langDefault": "es",
+  "uiLang": "es",
+  "province": "Guatemala",
+  "countryCodes": "gt",
+  "stateNames": [
+    "guatemala"
+  ],
+  "regionMode": "text",
+  "regionLabelFr": "Région",
+  "regionLabelEn": "Region",
+  "fieldReady": true,
+  "disclaimerLevel": "standard",
+  "hierarchy": "local_law_first_then_core",
+  "licenses": {
+    "jurisdictionKnowledge": "CC-BY-SA-4.0",
+    "templates": "CC-BY-4.0",
+    "schemas": "Apache-2.0",
+    "software": "MPL-2.0",
+    "thirdPartyMaterials": "SEE-THIRD-PARTY-NOTICES"
+  },
+  "attribution": "Based on Mutua — see https://github.com/azdak919/mutua/blob/main/LICENSING.md",
+  "matrix_url": "https://github.com/azdak919/mutua/blob/main/LICENSING.md",
+  "publication": {
+    "visible_in_atlas": true,
+    "visible_in_studio": true
+  },
+  "generatorUrl": "web/generate.html?jur=gt",
+  "usableInStudio": true,
+  "runtimeReadiness": {
+    "status": "ready",
+    "missing": []
+  },
+  "depthSignal": {
+    "label": "enriched",
+    "label_fr": "données locales enrichies",
+    "label_en": "locally enriched data",
+    "signals": {
+      "concordance": true,
+      "statuts": true,
+      "intent_map": true,
+      "form_options": true
+    }
+  },
+  "contentHash": "sha256:da3c4c59378cb3104615409831e5ef79bad9ccbd08f17759f6bedc142cb93ae5"
+}

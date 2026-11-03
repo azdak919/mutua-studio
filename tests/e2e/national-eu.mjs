@@ -10,6 +10,7 @@ import { openStudio, nextStep, stepCount, runOrientation } from './flow.mjs';
 const base = process.env.MUTUA_TEST_BASE || 'http://127.0.0.1:4181';
 const shots = process.argv[2];
 const FOUNDERS = ['Anna Berg', 'Ben Cole', 'Clara Diaz', 'Dario Ford', 'Eva Gris', 'Finn Hale', 'Gina Mora', 'Hugo Paz', 'Ines Vera', 'Jorge Sol'].map(x => x + '; 1').join('\n');
+const FOUNDERS20 = FOUNDERS + '\n' + ['Karla Ruiz', 'Luis Toro', 'Marta Leal', 'Nico Pardo', 'Olga Rey', 'Pablo Gil', 'Rosa Luna', 'Sara Vidal', 'Tomas Rios', 'Ursula Mar'].map(x => x + '; 1').join('\n');
 const CASES = {
   de: { city: 'Leipzig', name: 'Leipziger Genossenschaft eG', law: /Genossenschaftsgesetz \(GenG\)/, src: /gesetze-im-internet\.de\/geng/,
     rules: [/mindestens drei Mitglieder \(§ 4 GenG\)/, /Aufsichtsrat aus mindestens drei/, /mindestens zwei Wochen/, /Prüfungsverband/, /Genossenschaftsregister/, /Einberufungsfrist: mindestens 14 Tage/],
@@ -86,6 +87,51 @@ const CASES = {
   'us-dc': { city: 'Washington', name: 'Washington Cooperative', lang: 'en', keep: true, law: /General Cooperative Association Act of 2/, src: /code\.dccouncil\.gov/,
     rules: [/Any 5 or more natural persons/, /Regular meetings of members shall be/, /Each member of an association shall/, /An association shall be managed by/, /Not less than 10% of net/],
     native: /By-?laws|Articles|Organizational/i, gloss: /\(verify\)|Local co-operative statute|TODO official/ },
+  gt: { city: 'Quetzaltenango', name: 'Cooperativa Quetzaltenango', lang: 'es', keep: true, founders: FOUNDERS20, law: /Ley\ General\ de\ Cooperativas\ \(D/, src: /www\.inacop\.gob\.gt/,
+    rules: [/Por\ lo\ menos\ veinte\ asociado/, /Sin\ fines\ de\ lucro;\ capital/, /Disolución\ por\ dos\ tercios\ d/, /En\ la\ liquidación,\ el\ saldo/],
+    native: /Estatutos/, gloss: /co-operative registry|Applicable law|\(verify\)/ },
+  sv: { city: 'Santa Ana', name: 'Cooperativa Santa Ana', lang: 'es', keep: true, founders: FOUNDERS20, law: /Ley\ General\ de\ Asociaciones\ Co/, src: /www\.mag\.gob\.sv/,
+    rules: [/Un\ voto\ por\ asociado,\ sin\ im/, /No\ menos\ de\ quince\ asociados/, /Consejo\ de\ Administración:\ n/, /Al\ menos\ el\ diez\ por\ ciento/, /El\ saldo\ final\ de\ la\ liquida/],
+    native: /Estatutos/, gloss: /co-operative registry|Applicable law|\(verify\)/ },
+  pa: { city: 'David', name: 'Cooperativa David', lang: 'es', keep: true, founders: FOUNDERS20, law: /Ley\ N\.º\ 17\ de\ 1997\ —\ Régimen\ E/, src: /ipacoop\.gob\.pa/,
+    rules: [/Un\ solo\ voto\ por\ asociado;\ i/, /El\ número\ mínimo\ de\ fundador/, /Junta\ de\ Directores:\ número/, /Las\ reservas\ patrimoniales,/],
+    native: /Estatutos/, gloss: /co-operative registry|Applicable law|\(verify\)/ },
+  do: { city: 'Santiago de los Caballeros', name: 'Cooperativa Santiago de los Caballeros', lang: 'es', keep: true, founders: FOUNDERS20, law: /Ley\ N\.º\ 127\ sobre\ Asociaciones/, src: /idecoop\.gob\.do/,
+    rules: [/Igualdad\ entre\ los\ miembros;/, /Consejo\ de\ Administración\ de/, /Disolución\ por\ las\ dos\ terce/, /El\ Fondo\ de\ Reserva\ y\ cualqu/],
+    native: /Estatutos/, gloss: /co-operative registry|Applicable law|\(verify\)/ },
+  bo: { city: 'Cochabamba', name: 'Cooperativa Cochabamba', lang: 'es', keep: true, law: /Ley\ N\.º\ 356\ —\ Ley\ General\ de\ C/, src: /www\.bcb\.gob\.bo/,
+    rules: [/Nunca\ menos\ de\ diez\ asociada/, /Un\ solo\ voto\ por\ asociado,\ s/, /Fondos\ no\ repartibles:\ Reser/, /Estructura:\ Asamblea\ General/, /El\ remanente\ se\ entrega\ a\ la/],
+    native: /Estatutos/, gloss: /co-operative registry|Applicable law|\(verify\)/ },
+  py: { city: 'Encarnación', name: 'Cooperativa Encarnación', lang: 'es', keep: true, founders: FOUNDERS20, law: /Ley\ N\.º\ 438\/94\ de\ Cooperativas/, src: /www\.bacn\.gov\.py/,
+    rules: [/No\ menos\ de\ veinte\ socios\ \(s/, /Diez\ por\ ciento\ como\ mínimo/, /La\ reserva\ legal\ y\ los\ fondo/, /Consejo\ de\ Administración:\ n/, /Reintegrado\ el\ valor\ nominal/],
+    native: /Estatutos/, gloss: /co-operative registry|Applicable law|\(verify\)/ },
+  cu: { city: 'Camagüey', name: 'Cooperativa Camagüey', lang: 'es', keep: true, law: /Decreto\-Ley\ 89\ de\ las\ cooperat/, src: /www\.gacetaoficial\.gob\.cu/,
+    rules: [/Cooperativa\ de\ trabajo\ const/, /La\ escritura\ se\ inscribe\ en/, /Órganos\ mínimos:\ Asamblea\ Ge/, /Un\ porciento\ de\ las\ utilidad/],
+    native: /Estatutos/, gloss: /co-operative registry|Applicable law|\(verify\)/ },
+  ar: { city: 'Rosario', name: 'Cooperativa Rosario', lang: 'es', keep: true, law: /Ley de Cooperativas \(Ley N/, src: /argentina\.gob\.ar|infoleg\.gob\.ar/,
+    rules: [/5º\.\ Cuentan\ con\ un\ número\ míni/, /Se\ consideran\ regularmente\ con/, /El\ cinco\ por\ ciento\ a\ reserva\ /, /Los\ consejeros\ deben\ ser\ asoci/],
+    native: /Estatuto/, gloss: /co-operative registry|Applicable law|\(verify\)/ },
+  br: { city: 'Porto Alegre', name: 'Cooperativa Porto Alegre', lang: 'pt', keep: true, founders: FOUNDERS20, law: /Lei\ nº\ 5\.764\/1971\ \(Política\ Na/, src: /planalto\.gov\.br|camara\.leg\.br/,
+    rules: [/constituídas\ pelo\ número\ mínim/, /Fundo\ de\ Reserva\ destinado\ a\ r/, /composto\ exclusivamente\ de\ ass/],
+    native: /Estatuto/, gloss: /co-operative registry|Applicable law|\(verify\)/ },
+  mx: { city: 'Guadalajara', name: 'Cooperativa Guadalajara', lang: 'es', keep: true, law: /Ley\ General\ de\ Sociedades\ Coop/, src: /www\.diputados\.gob\.mx/,
+    rules: [/Se\ reconoce\ un\ voto\ por\ socio,/, /deberá\ realizarse\ en\ asamblea\ /, /integrado\ por\ lo\ menos,\ por\ un/, /El\ Fondo\ de\ Reserva\ se\ constit/],
+    native: /Estatuto/, gloss: /co-operative registry|Applicable law|\(verify\)/ },
+  cl: { city: 'Valparaíso', name: 'Cooperativa Valparaíso', lang: 'es', keep: true, law: /Ley\ General\ de\ Cooperativas\ \(D/, src: /www\.bcn\.cl/,
+    rules: [/a\ partir\ de\ un\ mínimo\ de\ cinco/, /deberá\ ser\ reducida\ a\ escritur/, /fondo\ de\ reserva\ legal\ con\ el\ /],
+    native: /Estatuto/, gloss: /co-operative registry|Applicable law|\(verify\)/ },
+  co: { city: 'Medellín', name: 'Cooperativa Medellín', lang: 'es', keep: true, law: /Ley 79 de 1988/, src: /www\.funcionpublica\.gov\.co/,
+    rules: [/se\ constituirán\ por\ documento\ /, /El\ número\ mínimo\ de\ fundadores/, /Un\ veinte\ por\ ciento\ \(20%\)\ com/],
+    native: /Estatuto/, gloss: /co-operative registry|Applicable law|\(verify\)/ },
+  pe: { city: 'Arequipa', name: 'Cooperativa Arequipa', lang: 'es', keep: true, law: /Texto\ Único\ Ordenado\ de\ la\ Ley/, src: /www\.gob\.pe/,
+    rules: [/adquiere\ personería\ jurídica\ d/, /El\ consejo\ de\ administración\ e/, /Rigen\ para\ la\ determinación\ y\ /],
+    native: /Estatuto/, gloss: /co-operative registry|Applicable law|\(verify\)/ },
+  uy: { city: 'Salto', name: 'Cooperativa Salto', lang: 'es', keep: true, law: /Ley N.{0,3}18\.407|impo\.com\.uy\/bases\/leyes\/18407/, src: /www\.impo\.com\.uy/,
+    rules: [/Las\ cooperativas\ se\ constituir/, /La\ cooperativa\ será\ persona\ ju/, /El\ Consejo\ Directivo\ se\ compon/],
+    native: /Estatuto/, gloss: /co-operative registry|Applicable law|\(verify\)/ },
+  'us-pr': { city: 'Ponce', name: 'Cooperativa Ponce', lang: 'es', keep: true, law: /Ley\ General\ de\ Sociedades\ Coop/, src: /bvirtualogp\.pr\.gov/,
+    rules: [/Ocho\ \(8\)\ o\ más\ personas\ domici/, /La\ cooperativa\ quedará\ debidam/, /compuesta\ por\ un\ número\ impar\ /, /no\ deberá\ ser\ menor\ del\ diez\ p/],
+    native: /Estatuto/, gloss: /co-operative registry|Applicable law|\(verify\)/ },
 };
 const only = process.env.JUR ? process.env.JUR.split(',') : Object.keys(CASES);
 const browser = await chromium.launch();
@@ -101,7 +147,7 @@ for (const key of only) {
     let orient = null;
     for (let i = 0; i < n - 1; i += 1) {
       if (!orient) orient = await runOrientation(page);
-      if (!(await nextStep(page, { 'siege-ville': c.city, 'coop-name': c.name, domaine: 'produzione locale', fondateurs: FOUNDERS }))) { fails.push(`${key} : bloqué à l'étape ${i + 1}`); break; }
+      if (!(await nextStep(page, { 'siege-ville': c.city, 'coop-name': c.name, domaine: 'produzione locale', fondateurs: c.founders || FOUNDERS }))) { fails.push(`${key} : bloqué à l'étape ${i + 1}`); break; }
     }
     if (want !== jur && !c.keep) {
       await page.locator('#doc-primary-lang').selectOption(want, { force: true });
