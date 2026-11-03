@@ -109,7 +109,7 @@
           "url": "https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001680"
         },
         "ui_ready": true,
-        "doc_ready": false,
+        "doc_ready": true,
         "fallback": ""
       },
       "ui_languages": [
@@ -134,8 +134,8 @@
       },
       "pack": {
         "path": "packs/at/at@1.0.0.json",
-        "content_hash": "sha256:2bea4dd5a617207b6a148cd13ea2d503fd1ec677d7c58c2f850f492ee89b0d77",
-        "source_commit": "c0dffebf7ae7bbb1a31addd067dd91e5bbdfea8a",
+        "content_hash": "sha256:e6d9f056c2ace1149c2c56a8ea55e09d8ec45178219db884e56b9880006e3087",
+        "source_commit": "e800e19cca8ed68e9ce7b96985b90cc8772da063",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -6014,6 +6014,74 @@
       }
     },
     {
+      "id": "li",
+      "country": "LI",
+      "subdivision": null,
+      "names": {
+        "en": "Liechtenstein",
+        "de": "Liechtenstein",
+        "fr": "Liechtenstein"
+      },
+      "deposit_languages": [
+        "de"
+      ],
+      "languages": {
+        "official": [
+          "de"
+        ],
+        "default": "de",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Personen- und Gesellschaftsrecht (PGR), Art. 428–495",
+          "url": "https://www.gesetze.li/konso/1926004000"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
+      "ui_languages": [
+        "de",
+        "en",
+        "fr"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "LI",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": null,
+      "maintainer_status": "maintained",
+      "law_name": "Personen- und Gesellschaftsrecht (PGR), Art. 428–495",
+      "source_url": "https://www.gesetze.li/konso/1926004000",
+      "legal_system": "civil_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/li/li@1.0.0.json",
+        "content_hash": "sha256:a999e91502ea9bc9da89b32e1d96f799d9381aa002d5d29c232c83116fadb738",
+        "source_commit": "e800e19cca8ed68e9ce7b96985b90cc8772da063",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
       "id": "lt",
       "country": "LT",
       "subdivision": null,
@@ -7069,7 +7137,7 @@
           "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000521"
         },
         "ui_ready": true,
-        "doc_ready": false,
+        "doc_ready": true,
         "fallback": ""
       },
       "ui_languages": [
@@ -7094,8 +7162,8 @@
       },
       "pack": {
         "path": "packs/pl/pl@1.0.0.json",
-        "content_hash": "sha256:53e439051cb8cd977aee731466bc2b5b37511c41321007ed35a42f66a9fef1a6",
-        "source_commit": "c0dffebf7ae7bbb1a31addd067dd91e5bbdfea8a",
+        "content_hash": "sha256:6a25d5eaf39b142b06a7324ce71ec89127c6bb0f58c57582bf39561a6c5b562e",
+        "source_commit": "e800e19cca8ed68e9ce7b96985b90cc8772da063",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -7710,6 +7778,74 @@
         "path": "packs/sk/sk@1.0.0.json",
         "content_hash": "sha256:9dae87fe6a6b42d52a10563c0d17dbdac8a8181d1f008223c4c2562dda8c0937",
         "source_commit": "c0dffebf7ae7bbb1a31addd067dd91e5bbdfea8a",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "sm",
+      "country": "SM",
+      "subdivision": null,
+      "names": {
+        "en": "San Marino",
+        "it": "San Marino",
+        "fr": "Saint-Marin"
+      },
+      "deposit_languages": [
+        "it"
+      ],
+      "languages": {
+        "official": [
+          "it"
+        ],
+        "default": "it",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Legge 29 novembre 1991 n. 149 — Società cooperative",
+          "url": "https://www.consigliograndeegenerale.sm/on-line/home/archivio-leggi-decreti-e-regolamenti/documento17021262.html"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
+      "ui_languages": [
+        "it",
+        "en",
+        "fr"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "SM",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": null,
+      "maintainer_status": "maintained",
+      "law_name": "Legge 29 novembre 1991 n. 149 — Società cooperative",
+      "source_url": "https://www.consigliograndeegenerale.sm/on-line/home/archivio-leggi-decreti-e-regolamenti/documento17021262.html",
+      "legal_system": "civil_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/sm/sm@1.0.0.json",
+        "content_hash": "sha256:57ccf3787e163ea415b566a19cb3dcadd6f1a26c406ebaad43c7d359bc8b2429",
+        "source_commit": "e800e19cca8ed68e9ce7b96985b90cc8772da063",
         "readiness": {
           "status": "ready",
           "missing": []
