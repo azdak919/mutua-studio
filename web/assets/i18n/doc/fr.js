@@ -549,6 +549,9 @@
     "the co-operative": "la coopérative",
     "Part 1 — Statutes and bylaws": "Partie 1 — Statuts et règlement",
     "Part 2 — Founders’ guide": "Partie 2 — Guide des fondateurs",
-    "article {n}, “{t}”": "l’article {n}, « {t} »"
+    "article {n}, “{t}”": "l’article {n}, « {t} »",
+    "Supporting members": "Membres de soutien",
+    "User members": "Membres utilisateurs",
+    "Worker members": "Membres travailleurs"
   });
 })(typeof window !== 'undefined' ? window : globalThis);

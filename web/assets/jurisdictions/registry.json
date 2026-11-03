@@ -890,6 +890,72 @@
       }
     },
     {
+      "id": "bf",
+      "country": "BF",
+      "subdivision": null,
+      "names": {
+        "en": "Burkina Faso",
+        "fr": "Burkina Faso"
+      },
+      "deposit_languages": [
+        "fr"
+      ],
+      "languages": {
+        "official": [
+          "fr"
+        ],
+        "default": "fr",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Acte uniforme OHADA relatif au droit des sociétés coopératives (AUSCOOP)",
+          "url": "https://www.ohada.org/droit-des-societes-cooperatives/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "BF",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": null,
+      "maintainer_status": "maintained",
+      "law_name": "Acte uniforme OHADA relatif au droit des sociétés coopératives (AUSCOOP)",
+      "source_url": "https://www.ohada.org/droit-des-societes-cooperatives/",
+      "legal_system": "civil_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/bf/bf@1.0.0.json",
+        "content_hash": "sha256:e8754dfef738203542fd36628ded5f3cf08ea5ffb0e3b57d916f974155ef05cb",
+        "source_commit": "67d58ee472652b5f152b42b305106e3df251bd7f",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
       "id": "bg",
       "country": "BG",
       "subdivision": null,
@@ -959,6 +1025,72 @@
       "soon_reason": {
         "fr": "Aucun texte consolidé officiel de la loi bulgare n’est disponible librement : l’archive repose pour l’instant sur une consolidation privée.",
         "en": "No official consolidated text of the Bulgarian act is freely available: the archive currently relies on a private consolidation."
+      }
+    },
+    {
+      "id": "bj",
+      "country": "BJ",
+      "subdivision": null,
+      "names": {
+        "en": "Benin",
+        "fr": "Bénin"
+      },
+      "deposit_languages": [
+        "fr"
+      ],
+      "languages": {
+        "official": [
+          "fr"
+        ],
+        "default": "fr",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Acte uniforme OHADA relatif au droit des sociétés coopératives (AUSCOOP)",
+          "url": "https://www.ohada.org/droit-des-societes-cooperatives/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "BJ",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": null,
+      "maintainer_status": "maintained",
+      "law_name": "Acte uniforme OHADA relatif au droit des sociétés coopératives (AUSCOOP)",
+      "source_url": "https://www.ohada.org/droit-des-societes-cooperatives/",
+      "legal_system": "civil_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/bj/bj@1.0.0.json",
+        "content_hash": "sha256:f139bf36446502ef37d5433b2370daf998f040fc96b6851d8923a60c324cca01",
+        "source_commit": "67d58ee472652b5f152b42b305106e3df251bd7f",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
       }
     },
     {
@@ -2032,6 +2164,204 @@
       }
     },
     {
+      "id": "cd",
+      "country": "CD",
+      "subdivision": null,
+      "names": {
+        "en": "Democratic Republic of the Congo",
+        "fr": "République démocratique du Congo"
+      },
+      "deposit_languages": [
+        "fr"
+      ],
+      "languages": {
+        "official": [
+          "fr"
+        ],
+        "default": "fr",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Acte uniforme OHADA relatif au droit des sociétés coopératives (AUSCOOP)",
+          "url": "https://www.ohada.org/droit-des-societes-cooperatives/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "CD",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": null,
+      "maintainer_status": "maintained",
+      "law_name": "Acte uniforme OHADA relatif au droit des sociétés coopératives (AUSCOOP)",
+      "source_url": "https://www.ohada.org/droit-des-societes-cooperatives/",
+      "legal_system": "civil_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/cd/cd@1.0.0.json",
+        "content_hash": "sha256:5de766235b1659ad36c79f79f5138eb982334a2b33159307ecb15139c4f55528",
+        "source_commit": "67d58ee472652b5f152b42b305106e3df251bd7f",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "cf",
+      "country": "CF",
+      "subdivision": null,
+      "names": {
+        "en": "Central African Republic",
+        "fr": "République centrafricaine"
+      },
+      "deposit_languages": [
+        "fr"
+      ],
+      "languages": {
+        "official": [
+          "fr"
+        ],
+        "default": "fr",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Acte uniforme OHADA relatif au droit des sociétés coopératives (AUSCOOP)",
+          "url": "https://www.ohada.org/droit-des-societes-cooperatives/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "CF",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": null,
+      "maintainer_status": "maintained",
+      "law_name": "Acte uniforme OHADA relatif au droit des sociétés coopératives (AUSCOOP)",
+      "source_url": "https://www.ohada.org/droit-des-societes-cooperatives/",
+      "legal_system": "civil_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/cf/cf@1.0.0.json",
+        "content_hash": "sha256:5e30e938a55a28e186817b0e6631f15743aff99d371a0258ee5d2087d73cf9a2",
+        "source_commit": "67d58ee472652b5f152b42b305106e3df251bd7f",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "cg",
+      "country": "CG",
+      "subdivision": null,
+      "names": {
+        "en": "Republic of the Congo",
+        "fr": "République du Congo"
+      },
+      "deposit_languages": [
+        "fr"
+      ],
+      "languages": {
+        "official": [
+          "fr"
+        ],
+        "default": "fr",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Acte uniforme OHADA relatif au droit des sociétés coopératives (AUSCOOP)",
+          "url": "https://www.ohada.org/droit-des-societes-cooperatives/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "CG",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": null,
+      "maintainer_status": "maintained",
+      "law_name": "Acte uniforme OHADA relatif au droit des sociétés coopératives (AUSCOOP)",
+      "source_url": "https://www.ohada.org/droit-des-societes-cooperatives/",
+      "legal_system": "civil_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/cg/cg@1.0.0.json",
+        "content_hash": "sha256:ed4dc73921892eed3b2aca8ac6c64ee532f3e3773986eef171ff41a1801e49b9",
+        "source_commit": "67d58ee472652b5f152b42b305106e3df251bd7f",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
       "id": "ch",
       "country": "CH",
       "subdivision": null,
@@ -2105,6 +2435,72 @@
       }
     },
     {
+      "id": "ci",
+      "country": "CI",
+      "subdivision": null,
+      "names": {
+        "en": "Côte d'Ivoire",
+        "fr": "Côte d’Ivoire"
+      },
+      "deposit_languages": [
+        "fr"
+      ],
+      "languages": {
+        "official": [
+          "fr"
+        ],
+        "default": "fr",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Acte uniforme OHADA relatif au droit des sociétés coopératives (AUSCOOP)",
+          "url": "https://www.ohada.org/droit-des-societes-cooperatives/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "CI",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": null,
+      "maintainer_status": "maintained",
+      "law_name": "Acte uniforme OHADA relatif au droit des sociétés coopératives (AUSCOOP)",
+      "source_url": "https://www.ohada.org/droit-des-societes-cooperatives/",
+      "legal_system": "civil_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/ci/ci@1.0.0.json",
+        "content_hash": "sha256:85683938a1ae7ccdf134bbbdad17d6b51706eb69c297364d0d4dd15c899b61c8",
+        "source_commit": "67d58ee472652b5f152b42b305106e3df251bd7f",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
       "id": "cl",
       "country": "CL",
       "subdivision": null,
@@ -2155,6 +2551,72 @@
         "path": "packs/cl/cl@1.0.0.json",
         "content_hash": "sha256:77684ef1627e224158ec39ee6020d56839acdb7d145f7b22eedc8d6fb9530f8a",
         "source_commit": "d319d95e8ccda1b15b661d5188b29da1fe23ec90",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "cm",
+      "country": "CM",
+      "subdivision": null,
+      "names": {
+        "en": "Cameroon",
+        "fr": "Cameroun"
+      },
+      "deposit_languages": [
+        "fr"
+      ],
+      "languages": {
+        "official": [
+          "fr"
+        ],
+        "default": "fr",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Acte uniforme OHADA relatif au droit des sociétés coopératives (AUSCOOP)",
+          "url": "https://www.ohada.org/droit-des-societes-cooperatives/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "CM",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": null,
+      "maintainer_status": "maintained",
+      "law_name": "Acte uniforme OHADA relatif au droit des sociétés coopératives (AUSCOOP)",
+      "source_url": "https://www.ohada.org/droit-des-societes-cooperatives/",
+      "legal_system": "civil_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/cm/cm@1.0.0.json",
+        "content_hash": "sha256:142f416e3bc2be18ff2bbb1d167fb38a068252db6b2a70917f4ca588d98d476a",
+        "source_commit": "67d58ee472652b5f152b42b305106e3df251bd7f",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4354,8 +4816,8 @@
       },
       "pack": {
         "path": "packs/eu-sce/eu-sce@1.0.0.json",
-        "content_hash": "sha256:42bff8bc4ed3c4d090f139e74042b6f6824c9fa7d8997b3b94c02d9d5d32528b",
-        "source_commit": "c0dffebf7ae7bbb1a31addd067dd91e5bbdfea8a",
+        "content_hash": "sha256:ffe4b614d822fb68cc4f668a609451ccac61adfa27e3edcc5b09fe75d7a0b83a",
+        "source_commit": "67d58ee472652b5f152b42b305106e3df251bd7f",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -4425,18 +4887,18 @@
       },
       "pack": {
         "path": "packs/fi/fi@1.0.0.json",
-        "content_hash": "sha256:a4f3d76d73e7d06bfc56680d66c09e9b7fa227645dce924043b74bf0d4c65b44",
-        "source_commit": "c0dffebf7ae7bbb1a31addd067dd91e5bbdfea8a",
+        "content_hash": "sha256:4612fb5eb20d118866492dc21c727aa4f74f1280c060be7f91f5c6041fcbe511",
+        "source_commit": "67d58ee472652b5f152b42b305106e3df251bd7f",
         "readiness": {
           "status": "ready",
           "missing": []
         },
         "depth_signal": {
-          "label": "base",
-          "label_fr": "structure de base",
-          "label_en": "base structure",
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
           "signals": {
-            "concordance": false,
+            "concordance": true,
             "statuts": false,
             "intent_map": false,
             "form_options": true
@@ -4505,6 +4967,72 @@
             "concordance": true,
             "statuts": true,
             "intent_map": false,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "ga",
+      "country": "GA",
+      "subdivision": null,
+      "names": {
+        "en": "Gabon",
+        "fr": "Gabon"
+      },
+      "deposit_languages": [
+        "fr"
+      ],
+      "languages": {
+        "official": [
+          "fr"
+        ],
+        "default": "fr",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Acte uniforme OHADA relatif au droit des sociétés coopératives (AUSCOOP)",
+          "url": "https://www.ohada.org/droit-des-societes-cooperatives/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "GA",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": null,
+      "maintainer_status": "maintained",
+      "law_name": "Acte uniforme OHADA relatif au droit des sociétés coopératives (AUSCOOP)",
+      "source_url": "https://www.ohada.org/droit-des-societes-cooperatives/",
+      "legal_system": "civil_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/ga/ga@1.0.0.json",
+        "content_hash": "sha256:77b9477622e3d0a3a778d6d95e7bcb468e63ee40abd16eac5171f175baee5bd5",
+        "source_commit": "67d58ee472652b5f152b42b305106e3df251bd7f",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
             "form_options": true
           }
         }
@@ -4781,6 +5309,139 @@
       }
     },
     {
+      "id": "gn",
+      "country": "GN",
+      "subdivision": null,
+      "names": {
+        "en": "Guinea",
+        "fr": "Guinée"
+      },
+      "deposit_languages": [
+        "fr"
+      ],
+      "languages": {
+        "official": [
+          "fr"
+        ],
+        "default": "fr",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Acte uniforme OHADA relatif au droit des sociétés coopératives (AUSCOOP)",
+          "url": "https://www.ohada.org/droit-des-societes-cooperatives/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "GN",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": null,
+      "maintainer_status": "maintained",
+      "law_name": "Acte uniforme OHADA relatif au droit des sociétés coopératives (AUSCOOP)",
+      "source_url": "https://www.ohada.org/droit-des-societes-cooperatives/",
+      "legal_system": "civil_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/gn/gn@1.0.0.json",
+        "content_hash": "sha256:43e6616f0ec3308226991a135290c560eb2f751f996cf01032f756adc1457682",
+        "source_commit": "67d58ee472652b5f152b42b305106e3df251bd7f",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gq",
+      "country": "GQ",
+      "subdivision": null,
+      "names": {
+        "en": "Equatorial Guinea",
+        "fr": "Guinée équatoriale"
+      },
+      "deposit_languages": [
+        "es"
+      ],
+      "languages": {
+        "official": [
+          "es"
+        ],
+        "default": "es",
+        "choice": "fixed",
+        "basis": "statute",
+        "source": {
+          "title": "Traité relatif à l’harmonisation du droit des affaires en Afrique (révisé à Québec, 2008), art. 42 : langues de travail français, anglais, espagnol, portugais",
+          "url": "https://www.ohada.org/traite-portant-revision-du-traite-relatif-a-lharmonisation-du-droit-des-affaires-en-afrique/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
+      "ui_languages": [
+        "es",
+        "en",
+        "fr"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "GQ",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": null,
+      "maintainer_status": "maintained",
+      "law_name": "Acte uniforme OHADA relatif au droit des sociétés coopératives (AUSCOOP)",
+      "source_url": "https://www.ohada.org/droit-des-societes-cooperatives/",
+      "legal_system": "civil_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/gq/gq@1.0.0.json",
+        "content_hash": "sha256:e8fcb21d2926c17a6f23215a12a51f25c1be2645bd6436ca79d9cb4fa57c0dfa",
+        "source_commit": "67d58ee472652b5f152b42b305106e3df251bd7f",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
       "id": "gr",
       "country": "GR",
       "subdivision": null,
@@ -4903,6 +5564,73 @@
         "path": "packs/gt/gt@1.0.0.json",
         "content_hash": "sha256:da3c4c59378cb3104615409831e5ef79bad9ccbd08f17759f6bedc142cb93ae5",
         "source_commit": "d319d95e8ccda1b15b661d5188b29da1fe23ec90",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gw",
+      "country": "GW",
+      "subdivision": null,
+      "names": {
+        "en": "Guinea-Bissau",
+        "fr": "Guinée-Bissau"
+      },
+      "deposit_languages": [
+        "pt"
+      ],
+      "languages": {
+        "official": [
+          "pt"
+        ],
+        "default": "pt",
+        "choice": "fixed",
+        "basis": "statute",
+        "source": {
+          "title": "Traité relatif à l’harmonisation du droit des affaires en Afrique (révisé à Québec, 2008), art. 42 : langues de travail français, anglais, espagnol, portugais",
+          "url": "https://www.ohada.org/traite-portant-revision-du-traite-relatif-a-lharmonisation-du-droit-des-affaires-en-afrique/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
+      "ui_languages": [
+        "pt",
+        "en",
+        "fr"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "GW",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": null,
+      "maintainer_status": "maintained",
+      "law_name": "Acte uniforme OHADA relatif au droit des sociétés coopératives (AUSCOOP)",
+      "source_url": "https://www.ohada.org/droit-des-societes-cooperatives/",
+      "legal_system": "civil_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/gw/gw@1.0.0.json",
+        "content_hash": "sha256:338ad5449e054a57fef43900d0deba4ead984742c0e5e6e1f5f8b45b07dc2228",
+        "source_commit": "67d58ee472652b5f152b42b305106e3df251bd7f",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -5946,6 +6674,72 @@
       }
     },
     {
+      "id": "km",
+      "country": "KM",
+      "subdivision": null,
+      "names": {
+        "en": "Comoros",
+        "fr": "Comores"
+      },
+      "deposit_languages": [
+        "fr"
+      ],
+      "languages": {
+        "official": [
+          "fr"
+        ],
+        "default": "fr",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Acte uniforme OHADA relatif au droit des sociétés coopératives (AUSCOOP)",
+          "url": "https://www.ohada.org/droit-des-societes-cooperatives/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "KM",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": null,
+      "maintainer_status": "maintained",
+      "law_name": "Acte uniforme OHADA relatif au droit des sociétés coopératives (AUSCOOP)",
+      "source_url": "https://www.ohada.org/droit-des-societes-cooperatives/",
+      "legal_system": "civil_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/km/km@1.0.0.json",
+        "content_hash": "sha256:5007817db9c4147e5251db943a24309dc5873f779389d2f1e6bf5274277d264c",
+        "source_commit": "67d58ee472652b5f152b42b305106e3df251bd7f",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
       "id": "kr",
       "country": "KR",
       "subdivision": null,
@@ -6364,6 +7158,72 @@
       }
     },
     {
+      "id": "ml",
+      "country": "ML",
+      "subdivision": null,
+      "names": {
+        "en": "Mali",
+        "fr": "Mali"
+      },
+      "deposit_languages": [
+        "fr"
+      ],
+      "languages": {
+        "official": [
+          "fr"
+        ],
+        "default": "fr",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Acte uniforme OHADA relatif au droit des sociétés coopératives (AUSCOOP)",
+          "url": "https://www.ohada.org/droit-des-societes-cooperatives/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "ML",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": null,
+      "maintainer_status": "maintained",
+      "law_name": "Acte uniforme OHADA relatif au droit des sociétés coopératives (AUSCOOP)",
+      "source_url": "https://www.ohada.org/droit-des-societes-cooperatives/",
+      "legal_system": "civil_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/ml/ml@1.0.0.json",
+        "content_hash": "sha256:8436c9e61dfd35176873f8f0cce91911bad6cc628b3b5a4333dcc0b9f22cb2d1",
+        "source_commit": "67d58ee472652b5f152b42b305106e3df251bd7f",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
       "id": "mt",
       "country": "MT",
       "subdivision": null,
@@ -6495,6 +7355,72 @@
             "concordance": true,
             "statuts": true,
             "intent_map": false,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "ne",
+      "country": "NE",
+      "subdivision": null,
+      "names": {
+        "en": "Niger",
+        "fr": "Niger"
+      },
+      "deposit_languages": [
+        "fr"
+      ],
+      "languages": {
+        "official": [
+          "fr"
+        ],
+        "default": "fr",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Acte uniforme OHADA relatif au droit des sociétés coopératives (AUSCOOP)",
+          "url": "https://www.ohada.org/droit-des-societes-cooperatives/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "NE",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": null,
+      "maintainer_status": "maintained",
+      "law_name": "Acte uniforme OHADA relatif au droit des sociétés coopératives (AUSCOOP)",
+      "source_url": "https://www.ohada.org/droit-des-societes-cooperatives/",
+      "legal_system": "civil_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/ne/ne@1.0.0.json",
+        "content_hash": "sha256:20a98007a457301e0ade1d4d8765398e6329e16fa1c5b97060c5d7bf1fbac2ac",
+        "source_commit": "67d58ee472652b5f152b42b305106e3df251bd7f",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
             "form_options": true
           }
         }
@@ -7910,8 +8836,8 @@
       },
       "pack": {
         "path": "packs/sn/sn@1.0.0.json",
-        "content_hash": "sha256:6a12eea238d92b109ed9659e02222a12aedec93a9f6048444c6a9f1de152708c",
-        "source_commit": "c0dffebf7ae7bbb1a31addd067dd91e5bbdfea8a",
+        "content_hash": "sha256:7b2850f8cd402aa63718ae3fc86c12e5324a5e60128b140702ceb20a24d3f1ac",
+        "source_commit": "67d58ee472652b5f152b42b305106e3df251bd7f",
         "readiness": {
           "status": "ready",
           "missing": []
@@ -7980,6 +8906,138 @@
         "path": "packs/sv/sv@1.0.0.json",
         "content_hash": "sha256:a713e453d1bf28c837be8726aa0245538cc70bea06a3ef88f24097bd8ce43ba4",
         "source_commit": "d319d95e8ccda1b15b661d5188b29da1fe23ec90",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "td",
+      "country": "TD",
+      "subdivision": null,
+      "names": {
+        "en": "Chad",
+        "fr": "Tchad"
+      },
+      "deposit_languages": [
+        "fr"
+      ],
+      "languages": {
+        "official": [
+          "fr"
+        ],
+        "default": "fr",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Acte uniforme OHADA relatif au droit des sociétés coopératives (AUSCOOP)",
+          "url": "https://www.ohada.org/droit-des-societes-cooperatives/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "TD",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": null,
+      "maintainer_status": "maintained",
+      "law_name": "Acte uniforme OHADA relatif au droit des sociétés coopératives (AUSCOOP)",
+      "source_url": "https://www.ohada.org/droit-des-societes-cooperatives/",
+      "legal_system": "civil_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/td/td@1.0.0.json",
+        "content_hash": "sha256:192ef4793c21f593dd655e08d99ef2da0b9f25b2818cd172c0d3cb79a2226da1",
+        "source_commit": "67d58ee472652b5f152b42b305106e3df251bd7f",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "tg",
+      "country": "TG",
+      "subdivision": null,
+      "names": {
+        "en": "Togo",
+        "fr": "Togo"
+      },
+      "deposit_languages": [
+        "fr"
+      ],
+      "languages": {
+        "official": [
+          "fr"
+        ],
+        "default": "fr",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Acte uniforme OHADA relatif au droit des sociétés coopératives (AUSCOOP)",
+          "url": "https://www.ohada.org/droit-des-societes-cooperatives/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
+      "ui_languages": [
+        "fr",
+        "en"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "TG",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": null,
+      "maintainer_status": "maintained",
+      "law_name": "Acte uniforme OHADA relatif au droit des sociétés coopératives (AUSCOOP)",
+      "source_url": "https://www.ohada.org/droit-des-societes-cooperatives/",
+      "legal_system": "civil_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/tg/tg@1.0.0.json",
+        "content_hash": "sha256:7eb96dcc85ab53306168270b8c2730a9628e713af0424138e0f910dd18c94574",
+        "source_commit": "67d58ee472652b5f152b42b305106e3df251bd7f",
         "readiness": {
           "status": "ready",
           "missing": []
