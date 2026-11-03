@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "generated_at": "2026-11-03T08:12:53Z",
+  "generated_at": "2026-11-03T08:46:26Z",
   "jurisdictions": [
     {
       "id": "ar",
@@ -2447,6 +2447,28 @@
       "lang_default": "es",
       "lang_official": [
         "es"
+      ]
+    },
+    {
+      "id": "my",
+      "key": "my",
+      "name": "Malaisie",
+      "name_en": "Malaysia",
+      "country": "MY",
+      "law": "Co-operative Societies Act 1993",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=my",
+      "path": "MY",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "en",
+      "lang_official": [
+        "en"
       ]
     },
     {
@@ -6783,6 +6805,28 @@
       ]
     },
     {
+      "id": "my",
+      "key": "my",
+      "name": "Malaisie",
+      "name_en": "Malaysia",
+      "country": "MY",
+      "law": "Co-operative Societies Act 1993",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=my",
+      "path": "MY",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "en",
+      "lang_official": [
+        "en"
+      ]
+    },
+    {
       "id": "ne",
       "key": "ne",
       "name": "Niger",
@@ -8669,9 +8713,9 @@
   ],
   "in_test": [],
   "counts": {
-    "total": 194,
-    "peer": 194,
+    "total": 195,
+    "peer": 195,
     "SX": 0,
-    "ready": 194
+    "ready": 195
   }
 }
