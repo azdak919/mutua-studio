@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "f5b99b7c5e3214050b2a5738844298bfb639aaa5",
-  "generatedAt": "2026-11-01T00:38:30Z",
+  "sourceCommit": "d319d95e8ccda1b15b661d5188b29da1fe23ec90",
+  "generatedAt": "2026-11-03T01:58:59Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "CO",
@@ -130,6 +130,50 @@
     },
     "ui": {
       "language": "es"
+    },
+    "national_law": {
+      "_source": {
+        "title": "Ley 79 de 1988 — Cooperative Law",
+        "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=9211"
+      },
+      "registration": {
+        "en": "Founding assembly (art. 14); registration with the chamber of commerce and recognition of legal personality (art. 13).",
+        "fr": "Assemblée constitutive (art. 14) ; inscription à la chambre de commerce et reconnaissance de la personnalité juridique (art. 13).",
+        "es": "Asamblea de constitución (art. 14); inscripción en el registro y reconocimiento de la personería jurídica (art. 13)."
+      },
+      "rules": [
+        {
+          "ref": "art. 13",
+          "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=9211",
+          "en": "Formed by private document; legal personality recognised by the national co-operative authority.",
+          "fr": "Constituée par acte privé ; personnalité juridique reconnue par l’autorité nationale.",
+          "es": "se constituirán por documento privado"
+        },
+        {
+          "ref": "art. 14",
+          "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=9211",
+          "en": "At least three founders, at a founding assembly.",
+          "fr": "Au moins trois fondateurs, en assemblée constitutive.",
+          "es": "El número mínimo de fundadores será de tres"
+        },
+        {
+          "ref": "art. 54",
+          "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=9211",
+          "en": "At least 20% of surplus to the reserve, 20% to education, 10% to solidarity.",
+          "fr": "Au moins 20 % des excédents à la réserve, 20 % à l’éducation, 10 % à la solidarité.",
+          "es": "Un veinte por ciento (20%) como mínimo para crear y mantener una reserva"
+        }
+      ]
+    },
+    "legal_minimums": {
+      "_source": {
+        "title": "Ley 79 de 1988 — Cooperative Law",
+        "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=9211"
+      },
+      "founding_members_min": {
+        "value": 3,
+        "article": "art. 14"
+      }
     }
   },
   "types": [
@@ -250,5 +294,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:c6813ecafe5e2db5766ec0494db403c33ac14dacaec1373ba82405324111a8d6"
+  "contentHash": "sha256:70d0b8968425dc5b174d30101484384e112e39fef0e0c913ba1987596bcf2606"
 }

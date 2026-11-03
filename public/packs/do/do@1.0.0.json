@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "leafId": "do",
+  "leafVersion": "1.0.0",
+  "packVersion": "1.0.0",
+  "specVersion": "1.0.0",
+  "grade": "peer",
+  "sourceCommit": "d319d95e8ccda1b15b661d5188b29da1fe23ec90",
+  "generatedAt": "2026-11-03T01:56:16Z",
+  "lastVerified": null,
+  "status": "scaffold",
+  "path": "DO",
+  "id": "DO",
+  "key": "do",
+  "name": "República Dominicana",
+  "name_en": "Dominican Republic",
+  "countryName": "República Dominicana",
+  "countryName_en": "Dominican Republic",
+  "law": {
+    "name": "Ley N.º 127 sobre Asociaciones Cooperativas",
+    "source_url": "https://idecoop.gob.do/wp-content/uploads/2023/06/Ley-127-64-Sobre-Asociaciones-Cooperativas.pdf",
+    "registry": "Local co-operative registry (verify)",
+    "citation": "Ley N.º 127 de 27 de enero de 1964"
+  },
+  "legalSources": [
+    {
+      "name": "Ley N.º 127 sobre Asociaciones Cooperativas",
+      "url": "https://idecoop.gob.do/wp-content/uploads/2023/06/Ley-127-64-Sobre-Asociaciones-Cooperativas.pdf"
+    }
+  ],
+  "lexicon": {
+    "mission": "mission",
+    "missionLegal": "objects",
+    "articles": "articles / constitution",
+    "bylaws": "bylaws / internal rules",
+    "board": "board / directors",
+    "shares": "shares / capital",
+    "patronage": "patronage / surplus allocation",
+    "reserve": "reserve",
+    "office": "registered office",
+    "meeting": "general meeting"
+  },
+  "constraints": {
+    "solidarityMinClasses": 0,
+    "supportBoardMaxThird": false,
+    "reserveMinPercent": null,
+    "languageCharter": false
+  },
+  "formOptions": {
+    "schema_version": "1.0",
+    "jurisdiction": "DO",
+    "lexicon": {
+      "mission": "mission",
+      "missionLegal": "objects",
+      "articles": "articles / constitution",
+      "bylaws": "bylaws / internal rules",
+      "board": "board / directors",
+      "shares": "shares / capital",
+      "patronage": "patronage / surplus allocation",
+      "reserve": "reserve",
+      "office": "registered office",
+      "meeting": "general meeting"
+    },
+    "language_options": [
+      {
+        "value": "en",
+        "label": "English"
+      },
+      {
+        "value": "fr",
+        "label": "Français"
+      },
+      {
+        "value": "local",
+        "label": "Local official language"
+      }
+    ],
+    "cooperative_types": [
+      {
+        "id": "trabajo",
+        "label": "Worker co-operative",
+        "label_fr": "Coopérative de travail",
+        "label_es": "Cooperativa de trabajo",
+        "ir": "worker",
+        "hint": "Members work together in a jointly owned enterprise.",
+        "legal_reference": "Ley N.º 127 sobre Asociaciones Cooperativas, art. 1",
+        "defaultMembers": {
+          "user": false,
+          "worker": true,
+          "support": false
+        },
+        "memberMode": "worker_only"
+      },
+      {
+        "id": "consumo",
+        "label": "Consumer co-operative",
+        "label_fr": "Coopérative de consommation",
+        "label_es": "Cooperativa de consumo",
+        "ir": "consumer",
+        "hint": "Supplies its members with goods and services.",
+        "legal_reference": "Ley N.º 127 sobre Asociaciones Cooperativas, art. 1",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "user_only"
+      }
+    ],
+    "mission_legal_note": "",
+    "journey": {
+      "style": "question_choices",
+      "document_role": "founding_assembly_dossier",
+      "notes": "Types and membership come from cooperative_types; UI is single-choice questions with explanations."
+    },
+    "ui": {
+      "language": "es"
+    },
+    "legal_minimums": {
+      "_source": {
+        "title": "Ley N.º 127 sobre Asociaciones Cooperativas",
+        "url": "https://idecoop.gob.do/wp-content/uploads/2023/06/Ley-127-64-Sobre-Asociaciones-Cooperativas.pdf"
+      },
+      "founding_members_min": {
+        "value": 15,
+        "article": "art. 1"
+      },
+      "board_min_seats": {
+        "value": 5,
+        "article": "art. 24"
+      }
+    },
+    "national_law": {
+      "_source": {
+        "title": "Ley N.º 127 sobre Asociaciones Cooperativas",
+        "url": "https://idecoop.gob.do/wp-content/uploads/2023/06/Ley-127-64-Sobre-Asociaciones-Cooperativas.pdf"
+      },
+      "registration": {
+        "en": "Legal personality through an incorporation decree of the Executive, applied for through IDECOOP (art. 9).",
+        "fr": "Personnalité juridique par décret d’incorporation du pouvoir exécutif, demandé par l’entremise de l’IDECOOP (art. 9).",
+        "es": "Personalidad jurídica por decreto de incorporación del Poder Ejecutivo, solicitado por vía del IDECOOP (art. 9)."
+      },
+      "rules": [
+        {
+          "ref": "art. 1",
+          "url": "https://idecoop.gob.do/wp-content/uploads/2023/06/Ley-127-64-Sobre-Asociaciones-Cooperativas.pdf",
+          "en": "Equal rights; never fewer than 15 members.",
+          "fr": "Égalité des membres ; jamais moins de 15 membres.",
+          "es": "Igualdad entre los miembros; nunca menos de quince asociados."
+        },
+        {
+          "ref": "art. 24",
+          "url": "https://idecoop.gob.do/wp-content/uploads/2023/06/Ley-127-64-Sobre-Asociaciones-Cooperativas.pdf",
+          "en": "Board of Administration of at least 5 (chair, vice-chair, treasurer, secretary, members).",
+          "fr": "Conseil d’administration d’au moins 5 (président, vice-président, trésorier, secrétaire, membres).",
+          "es": "Consejo de Administración de no menos de cinco consejeros."
+        },
+        {
+          "ref": "art. 47",
+          "url": "https://idecoop.gob.do/wp-content/uploads/2023/06/Ley-127-64-Sobre-Asociaciones-Cooperativas.pdf",
+          "en": "Dissolution by two thirds of active members.",
+          "fr": "Dissolution par les deux tiers des membres actifs.",
+          "es": "Disolución por las dos terceras partes de los asociados activos."
+        },
+        {
+          "ref": "art. 48",
+          "url": "https://idecoop.gob.do/wp-content/uploads/2023/06/Ley-127-64-Sobre-Asociaciones-Cooperativas.pdf",
+          "en": "On dissolution, the reserve fund and any remainder go to the federation, or to IDECOOP, for co-operative education.",
+          "fr": "À la dissolution, le fonds de réserve et le reste vont à la fédération, ou à l’IDECOOP, pour l’éducation coopérative.",
+          "es": "El Fondo de Reserva y cualquier remanente se entregan a la Federación o al IDECOOP, para educación cooperativa."
+        }
+      ]
+    }
+  },
+  "types": [
+    {
+      "id": "trabajo",
+      "label": "Worker co-operative",
+      "label_fr": "Coopérative de travail",
+      "label_es": "Cooperativa de trabajo",
+      "ir": "worker",
+      "hint": "Members work together in a jointly owned enterprise.",
+      "legal_reference": "Ley N.º 127 sobre Asociaciones Cooperativas, art. 1",
+      "defaultMembers": {
+        "user": false,
+        "worker": true,
+        "support": false
+      },
+      "memberMode": "worker_only"
+    },
+    {
+      "id": "consumo",
+      "label": "Consumer co-operative",
+      "label_fr": "Coopérative de consommation",
+      "label_es": "Cooperativa de consumo",
+      "ir": "consumer",
+      "hint": "Supplies its members with goods and services.",
+      "legal_reference": "Ley N.º 127 sobre Asociaciones Cooperativas, art. 1",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "user_only"
+    }
+  ],
+  "typeLabels": {
+    "worker": "de trabajo",
+    "consumer": "de consumidores",
+    "multi_stakeholder": "integral / mixta",
+    "producer": "de productores",
+    "housing": "de vivienda",
+    "agricultural": "agropecuaria",
+    "purchasing": "de aprovisionamiento",
+    "general": ""
+  },
+  "missionLegalNote": "",
+  "examples": {
+    "cities": "República Dominicana…",
+    "regions": [
+      "República Dominicana"
+    ],
+    "name": "República Dominicana Co-op",
+    "activity": "local services"
+  },
+  "coverage": {
+    "has_concordance": true,
+    "has_statuts": true,
+    "has_intent_map": true,
+    "has_form_options": true
+  },
+  "templates": {},
+  "lang": "es",
+  "langDefault": "es",
+  "uiLang": "es",
+  "province": "República Dominicana",
+  "countryCodes": "do",
+  "stateNames": [
+    "república dominicana"
+  ],
+  "regionMode": "text",
+  "regionLabelFr": "Région",
+  "regionLabelEn": "Region",
+  "fieldReady": true,
+  "disclaimerLevel": "standard",
+  "hierarchy": "local_law_first_then_core",
+  "licenses": {
+    "jurisdictionKnowledge": "CC-BY-SA-4.0",
+    "templates": "CC-BY-4.0",
+    "schemas": "Apache-2.0",
+    "software": "MPL-2.0",
+    "thirdPartyMaterials": "SEE-THIRD-PARTY-NOTICES"
+  },
+  "attribution": "Based on Mutua — see https://github.com/azdak919/mutua/blob/main/LICENSING.md",
+  "matrix_url": "https://github.com/azdak919/mutua/blob/main/LICENSING.md",
+  "publication": {
+    "visible_in_atlas": true,
+    "visible_in_studio": true
+  },
+  "generatorUrl": "web/generate.html?jur=do",
+  "usableInStudio": true,
+  "runtimeReadiness": {
+    "status": "ready",
+    "missing": []
+  },
+  "depthSignal": {
+    "label": "enriched",
+    "label_fr": "données locales enrichies",
+    "label_en": "locally enriched data",
+    "signals": {
+      "concordance": true,
+      "statuts": true,
+      "intent_map": true,
+      "form_options": true
+    }
+  },
+  "contentHash": "sha256:2d9759ef67c0115de26645a984c535f8b4ff6d3a4bb938d4c1e5b2933b844b00"
+}

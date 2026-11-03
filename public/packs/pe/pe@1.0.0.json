@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "f5b99b7c5e3214050b2a5738844298bfb639aaa5",
-  "generatedAt": "2026-11-01T00:38:30Z",
+  "sourceCommit": "d319d95e8ccda1b15b661d5188b29da1fe23ec90",
+  "generatedAt": "2026-11-03T01:58:59Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "PE",
@@ -115,6 +115,40 @@
     },
     "ui": {
       "language": "es"
+    },
+    "national_law": {
+      "_source": {
+        "title": "Texto Único Ordenado de la Ley General de Cooperativas (D.S. N° 001-2026-PRODUCE) — General Law on Cooperatives",
+        "url": "https://www.gob.pe/institucion/produce/normas-legales/7658941-001-2026-produce"
+      },
+      "registration": {
+        "en": "Legal personality on entry in the Registro de Personas Jurídicas of Sunarp, with no prior administrative recognition (art. 4).",
+        "fr": "Personnalité juridique à l’inscription au registre des personnes morales de la Sunarp, sans reconnaissance préalable (art. 4).",
+        "es": "Personería jurídica desde su inscripción en el Registro de Personas Jurídicas de la Sunarp, sin resolución administrativa previa (art. 4)."
+      },
+      "rules": [
+        {
+          "ref": "art. 4",
+          "url": "https://www.gob.pe/institucion/produce/normas-legales/7658941-001-2026-produce",
+          "en": "Legal personality from entry in the Sunarp register of legal persons.",
+          "fr": "Personnalité juridique dès l’inscription au registre des personnes morales de la Sunarp.",
+          "es": "adquiere personería jurídica desde su inscripción en el Registro de Personas Jurídicas"
+        },
+        {
+          "ref": "art. 30",
+          "url": "https://www.gob.pe/institucion/produce/normas-legales/7658941-001-2026-produce",
+          "en": "The board of administration runs the co-operative.",
+          "fr": "Le conseil d’administration dirige la coopérative.",
+          "es": "El consejo de administración es el órgano responsable del funcionamiento administrativo"
+        },
+        {
+          "ref": "art. 42",
+          "url": "https://www.gob.pe/institucion/produce/normas-legales/7658941-001-2026-produce",
+          "en": "Rules for working out and sharing the remainder (reserve first).",
+          "fr": "Règles de calcul et de répartition des excédents (réserve d’abord).",
+          "es": "Rigen para la determinación y distribución de remanentes"
+        }
+      ]
     }
   },
   "types": [
@@ -219,5 +253,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:e0d65a1b6f05906839ab1779d0794a6402319f60c1bb99dd1e94adeb1b89b446"
+  "contentHash": "sha256:11e5c6754d6d234f1cb1104818cd8d445ee90ad195356fcf9aaf6b3ab2c41dbd"
 }
