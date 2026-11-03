@@ -181,6 +181,8 @@
     ", following the thresholds set by law": ", в соответствии с порогами, установленными законом",
     ", until it equals the share capital": ", пока он не сравняется с паевым капиталом",
     ", until it reaches 50% of the share capital": ", пока он не достигнет 50% паевого капитала",
+    ". It is not shared among members while the co-operative operates.": ". Он не распределяется между членами, пока кооператив действует.",
+    "The reserve is not shared among members while the co-op operates; on dissolution, the law decides.": "Резерв не распределяется между членами, пока кооператив действует; при ликвидации решает закон.",
     ". It is never shared among members.": ". Он никогда не распределяется между членами.",
     "The chair resigns suddenly.": "Председатель внезапно уходит в отставку.",
     "More than half the board seats become vacant.": "Освобождается более половины мест в правлении.",

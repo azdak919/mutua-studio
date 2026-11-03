@@ -190,6 +190,8 @@
     ", following the thresholds set by law": ", kanunda belirlenen eşiklere göre",
     ", until it equals the share capital": ", sermayeye eşit oluncaya kadar",
     ", until it reaches 50% of the share capital": ", sermayenin %50’sine ulaşıncaya kadar",
+    ". It is not shared among members while the co-operative operates.": ". Kooperatif faaliyette olduğu sürece ortaklar arasında paylaştırılmaz.",
+    "The reserve is not shared among members while the co-op operates; on dissolution, the law decides.": "Yedek akçe, kooperatif faaliyette olduğu sürece ortaklar arasında paylaştırılmaz; dağılmada kanun karar verir.",
     ". It is never shared among members.": ". Hiçbir zaman ortaklar arasında paylaştırılmaz.",
     "The chair resigns suddenly.": "Başkan aniden istifa ediyor.",
     "More than half the board seats become vacant.": "Yönetim kurulu üyeliklerinin yarısından fazlası boşalıyor.",

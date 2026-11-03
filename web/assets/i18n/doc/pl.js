@@ -181,6 +181,8 @@
     ", following the thresholds set by law": ", zgodnie z progami ustawowymi",
     ", until it equals the share capital": ", aż zrówna się z kapitałem udziałowym",
     ", until it reaches 50% of the share capital": ", aż osiągnie 50% kapitału udziałowego",
+    ". It is not shared among members while the co-operative operates.": ". Nie jest dzielony między członków, dopóki spółdzielnia działa.",
+    "The reserve is not shared among members while the co-op operates; on dissolution, the law decides.": "Fundusz nie jest dzielony między członków, dopóki spółdzielnia działa; przy rozwiązaniu decyduje ustawa.",
     ". It is never shared among members.": ". Nigdy nie jest dzielony między członków.",
     "The chair resigns suddenly.": "Przewodniczący nagle rezygnuje.",
     "More than half the board seats become vacant.": "Ponad połowa miejsc w zarządzie zostaje nieobsadzona.",

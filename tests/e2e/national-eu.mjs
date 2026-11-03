@@ -197,6 +197,15 @@ const CASES = {
   gq: { city: 'Malabo', name: 'Cooperativa Malabo', lang: 'es', keep: true, founders: FOUNDERS20, law: /AUSCOOP/, src: /ohada\.org\/droit-des-societes-cooperatives/,
     rules: [/asamblea general constitutiva/, /dispone de un voto/, /reserva general/, /mínimo de cinco personas/, /al menos quince personas/, /Registro de Sociedades Cooperativas/],
     native: /Estatutos/, gloss: /User members|co-operative registry|\(verify\)/ },
+  ug: { city: 'Kampala', name: 'Kampala Co-operative Society', lang: 'en', keep: true, law: /Cooperative Societies Act \(Chapter 107\)/, src: /media\.ulii\.org/,
+    rules: [/136\(3\)/, /not shared among members while the co-operative operates/],
+    native: /Articles|By-?laws/i, gloss: /co-operative registry \(verify\)|TODO official/ },
+  mw: { city: 'Lilongwe', name: 'Lilongwe Co-operative Society', lang: 'en', keep: true, law: /Cooperative Societies Act \(Chapter 47:02\)/, src: /media\.malawilii\.org/,
+    rules: [/82\(3\)/, /not shared among members while the co-operative operates/],
+    native: /Articles|By-?laws/i, gloss: /co-operative registry \(verify\)|TODO official/ },
+  mu: { city: 'Port Louis', name: 'Port Louis Co-operative Society', lang: 'en', keep: true, law: /Co-operatives Act 2016/, src: /cooperatives\.govmu\.org/,
+    rules: [/100\(1\)\(j\)/, /Co-operative Development Fund/],
+    native: /Articles|By-?laws/i, gloss: /co-operative registry \(verify\)|TODO official/ },
 };
 const only = process.env.JUR ? process.env.JUR.split(',') : Object.keys(CASES);
 const browser = await chromium.launch();

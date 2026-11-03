@@ -28,3 +28,5 @@ Fichier de passation entre IA (Claude Code, Codex, Cursor, OpenCode…). Détail
 
 ## Tenir à jour
 Quand un chantier avance ou se termine : cocher la liste de l'issue, fermer l'issue, et mettre à jour cet index dans le même PR.
+
+- Afrique anglophone (#933) : UG, MW, MU en ligne ; UG et MW : la loi attribue le surplus de liquidation aux membres (s. 136(3), s. 82(3)), le document le dit au lieu de promettre un blocage. TZ, ZM, ZW, NA, BW, RW, ET restent non couverts (motifs dans mutua-jurisdictions/CHANTIERS.md).

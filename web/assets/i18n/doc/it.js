@@ -186,6 +186,8 @@
     ", following the thresholds set by law": ", secondo le soglie fissate dalla legge",
     ", until it equals the share capital": ", fino a raggiungere il capitale sociale",
     ", until it reaches 50% of the share capital": ", fino a raggiungere il 50 % del capitale sociale",
+    ". It is not shared among members while the co-operative operates.": ". Non è ripartita tra i soci finché la cooperativa è attiva.",
+    "The reserve is not shared among members while the co-op operates; on dissolution, the law decides.": "La riserva non è ripartita tra i soci finché la cooperativa è attiva; allo scioglimento decide la legge.",
     ". It is never shared among members.": ". Non è mai ripartita tra i soci.",
     "The chair resigns suddenly.": "La presidenza si dimette improvvisamente.",
     "More than half the board seats become vacant.": "Più della metà dei posti del consiglio di amministrazione resta vacante.",

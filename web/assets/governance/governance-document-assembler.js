@@ -926,7 +926,7 @@
           DI.pick(fr, 'No one keeps power because they founded the co-op: every seat is elected.'),
           DI.pickF(fr, 'Directors serve at most {max} terms in a row.', { max: maxCons }),
           DI.pick(fr, 'Big changes need a large majority: two thirds for the mission or the bylaws, three quarters to dissolve.'),
-          DI.pick(fr, 'The reserve and the remaining assets are never shared among members.'),
+          S && S.assetLockLaw && S.assetLockLaw.membersShare ? DI.pick(fr, 'The reserve is not shared among members while the co-op operates; on dissolution, the law decides.') : DI.pick(fr, 'The reserve and the remaining assets are never shared among members.'),
         ]),
         H2('', DI.pick(fr, 'Next steps')),
         OL(DI.pickAll(fr, [

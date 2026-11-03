@@ -181,6 +181,8 @@
     ", following the thresholds set by law": ", לפי הספים שקבע החוק",
     ", until it equals the share capital": ", עד שתשתווה להון המניות",
     ", until it reaches 50% of the share capital": ", עד שתגיע ל-50% מהון המניות",
+    ". It is not shared among members while the co-operative operates.": ". היא אינה מחולקת בין החברים כל עוד הקואופרטיב פועל.",
+    "The reserve is not shared among members while the co-op operates; on dissolution, the law decides.": "הקרן אינה מחולקת בין החברים כל עוד הקואופרטיב פועל; בפירוק, החוק מכריע.",
     ". It is never shared among members.": ". היא לעולם אינה מחולקת בין החברים.",
     "The chair resigns suddenly.": "היושב ראש מתפטר לפתע.",
     "More than half the board seats become vacant.": "יותר ממחצית המושבים בוועד מתפנים.",
