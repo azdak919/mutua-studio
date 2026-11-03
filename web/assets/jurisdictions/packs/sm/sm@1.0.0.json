@@ -1,0 +1,252 @@
+{
+  "schemaVersion": 1,
+  "leafId": "sm",
+  "leafVersion": "1.0.0",
+  "packVersion": "1.0.0",
+  "specVersion": "1.0.0",
+  "grade": "peer",
+  "sourceCommit": "b54efb8d76411116732ded321ccbe02f90a9ebd1",
+  "generatedAt": "2026-11-03T06:23:23Z",
+  "lastVerified": null,
+  "status": "scaffold",
+  "path": "SM",
+  "id": "SM",
+  "key": "sm",
+  "name": "San Marino",
+  "name_en": "San Marino",
+  "countryName": "San Marino",
+  "countryName_en": "San Marino",
+  "law": {
+    "name": "Legge 29 novembre 1991 n. 149 — Società cooperative",
+    "source_url": "https://www.consigliograndeegenerale.sm/on-line/home/archivio-leggi-decreti-e-regolamenti/documento17021262.html",
+    "registry": "Local co-operative registry (verify)",
+    "citation": "Legge 29 novembre 1991 n. 149"
+  },
+  "legalSources": [
+    {
+      "name": "Legge 29 novembre 1991 n. 149 — Società cooperative",
+      "url": "https://www.consigliograndeegenerale.sm/on-line/home/archivio-leggi-decreti-e-regolamenti/documento17021262.html"
+    }
+  ],
+  "lexicon": {
+    "mission": "mission",
+    "missionLegal": "objects",
+    "articles": "articles / constitution",
+    "bylaws": "bylaws / internal rules",
+    "board": "board / directors",
+    "shares": "shares / capital",
+    "patronage": "patronage / surplus allocation",
+    "reserve": "reserve",
+    "office": "registered office",
+    "meeting": "general meeting"
+  },
+  "constraints": {
+    "solidarityMinClasses": 0,
+    "supportBoardMaxThird": false,
+    "reserveMinPercent": null,
+    "languageCharter": false
+  },
+  "formOptions": {
+    "schema_version": "1.0",
+    "lexicon": {
+      "mission": "mission",
+      "missionLegal": "objects",
+      "articles": "articles / constitution",
+      "bylaws": "bylaws / internal rules",
+      "board": "board / directors",
+      "shares": "shares / capital",
+      "patronage": "patronage / surplus allocation",
+      "reserve": "reserve",
+      "office": "registered office",
+      "meeting": "general meeting"
+    },
+    "language_options": [
+      {
+        "value": "en",
+        "label": "English"
+      },
+      {
+        "value": "fr",
+        "label": "Français"
+      },
+      {
+        "value": "local",
+        "label": "Local official language"
+      }
+    ],
+    "cooperative_types": [
+      {
+        "id": "cooperativa",
+        "label": "Co-operative society",
+        "label_fr": "Société coopérative",
+        "label_it": "Società cooperativa",
+        "ir": "other",
+        "hint": "A co-operative not registered as prevalently mutual.",
+        "legal_reference": "Legge 29 novembre 1991 n. 149 — Società cooperative, Art. 1",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      }
+    ],
+    "mission_legal_note": "",
+    "jurisdiction": "SM",
+    "journey": {
+      "style": "question_choices",
+      "document_role": "founding_assembly_dossier",
+      "notes": "Types and membership come from cooperative_types; UI is single-choice questions with explanations."
+    },
+    "ui": {
+      "language": "it"
+    },
+    "national_law": {
+      "_source": {
+        "title": "Legge 29 novembre 1991 n. 149 — Società cooperative",
+        "url": "https://www.consigliograndeegenerale.sm/on-line/home/archivio-leggi-decreti-e-regolamenti/documento17021262.html"
+      },
+      "registration": {
+        "en": "Public deed before a notary (art. 2); the notary files it with the Registro Pubblico delle Cooperative within 30 days (art. 5).",
+        "fr": "Acte public devant notaire (art. 2) ; le notaire le dépose au Registro Pubblico delle Cooperative dans les 30 jours (art. 5).",
+        "it": "Atto pubblico dinnanzi a notaio (art. 2); deposito presso il Registro Pubblico delle Cooperative entro trenta giorni (art. 5)."
+      },
+      "rules": [
+        {
+          "ref": "art. 2",
+          "url": "https://www.consigliograndeegenerale.sm/on-line/home/archivio-leggi-decreti-e-regolamenti/documento17021262.html",
+          "en": "Formed by public deed before a notary, with the statutes attached.",
+          "fr": "Constituée par acte public devant notaire, statuts joints.",
+          "it": "si costituisce per atto pubblico dinnanzi a notaio"
+        },
+        {
+          "ref": "art. 15",
+          "url": "https://www.consigliograndeegenerale.sm/on-line/home/archivio-leggi-decreti-e-regolamenti/documento17021262.html",
+          "en": "At least five members (fifty for consumer co-operatives).",
+          "fr": "Au moins cinq membres (cinquante pour les coopératives de consommation).",
+          "it": "con una numero di soci non inferiore a cinque"
+        },
+        {
+          "ref": "art. 34",
+          "url": "https://www.consigliograndeegenerale.sm/on-line/home/archivio-leggi-decreti-e-regolamenti/documento17021262.html",
+          "en": "One member, one vote, whatever the value of the shares.",
+          "fr": "Un membre, une voix, quelle que soit la valeur des parts.",
+          "it": "Ogni socio ha diritto ad un voto"
+        },
+        {
+          "ref": "art. 57",
+          "url": "https://www.consigliograndeegenerale.sm/on-line/home/archivio-leggi-decreti-e-regolamenti/documento17021262.html",
+          "en": "At least 33% of profits go to the management reserve.",
+          "fr": "Au moins 33 % des bénéfices vont à la réserve de gestion.",
+          "it": "non meno del 33 % degli utili"
+        },
+        {
+          "ref": "art. 84",
+          "url": "https://www.consigliograndeegenerale.sm/on-line/home/archivio-leggi-decreti-e-regolamenti/documento17021262.html",
+          "en": "Liquidation surpluses go to the Fund for the development of co-operation.",
+          "fr": "Le boni de liquidation va au Fonds pour le développement de la coopération.",
+          "it": "dalla devoluzione dei residui attivi di liquidazione"
+        }
+      ]
+    },
+    "legal_minimums": {
+      "_source": {
+        "title": "Legge 29 novembre 1991 n. 149 — Società cooperative",
+        "url": "https://www.consigliograndeegenerale.sm/on-line/home/archivio-leggi-decreti-e-regolamenti/documento17021262.html"
+      },
+      "founding_members_min": {
+        "value": 5,
+        "article": "art. 15"
+      }
+    }
+  },
+  "types": [
+    {
+      "id": "cooperativa",
+      "label": "Co-operative society",
+      "label_fr": "Société coopérative",
+      "label_it": "Società cooperativa",
+      "ir": "other",
+      "hint": "A co-operative not registered as prevalently mutual.",
+      "legal_reference": "Legge 29 novembre 1991 n. 149 — Società cooperative, Art. 1",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    }
+  ],
+  "typeLabels": {
+    "worker": "Worker",
+    "consumer": "Consumer",
+    "multi_stakeholder": "Multi-stakeholder",
+    "producer": "Producer",
+    "housing": "Housing",
+    "agricultural": "Agricultural",
+    "purchasing": "Purchasing",
+    "general": "Co-operative",
+    "other": "Co-operative society"
+  },
+  "missionLegalNote": "",
+  "examples": {
+    "cities": "San Marino…",
+    "regions": [
+      "San Marino"
+    ],
+    "name": "San Marino Co-op",
+    "activity": "local services"
+  },
+  "coverage": {
+    "has_concordance": true,
+    "has_statuts": true,
+    "has_intent_map": true,
+    "has_form_options": true
+  },
+  "templates": {},
+  "lang": "it",
+  "langDefault": "it",
+  "uiLang": "it",
+  "province": "San Marino",
+  "countryCodes": "sm",
+  "stateNames": [
+    "san marino"
+  ],
+  "regionMode": "text",
+  "regionLabelFr": "Région",
+  "regionLabelEn": "Region",
+  "fieldReady": true,
+  "disclaimerLevel": "standard",
+  "hierarchy": "local_law_first_then_core",
+  "licenses": {
+    "jurisdictionKnowledge": "CC-BY-SA-4.0",
+    "templates": "CC-BY-4.0",
+    "schemas": "Apache-2.0",
+    "software": "MPL-2.0",
+    "thirdPartyMaterials": "SEE-THIRD-PARTY-NOTICES"
+  },
+  "attribution": "Based on Mutua — see https://github.com/azdak919/mutua/blob/main/LICENSING.md",
+  "matrix_url": "https://github.com/azdak919/mutua/blob/main/LICENSING.md",
+  "publication": {
+    "visible_in_atlas": true,
+    "visible_in_studio": true
+  },
+  "generatorUrl": "web/generate.html?jur=sm",
+  "usableInStudio": true,
+  "runtimeReadiness": {
+    "status": "ready",
+    "missing": []
+  },
+  "depthSignal": {
+    "label": "enriched",
+    "label_fr": "données locales enrichies",
+    "label_en": "locally enriched data",
+    "signals": {
+      "concordance": true,
+      "statuts": true,
+      "intent_map": true,
+      "form_options": true
+    }
+  },
+  "contentHash": "sha256:b89663610a9b247ef6d43db85b8d5e26ae745180d71d036491757c63409a015c"
+}

@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 1,
+  "leafId": "li",
+  "leafVersion": "1.0.0",
+  "packVersion": "1.0.0",
+  "specVersion": "1.0.0",
+  "grade": "peer",
+  "sourceCommit": "b54efb8d76411116732ded321ccbe02f90a9ebd1",
+  "generatedAt": "2026-11-03T06:23:23Z",
+  "lastVerified": null,
+  "status": "scaffold",
+  "path": "LI",
+  "id": "LI",
+  "key": "li",
+  "name": "Liechtenstein",
+  "name_en": "Liechtenstein",
+  "countryName": "Liechtenstein",
+  "countryName_en": "Liechtenstein",
+  "law": {
+    "name": "Personen- und Gesellschaftsrecht (PGR), Art. 428–495",
+    "source_url": "https://www.gesetze.li/konso/1926004000",
+    "registry": "Local co-operative registry (verify)",
+    "citation": "LGBl. 1926 Nr. 4, konsolidierte Fassung"
+  },
+  "legalSources": [
+    {
+      "name": "Personen- und Gesellschaftsrecht (PGR), Art. 428–495",
+      "url": "https://www.gesetze.li/konso/1926004000"
+    }
+  ],
+  "lexicon": {
+    "mission": "mission",
+    "missionLegal": "objects",
+    "articles": "articles / constitution",
+    "bylaws": "bylaws / internal rules",
+    "board": "board / directors",
+    "shares": "shares / capital",
+    "patronage": "patronage / surplus allocation",
+    "reserve": "reserve",
+    "office": "registered office",
+    "meeting": "general meeting"
+  },
+  "constraints": {
+    "solidarityMinClasses": 0,
+    "supportBoardMaxThird": false,
+    "reserveMinPercent": null,
+    "languageCharter": false
+  },
+  "formOptions": {
+    "schema_version": "1.0",
+    "jurisdiction": "LI",
+    "lexicon": {
+      "mission": "mission",
+      "missionLegal": "objects",
+      "articles": "articles / constitution",
+      "bylaws": "bylaws / internal rules",
+      "board": "board / directors",
+      "shares": "shares / capital",
+      "patronage": "patronage / surplus allocation",
+      "reserve": "reserve",
+      "office": "registered office",
+      "meeting": "general meeting"
+    },
+    "language_options": [
+      {
+        "value": "en",
+        "label": "English"
+      },
+      {
+        "value": "fr",
+        "label": "Français"
+      },
+      {
+        "value": "local",
+        "label": "Local official language"
+      }
+    ],
+    "cooperative_types": [
+      {
+        "id": "egen",
+        "label": "Registered co-operative (Genossenschaft)",
+        "label_fr": "Coopérative inscrite (Genossenschaft)",
+        "label_de": "Eingetragene Genossenschaft",
+        "ir": "other",
+        "hint": "Single legal form: members pursue a common economic or social purpose; any member category fits.",
+        "legal_reference": "Personen- und Gesellschaftsrecht (PGR), Art. 428–495, Art. 428",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      }
+    ],
+    "mission_legal_note": "",
+    "journey": {
+      "style": "question_choices",
+      "document_role": "founding_assembly_dossier",
+      "notes": "Types and membership come from cooperative_types; UI is single-choice questions with explanations."
+    },
+    "ui": {
+      "language": "de"
+    },
+    "national_law": {
+      "_source": {
+        "title": "Personen- und Gesellschaftsrecht (PGR), Art. 428–495",
+        "url": "https://www.gesetze.li/konso/1926004000"
+      },
+      "registration": {
+        "en": "Written statutes, appointment of the organs and entry in the Handelsregister (Art. 429).",
+        "fr": "Statuts écrits, désignation des organes et inscription au Handelsregister (art. 429).",
+        "de": "Schriftlich abgefasste Statuten, Bestellung der Organe und Eintragung im Handelsregister (Art. 429)."
+      },
+      "rules": [
+        {
+          "ref": "Art. 428",
+          "url": "https://www.gesetze.li/konso/1926004000",
+          "en": "A body corporate with an open number of members, pursuing their economic interests through mutual self-help; no fixed share capital.",
+          "fr": "Personne morale à nombre ouvert de membres, servant leurs intérêts économiques par l’entraide ; pas de capital fixe.",
+          "de": "einer nicht geschlossenen Zahl von Personen oder Handelsgesellschaften"
+        },
+        {
+          "ref": "Art. 429",
+          "url": "https://www.gesetze.li/konso/1926004000",
+          "en": "Formed by written statutes, appointment of the organs and entry in the Handelsregister.",
+          "fr": "Constituée par des statuts écrits, la désignation des organes et l’inscription au Handelsregister.",
+          "de": "der Eintragung im Handelsregister"
+        },
+        {
+          "ref": "Art. 474",
+          "url": "https://www.gesetze.li/konso/1926004000",
+          "en": "A board (Verwaltung) of several persons must be mostly made up of members.",
+          "fr": "Une administration (Verwaltung) de plusieurs personnes doit être composée en majorité de membres.",
+          "de": "wenigstens mehrheitlich aus Genossenschaftern zu bestehen"
+        },
+        {
+          "ref": "Art. 479",
+          "url": "https://www.gesetze.li/konso/1926004000",
+          "en": "Unless the statutes set another use, the liquidation surplus stays dedicated to co-operative purposes.",
+          "fr": "Sauf autre affectation prévue par les statuts, le boni de liquidation reste affecté à des buts coopératifs.",
+          "de": "genossenschaftlichen Zwecken erhalten bleiben"
+        }
+      ]
+    }
+  },
+  "types": [
+    {
+      "id": "egen",
+      "label": "Registered co-operative (Genossenschaft)",
+      "label_fr": "Coopérative inscrite (Genossenschaft)",
+      "label_de": "Eingetragene Genossenschaft",
+      "ir": "other",
+      "hint": "Single legal form: members pursue a common economic or social purpose; any member category fits.",
+      "legal_reference": "Personen- und Gesellschaftsrecht (PGR), Art. 428–495, Art. 428",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    }
+  ],
+  "typeLabels": {
+    "worker": "Produktiv",
+    "consumer": "Konsum",
+    "multi_stakeholder": "Mehrparteien",
+    "producer": "Erzeuger",
+    "housing": "Wohnungs",
+    "agricultural": "landwirtschaftliche",
+    "purchasing": "Einkaufs",
+    "general": "",
+    "other": "Registered co-operative (Genossenschaft)"
+  },
+  "missionLegalNote": "",
+  "examples": {
+    "cities": "Liechtenstein…",
+    "regions": [
+      "Liechtenstein"
+    ],
+    "name": "Liechtenstein Co-op",
+    "activity": "local services"
+  },
+  "coverage": {
+    "has_concordance": true,
+    "has_statuts": true,
+    "has_intent_map": true,
+    "has_form_options": true
+  },
+  "templates": {},
+  "lang": "de",
+  "langDefault": "de",
+  "uiLang": "de",
+  "province": "Liechtenstein",
+  "countryCodes": "li",
+  "stateNames": [
+    "liechtenstein"
+  ],
+  "regionMode": "text",
+  "regionLabelFr": "Région",
+  "regionLabelEn": "Region",
+  "fieldReady": true,
+  "disclaimerLevel": "standard",
+  "hierarchy": "local_law_first_then_core",
+  "licenses": {
+    "jurisdictionKnowledge": "CC-BY-SA-4.0",
+    "templates": "CC-BY-4.0",
+    "schemas": "Apache-2.0",
+    "software": "MPL-2.0",
+    "thirdPartyMaterials": "SEE-THIRD-PARTY-NOTICES"
+  },
+  "attribution": "Based on Mutua — see https://github.com/azdak919/mutua/blob/main/LICENSING.md",
+  "matrix_url": "https://github.com/azdak919/mutua/blob/main/LICENSING.md",
+  "publication": {
+    "visible_in_atlas": true,
+    "visible_in_studio": true
+  },
+  "generatorUrl": "web/generate.html?jur=li",
+  "usableInStudio": true,
+  "runtimeReadiness": {
+    "status": "ready",
+    "missing": []
+  },
+  "depthSignal": {
+    "label": "enriched",
+    "label_fr": "données locales enrichies",
+    "label_en": "locally enriched data",
+    "signals": {
+      "concordance": true,
+      "statuts": true,
+      "intent_map": true,
+      "form_options": true
+    }
+  },
+  "contentHash": "sha256:8ff6fc309efd2f86b9c85b4059221472a73f6b9ad4467d12bbeffaba7d090a5d"
+}
