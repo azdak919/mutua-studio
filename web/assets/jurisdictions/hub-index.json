@@ -1,6 +1,6 @@
 {
   "schema_version": "1",
-  "generated_at": "2026-11-03T09:13:12Z",
+  "generated_at": "2026-11-03T09:34:11Z",
   "jurisdictions": [
     {
       "id": "ar",
@@ -2826,6 +2826,28 @@
       ]
     },
     {
+      "id": "sb",
+      "key": "sb",
+      "name": "Îles Salomon",
+      "name_en": "Solomon Islands",
+      "country": "SB",
+      "law": "Co-operative Societies Act [Cap 164]",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=sb",
+      "path": "SB",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "en",
+      "lang_official": [
+        "en"
+      ]
+    },
+    {
       "id": "se",
       "key": "se",
       "name": "Suède",
@@ -3065,6 +3087,28 @@
       "lang_default": "ar",
       "lang_official": [
         "ar"
+      ]
+    },
+    {
+      "id": "to",
+      "key": "to",
+      "name": "Tonga",
+      "name_en": "Tonga",
+      "country": "TO",
+      "law": "Co-operative Societies Act (CAP. 17.02)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=to",
+      "path": "TO",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "en",
+      "lang_official": [
+        "en"
       ]
     },
     {
@@ -7203,6 +7247,28 @@
       ]
     },
     {
+      "id": "sb",
+      "key": "sb",
+      "name": "Îles Salomon",
+      "name_en": "Solomon Islands",
+      "country": "SB",
+      "law": "Co-operative Societies Act [Cap 164]",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=sb",
+      "path": "SB",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "en",
+      "lang_official": [
+        "en"
+      ]
+    },
+    {
       "id": "se",
       "key": "se",
       "name": "Suède",
@@ -7442,6 +7508,28 @@
       "lang_default": "ar",
       "lang_official": [
         "ar"
+      ]
+    },
+    {
+      "id": "to",
+      "key": "to",
+      "name": "Tonga",
+      "name_en": "Tonga",
+      "country": "TO",
+      "law": "Co-operative Societies Act (CAP. 17.02)",
+      "grade": "peer",
+      "status": "active",
+      "last_verified": null,
+      "generatorUrl": "web/generate.html?jur=to",
+      "path": "TO",
+      "usable_in_studio": true,
+      "runtime_readiness": {
+        "status": "ready",
+        "missing": []
+      },
+      "lang_default": "en",
+      "lang_official": [
+        "en"
       ]
     },
     {
@@ -8757,9 +8845,9 @@
   ],
   "in_test": [],
   "counts": {
-    "total": 196,
-    "peer": 196,
+    "total": 198,
+    "peer": 198,
     "SX": 0,
-    "ready": 196
+    "ready": 198
   }
 }

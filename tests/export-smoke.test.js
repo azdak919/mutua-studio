@@ -252,6 +252,8 @@ test('survival defaults: asset lock cites the local law where it sets the rule',
   assert.match(SV.assetLockSentence(SV.resolve('mu'), false), /100\(1\)\(j\)/);
   assert.match(SV.assetLockSentence(SV.resolve('my'), false), /79\(4\)/);
   assert.match(SV.assetLockSentence(SV.resolve('vu'), false), /46\(3\)/);
+  assert.match(SV.assetLockSentence(SV.resolve('to'), false), /50\(3\)/);
+  assert.match(SV.assetLockSentence(SV.resolve('sb'), false), /42\(3\)/);
   assert.match(SV.assetLockSentence(SV.resolve('ma'), false), /84/);
   assert.match(SV.assetLockSentence(SV.resolve('sn'), false), /196/);
   assert.match(SV.assetLockSentence(SV.resolve('vn'), false), /101/);
