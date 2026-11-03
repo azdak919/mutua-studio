@@ -212,6 +212,12 @@ const CASES = {
   vu: { city: 'Port Vila', name: 'Port Vila Co-operative Society Limited', lang: 'en', keep: true, law: /Co-operative Societies Act \[CAP\. 152\]/, src: /cooperative\.gov\.vu/,
     rules: [/46\(3\)/, /34\(1\)/],
     native: /Articles|By-?laws/i, gloss: /co-operative registry \(verify\)|TODO official/ },
+  to: { city: 'Nukuʻalofa', name: 'Nukualofa Co-operative Society Limited', lang: 'en', keep: true, law: /Co-operative Societies Act \(CAP\. 17\.02\)/, src: /ago\.gov\.to/,
+    rules: [/50\(3\)/, /38\(1\)/],
+    native: /Articles|By-?laws/i, gloss: /co-operative registry \(verify\)|TODO official/ },
+  sb: { city: 'Honiara', name: 'Honiara Co-operative', lang: 'en', keep: true, law: /Co-operative Societies Act \[Cap 164\]/, src: /commerce\.gov\.sb/,
+    rules: [/42\(3\)/, /30\(1\)/],
+    native: /Articles|By-?laws/i, gloss: /co-operative registry \(verify\)|TODO official/ },
 };
 const only = process.env.JUR ? process.env.JUR.split(',') : Object.keys(CASES);
 const browser = await chromium.launch();
