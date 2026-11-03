@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "leafId": "vu",
+  "leafVersion": "1.0.0",
+  "packVersion": "1.0.0",
+  "specVersion": "1.0.0",
+  "grade": "peer",
+  "sourceCommit": "96143310da7de9e1ef0d126dc644aef964282d74",
+  "generatedAt": "2026-11-03T09:13:12Z",
+  "lastVerified": null,
+  "status": "scaffold",
+  "path": "VU",
+  "id": "VU",
+  "key": "vu",
+  "name": "Vanuatu",
+  "name_en": "Vanuatu",
+  "countryName": "Vanuatu",
+  "countryName_en": "Vanuatu",
+  "law": {
+    "name": "Co-operative Societies Act [CAP. 152]",
+    "source_url": "https://cooperative.gov.vu/images/docs/152%20Co-operative%20Societies%20Act%20consolided.pdf",
+    "registry": "Local co-operative registry (verify)",
+    "citation": "Act 24 of 1982, as amended by Act 10 of 2011 and Act 34 of 2017 (Laws of the Republic of Vanuatu, Consolidated Edition 2018)"
+  },
+  "legalSources": [
+    {
+      "name": "Co-operative Societies Act [CAP. 152]",
+      "url": "https://cooperative.gov.vu/images/docs/152%20Co-operative%20Societies%20Act%20consolided.pdf"
+    }
+  ],
+  "lexicon": {
+    "mission": "mission",
+    "missionLegal": "objects",
+    "articles": "articles / constitution",
+    "bylaws": "bylaws / internal rules",
+    "board": "board / directors",
+    "shares": "shares / capital",
+    "patronage": "patronage / surplus allocation",
+    "reserve": "reserve",
+    "office": "registered office",
+    "meeting": "general meeting"
+  },
+  "constraints": {
+    "solidarityMinClasses": 0,
+    "supportBoardMaxThird": false,
+    "reserveMinPercent": null,
+    "languageCharter": false
+  },
+  "formOptions": {
+    "schema_version": "1.0",
+    "jurisdiction": "VU",
+    "lexicon": {
+      "mission": "mission",
+      "missionLegal": "objects",
+      "articles": "articles / constitution",
+      "bylaws": "bylaws / internal rules",
+      "board": "board / directors",
+      "shares": "shares / capital",
+      "patronage": "patronage / surplus allocation",
+      "reserve": "reserve",
+      "office": "registered office",
+      "meeting": "general meeting"
+    },
+    "language_options": [
+      {
+        "value": "en",
+        "label": "English"
+      },
+      {
+        "value": "fr",
+        "label": "Français"
+      },
+      {
+        "value": "local",
+        "label": "Local official language"
+      }
+    ],
+    "cooperative_types": [
+      {
+        "id": "coop",
+        "label": "Co-operative society",
+        "label_fr": "Société coopérative",
+        "ir": "other",
+        "hint": "Single legal form: members pursue a common economic or social purpose; any member category fits.",
+        "legal_reference": "Co-operative Societies Act [CAP. 152], s. 3",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      }
+    ],
+    "mission_legal_note": "",
+    "journey": {
+      "style": "question_choices",
+      "document_role": "founding_assembly_dossier",
+      "notes": "Types and membership come from cooperative_types; UI is single-choice questions with explanations."
+    },
+    "ui": {
+      "language": "en"
+    }
+  },
+  "types": [
+    {
+      "id": "coop",
+      "label": "Co-operative society",
+      "label_fr": "Société coopérative",
+      "ir": "other",
+      "hint": "Single legal form: members pursue a common economic or social purpose; any member category fits.",
+      "legal_reference": "Co-operative Societies Act [CAP. 152], s. 3",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    }
+  ],
+  "typeLabels": {
+    "worker": "Worker",
+    "consumer": "Consumer",
+    "multi_stakeholder": "Multi-stakeholder",
+    "producer": "Producer",
+    "housing": "Housing",
+    "agricultural": "Agricultural",
+    "purchasing": "Purchasing",
+    "general": "Co-operative",
+    "other": "Co-operative society"
+  },
+  "missionLegalNote": "",
+  "examples": {
+    "cities": "Vanuatu…",
+    "regions": [
+      "Vanuatu"
+    ],
+    "name": "Vanuatu Co-op",
+    "activity": "local services"
+  },
+  "coverage": {
+    "has_concordance": true,
+    "has_statuts": true,
+    "has_intent_map": true,
+    "has_form_options": true
+  },
+  "templates": {},
+  "lang": "en",
+  "langDefault": "en",
+  "uiLang": "en",
+  "province": "Vanuatu",
+  "countryCodes": "vu",
+  "stateNames": [
+    "vanuatu"
+  ],
+  "regionMode": "text",
+  "regionLabelFr": "Région",
+  "regionLabelEn": "Region",
+  "fieldReady": true,
+  "disclaimerLevel": "standard",
+  "hierarchy": "local_law_first_then_core",
+  "licenses": {
+    "jurisdictionKnowledge": "CC-BY-SA-4.0",
+    "templates": "CC-BY-4.0",
+    "schemas": "Apache-2.0",
+    "software": "MPL-2.0",
+    "thirdPartyMaterials": "SEE-THIRD-PARTY-NOTICES"
+  },
+  "attribution": "Based on Mutua — see https://github.com/azdak919/mutua/blob/main/LICENSING.md",
+  "matrix_url": "https://github.com/azdak919/mutua/blob/main/LICENSING.md",
+  "publication": {
+    "visible_in_atlas": true,
+    "visible_in_studio": true
+  },
+  "generatorUrl": "web/generate.html?jur=vu",
+  "usableInStudio": true,
+  "runtimeReadiness": {
+    "status": "ready",
+    "missing": []
+  },
+  "depthSignal": {
+    "label": "enriched",
+    "label_fr": "données locales enrichies",
+    "label_en": "locally enriched data",
+    "signals": {
+      "concordance": true,
+      "statuts": true,
+      "intent_map": true,
+      "form_options": true
+    }
+  },
+  "contentHash": "sha256:c5b3643ffb73e34c34ad713bb9b8e513c0aedff41ee6197c25ad387635445935"
+}

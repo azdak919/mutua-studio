@@ -209,6 +209,9 @@ const CASES = {
   my: { city: 'Kuala Lumpur', name: 'Koperasi Kuala Lumpur Berhad', lang: 'en', keep: true, law: /Co-operative Societies Act 1993/, src: /skm\.gov\.my/,
     rules: [/79\(4\)/, /57\(1\)/, /Co-operative Central Fund/],
     native: /Articles|By-?laws/i, gloss: /co-operative registry \(verify\)|TODO official/ },
+  vu: { city: 'Port Vila', name: 'Port Vila Co-operative Society Limited', lang: 'en', keep: true, law: /Co-operative Societies Act \[CAP\. 152\]/, src: /cooperative\.gov\.vu/,
+    rules: [/46\(3\)/, /34\(1\)/],
+    native: /Articles|By-?laws/i, gloss: /co-operative registry \(verify\)|TODO official/ },
 };
 const only = process.env.JUR ? process.env.JUR.split(',') : Object.keys(CASES);
 const browser = await chromium.launch();
