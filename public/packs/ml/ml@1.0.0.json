@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "02b9db39350565ef2715cc36aaed77b1c44e8bf4",
-  "generatedAt": "2026-11-03T07:01:49Z",
+  "sourceCommit": "67d58ee472652b5f152b42b305106e3df251bd7f",
+  "generatedAt": "2026-11-03T07:32:43Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "ML",
@@ -80,7 +80,7 @@
         "id": "scoops",
         "label": "Simplified cooperative society (SCOOPS)",
         "label_fr": "Société coopérative simplifiée (SCOOPS)",
-        "ir": "other",
+        "ir": "multi_stakeholder",
         "hint": "At least five members; simplified governance.",
         "legal_reference": "AUSCOOP (OHADA, 15 déc. 2010), art. 3, 204 et 205",
         "defaultMembers": {
@@ -88,7 +88,7 @@
           "worker": false,
           "support": false
         },
-        "memberMode": "free"
+        "memberMode": "multi"
       },
       {
         "id": "coop_ca",
@@ -174,7 +174,7 @@
       "id": "scoops",
       "label": "Simplified cooperative society (SCOOPS)",
       "label_fr": "Société coopérative simplifiée (SCOOPS)",
-      "ir": "other",
+      "ir": "multi_stakeholder",
       "hint": "At least five members; simplified governance.",
       "legal_reference": "AUSCOOP (OHADA, 15 déc. 2010), art. 3, 204 et 205",
       "defaultMembers": {
@@ -182,7 +182,7 @@
         "worker": false,
         "support": false
       },
-      "memberMode": "free"
+      "memberMode": "multi"
     },
     {
       "id": "coop_ca",
@@ -208,7 +208,7 @@
     "agricultural": "agricole",
     "purchasing": "d’achat groupé",
     "general": "",
-    "other": "Simplified cooperative society (SCOOPS)"
+    "other": "Cooperative society with a board of directors (COOP-CA)"
   },
   "missionLegalNote": "",
   "examples": {
@@ -270,5 +270,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:0b7dd93260f8234ab4545b4f51dd83de2c7c1ed6387be242defc46c0794b5fe6"
+  "contentHash": "sha256:8436c9e61dfd35176873f8f0cce91911bad6cc628b3b5a4333dcc0b9f22cb2d1"
 }
