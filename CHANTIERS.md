@@ -30,3 +30,4 @@ Fichier de passation entre IA (Claude Code, Codex, Cursor, OpenCode…). Détail
 Quand un chantier avance ou se termine : cocher la liste de l'issue, fermer l'issue, et mettre à jour cet index dans le même PR.
 
 - Afrique anglophone (#933) : UG, MW, MU en ligne ; UG et MW : la loi attribue le surplus de liquidation aux membres (s. 136(3), s. 82(3)), le document le dit au lieu de promettre un blocage. TZ, ZM, ZW, NA, BW, RW, ET restent non couverts (motifs dans mutua-jurisdictions/CHANTIERS.md).
+- Asie et Moyen-Orient (#933) : MY en ligne (Co-operative Societies Act 1993, Act 502 ; réserve s. 57(1) 25 % puis 15 % selon les seuils de la loi ; solde de liquidation au Co-operative Central Fund, s. 79(4)). BN, LK, AE, BT, BD, JO en relance (motifs dans mutua-jurisdictions/CHANTIERS.md).
