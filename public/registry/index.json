@@ -8650,6 +8650,72 @@
       }
     },
     {
+      "id": "sb",
+      "country": "SB",
+      "subdivision": null,
+      "names": {
+        "en": "Solomon Islands",
+        "fr": "Îles Salomon"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Co-operative Societies Act [Cap 164]",
+          "url": "https://commerce.gov.sb/download/cooperative-societies-act-cap164/"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
+      "ui_languages": [
+        "en",
+        "fr"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "SB",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": null,
+      "maintainer_status": "maintained",
+      "law_name": "Co-operative Societies Act [Cap 164]",
+      "source_url": "https://commerce.gov.sb/download/cooperative-societies-act-cap164/",
+      "legal_system": "common_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/sb/sb@1.0.0.json",
+        "content_hash": "sha256:7a3be3ee8230b84a6c2ea062297184e588e919d7ff7b208c4e24de8e7f731804",
+        "source_commit": "088483b5f846d7232569d1e611f6fdcf7c603c87",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
       "id": "se",
       "country": "SE",
       "subdivision": null,
@@ -9395,6 +9461,72 @@
       "soon_reason": {
         "fr": "Seul le texte initial de 1967 est accessible (JORT n° 4 du 24 janvier 1967, traduction française donnée à titre indicatif, seul l’arabe fait foi). Aucune version consolidée officielle intégrant les modifications, dont la loi n° 2001-28, n’est accessible. Aucune archive n’est publiée sans texte officiel à jour. Nouvel essai prévu.",
         "en": "Only the original 1967 text is available (JORT No. 4 of 24 January 1967; the French translation is for information, only the Arabic is authentic). No official consolidated version with the amendments, including Law No. 2001-28, is available. No archive is published without an up-to-date official text. A retry is planned."
+      }
+    },
+    {
+      "id": "to",
+      "country": "TO",
+      "subdivision": null,
+      "names": {
+        "en": "Tonga",
+        "fr": "Tonga"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Co-operative Societies Act (CAP. 17.02)",
+          "url": "https://ago.gov.to/cms/images/LEGISLATION/PRINCIPAL/1973/1973-0015/Co-operativeSocietiesAct_3.pdf"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
+      "ui_languages": [
+        "en",
+        "fr"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "TO",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": null,
+      "maintainer_status": "maintained",
+      "law_name": "Co-operative Societies Act (CAP. 17.02)",
+      "source_url": "https://ago.gov.to/cms/images/LEGISLATION/PRINCIPAL/1973/1973-0015/Co-operativeSocietiesAct_3.pdf",
+      "legal_system": "common_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/to/to@1.0.0.json",
+        "content_hash": "sha256:78cc81fa1c380de273eb4b8f86acd184dac28bf627c3b28286ad8b4e5a74b83e",
+        "source_commit": "088483b5f846d7232569d1e611f6fdcf7c603c87",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
       }
     },
     {
