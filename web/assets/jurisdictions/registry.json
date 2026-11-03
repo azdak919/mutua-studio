@@ -7293,6 +7293,138 @@
       }
     },
     {
+      "id": "mu",
+      "country": "MU",
+      "subdivision": null,
+      "names": {
+        "en": "Mauritius",
+        "fr": "Maurice"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Co-operatives Act 2016",
+          "url": "https://cooperatives.govmu.org/Documents/pdfdoc/THE%20CO-OPERATIVES%20ACT%202016.pdf"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
+      "ui_languages": [
+        "en",
+        "fr"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "MU",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": null,
+      "maintainer_status": "maintained",
+      "law_name": "Co-operatives Act 2016",
+      "source_url": "https://cooperatives.govmu.org/Documents/pdfdoc/THE%20CO-OPERATIVES%20ACT%202016.pdf",
+      "legal_system": "common_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/mu/mu@1.0.0.json",
+        "content_hash": "sha256:d3ad7d9219363c9da3642f893d553d723c9a84c71cf2b418cc7174320e424bb5",
+        "source_commit": "5e13ac58dde86bb2de83710dfbdf6c37c9c2b9db",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "mw",
+      "country": "MW",
+      "subdivision": null,
+      "names": {
+        "en": "Malawi",
+        "fr": "Malawi"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Cooperative Societies Act (Chapter 47:02)",
+          "url": "https://media.malawilii.org/media/legislation/11935/source_file/67edf990617a4e46/1998-36.pdf"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
+      "ui_languages": [
+        "en",
+        "fr"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "MW",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": null,
+      "maintainer_status": "maintained",
+      "law_name": "Cooperative Societies Act (Chapter 47:02)",
+      "source_url": "https://media.malawilii.org/media/legislation/11935/source_file/67edf990617a4e46/1998-36.pdf",
+      "legal_system": "common_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/mw/mw@1.0.0.json",
+        "content_hash": "sha256:6e835f6ece52cf4fe34b6dd7773c4b6f15ce4d01767ddc0986dbf6b160b6fee2",
+        "source_commit": "5e13ac58dde86bb2de83710dfbdf6c37c9c2b9db",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
       "id": "mx",
       "country": "MX",
       "subdivision": null,
@@ -9262,6 +9394,72 @@
             "concordance": true,
             "statuts": true,
             "intent_map": false,
+            "form_options": true
+          }
+        }
+      }
+    },
+    {
+      "id": "ug",
+      "country": "UG",
+      "subdivision": null,
+      "names": {
+        "en": "Uganda",
+        "fr": "Ouganda"
+      },
+      "deposit_languages": [
+        "en"
+      ],
+      "languages": {
+        "official": [
+          "en"
+        ],
+        "default": "en",
+        "choice": "fixed",
+        "basis": "language_of_the_law",
+        "source": {
+          "title": "Cooperative Societies Act (Chapter 107)",
+          "url": "https://media.ulii.org/media/legislation/116425/source_file/c4b52c0b5b19c9da/1991-8.pdf"
+        },
+        "ui_ready": true,
+        "doc_ready": true,
+        "fallback": ""
+      },
+      "ui_languages": [
+        "en",
+        "fr"
+      ],
+      "status": "active",
+      "grade": "peer",
+      "spec_compat": ">=1.0 <2.0",
+      "leaf_path": "UG",
+      "current_leaf_version": "1.0.0",
+      "current_pack_version": "1.0.0",
+      "last_verified": null,
+      "maintainer_status": "maintained",
+      "law_name": "Cooperative Societies Act (Chapter 107)",
+      "source_url": "https://media.ulii.org/media/legislation/116425/source_file/c4b52c0b5b19c9da/1991-8.pdf",
+      "legal_system": "common_law",
+      "publication": {
+        "visible_in_atlas": true,
+        "visible_in_studio": true
+      },
+      "pack": {
+        "path": "packs/ug/ug@1.0.0.json",
+        "content_hash": "sha256:0e862de1488172f0bc16ab4c5407576245f8bb46a7ebc15cc44d05ab5d545be4",
+        "source_commit": "5e13ac58dde86bb2de83710dfbdf6c37c9c2b9db",
+        "readiness": {
+          "status": "ready",
+          "missing": []
+        },
+        "depth_signal": {
+          "label": "enriched",
+          "label_fr": "données locales enrichies",
+          "label_en": "locally enriched data",
+          "signals": {
+            "concordance": true,
+            "statuts": true,
+            "intent_map": true,
             "form_options": true
           }
         }

@@ -186,6 +186,8 @@
     ", following the thresholds set by law": "، وفق الحدود التي يحددها القانون",
     ", until it equals the share capital": "، إلى أن يساوي رأس المال",
     ", until it reaches 50% of the share capital": "، إلى أن يبلغ 50 % من رأس المال",
+    ". It is not shared among members while the co-operative operates.": ". لا يُوزَّع على الأعضاء ما دامت التعاونية تعمل.",
+    "The reserve is not shared among members while the co-op operates; on dissolution, the law decides.": "لا يُوزَّع الاحتياطي على الأعضاء ما دامت التعاونية تعمل؛ وعند الحل، يحسم القانون.",
     ". It is never shared among members.": ". لا يُوزَّع أبدًا على الأعضاء.",
     "The chair resigns suddenly.": "يستقيل الرئيس فجأة.",
     "More than half the board seats become vacant.": "يشغر أكثر من نصف مقاعد مجلس الإدارة.",

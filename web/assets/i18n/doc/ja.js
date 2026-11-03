@@ -188,6 +188,8 @@
     ", following the thresholds set by law": "、法律で定める基準に従い",
     ", until it equals the share capital": "、出資金の総額に達するまで",
     ", until it reaches 50% of the share capital": "、出資金の総額の50 %に達するまで",
+    ". It is not shared among members while the co-operative operates.": "。協同組合が活動している間、組合員の間で分配されません。",
+    "The reserve is not shared among members while the co-op operates; on dissolution, the law decides.": "準備金は協同組合が活動している間、組合員の間で分配されません。解散時は法律が定めます。",
     ". It is never shared among members.": "。組合員の間で分配することは決してありません。",
     "The chair resigns suddenly.": "理事長が突然辞任する。",
     "More than half the board seats become vacant.": "理事の過半数が欠員になる。",

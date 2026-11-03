@@ -190,6 +190,8 @@
     ", following the thresholds set by law": ", कानून द्वारा तय सीमाओं के अनुसार",
     ", until it equals the share capital": ", जब तक यह शेयर पूँजी के बराबर न हो जाए",
     ", until it reaches 50% of the share capital": ", जब तक यह शेयर पूँजी के 50% तक न पहुँच जाए",
+    ". It is not shared among members while the co-operative operates.": "। सहकारी के चालू रहते इसे सदस्यों में बाँटा नहीं जाता।",
+    "The reserve is not shared among members while the co-op operates; on dissolution, the law decides.": "सहकारी के चालू रहते आरक्षित निधि सदस्यों में बाँटी नहीं जाती; विघटन पर कानून तय करता है।",
     ". It is never shared among members.": "। इसे कभी भी सदस्यों में बाँटा नहीं जाता।",
     "The chair resigns suddenly.": "अध्यक्ष अचानक इस्तीफ़ा दे देते हैं।",
     "More than half the board seats become vacant.": "बोर्ड की आधी से अधिक सीटें रिक्त हो जाती हैं।",
