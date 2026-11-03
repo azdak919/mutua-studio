@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "leafId": "sb",
+  "leafVersion": "1.0.0",
+  "packVersion": "1.0.0",
+  "specVersion": "1.0.0",
+  "grade": "peer",
+  "sourceCommit": "088483b5f846d7232569d1e611f6fdcf7c603c87",
+  "generatedAt": "2026-11-03T09:34:11Z",
+  "lastVerified": null,
+  "status": "scaffold",
+  "path": "SB",
+  "id": "SB",
+  "key": "sb",
+  "name": "Solomon Islands",
+  "name_en": "Solomon Islands",
+  "countryName": "Solomon Islands",
+  "countryName_en": "Solomon Islands",
+  "law": {
+    "name": "Co-operative Societies Act [Cap 164]",
+    "source_url": "https://commerce.gov.sb/download/cooperative-societies-act-cap164/",
+    "registry": "Local co-operative registry (verify)",
+    "citation": "Laws of Solomon Islands, 1996 Revised Edition (12 of 1953, as amended to 2 of 1987)"
+  },
+  "legalSources": [
+    {
+      "name": "Co-operative Societies Act [Cap 164]",
+      "url": "https://commerce.gov.sb/download/cooperative-societies-act-cap164/"
+    }
+  ],
+  "lexicon": {
+    "mission": "mission",
+    "missionLegal": "objects",
+    "articles": "articles / constitution",
+    "bylaws": "bylaws / internal rules",
+    "board": "board / directors",
+    "shares": "shares / capital",
+    "patronage": "patronage / surplus allocation",
+    "reserve": "reserve",
+    "office": "registered office",
+    "meeting": "general meeting"
+  },
+  "constraints": {
+    "solidarityMinClasses": 0,
+    "supportBoardMaxThird": false,
+    "reserveMinPercent": null,
+    "languageCharter": false
+  },
+  "formOptions": {
+    "schema_version": "1.0",
+    "jurisdiction": "SB",
+    "lexicon": {
+      "mission": "mission",
+      "missionLegal": "objects",
+      "articles": "articles / constitution",
+      "bylaws": "bylaws / internal rules",
+      "board": "board / directors",
+      "shares": "shares / capital",
+      "patronage": "patronage / surplus allocation",
+      "reserve": "reserve",
+      "office": "registered office",
+      "meeting": "general meeting"
+    },
+    "language_options": [
+      {
+        "value": "en",
+        "label": "English"
+      },
+      {
+        "value": "fr",
+        "label": "Français"
+      },
+      {
+        "value": "local",
+        "label": "Local official language"
+      }
+    ],
+    "cooperative_types": [
+      {
+        "id": "coop",
+        "label": "Co-operative society",
+        "label_fr": "Société coopérative",
+        "ir": "other",
+        "hint": "Single legal form: members pursue a common economic or social purpose; any member category fits.",
+        "legal_reference": "Co-operative Societies Act [Cap 164], s. 4",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      }
+    ],
+    "mission_legal_note": "",
+    "journey": {
+      "style": "question_choices",
+      "document_role": "founding_assembly_dossier",
+      "notes": "Types and membership come from cooperative_types; UI is single-choice questions with explanations."
+    },
+    "ui": {
+      "language": "en"
+    }
+  },
+  "types": [
+    {
+      "id": "coop",
+      "label": "Co-operative society",
+      "label_fr": "Société coopérative",
+      "ir": "other",
+      "hint": "Single legal form: members pursue a common economic or social purpose; any member category fits.",
+      "legal_reference": "Co-operative Societies Act [Cap 164], s. 4",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    }
+  ],
+  "typeLabels": {
+    "worker": "Worker",
+    "consumer": "Consumer",
+    "multi_stakeholder": "Multi-stakeholder",
+    "producer": "Producer",
+    "housing": "Housing",
+    "agricultural": "Agricultural",
+    "purchasing": "Purchasing",
+    "general": "Co-operative",
+    "other": "Co-operative society"
+  },
+  "missionLegalNote": "",
+  "examples": {
+    "cities": "Solomon Islands…",
+    "regions": [
+      "Solomon Islands"
+    ],
+    "name": "Solomon Islands Co-op",
+    "activity": "local services"
+  },
+  "coverage": {
+    "has_concordance": true,
+    "has_statuts": true,
+    "has_intent_map": true,
+    "has_form_options": true
+  },
+  "templates": {},
+  "lang": "en",
+  "langDefault": "en",
+  "uiLang": "en",
+  "province": "Solomon Islands",
+  "countryCodes": "sb",
+  "stateNames": [
+    "solomon islands"
+  ],
+  "regionMode": "text",
+  "regionLabelFr": "Région",
+  "regionLabelEn": "Region",
+  "fieldReady": true,
+  "disclaimerLevel": "standard",
+  "hierarchy": "local_law_first_then_core",
+  "licenses": {
+    "jurisdictionKnowledge": "CC-BY-SA-4.0",
+    "templates": "CC-BY-4.0",
+    "schemas": "Apache-2.0",
+    "software": "MPL-2.0",
+    "thirdPartyMaterials": "SEE-THIRD-PARTY-NOTICES"
+  },
+  "attribution": "Based on Mutua — see https://github.com/azdak919/mutua/blob/main/LICENSING.md",
+  "matrix_url": "https://github.com/azdak919/mutua/blob/main/LICENSING.md",
+  "publication": {
+    "visible_in_atlas": true,
+    "visible_in_studio": true
+  },
+  "generatorUrl": "web/generate.html?jur=sb",
+  "usableInStudio": true,
+  "runtimeReadiness": {
+    "status": "ready",
+    "missing": []
+  },
+  "depthSignal": {
+    "label": "enriched",
+    "label_fr": "données locales enrichies",
+    "label_en": "locally enriched data",
+    "signals": {
+      "concordance": true,
+      "statuts": true,
+      "intent_map": true,
+      "form_options": true
+    }
+  },
+  "contentHash": "sha256:7a3be3ee8230b84a6c2ea062297184e588e919d7ff7b208c4e24de8e7f731804"
+}

@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "leafId": "to",
+  "leafVersion": "1.0.0",
+  "packVersion": "1.0.0",
+  "specVersion": "1.0.0",
+  "grade": "peer",
+  "sourceCommit": "088483b5f846d7232569d1e611f6fdcf7c603c87",
+  "generatedAt": "2026-11-03T09:34:11Z",
+  "lastVerified": null,
+  "status": "scaffold",
+  "path": "TO",
+  "id": "TO",
+  "key": "to",
+  "name": "Tonga",
+  "name_en": "Tonga",
+  "countryName": "Tonga",
+  "countryName_en": "Tonga",
+  "law": {
+    "name": "Co-operative Societies Act (CAP. 17.02)",
+    "source_url": "https://ago.gov.to/cms/images/LEGISLATION/PRINCIPAL/1973/1973-0015/Co-operativeSocietiesAct_3.pdf",
+    "registry": "Local co-operative registry (verify)",
+    "citation": "Act 15 of 1973, 2020 Revised Edition"
+  },
+  "legalSources": [
+    {
+      "name": "Co-operative Societies Act (CAP. 17.02)",
+      "url": "https://ago.gov.to/cms/images/LEGISLATION/PRINCIPAL/1973/1973-0015/Co-operativeSocietiesAct_3.pdf"
+    }
+  ],
+  "lexicon": {
+    "mission": "mission",
+    "missionLegal": "objects",
+    "articles": "articles / constitution",
+    "bylaws": "bylaws / internal rules",
+    "board": "board / directors",
+    "shares": "shares / capital",
+    "patronage": "patronage / surplus allocation",
+    "reserve": "reserve",
+    "office": "registered office",
+    "meeting": "general meeting"
+  },
+  "constraints": {
+    "solidarityMinClasses": 0,
+    "supportBoardMaxThird": false,
+    "reserveMinPercent": null,
+    "languageCharter": false
+  },
+  "formOptions": {
+    "schema_version": "1.0",
+    "jurisdiction": "TO",
+    "lexicon": {
+      "mission": "mission",
+      "missionLegal": "objects",
+      "articles": "articles / constitution",
+      "bylaws": "bylaws / internal rules",
+      "board": "board / directors",
+      "shares": "shares / capital",
+      "patronage": "patronage / surplus allocation",
+      "reserve": "reserve",
+      "office": "registered office",
+      "meeting": "general meeting"
+    },
+    "language_options": [
+      {
+        "value": "en",
+        "label": "English"
+      },
+      {
+        "value": "fr",
+        "label": "Français"
+      },
+      {
+        "value": "local",
+        "label": "Local official language"
+      }
+    ],
+    "cooperative_types": [
+      {
+        "id": "coop",
+        "label": "Co-operative society",
+        "label_fr": "Société coopérative",
+        "ir": "other",
+        "hint": "Single legal form: members pursue a common economic or social purpose; any member category fits.",
+        "legal_reference": "Co-operative Societies Act (CAP. 17.02), s. 5",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      }
+    ],
+    "mission_legal_note": "",
+    "journey": {
+      "style": "question_choices",
+      "document_role": "founding_assembly_dossier",
+      "notes": "Types and membership come from cooperative_types; UI is single-choice questions with explanations."
+    },
+    "ui": {
+      "language": "en"
+    }
+  },
+  "types": [
+    {
+      "id": "coop",
+      "label": "Co-operative society",
+      "label_fr": "Société coopérative",
+      "ir": "other",
+      "hint": "Single legal form: members pursue a common economic or social purpose; any member category fits.",
+      "legal_reference": "Co-operative Societies Act (CAP. 17.02), s. 5",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    }
+  ],
+  "typeLabels": {
+    "worker": "Worker",
+    "consumer": "Consumer",
+    "multi_stakeholder": "Multi-stakeholder",
+    "producer": "Producer",
+    "housing": "Housing",
+    "agricultural": "Agricultural",
+    "purchasing": "Purchasing",
+    "general": "Co-operative",
+    "other": "Co-operative society"
+  },
+  "missionLegalNote": "",
+  "examples": {
+    "cities": "Tonga…",
+    "regions": [
+      "Tonga"
+    ],
+    "name": "Tonga Co-op",
+    "activity": "local services"
+  },
+  "coverage": {
+    "has_concordance": true,
+    "has_statuts": true,
+    "has_intent_map": true,
+    "has_form_options": true
+  },
+  "templates": {},
+  "lang": "en",
+  "langDefault": "en",
+  "uiLang": "en",
+  "province": "Tonga",
+  "countryCodes": "to",
+  "stateNames": [
+    "tonga"
+  ],
+  "regionMode": "text",
+  "regionLabelFr": "Région",
+  "regionLabelEn": "Region",
+  "fieldReady": true,
+  "disclaimerLevel": "standard",
+  "hierarchy": "local_law_first_then_core",
+  "licenses": {
+    "jurisdictionKnowledge": "CC-BY-SA-4.0",
+    "templates": "CC-BY-4.0",
+    "schemas": "Apache-2.0",
+    "software": "MPL-2.0",
+    "thirdPartyMaterials": "SEE-THIRD-PARTY-NOTICES"
+  },
+  "attribution": "Based on Mutua — see https://github.com/azdak919/mutua/blob/main/LICENSING.md",
+  "matrix_url": "https://github.com/azdak919/mutua/blob/main/LICENSING.md",
+  "publication": {
+    "visible_in_atlas": true,
+    "visible_in_studio": true
+  },
+  "generatorUrl": "web/generate.html?jur=to",
+  "usableInStudio": true,
+  "runtimeReadiness": {
+    "status": "ready",
+    "missing": []
+  },
+  "depthSignal": {
+    "label": "enriched",
+    "label_fr": "données locales enrichies",
+    "label_en": "locally enriched data",
+    "signals": {
+      "concordance": true,
+      "statuts": true,
+      "intent_map": true,
+      "form_options": true
+    }
+  },
+  "contentHash": "sha256:78cc81fa1c380de273eb4b8f86acd184dac28bf627c3b28286ad8b4e5a74b83e"
+}
