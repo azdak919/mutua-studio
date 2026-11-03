@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "f5b99b7c5e3214050b2a5738844298bfb639aaa5",
-  "generatedAt": "2026-11-01T00:38:30Z",
+  "sourceCommit": "d319d95e8ccda1b15b661d5188b29da1fe23ec90",
+  "generatedAt": "2026-11-03T01:58:59Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "MX",
@@ -130,6 +130,57 @@
     },
     "ui": {
       "language": "es"
+    },
+    "national_law": {
+      "_source": {
+        "title": "Ley General de Sociedades Cooperativas",
+        "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGSC.pdf"
+      },
+      "registration": {
+        "en": "Formed at a general assembly (art. 12); the founding minutes are entered in the Registro Público de Comercio.",
+        "fr": "Constituée en assemblée générale (art. 12) ; l’acte constitutif est inscrit au Registro Público de Comercio.",
+        "es": "Se constituye en asamblea general (art. 12) y el acta constitutiva se inscribe en el Registro Público de Comercio."
+      },
+      "rules": [
+        {
+          "ref": "art. 11",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGSC.pdf",
+          "en": "One vote per member, whatever their contribution; variable capital.",
+          "fr": "Une voix par membre, quel que soit son apport ; capital variable.",
+          "es": "Se reconoce un voto por socio, independientemente de sus aportaciones"
+        },
+        {
+          "ref": "art. 12",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGSC.pdf",
+          "en": "Formed at a general assembly of the founders, with minutes.",
+          "fr": "Constituée en assemblée générale des fondateurs, avec procès-verbal.",
+          "es": "deberá realizarse en asamblea general que celebren los interesados"
+        },
+        {
+          "ref": "art. 43",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGSC.pdf",
+          "en": "Board of at least a chair, a secretary and a member; one administrator if ten members or fewer.",
+          "fr": "Conseil d’au moins un président, un secrétaire et un membre ; un administrateur si dix membres ou moins.",
+          "es": "integrado por lo menos, por un presidente, un secretario y un vocal"
+        },
+        {
+          "ref": "art. 54",
+          "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGSC.pdf",
+          "en": "10 to 20% of yearly returns to the Reserve Fund.",
+          "fr": "10 à 20 % des rendements annuels au fonds de réserve.",
+          "es": "El Fondo de Reserva se constituirá con el 10 al 20%"
+        }
+      ]
+    },
+    "legal_minimums": {
+      "_source": {
+        "title": "Ley General de Sociedades Cooperativas",
+        "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LGSC.pdf"
+      },
+      "board_min_seats": {
+        "value": 3,
+        "article": "art. 43"
+      }
     }
   },
   "types": [
@@ -253,5 +304,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:cf72fb747f580365016bc04418a3578400105e63410a7897febcbf901889e7e9"
+  "contentHash": "sha256:d36f10530c345125bfaea585d6e0c4323401ee7cfacced39613e99cc9a087957"
 }

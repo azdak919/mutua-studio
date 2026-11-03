@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "f5b99b7c5e3214050b2a5738844298bfb639aaa5",
-  "generatedAt": "2026-11-01T00:38:30Z",
+  "sourceCommit": "d319d95e8ccda1b15b661d5188b29da1fe23ec90",
+  "generatedAt": "2026-11-03T01:58:59Z",
   "lastVerified": null,
   "status": "scaffold",
   "path": "AR",
@@ -100,6 +100,61 @@
     },
     "ui": {
       "language": "es"
+    },
+    "national_law": {
+      "_source": {
+        "title": "Ley de Cooperativas (Ley 20.337 y modificatorias)",
+        "url": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/15000-19999/18462/texact.htm"
+      },
+      "registration": {
+        "en": "Authorised and entered in the register of the enforcement authority (art. 10).",
+        "fr": "Autorisée et inscrite au registre de l’autorité d’application (art. 10).",
+        "es": "Se consideran regularmente constituidas con la autorización para funcionar y la inscripción en el registro de la autoridad de aplicación (art. 10)."
+      },
+      "rules": [
+        {
+          "ref": "art. 2",
+          "url": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/15000-19999/18462/texact.htm",
+          "en": "At least ten members, one vote each, variable capital.",
+          "fr": "Au moins dix membres, une voix chacun, capital variable.",
+          "es": "5º. Cuentan con un número mínimo de diez asociados"
+        },
+        {
+          "ref": "art. 10",
+          "url": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/15000-19999/18462/texact.htm",
+          "en": "Legally formed once authorised and entered in the register of the enforcement authority.",
+          "fr": "Régulièrement constituée après autorisation et inscription au registre de l’autorité d’application.",
+          "es": "Se consideran regularmente constituidas, con la autorización para funcionar y la inscripción en el registro de la autoridad de aplicación"
+        },
+        {
+          "ref": "art. 42",
+          "url": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/15000-19999/18462/texact.htm",
+          "en": "5% of distributable surplus to the legal reserve.",
+          "fr": "5 % des excédents répartissables à la réserve légale.",
+          "es": "El cinco por ciento a reserva legal"
+        },
+        {
+          "ref": "art. 63",
+          "url": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/15000-19999/18462/texact.htm",
+          "en": "Board of at least three members; terms of at most three financial years.",
+          "fr": "Conseil d’au moins trois membres ; mandats de trois exercices au plus.",
+          "es": "Los consejeros deben ser asociados y no menos de tres"
+        }
+      ]
+    },
+    "legal_minimums": {
+      "_source": {
+        "title": "Ley de Cooperativas (Ley 20.337 y modificatorias)",
+        "url": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/15000-19999/18462/texact.htm"
+      },
+      "founding_members_min": {
+        "value": 10,
+        "article": "art. 2, inc. 5º"
+      },
+      "board_min_seats": {
+        "value": 3,
+        "article": "art. 63"
+      }
     }
   },
   "types": [
@@ -194,5 +249,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:ff1b1c8cc4af68147bde890a16a2fe9678a640c1d76d765751aa45abc8cf6735"
+  "contentHash": "sha256:4cf0fe8b82c6608b92e6aa785c06b3677d47fcf0c79e6ea905608dc3b4236c2f"
 }
