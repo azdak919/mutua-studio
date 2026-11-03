@@ -76,7 +76,7 @@ const CASES = {
   'us-ok': { city: 'Tulsa', name: 'Tulsa Cooperative', lang: 'en', keep: true, law: /18 O\.S\. ch\. 10 \(§§ 421\-437\) — Cooperativ/, src: /www\.oscn\.net/,
     rules: [/Ten or more persons may form/, /The articles state the number of/, /Each shareholder or subscriber shall be/, /Not less than ten percent \(10%\)/],
     native: /By-?laws|Articles|Organizational/i, gloss: /\(verify\)|Local co-operative statute|TODO official/ },
-  'us-fl': { city: 'Tallahassee', name: 'Tallahassee Cooperative', lang: 'en', keep: true, law: /Florida Statutes chapters 618 and 619/, src: /www\.leg\.state\.fl\.us/,
+  'us-fl': { city: 'Tallahassee', name: 'Tallahassee Cooperative', lang: 'en', keep: true, law: /Florida Statutes chapters 618 and 619/, src: /www\.(leg\.state\.fl\.us|flsenate\.gov)/,
     rules: [/Three or more persons engaged in/, /The affairs of the association shall/, /No member in any association without/, /Three or more persons engaged in/],
     native: /By-?laws|Articles|Organizational/i, gloss: /\(verify\)|Local co-operative statute|TODO official/ },
   'us-ky': { city: 'Louisville', name: 'Louisville Cooperative', lang: 'en', keep: true, law: /KRS chapter 272/, src: /apps\.legislature\.ky\.gov/,
