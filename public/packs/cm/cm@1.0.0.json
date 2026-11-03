@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 1,
+  "leafId": "cm",
+  "leafVersion": "1.0.0",
+  "packVersion": "1.0.0",
+  "specVersion": "1.0.0",
+  "grade": "peer",
+  "sourceCommit": "67d58ee472652b5f152b42b305106e3df251bd7f",
+  "generatedAt": "2026-11-03T07:32:43Z",
+  "lastVerified": null,
+  "status": "scaffold",
+  "path": "CM",
+  "id": "CM",
+  "key": "cm",
+  "name": "Cameroon",
+  "name_en": "Cameroon",
+  "countryName": "Cameroon",
+  "countryName_en": "Cameroon",
+  "law": {
+    "name": "Acte uniforme OHADA relatif au droit des sociétés coopératives (AUSCOOP)",
+    "source_url": "https://www.ohada.org/droit-des-societes-cooperatives/",
+    "registry": "Local co-operative registry (verify)",
+    "citation": "Acte uniforme adopté à Lomé le 15 décembre 2010, Journal officiel de l’OHADA n° 23 du 15 février 2011"
+  },
+  "legalSources": [
+    {
+      "name": "Acte uniforme OHADA relatif au droit des sociétés coopératives (AUSCOOP)",
+      "url": "https://www.ohada.org/droit-des-societes-cooperatives/"
+    }
+  ],
+  "lexicon": {
+    "mission": "mission",
+    "missionLegal": "objects",
+    "articles": "articles / constitution",
+    "bylaws": "bylaws / internal rules",
+    "board": "board / directors",
+    "shares": "shares / capital",
+    "patronage": "patronage / surplus allocation",
+    "reserve": "reserve",
+    "office": "registered office",
+    "meeting": "general meeting"
+  },
+  "constraints": {
+    "solidarityMinClasses": 0,
+    "supportBoardMaxThird": false,
+    "reserveMinPercent": null,
+    "languageCharter": false
+  },
+  "formOptions": {
+    "schema_version": "1.0",
+    "jurisdiction": "CM",
+    "lexicon": {
+      "mission": "mission",
+      "missionLegal": "objects",
+      "articles": "articles / constitution",
+      "bylaws": "bylaws / internal rules",
+      "board": "board / directors",
+      "shares": "shares / capital",
+      "patronage": "patronage / surplus allocation",
+      "reserve": "reserve",
+      "office": "registered office",
+      "meeting": "general meeting"
+    },
+    "language_options": [
+      {
+        "value": "en",
+        "label": "English"
+      },
+      {
+        "value": "fr",
+        "label": "Français"
+      },
+      {
+        "value": "local",
+        "label": "Local official language"
+      }
+    ],
+    "cooperative_types": [
+      {
+        "id": "scoops",
+        "label": "Simplified cooperative society (SCOOPS)",
+        "label_fr": "Société coopérative simplifiée (SCOOPS)",
+        "ir": "multi_stakeholder",
+        "hint": "At least five members; simplified governance.",
+        "legal_reference": "AUSCOOP (OHADA, 15 déc. 2010), art. 3, 204 et 205",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "multi"
+      },
+      {
+        "id": "coop_ca",
+        "label": "Cooperative society with a board of directors (COOP-CA)",
+        "label_fr": "Société coopérative avec conseil d'administration (COOP-CA)",
+        "ir": "other",
+        "hint": "At least fifteen members; governed by a board of directors.",
+        "legal_reference": "AUSCOOP (OHADA, 15 déc. 2010), art. 3, 267 et 268",
+        "defaultMembers": {
+          "user": true,
+          "worker": false,
+          "support": false
+        },
+        "memberMode": "free"
+      }
+    ],
+    "mission_legal_note": "",
+    "journey": {
+      "style": "question_choices",
+      "document_role": "founding_assembly_dossier",
+      "notes": "Types and membership come from cooperative_types; UI is single-choice questions with explanations."
+    },
+    "ui": {
+      "language": "fr"
+    },
+    "national_law": {
+      "_source": {
+        "title": "Acte uniforme OHADA relatif au droit des sociétés coopératives (AUSCOOP), JO OHADA n° 23 du 15 février 2011",
+        "url": "https://www.ohada.org/droit-des-societes-cooperatives/"
+      },
+      "registration": {
+        "en": "Constituent general meeting, signed statutes and entry in the Registre des Sociétés Coopératives (art. 86, 206).",
+        "fr": "Assemblée générale constitutive, signature des statuts et immatriculation au Registre des Sociétés Coopératives (art. 86, 206).",
+        "pt": "Assembleia geral constitutiva, assinatura dos estatutos e inscrição no Registo das Sociedades Cooperativas (art. 86.º, 206.º).",
+        "es": "Asamblea general constitutiva, firma de los estatutos e inscripción en el Registro de Sociedades Cooperativas (art. 86, 206)."
+      },
+      "rules": [
+        {
+          "ref": "art. 86",
+          "url": "https://www.ohada.org/droit-des-societes-cooperatives/",
+          "en": "A co-operative is formed from its constituent general meeting and the signing of its statutes by the members; it must then be entered in the Registre des Sociétés Coopératives.",
+          "fr": "Toute société coopérative est constituée à compter de l’assemblée générale constitutive et de la signature de ses statuts par les coopérateurs",
+          "pt": "A sociedade cooperativa constitui-se a partir da assembleia geral constitutiva e da assinatura dos estatutos pelos cooperadores; deve depois ser inscrita no Registo das Sociedades Cooperativas.",
+          "es": "La sociedad cooperativa se constituye a partir de la asamblea general constitutiva y de la firma de sus estatutos por los cooperativistas; debe luego inscribirse en el Registro de Sociedades Cooperativas."
+        },
+        {
+          "ref": "art. 102",
+          "url": "https://www.ohada.org/droit-des-societes-cooperatives/",
+          "en": "Each member has one vote, whatever the size of their share in the capital.",
+          "fr": "Chaque coopérateur dispose d'une voix quelle que soit l’importance de sa participation au capital",
+          "pt": "Cada cooperador dispõe de um voto, seja qual for a sua participação no capital.",
+          "es": "Cada cooperativista dispone de un voto, cualquiera que sea su participación en el capital."
+        },
+        {
+          "ref": "art. 114",
+          "url": "https://www.ohada.org/droit-des-societes-cooperatives/",
+          "en": "Before any other allocation, the statutes provide for a general reserve funded each year from net surpluses, and a reserve for training and education.",
+          "fr": "Les statuts prévoient, avant toute autre affectation, la constitution d’une réserve générale par prélèvements annuels sur les excédents nets d’exploitation",
+          "pt": "Antes de qualquer outra afetação, os estatutos preveem uma reserva geral constituída anualmente sobre os excedentes líquidos, e uma reserva de formação e educação.",
+          "es": "Antes de cualquier otra asignación, los estatutos prevén una reserva general dotada anualmente con los excedentes netos, y una reserva de formación y educación."
+        },
+        {
+          "ref": "art. 204",
+          "url": "https://www.ohada.org/droit-des-societes-cooperatives/",
+          "en": "A simplified co-operative (société coopérative simplifiée) is formed by at least five natural or legal persons.",
+          "fr": "La société coopérative simplifiée est constituée entre cinq personnes physiques ou morales au minimum",
+          "pt": "A sociedade cooperativa simplificada é constituída por, no mínimo, cinco pessoas singulares ou coletivas.",
+          "es": "La sociedad cooperativa simplificada se constituye con un mínimo de cinco personas físicas o jurídicas."
+        },
+        {
+          "ref": "art. 267",
+          "url": "https://www.ohada.org/droit-des-societes-cooperatives/",
+          "en": "A co-operative with a board of directors is formed by at least fifteen natural or legal persons.",
+          "fr": "La société coopérative avec conseil d’administration est constituée entre quinze personnes physiques ou morales au moins",
+          "pt": "A sociedade cooperativa com conselho de administração é constituída por, pelo menos, quinze pessoas singulares ou coletivas.",
+          "es": "La sociedad cooperativa con consejo de administración se constituye con al menos quince personas físicas o jurídicas."
+        }
+      ]
+    }
+  },
+  "types": [
+    {
+      "id": "scoops",
+      "label": "Simplified cooperative society (SCOOPS)",
+      "label_fr": "Société coopérative simplifiée (SCOOPS)",
+      "ir": "multi_stakeholder",
+      "hint": "At least five members; simplified governance.",
+      "legal_reference": "AUSCOOP (OHADA, 15 déc. 2010), art. 3, 204 et 205",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "multi"
+    },
+    {
+      "id": "coop_ca",
+      "label": "Cooperative society with a board of directors (COOP-CA)",
+      "label_fr": "Société coopérative avec conseil d'administration (COOP-CA)",
+      "ir": "other",
+      "hint": "At least fifteen members; governed by a board of directors.",
+      "legal_reference": "AUSCOOP (OHADA, 15 déc. 2010), art. 3, 267 et 268",
+      "defaultMembers": {
+        "user": true,
+        "worker": false,
+        "support": false
+      },
+      "memberMode": "free"
+    }
+  ],
+  "typeLabels": {
+    "worker": "de travailleurs",
+    "consumer": "de consommateurs",
+    "multi_stakeholder": "multi-parties prenantes",
+    "producer": "de producteurs",
+    "housing": "d’habitation",
+    "agricultural": "agricole",
+    "purchasing": "d’achat groupé",
+    "general": "",
+    "other": "Cooperative society with a board of directors (COOP-CA)"
+  },
+  "missionLegalNote": "",
+  "examples": {
+    "cities": "Cameroon…",
+    "regions": [
+      "Cameroon"
+    ],
+    "name": "Cameroon Co-op",
+    "activity": "local services"
+  },
+  "coverage": {
+    "has_concordance": true,
+    "has_statuts": true,
+    "has_intent_map": true,
+    "has_form_options": true
+  },
+  "templates": {},
+  "lang": "fr",
+  "langDefault": "fr",
+  "uiLang": "fr",
+  "province": "Cameroon",
+  "countryCodes": "cm",
+  "stateNames": [
+    "cameroon"
+  ],
+  "regionMode": "text",
+  "regionLabelFr": "Région",
+  "regionLabelEn": "Region",
+  "fieldReady": true,
+  "disclaimerLevel": "standard",
+  "hierarchy": "local_law_first_then_core",
+  "licenses": {
+    "jurisdictionKnowledge": "CC-BY-SA-4.0",
+    "templates": "CC-BY-4.0",
+    "schemas": "Apache-2.0",
+    "software": "MPL-2.0",
+    "thirdPartyMaterials": "SEE-THIRD-PARTY-NOTICES"
+  },
+  "attribution": "Based on Mutua — see https://github.com/azdak919/mutua/blob/main/LICENSING.md",
+  "matrix_url": "https://github.com/azdak919/mutua/blob/main/LICENSING.md",
+  "publication": {
+    "visible_in_atlas": true,
+    "visible_in_studio": true
+  },
+  "generatorUrl": "web/generate.html?jur=cm",
+  "usableInStudio": true,
+  "runtimeReadiness": {
+    "status": "ready",
+    "missing": []
+  },
+  "depthSignal": {
+    "label": "enriched",
+    "label_fr": "données locales enrichies",
+    "label_en": "locally enriched data",
+    "signals": {
+      "concordance": true,
+      "statuts": true,
+      "intent_map": true,
+      "form_options": true
+    }
+  },
+  "contentHash": "sha256:142f416e3bc2be18ff2bbb1d167fb38a068252db6b2a70917f4ca588d98d476a"
+}

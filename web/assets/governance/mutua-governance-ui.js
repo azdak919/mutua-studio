@@ -25,7 +25,7 @@
     // Langue du document (contrôleur de langues) quand une table de documents existe (hors fr/en natifs).
     var CT = global.CoopTranslate;
     var dl = CT && CT.resolveDocumentLang ? docTable(CT.resolveDocumentLang()) : '';
-    if (dl && dl !== 'fr') return dl;
+    if (dl) return dl;
     var e = document.getElementById('langue');
     if (e && e.value) {
       var v = String(e.value).toLowerCase();
