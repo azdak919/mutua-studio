@@ -153,7 +153,7 @@ try {
   ok(/art\. 113/i.test(qcPdf.txt), 'QC : la référence Art. 113 doit figurer dans le PDF');
   ok(qcPdf.covered === qcPdf.total, `QC : résilience ${qcPdf.covered}/${qcPdf.total}, lacunes ${qcPdf.gaps.join(', ')}`);
   // 4. Dossier bilingue (QC, français + annexe anglaise) : titres et libellés traduits dans l'annexe.
-  await page.goto(base + '/web/generate.html?jur=ca-qc&annex=fr,en', { waitUntil: 'networkidle' });
+  await page.goto(base + '/web/generate.html?jur=ca-qc&annex=fr,en', { waitUntil: 'load' });
   await page.locator('body.pack-ready').waitFor({ timeout: 20000 });
   await setForm(page, { 'doc-annex-en': true, 'role-combine-st': true, 'role-title-chair': 'custom', 'role-custom-chair': 'Coordination générale' });
   const bi = await pdfText(page, 'qc-bilingue');

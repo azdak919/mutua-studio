@@ -36,7 +36,7 @@ const CASES = {
 const CITY = { ES: 'Madrid', NL: 'Utrecht', CZ: 'Brno', DK: 'Aarhus', EE: 'Tartu', FI: 'Tampere', HR: 'Split', IS: 'Akureyri', LV: 'Rīga', MT: 'Valletta', NO: 'Bergen', SE: 'Göteborg', SI: 'Maribor', SK: 'Košice' };
 for (const seat of Object.keys(CITY)) {
   try {
-    await page.goto(base + '/web/generate.html?jur=eu-sce&seat=' + seat, { waitUntil: 'networkidle', timeout: 30_000 });
+    await page.goto(base + '/web/generate.html?jur=eu-sce&seat=' + seat, { waitUntil: 'load', timeout: 30_000 });
     await page.locator('body.pack-ready').waitFor({ timeout: 20_000 });
     await page.locator('#sce-seat').waitFor({ state: 'attached', timeout: 10_000 });
     if (await page.locator('#sce-seat').inputValue() !== seat) fails.push(`siège ${seat} non présélectionné`);
@@ -52,7 +52,7 @@ for (const seat of Object.keys(CITY)) {
   } catch (e) { fails.push(seat + ' : ' + e.message); }
 }
 try {
-  await page.goto(base + '/web/generate.html?jur=eu-sce&seat=DE', { waitUntil: 'networkidle', timeout: 30_000 });
+  await page.goto(base + '/web/generate.html?jur=eu-sce&seat=DE', { waitUntil: 'load', timeout: 30_000 });
   await page.locator('body.pack-ready').waitFor({ timeout: 20_000 });
   await page.locator('#sce-seat').waitFor({ state: 'attached', timeout: 10_000 });
   if (await page.locator('#sce-seat').inputValue() !== 'DE') fails.push('siège DE non présélectionné');
