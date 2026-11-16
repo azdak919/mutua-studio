@@ -49,7 +49,10 @@ export async function nextStep(page, values) {
 }
 
 export async function openStudio(page, base, jur) {
-  await page.goto(base + '/web/generate.html?jur=' + encodeURIComponent(jur), { waitUntil: 'networkidle', timeout: 30_000 });
+  // « load », pas « networkidle » : le drapeau (Wikimedia, jsDelivr, flagcdn)
+  // part après le chargement du pack et peut rester sans réponse. Le parcours
+  // est prêt quand body.pack-ready est posé, une fois l'assistant initialisé.
+  await page.goto(base + '/web/generate.html?jur=' + encodeURIComponent(jur), { waitUntil: 'load', timeout: 30_000 });
   await page.locator('body.pack-ready').waitFor({ timeout: 20_000 });
 }
 

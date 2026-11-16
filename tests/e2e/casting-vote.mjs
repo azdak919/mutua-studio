@@ -41,6 +41,9 @@ async function generate(page, jur) {
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
 await page.route('**/mutua-geocode-proxy.azdak.workers.dev/**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '[]' }));
+// Le passage NL a déjà expiré en CI pendant que le drapeau Wikimedia ne répondait pas.
+// On laisse ces requêtes ouvertes : l'ouverture doit quand même aboutir.
+await page.route(/upload\.wikimedia\.org|cdn\.jsdelivr\.net|flagcdn\.com/, () => {});
 try {
   const qc = await generate(page, 'ca-qc');
   ok(qc.rule.mode === 'required', 'QC : mode attendu required, reçu ' + qc.rule.mode);
