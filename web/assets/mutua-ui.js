@@ -97,6 +97,9 @@
     Object.keys(data).forEach((id) => {
       const field = document.getElementById(id);
       if (!field || !form.contains(field)) return;
+      // Un paramètre explicite de l'URL (ex. ?seat=NL) l'emporte sur le brouillon enregistré.
+      const urlParam = field.dataset && field.dataset.urlParam;
+      if (urlParam && new URLSearchParams(location.search).get(urlParam)) return;
       if (field.type === 'checkbox' || field.type === 'radio') field.checked = !!data[id];
       else if (Array.from(field.options || []).some((option) => option.value === data[id]) || !field.options) field.value = data[id];
     });
