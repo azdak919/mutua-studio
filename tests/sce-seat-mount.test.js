@@ -17,4 +17,15 @@ test('bootGenerator monte le siège SCE sans await après pack-ready', () => {
   assert.ok(ready > start, 'renderPackLoadResult introuvable');
   assert.ok(mount > ready, 'MutuaSceSeat.mount() doit suivre renderPackLoadResult');
   assert.doesNotMatch(src.slice(ready, mount), /\bawait\b/, 'aucun await entre pack-ready et le montage du siège');
+  // La reprise du brouillon (wrapWizardShell) ne doit pas écraser le siège de ?seat=.
+  const shell = src.indexOf('wrapWizardShell();', ready);
+  assert.ok(shell > ready && shell < mount, 'le siège se monte après wrapWizardShell()');
+});
+
+test('le brouillon repris ne remplace pas un ?seat= explicite', () => {
+  const ui = fs.readFileSync(path.join(__dirname, '..', 'web/assets/mutua-ui.js'), 'utf8');
+  const seat = fs.readFileSync(path.join(__dirname, '..', 'web/assets/sce-seat.js'), 'utf8');
+  assert.match(seat, /id="sce-seat"[^>]*data-url-param="seat"/);
+  const body = ui.slice(ui.indexOf('function restoreSnapshot'), ui.indexOf('function summaryValue'));
+  assert.match(body, /dataset\.urlParam/, 'restoreSnapshot doit respecter data-url-param');
 });
