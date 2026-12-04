@@ -2283,9 +2283,6 @@
     document.documentElement.lang = uiLang;
     document.documentElement.dataset.territoryLang = uiLang;
     document.documentElement.dataset.docLang = docLang;
-    // SCE : le siège (art. 8) doit exister dès que la page est « pack-ready »,
-    // sinon l'étape 1 peut être validée sans lui. Même tâche JS, sans attente asynchrone entre les deux.
-    if (global.MutuaSceSeat && typeof global.MutuaSceSeat.mount === 'function') global.MutuaSceSeat.mount();
     if (global.CoopTranslate) {
       if (typeof global.CoopTranslate.setTerritoryLanguage === 'function') {
         global.CoopTranslate.setTerritoryLanguage(uiLang, meta.name || jurKey);
@@ -2298,6 +2295,11 @@
     if (oldBanner) oldBanner.remove();
 
     wrapWizardShell();
+    // SCE : le siège (art. 8) doit exister dès que la page est « pack-ready »,
+    // sinon l'étape 1 peut être validée sans lui. Même tâche JS, sans attente asynchrone
+    // depuis pack-ready. Après wrapWizardShell : la reprise du brouillon ne doit pas
+    // écraser le siège demandé par ?seat=.
+    if (global.MutuaSceSeat && typeof global.MutuaSceSeat.mount === 'function') global.MutuaSceSeat.mount();
 
     // Chrome: strings, flags, local examples (never foreign place names).
     // Apply AFTER wrap so the identity block is pinned at the top of .wizard-shell.
