@@ -28,7 +28,7 @@
     var fr = /^fr/i.test(document.documentElement.lang || '');
     var wrap = document.createElement('div');
     wrap.innerHTML = '<label class="field-label" for="sce-seat">' + (fr ? 'État membre du siège (art. 8) *' : 'Member State of the registered office (art. 8) *') +
-      '</label><select id="sce-seat" required class="form-input input"><option value="">' + (fr ? '— Choisir —' : '— Choose —') + '</option></select>';
+      '</label><select id="sce-seat" required data-url-param="seat" class="form-input input"><option value="">' + (fr ? '— Choisir —' : '— Choose —') + '</option></select>';
     var sel = wrap.querySelector('select');
     Object.keys(S.states).filter(function (k) { return S.states[k] && S.states[k].ready; }).forEach(function (k) {
       var o = document.createElement('option'); o.value = k; o.textContent = (fr ? S.states[k].name_fr : S.states[k].name_en) || k; sel.appendChild(o);
