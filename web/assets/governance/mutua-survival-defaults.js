@@ -180,8 +180,19 @@
     cy: { fr: 'L’art. 49(3) de la loi 22/1985 impose ce blocage : le reliquat n’est pas partagé ; il va à l’objet prévu par les statuts ou, à défaut, à une nouvelle coopérative de la même région.', en: 'Art. 49(3) of Law 22/1985 requires this lock: the remainder is not shared; it goes to the purpose set in the by-laws or, failing that, to a new society in the same area.' },
   };
 
-  function resolve(id, overrides) {
+  /** Alias de juridiction (qc → ca-qc) : sans cela, la règle légale du territoire était ignorée. */
+  function canonicalId(id) {
     id = String(id || '').toLowerCase();
+    if (LAW[id] || LOCK[id] || SUPPORT[id]) return id;
+    var PL = G.MutuaPackLoader;
+    if (!PL && typeof require === 'function') { try { PL = require('../pack-loader.js'); } catch (e) { PL = null; } }
+    var r = PL && PL.resolveLeafId ? String(PL.resolveLeafId(id) || '').toLowerCase() : id;
+    // On ne garde l'alias que s'il mène à une règle connue (au-qld reste au-qld).
+    return (r && (LAW[r] || LOCK[r] || SUPPORT[r])) ? r : id;
+  }
+
+  function resolve(id, overrides) {
+    id = canonicalId(id);
     var o = overrides || {};
     var law = LAW[id] || null;
     var lawPct = law ? law.pct : 0;
