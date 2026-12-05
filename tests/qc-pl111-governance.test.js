@@ -16,12 +16,8 @@ const M = require('../web/assets/governance/mutua-master-document.js');
 const ROOT = path.join(__dirname, '..');
 
 function loadQcPack() {
-  const pack = JSON.parse(fs.readFileSync(path.join(ROOT, 'web', 'assets', 'jurisdictions', 'packs', 'ca-qc', 'ca-qc@1.0.0.json'), 'utf8'));
-  if (!pack.constraints.communityInterest) {
-    const overlay = JSON.parse(fs.readFileSync(path.join(ROOT, 'fixtures', 'packs', 'ca-qc-pl111-overlay.json'), 'utf8'));
-    pack.constraints = Object.assign({}, pack.constraints, overlay.constraints);
-    pack.formOptions = Object.assign({}, pack.formOptions, { legal_minimums: overlay.legal_minimums });
-  }
+  const pack = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'web', 'assets', 'jurisdictions', 'packs', 'ca-qc', 'ca-qc@1.0.0.json'), 'utf8'));
+  assert.ok(pack.constraints && pack.constraints.communityInterest, 'le pack ca-qc doit inclure les contraintes PL 111');
   return pack;
 }
 
