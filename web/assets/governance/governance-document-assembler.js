@@ -205,6 +205,8 @@
   // Longest-first replacement; only applied when document language is English.
   var FR_EN_DISPLAY = [
     ['autre coopérative ou organisme à finalité comparable', 'another co-operative or comparable-purpose body'],
+    ['une coopérative, une fédération, une confédération ou le Conseil québécois de la coopération et de la mutualité (CQCM), par résolution de l’assemblée (art. 183.10) ; à défaut, le CQCM (art. 183.11)',
+      'a co-operative, a federation, a confederation or the Conseil québécois de la coopération et de la mutualité (CQCM), by resolution of the meeting (s. 183.10); failing that, the CQCM (s. 183.11)'],
     ['Élections alternées réduisent le risque de renouvellement total; procédure d’absence de candidatures non garantie.',
       'Staggered elections reduce full-board refresh risk; a no-candidate procedure is not guaranteed.'],
     ['Élections alternées réduisent le risque de renouvellement total; procédure d\'absence de candidatures non garantie.',
