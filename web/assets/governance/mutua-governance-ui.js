@@ -107,6 +107,18 @@
     var chairLabel = titleOf('chair');
     var proxyOn = !!document.getElementById('gov-proxy')?.checked && !(rolesLaw.proxy && rolesLaw.proxy.allowed === false);
     var dormancy = !!document.getElementById('gov-dormancy')?.checked;
+    // Dévolution imposée par la loi de la feuille (constraints.liquidation), sinon défaut Mutua.
+    var lawAssetDestination = (function () {
+      var PL = global.MutuaPackLoader;
+      var k = PL && PL.resolveLeafId ? PL.resolveLeafId(jurId) : String(jurId).toLowerCase();
+      var pk = (global.MutuaRuntimePacks || {})[k];
+      var lq = pk && pk.constraints && pk.constraints.liquidation;
+      if (!lq || !lq.assetRecipients || !lq.assetRecipients.length) return '';
+      var r = lq.assetRecipients.slice();
+      var last = r.pop();
+      return (r.length ? r.join(', ') + ' ou ' : '') + last
+        + (lq.defaultRecipient ? ' ; à défaut, ' + lq.defaultRecipient : '') + ' (' + lq.ref + ')';
+    })();
 
     var model = {
       schemaVersion: '1.0.0',
@@ -221,7 +233,7 @@
         ownerBody: 'general_assembly',
         assetDestinationDefined: dissolutionAssets,
         assetDestination: dissolutionAssets
-          ? L(lang, 'autre coopérative ou organisme à finalité comparable', 'another co-operative or comparable-purpose body')
+          ? (lawAssetDestination || L(lang, 'autre coopérative ou organisme à finalité comparable', 'another co-operative or comparable-purpose body'))
           : '',
         threshold: { type: 'supermajority', value: 0.75 },
         normative_level: 'articles',
