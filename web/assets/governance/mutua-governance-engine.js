@@ -268,6 +268,8 @@
       }
     });
 
+    issues = issues.concat(jurisdictionRules(model, lang));
+
     var hier = model.documentHierarchy || [];
     if (hier.length) {
       var top = hier.slice().sort(function (a, b) { return (a.rank || 0) - (b.rank || 0); })[0];
@@ -282,6 +284,139 @@
     }
 
     return issues;
+  }
+
+  /** Pack de la feuille du modèle, alias résolus (qc → ca-qc). */
+  function packForModel(model) {
+    var id = String((model && model.jurisdictionLeafId) || '').toLowerCase();
+    var PL = global.MutuaPackLoader;
+    if (!PL && typeof require === 'function') { try { PL = require('../pack-loader.js'); } catch (e) { PL = null; } }
+    var resolved = PL && PL.resolveLeafId ? PL.resolveLeafId(id) : id;
+    var packs = global.MutuaRuntimePacks || {};
+    return packs[resolved] || packs[id] || null;
+  }
+
+  /** Destination d'actif permise par la règle de la juridiction (pack.constraints.liquidation). */
+  function assetDestinationAllowed(text, liq) {
+    if (!liq || !text) return true;
+    var t = String(text).replace(/\([^)]*\)/g, ' ').replace(/,?\s*jamais (partagé )?(entre |aux )?(les )?membres[^,;.]*/gi, ' ').replace(/,?\s*never (shared among |to )?members[^,;.]*/gi, ' ');
+    if (liq.forbiddenPattern && new RegExp(liq.forbiddenPattern, 'i').test(t)) return false;
+    if (liq.allowedPattern && !new RegExp(liq.allowedPattern, 'i').test(t)) return false;
+    return true;
+  }
+
+  /** Groupe électoral d'une catégorie : sous-groupe d'utilisateurs (producteurs, consommateurs) ou catégorie. */
+  function groupOf(mc) {
+    if (mc.canonical_id === 'user' && mc.subgroup) return mc.subgroup;
+    return mc.canonical_id;
+  }
+
+  /**
+   * Règles locales lues dans le pack (constraints, legal_minimums) : CIC, sans but lucratif,
+   * ristournes, catégories et groupes, sièges (tiers de soutien), dévolution.
+   */
+  function jurisdictionRules(model, lang) {
+    var out = [];
+    var pk = packForModel(model);
+    if (!pk) return out;
+    var C = pk.constraints || {};
+    var lm = (pk.formOptions && pk.formOptions.legal_minimums) || {};
+    var id = model.identity || {};
+    var cic = id.communityInterest || {};
+    function add(code, sev, fr, en, rel) { out.push({ code: code, severity: sev, message: T(lang, fr, en), relatedIds: rel || [] }); }
+
+    var ci = C.communityInterest;
+    if (ci && ci.allowed) {
+      var re = new RegExp('(^|[^A-Za-zÀ-ÿ])' + (ci.acronym || 'CIC') + '([^A-Za-zÀ-ÿ]|$)');
+      if ((re.test(id.legalName || '') || re.test(id.displayName || '')) && !cic.enabled) {
+        add('CIC_ACRONYM_WITHOUT_CLAUSE', 'error',
+          'Le nom contient « ' + (ci.acronym || 'CIC') + ' » sans clause d’exploitation dans l’intérêt d’une collectivité (' + ci.ref + ').',
+          'Name uses « ' + (ci.acronym || 'CIC') + ' » without a community-interest clause (' + ci.ref + ').', ['identity']);
+      }
+      if (cic.enabled && ci.requiresCollectivityClause && !String(cic.collectivity || '').trim()) {
+        add('CIC_COLLECTIVITY_MISSING', 'error', 'Coopérative d’intérêt collectif sans collectivité nommée (' + ci.ref + ').',
+          'Community-interest co-operative without a named community (' + ci.ref + ').', ['identity']);
+      }
+    }
+    var nonProfit = !!(id.nonProfit || (cic.enabled && ci && ci.forcesNonProfit));
+    (model.memberClasses || []).forEach(function (mc) {
+      if (mc.patronageEligible === true && nonProfit && C.nonProfit && C.nonProfit.forbidsPatronage) {
+        add('NON_PROFIT_WITH_PATRONAGE', 'error', 'Ristourne prévue (' + mc.id + ') alors que la coopérative est sans but lucratif ou d’intérêt collectif (' + C.nonProfit.ref + ').',
+          'Patronage set (' + mc.id + ') although the co-operative is non-profit or community-interest (' + C.nonProfit.ref + ').', [mc.id]);
+      }
+      if (mc.patronageEligible === true && mc.canonical_id === 'support' && C.supportPatronageForbidden && C.supportPatronageForbidden.value) {
+        add('SUPPORT_PATRONAGE', 'error', 'Ristourne aux membres de soutien interdite (' + C.supportPatronageForbidden.ref + ').',
+          'Supporting members cannot receive patronage (' + C.supportPatronageForbidden.ref + ').', [mc.id]);
+      }
+    });
+
+    var types = pk.types || (pk.formOptions && pk.formOptions.cooperative_types) || [];
+    var t = types.find(function (x) { return x.id === id.coopTypeLocalId; });
+    var solidarity = (t && t.ir === 'multi_stakeholder') || id.coopTypeLocalId === 'solidarite';
+    if (solidarity) {
+      var classes = model.memberClasses || [];
+      var cats = {};
+      classes.forEach(function (mc) { if (['user', 'worker', 'support'].indexOf(mc.canonical_id) >= 0) cats[mc.canonical_id] = true; });
+      var minCls = (lm.solidarity_min_member_classes && lm.solidarity_min_member_classes.value) || C.solidarityMinClasses || 0;
+      if (minCls && Object.keys(cats).length < minCls) {
+        add('SOLIDARITY_MIN_CLASSES', 'error', 'Coopérative de solidarité : au moins ' + minCls + ' catégories de membres (' + ((lm.solidarity_min_member_classes || {}).article || '') + ').',
+          'Multi-stakeholder co-operative: at least ' + minCls + ' member classes.', []);
+      }
+      var sg = C.solidarityGroups;
+      if (sg && sg.userSubgroups) {
+        classes.forEach(function (mc) {
+          if (mc.canonical_id === 'user' && sg.userSubgroups.indexOf(mc.subgroup) < 0) {
+            add('USER_SUBGROUP_MISSING', 'warning', 'Membres utilisateurs (' + mc.id + ') sans groupe producteurs ou consommateurs (' + sg.ref + ').',
+              'User members (' + mc.id + ') without producer or consumer group (' + sg.ref + ').', [mc.id]);
+          }
+        });
+      }
+      ((model.bodies) || []).forEach(function (b) {
+        var alloc = b.seatAllocation;
+        if (!alloc || !alloc.length) return;
+        var total = 0, capped = 0, seatsByGroup = {};
+        alloc.forEach(function (a) {
+          var n = a.seats || 0;
+          total += n;
+          if (a.kind === 'external') { capped += n; return; }
+          var mc = classes.find(function (x) { return x.id === a.memberClassId; });
+          if (!mc) return;
+          var g = groupOf(mc);
+          seatsByGroup[g] = (seatsByGroup[g] || 0) + n;
+          if (mc.canonical_id === 'support') capped += n;
+        });
+        var size = b.sizeTarget || total;
+        if (b.canonical_id === 'board' && sg && sg.eachGroupElectsDirector) {
+          var groups = {};
+          classes.forEach(function (mc) { if (['user', 'worker', 'support'].indexOf(mc.canonical_id) >= 0) groups[groupOf(mc)] = true; });
+          Object.keys(groups).forEach(function (g) {
+            if (!seatsByGroup[g]) {
+              add('GROUP_WITHOUT_SEAT', 'error', 'Le groupe « ' + g + ' » doit élire au moins un administrateur (' + sg.ref + ').',
+                'Group « ' + g + ' » must elect at least one director (' + sg.ref + ').', [b.id]);
+            }
+          });
+          if (b.sizeTarget && total !== b.sizeTarget) {
+            add('SEATS_TOTAL_MISMATCH', 'warning', 'Sièges répartis (' + total + ') différents de la taille du conseil (' + b.sizeTarget + ').',
+              'Allocated seats (' + total + ') differ from board size (' + b.sizeTarget + ').', [b.id]);
+          }
+        }
+        var maxR = C.supportBoardMax;
+        var applies = maxR && ((b.canonical_id === 'board') || (b.canonical_id === 'executive_committee') || (b.canonical_id === 'special_committee' && b.boardCommittee));
+        if (applies && capped > Math.floor(size / 3)) {
+          add('SUPPORT_SEATS_OVER_THIRD', 'error',
+            'Membres de soutien et administrateurs externes : ' + capped + ' sur ' + size + ' dans « ' + (b.legal_label || b.id) + ' », au plus ' + Math.floor(size / 3) + ' (' + maxR.ref + ').',
+            'Supporting-member and outside seats: ' + capped + ' of ' + size + ', at most ' + Math.floor(size / 3) + ' (' + maxR.ref + ').', [b.id]);
+        }
+      });
+    }
+
+    var dis = model.dissolutionRule || {};
+    if (dis.assetDestinationDefined && dis.assetDestination && !assetDestinationAllowed(dis.assetDestination, C.liquidation)) {
+      add('DISSOLUTION_DESTINATION_NOT_ALLOWED', 'error',
+        'Destination de l’actif non permise par la loi locale : seuls ' + (C.liquidation.assetRecipients || []).join(', ') + ' (' + C.liquidation.ref + ').',
+        'Asset destination not allowed by local law (' + C.liquidation.ref + ').', ['dissolution']);
+    }
+    return out;
   }
 
   function scenarioResult(id, status, extra) {
@@ -471,13 +606,16 @@
       ina.defined ? (ina.revivalProcedure ? 'COVERED' : 'PARTIALLY_COVERED') : 'NOT_COVERED',
       { title: SCEN[14].title }));
 
+    var pkD = packForModel(model);
+    var destOk = !dis.assetDestinationDefined || assetDestinationAllowed(dis.assetDestination, pkD && pkD.constraints && pkD.constraints.liquidation);
     results.push(scenarioResult('dissolution',
-      dis.defined && dis.assetDestinationDefined ? 'COVERED'
+      dis.defined && dis.assetDestinationDefined && destOk ? 'COVERED'
         : (dis.defined ? 'PARTIALLY_COVERED' : 'NOT_COVERED'),
       {
         title: SCEN[15].title,
         powerHolder: dis.ownerBody || '',
-        remainingWeakness: dis.assetDestinationDefined ? '' : T(lang, 'Asset destination missing.'),
+        remainingWeakness: !dis.assetDestinationDefined ? T(lang, 'Asset destination missing.')
+          : (destOk ? '' : T(lang, 'Destination de l’actif contraire à la loi locale.', 'Asset destination contrary to local law.')),
       }));
 
     var hierOk = (model.documentHierarchy || []).length >= 3;
