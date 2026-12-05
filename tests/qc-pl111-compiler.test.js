@@ -14,14 +14,10 @@ const path = require('node:path');
 (0, eval)(fs.readFileSync(path.join(__dirname, '..', 'web', 'assets', 'compiler', 'mutua-compiler.js'), 'utf8'));
 const Compiler = globalThis.MutuaCompiler;
 
-/** Pack ca-qc ; tant qu'il n'est pas reconstruit depuis mutua-jurisdictions, on superpose les contraintes PL 111. */
+/** Pack ca-qc reconstruit depuis mutua-jurisdictions (fusion #950). */
 function loadQcPack() {
   const pack = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'web', 'assets', 'jurisdictions', 'packs', 'ca-qc', 'ca-qc@1.0.0.json'), 'utf8'));
-  if (!pack.constraints.communityInterest) {
-    const overlay = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'fixtures', 'packs', 'ca-qc-pl111-overlay.json'), 'utf8'));
-    pack.constraints = Object.assign({}, pack.constraints, overlay.constraints);
-    pack.formOptions = Object.assign({}, pack.formOptions, { legal_minimums: overlay.legal_minimums });
-  }
+  assert.ok(pack.constraints && pack.constraints.communityInterest, 'le pack ca-qc doit inclure les contraintes PL 111');
   return pack;
 }
 
@@ -194,4 +190,13 @@ test('nom qui contient déjà « coopérative » : pas de doublon', () => {
   assert.match(text, /constituée sous le nom de Unira, coopérative de solidarité \(CIC\)\./);
   assert.doesNotMatch(text, /Coopérative de solidarité Unira, coopérative/);
   assert.deepStrictEqual(codes(out), []);
+});
+
+test('pack ca-qc : contraintes PL 111 présentes (plus d’overlay)', () => {
+  const pack = loadQcPack();
+  assert.equal(pack.constraints.communityInterest.acronym, 'CIC');
+  assert.equal(pack.constraints.nonProfit.forbidsPatronage, true);
+  assert.equal(pack.constraints.supportBoardMax.fraction, '1/3');
+  assert.ok(pack.constraints.liquidation.assetRecipients.length >= 4);
+  assert.equal(pack.sourceCommit.slice(0, 7), 'fa06e74');
 });
