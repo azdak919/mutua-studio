@@ -72,12 +72,93 @@
    * @param {object} opts - { lang, packMeta, pageFormat, documentStatus, documentVersion }
    * @returns {{ lang, title, pageFormat, meta, blocks, modules }}
    */
+  /** Libellés lisibles des identifiants canoniques (jamais « general_assembly » dans un document). */
+  var CANON_LABELS = {
+    fr: {
+      general_assembly: 'assemblée des membres', board: 'conseil d’administration', executive_committee: 'comité exécutif',
+      audit_committee: 'comité d’audit', special_committee: 'comité spécial',
+      'board.chair': 'présidence du conseil', 'board.vice_chair': 'vice-présidence', 'board.secretary': 'secrétariat',
+      'board.treasurer': 'trésorerie', 'board.director': 'administrateur ou administratrice', 'assembly.chair': 'présidence d’assemblée',
+      'committee.chair': 'présidence de comité',
+      statute_reference: 'loi', articles: 'statuts', charter: 'charte', bylaw: 'règlement', policy: 'politique',
+      resolution: 'résolution', procedure: 'procédure', guidance: 'guide',
+      chair: 'présidence', single: 'un siège vacant', majority_board: 'majorité des sièges du conseil',
+      financial: 'finances', partnerships: 'partenariats', conflicts: 'conflits d’intérêts', procurement: 'approvisionnement',
+      environment: 'environnement', communications: 'communications', privacy: 'vie privée', technology: 'technologie',
+      conduct: 'conduite', safety: 'sécurité', other: 'autre',
+    },
+    en: {
+      general_assembly: 'members’ meeting', board: 'board of directors', executive_committee: 'executive committee',
+      audit_committee: 'audit committee', special_committee: 'special committee',
+      'board.chair': 'board chair', 'board.vice_chair': 'vice-chair', 'board.secretary': 'secretary',
+      'board.treasurer': 'treasurer', 'board.director': 'director', 'assembly.chair': 'meeting chair', 'committee.chair': 'committee chair',
+      statute_reference: 'statute', articles: 'articles', charter: 'charter', bylaw: 'bylaws', policy: 'policy',
+      resolution: 'resolution', procedure: 'procedure', guidance: 'guidance',
+      chair: 'chair', single: 'one vacant seat', majority_board: 'majority of board seats',
+      financial: 'financial', partnerships: 'partnerships', conflicts: 'conflicts of interest', procurement: 'procurement',
+      environment: 'environment', communications: 'communications', privacy: 'privacy', technology: 'technology',
+      conduct: 'conduct', safety: 'safety', other: 'other',
+    },
+  };
+
+  /** Pack chargé pour une feuille, alias résolus (qc → ca-qc). */
+  function runtimePackFor(leafId) {
+    var id = String(leafId || '').toLowerCase();
+    var PL = global.MutuaPackLoader;
+    if (!PL && typeof require === 'function') { try { PL = require('../pack-loader.js'); } catch (e) { PL = null; } }
+    var resolved = PL && PL.resolveLeafId ? PL.resolveLeafId(id) : id;
+    var packs = global.MutuaRuntimePacks || {};
+    return { id: resolved, pack: packs[resolved] || packs[id] || null };
+  }
+
+  /** Provenance du pack : complète packMeta avec le pack chargé (hash, vérification, commit). */
+  function resolvedProvenance(packMeta, model) {
+    var out = Object.assign({}, packMeta || {});
+    var r = runtimePackFor(out.leafId || (model && model.jurisdictionLeafId));
+    out.leafId = r.id || out.leafId;
+    var pk = r.pack;
+    if (pk) {
+      if (!out.contentHash || /:local$|:test$/.test(out.contentHash)) out.contentHash = pk.contentHash || out.contentHash;
+      out.lastVerified = out.lastVerified || pk.lastVerified || '';
+      out.sourceCommit = out.sourceCommit || pk.sourceCommit || '';
+      out.packVersion = out.packVersion || pk.packVersion || '';
+      out.leafName = pk.name || '';
+      out.countryName = pk.countryName || '';
+    }
+    if (out.contentHash && /:local$/.test(out.contentHash)) out.contentHash = '';
+    return { meta: out, pack: pk };
+  }
+
   function assembleMasterDocument(modules, opts) {
     opts = opts || {};
     var lang = opts.lang || 'fr';
     var fr = lang === 'fr';
-    var packMeta = opts.packMeta || modules.provenance || {};
     var model = opts.model || {};
+    var prov = resolvedProvenance(opts.packMeta || modules.provenance || {}, model);
+    var packMeta = prov.meta;
+    var CL = CANON_LABELS[fr ? 'fr' : 'en'];
+    function canon(x) {
+      if (x === undefined || x === null || x === '') return '—';
+      var b = (model.bodies || []).find(function (y) { return y.id === x || y.canonical_id === x; });
+      if (b && (b.legal_label || b.organization_label)) return b.legal_label || b.organization_label;
+      var r = (model.roles || []).find(function (y) { return y.id === x || y.canonical_id === x; });
+      if (r && (r.legal_label || r.organization_label)) return r.legal_label || r.organization_label;
+      return CL[x] || String(x);
+    }
+    function powerLabel(p) {
+      var src = (model.powers || []).find(function (y) { return y.id === p.id; }) || p;
+      return src.label || CL[p.id] || p.id;
+    }
+    var jurLabel = packMeta.leafName
+      ? (packMeta.countryName && packMeta.countryName !== packMeta.leafName ? packMeta.leafName + ' (' + packMeta.countryName + ')' : packMeta.leafName)
+      : (packMeta.leafId || model.jurisdictionLeafId || '—');
+    var coopTypeLabel = (function () {
+      var id = (model.identity && model.identity.coopTypeLocalId) || '';
+      var pk = prov.pack;
+      var types = (pk && (pk.types || (pk.formOptions && pk.formOptions.cooperative_types))) || [];
+      var t = types.find(function (y) { return y.id === id; });
+      return (t && t.label) || id || '—';
+    })();
     var identity = (modules.designSummary && modules.designSummary.identity) || model.identity || {};
     var mission = (modules.designSummary && modules.designSummary.mission) || model.mission || {};
     var title = titleFor({ identity: identity }, packMeta, lang);
@@ -104,7 +185,7 @@
       subtitle: DI.pick(fr, 'Single governance / constitution document'),
       meta: [
         [DI.pick(fr, 'Organization'), identity.legalName || identity.displayName || '—'],
-        [DI.pick(fr, 'Jurisdiction'), packMeta.leafId || model.jurisdictionLeafId || '—'],
+        [DI.pick(fr, 'Jurisdiction'), jurLabel],
         [DI.pick(fr, 'Document status'), docStatus],
         [DI.pick(fr, 'Document version'), docVersion],
         [DI.pick(fr, 'Generated'), localizedDate(generatedAt, lang)],
@@ -122,7 +203,7 @@
       [DI.pick(fr, 'Legal name'), identity.legalName || '—'],
       [DI.pick(fr, 'Display name'), identity.displayName || '—'],
       [DI.pick(fr, 'Registered office', '2'), identity.registeredOfficeCity || '—'],
-      [DI.pick(fr, 'Local co-op type'), identity.coopTypeLocalId || '—'],
+      [DI.pick(fr, 'Local co-op type'), coopTypeLabel],
       [DI.pick(fr, 'Territory id'), packMeta.leafId || model.jurisdictionLeafId || '—'],
       [DI.pick(fr, 'Territory template version'), packMeta.packVersion || packMeta.leafVersion || '—'],
       [DI.pick(fr, 'Standard version'), packMeta.specVersion || '1.0.0'],
@@ -195,7 +276,7 @@
     H1('5', DI.pick(fr, 'Legal framework and applicable jurisdiction'));
     CO('local_law', DI.pick(fr, 'Local law prevails. Wording follows the loaded pack; it does not create law.'));
     KV([
-      [DI.pick(fr, 'Leaf'), packMeta.leafId || '—'],
+      [DI.pick(fr, 'Leaf'), jurLabel],
       [DI.pick(fr, 'Hash'), packMeta.contentHash || packMeta.packHash || '—'],
     ]);
 
@@ -223,8 +304,8 @@
     if (powers.length) {
       KV(powers.map(function (p) {
         return [
-          p.id + (p.reserved ? (DI.pick(fr, ' (reserved)')) : ''),
-          (DI.pick(fr, 'Owner: ')) + p.owner +
+          powerLabel(p) + (p.reserved ? (DI.pick(fr, ' (reserved)')) : ''),
+          (DI.pick(fr, 'Owner: ')) + canon(p.owner) +
             (p.delegable ? (DI.pick(fr, ' · delegable')) : (DI.pick(fr, ' · not delegable'))),
         ];
       }));
@@ -235,12 +316,12 @@
     H1('8', DI.pick(fr, 'Decision-making and meeting rules'));
     var meetings = (modules.charter && modules.charter.meetingRules) || model.meetingRules || [];
     meetings.forEach(function (m, i) {
-      H2('8.' + (i + 1), (DI.pick(fr, 'Meeting — ')) + (m.bodyId || m.id));
+      H2('8.' + (i + 1), (DI.pick(fr, 'Meeting — ')) + canon(m.bodyId || m.id));
       UL([
         (DI.pick(fr, 'Notice: ')) + (m.noticeDays != null ? m.noticeDays + (DI.pick(fr, ' days')) : '—'),
         (DI.pick(fr, 'Quorum: ')) + (m.quorumFraction != null ? Math.round(m.quorumFraction * 100) + ' %' : '—'),
         m.alternateConvocationRole
-          ? (DI.pick(fr, 'Alternate convening: ')) + m.alternateConvocationRole
+          ? (DI.pick(fr, 'Alternate convening: ')) + canon(m.alternateConvocationRole)
           : (DI.pick(fr, 'Alternate convening: not defined')),
       ]);
     });
@@ -264,7 +345,7 @@
     UL([
       (DI.pick(fr, 'Term length: ')) + (cont.termYears || '—') + (DI.pick(fr, ' year(s)')),
       (DI.pick(fr, 'Staggered elections: ')) + (cont.staggeredElections ? (DI.pick(fr, 'yes')) : (DI.pick(fr, 'no'))),
-      (DI.pick(fr, 'Archive custody: ')) + (cont.archiveCustodyRole || '—'),
+      (DI.pick(fr, 'Archive custody: ')) + canon(cont.archiveCustodyRole),
       (DI.pick(fr, 'Digital access transfer: ')) + (cont.digitalAccessTransfer ? (DI.pick(fr, 'planned')) : (DI.pick(fr, 'not planned'))),
       (DI.pick(fr, 'Banking transfer: ')) + (cont.bankingAuthorityTransfer ? (DI.pick(fr, 'planned')) : (DI.pick(fr, 'not planned'))),
     ]);
@@ -272,7 +353,7 @@
     if (vac.length) {
       H2('10.1', DI.pick(fr, 'Vacancy rules'));
       UL(vac.map(function (v) {
-        return v.trigger + ' — ' + (v.appointmentAuthority || '?') +
+        return canon(v.trigger) + ' — ' + (v.appointmentAuthority ? canon(v.appointmentAuthority) : '?') +
           (v.cooptationRequiresRatification ? (DI.pick(fr, ' (co-option to ratify)')) : '');
       }));
     }
@@ -320,10 +401,10 @@
     var em = (modules.internalBylaws && modules.internalBylaws.emergency) || model.emergency || {};
     if (em.enabled) {
       UL([
-        (DI.pick(fr, 'Holder: ')) + (em.holderRoleOrBody || '—'),
+        (DI.pick(fr, 'Holder: ')) + canon(em.holderRoleOrBody),
         (DI.pick(fr, 'Scope: ')) + (em.scope || '—'),
         (DI.pick(fr, 'Ratification: ')) + (em.requiresRatification ? (DI.pick(fr, 'required')) : (DI.pick(fr, 'not required'))),
-        em.ratificationBody ? ((DI.pick(fr, 'Ratifying body: ')) + em.ratificationBody) : '',
+        em.ratificationBody ? ((DI.pick(fr, 'Ratifying body: ')) + canon(em.ratificationBody)) : '',
         em.ratificationDays != null ? ((DI.pick(fr, 'Deadline: ')) + em.ratificationDays + (DI.pick(fr, ' days'))) : '',
         em.lapseIfNotRatified ? (DI.pick(fr, 'Lapses if not ratified: yes')) : (DI.pick(fr, 'Lapse: not specified')),
       ].filter(Boolean));
@@ -340,7 +421,7 @@
     if (model.amendmentRules) ams = model.amendmentRules;
     if (ams.length) {
       UL(ams.map(function (a) {
-        return (a.targetLevel || a.id) + ' — ' + (a.ownerBody || '') +
+        return canon(a.targetLevel || a.id) + ' — ' + (a.ownerBody ? canon(a.ownerBody) : '') +
           (a.boardMaySelfLimit ? (DI.pick(fr, ' [⚠ self-limit amendment]')) : '');
       }));
     }
@@ -360,7 +441,7 @@
     H2('14.2', DI.pick(fr, 'Dissolution'));
     if (dis.defined) {
       UL([
-        (DI.pick(fr, 'Body: ')) + (dis.ownerBody || '—'),
+        (DI.pick(fr, 'Body: ')) + canon(dis.ownerBody),
         (DI.pick(fr, 'Asset destination: ')) +
           (dis.assetDestinationDefined ? (dis.assetDestination || (DI.pick(fr, 'defined'))) : (DI.pick(fr, 'not defined'))),
       ]);
@@ -378,9 +459,9 @@
       policies.forEach(function (pm) {
         H2('', pm.title || pm.id);
         UL([
-          (DI.pick(fr, 'Category: ')) + (pm.category || '—'),
-          (DI.pick(fr, 'Normative level: ')) + (pm.normative_level || 'policy'),
-          (DI.pick(fr, 'Adoption: ')) + (pm.adoptionBody || '—'),
+          (DI.pick(fr, 'Category: ')) + (pm.category ? canon(pm.category) : '—'),
+          (DI.pick(fr, 'Normative level: ')) + canon(pm.normative_level || 'policy'),
+          (DI.pick(fr, 'Adoption: ')) + (pm.adoptionBody ? canon(pm.adoptionBody) : '—'),
           pm.voluntary ? (DI.pick(fr, 'Voluntary')) : (DI.pick(fr, 'Recommended / required as applicable')),
         ]);
         if (pm.contentSummary) P(pm.contentSummary);
