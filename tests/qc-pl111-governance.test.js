@@ -126,3 +126,12 @@ test('dossier maître : libellés en français, alias qc résolu, provenance lue
   assert.ok(text.includes('Modifier la mission'));
   assert.ok(text.includes(loadQcPack().contentHash));
 });
+
+test('clause de survie : l’alias qc donne la dévolution québécoise (art. 183.10), pas un OBNL', () => {
+  const SV = require('../web/assets/governance/mutua-survival-defaults.js');
+  for (const id of ['qc', 'ca-qc']) {
+    const text = SV.assetLockSentence(SV.resolve(id), true);
+    assert.match(text, /Conseil québécois de la coopération et de la mutualité/);
+    assert.doesNotMatch(text, /sans but lucratif de même mission/);
+  }
+});
