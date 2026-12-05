@@ -12,6 +12,7 @@ Fichier de passation entre IA (Claude Code, Codex, Cursor, OpenCode…). Détail
 - [SCE selon l'État du siège (`seat`) : DE, ES, NL faits ; IT non sourcée](https://github.com/azdak919/mutua-studio/issues/240)
 - [Texas : conseil sous le minimum légal de 5](https://github.com/azdak919/mutua-studio/issues/241)
 - [Équateur : statuts en espagnol (en cours)](https://github.com/azdak919/mutua-studio/issues/242)
+- [Québec PL 111 : CIC, sans but lucratif, groupes producteurs/consommateurs, tiers soutien, liquidation, médiation, 50 %, parts privilégiées ; formulaire Studio et pack ca-qc reconstruit à suivre](https://github.com/azdak919/mutua-jurisdictions/issues/949)
 
 ## Règles de travail (obligatoires pour toute IA)
 - Commits signés `Azdak <azdak-qc@proton.me>` avec `git commit -s`.
