@@ -67,6 +67,41 @@
 
     const trial = data.essaiMois && parseInt(data.essaiMois, 10) > 0 ? parseInt(data.essaiMois, 10) : null;
 
+    // Options juridiques locales (lues dans les contraintes du pack, jamais inventées).
+    const pc = (runtimePack && runtimePack.constraints) || {};
+    const cicOn = !!(data.cic || data.interetCollectif);
+    const cicForcesNonProfit = !!(pc.communityInterest && pc.communityInterest.forcesNonProfit);
+    const nonProfit = !!(data.sansButLucratif || (cicOn && cicForcesNonProfit));
+    const ristournesDemandees = data.ristournes === true;
+    const patronageAllowed = ristournesDemandees || !nonProfit;
+    const subgroupIds = (pc.solidarityGroups && pc.solidarityGroups.userSubgroups) || [];
+    const hasUsers = classes.some(function (c) { return c.id === 'user'; });
+    let userSubgroups = null;
+    if (hasUsers && subgroupIds.length) {
+      const explicit = data.utilisateursProducteurs != null || data.utilisateursConsommateurs != null;
+      userSubgroups = {
+        producer: explicit ? !!data.utilisateursProducteurs : true,
+        consumer: explicit ? !!data.utilisateursConsommateurs : true,
+      };
+    }
+    function seatNum(v) {
+      if (v === undefined || v === null || v === '') return null;
+      const n = parseInt(v, 10);
+      return isNaN(n) ? null : n;
+    }
+    const seatSrc = data.sieges || {};
+    const seats = {
+      producer: seatNum(seatSrc.producteurs != null ? seatSrc.producteurs : seatSrc.producer),
+      consumer: seatNum(seatSrc.consommateurs != null ? seatSrc.consommateurs : seatSrc.consumer),
+      user: seatNum(seatSrc.utilisateurs != null ? seatSrc.utilisateurs : seatSrc.user),
+      worker: seatNum(seatSrc.travailleurs != null ? seatSrc.travailleurs : seatSrc.worker),
+      support: seatNum(seatSrc.soutien != null ? seatSrc.soutien : seatSrc.support),
+      external: seatNum(seatSrc.externes != null ? seatSrc.externes : seatSrc.external),
+    };
+    const seatsGiven = Object.keys(seats).some(function (k) { return seats[k] !== null; });
+    const province = (data.meta && data.meta.province) || data.province
+      || (runtimePack && (runtimePack.province || runtimePack.name)) || '';
+
     return {
       schemaVersion: '1.0',
       meta: {
@@ -88,9 +123,10 @@
         coopType: (localType && localType.ir) || typeMap[data.coopType] || 'general',
         coopTypeRaw: data.coopType,
         registeredOfficeCity: data.siegeVille,
-        province: data.meta && data.meta.province,
+        province: province,
+        communityInterest: { enabled: cicOn, collectivity: String(data.collectivite || data.collectivity || '').trim() },
         region: { code: data.regionCode || '', label: data.regionLabel || '' },
-        territory: data.territoire,
+        territory: data.territoire || '',
         sector: { system: 'SCIAN', code: data.scianCode || 'other', label: data.scianLabel || '' },
         activityStatement: data.domaine,
         sizeBand: data.sizeLabelResolved || data.taillePrevue || 'micro',
@@ -104,6 +140,8 @@
       },
       members: {
         classes: classes,
+        userSubgroups: userSubgroups,
+        founders: Array.isArray(data.founders) ? data.founders.length : 0,
         admission: {
           qualifyingShares: parseInt(data.partsSociales, 10) || 1,
           shareUnitValue: parseFloat(data.valeurPart) || 10,
@@ -113,6 +151,7 @@
       capital: { shareModel: 'qualifying_shares' },
       governance: {
         boardSize: parseInt(data.nbAdmin, 10) || 5,
+        seats: seatsGiven ? seats : null,
         termYears: parseInt(data.mandatAnnees, 10) || 3,
         bodies: ['members_meeting', 'board'],
         intentIds: ['governance.rational'],
@@ -120,7 +159,11 @@
       voting: { default: 'one_member_one_vote' },
       finance: {
         indivisibleReserve: { intentId: 'economy.reserves', required: true },
-        patronage: { user: true, worker: true, support: false },
+        nonProfit: nonProfit,
+        patronageRequested: ristournesDemandees,
+        patronage: { user: patronageAllowed, worker: patronageAllowed, support: data.ristournesSoutien === true },
+        preferredShares: { enabled: data.partsPrivilegiees !== false, interest: data.interetPartsPrivilegiees === true },
+        municipalNoInterest: !!data.optionMunicipale,
         dissolution: { reserveNotPrivate: true },
       },
       safeguards: {
@@ -141,6 +184,7 @@
         includeInternalRulesPointer: true,
       },
       _survey: {
+        survie: data.survie || null,
         jurKey: data.jurKey,
         meta: data.meta,
         sizeLabel: data.taillePrevue,
@@ -212,6 +256,53 @@
     };
   }
 
+  var GROUP_LABELS_FR = {
+    consumer: 'Utilisateurs consommateurs',
+    producer: 'Utilisateurs producteurs',
+    user: 'Membres utilisateurs',
+    worker: 'Membres travailleurs',
+    support: 'Membres de soutien',
+  };
+
+  /** Groupes électoraux présents : sous-groupes d'utilisateurs si le pack les prévoit. */
+  function groupsOf(ir) {
+    var out = [];
+    ir.members.classes.filter(function (c) { return c.enabled; }).forEach(function (c) {
+      if (c.id === 'user' && ir.members.userSubgroups) {
+        if (ir.members.userSubgroups.consumer) out.push('consumer');
+        if (ir.members.userSubgroups.producer) out.push('producer');
+        if (!ir.members.userSubgroups.consumer && !ir.members.userSubgroups.producer) out.push('user');
+      } else {
+        out.push(c.id);
+      }
+    });
+    return out;
+  }
+
+  /** « le Conseil » → « au Conseil », « une coopérative » → « à une coopérative ». */
+  function toPhrase(x) {
+    var t = String(x || '').trim();
+    if (/^le /i.test(t)) return 'au ' + t.slice(3);
+    if (/^les /i.test(t)) return 'aux ' + t.slice(4);
+    return 'à ' + t;
+  }
+
+  /** Valeur saisie, ou « [à compléter] » si elle manque (jamais « undefined »). */
+  function orTodo(v, fr) {
+    var t = v === undefined || v === null ? '' : String(v).trim();
+    if (!t || /^(undefined|null|NaN)$/.test(t)) return fr ? '[à compléter]' : '[to be completed]';
+    return t;
+  }
+
+  /** « Ville, province » sans jamais écrire undefined ou null. */
+  function placeText(city, province, fr) {
+    var c = city && String(city).trim() && !/^(undefined|null)$/.test(String(city)) ? String(city).trim() : (fr ? '[ville à compléter]' : '[city to be completed]');
+    var p = province && String(province).trim() && !/^(undefined|null)$/.test(String(province)) ? String(province).trim() : '';
+    if (!p) return c;
+    if (fr && p === 'Québec') return c + ', province de Québec';
+    return c + ', ' + p;
+  }
+
   // ─── Jurisdiction compiler ────────────────────────────────────────────
   function compileJurisdiction(ir) {
     const pack = getPack(ir._survey.jurKey);
@@ -222,7 +313,11 @@
       || (pack.typeLabels && pack.typeLabels.general)
       || '';
 
-    const displayName = fr
+    // Un nom qui contient déjà « coopérative » est gardé tel quel (pas de « Coopérative … coopérative … »).
+    const alreadyNamed = /co-?op[ée]rati(ve|f)|cooperativ|co-operativ/i.test(String(ir.identity.legalName || ''));
+    const displayName = alreadyNamed
+      ? String(ir.identity.legalName).replace(/\s+/g, ' ').trim()
+      : fr
       ? (typeLab
           ? ('Coopérative ' + typeLab + ' ' + ir.identity.legalName).replace(/\s+/g, ' ').trim()
           : ('Coopérative ' + ir.identity.legalName))
@@ -232,11 +327,22 @@
 
     ir.identity.displayName = displayName;
 
+    const C = pack.constraints || {};
+    const cic = ir.identity.communityInterest || { enabled: false, collectivity: '' };
+    const supportNoPatronage = !!(C.supportPatronageForbidden && C.supportPatronageForbidden.value);
+    const sg = ir.members.userSubgroups;
     const enabledClasses = ir.members.classes.filter(function (c) { return c.enabled; });
     const memberLines = enabledClasses.map(function (c) {
       if (fr) {
+        if (c.id === 'user' && sg && (sg.producer || sg.consumer)) {
+          var parts = [];
+          if (sg.consumer) parts.push('utilisateurs consommateurs, qui utilisent les services pour leur usage personnel');
+          if (sg.producer) parts.push('utilisateurs producteurs, qui les utilisent pour leur profession ou leur entreprise');
+          return 'Membres utilisateurs — en groupes distincts : ' + parts.join(' ; ') + ' (' + C.solidarityGroups.ref + ').';
+        }
         if (c.id === 'user') return 'Membres utilisateurs — utilisent les biens ou services de la coopérative.';
         if (c.id === 'worker') return 'Membres travailleurs — œuvrent au sein de la coopérative.';
+        if (supportNoPatronage) return 'Membres de soutien — appuient la mission ; aucune ristourne ne peut leur être attribuée (' + C.supportPatronageForbidden.ref + ').';
         return 'Membres de soutien — appuient la mission; en règle générale sans ristourne.';
       }
       if (c.id === 'user') return 'User members — use the co-op’s goods or services.';
@@ -268,14 +374,14 @@
         [fr ? 'Type' : 'Type', fr
           ? (typeLab ? ('Coopérative ' + typeLab).replace(/\s+/g, ' ').trim() : 'Coopérative')
           : (typeLab ? (typeLab + ' co-operative') : 'Co-operative')],
-        [fr ? 'Siège social' : 'Registered office', ir.identity.registeredOfficeCity + ', ' + (ir.identity.province || '')],
+        [fr ? 'Siège social' : 'Registered office', placeText(ir.identity.registeredOfficeCity, ir.identity.province, fr)],
         [fr ? 'Région' : 'Region', (ir.identity.region.label || '—') + (ir.identity.region.code && ir.identity.region.code !== ir.identity.region.label ? ' (' + ir.identity.region.code + ')' : '')],
         [fr ? 'Secteur' : 'Sector', ir.identity.sector.label + (ir.identity.sector.code && ir.identity.sector.code !== 'other' ? ' · ' + ir.identity.sector.code : '')],
-        [fr ? 'Activité' : 'Activity', ir.identity.activityStatement],
-        [fr ? 'Territoire' : 'Territory', ir.identity.territory],
+        [fr ? 'Activité' : 'Activity', orTodo(ir.identity.activityStatement, fr)],
+        [fr ? 'Territoire' : 'Territory', ir.identity.territory || (fr ? '[à compléter]' : '[to be completed]')],
         [fr ? 'Taille prévue' : 'Expected size', ir.identity.sizeBand],
-        [fr ? 'Langue des documents' : 'Language', ir.identity.workingLanguage],
-        [fr ? 'Fin d’exercice' : 'Fiscal year end', ir.identity.fiscalYearEnd],
+        [fr ? 'Langue des documents' : 'Language', orTodo(ir.identity.workingLanguage, fr)],
+        [fr ? 'Fin d’exercice' : 'Fiscal year end', orTodo(ir.identity.fiscalYearEnd, fr)],
       ],
     });
 
@@ -318,8 +424,8 @@
       n: '3.2',
       title: fr ? 'Siège social' : 'Registered office',
       text: fr
-        ? ('Le siège social est situé à ' + ir.identity.registeredOfficeCity + ', ' + ir.identity.province + '.')
-        : ('The registered office is in ' + ir.identity.registeredOfficeCity + ', ' + ir.identity.province + '.'),
+        ? ('Le siège social est situé à ' + placeText(ir.identity.registeredOfficeCity, ir.identity.province, fr) + '.')
+        : ('The registered office is in ' + placeText(ir.identity.registeredOfficeCity, ir.identity.province, fr) + '.'),
     });
     articles.push({
       n: '3.3',
@@ -330,12 +436,21 @@
       note: pack.missionLegalNote || null,
       intentId: 'mission.single',
     });
+    if (cic.enabled && C.communityInterest && C.communityInterest.allowed) {
+      articles.push({
+        n: '3.3b',
+        title: fr ? 'Exploitation dans l’intérêt d’une collectivité' : 'Operated in the interest of a community',
+        text: fr
+          ? ('En plus de son objet, la coopérative est exploitée dans l’intérêt de la collectivité suivante : ' + (cic.collectivity || '[COLLECTIVITÉ À PRÉCISER]') + '. Elle peut s’identifier en tant que coopérative d’intérêt collectif et inscrire l’acronyme « ' + (C.communityInterest.acronym || 'CIC') + ' » dans son nom (' + C.communityInterest.ref + ').')
+          : ('In addition to its object, the co-operative is operated in the interest of the following community: ' + (cic.collectivity || '[COMMUNITY TO BE SPECIFIED]') + ' (' + C.communityInterest.ref + ').'),
+      });
+    }
     articles.push({
       n: '3.4',
       title: fr ? 'Territoire' : 'Territory',
       text: fr
-        ? ('Les opérations s’exercent principalement sur le territoire suivant : ' + ir.identity.territory + '.')
-        : ('Operations are carried on mainly in: ' + ir.identity.territory + '.'),
+        ? ('Les opérations s’exercent principalement sur le territoire suivant : ' + (ir.identity.territory || '[à compléter]') + '.')
+        : ('Operations are carried on mainly in: ' + (ir.identity.territory || '[to be completed]') + '.'),
     });
     articles.push({
       n: '3.5',
@@ -373,6 +488,18 @@
         ],
     });
 
+    var lmin = (pack.formOptions && pack.formOptions.legal_minimums) || {};
+    if (fr && lmin.founding_members_min) {
+      var fMin = lmin.founding_members_min;
+      var supMin = ir.identity.coopType === 'multi_stakeholder' && lmin.solidarity_support_founders_minority;
+      articles.push({
+        n: '3.6a',
+        title: 'Fondateurs',
+        text: 'La requête de constitution est présentée par au moins ' + fMin.value + ' fondateurs (' + fMin.article.toLowerCase() + ')'
+          + (supMin && enabledClasses.some(function (c) { return c.id === 'support'; }) ? ' ; les fondateurs membres de soutien en forment une minorité (' + supMin.article.toLowerCase() + ')' : '') + '.',
+      });
+    }
+
     if (adm.workerTrialMonths) {
       articles.push({
         n: '3.6b',
@@ -386,10 +513,26 @@
     const term = ir.governance.termYears;
     // Local rule only when pack opts in (e.g. QC support directors ≤ 1/3)
     var boardExtra = '';
-    if (pack.constraints && pack.constraints.supportBoardMaxThird) {
+    if (C.supportBoardMax) {
+      var maxSupport = Math.floor(ir.governance.boardSize / 3);
+      boardExtra = fr
+        ? (' Le nombre d’administrateurs élus parmi les membres de soutien et les personnes visées au paragraphe 1° du deuxième alinéa de l’article 81 et à l’article 81.1 ne peut excéder le tiers du conseil, soit au plus ' + maxSupport + ' sur ' + ir.governance.boardSize + '. Le comité exécutif et les comités du conseil reflètent la diversité des membres ; les membres de soutien n’y forment pas plus du tiers (' + C.supportBoardMax.ref + ').')
+        : (' Supporting-member directors (with those under s. 81 para. 2(1) and s. 81.1) may not exceed one third of the board: at most ' + maxSupport + ' of ' + ir.governance.boardSize + ' (' + C.supportBoardMax.ref + ').');
+    } else if (pack.constraints && pack.constraints.supportBoardMaxThird) {
       boardExtra = fr
         ? ' Les administrateurs issus des membres de soutien, le cas échéant, ne forment pas plus du tiers du conseil.'
         : ' Supporting-member directors, if any, must not form more than one third of the board.';
+    }
+    var groupLines = null;
+    if (C.solidarityGroups && C.solidarityGroups.eachGroupElectsDirector && ir.identity.coopType === 'multi_stakeholder') {
+      var seatsIn = ir.governance.seats || {};
+      groupLines = groupsOf(ir).map(function (g) {
+        var n = seatsIn[g];
+        var lab = GROUP_LABELS_FR[g];
+        return fr
+          ? (lab + ' : ' + (n === null || n === undefined ? 'au moins 1 administrateur (nombre fixé par règlement)' : (n + ' administrateur' + (n > 1 ? 's' : ''))) + ';')
+          : (g + ': ' + (n === null || n === undefined ? 'at least 1 director' : n) + ';');
+      });
     }
     articles.push({
       n: '3.7',
@@ -399,14 +542,54 @@
         : ('The board has ' + ir.governance.boardSize + ' directors, elected for ' + term + ' year' + (term > 1 ? 's' : '') + '.' + boardExtra),
       intentId: 'governance.rational',
     });
+    if (groupLines) {
+      articles.push({
+        n: '3.7b',
+        title: fr ? 'Groupes de membres et sièges' : 'Member groups and seats',
+        text: fr
+          ? ('Chaque groupe de membres élit au moins un administrateur (' + C.solidarityGroups.ref + ') :')
+          : ('Each member group elects at least one director (' + C.solidarityGroups.ref + '):'),
+        list: groupLines,
+      });
+    }
 
     articles.push({
       n: '3.8',
       title: fr ? 'Parts sociales' : 'Shares',
       text: fr
-        ? 'Chaque membre détient au minimum les parts prévues à l’article sur l’adhésion. Les modalités de paiement et de remboursement sont précisées dans le règlement interne.'
+        ? ('Chaque membre détient au minimum les parts prévues à l’article sur l’adhésion. Les modalités de paiement et de remboursement sont précisées dans le règlement interne.'
+          + (C.qualifyingShareRedemption ? ' Le remboursement des parts de qualification se fait sous réserve de la solvabilité et de la stabilité financière de la coopérative (' + C.qualifyingShareRedemption.ref + ') ; aucun délai de remboursement n’est garanti.' : ''))
         : 'Each member holds at least the qualifying shares set out above. Payment and redemption details go in the bylaws.',
     });
+    var ps = C.preferredShares;
+    if (ps && ir.finance.preferredShares && ir.finance.preferredShares.enabled) {
+      var noInterest = ir.finance.nonProfit || ir.finance.municipalNoInterest;
+      articles.push({
+        n: '3.8b',
+        title: fr ? 'Parts privilégiées' : 'Preferred shares',
+        text: fr
+          ? ('Le conseil peut, si un règlement l’y autorise, émettre des parts privilégiées, sous réserve de la ' + (ps.securitiesLaw || 'loi sur les valeurs mobilières') + '. Ces parts :')
+          : ('If a bylaw so authorizes, the board may issue preferred shares, subject to securities law. These shares:'),
+        ordered: fr
+          ? [
+            'sont nominatives et ne sont transférables qu’avec l’approbation du conseil;',
+            'ne donnent pas le droit d’être convoqué à une assemblée générale, d’y assister ou d’y voter, ni d’être éligible à une fonction au sein de la coopérative;',
+            'ne donnent pas le droit d’en obtenir le remboursement ou le rachat avant ' + ps.minYearsBeforeRedemption + ' ans de leur émission;',
+            'font l’objet d’une information annuelle aux titulaires (catégories, valeur, droits et restrictions, demandes de remboursement, politique de rachat);',
+            noInterest
+              ? (ir.finance.municipalNoInterest ? 'ne portent aucun intérêt, quelle que soit la catégorie ou la personne titulaire.' : 'ne portent aucun intérêt lorsqu’elles sont émises aux membres.')
+              : 'portent, le cas échéant, l’intérêt fixé par le conseil dans les limites de la loi.',
+          ]
+          : [
+            'are registered and transferable only with board approval;',
+            'carry no right to be called to, attend or vote at a general meeting, nor to hold office;',
+            'carry no right to redemption before ' + ps.minYearsBeforeRedemption + ' years from issue;',
+            'are subject to annual disclosure to holders;',
+            noInterest ? 'bear no interest.' : 'bear any interest set by the board within the law.',
+          ],
+        note: fr ? ('(' + ps.ref + ')') : null,
+      });
+    }
 
     // Reserves — QC has statutory floors; others keep Core intent without QC %
     if (pack.constraints.reserveMinPercent) {
@@ -442,30 +625,111 @@
       });
     }
 
-    articles.push({
-      n: '3.10',
-      title: fr ? 'Ristournes' : 'Patronage returns',
-      text: fr
-        ? 'Après affectation à la réserve, les trop-perçus peuvent être attribués en ristournes aux membres utilisateurs et travailleurs, au prorata de leurs opérations avec la coopérative. Les membres de soutien n’y ont en principe pas droit.'
-        : 'After the reserve, surplus may return to user and worker members. Supporting members typically have no patronage return.',
-    });
+    var np = C.nonProfit;
+    var mco = C.municipalContractsOption;
+    var municipal = !!(ir.finance.municipalNoInterest && mco && mco.allowed);
+    if (ir.finance.nonProfit && np && np.allowed) {
+      articles.push({
+        n: '3.10',
+        title: fr ? 'Interdiction de ristourne et d’intérêt ; déclaration sans but lucratif' : 'No patronage, no interest; non-profit declaration',
+        text: fr
+          ? 'La coopérative :'
+          : 'The co-operative:',
+        ordered: fr
+          ? [
+            's’interdit d’attribuer une ristourne à ses membres;',
+            ir.finance.municipalNoInterest
+              ? 's’interdit de verser un intérêt sur toute catégorie de parts privilégiées, quelle que soit la personne titulaire;'
+              : 's’interdit de verser un intérêt sur les parts privilégiées émises aux membres;',
+            'se déclare à but non lucratif.',
+          ]
+          : ['forbids itself to allocate patronage returns;', 'forbids itself to pay interest on preferred shares issued to members;', 'declares itself non-profit.'],
+        note: fr
+          ? ('(' + np.ref + (cic.enabled && C.communityInterest ? ' ; obligatoire pour une coopérative exploitée dans l’intérêt d’une collectivité, art. 148 al. 2' : '') + '.) Les trop-perçus sont versés à la réserve générale.'
+            + (municipal ? ' L’interdiction d’intérêt sur toute catégorie de parts privilégiées satisfait aussi la condition des contrats de services municipaux (' + mco.ref + ') ; la désignation par le ministre reste requise.' : ''))
+          : null,
+      });
+    } else if (municipal) {
+      articles.push({
+        n: '3.10',
+        title: fr ? 'Interdiction de ristourne et d’intérêt (contrats municipaux)' : 'No patronage or interest (municipal contracts)',
+        text: fr
+          ? ('La coopérative s’interdit d’attribuer une ristourne ou de verser un intérêt sur toute catégorie de parts privilégiées, sauf à une municipalité, à l’Union des municipalités du Québec ou à la Fédération québécoise des municipalités locales et régionales (FQM) (' + mco.ref + '). La désignation par le ministre reste requise.')
+          : ('The co-operative forbids patronage and interest on any class of preferred shares except to a municipality or municipal federation (' + mco.ref + ').'),
+      });
+    } else if (supportNoPatronage) {
+      articles.push({
+        n: '3.10',
+        title: fr ? 'Ristournes' : 'Patronage returns',
+        text: fr
+          ? ('Après affectation à la réserve, les trop-perçus peuvent être attribués en ristournes aux membres utilisateurs, au prorata de leurs opérations avec la coopérative, et aux membres travailleurs, en fonction du volume de travail effectué. Les membres de soutien n’y ont pas droit (' + C.supportPatronageForbidden.ref + ').')
+          : ('After the reserve, surplus may return to user and worker members. Supporting members have no patronage return (' + C.supportPatronageForbidden.ref + ').'),
+      });
+    } else {
+      articles.push({
+        n: '3.10',
+        title: fr ? 'Ristournes' : 'Patronage returns',
+        text: fr
+          ? 'Après affectation à la réserve, les trop-perçus peuvent être attribués en ristournes aux membres utilisateurs et travailleurs, au prorata de leurs opérations avec la coopérative. Les membres de soutien n’y ont en principe pas droit.'
+          : 'After the reserve, surplus may return to user and worker members. Supporting members typically have no patronage return.',
+      });
+    }
+    var mo = C.memberOperations;
+    if (mo && mo.minPercent) {
+      var multi = ir.identity.coopType === 'multi_stakeholder' && mo.solidaritySeparateCalculation;
+      articles.push({
+        n: '3.10b',
+        title: fr ? 'Opérations avec les membres' : 'Business with members',
+        text: fr
+          ? ('La coopérative effectue avec ses membres au moins ' + mo.minPercent + ' % de ses opérations totales'
+            + (multi ? ', proportion calculée distinctement pour les membres utilisateurs (ventes et revenus de services) et pour les membres travailleurs (rémunérations payées)' : '')
+            + '. Le rapport annuel indique cette proportion.'
+            + (cic.enabled && mo.communityInterestByRegulation ? ' Comme coopérative d’intérêt collectif, la proportion suit les modalités fixées par règlement du gouvernement ; si elle n’est pas atteinte au terme d’un exercice, le rapport annuel en explique les raisons.' : '')
+            + ' (' + mo.ref + ')')
+          : ('The co-operative carries out at least ' + mo.minPercent + '% of its total business with members (' + mo.ref + ').'),
+      });
+    }
 
     articles.push({
       n: '3.11',
       title: fr ? 'Exercice financier' : 'Fiscal year',
       text: fr
-        ? ('L’exercice financier se termine le ' + ir.identity.fiscalYearEnd + '.')
-        : ('Ends on ' + ir.identity.fiscalYearEnd + '.'),
+        ? ('L’exercice financier se termine le ' + orTodo(ir.identity.fiscalYearEnd, fr) + '.')
+        : ('Ends on ' + orTodo(ir.identity.fiscalYearEnd, fr) + '.'),
     });
 
-    articles.push({
-      n: '3.12',
-      title: fr ? 'Liquidation' : 'Wind-up',
-      text: fr
-        ? 'En cas de liquidation, après le paiement des dettes et le remboursement des parts, le solde de la réserve est dévolu selon la loi — jamais partagé entre les membres à titre personnel.'
-        : 'On wind-up, remaining reserve follows the law — not a private split among members.',
-      intentId: 'economy.reserves',
-    });
+    var liq = C.liquidation;
+    if (liq && liq.assetRecipients && liq.assetRecipients.length) {
+      var rec = liq.assetRecipients.map(toPhrase);
+      var last = rec.pop();
+      articles.push({
+        n: '3.12',
+        title: fr ? 'Liquidation' : 'Wind-up',
+        text: fr
+          ? ('En cas de liquidation, une fois les dettes payées et les parts remboursées selon la loi, le solde de l’actif est dévolu ' + (rec.length ? rec.join(', ') + ' ou ' : '') + last + ', par ' + (liq.decision || 'résolution de l’assemblée') + '.' + (liq.defaultRecipient ? ' À défaut de décision, il est dévolu ' + toPhrase(liq.defaultRecipient) + '.' : '') + ' Il n’est jamais partagé entre les membres (' + liq.ref + ').')
+          : ('On wind-up, after debts and shares are paid, the remaining assets go to a co-operative, federation, confederation or the CQCM, failing which to the CQCM (' + liq.ref + ').'),
+        intentId: 'economy.reserves',
+      });
+    } else {
+      articles.push({
+        n: '3.12',
+        title: fr ? 'Liquidation' : 'Wind-up',
+        text: fr
+          ? 'En cas de liquidation, après le paiement des dettes et le remboursement des parts, le solde de la réserve est dévolu selon la loi — jamais partagé entre les membres à titre personnel.'
+          : 'On wind-up, remaining reserve follows the law — not a private split among members.',
+        intentId: 'economy.reserves',
+      });
+    }
+    var med = C.mediationBylaw;
+    if (med && med.required) {
+      articles.push({
+        n: '3.12b',
+        title: fr ? 'Médiation' : 'Mediation',
+        text: fr
+          ? ('La coopérative adopte, dans les ' + med.deadlineMonthsAfterIncorporation + ' mois qui suivent sa constitution, un règlement qui détermine les modalités de recours à la médiation pour régler les différends entre elle et un membre ou un membre auxiliaire (' + med.ref + ').')
+          : ('Within ' + med.deadlineMonthsAfterIncorporation + ' months of incorporation, the co-operative adopts a bylaw setting out mediation for disputes with members (' + med.ref + ').'),
+      });
+    }
 
     articles.push({
       n: '3.13',
@@ -480,16 +744,16 @@
         n: '3.14',
         title: fr ? 'Langue' : 'Language',
         text: fr
-          ? ('La coopérative respecte la Charte de la langue française et les obligations applicables. Langue principale des documents de gouvernance : ' + ir.identity.workingLanguage + '.')
-          : ('Working language of governance documents: ' + ir.identity.workingLanguage + '.'),
+          ? ('La coopérative respecte la Charte de la langue française et les obligations applicables. Langue principale des documents de gouvernance : ' + orTodo(ir.identity.workingLanguage, fr) + '.')
+          : ('Working language of governance documents: ' + orTodo(ir.identity.workingLanguage, fr) + '.'),
       });
     } else {
       articles.push({
         n: '3.14',
         title: fr ? 'Langue' : 'Language',
         text: fr
-          ? ('Langue des documents de gouvernance : ' + ir.identity.workingLanguage + '.')
-          : ('Working language: ' + ir.identity.workingLanguage + '.'),
+          ? ('Langue des documents de gouvernance : ' + orTodo(ir.identity.workingLanguage, fr) + '.')
+          : ('Working language: ' + orTodo(ir.identity.workingLanguage, fr) + '.'),
       });
     }
 
@@ -840,6 +1104,148 @@
     // Core may be stricter than law, never weaker: reserve always required in IR
     if (ir.finance && ir.finance.indivisibleReserve && ir.finance.indivisibleReserve.required === false) {
       issues.push({ level: 'error', guardian: 'Consistency', msg: 'Core forbids disabling indivisible reserves' });
+    }
+    return issues;
+  }
+
+  /**
+   * Règles locales du pack (constraints) : CIC, sans but lucratif, ristournes,
+   * groupes et sièges, dévolution, fondateurs. Valide seulement ; ne réécrit rien.
+   */
+  function legalGuardian(ir, legal) {
+    var issues = [];
+    var pack = getPack(ir._survey.jurKey);
+    var C = pack.constraints || {};
+    var fr = ir.meta.lang === 'fr';
+    function err(code, msg) { issues.push({ level: 'error', guardian: 'Legal', code: code, msg: msg }); }
+    function warn(code, msg) { issues.push({ level: 'warn', guardian: 'Legal', code: code, msg: msg }); }
+    var cic = ir.identity.communityInterest || {};
+    var ci = C.communityInterest;
+    var arts = [];
+    (legal.sections || []).forEach(function (sec) { (sec.articles || []).forEach(function (a) { arts.push(a); }); });
+    function artText(a) { return [a.title, a.text, (a.list || []).join(' '), (a.ordered || []).join(' '), a.note].filter(Boolean).join(' '); }
+
+    // 1. CIC : acronyme réservé, clause de collectivité exigée (art. 16.1, 9 par. 4°)
+    if (ci && ci.allowed) {
+      var acr = ci.acronym || 'CIC';
+      var reAcr = new RegExp('(^|[^A-Za-zÀ-ÿ])' + acr + '([^A-Za-zÀ-ÿ]|$)');
+      var named = reAcr.test(String(ir.identity.legalName || '')) || reAcr.test(String(ir.identity.displayName || ''));
+      if (named && !cic.enabled) {
+        err('CIC_ACRONYM_WITHOUT_CLAUSE', 'Name uses « ' + acr + ' » but the articles do not state a community of interest (' + ci.ref + ')');
+      }
+      if (cic.enabled && ci.requiresCollectivityClause && !cic.collectivity) {
+        err('CIC_COLLECTIVITY_MISSING', 'Community-interest co-operative without the community it serves (' + ci.ref + ')');
+      }
+      if (cic.enabled && ci.forcesNonProfit && !ir.finance.nonProfit) {
+        err('CIC_NOT_NON_PROFIT', 'Community-interest co-operative must forbid patronage and preferred-share interest (' + ci.ref + ')');
+      }
+    } else if (cic.enabled) {
+      err('CIC_NOT_IN_PACK', 'Community-interest option requested but this jurisdiction pack does not provide it');
+    }
+
+    // 2. Ristournes interdites (art. 148) et ristournes aux membres de soutien (art. 226.8)
+    var patronageArticle = arts.some(function (a) { return /peuvent être attribués en ristournes|may return to user and worker/.test(artText(a)); });
+    if (ir.finance.nonProfit && C.nonProfit && C.nonProfit.forbidsPatronage) {
+      if (ir.finance.patronageRequested || ir.finance.patronage.user || ir.finance.patronage.worker || patronageArticle) {
+        err('NON_PROFIT_WITH_PATRONAGE', (cic.enabled ? 'Community-interest' : 'Non-profit') + ' co-operative cannot allocate patronage returns (' + C.nonProfit.ref + ')');
+      }
+    }
+    if (C.supportPatronageForbidden && C.supportPatronageForbidden.value && ir.finance.patronage.support) {
+      err('SUPPORT_PATRONAGE', 'Supporting members cannot receive patronage returns (' + C.supportPatronageForbidden.ref + ')');
+    }
+
+    // 4–5. Groupes et sièges (art. 226.6)
+    if (ir.identity.coopType === 'multi_stakeholder') {
+      var seats = ir.governance.seats;
+      var size = ir.governance.boardSize;
+      if (seats && C.solidarityGroups && C.solidarityGroups.eachGroupElectsDirector) {
+        groupsOf(ir).forEach(function (g) {
+          if (seats[g] === null || seats[g] === undefined || seats[g] < 1) {
+            err('GROUP_WITHOUT_SEAT', 'Member group « ' + g + ' » must elect at least one director (' + C.solidarityGroups.ref + ')');
+          }
+        });
+        var total = 0;
+        Object.keys(seats).forEach(function (k) { if (seats[k]) total += seats[k]; });
+        if (total && total !== size) {
+          warn('SEATS_TOTAL_MISMATCH', 'Seats by group (' + total + ') differ from board size (' + size + ')');
+        }
+      }
+      if (seats && C.supportBoardMax) {
+        var capped = (seats.support || 0) + (seats.external || 0);
+        var max = Math.floor(size / 3);
+        if (capped > max) {
+          err('SUPPORT_SEATS_OVER_THIRD', 'Supporting-member and outside directors: ' + capped + ' of ' + size + ' — at most ' + max + ' (' + C.supportBoardMax.ref + ')');
+        }
+      }
+    }
+
+    // 3. Dévolution (art. 183.10-183.11)
+    var liq = C.liquidation;
+    if (liq && liq.forbiddenPattern) {
+      var reBad = new RegExp(liq.forbiddenPattern, 'i');
+      arts.forEach(function (a) {
+        if (/^(Liquidation|Wind-up)$/.test(a.title || '')) {
+          recipientSegments(a.text).forEach(function (seg) {
+            if (reBad.test(seg)) err('LIQUIDATION_RECIPIENT', 'Remaining assets go to a recipient the law does not allow (' + liq.ref + ')');
+          });
+        }
+      });
+      var survie = ir._survey && ir._survey.survie;
+      if (survie && survie.assetDestination && recipientSegments('dévolu à ' + survie.assetDestination).some(function (x) { return reBad.test(x); })) {
+        err('LIQUIDATION_RECIPIENT', 'Asset destination not allowed by local law (' + liq.ref + ')');
+      }
+    }
+
+    // 14. Minimums légaux (fondateurs)
+    var lm = (pack.formOptions && pack.formOptions.legal_minimums) || {};
+    var nf = ir.members.founders || 0;
+    if (nf && lm.founding_members_min && nf < lm.founding_members_min.value) {
+      warn('FOUNDERS_BELOW_MINIMUM', 'At least ' + lm.founding_members_min.value + ' founders required (' + lm.founding_members_min.article + ')');
+    }
+
+    // 15. Option municipale réservée aux coopératives de solidarité
+    var mco = C.municipalContractsOption;
+    if (ir.finance.municipalNoInterest) {
+      if (!mco || !mco.allowed) warn('MUNICIPAL_OPTION_NOT_IN_PACK', 'Municipal-contracts option not provided by this pack');
+      else if (mco.coopTypes && mco.coopTypes.indexOf(ir.identity.coopType) < 0) warn('MUNICIPAL_OPTION_TYPE', 'Municipal-contracts option applies to multi-stakeholder co-operatives only (' + mco.ref + ')');
+      if (ir.finance.patronageRequested) err('MUNICIPAL_OPTION_WITH_PATRONAGE', 'Municipal-contracts option forbids patronage returns (' + (mco && mco.ref) + ')');
+      if (ir.finance.preferredShares && ir.finance.preferredShares.interest) err('MUNICIPAL_OPTION_WITH_INTEREST', 'Municipal-contracts option forbids interest on any preferred share (' + (mco && mco.ref) + ')');
+    }
+    if (ir.finance.nonProfit && ir.finance.preferredShares && ir.finance.preferredShares.interest && C.nonProfit && C.nonProfit.forbidsPreferredShareInterest) {
+      err('NON_PROFIT_WITH_INTEREST', 'Non-profit co-operative cannot pay interest on members’ preferred shares (' + C.nonProfit.ref + ')');
+    }
+    void fr;
+    return issues;
+  }
+
+  /**
+   * Destinataires nommés dans une clause de dévolution : ce qui suit « dévolu à / va à / remis à »
+   * jusqu'à « , par », « , jamais » ou la fin de la phrase. Les mentions « jamais aux membres » sont ignorées.
+   */
+  function recipientSegments(text) {
+    var out = [];
+    var re = /(?:dévolue?s?|va|vont|remise?s?|go(?:es)?)\s+((?:à|au|aux|to)\s[^.]*?)(?=,\s*(?:par|jamais|never)\b|\.(?:\s|$)|$)/gi;
+    var m;
+    var t = String(text || '').replace(/\([^)]*\)/g, '');
+    while ((m = re.exec(t))) out.push(m[1]);
+    return out;
+  }
+
+  /** 12. Aucune valeur manquante écrite « undefined », « null » ou « NaN » dans les documents. */
+  function missingValueGuardian(doc) {
+    var issues = [];
+    var bad = [];
+    (function walk(v, path) {
+      if (typeof v === 'string') {
+        if (/(^|[\s,:;(])(undefined|null|NaN)([\s,.;:)]|$)/.test(v)) bad.push(path);
+      } else if (Array.isArray(v)) {
+        v.forEach(function (x, i) { walk(x, path + '[' + i + ']'); });
+      } else if (v && typeof v === 'object') {
+        Object.keys(v).forEach(function (k) { if (k !== 'ir' && k !== 'law') walk(v[k], path + '.' + k); });
+      }
+    })(doc.sections || [], 'sections');
+    if (bad.length) {
+      issues.push({ level: 'error', guardian: 'MissingValue', code: 'MISSING_VALUE_RENDERED', msg: 'Missing value rendered as text at ' + bad.slice(0, 5).join(', ') });
     }
     return issues;
   }
@@ -1287,11 +1693,13 @@
     issues = issues.concat(jurisdictionGuardian(ir, legal));
     issues = issues.concat(consistencyGuardian(ir, legal));
     issues = issues.concat(packIsolationGuardian(ir, legal));
+    issues = issues.concat(legalGuardian(ir, legal));
 
     var editorial = editorialPass(legal);
     issues = issues.concat(editorialGuardian(legal, editorial));
     issues = issues.concat(terminologyGuardian(editorial));
     issues = issues.concat(packIsolationGuardian(ir, editorial));
+    issues = issues.concat(missingValueGuardian(editorial));
 
     var presentation = toPresentation(editorial);
     var hardFail = issues.some(function (i) { return i.level === 'error'; });
@@ -1329,6 +1737,8 @@
       packIsolation: packIsolationGuardian,
       terminology: terminologyGuardian,
       editorial: editorialGuardian,
+      legal: legalGuardian,
+      missingValue: missingValueGuardian,
     },
   };
 })(typeof window !== 'undefined' ? window : globalThis);
