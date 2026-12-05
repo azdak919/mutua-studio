@@ -5,8 +5,8 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "25bf147b581a924ff18d27720ea31412ecd0af19",
-  "generatedAt": "2026-10-30T22:57:36Z",
+  "sourceCommit": "fa06e743ee52a287784868a3920e830a50bf1830",
+  "generatedAt": "2026-12-05T08:49:44Z",
   "lastVerified": null,
   "status": "live",
   "path": "CA/QC",
@@ -44,7 +44,100 @@
     "solidarityMinClasses": 2,
     "supportBoardMaxThird": true,
     "reserveMinPercent": 10,
-    "languageCharter": true
+    "languageCharter": true,
+    "communityInterest": {
+      "allowed": true,
+      "acronym": "CIC",
+      "requiresCollectivityClause": true,
+      "forcesNonProfit": true,
+      "ref": "art. 3 al. 2, art. 9 par. 4°, art. 16.1, art. 148 al. 2"
+    },
+    "nonProfit": {
+      "allowed": true,
+      "forbidsPatronage": true,
+      "forbidsPreferredShareInterest": true,
+      "ref": "art. 148 al. 1"
+    },
+    "supportPatronageForbidden": {
+      "value": true,
+      "ref": "art. 226.8 al. 3"
+    },
+    "solidarityGroups": {
+      "userSubgroups": [
+        "producer",
+        "consumer"
+      ],
+      "eachGroupElectsDirector": true,
+      "ref": "art. 226.1 par. 1°, art. 226.6 al. 1, art. 83"
+    },
+    "supportBoardMax": {
+      "fraction": "1/3",
+      "rounding": "floor",
+      "counts": [
+        "support",
+        "art81_al2_par1",
+        "art81_1"
+      ],
+      "appliesTo": [
+        "board",
+        "executive_committee",
+        "board_committees"
+      ],
+      "ref": "art. 226.6 al. 3, art. 107 al. 3, art. 108.1 al. 2"
+    },
+    "liquidation": {
+      "assetRecipients": [
+        "une coopérative",
+        "une fédération",
+        "une confédération",
+        "le Conseil québécois de la coopération et de la mutualité (CQCM)"
+      ],
+      "defaultRecipient": "le Conseil québécois de la coopération et de la mutualité (CQCM)",
+      "decision": "résolution adoptée à la majorité des voix exprimées des membres ou représentants présents",
+      "allowedPattern": "coop[ée]rati|f[ée]d[ée]ration|conf[ée]d[ée]ration|CQCM|Conseil qu[ée]b[ée]cois de la coop[ée]ration",
+      "forbiddenPattern": "organisme|OBNL|OSBL|sans but lucratif|but non lucratif|fondation|association|finalit[ée] comparable|membres",
+      "ref": "art. 183.10, art. 183.11"
+    },
+    "mediationBylaw": {
+      "required": true,
+      "deadlineMonthsAfterIncorporation": 12,
+      "transition": {
+        "incorporatedBefore": "2026-02-24",
+        "adoptBefore": "2027-02-24",
+        "excludes": "coopérative d’habitation",
+        "ref": "L.Q. 2026, c. 1, art. 171"
+      },
+      "ref": "art. 54.1"
+    },
+    "memberOperations": {
+      "minPercent": 50,
+      "solidaritySeparateCalculation": true,
+      "communityInterestByRegulation": true,
+      "ref": "art. 128.1 ; Règlement d’application (RLRQ, c. C-67.2, r. 1), art. 16 et 17"
+    },
+    "preferredShares": {
+      "requiresBylaw": true,
+      "registered": true,
+      "transferRequiresBoardApproval": true,
+      "noMeetingOrVotingRights": true,
+      "minYearsBeforeRedemption": 3,
+      "annualDisclosure": true,
+      "securitiesLaw": "Loi sur les valeurs mobilières (chapitre V-1.1)",
+      "ref": "art. 46, art. 48, art. 49, art. 49.5"
+    },
+    "qualifyingShareRedemption": {
+      "subjectToSolvency": true,
+      "ref": "art. 38, art. 38.1"
+    },
+    "municipalContractsOption": {
+      "allowed": true,
+      "coopTypes": [
+        "multi_stakeholder"
+      ],
+      "clause": "s’interdire d’attribuer une ristourne ou de verser un intérêt sur toute catégorie de parts privilégiées, sauf à une municipalité, à l’Union des municipalités du Québec ou à la Fédération québécoise des municipalités locales et régionales (FQM)",
+      "requiresMinisterialDesignation": true,
+      "ref": "Loi sur les cités et villes (RLRQ, c. C-19), art. 573.3 al. 1 par. 2.2° et art. 573.3.5"
+    }
   },
   "formOptions": {
     "schema_version": "1.0",
@@ -150,7 +243,100 @@
       "solidarityMinClasses": 2,
       "supportBoardMaxThird": true,
       "reserveMinPercent": 10,
-      "languageCharter": true
+      "languageCharter": true,
+      "communityInterest": {
+        "allowed": true,
+        "acronym": "CIC",
+        "requiresCollectivityClause": true,
+        "forcesNonProfit": true,
+        "ref": "art. 3 al. 2, art. 9 par. 4°, art. 16.1, art. 148 al. 2"
+      },
+      "nonProfit": {
+        "allowed": true,
+        "forbidsPatronage": true,
+        "forbidsPreferredShareInterest": true,
+        "ref": "art. 148 al. 1"
+      },
+      "supportPatronageForbidden": {
+        "value": true,
+        "ref": "art. 226.8 al. 3"
+      },
+      "solidarityGroups": {
+        "userSubgroups": [
+          "producer",
+          "consumer"
+        ],
+        "eachGroupElectsDirector": true,
+        "ref": "art. 226.1 par. 1°, art. 226.6 al. 1, art. 83"
+      },
+      "supportBoardMax": {
+        "fraction": "1/3",
+        "rounding": "floor",
+        "counts": [
+          "support",
+          "art81_al2_par1",
+          "art81_1"
+        ],
+        "appliesTo": [
+          "board",
+          "executive_committee",
+          "board_committees"
+        ],
+        "ref": "art. 226.6 al. 3, art. 107 al. 3, art. 108.1 al. 2"
+      },
+      "liquidation": {
+        "assetRecipients": [
+          "une coopérative",
+          "une fédération",
+          "une confédération",
+          "le Conseil québécois de la coopération et de la mutualité (CQCM)"
+        ],
+        "defaultRecipient": "le Conseil québécois de la coopération et de la mutualité (CQCM)",
+        "decision": "résolution adoptée à la majorité des voix exprimées des membres ou représentants présents",
+        "allowedPattern": "coop[ée]rati|f[ée]d[ée]ration|conf[ée]d[ée]ration|CQCM|Conseil qu[ée]b[ée]cois de la coop[ée]ration",
+        "forbiddenPattern": "organisme|OBNL|OSBL|sans but lucratif|but non lucratif|fondation|association|finalit[ée] comparable|membres",
+        "ref": "art. 183.10, art. 183.11"
+      },
+      "mediationBylaw": {
+        "required": true,
+        "deadlineMonthsAfterIncorporation": 12,
+        "transition": {
+          "incorporatedBefore": "2026-02-24",
+          "adoptBefore": "2027-02-24",
+          "excludes": "coopérative d’habitation",
+          "ref": "L.Q. 2026, c. 1, art. 171"
+        },
+        "ref": "art. 54.1"
+      },
+      "memberOperations": {
+        "minPercent": 50,
+        "solidaritySeparateCalculation": true,
+        "communityInterestByRegulation": true,
+        "ref": "art. 128.1 ; Règlement d’application (RLRQ, c. C-67.2, r. 1), art. 16 et 17"
+      },
+      "preferredShares": {
+        "requiresBylaw": true,
+        "registered": true,
+        "transferRequiresBoardApproval": true,
+        "noMeetingOrVotingRights": true,
+        "minYearsBeforeRedemption": 3,
+        "annualDisclosure": true,
+        "securitiesLaw": "Loi sur les valeurs mobilières (chapitre V-1.1)",
+        "ref": "art. 46, art. 48, art. 49, art. 49.5"
+      },
+      "qualifyingShareRedemption": {
+        "subjectToSolvency": true,
+        "ref": "art. 38, art. 38.1"
+      },
+      "municipalContractsOption": {
+        "allowed": true,
+        "coopTypes": [
+          "multi_stakeholder"
+        ],
+        "clause": "s’interdire d’attribuer une ristourne ou de verser un intérêt sur toute catégorie de parts privilégiées, sauf à une municipalité, à l’Union des municipalités du Québec ou à la Fédération québécoise des municipalités locales et régionales (FQM)",
+        "requiresMinisterialDesignation": true,
+        "ref": "Loi sur les cités et villes (RLRQ, c. C-19), art. 573.3 al. 1 par. 2.2° et art. 573.3.5"
+      }
     },
     "mission_legal_note": "En droit québécois, ce but constitue l’« objet » de la coopérative au sens de la Loi sur les coopératives (C-67.2).",
     "registry_label": "Registraire des entreprises du Québec (REQ)",
@@ -335,7 +521,17 @@
         {
           "id": "user",
           "label": "Membres utilisateurs",
-          "description": "Utilisent les biens ou services de la coopérative."
+          "description": "Utilisent les biens ou services de la coopérative, en tant que producteurs ou consommateurs (deux groupes distincts, art. 226.6).",
+          "subgroups": [
+            {
+              "id": "producer",
+              "label": "Utilisateurs producteurs"
+            },
+            {
+              "id": "consumer",
+              "label": "Utilisateurs consommateurs"
+            }
+          ]
         },
         {
           "id": "worker",
@@ -345,7 +541,7 @@
         {
           "id": "supporting",
           "label": "Membres de soutien",
-          "description": "Intérêt dans l'objet ; pas de ristourne ; minoritaires si fondateurs."
+          "description": "Intérêt dans l'objet ; aucune ristourne (art. 226.8) ; minoritaires si fondateurs (art. 226.1.2) ; au plus le tiers du conseil (art. 226.6)."
         }
       ],
       "minimum_required_solidarity": 2
@@ -404,11 +600,19 @@
       },
       "founding_members_min": {
         "value": 5,
-        "article": "Art. 6"
+        "article": "Art. 7"
       },
       "board_min_seats": {
         "value": 3,
         "article": "Art. 80"
+      },
+      "solidarity_min_member_classes": {
+        "value": 2,
+        "article": "Art. 226.1"
+      },
+      "solidarity_support_founders_minority": {
+        "value": true,
+        "article": "Art. 226.1.2"
       }
     },
     "board_roles": {
@@ -572,5 +776,5 @@
       "form_options": true
     }
   },
-  "contentHash": "sha256:c757ed9ca41609f281cca078a18d5cee58bca8243d174bee31b5b1a6c7608f53"
+  "contentHash": "sha256:4823f595888cd309ce38bc0dc71347cb3c2519bb1671ebd7bd7f821b36f5042a"
 }
