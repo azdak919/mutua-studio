@@ -270,6 +270,9 @@ test('survival defaults: asset lock cites the local law where it sets the rule',
   assert.match(SV.assetLockSentence(SV.resolve('ie'), false), /s\. 58/);
   assert.strictEqual(SV.resolve('gr').lawRef.en, 'Law 1667/1986, art. 9');
   assert.match(SV.assetLockSentence(SV.resolve('hu'), false), /3:334\(2\)/);
+  assert.match(SV.assetLockSentence(SV.resolve('hu'), false), /conversion into a business company/);
+  assert.match(SV.support('hu').name, /OSZT/);
+  assert.strictEqual(SV.LAW.hu, undefined);
   assert.match(SV.assetLockSentence(SV.resolve('lu'), true), /812-6/);
   assert.match(SV.assetLockSentence(SV.resolve('mt'), false), /105\(3\)/);
   assert.match(SV.assetLockSentence(SV.resolve('nl'), false), /23b\(1\)/);
