@@ -2,7 +2,8 @@ name: Alerte ntfy
 
 # Envoie une notification ntfy quand un workflow échoue sur main.
 # « Alerte ntfy » n'est pas dans la liste : ce workflow ne se déclenche pas lui-même.
-# Un seul curl, au plus 2 minutes, pour économiser les minutes Actions.
+# Un seul curl, au plus 2 minutes. Runner auto-hébergé : les dépôts privés ne consomment
+# aucune minute incluse, et l'alerte part même quand le quota mensuel est épuisé.
 on:
   workflow_run:
     workflows:
@@ -19,7 +20,7 @@ permissions: {}
 jobs:
   alerte:
     if: github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.head_branch == 'main'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, mutua]
     timeout-minutes: 2
     steps:
       - name: Envoyer la notification ntfy
