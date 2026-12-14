@@ -5,9 +5,9 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "13cbbd3fb549b0bddc27db0d3d387543aa2587a6",
-  "generatedAt": "2026-10-29T17:47:49Z",
-  "lastVerified": null,
+  "sourceCommit": "90ab5f4d4aedd6c6b4f7060fddb1e7519efd7e89",
+  "generatedAt": "2026-12-14T15:26:45Z",
+  "lastVerified": "2026-12-14",
   "status": "scaffold",
   "path": "LT",
   "id": "LT",
@@ -17,15 +17,15 @@
   "countryName": "Lithuania",
   "countryName_en": "Lithuania",
   "law": {
-    "name": "Lietuvos Respublikos kooperatinių bendrovių (kooperatyvų) įstatymas — Law on Cooperative Societies",
-    "source_url": "https://e-seimas.lrs.lt/",
+    "name": "Lietuvos Respublikos kooperatinių bendrovių (kooperatyvų) įstatymas",
+    "source_url": "https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/TAIS.5474",
     "registry": "Local co-operative registry (verify)",
-    "citation": "Nr. I-164"
+    "citation": "Nr. I-164, suvestinė redakcija galiojanti nuo 2025-07-01"
   },
   "legalSources": [
     {
-      "name": "Lietuvos Respublikos kooperatinių bendrovių (kooperatyvų) įstatymas — Law on Cooperative Societies",
-      "url": "https://e-seimas.lrs.lt/"
+      "name": "Lietuvos Respublikos kooperatinių bendrovių (kooperatyvų) įstatymas",
+      "url": "https://e-seimas.lrs.lt/portal/legalAct/lt/TAD/TAIS.5474"
     }
   ],
   "lexicon": {
@@ -77,63 +77,13 @@
     ],
     "cooperative_types": [
       {
-        "id": "worker",
-        "label": "Worker co-operative",
-        "label_fr": "Coopérative de travailleurs",
-        "ir": "worker",
-        "hint": "Members work in the co-operative.",
-        "defaultMembers": {
-          "user": false,
-          "worker": true,
-          "support": false
-        },
-        "memberMode": "worker_only"
-      },
-      {
-        "id": "consumer",
-        "label": "Consumer / user co-operative",
-        "label_fr": "Coopérative de consommateurs",
-        "ir": "consumer",
-        "hint": "Members use the co-operative's goods or services.",
-        "defaultMembers": {
-          "user": true,
-          "worker": false,
-          "support": false
-        },
-        "memberMode": "user_only"
-      },
-      {
-        "id": "multi",
-        "label": "Multi-stakeholder co-operative",
-        "label_fr": "Coopérative multi-parties",
-        "ir": "multi_stakeholder",
-        "hint": "Several member classes share governance.",
-        "defaultMembers": {
-          "user": true,
-          "worker": true,
-          "support": false
-        },
-        "memberMode": "multi"
-      },
-      {
-        "id": "producer",
-        "label": "Producer co-operative",
-        "label_fr": "Coopérative de producteurs",
-        "ir": "producer",
-        "hint": "Members are independent producers using shared services.",
-        "defaultMembers": {
-          "user": true,
-          "worker": false,
-          "support": false
-        },
-        "memberMode": "user_only"
-      },
-      {
-        "id": "other",
-        "label": "Other co-operative form",
-        "label_fr": "Autre forme coopérative",
+        "id": "kooperatine-bendrove",
+        "label": "Cooperative company (kooperatinė bendrovė)",
+        "label_fr": "Société coopérative (kooperatinė bendrovė)",
+        "label_lt": "Kooperatinė bendrovė (kooperatyvas)",
         "ir": "other",
-        "hint": "Local statute may define additional forms.",
+        "hint": "Single legal form. At least five members. Agricultural or forest recognition is a status, not another form.",
+        "legal_reference": "Kooperatinių bendrovių (kooperatyvų) įstatymas, 2 str. 2 d. ir 3 str.",
         "defaultMembers": {
           "user": true,
           "worker": false,
@@ -154,63 +104,13 @@
   },
   "types": [
     {
-      "id": "worker",
-      "label": "Worker co-operative",
-      "label_fr": "Coopérative de travailleurs",
-      "ir": "worker",
-      "hint": "Members work in the co-operative.",
-      "defaultMembers": {
-        "user": false,
-        "worker": true,
-        "support": false
-      },
-      "memberMode": "worker_only"
-    },
-    {
-      "id": "consumer",
-      "label": "Consumer / user co-operative",
-      "label_fr": "Coopérative de consommateurs",
-      "ir": "consumer",
-      "hint": "Members use the co-operative's goods or services.",
-      "defaultMembers": {
-        "user": true,
-        "worker": false,
-        "support": false
-      },
-      "memberMode": "user_only"
-    },
-    {
-      "id": "multi",
-      "label": "Multi-stakeholder co-operative",
-      "label_fr": "Coopérative multi-parties",
-      "ir": "multi_stakeholder",
-      "hint": "Several member classes share governance.",
-      "defaultMembers": {
-        "user": true,
-        "worker": true,
-        "support": false
-      },
-      "memberMode": "multi"
-    },
-    {
-      "id": "producer",
-      "label": "Producer co-operative",
-      "label_fr": "Coopérative de producteurs",
-      "ir": "producer",
-      "hint": "Members are independent producers using shared services.",
-      "defaultMembers": {
-        "user": true,
-        "worker": false,
-        "support": false
-      },
-      "memberMode": "user_only"
-    },
-    {
-      "id": "other",
-      "label": "Other co-operative form",
-      "label_fr": "Autre forme coopérative",
+      "id": "kooperatine-bendrove",
+      "label": "Cooperative company (kooperatinė bendrovė)",
+      "label_fr": "Société coopérative (kooperatinė bendrovė)",
+      "label_lt": "Kooperatinė bendrovė (kooperatyvas)",
       "ir": "other",
-      "hint": "Local statute may define additional forms.",
+      "hint": "Single legal form. At least five members. Agricultural or forest recognition is a status, not another form.",
+      "legal_reference": "Kooperatinių bendrovių (kooperatyvų) įstatymas, 2 str. 2 d. ir 3 str.",
       "defaultMembers": {
         "user": true,
         "worker": false,
@@ -228,7 +128,7 @@
     "agricultural": "Agricultural",
     "purchasing": "Purchasing",
     "general": "Co-operative",
-    "other": "Other co-operative form"
+    "other": "Cooperative company (kooperatinė bendrovė)"
   },
   "missionLegalNote": "",
   "examples": {
@@ -240,9 +140,9 @@
     "activity": "local services"
   },
   "coverage": {
-    "has_concordance": false,
-    "has_statuts": false,
-    "has_intent_map": false,
+    "has_concordance": true,
+    "has_statuts": true,
+    "has_intent_map": true,
     "has_form_options": true
   },
   "templates": {},
@@ -280,15 +180,15 @@
     "missing": []
   },
   "depthSignal": {
-    "label": "base",
-    "label_fr": "structure de base",
-    "label_en": "base structure",
+    "label": "enriched",
+    "label_fr": "données locales enrichies",
+    "label_en": "locally enriched data",
     "signals": {
-      "concordance": false,
-      "statuts": false,
-      "intent_map": false,
+      "concordance": true,
+      "statuts": true,
+      "intent_map": true,
       "form_options": true
     }
   },
-  "contentHash": "sha256:b0b5157304aa35e7d7739b910132dc9239c2d79935c64f28c9b1edad4a528f60"
+  "contentHash": "sha256:fbdf7aa5f68b96182bccf8595acedfdfbb7c517fdc8cfdaae4817d3dc75b46de"
 }
