@@ -290,6 +290,13 @@ test('survival defaults: asset lock cites the local law where it sets the rule',
   assert.ok(SV.LAW.is.capByLaw);
   assert.match(SV.assetLockSentence(SV.resolve('lv'), false), /82\(1\)/);
   assert.strictEqual(SV.LAW.lv, undefined);
+  assert.match(SV.assetLockSentence(SV.resolve('lt'), false), /21\(5\)\(8\)/);
+  assert.match(SV.assetLockSentence(SV.resolve('lt'), false), /12\(1\)/);
+  assert.match(SV.support('lt').name, /Lietkoopsąjunga/);
+  assert.strictEqual(SV.support('lt').url, 'https://www.lvks.lt/');
+  assert.strictEqual(SV.LAW.lt.pct, 5);
+  assert.strictEqual(SV.resolve('lt').reservePct, 10);
+  assert.strictEqual(SV.resolve('lt').reserveCap, 'half');
 });
 
 test('survival defaults: reserve minimums for HR and CY', () => {
