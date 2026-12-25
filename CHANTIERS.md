@@ -10,7 +10,7 @@ Fichier de passation entre IA (Claude Code, Codex, Cursor, OpenCode…). Détail
 - Suisse (CO art. 828 ss., statuts de/fr/it) et Portugal (Código Cooperativo) : règles de la loi propre, e2e national-eu — https://github.com/azdak919/mutua-jurisdictions/issues/921
 - [Espagne : 17 communautés autonomes, statuts selon la loi propre (catalan pas encore prêt)](https://github.com/azdak919/mutua-jurisdictions/issues/919)
 - [SCE selon l'État du siège (`seat`) : DE, ES, NL faits ; IT non sourcée](https://github.com/azdak919/mutua-studio/issues/240)
-- [Texas : conseil sous le minimum légal de 5](https://github.com/azdak919/mutua-studio/issues/241)
+- [Texas : conseil sous le minimum légal de 5 — réglé (plancher légal maintenu à ≥ 5, option < minimum désactivée, avertissement et test e2e 3 fondateurs)](https://github.com/azdak919/mutua-studio/issues/241)
 - [Équateur : statuts en espagnol (en cours)](https://github.com/azdak919/mutua-studio/issues/242)
 - [Québec PL 111 : compilateur et gouvernance fusionnés (#280) ; pack ca-qc en ligne (#281, sha256:4823f595…) ; restent les champs du formulaire](https://github.com/azdak919/mutua-jurisdictions/issues/949)
 

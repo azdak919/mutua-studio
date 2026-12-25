@@ -292,6 +292,7 @@
           <label class="field-label" for="fondateurs">Founding members (one per line: name; shares)</label>
           <textarea id="fondateurs" rows="4" class="form-input" placeholder="Name; 1"></textarea>
           <p class="field-hint">They sign the founding documents. The board keeps at least two members outside it, or a single administrator where the law allows it.</p>
+          <p id="board-min-warning" class="coherence-box mt-3" role="alert" hidden></p>
         </div>
         <div class="q-block">
           <p class="q-block__title">How many directors do you expect?</p>
@@ -956,6 +957,61 @@ window.addEventListener('DOMContentLoaded', function () {
     var t = l && l.querySelector('.choice-card__label');
     return t ? t.textContent.trim() : '';
   }
+  function syncBoardMinimumUI() {
+    var warn = document.getElementById('board-min-warning');
+    try {
+      var jur = new URLSearchParams(location.search).get('jur');
+      if (!window.MutuaLegal || !jur) return;
+      var mins = MutuaLegal.minimumsFor(jur);
+      var lawMin = (mins && mins.board_min_seats && mins.board_min_seats.value) || 3;
+      var radios = document.querySelectorAll('input[name="nb-admin-choice"]');
+      var selected = document.querySelector('input[name="nb-admin-choice"]:checked');
+      var sel = document.getElementById('nb-admin');
+      radios.forEach(function (r) {
+        var v = parseInt(r.value, 10) || 0;
+        var tooSmall = v < lawMin;
+        r.disabled = tooSmall;
+        var card = r.closest('.choice-card');
+        if (card) card.classList.toggle('is-disabled', tooSmall);
+      });
+      if (selected && selected.disabled) {
+        var firstOk = Array.from(radios).find(function (r) { return !r.disabled; });
+        if (firstOk) {
+          firstOk.checked = true;
+          radios.forEach(function (r) {
+            var card = r.closest('.choice-card');
+            if (card) card.classList.toggle('is-selected', r === firstOk);
+          });
+          if (sel) sel.value = firstOk.value;
+        }
+      }
+      if (!warn) return;
+      var n = MutuaLegal.parseFounders(textOf('fondateurs')).length;
+      var want = textOf('nb-admin');
+      var plan = MutuaLegal.boardPlan(mins, n, want);
+      if (plan.belowLegalMin) {
+        var fr = uiIsFr();
+        var missing = plan.minSeats - plan.founders;
+        var ref = plan.article ? ' (' + plan.article + ')' : '';
+        warn.textContent = fr
+          ? 'Le conseil exige au moins ' + plan.minSeats + ' administrateurs' + ref + '. Avec ' + plan.founders + ' fondateurs inscrits, ajoutez au moins ' + missing + ' membre(s) avant l’immatriculation.'
+          : 'The board requires at least ' + plan.minSeats + ' directors' + ref + '. With ' + plan.founders + ' founding members listed, add at least ' + missing + ' more before filing.';
+        warn.hidden = false;
+      } else {
+        warn.textContent = '';
+        warn.hidden = true;
+      }
+    } catch (e) {}
+  }
+  var fondEl = document.getElementById('fondateurs');
+  if (fondEl) fondEl.addEventListener('input', syncBoardMinimumUI);
+  document.querySelectorAll('input[name="nb-admin-choice"]').forEach(function (r) {
+    r.addEventListener('change', syncBoardMinimumUI);
+  });
+  new MutationObserver(syncBoardMinimumUI).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  new MutationObserver(syncBoardMinimumUI).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  syncBoardMinimumUI();
+
   // Sièges réellement retenus (minimum légal, et des membres restent hors du conseil).
   function effectiveSeats() {
     var want = textOf('nb-admin');
