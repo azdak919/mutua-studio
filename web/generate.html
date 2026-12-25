@@ -226,6 +226,21 @@
           <textarea id="mission-preview" class="form-input input" rows="4" readonly
             placeholder="Generated from your activity and chosen type."></textarea>
         </div>
+        <div class="q-block" id="pl111-status-block" hidden>
+          <div id="pl111-cic-row" hidden>
+            <label class="check-row"><input type="checkbox" id="opt-cic"> <span><strong>Community-interest co-operative (CIC)</strong></span></label>
+            <div class="mt-3" id="cic-collectivity-row" hidden>
+              <label class="field-label" for="cic-collectivity">Community served</label>
+              <input type="text" id="cic-collectivity" class="form-input input" placeholder="e.g. residents of the Saint-Sauveur district">
+            </div>
+          </div>
+          <div id="pl111-nonprofit-row" class="mt-3" hidden>
+            <label class="check-row"><input type="checkbox" id="opt-non-profit"> <span><strong>Non-profit co-operative (no patronage returns)</strong></span></label>
+          </div>
+          <div id="pl111-municipal-row" class="mt-3" hidden>
+            <label class="check-row"><input type="checkbox" id="opt-municipal"> <span><strong>No interest on any preferred shares (municipal contracts)</strong></span></label>
+          </div>
+        </div>
       </div>
       </section>
 
@@ -244,6 +259,11 @@
             <input type="checkbox" id="membres-utilisateurs">
             <input type="checkbox" id="membres-travailleurs" checked>
             <input type="checkbox" id="membres-soutien">
+          </div>
+          <div class="mt-4" id="pl111-user-subgroups" hidden>
+            <p class="q-block__title">User member groups</p>
+            <label class="check-row"><input type="checkbox" id="sub-producers" checked> <span>Producer members</span></label>
+            <label class="check-row"><input type="checkbox" id="sub-consumers" checked> <span>Consumer members</span></label>
           </div>
         </div>
       </div>
@@ -331,6 +351,31 @@
             <option value="7">7</option>
             <option value="9">9</option>
           </select>
+        </div>
+        <div class="q-block" id="pl111-seat-alloc" hidden>
+          <p class="q-block__title">Board seats by member group</p>
+          <div class="form-grid form-grid--2">
+            <div id="seat-wrap-producers" hidden>
+              <label class="field-label" for="seats-producers">Producer seats</label>
+              <input type="number" id="seats-producers" min="0" max="15" class="form-input input" placeholder="1">
+            </div>
+            <div id="seat-wrap-consumers" hidden>
+              <label class="field-label" for="seats-consumers">Consumer seats</label>
+              <input type="number" id="seats-consumers" min="0" max="15" class="form-input input" placeholder="1">
+            </div>
+            <div id="seat-wrap-workers" hidden>
+              <label class="field-label" for="seats-workers">Worker seats</label>
+              <input type="number" id="seats-workers" min="0" max="15" class="form-input input" placeholder="1">
+            </div>
+            <div id="seat-wrap-support" hidden>
+              <label class="field-label" for="seats-support">Supporting member seats</label>
+              <input type="number" id="seats-support" min="0" max="15" class="form-input input" placeholder="0">
+            </div>
+            <div id="seat-wrap-external">
+              <label class="field-label" for="seats-external">Outside director seats</label>
+              <input type="number" id="seats-external" min="0" max="15" class="form-input input" placeholder="0">
+            </div>
+          </div>
         </div>
         <div class="q-block" id="gov-roles">
           <p class="q-block__title">Board role titles</p>
@@ -1045,6 +1090,98 @@ window.addEventListener('DOMContentLoaded', function () {
     new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+<script>
+(function () {
+  function activePack() {
+    var jur = '';
+    try { jur = (new URLSearchParams(location.search)).get('jur') || ''; } catch (e) {}
+    var PL = window.MutuaPackLoader;
+    var k = PL && PL.resolveLeafId ? PL.resolveLeafId(jur) : String(jur || '').toLowerCase();
+    return (window.MutuaRuntimePacks && (window.MutuaRuntimePacks[k] || window.MutuaRuntimePacks[jur])) || null;
+  }
+  function isSolidarity(pack) {
+    var sel = document.getElementById('coop-type');
+    var v = sel ? sel.value : '';
+    var opt = sel && sel.selectedOptions && sel.selectedOptions[0];
+    var ir = (opt && opt.dataset && opt.dataset.ir) || '';
+    if (ir === 'multi_stakeholder' || v === 'solidarite') return true;
+    var types = (pack && pack.types) || [];
+    var t = types.find(function (x) { return x.id === v; });
+    return !!(t && t.ir === 'multi_stakeholder');
+  }
+  function syncPl111UI() {
+    var pack = activePack();
+    var C = (pack && pack.constraints) || {};
+    var sol = isSolidarity(pack);
+
+    var ci = C.communityInterest && C.communityInterest.allowed;
+    var np = C.nonProfit && C.nonProfit.allowed;
+    var mc = !!(C.municipalContractsOption && C.municipalContractsOption.allowed && sol);
+
+    var statusBlock = document.getElementById('pl111-status-block');
+    var cicRow = document.getElementById('pl111-cic-row');
+    var npRow = document.getElementById('pl111-nonprofit-row');
+    var mcRow = document.getElementById('pl111-municipal-row');
+    var cicCb = document.getElementById('opt-cic');
+    var npCb = document.getElementById('opt-non-profit');
+    var colRow = document.getElementById('cic-collectivity-row');
+
+    if (statusBlock) statusBlock.hidden = !(ci || np || mc);
+    if (cicRow) cicRow.hidden = !ci;
+    if (npRow) npRow.hidden = !np;
+    if (mcRow) mcRow.hidden = !mc;
+
+    var cicOn = !!(ci && cicCb && cicCb.checked);
+    if (colRow) colRow.hidden = !cicOn;
+    if (npCb) {
+      if (cicOn && C.communityInterest && C.communityInterest.forcesNonProfit) {
+        npCb.checked = true;
+        npCb.disabled = true;
+      } else {
+        npCb.disabled = false;
+      }
+    }
+
+    var sg = C.solidarityGroups || {};
+    var hasUsers = !!(document.getElementById('membres-utilisateurs') && document.getElementById('membres-utilisateurs').checked);
+    var hasWorkers = !!(document.getElementById('membres-travailleurs') && document.getElementById('membres-travailleurs').checked);
+    var hasSupport = !!(document.getElementById('membres-soutien') && document.getElementById('membres-soutien').checked);
+
+    var subBox = document.getElementById('pl111-user-subgroups');
+    var showSub = !!(sol && hasUsers && sg.userSubgroups && sg.userSubgroups.length);
+    if (subBox) subBox.hidden = !showSub;
+
+    var prodOn = showSub ? !!(document.getElementById('sub-producers') && document.getElementById('sub-producers').checked) : false;
+    var consOn = showSub ? !!(document.getElementById('sub-consumers') && document.getElementById('sub-consumers').checked) : false;
+
+    var seatBox = document.getElementById('pl111-seat-alloc');
+    var showSeats = !!(sol && sg.eachGroupElectsDirector);
+    if (seatBox) seatBox.hidden = !showSeats;
+    var wProd = document.getElementById('seat-wrap-producers');
+    var wCons = document.getElementById('seat-wrap-consumers');
+    var wWork = document.getElementById('seat-wrap-workers');
+    var wSupp = document.getElementById('seat-wrap-support');
+    if (wProd) wProd.hidden = !prodOn;
+    if (wCons) wCons.hidden = !consOn;
+    if (wWork) wWork.hidden = !hasWorkers;
+    if (wSupp) wSupp.hidden = !hasSupport;
+  }
+  function bind() {
+    ['coop-type', 'opt-cic', 'opt-non-profit', 'opt-municipal', 'membres-utilisateurs', 'membres-travailleurs', 'membres-soutien', 'sub-producers', 'sub-consumers']
+      .forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.addEventListener('change', syncPl111UI);
+      });
+    var mc = document.getElementById('membres-choices');
+    if (mc) mc.addEventListener('change', syncPl111UI);
+    var tc = document.getElementById('coop-type-choices');
+    if (tc) tc.addEventListener('change', syncPl111UI);
+    new MutationObserver(syncPl111UI).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    syncPl111UI();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind); else bind();
 })();
 </script>
 </body>

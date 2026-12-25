@@ -56,7 +56,21 @@
     "Start a co-operative | Mutua": "협동조합 설립하기 | Mutua",
     "Continue →": "계속 →",
     "← Back": "← 이전",
-    "← Home": "← 홈"
+    "← Home": "← 홈",
+    "Community-interest co-operative (CIC)": "지역공익 협동조합 (CIC)",
+    "Community served": "대상 지역사회",
+    "e.g. residents of the Saint-Sauveur district": "예: 생소뵈르 지역 주민",
+    "Non-profit co-operative (no patronage returns)": "비영리 협동조합 (이용고배당 없음)",
+    "No interest on any preferred shares (municipal contracts)": "우선출자 이자 지급 금지 (지자체 계약)",
+    "User member groups": "이용자 조합원 그룹",
+    "Producer members": "생산자 조합원",
+    "Consumer members": "소비자 조합원",
+    "Board seats by member group": "조합원 그룹별 이사 의석",
+    "Producer seats": "생산자 의석",
+    "Consumer seats": "소비자 의석",
+    "Worker seats": "직원 의석",
+    "Supporting member seats": "후원 조합원 의석",
+    "Outside director seats": "사외이사 의석"
   };
   var STEP = "{b}단계 중 {a}단계";
   R.ko = [

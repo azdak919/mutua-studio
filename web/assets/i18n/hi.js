@@ -56,7 +56,21 @@
     "Start a co-operative | Mutua": "सहकारी समिति बनाएँ | Mutua",
     "Continue →": "आगे बढ़ें →",
     "← Back": "← पीछे",
-    "← Home": "← मुखपृष्ठ"
+    "← Home": "← मुखपृष्ठ",
+    "Community-interest co-operative (CIC)": "सामुदायिक हित सहकारी समिति (CIC)",
+    "Community served": "सेवित समुदाय",
+    "e.g. residents of the Saint-Sauveur district": "उदा. सेंट-सॉवर क्षेत्र के निवासी",
+    "Non-profit co-operative (no patronage returns)": "गैर-लाभकारी सहकारी समिति (कोई संरक्षण लाभांश नहीं)",
+    "No interest on any preferred shares (municipal contracts)": "किसी भी वरीयता शेयर पर कोई ब्याज नहीं (नगरपालिका अनुबंध)",
+    "User member groups": "उपयोगकर्ता सदस्य समूह",
+    "Producer members": "उत्पादक सदस्य",
+    "Consumer members": "उपभोक्ता सदस्य",
+    "Board seats by member group": "सदस्य समूह के अनुसार बोर्ड सीटें",
+    "Producer seats": "उत्पादक सीटें",
+    "Consumer seats": "उपभोक्ता सीटें",
+    "Worker seats": "कर्मचारी सीटें",
+    "Supporting member seats": "सहायक सदस्य सीटें",
+    "Outside director seats": "बाहरी निदेशक सीटें"
   };
   var STEP = "चरण {a} / {b}";
   R.hi = [

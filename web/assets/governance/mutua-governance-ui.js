@@ -138,6 +138,12 @@
           currency: ((document.getElementById('valeur-part') || {}).dataset || {}).currency || '',
         },
         capitalMin: mins.share_capital_min || null,
+        communityInterest: {
+          enabled: !!document.getElementById('opt-cic')?.checked,
+          collectivity: val('cic-collectivity', ''),
+        },
+        nonProfit: !!(document.getElementById('opt-non-profit')?.checked || document.getElementById('opt-cic')?.checked),
+        municipalNoInterest: !!document.getElementById('opt-municipal')?.checked,
       },
       mission: {
         statement: val('mission-preview', '') || (L(lang, 'Mission liée à ', 'Mission related to ') + val('domaine', L(lang, 'l’activité', 'the activity'))),
@@ -267,7 +273,22 @@
         model.memberClasses.push({ id: 'workers', canonical_id: 'worker', legal_label: L(lang, 'Membres travailleurs', 'Worker members'), voting: true, countsInQuorum: true, normative_level: 'articles', source: 'local_law' });
       }
       if (document.getElementById('membres-utilisateurs')?.checked) {
-        model.memberClasses.push({ id: 'users', canonical_id: 'user', legal_label: L(lang, 'Membres utilisateurs', 'User members'), voting: true, countsInQuorum: true, normative_level: 'articles', source: 'local_law' });
+        var subBox = document.getElementById('pl111-user-subgroups');
+        if (subBox && !subBox.hidden) {
+          var subProd = !!document.getElementById('sub-producers')?.checked;
+          var subCons = !!document.getElementById('sub-consumers')?.checked;
+          if (subProd) {
+            model.memberClasses.push({ id: 'users-producers', canonical_id: 'user', subgroup: 'producer', legal_label: L(lang, 'Membres utilisateurs producteurs', 'Producer user members'), voting: true, countsInQuorum: true, patronageEligible: !model.identity.nonProfit, normative_level: 'articles', source: 'local_law' });
+          }
+          if (subCons) {
+            model.memberClasses.push({ id: 'users-consumers', canonical_id: 'user', subgroup: 'consumer', legal_label: L(lang, 'Membres utilisateurs consommateurs', 'Consumer user members'), voting: true, countsInQuorum: true, patronageEligible: !model.identity.nonProfit, normative_level: 'articles', source: 'local_law' });
+          }
+          if (!subProd && !subCons) {
+            model.memberClasses.push({ id: 'users', canonical_id: 'user', legal_label: L(lang, 'Membres utilisateurs', 'User members'), voting: true, countsInQuorum: true, patronageEligible: !model.identity.nonProfit, normative_level: 'articles', source: 'local_law' });
+          }
+        } else {
+          model.memberClasses.push({ id: 'users', canonical_id: 'user', legal_label: L(lang, 'Membres utilisateurs', 'User members'), voting: true, countsInQuorum: true, patronageEligible: !model.identity.nonProfit, normative_level: 'articles', source: 'local_law' });
+        }
       }
       if (document.getElementById('membres-soutien')?.checked) {
         model.memberClasses.push({ id: 'support', canonical_id: 'support', legal_label: L(lang, 'Membres de soutien', 'Supporting members'), voting: false, countsInQuorum: false, normative_level: 'articles', source: 'organization_choice' });
@@ -275,6 +296,32 @@
     }
     if (!model.memberClasses.length) {
       model.memberClasses.push({ id: 'workers', canonical_id: 'worker', legal_label: L(lang, 'Membres travailleurs', 'Worker members'), voting: true, countsInQuorum: true, normative_level: 'articles', source: 'local_law' });
+    }
+    var seatBox = document.getElementById('pl111-seat-alloc');
+    var boardBody = model.bodies.find(function (b) { return b.canonical_id === 'board'; });
+    if (seatBox && !seatBox.hidden && boardBody) {
+      var alloc = [];
+      var seatPairs = [
+        ['seats-producers', 'seat-wrap-producers', 'users-producers'],
+        ['seats-consumers', 'seat-wrap-consumers', 'users-consumers'],
+        ['seats-workers', 'seat-wrap-workers', 'workers'],
+        ['seats-support', 'seat-wrap-support', 'support'],
+      ];
+      seatPairs.forEach(function (p) {
+        var wrap = document.getElementById(p[1]);
+        if (wrap && wrap.hidden) return;
+        var el = document.getElementById(p[0]);
+        if (el && el.value !== '') {
+          var n = parseInt(el.value, 10);
+          if (!isNaN(n) && n > 0) alloc.push({ memberClassId: p[2], seats: n });
+        }
+      });
+      var extEl = document.getElementById('seats-external');
+      if (extEl && extEl.value !== '') {
+        var en = parseInt(extEl.value, 10);
+        if (!isNaN(en) && en > 0) alloc.push({ kind: 'external', seats: en });
+      }
+      if (alloc.length) boardBody.seatAllocation = alloc;
     }
     if (policyEnv) {
       model.policyModules.push({

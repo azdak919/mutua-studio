@@ -56,7 +56,21 @@
     "Start a co-operative | Mutua": "Asuta ühistu | Mutua",
     "Continue →": "Jätka →",
     "← Back": "← Tagasi",
-    "← Home": "← Avaleht"
+    "← Home": "← Avaleht",
+    "Community-interest co-operative (CIC)": "Kogukonnahuvi ühistu (CIC)",
+    "Community served": "Teenindatav kogukond",
+    "e.g. residents of the Saint-Sauveur district": "nt Saint-Sauveuri linnaosa elanikud",
+    "Non-profit co-operative (no patronage returns)": "Mittetulunduslik ühistu (ilma tagasimakseteta)",
+    "No interest on any preferred shares (municipal contracts)": "Eelisosakutelt intressi ei maksta (kohaliku omavalitsuse lepingud)",
+    "User member groups": "Kasutajaliikmete rühmad",
+    "Producer members": "Tootjaliikmed",
+    "Consumer members": "Tarbijaliikmed",
+    "Board seats by member group": "Juhatuse kohad liikmerühmade kaupa",
+    "Producer seats": "Tootjate kohad",
+    "Consumer seats": "Tarbijate kohad",
+    "Worker seats": "Töötajate kohad",
+    "Supporting member seats": "Toetajaliikmete kohad",
+    "Outside director seats": "Välised kohad"
   };
   var STEP = "Samm {a}/{b}";
   R.et = [

@@ -56,7 +56,21 @@
     "Start a co-operative | Mutua": "協同組合を設立する | Mutua",
     "Continue →": "次へ →",
     "← Back": "← 戻る",
-    "← Home": "← ホーム"
+    "← Home": "← ホーム",
+    "Community-interest co-operative (CIC)": "地域公益協同組合（CIC）",
+    "Community served": "対象となる地域・コミュニティ",
+    "e.g. residents of the Saint-Sauveur district": "例：サン＝ソヴール地区の住民",
+    "Non-profit co-operative (no patronage returns)": "非営利協同組合（利用分量配当なし）",
+    "No interest on any preferred shares (municipal contracts)": "優先出資に対する無配当（自治体契約）",
+    "User member groups": "利用組合員グループ",
+    "Producer members": "生産者組合員",
+    "Consumer members": "消費者組合員",
+    "Board seats by member group": "組合員グループ別の理事枠",
+    "Producer seats": "生産者枠",
+    "Consumer seats": "消費者枠",
+    "Worker seats": "労働者枠",
+    "Supporting member seats": "賛助組合員枠",
+    "Outside director seats": "外部理事枠"
   };
   var STEP = "ステップ {a} / {b}";
   R.ja = [

@@ -56,7 +56,21 @@
     "Start a co-operative | Mutua": "Bunaigh comharchumann | Mutua",
     "Continue →": "Ar aghaidh →",
     "← Back": "← Siar",
-    "← Home": "← Baile"
+    "← Home": "← Baile",
+    "Community-interest co-operative (CIC)": "Comharchumann leasa pobail (CIC)",
+    "Community served": "Pobal a ndéantar freastal air",
+    "e.g. residents of the Saint-Sauveur district": "m.sh. cónaitheoirí cheantar Saint-Sauveur",
+    "Non-profit co-operative (no patronage returns)": "Comharchumann neamhbhrabúis (gan aisíocaíochtaí)",
+    "No interest on any preferred shares (municipal contracts)": "Gan ús ar scaireanna tosaíochta (conarthaí bardasacha)",
+    "User member groups": "Grúpaí comhaltaí úsáideoirí",
+    "Producer members": "Comhaltaí táirgeoirí",
+    "Consumer members": "Comhaltaí tomhaltóirí",
+    "Board seats by member group": "Suíocháin bhoird de réir grúpa comhaltaí",
+    "Producer seats": "Suíocháin táirgeoirí",
+    "Consumer seats": "Suíocháin tomhaltóirí",
+    "Worker seats": "Suíocháin oibrithe",
+    "Supporting member seats": "Suíocháin chomhaltaí tacaíochta",
+    "Outside director seats": "Suíocháin sheachtracha"
   };
   var STEP = "Céim {a} as {b}";
   R.ga = [

@@ -56,7 +56,21 @@
     "Start a co-operative | Mutua": "Perusta osuuskunta | Mutua",
     "Continue →": "Jatka →",
     "← Back": "← Takaisin",
-    "← Home": "← Etusivu"
+    "← Home": "← Etusivu",
+    "Community-interest co-operative (CIC)": "Yhteisöedun osuuskunta (CIC)",
+    "Community served": "Palveltava yhteisö",
+    "e.g. residents of the Saint-Sauveur district": "esim. Saint-Sauveurin kaupunginosan asukkaat",
+    "Non-profit co-operative (no patronage returns)": "Yleishyödyllinen osuuskunta (ei ylijäämänpalautusta)",
+    "No interest on any preferred shares (municipal contracts)": "Ei korkoa etuoikeutetuille osuuksille (kuntasopimukset)",
+    "User member groups": "Käyttäjäjäsenten ryhmät",
+    "Producer members": "Tuottajajäsenet",
+    "Consumer members": "Kuluttajajäsenet",
+    "Board seats by member group": "Hallituspaikat jäsenryhmittäin",
+    "Producer seats": "Tuottajapaikat",
+    "Consumer seats": "Kuluttajapaikat",
+    "Worker seats": "Työntekijäpaikat",
+    "Supporting member seats": "Kannatusjäsenpaikat",
+    "Outside director seats": "Ulkopuoliset paikat"
   };
   var STEP = "Vaihe {a}/{b}";
   R.fi = [

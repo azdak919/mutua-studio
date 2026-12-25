@@ -56,7 +56,21 @@
     "Start a co-operative | Mutua": "Dirikan koperasi | Mutua",
     "Continue →": "Lanjut →",
     "← Back": "← Kembali",
-    "← Home": "← Beranda"
+    "← Home": "← Beranda",
+    "Community-interest co-operative (CIC)": "Koperasi kepentingan komunitas (CIC)",
+    "Community served": "Komunitas yang dilayani",
+    "e.g. residents of the Saint-Sauveur district": "mis. warga kawasan Saint-Sauveur",
+    "Non-profit co-operative (no patronage returns)": "Koperasi nirlaba (tanpa pembagian SHU)",
+    "No interest on any preferred shares (municipal contracts)": "Tanpa bunga atas saham preferen (kontrak kota)",
+    "User member groups": "Kelompok anggota pengguna",
+    "Producer members": "Anggota produsen",
+    "Consumer members": "Anggota konsumen",
+    "Board seats by member group": "Kursi pengurus menurut kelompok anggota",
+    "Producer seats": "Kursi produsen",
+    "Consumer seats": "Kursi konsumen",
+    "Worker seats": "Kursi pekerja",
+    "Supporting member seats": "Kursi anggota pendukung",
+    "Outside director seats": "Kursi pengurus eksternal"
   };
   var STEP = "Langkah {a} dari {b}";
   R.id = [

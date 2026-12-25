@@ -245,6 +245,20 @@
     "Title of the other board seats": "Titre des autres sièges du conseil",
     "Director": "Administrateur·rice",
     "General manager (outside the board)": "Direction générale (hors conseil)",
-    "Appointed by the board, with no vote on it.": "Nommée par le conseil, sans droit de vote au conseil."
+    "Appointed by the board, with no vote on it.": "Nommée par le conseil, sans droit de vote au conseil.",
+    "Community-interest co-operative (CIC)": "Coopérative d’intérêt collectif (CIC)",
+    "Community served": "Collectivité servie",
+    "e.g. residents of the Saint-Sauveur district": "ex. les résidents du quartier Saint-Sauveur",
+    "Non-profit co-operative (no patronage returns)": "Coopérative sans but lucratif (aucune ristourne)",
+    "No interest on any preferred shares (municipal contracts)": "Aucun intérêt sur toute catégorie de parts privilégiées (contrats municipaux)",
+    "User member groups": "Groupes de membres utilisateurs",
+    "Producer members": "Membres producteurs",
+    "Consumer members": "Membres consommateurs",
+    "Board seats by member group": "Sièges au conseil par groupe de membres",
+    "Producer seats": "Sièges producteurs",
+    "Consumer seats": "Sièges consommateurs",
+    "Worker seats": "Sièges travailleurs",
+    "Supporting member seats": "Sièges de soutien",
+    "Outside director seats": "Sièges externes"
   });
 })();
