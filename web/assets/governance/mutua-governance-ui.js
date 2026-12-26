@@ -289,6 +289,9 @@
     if (!discFull) model.openQuestions.push(L(lang,
       'Procédure disciplinaire complète à définir selon le droit local.',
       'Complete disciplinary procedure to define under local law.'));
+    if (plan.belowLegalMin) model.openQuestions.push(L(lang,
+      'Conseil d’administration : au moins ' + plan.minSeats + ' administrateurs sont exigés' + (plan.article ? ' (' + plan.article + ')' : '') + ' ; ' + plan.founders + ' fondateurs sont inscrits.',
+      'Board of directors: at least ' + plan.minSeats + ' directors are required' + (plan.article ? ' (' + plan.article + ')' : '') + '; ' + plan.founders + ' founding members are listed.'));
     if (!dissolutionAssets) model.openQuestions.push(L(lang,
       'Destination des actifs à la dissolution à définir.',
       'Asset destination on dissolution to define.'));
