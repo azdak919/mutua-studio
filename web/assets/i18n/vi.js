@@ -56,7 +56,21 @@
     "Start a co-operative | Mutua": "Thành lập hợp tác xã | Mutua",
     "Continue →": "Tiếp tục →",
     "← Back": "← Quay lại",
-    "← Home": "← Trang chủ"
+    "← Home": "← Trang chủ",
+    "Community-interest co-operative (CIC)": "Hợp tác xã lợi ích cộng đồng (CIC)",
+    "Community served": "Cộng đồng được phục vụ",
+    "e.g. residents of the Saint-Sauveur district": "vd. cư dân khu Saint-Sauveur",
+    "Non-profit co-operative (no patronage returns)": "Hợp tác xã phi lợi nhuận (không chia thặng dư)",
+    "No interest on any preferred shares (municipal contracts)": "Không trả lãi cho cổ phần ưu đãi (hợp đồng đô thị)",
+    "User member groups": "Nhóm thành viên sử dụng",
+    "Producer members": "Thành viên sản xuất",
+    "Consumer members": "Thành viên tiêu dùng",
+    "Board seats by member group": "Ghế hội đồng quản trị theo nhóm thành viên",
+    "Producer seats": "Ghế thành viên sản xuất",
+    "Consumer seats": "Ghế thành viên tiêu dùng",
+    "Worker seats": "Ghế người lao động",
+    "Supporting member seats": "Ghế thành viên hỗ trợ",
+    "Outside director seats": "Ghế thành viên độc lập"
   };
   var STEP = "Bước {a}/{b}";
   R.vi = [

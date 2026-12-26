@@ -56,7 +56,21 @@
     "Start a co-operative | Mutua": "Ustanovi zadrugo | Mutua",
     "Continue →": "Naprej →",
     "← Back": "← Nazaj",
-    "← Home": "← Domov"
+    "← Home": "← Domov",
+    "Community-interest co-operative (CIC)": "Zadruga v javnem interesu (CIC)",
+    "Community served": "Skupnost, ki ji služi",
+    "e.g. residents of the Saint-Sauveur district": "npr. prebivalci četrti Saint-Sauveur",
+    "Non-profit co-operative (no patronage returns)": "Neprofitna zadruga (brez delitve presežka)",
+    "No interest on any preferred shares (municipal contracts)": "Brez obresti na prednostne deleže (občinske pogodbe)",
+    "User member groups": "Skupine članov uporabnikov",
+    "Producer members": "Člani proizvajalci",
+    "Consumer members": "Člani potrošniki",
+    "Board seats by member group": "Sedeži v upravnem odboru po skupini članov",
+    "Producer seats": "Sedeži proizvajalcev",
+    "Consumer seats": "Sedeži potrošnikov",
+    "Worker seats": "Sedeži delavcev",
+    "Supporting member seats": "Sedeži podpornih članov",
+    "Outside director seats": "Zunanji sedeži"
   };
   var STEP = "Korak {a} od {b}";
   R.sl = [

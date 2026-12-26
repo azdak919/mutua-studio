@@ -56,7 +56,21 @@
     "Start a co-operative | Mutua": "Stofna samvinnufélag | Mutua",
     "Continue →": "Áfram →",
     "← Back": "← Til baka",
-    "← Home": "← Forsíða"
+    "← Home": "← Forsíða",
+    "Community-interest co-operative (CIC)": "Samfélagslegt samvinnufélag (CIC)",
+    "Community served": "Samfélag sem þjónað er",
+    "e.g. residents of the Saint-Sauveur district": "t.d. íbúar hverfisins Saint-Sauveur",
+    "Non-profit co-operative (no patronage returns)": "Samvinnufélag án hagnaðarmarkmiðs (engin arðgreiðsla)",
+    "No interest on any preferred shares (municipal contracts)": "Engir vextir af forgangshlutum (sveitarfélagasamningar)",
+    "User member groups": "Hópar notendafélaga",
+    "Producer members": "Framleiðendafélagar",
+    "Consumer members": "Neytendafélagar",
+    "Board seats by member group": "Stjórnarsæti eftir félagahópi",
+    "Producer seats": "Sæti framleiðenda",
+    "Consumer seats": "Sæti neytenda",
+    "Worker seats": "Sæti starfsfólks",
+    "Supporting member seats": "Sæti stuðningsfélaga",
+    "Outside director seats": "Ytri sæti"
   };
   var STEP = "Skref {a} af {b}";
   R.is = [

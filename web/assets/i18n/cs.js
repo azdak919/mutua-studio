@@ -56,7 +56,21 @@
     "Start a co-operative | Mutua": "Založit družstvo | Mutua",
     "Continue →": "Pokračovat →",
     "← Back": "← Zpět",
-    "← Home": "← Domů"
+    "← Home": "← Domů",
+    "Community-interest co-operative (CIC)": "Družstvo obecného zájmu (CIC)",
+    "Community served": "Podporovaná komunita",
+    "e.g. residents of the Saint-Sauveur district": "např. obyvatelé čtvrti Saint-Sauveur",
+    "Non-profit co-operative (no patronage returns)": "Neziskové družstvo (bez podílu na přebytku)",
+    "No interest on any preferred shares (municipal contracts)": "Bez úroku z prioritních podílů (obecní zakázky)",
+    "User member groups": "Skupiny uživatelských členů",
+    "Producer members": "Členové výrobci",
+    "Consumer members": "Členové spotřebitelé",
+    "Board seats by member group": "Křesla v představenstvu podle skupiny členů",
+    "Producer seats": "Křesla výrobců",
+    "Consumer seats": "Křesla spotřebitelů",
+    "Worker seats": "Křesla pracovníků",
+    "Supporting member seats": "Křesla podporujících členů",
+    "Outside director seats": "Externí křesla"
   };
   var STEP = "Krok {a} z {b}";
   R.cs = [

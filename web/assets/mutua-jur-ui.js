@@ -1130,7 +1130,7 @@
     if (share) {
       const cc = iso2(meta);
       const cur = currencyOf(cc);
-      const big = { JPY: '1000', KRW: '10000', IDR: '100000', INR: '500', PHP: '500', RUB: '1000', ARS: '1000', KES: '1000', PKR: '1000', TRY: '100', ZAR: '100', CNY: '100' };
+      const big = { JPY: '1000', KRW: '10000', IDR: '100000', INR: '500', PHP: '500', RUB: '1000', ARS: '1000', KES: '1000', PKR: '1000', TRY: '100', ZAR: '100', CNY: '100', HUF: '10000' };
       share.value = big[cur] || '10';
       share.dataset.currency = cur;
       const lbl = document.querySelector('label[for="valeur-part"]');

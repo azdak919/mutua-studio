@@ -56,7 +56,21 @@
     "Start a co-operative | Mutua": "创办合作社 | Mutua",
     "Continue →": "继续 →",
     "← Back": "← 返回",
-    "← Home": "← 首页"
+    "← Home": "← 首页",
+    "Community-interest co-operative (CIC)": "社区利益合作社（CIC）",
+    "Community served": "服务的社区",
+    "e.g. residents of the Saint-Sauveur district": "例如：圣索沃尔区居民",
+    "Non-profit co-operative (no patronage returns)": "非营利合作社（不分配盈余返还）",
+    "No interest on any preferred shares (municipal contracts)": "任何优先股不付息（市政合同）",
+    "User member groups": "用户社员分组",
+    "Producer members": "生产者社员",
+    "Consumer members": "消费者社员",
+    "Board seats by member group": "按社员分组的理事会席位",
+    "Producer seats": "生产者席位",
+    "Consumer seats": "消费者席位",
+    "Worker seats": "职工席位",
+    "Supporting member seats": "支持社员席位",
+    "Outside director seats": "外部理事席位"
   };
   var STEP = "第 {a} 步，共 {b} 步";
   R.zh = [

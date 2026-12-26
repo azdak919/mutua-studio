@@ -56,7 +56,21 @@
     "Start a co-operative | Mutua": "הקמת קואופרטיב | Mutua",
     "Continue →": "המשך ←",
     "← Back": "→ חזרה",
-    "← Home": "→ דף הבית"
+    "← Home": "→ דף הבית",
+    "Community-interest co-operative (CIC)": "קואופרטיב לתועלת הקהילה (CIC)",
+    "Community served": "הקהילה הנהנית",
+    "e.g. residents of the Saint-Sauveur district": "לדוגמה: תושבי שכונת סן-סובר",
+    "Non-profit co-operative (no patronage returns)": "קואופרטיב ללא כוונת רווח (ללא החזר עודפים)",
+    "No interest on any preferred shares (municipal contracts)": "ללא ריבית על מניות בכורה (חוזים עירוניים)",
+    "User member groups": "קבוצות חברים משתמשים",
+    "Producer members": "חברים יצרנים",
+    "Consumer members": "חברים צרכנים",
+    "Board seats by member group": "מושבים בדירקטוריון לפי קבוצת חברים",
+    "Producer seats": "מושבי יצרנים",
+    "Consumer seats": "מושבי צרכנים",
+    "Worker seats": "מושבי עובדים",
+    "Supporting member seats": "מושבי חברים תומכים",
+    "Outside director seats": "מושבים חיצוניים"
   };
   var STEP = "שלב {a} מתוך {b}";
   R.he = [

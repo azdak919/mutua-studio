@@ -56,7 +56,21 @@
     "Start a co-operative | Mutua": "Stift et andelsselskab | Mutua",
     "Continue →": "Fortsæt →",
     "← Back": "← Tilbage",
-    "← Home": "← Forside"
+    "← Home": "← Forside",
+    "Community-interest co-operative (CIC)": "Almennyttigt andelsselskab (CIC)",
+    "Community served": "Betjent lokalsamfund",
+    "e.g. residents of the Saint-Sauveur district": "f.eks. beboere i bydelen Saint-Sauveur",
+    "Non-profit co-operative (no patronage returns)": "Nonprofit andelsselskab (ingen overskudsdeling)",
+    "No interest on any preferred shares (municipal contracts)": "Ingen rente på præferenceandele (kommunale kontrakter)",
+    "User member groups": "Grupper af brugermedlemmer",
+    "Producer members": "Producentmedlemmer",
+    "Consumer members": "Forbrugermedlemmer",
+    "Board seats by member group": "Bestyrelsespladser efter medlemsgruppe",
+    "Producer seats": "Producentpladser",
+    "Consumer seats": "Forbrugerpladser",
+    "Worker seats": "Medarbejderpladser",
+    "Supporting member seats": "Støttemedlemspladser",
+    "Outside director seats": "Eksterne pladser"
   };
   var STEP = "Trin {a} af {b}";
   R.da = [

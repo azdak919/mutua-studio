@@ -56,7 +56,21 @@
     "Start a co-operative | Mutua": "Создать кооператив | Mutua",
     "Continue →": "Далее →",
     "← Back": "← Назад",
-    "← Home": "← Главная"
+    "← Home": "← Главная",
+    "Community-interest co-operative (CIC)": "Кооператив общественного интереса (CIC)",
+    "Community served": "Обслуживаемое сообщество",
+    "e.g. residents of the Saint-Sauveur district": "напр. жители района Сен-Совёр",
+    "Non-profit co-operative (no patronage returns)": "Некоммерческий кооператив (без кооперативных выплат)",
+    "No interest on any preferred shares (municipal contracts)": "Без процентов по привилегированным паям (муниципальные контракты)",
+    "User member groups": "Группы пайщиков-пользователей",
+    "Producer members": "Пайщики-производители",
+    "Consumer members": "Пайщики-потребители",
+    "Board seats by member group": "Места в правлении по группам пайщиков",
+    "Producer seats": "Места производителей",
+    "Consumer seats": "Места потребителей",
+    "Worker seats": "Места работников",
+    "Supporting member seats": "Места пайщиков поддержки",
+    "Outside director seats": "Внешние места"
   };
   var STEP = "Шаг {a} из {b}";
   R.ru = [

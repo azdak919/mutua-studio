@@ -46,6 +46,37 @@ try {
   const recap = await page.locator('#recap-list').innerText();
   const seats = recap.match(/(\d+)\s+(?:seats|sièges)/i);
   if (!seats || Number(seats[1]) < 5) fails.push(`conseil de ${seats ? seats[1] : '?'} sièges (minimum 5, § 251.101(b))`);
+  // Cas #241 : 3 fondateurs (< minimum légal de 5) — avertissement affiché et conseil maintenu à ≥ 5.
+  const page3 = await (await browser.newContext({ viewport: { width: 1280, height: 900 } })).newPage();
+  page3.on('pageerror', e => errors.push(e.message));
+  const THREE_FOUNDERS = ['Ana Ruiz', 'Ben Cole', 'Cara Diaz'].map(x => x + '; 1').join('\n');
+  await openStudio(page3, base, 'us-tx');
+  let orient3 = null;
+  let sawWarning = false;
+  let sawDisabled3 = false;
+  for (let i = 0; i < n - 1; i += 1) {
+    if (!orient3) orient3 = await runOrientation(page3);
+    const f3 = page3.locator('.wizard-step.is-active-step #fondateurs:visible');
+    if (await f3.count()) {
+      await f3.fill(THREE_FOUNDERS);
+      sawDisabled3 = await page3.locator('#nb-admin-3').isDisabled();
+      const warnLoc = page3.locator('#board-min-warning');
+      if (await warnLoc.isVisible()) {
+        const wt = await warnLoc.innerText();
+        if (/5/.test(wt) && /3/.test(wt)) sawWarning = true;
+      }
+    }
+    const ok = await nextStep(page3, { 'siege-ville': 'Austin', 'coop-name': 'Coopérative Essai 3', domaine: 'production locale', fondateurs: THREE_FOUNDERS });
+    if (!ok) { fails.push(`cas 3 fondateurs bloqué à l'étape ${i + 1}`); break; }
+  }
+  await page3.waitForFunction(() => !!window.__mutuaMasterDoc, null, { timeout: 10_000 });
+  if (!sawDisabled3) fails.push('option 3 administrateurs non désactivée au Texas');
+  if (!sawWarning) fails.push('avertissement de minimum légal absent avec 3 fondateurs');
+  const recap3 = await page3.locator('#recap-list').innerText();
+  const seats3 = recap3.match(/(\d+)\s+(?:seats|sièges)/i);
+  if (!seats3 || Number(seats3[1]) < 5) fails.push(`cas 3 fondateurs : conseil de ${seats3 ? seats3[1] : '?'} sièges (minimum 5)`);
+  await page3.close();
+
   if (shot) {
     const prev = page.locator('#preview, .preview, [data-preview], #document-preview').first();
     await (await prev.count() ? prev : page).screenshot({ path: shot });

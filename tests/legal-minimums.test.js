@@ -40,6 +40,21 @@ test('conseil : au plus membres − 2, sinon administrateur unique ou minimum l�
   assert.strictEqual(L.boardPlan(ES, 0, 5).seats, 5);
 });
 
+test('conseil : jamais sous le minimum légal (Texas ≥ 5, #241)', () => {
+  const TX = { board_min_seats: { value: 5, article: 'Tex. Bus. Orgs. Code § 251.101(b)' } };
+  assert.deepStrictEqual(L.boardPlan(TX, 7, 5), { mode: 'board', seats: 5, article: 'Tex. Bus. Orgs. Code § 251.101(b)' });
+  assert.deepStrictEqual(L.boardPlan(TX, 5, 5), { mode: 'board', seats: 5, article: 'Tex. Bus. Orgs. Code § 251.101(b)' });
+  assert.deepStrictEqual(L.boardPlan(TX, 3, 5), {
+    mode: 'board',
+    seats: 5,
+    article: 'Tex. Bus. Orgs. Code § 251.101(b)',
+    belowLegalMin: true,
+    founders: 3,
+    minSeats: 5,
+  });
+  assert.strictEqual(L.boardPlan(TX, 3, 3).seats, 5);
+});
+
 test('fondateurs : nom et parts souscrites', () => {
   assert.deepStrictEqual(L.parseFounders('Anna Puig; 2\nJordi Vila | 1\n\nMarta Soler, 3\nPau Roca'), [
     { name: 'Anna Puig', shares: 2 }, { name: 'Jordi Vila', shares: 1 },

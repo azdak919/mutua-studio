@@ -99,7 +99,8 @@
     if (single && n <= single.value) return { mode: 'single', seats: 1, article: single.article };
     var small = min.small_coop_board;
     if (small && n <= small.members_max) return { mode: 'board', seats: Math.min(small.seats, n), article: small.article };
-    return { mode: 'board', seats: Math.min(lawMin, n), article: lawArt };
+    if (n < lawMin) return { mode: 'board', seats: lawMin, article: lawArt, belowLegalMin: true, founders: n, minSeats: lawMin };
+    return { mode: 'board', seats: lawMin, article: lawArt };
   }
 
 

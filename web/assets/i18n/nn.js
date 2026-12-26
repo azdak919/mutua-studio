@@ -56,7 +56,21 @@
     "Start a co-operative | Mutua": "Skip eit samvirke | Mutua",
     "Continue →": "Hald fram →",
     "← Back": "← Tilbake",
-    "← Home": "← Framside"
+    "← Home": "← Framside",
+    "Community-interest co-operative (CIC)": "Samfunnsnyttig samvirkeføretak (CIC)",
+    "Community served": "Lokalsamfunn som vert tent",
+    "e.g. residents of the Saint-Sauveur district": "t.d. innbyggjarar i bydelen Saint-Sauveur",
+    "Non-profit co-operative (no patronage returns)": "Ideelt samvirkeføretak (inga kjøpeutbyte)",
+    "No interest on any preferred shares (municipal contracts)": "Inga rente på preferanseandelar (kommunale avtalar)",
+    "User member groups": "Grupper av brukarmedlemer",
+    "Producer members": "Produsentmedlemer",
+    "Consumer members": "Forbrukarmedlemer",
+    "Board seats by member group": "Styreplassar etter medlemsgruppe",
+    "Producer seats": "Produsentplassar",
+    "Consumer seats": "Forbrukarplassar",
+    "Worker seats": "Tilsettplassar",
+    "Supporting member seats": "Støttemedlemsplassar",
+    "Outside director seats": "Eksterne plassar"
   };
   var STEP = "Steg {a} av {b}";
   R.nn = [

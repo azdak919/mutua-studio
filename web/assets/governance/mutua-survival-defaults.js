@@ -38,6 +38,7 @@
     mt: { pct: 20, capToCapital: true, ref: { fr: 'Co-operative Societies Act (chap. 442), art. 90(3)', en: 'Co-operative Societies Act (Cap. 442), art. 90(3)' } },
     pl: { pct: 5, capToCapital: true, ref: { fr: 'Prawo spółdzielcze (loi du 16 septembre 1982), art. 76', en: 'Cooperative Law (Act of 16 September 1982), art. 76' } },
     sk: { pct: 10, ref: { fr: 'Obchodný zákonník (loi n° 513/1991 Zb.), § 235(1)', en: 'Commercial Code (Act No. 513/1991 Coll.), § 235(1)' } },
+    lt: { pct: 5, ref: { fr: 'Kooperatinių bendrovių (kooperatyvų) įstatymas, 12 str. 3 d.', en: 'Law on Cooperative Societies, art. 12(3)' } },
     cl: { pct: 18, noCap: true, ref: { fr: 'DFL N° 5 de 2003 (Ley General de Cooperativas), art. 38', en: 'DFL No. 5 of 2003 (General Law on Cooperatives), art. 38' } },
     co: { pct: 20, noCap: true, ref: { fr: 'Ley 79 de 1988, art. 54', en: 'Law 79 of 1988, art. 54' } },
     pe: { pct: 20, noCap: true, ref: { fr: 'TUO de la Ley General de Cooperativas (D.S. N° 001-2026-PRODUCE), art. 42', en: 'General Law on Cooperatives, consolidated text (D.S. No. 001-2026-PRODUCE), art. 42' } },
@@ -93,6 +94,7 @@
     dk: { name: 'Kooperationen', nameEn: 'Kooperationen (Danish co-operative federation)', url: 'https://www.kooperationen.dk/', level: 'national' },
     ee: { name: 'Ühistegevuse infoveeb (Eesti Maaülikool)', nameEn: 'Co-operative information portal (Estonian University of Life Sciences)', url: 'https://yhistegevus.emu.ee/', level: 'national' },
     ie: { name: 'Co-operatives Ireland', url: 'https://cooperatives.ie/', level: 'national' },
+    hu: { name: 'Országos Szövetkezeti Tanács (OSZT)', nameEn: 'National Council of Cooperatives (OSZT)', url: 'https://oszt.hu/', level: 'national' },
     lu: { name: 'Union luxembourgeoise de l’économie sociale et solidaire (ULESS)', nameEn: 'Luxembourg Union of the Social and Solidarity Economy (ULESS)', url: 'https://www.uless.lu/', level: 'national' },
     mt: { name: 'Koperattivi Malta', url: 'https://www.koperattivimalta.org/', level: 'national' },
     nl: { name: 'Nationale Coöperatieve Raad (NCR)', nameEn: 'Dutch National Co-operative Council (NCR)', url: 'https://www.cooperatie.nl/', level: 'national' },
@@ -103,6 +105,7 @@
     no: { name: 'Samvirkene', url: 'https://www.samvirkene.no/', level: 'national' },
     is: { name: 'Samband íslenskra samvinnufélaga', nameEn: 'Federation of Icelandic Cooperative Societies', url: 'https://www.samvinna.is/', level: 'national' },
     lv: { name: 'Latvijas Lauksaimniecības kooperatīvu asociācija', nameEn: 'Latvian Agricultural Cooperatives Association', url: 'https://llka.lv/', level: 'national' },
+    lt: { name: 'Lietuvos kooperatyvų sąjunga (Lietkoopsąjunga)', nameEn: 'Lithuanian Union of Co-operative Societies (Lietkoopsąjunga)', url: 'https://www.lvks.lt/', level: 'national' },
     cl: { name: 'Confederación General de Cooperativas de Chile (Confecoop)', nameEn: 'General Confederation of Cooperatives of Chile', url: 'https://confecoop.cl/', level: 'national' },
     co: { name: 'Confederación de Cooperativas de Colombia (Confecoop)', nameEn: 'Confederation of Cooperatives of Colombia', url: 'https://confecoop.coop/', level: 'national' },
     pe: { name: 'Confederación Nacional de Cooperativas del Perú (Confenacoop)', nameEn: 'National Confederation of Cooperatives of Peru', url: 'https://confenacoope.com/', level: 'national' },
@@ -139,7 +142,7 @@
     ee: { fr: 'Le § 89(1) du Tulundusühistuseadus partage le reliquat selon les parts « sauf disposition contraire des statuts », et le § 90 permet de le remettre à la municipalité : ce blocage est donc inscrit dans les statuts.', en: '§ 89(1) of the Tulundusühistuseadus shares the remainder by share “unless the statutes provide otherwise”, and § 90 lets it go to the municipality, so this lock is written into the statutes.' },
     gr: { fr: 'L’art. 10(2) de la loi n° 1667/1986 partage le reliquat entre les membres sauf disposition contraire des statuts : ce blocage est donc inscrit dans les statuts.', en: 'Art. 10(2) of Law 1667/1986 shares the remainder among members unless the statutes provide otherwise, so this lock is written into the statutes.' },
     ie: { fr: 'Les règles de la société fixent l’affectation des biens à la dissolution, et l’acte de dissolution s’y conforme (art. 10, annexe II, art. 58 et 61 de l’Industrial and Provident Societies Act 1893) : ce blocage est donc inscrit dans les règles.', en: 'The society’s rules set how property is applied on dissolution, and the instrument of dissolution follows them (s. 10, Schedule II, ss. 58 and 61 of the Industrial and Provident Societies Act 1893), so this lock is written into the rules.' },
-    hu: { fr: 'Le § 3:334(2) du Code civil hongrois impose ce blocage pour le fonds communautaire (közösségi alap) : à la dissolution sans successeur, il va à l’organisme désigné par les statuts.', en: '§ 3:334(2) of the Hungarian Civil Code requires this lock for the community fund (közösségi alap): on dissolution without successor, it goes to the organisation named in the statutes.' },
+    hu: { fr: 'Le § 3:334(2) du Code civil hongrois impose ce blocage pour le fonds communautaire (közösségi alap) : en cas de transformation en société commerciale ou de dissolution sans successeur, après paiement des créanciers, il va à l’organisme désigné par les statuts.', en: '§ 3:334(2) of the Hungarian Civil Code requires this lock for the community fund (közösségi alap): on conversion into a business company or dissolution without a successor, after creditors are paid, it goes to the organisation named in the statutes.' },
     lu: { fr: 'L’art. 812-6 de la loi du 10 août 1915 interdit de distribuer les éléments financés par des fonds publics et limite l’associé sortant à la valeur nominale de ses parts : ce blocage est inscrit dans les statuts (art. 811-3).', en: 'Art. 812-6 of the law of 10 August 1915 bars distributing items funded by public money and limits a leaving member to the nominal value of shares; this lock is written into the statutes (art. 811-3).' },
     mt: { fr: 'L’art. 105(3) de la Co-operative Societies Act impose ce blocage : les sommes restant après la liquidation ne sont pas partagées entre les membres et sont versées au compte de liquidation des coopératives.', en: 'Art. 105(3) of the Co-operative Societies Act requires this lock: moneys remaining after winding up are not divided among members and go to the Co-operative Societies Liquidation Account.' },
     nl: { fr: 'L’art. 2:23b(1) du Burgerlijk Wetboek attribue le boni de liquidation à ceux que désignent les statuts, à défaut aux membres : ce blocage est donc inscrit dans les statuts.', en: 'Art. 2:23b(1) of the Burgerlijk Wetboek gives the liquidation surplus to those named in the statutes, otherwise to the members, so this lock is written into the statutes.' },
@@ -150,6 +153,7 @@
     no: { fr: 'Le § 135(4) de la samvirkelova affecte le reliquat, après remboursement des parts, à des fins coopératives ou d’intérêt général ; le § 135(5) permet aux statuts d’y déroger : ce blocage est donc inscrit dans les statuts.', en: 'Section 135(4) of the Co-operatives Act gives the remainder, after shares are repaid, to co-operative or public-benefit purposes; section 135(5) lets the statutes depart from this, so this lock is written into the statutes.' },
     is: { fr: 'L’art. 5, point 12 des Lög um samvinnufélög exige que les statuts fixent la disposition des actifs à la dissolution ; l’art. 65 réserve déjà le reliquat d’une grande coopérative à une fondation d’intérêt public : ce blocage est donc inscrit dans les statuts.', en: 'Article 5, point 12 of the Cooperative Societies Act requires the statutes to set how assets are disposed of on dissolution; article 65 already gives a large co-operative’s remainder to a public-benefit foundation, so this lock is written into the statutes.' },
     lv: { fr: 'L’art. 82(1) du Kooperatīvo sabiedrību likums partage l’actif restant entre les membres, sauf si les documents constitutifs en disposent autrement : ce blocage est donc inscrit dans les statuts.', en: 'Section 82(1) of the Cooperative Societies Law shares remaining assets among members unless the founding documents provide otherwise, so this lock is written into the statutes.' },
+    lt: { fr: 'L’art. 21(5)(8) répartit le reliquat selon les statuts en tenant compte du pajus, et l’art. 12(1) permet que le capital propre, hors apports de parts, soit indivisible : ce blocage est donc inscrit dans les statuts.', en: 'Art. 21(5)(8) shares the remainder as the statutes provide, taking the share (pajus) into account, and art. 12(1) lets own capital other than share contributions be indivisible, so this lock is written into the statutes.' },
     cl: { fr: 'L’art. 40 du DFL N° 5 partage les réserves légales entre les membres à la liquidation ; seule la part issue de dons suit l’objet prévu par les statuts : ce blocage est donc limité à cette part et inscrit dans les statuts.', en: 'Art. 40 of DFL No. 5 shares legal reserves among members on liquidation; only the donation-funded portion follows the purpose the statutes set, so this lock is limited to that portion and written into the statutes.' },
     co: { fr: 'Les art. 4 et 121 de la Ley 79 de 1988 imposent ce blocage : les réserves sont indivisibles et le reliquat va à l’organisme prévu par les statuts ou à un fonds de recherche coopérative.', en: 'Art. 4 and art. 121 of Law 79 of 1988 require this lock: reserves are indivisible and the remainder goes to the body the statutes name or to a co-operative research fund.' },
     pe: { fr: 'Les art. 44 et 55, point 3, de la Ley General de Cooperativas imposent ce blocage : la réserve n’est pas partagée et le solde net final va à l’éducation coopérative, par la fédération nationale ou la Confenacoop.', en: 'Art. 44 and art. 55, point 3, of the General Law on Cooperatives require this lock: the reserve is not shared and the final net balance goes to co-operative education through the national federation or Confenacoop.' },
@@ -180,8 +184,19 @@
     cy: { fr: 'L’art. 49(3) de la loi 22/1985 impose ce blocage : le reliquat n’est pas partagé ; il va à l’objet prévu par les statuts ou, à défaut, à une nouvelle coopérative de la même région.', en: 'Art. 49(3) of Law 22/1985 requires this lock: the remainder is not shared; it goes to the purpose set in the by-laws or, failing that, to a new society in the same area.' },
   };
 
-  function resolve(id, overrides) {
+  /** Alias de juridiction (qc → ca-qc) : sans cela, la règle légale du territoire était ignorée. */
+  function canonicalId(id) {
     id = String(id || '').toLowerCase();
+    if (LAW[id] || LOCK[id] || SUPPORT[id]) return id;
+    var PL = G.MutuaPackLoader;
+    if (!PL && typeof require === 'function') { try { PL = require('../pack-loader.js'); } catch (e) { PL = null; } }
+    var r = PL && PL.resolveLeafId ? String(PL.resolveLeafId(id) || '').toLowerCase() : id;
+    // On ne garde l'alias que s'il mène à une règle connue (au-qld reste au-qld).
+    return (r && (LAW[r] || LOCK[r] || SUPPORT[r])) ? r : id;
+  }
+
+  function resolve(id, overrides) {
+    id = canonicalId(id);
     var o = overrides || {};
     var law = LAW[id] || null;
     var lawPct = law ? law.pct : 0;

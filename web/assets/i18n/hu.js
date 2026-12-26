@@ -56,7 +56,21 @@
     "Start a co-operative | Mutua": "Szövetkezet alapítása | Mutua",
     "Continue →": "Tovább →",
     "← Back": "← Vissza",
-    "← Home": "← Kezdőlap"
+    "← Home": "← Kezdőlap",
+    "Community-interest co-operative (CIC)": "Közösségi érdekű szövetkezet (CIC)",
+    "Community served": "Szolgált közösség",
+    "e.g. residents of the Saint-Sauveur district": "pl. Saint-Sauveur kerület lakói",
+    "Non-profit co-operative (no patronage returns)": "Nonprofit szövetkezet (visszatérítés nélkül)",
+    "No interest on any preferred shares (municipal contracts)": "Nincs kamat elsőbbségi részjegyre (önkormányzati szerződések)",
+    "User member groups": "Felhasználó tagi csoportok",
+    "Producer members": "Termelő tagok",
+    "Consumer members": "Fogyasztó tagok",
+    "Board seats by member group": "Igazgatósági helyek tagi csoportonként",
+    "Producer seats": "Termelői helyek",
+    "Consumer seats": "Fogyasztói helyek",
+    "Worker seats": "Munkavállalói helyek",
+    "Supporting member seats": "Támogató tagi helyek",
+    "Outside director seats": "Külső helyek"
   };
   var STEP = "{a}. lépés / {b}";
   R.hu = [

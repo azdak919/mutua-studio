@@ -28,12 +28,13 @@ const CASES = {
   IS: [/92\/2006/, /althingi\.is\/lagas\/nuna\/2006092/, /9\. gr\./],
   LV: [/kooperatīvo sabiedrību likums/, /likumi\.lv\/ta\/id\/147524/, /2\. pants/],
   MT: [/Cap\. 442/, /legislation\.mt\/eli\/cap\/442/, /art\. 31/],
+  IT: [/Codice civile/, /normattiva\.it/, /art\. 2511/],
   NO: [/SCE-loven/, /lovdata\.no\/dokument\/NL\/lov\/2006-06-30-50/, /§ 2/, /§ 5/],
   SE: [/2006:595/, /riksdagen\.se/, /10 §/],
   SI: [/ZZad/, /uradni-list\.si/, /56\.a člen/],
   SK: [/91\/2007 Z\. z\./, /slov-lex\.sk/, /§ 4/],
 };
-const CITY = { ES: 'Madrid', NL: 'Utrecht', CZ: 'Brno', DK: 'Aarhus', EE: 'Tartu', FI: 'Tampere', HR: 'Split', IS: 'Akureyri', LV: 'Rīga', MT: 'Valletta', NO: 'Bergen', SE: 'Göteborg', SI: 'Maribor', SK: 'Košice' };
+const CITY = { ES: 'Madrid', NL: 'Utrecht', CZ: 'Brno', DK: 'Aarhus', EE: 'Tartu', FI: 'Tampere', HR: 'Split', IS: 'Akureyri', LV: 'Rīga', MT: 'Valletta', IT: 'Bologna', NO: 'Bergen', SE: 'Göteborg', SI: 'Maribor', SK: 'Košice' };
 for (const seat of Object.keys(CITY)) {
   try {
     await page.goto(base + '/web/generate.html?jur=eu-sce&seat=' + seat, { waitUntil: 'load', timeout: 30_000 });
@@ -81,4 +82,4 @@ try {
 if (errors.length) fails.push(...errors.map(e => 'erreur JS : ' + e));
 await browser.close();
 if (fails.length) { console.error('✗ eu-sce\n  ' + fails.join('\n  ')); process.exit(1); }
-console.log('✓ eu-sce · DE — règlement 1435/2003 + SCEAG (art. 8), ES, NL, CZ, DK, EE, FI, HR, IS, LV, MT, NO, SE, SI, SK — loi du siège et règles sourcées');
+console.log('✓ eu-sce · DE — règlement 1435/2003 + SCEAG (art. 8), ES, NL, CZ, DK, EE, FI, HR, IS, LV, MT, NO, SE, SI, SK, IT — loi du siège et règles sourcées');

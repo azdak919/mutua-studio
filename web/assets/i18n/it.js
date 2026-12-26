@@ -214,7 +214,21 @@
   "Amend the charter": "Modificare la carta",
   "Amend the bylaws": "Modificare i regolamenti",
   "Dissolve": "Sciogliere",
-  "Day-to-day management": "Gestione corrente"
+  "Day-to-day management": "Gestione corrente",
+    "Community-interest co-operative (CIC)": "Cooperativa di interesse collettivo (CIC)",
+    "Community served": "Comunità servita",
+    "e.g. residents of the Saint-Sauveur district": "es. residenti del quartiere Saint-Sauveur",
+    "Non-profit co-operative (no patronage returns)": "Cooperativa senza scopo di lucro (nessun ristorno)",
+    "No interest on any preferred shares (municipal contracts)": "Nessun interesse sulle quote privilegiate (contratti comunali)",
+    "User member groups": "Gruppi di soci utenti",
+    "Producer members": "Soci produttori",
+    "Consumer members": "Soci consumatori",
+    "Board seats by member group": "Seggi del consiglio per gruppo di soci",
+    "Producer seats": "Seggi produttori",
+    "Consumer seats": "Seggi consumatori",
+    "Worker seats": "Seggi lavoratori",
+    "Supporting member seats": "Seggi sostenitori",
+    "Outside director seats": "Seggi esterni"
 };
   R.it = [
     [/^Step (\d+) of (\d+)(?: — (.+))?$/, function (_, a, b, t) { return 'Passo ' + a + ' di ' + b + (t ? ' — ' + (D[t] || t) : ''); }],
