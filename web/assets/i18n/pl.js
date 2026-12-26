@@ -56,7 +56,21 @@
     "Start a co-operative | Mutua": "Załóż spółdzielnię | Mutua",
     "Continue →": "Dalej →",
     "← Back": "← Wstecz",
-    "← Home": "← Strona główna"
+    "← Home": "← Strona główna",
+    "Community-interest co-operative (CIC)": "Spółdzielnia interesu społecznego (CIC)",
+    "Community served": "Obsługiwana społeczność",
+    "e.g. residents of the Saint-Sauveur district": "np. mieszkańcy dzielnicy Saint-Sauveur",
+    "Non-profit co-operative (no patronage returns)": "Spółdzielnia non-profit (bez zwrotów dla członków)",
+    "No interest on any preferred shares (municipal contracts)": "Brak odsetek od udziałów uprzywilejowanych (umowy gminne)",
+    "User member groups": "Grupy członków użytkowników",
+    "Producer members": "Członkowie producenci",
+    "Consumer members": "Członkowie konsumenci",
+    "Board seats by member group": "Miejsca w zarządzie według grupy członków",
+    "Producer seats": "Miejsca producentów",
+    "Consumer seats": "Miejsca konsumentów",
+    "Worker seats": "Miejsca pracowników",
+    "Supporting member seats": "Miejsca członków wspierających",
+    "Outside director seats": "Miejsca zewnętrzne"
   };
   var STEP = "Krok {a} z {b}";
   R.pl = [

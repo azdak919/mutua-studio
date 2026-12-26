@@ -876,6 +876,39 @@
         : true,
       taillePrevue: val('taille-prevue', 'micro'),
       analyticsOptIn: !!document.getElementById('analytics-optin')?.checked,
+      cic: !!document.getElementById('opt-cic')?.checked,
+      collectivite: val('cic-collectivity', ''),
+      sansButLucratif: !!document.getElementById('opt-non-profit')?.checked,
+      optionMunicipale: !!document.getElementById('opt-municipal')?.checked,
+      utilisateursProducteurs: document.getElementById('pl111-user-subgroups') && !document.getElementById('pl111-user-subgroups').hidden
+        ? !!document.getElementById('sub-producers')?.checked
+        : undefined,
+      utilisateursConsommateurs: document.getElementById('pl111-user-subgroups') && !document.getElementById('pl111-user-subgroups').hidden
+        ? !!document.getElementById('sub-consumers')?.checked
+        : undefined,
+      sieges: (function () {
+        var box = document.getElementById('pl111-seat-alloc');
+        if (!box || box.hidden) return null;
+        var out = {};
+        var map = [
+          ['producteurs', 'seats-producers', 'seat-wrap-producers'],
+          ['consommateurs', 'seats-consumers', 'seat-wrap-consumers'],
+          ['travailleurs', 'seats-workers', 'seat-wrap-workers'],
+          ['soutien', 'seats-support', 'seat-wrap-support'],
+          ['externes', 'seats-external', 'seat-wrap-external'],
+        ];
+        var any = false;
+        map.forEach(function (entry) {
+          var wrap = document.getElementById(entry[2]);
+          if (wrap && wrap.hidden) return;
+          var el = document.getElementById(entry[1]);
+          if (el && el.value !== '') {
+            out[entry[0]] = parseInt(el.value, 10);
+            any = true;
+          }
+        });
+        return any ? out : null;
+      })(),
     };
     // Member classes from type (worker co-ops = workers only; never invent multi)
     {

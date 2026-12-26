@@ -56,7 +56,21 @@
     "Start a co-operative | Mutua": "Dibināt kooperatīvu | Mutua",
     "Continue →": "Turpināt →",
     "← Back": "← Atpakaļ",
-    "← Home": "← Sākums"
+    "← Home": "← Sākums",
+    "Community-interest co-operative (CIC)": "Sabiedrības interešu kooperatīvs (CIC)",
+    "Community served": "Apkalpotā kopiena",
+    "e.g. residents of the Saint-Sauveur district": "piem., Saint-Sauveur rajona iedzīvotāji",
+    "Non-profit co-operative (no patronage returns)": "Bezpeļņas kooperatīvs (bez pārpalikuma sadales)",
+    "No interest on any preferred shares (municipal contracts)": "Bez procentiem par priekšrocību pajām (pašvaldības līgumi)",
+    "User member groups": "Lietotāju biedru grupas",
+    "Producer members": "Ražotāju biedri",
+    "Consumer members": "Patērētāju biedri",
+    "Board seats by member group": "Valdes vietas pa biedru grupām",
+    "Producer seats": "Ražotāju vietas",
+    "Consumer seats": "Patērētāju vietas",
+    "Worker seats": "Darbinieku vietas",
+    "Supporting member seats": "Atbalsta biedru vietas",
+    "Outside director seats": "Ārējo locekļu vietas"
   };
   var STEP = "{a}. solis no {b}";
   R.lv = [

@@ -56,7 +56,21 @@
     "Start a co-operative | Mutua": "Kooperatif kur | Mutua",
     "Continue →": "Devam →",
     "← Back": "← Geri",
-    "← Home": "← Ana sayfa"
+    "← Home": "← Ana sayfa",
+    "Community-interest co-operative (CIC)": "Topluluk yararına kooperatif (CIC)",
+    "Community served": "Hizmet verilen topluluk",
+    "e.g. residents of the Saint-Sauveur district": "örn. Saint-Sauveur mahallesi sakinleri",
+    "Non-profit co-operative (no patronage returns)": "Kâr amacı gütmeyen kooperatif (risturn yok)",
+    "No interest on any preferred shares (municipal contracts)": "İmtiyazlı paylarda faiz yok (belediye sözleşmeleri)",
+    "User member groups": "Kullanıcı ortak grupları",
+    "Producer members": "Üretici ortaklar",
+    "Consumer members": "Tüketici ortaklar",
+    "Board seats by member group": "Ortak grubuna göre yönetim kurulu koltukları",
+    "Producer seats": "Üretici koltukları",
+    "Consumer seats": "Tüketici koltukları",
+    "Worker seats": "Çalışan koltukları",
+    "Supporting member seats": "Destekleyici ortak koltukları",
+    "Outside director seats": "Dış üye koltukları"
   };
   var STEP = "Adım {a} / {b}";
   R.tr = [

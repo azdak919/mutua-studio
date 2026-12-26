@@ -214,7 +214,21 @@
   "Amend the charter": "Het handvest wijzigen",
   "Amend the bylaws": "De reglementen wijzigen",
   "Dissolve": "Ontbinden",
-  "Day-to-day management": "Dagelijks beheer"
+  "Day-to-day management": "Dagelijks beheer",
+    "Community-interest co-operative (CIC)": "Coöperatie van algemeen belang (CIC)",
+    "Community served": "Bediende gemeenschap",
+    "e.g. residents of the Saint-Sauveur district": "bijv. bewoners van de wijk Saint-Sauveur",
+    "Non-profit co-operative (no patronage returns)": "Coöperatie zonder winstoogmerk (geen ristourne)",
+    "No interest on any preferred shares (municipal contracts)": "Geen rente op preferente aandelen (gemeentelijke contracten)",
+    "User member groups": "Groepen gebruikersleden",
+    "Producer members": "Producentenleden",
+    "Consumer members": "Consumentenleden",
+    "Board seats by member group": "Bestuurszetels per ledengroep",
+    "Producer seats": "Zetels producenten",
+    "Consumer seats": "Zetels consumenten",
+    "Worker seats": "Zetels werknemers",
+    "Supporting member seats": "Zetels steunleden",
+    "Outside director seats": "Externe zetels"
 };
   R.nl = [
     [/^Step (\d+) of (\d+)(?: — (.+))?$/, function (_, a, b, t) { return 'Stap ' + a + ' van ' + b + (t ? ' — ' + (D[t] || t) : ''); }],

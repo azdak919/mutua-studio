@@ -56,7 +56,21 @@
     "Start a co-operative | Mutua": "Įsteigti kooperatyvą | Mutua",
     "Continue →": "Tęsti →",
     "← Back": "← Atgal",
-    "← Home": "← Pradžia"
+    "← Home": "← Pradžia",
+    "Community-interest co-operative (CIC)": "Bendruomenės intereso kooperatyvas (CIC)",
+    "Community served": "Aptarnaujama bendruomenė",
+    "e.g. residents of the Saint-Sauveur district": "pvz., Saint-Sauveur rajono gyventojai",
+    "Non-profit co-operative (no patronage returns)": "Ne pelno kooperatyvas (be išmokų nariams)",
+    "No interest on any preferred shares (municipal contracts)": "Jokių palūkanų už privilegijuotuosius pajus (savivaldybės sutartys)",
+    "User member groups": "Naudotojų narių grupės",
+    "Producer members": "Gamintojų nariai",
+    "Consumer members": "Vartotojų nariai",
+    "Board seats by member group": "Valdybos vietos pagal narių grupę",
+    "Producer seats": "Gamintojų vietos",
+    "Consumer seats": "Vartotojų vietos",
+    "Worker seats": "Darbuotojų vietos",
+    "Supporting member seats": "Rėmėjų vietos",
+    "Outside director seats": "Išorinių narių vietos"
   };
   var STEP = "{a} žingsnis iš {b}";
   R.lt = [

@@ -12,7 +12,7 @@ Fichier de passation entre IA (Claude Code, Codex, Cursor, OpenCode…). Détail
 - [SCE selon l'État du siège (`seat`) : DE, ES, NL faits ; IT non sourcée](https://github.com/azdak919/mutua-studio/issues/240)
 - [Texas : conseil sous le minimum légal de 5 — réglé (plancher légal maintenu à ≥ 5, option < minimum désactivée, avertissement et test e2e 3 fondateurs)](https://github.com/azdak919/mutua-studio/issues/241)
 - [Équateur : statuts en espagnol (en cours)](https://github.com/azdak919/mutua-studio/issues/242)
-- [Québec PL 111 : compilateur et gouvernance fusionnés (#280) ; pack ca-qc en ligne (#281, sha256:4823f595…) ; restent les champs du formulaire](https://github.com/azdak919/mutua-jurisdictions/issues/949)
+- [Québec PL 111 : compilateur, gouvernance (#280), pack ca-qc (#281) et champs du formulaire generate.html (39 langues + e2e qc-pl111) terminés](https://github.com/azdak919/mutua-jurisdictions/issues/949)
 
 ## Règles de travail (obligatoires pour toute IA)
 - Commits signés `Azdak <azdak-qc@proton.me>` avec `git commit -s`.

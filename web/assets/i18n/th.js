@@ -56,7 +56,21 @@
     "Start a co-operative | Mutua": "จัดตั้งสหกรณ์ | Mutua",
     "Continue →": "ดำเนินการต่อ →",
     "← Back": "← ย้อนกลับ",
-    "← Home": "← หน้าแรก"
+    "← Home": "← หน้าแรก",
+    "Community-interest co-operative (CIC)": "สหกรณ์เพื่อประโยชน์ชุมชน (CIC)",
+    "Community served": "ชุมชนที่ให้บริการ",
+    "e.g. residents of the Saint-Sauveur district": "เช่น ผู้อยู่อาศัยในย่าน Saint-Sauveur",
+    "Non-profit co-operative (no patronage returns)": "สหกรณ์ไม่แสวงหากำไร (ไม่มีเงินเฉลี่ยคืน)",
+    "No interest on any preferred shares (municipal contracts)": "ไม่จ่ายดอกเบี้ยสำหรับหุ้นบุริมสิทธิ (สัญญาเทศบาล)",
+    "User member groups": "กลุ่มสมาชิกผู้ใช้บริการ",
+    "Producer members": "สมาชิกผู้ผลิต",
+    "Consumer members": "สมาชิกผู้บริโภค",
+    "Board seats by member group": "ที่นั่งคณะกรรมการตามกลุ่มสมาชิก",
+    "Producer seats": "ที่นั่งผู้ผลิต",
+    "Consumer seats": "ที่นั่งผู้บริโภค",
+    "Worker seats": "ที่นั่งแรงงาน",
+    "Supporting member seats": "ที่นั่งสมาชิกสนับสนุน",
+    "Outside director seats": "ที่นั่งกรรมการภายนอก"
   };
   var STEP = "ขั้นตอนที่ {a} จาก {b}";
   R.th = [

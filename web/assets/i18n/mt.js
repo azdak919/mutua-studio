@@ -56,7 +56,21 @@
     "Start a co-operative | Mutua": "Waqqaf kooperattiva | Mutua",
     "Continue →": "Kompli →",
     "← Back": "← Lura",
-    "← Home": "← Paġna ewlenija"
+    "← Home": "← Paġna ewlenija",
+    "Community-interest co-operative (CIC)": "Kooperattiva ta’ interess komunitarju (CIC)",
+    "Community served": "Komunità moqdija",
+    "e.g. residents of the Saint-Sauveur district": "eż. residenti tad-distrett ta’ Saint-Sauveur",
+    "Non-profit co-operative (no patronage returns)": "Kooperattiva mingħajr skop ta’ qligħ (l-ebda tqassim ta’ profitt)",
+    "No interest on any preferred shares (municipal contracts)": "L-ebda imgħax fuq ishma preferenzjali (kuntratti muniċipali)",
+    "User member groups": "Gruppi ta’ membri utenti",
+    "Producer members": "Membri produtturi",
+    "Consumer members": "Membri konsumaturi",
+    "Board seats by member group": "Siġġijiet fuq il-bord skont il-grupp ta’ membri",
+    "Producer seats": "Siġġijiet tal-produtturi",
+    "Consumer seats": "Siġġijiet tal-konsumaturi",
+    "Worker seats": "Siġġijiet tal-ħaddiema",
+    "Supporting member seats": "Siġġijiet tal-membri ta’ appoġġ",
+    "Outside director seats": "Siġġijiet esterni"
   };
   var STEP = "Pass {a} minn {b}";
   R.mt = [

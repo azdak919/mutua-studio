@@ -56,7 +56,21 @@
     "Start a co-operative | Mutua": "Ίδρυση συνεταιρισμού | Mutua",
     "Continue →": "Συνέχεια →",
     "← Back": "← Πίσω",
-    "← Home": "← Αρχική"
+    "← Home": "← Αρχική",
+    "Community-interest co-operative (CIC)": "Συνεταιρισμός συλλογικού συμφέροντος (CIC)",
+    "Community served": "Εξυπηρετούμενη κοινότητα",
+    "e.g. residents of the Saint-Sauveur district": "π.χ. κάτοικοι της συνοικίας Saint-Sauveur",
+    "Non-profit co-operative (no patronage returns)": "Μη κερδοσκοπικός συνεταιρισμός (χωρίς επιστροφές)",
+    "No interest on any preferred shares (municipal contracts)": "Χωρίς τόκο σε προνομιούχες μερίδες (δημοτικές συμβάσεις)",
+    "User member groups": "Ομάδες μελών χρηστών",
+    "Producer members": "Μέλη παραγωγοί",
+    "Consumer members": "Μέλη καταναλωτές",
+    "Board seats by member group": "Έδρες συμβουλίου ανά ομάδα μελών",
+    "Producer seats": "Έδρες παραγωγών",
+    "Consumer seats": "Έδρες καταναλωτών",
+    "Worker seats": "Έδρες εργαζομένων",
+    "Supporting member seats": "Έδρες υποστηρικτικών μελών",
+    "Outside director seats": "Εξωτερικές έδρες"
   };
   var STEP = "Βήμα {a} από {b}";
   R.el = [

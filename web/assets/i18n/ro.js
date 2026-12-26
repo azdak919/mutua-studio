@@ -56,7 +56,21 @@
     "Start a co-operative | Mutua": "Înființează o cooperativă | Mutua",
     "Continue →": "Continuă →",
     "← Back": "← Înapoi",
-    "← Home": "← Acasă"
+    "← Home": "← Acasă",
+    "Community-interest co-operative (CIC)": "Cooperativă de interes colectiv (CIC)",
+    "Community served": "Comunitatea deservită",
+    "e.g. residents of the Saint-Sauveur district": "ex. locuitorii cartierului Saint-Sauveur",
+    "Non-profit co-operative (no patronage returns)": "Cooperativă fără scop lucrativ (fără risturne)",
+    "No interest on any preferred shares (municipal contracts)": "Fără dobândă pentru părțile preferențiale (contracte municipale)",
+    "User member groups": "Grupuri de membri utilizatori",
+    "Producer members": "Membri producători",
+    "Consumer members": "Membri consumatori",
+    "Board seats by member group": "Locuri în consiliu pe grup de membri",
+    "Producer seats": "Locuri producători",
+    "Consumer seats": "Locuri consumatori",
+    "Worker seats": "Locuri lucrători",
+    "Supporting member seats": "Locuri membri susținători",
+    "Outside director seats": "Locuri externe"
   };
   var STEP = "Pasul {a} din {b}";
   R.ro = [

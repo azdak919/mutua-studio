@@ -60,7 +60,21 @@
     "Start a co-operative | Mutua": "تأسيس تعاونية | Mutua",
     "Continue →": "متابعة ←",
     "← Back": "→ رجوع",
-    "← Home": "→ الرئيسية"
+    "← Home": "→ الرئيسية",
+    "Community-interest co-operative (CIC)": "تعاونية ذات منفعة جماعية (CIC)",
+    "Community served": "المجتمع المستفيد",
+    "e.g. residents of the Saint-Sauveur district": "مثلًا: سكان حي سان سوفور",
+    "Non-profit co-operative (no patronage returns)": "تعاونية غير ربحية (دون توزيع فائض)",
+    "No interest on any preferred shares (municipal contracts)": "دون فائدة على الأسهم الممتازة (عقود بلدية)",
+    "User member groups": "مجموعات الأعضاء المستفيدين",
+    "Producer members": "الأعضاء المنتجون",
+    "Consumer members": "الأعضاء المستهلكون",
+    "Board seats by member group": "مقاعد مجلس الإدارة حسب مجموعة الأعضاء",
+    "Producer seats": "مقاعد المنتجين",
+    "Consumer seats": "مقاعد المستهلكين",
+    "Worker seats": "مقاعد العاملين",
+    "Supporting member seats": "مقاعد الأعضاء الداعمين",
+    "Outside director seats": "مقاعد خارجية"
   };
   var STEP = "الخطوة {a} من {b}";
   R.ar = [
