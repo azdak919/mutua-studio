@@ -5,9 +5,9 @@
   "packVersion": "1.0.0",
   "specVersion": "1.0.0",
   "grade": "peer",
-  "sourceCommit": "f5b99b7c5e3214050b2a5738844298bfb639aaa5",
-  "generatedAt": "2026-11-01T00:38:30Z",
-  "lastVerified": null,
+  "sourceCommit": "16f3d0687e8728863f60509d5942afb6adbed6c0",
+  "generatedAt": "2026-12-28T17:20:41Z",
+  "lastVerified": "2026-12-28",
   "status": "scaffold",
   "path": "TH",
   "id": "TH",
@@ -17,15 +17,15 @@
   "countryName": "Thailand",
   "countryName_en": "Thailand",
   "law": {
-    "name": "พระราชบัญญัติสหกรณ์ พ.ศ. 2542 (Cooperatives Act B.E. 2542)",
-    "source_url": "https://www.moac.go.th/law_agri-files-391991791823",
+    "name": "พระราชบัญญัติสหกรณ์ พ.ศ. ๒๕๔๒",
+    "source_url": "https://searchlaw.ocs.go.th/council-of-state/#/public/doc/VlFkZG96TWJlM1QvaG9iSjBRRFBOdz09",
     "registry": "Local co-operative registry (verify)",
-    "citation": "Royal Gazette, vol. 116, part 47 Kor (1999), as amended B.E. 2553 and B.E. 2562"
+    "citation": "พระราชบัญญัติสหกรณ์ พ.ศ. ๒๕๔๒, ฉบับปรับปรุงล่าสุด (พระราชกฤษฎีกา พ.ศ. ๒๕๔๕, ฉบับที่ ๒ พ.ศ. ๒๕๕๓, ฉบับที่ ๓ พ.ศ. ๒๕๖๒, ปรับปรุงกระทรวงฯ ฉบับที่ ๑๙ พ.ศ. ๒๕๖๒)"
   },
   "legalSources": [
     {
-      "name": "พระราชบัญญัติสหกรณ์ พ.ศ. 2542 (Cooperatives Act B.E. 2542)",
-      "url": "https://www.moac.go.th/law_agri-files-391991791823"
+      "name": "พระราชบัญญัติสหกรณ์ พ.ศ. ๒๕๔๒",
+      "url": "https://searchlaw.ocs.go.th/council-of-state/#/public/doc/VlFkZG96TWJlM1QvaG9iSjBRRFBOdz09"
     }
   ],
   "lexicon": {
@@ -77,12 +77,13 @@
     ],
     "cooperative_types": [
       {
-        "id": "cooperative",
-        "label": "Cooperative",
-        "label_fr": "Coopérative",
+        "id": "sahakon",
+        "label": "Co-operative (สหกรณ์)",
+        "label_fr": "Coopérative (สหกรณ์)",
+        "label_th": "สหกรณ์",
         "ir": "other",
-        "hint": "Co-operative form provided by the law.",
-        "legal_reference": "Cooperatives Act B.E. 2542 (1999), s. 4",
+        "hint": "Single legal form. Registration types under section 33/1 are categories of the same form. Founding committee of at least ten persons.",
+        "legal_reference": "พระราชบัญญัติสหกรณ์ พ.ศ. ๒๕๔๒, มาตรา ๔, ๓๓ และ ๓๓/๑",
         "defaultMembers": {
           "user": true,
           "worker": false,
@@ -103,12 +104,13 @@
   },
   "types": [
     {
-      "id": "cooperative",
-      "label": "Cooperative",
-      "label_fr": "Coopérative",
+      "id": "sahakon",
+      "label": "Co-operative (สหกรณ์)",
+      "label_fr": "Coopérative (สหกรณ์)",
+      "label_th": "สหกรณ์",
       "ir": "other",
-      "hint": "Co-operative form provided by the law.",
-      "legal_reference": "Cooperatives Act B.E. 2542 (1999), s. 4",
+      "hint": "Single legal form. Registration types under section 33/1 are categories of the same form. Founding committee of at least ten persons.",
+      "legal_reference": "พระราชบัญญัติสหกรณ์ พ.ศ. ๒๕๔๒, มาตรา ๔, ๓๓ และ ๓๓/๑",
       "defaultMembers": {
         "user": true,
         "worker": false,
@@ -126,7 +128,7 @@
     "agricultural": "Agricultural",
     "purchasing": "Purchasing",
     "general": "Co-operative",
-    "other": "Cooperative"
+    "other": "Co-operative (สหกรณ์)"
   },
   "missionLegalNote": "",
   "examples": {
@@ -138,9 +140,9 @@
     "activity": "local services"
   },
   "coverage": {
-    "has_concordance": false,
-    "has_statuts": false,
-    "has_intent_map": false,
+    "has_concordance": true,
+    "has_statuts": true,
+    "has_intent_map": true,
     "has_form_options": true
   },
   "templates": {},
@@ -178,15 +180,15 @@
     "missing": []
   },
   "depthSignal": {
-    "label": "base",
-    "label_fr": "structure de base",
-    "label_en": "base structure",
+    "label": "enriched",
+    "label_fr": "données locales enrichies",
+    "label_en": "locally enriched data",
     "signals": {
-      "concordance": false,
-      "statuts": false,
-      "intent_map": false,
+      "concordance": true,
+      "statuts": true,
+      "intent_map": true,
       "form_options": true
     }
   },
-  "contentHash": "sha256:e463896ec9ca0ef8dcd56878f5013dd3d43c08d70506861c3e8b4923aa7a2b4d"
+  "contentHash": "sha256:ea002e7705d220c42a606573f2816a67e2db89f7e920abe3b504f94600b45d7d"
 }
