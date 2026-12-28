@@ -297,6 +297,12 @@ test('survival defaults: asset lock cites the local law where it sets the rule',
   assert.strictEqual(SV.LAW.lt.pct, 5);
   assert.strictEqual(SV.resolve('lt').reservePct, 10);
   assert.strictEqual(SV.resolve('lt').reserveCap, 'half');
+  assert.strictEqual(SV.LAW.th.pct, 10);
+  assert.strictEqual(SV.resolve('th').reservePct, 10);
+  assert.strictEqual(SV.resolve('th').reserveCap, 'none');
+  assert.match(SV.assetLockSentence(SV.resolve('th'), false), /Section 86 of the Thai Co-operatives Act/);
+  assert.match(SV.assetLockSentence(SV.resolve('th'), true), /art. 86/);
+  assert.strictEqual(SV.support('th').url, 'https://www.clt.or.th/');
 });
 
 test('survival defaults: reserve minimums for HR and CY', () => {
