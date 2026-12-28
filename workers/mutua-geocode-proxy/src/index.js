@@ -25,6 +25,8 @@
 
 const ALLOWED_ORIGINS = new Set([
   'https://azdak919.github.io',
+  'https://mutua-studio.le-radar.ca',
+  'https://mutua.le-radar.ca',
 ]);
 
 const CACHE_TTL_SECONDS = 24 * 60 * 60; // 24h — conservative re: Nominatim/ODbL caching terms
