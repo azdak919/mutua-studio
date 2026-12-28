@@ -2,9 +2,9 @@
 
 Application destinée aux fondateurs et fondatrices de coopératives : choisir un territoire, décrire le projet, suivre un parcours guidé et exporter des documents juridiques cohérents sous la loi locale.
 
-- **Application en ligne :** <https://azdak919.github.io/mutua-studio/>
-- **Portail Mutua :** <https://azdak919.github.io/mutua/> ([dépôt](https://github.com/azdak919/mutua))
-- **Tableau de bord technique :** <https://azdak919.github.io/mutua/forge.html#studio>
+- **Application en ligne :** <https://mutua-studio.le-radar.ca/>
+- **Portail Mutua :** <https://mutua.le-radar.ca/> ([dépôt](https://github.com/azdak919/mutua))
+- **Tableau de bord technique :** <https://mutua.le-radar.ca/forge.html#studio>
 
 ## Ce que fait Mutua Studio
 

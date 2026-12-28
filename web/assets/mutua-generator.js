@@ -375,7 +375,7 @@
       '<p class="pack-load-state__kind">' + category + '</p>' +
       '<h1>' + copy[0] + '</h1><p>' + copy[1] + '</p>' + details +
       '<div class="pack-load-actions"><button type="button" class="btn btn--secondary" id="pack-retry">Réessayer</button>' +
-      '<a class="btn btn--ghost" href="https://azdak919.github.io/mutua/atlas.html?q=' + encodeURIComponent(jurKey) + '">Voir dans Atlas</a></div></div>';
+      '<a class="btn btn--ghost" href="https://mutua.le-radar.ca/atlas.html?q=' + encodeURIComponent(jurKey) + '">Voir dans Atlas</a></div></div>';
     const retry = document.getElementById('pack-retry');
     if (retry) retry.addEventListener('click', function () { global.location.reload(); });
     console.error('[Mutua] Wizard blocked for', jurKey, result);
