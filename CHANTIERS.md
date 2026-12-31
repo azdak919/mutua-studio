@@ -15,7 +15,7 @@ Fichier de passation entre IA (Claude Code, Codex, Cursor, OpenCode…). Détail
 - [Québec PL 111 : compilateur, gouvernance (#280), pack ca-qc (#281) et champs du formulaire generate.html (39 langues + e2e qc-pl111) terminés](https://github.com/azdak919/mutua-jurisdictions/issues/949)
 
 ## Règles de travail (obligatoires pour toute IA)
-- Commits signés `Azdak <azdak-qc@proton.me>` avec `git commit -s`.
+- Commits signés `Charles Tison <charles@tison.pro>` avec `git commit -s`.
 - Ajouter les fichiers un par un ; jamais `git add -A` ni `git add .`.
 - Aucun force-push, aucune réécriture d'historique.
 - Ne jamais fusionner si la CI est rouge.

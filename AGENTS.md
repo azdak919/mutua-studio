@@ -3,6 +3,23 @@
 > Instructions pour agents IA (Grok, Claude, Cursor, etc.) travaillant sur ce dépôt.
 > Pas de `package.json` ici — lancer directement : `node scripts/agents-ledger.mjs`.
 
+## Règles obligatoires pour les agents
+
+- Faire uniquement ce que demande l’issue, sans remaniement non demandé. Travailler sur une branche et ouvrir une pull request vers `main` ; ne jamais pousser directement sur `main`.
+- Chaque commit est signé `Charles Tison <charles@tison.pro>`, auteur et committer, avec `git commit -s` (ligne `Signed-off-by`, exigée par la vérification DCO). Configurer ces valeurs localement pour le dépôt.
+- Ne jamais faire de push forcé ni réécrire un historique déjà poussé. Ajouter explicitement les fichiers voulus (`git add chemin/vers/fichier`) ; jamais `git add -A` ni `git add .`.
+- Ne jamais désactiver un workflow ou un test pour faire taire un échec : corriger la cause.
+- Ne toucher à aucun secret. Ne jamais versionner de jeton ni de secret.
+- Quand un chantier change, mettre à jour [CHANTIERS.md](CHANTIERS.md) dans la même pull request, selon ses conventions. Chaque chantier ouvert correspond à une seule issue GitHub portant l’étiquette « chantier ».
+- Rédiger l’interface et les textes en français, avec les termes de l’OQLF. Utiliser des systèmes de design libres et éprouvés plutôt que du CSS entièrement fait à la main.
+
+## Règles propres à Mutua Studio
+
+- Licence : `mutua-studio` est sous **AGPL-3.0**. Conserver les licences des trois dépôts : `mutua-studio` sous AGPL-3.0, `mutua` et `mutua-jurisdictions` sous Apache-2.0.
+- Ne jamais mettre `draft` dans les numéros de version.
+- Les documents exportés comportent un seul avis juridique, à la page 2.
+- Chaque module affiche toutes les juridictions.
+
 ## Ledger — dettes techniques volontaires
 
 > **Avertissement pour tout agent IA (Grok, Claude, Cursor, etc.)** : ce ledger enregistre une
@@ -23,13 +40,13 @@ Avant une session longue sur `generate.html` / `mutua-generator.js` / packs :
 git fetch origin
 git status -sb
 # Si origin/main a des commits bot peer-adapt en avance :
-git pull --rebase origin main
+git pull --no-rebase origin main
 # En cas de conflit sur packs générés : préférer origin (bot) puis rejouer
 # uniquement les edits humains sur generator/UI.
 npm test 2>/dev/null || true
 ```
 
-Ne pas force-push. Si le bot pousse pendant la session : `git pull --rebase` avant commit.
+Ne pas force-push. Si le bot pousse pendant la session : `git pull --no-rebase` avant commit.
 
 *(Tableau vierge — ajouter une ligne seulement si le même problème revient 2× dans des sessions distinctes, ou si l'humain le demande.)*
 
